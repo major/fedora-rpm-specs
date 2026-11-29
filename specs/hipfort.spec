@@ -20,7 +20,7 @@
 # THE SOFTWARE.
 #
 %global upstreamname hipfort
-%global rocm_release 10.1
+%global rocm_release 10.2
 %global rocm_patch 0
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -156,6 +156,9 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/hipfort/LICENSE
 %{_libdir}/cmake/hipfort/
 
 %changelog
+* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
+- Update to 10.2
+
 * Sun Oct 11 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
 - Update to 10.1
 

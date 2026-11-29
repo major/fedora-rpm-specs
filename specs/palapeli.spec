@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 
 Name:    palapeli
 Summary: A jigsaw puzzle game
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 
 # Automatically converted from old format: GPLv2+ and GFDL - review is highly recommended.
@@ -116,6 +116,7 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 %{_kf6_datadir}/icons/hicolor/*/*/*
 %{_kf6_sysconfdir}/xdg/palapeli-collectionrc
 %{_kf6_datadir}/kio/servicemenus/palapeli_servicemenu.desktop
+%{_kf6_datadir}/config.kcfg/palapeli.kcfg
 
 %ldconfig_scriptlets libs
 
@@ -131,6 +132,12 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

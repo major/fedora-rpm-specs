@@ -6,7 +6,7 @@
 ExcludeArch: %{ix86}
 
 Name:           kclock
-Version:        26.08.3
+Version:        26.11.90
 Release:        1%{?dist}
 License:        LGPL-2.1-or-later AND LGPL-2.0-or-later AND GPL-3.0-or-later AND CC-BY-4.0 AND GPL-2.0-or-later
 Summary:        Clock app for Plasma Mobile
@@ -107,6 +107,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.kde.%{name}.deskt
 %{_datadir}/krunner/dbusplugins/org.kde.kclock.desktop
 %{_kf6_datadir}/knotifications6/%{name}d.notifyrc
 %{_kf6_datadir}/dbus-1/interfaces/*.xml
+%{_kf6_datadir}/config.kcfg/kclockdsettings.kcfg
 
 %files plasma-applet
 %{_kf6_datadir}/icons/hicolor/scalable/apps/kclock_plasmoid.svg
@@ -114,6 +115,12 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.kde.%{name}.deskt
 %{_qt6_plugindir}/plasma/applets/org.kde.plasma.%{name}_1x2.so
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

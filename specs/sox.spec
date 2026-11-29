@@ -1,8 +1,8 @@
 %global forgeurl    https://codeberg.org/sox_ng/sox_ng
-%global commit      6edd3b3ae204908101a8c1bd54903971e0393b4d
+%global commit      85cc370cd163c475171e6bb926777f1f83e2dcf5
 
 Name:           sox
-Version:        14.9.0
+Version:        14.9.0.1
 Summary:        Audio processing utility
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-2.0-only AND BSD-3-Clause AND MIT
 
@@ -17,8 +17,6 @@ Release:        %autorelease
 
 URL:            %{forgeurl}
 Source0:        %{forgesource}
-Patch0:         opus-format-security.patch
-Patch1:         sox-fix-curl-argv-overflow.patch
 
 BuildRequires:  bc
 BuildRequires:  gcc

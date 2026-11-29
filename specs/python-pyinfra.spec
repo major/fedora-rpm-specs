@@ -31,6 +31,10 @@ Summary:        %{summary}
 %forgesetup
 %autopatch -p1
 
+# Drop upper dateutil restriction to allow dateutil update
+%pyproject_patch_dependency python-dateutil:drop_upper
+
+
 %generate_buildrequires
 %pyproject_buildrequires
 

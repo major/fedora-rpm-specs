@@ -8,7 +8,7 @@ httpx-socks packages.
 }
 
 Name:           python-socks
-Version:        2.7.2
+Version:        3.2.2
 Release:        %autorelease
 Summary:        Core proxy (SOCKS4, SOCKS5, HTTP tunneling) functionality for Python
 
@@ -24,6 +24,8 @@ BuildArch:      noarch
 Summary:        %{summary}
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
+BuildRequires:  python3-uvicorn
+BuildRequires:  python3-starlette
 # curio is discontinued upstream and not ready for Python 3.12
 Obsoletes:      python3-socks+curio < 2.0.3-7
 

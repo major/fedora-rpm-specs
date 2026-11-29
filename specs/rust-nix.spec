@@ -5,7 +5,7 @@
 %global crate nix
 
 Name:           rust-nix
-Version:        0.31.3
+Version:        0.31.4
 Release:        %autorelease
 Summary:        Rust friendly bindings to *nix APIs
 
@@ -265,16 +265,16 @@ use the "personality" feature of the "%{crate}" crate.
 %files       -n %{name}+personality-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+pin-utils-devel
+%package     -n %{name}+pin-project-lite-devel
 Summary:        %{summary}
 BuildArch:      noarch
 
-%description -n %{name}+pin-utils-devel %{_description}
+%description -n %{name}+pin-project-lite-devel %{_description}
 
 This package contains library source intended for building other packages which
-use the "pin-utils" feature of the "%{crate}" crate.
+use the "pin-project-lite" feature of the "%{crate}" crate.
 
-%files       -n %{name}+pin-utils-devel
+%files       -n %{name}+pin-project-lite-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+poll-devel
@@ -500,14 +500,15 @@ use the "zerocopy" feature of the "%{crate}" crate.
 #   Fatal glibc error: aio_suspend.c:102 (do_aio_misc_wait):
 #   assertion failed: status == 0 || status == EAGAIN
 # * sys::test_resource::test_self_cpu_time:  flaky everywhere
-# * sys::test_socket::test_af_alg_cipher:    hardware dependent (ppc64le, s390x)
-#   # https://github.com/nix-rust/nix/issues/1352
+# * sys::test_socket::test_af_alg_aead,
+#   sys::test_socket::test_af_alg_cipher:    AF_ALG neutered since linux 7.3
 # * sys::test_socket::test_recvmm2:          flaky everywhere
 # * sys::test_socket::test_recvmsg_rxq_ovfl: flaky everywhere
 # * 'src/sys/socket/mod.rs' doctests:        fails on RHEL 9 with EPERM
 %{cargo_test -a -- -- %{shrink:
     --skip sys::test_aio::test_aio_suspend
     --skip sys::test_resource::test_self_cpu_time
+    --skip sys::test_socket::test_af_alg_aead
     --skip sys::test_socket::test_af_alg_cipher
     --skip sys::test_socket::test_recvmm2
     --skip sys::test_socket::test_recvmsg_rxq_ovfl

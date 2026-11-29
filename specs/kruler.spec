@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 
 Name:    kruler
 Summary: A screen ruler and color measurement tool 
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 
 License: GFDL-1.2-or-later AND GPL-2.0-or-later
@@ -60,6 +60,7 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 
 %files -f %{name}.lang
 %license LICENSES/*
+%{_kf6_datadir}/config.kcfg/kruler.kcfg
 %{_kf6_bindir}/%{name}
 %{_kf6_datadir}/applications/org.kde.%{name}.desktop
 %{_kf6_metainfodir}/org.kde.%{name}.appdata.xml
@@ -70,6 +71,12 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

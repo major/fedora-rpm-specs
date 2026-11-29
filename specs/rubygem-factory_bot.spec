@@ -1,17 +1,17 @@
 %global gem_name factory_bot
 
 Name: rubygem-%{gem_name}
-Version: 6.6.0
+Version: 6.7.0
 Release: %autorelease
 Summary: Framework and DSL for defining and using model instance factories
 License: MIT
 URL: https://github.com/thoughtbot/factory_bot
 Source0: https://rubygems.org/gems/%{gem_name}-%{version}.gem
 # git clone --no-checkout https://github.com/thoughtbot/factory_bot.git
-# git -C factory_bot archive -v -o factory_bot-6.6.0-specs.txz v6.6.0 spec/
+# git -C factory_bot archive -v -o factory_bot-6.7.0-specs.txz v6.7.0 spec/
 Source1: %{gem_name}-%{version}-specs.txz
 # git clone --no-checkout https://github.com/thoughtbot/factory_bot.git
-# git -C factory_bot archive -v -o factory_bot-6.6.0-features.txz v6.6.0 features/
+# git -C factory_bot archive -v -o factory_bot-6.7.0-features.txz v6.7.0 features/
 Source2: %{gem_name}-%{version}-features.txz
 BuildRequires: ruby(release)
 BuildRequires: rubygems-devel

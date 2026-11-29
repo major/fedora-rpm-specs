@@ -1,19 +1,15 @@
 %global         srcname     yfinance
-%global         forgeurl    https://github.com/ranaroussi/%{srcname}
-Version:        1.5.2
-%global         tag         %{version}
-%forgemeta
+Version:        1.8.0
 
 Name:           python-%{srcname}
 Release:        %autorelease
 Summary:        Download market data from Yahoo! Finance API
 
 License:        Apache-2.0
-URL:            %forgeurl
-Source0:        %forgesource
+URL:            https://github.com/ranaroussi/%{srcname}
+Source:         %pypi_source %{srcname}
 
 BuildArch:      noarch
-
 BuildRequires:  python3-devel
 
 %global _description %{expand:
@@ -33,14 +29,14 @@ Summary:        %{summary}
 
 
 %prep
-%forgeautosetup
+%autosetup -n %{srcname}-%{version}
+
+# curl_cffi is not packaged in Fedora. It is optional at runtime and
+# yfinance falls back to plain requests when it is unavailable.
+%pyproject_patch_dependency curl_cffi:ignore
 
 # Remove the python shebang from non-executable files.
 find yfinance -name "*.py" -exec sed -i -e '1{\@^#!/usr/bin/env python@d}' {} +
-
-# curl_cffi is not packaged in Fedora, but is optional and falls back to requests.
-sed -i '/curl_cffi/d' requirements.txt
-sed -i "s/'curl_cffi>=0.15',//" setup.py
 
 %generate_buildrequires
 %pyproject_buildrequires
@@ -52,12 +48,6 @@ sed -i "s/'curl_cffi>=0.15',//" setup.py
 
 %install
 %pyproject_install
-
-# A sample executable is included but it does not seem to work. It's not needed
-# for the package since this is a python library meant to be used by other
-# python executables.
-rm -vf %{buildroot}%{_bindir}/sample
-
 %pyproject_save_files yfinance
 
 

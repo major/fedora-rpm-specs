@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 
 Name:    krdc
 Summary: Remote desktop client
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 
 # Automatically converted from old format: GPLv2+ and GFDL - review is highly recommended.
@@ -41,10 +41,12 @@ BuildRequires: cmake(KF6KIO)
 BuildRequires: cmake(KF6StatusNotifierItem)
 BuildRequires: cmake(KF6DocTools)
 BuildRequires: cmake(KF6Crash)
+BuildRequires: cmake(KF6Screen)
 BuildRequires: cmake(PlasmaActivities)
 BuildRequires: (cmake(FreeRDP) >= 3.00 with cmake(FreeRDP) < 4)
 BuildRequires: (cmake(FreeRDP-Client) >= 3.00 with cmake(FreeRDP-Client) < 4)
 BuildRequires: cmake(WinPR)
+BuildRequires: pkgconfig(spice-client-glib-2.0)
 # winpr-makecert
 BuildRequires: freerdp
 BuildRequires: libvncserver-devel
@@ -111,9 +113,10 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 %{_datadir}/icons/hicolor/*/apps/krdc.*
 %{_kf6_datadir}/config.kcfg/krdc.kcfg
 %{_kf6_datadir}/mime/packages/org.kde.krdc-mime.xml
+%{_kf6_datadir}/mime/packages/org.kde.krdc-spice-mime.xml
 
 %files libs
-%{_kf6_libdir}/libkrdccore.so.5*
+%{_kf6_libdir}/libkrdccore.so.6*
 %{_kf6_libdir}/libkrdccore.so.%{version}
 %{_kf6_qtplugindir}/krdc/
 
@@ -124,6 +127,12 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

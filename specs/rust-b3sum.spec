@@ -4,7 +4,7 @@
 %global crate b3sum
 
 Name:           rust-b3sum
-Version:        1.8.7
+Version:        1.8.8
 Release:        %autorelease
 Summary:        Command line implementation of the BLAKE3 hash function
 
@@ -70,7 +70,8 @@ help2man --no-info --output=b3sum.1 target/rpm/b3sum
 
 %install
 %cargo_install
-install -t %{buildroot}%{_mandir}/man1 -D -p -m 0644 b3sum.1
+install -D --preserve-timestamps --mode=0644 \
+    --target='%{buildroot}%{_mandir}/man1' b3sum.1
 
 %if %{with check}
 %check

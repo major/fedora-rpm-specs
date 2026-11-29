@@ -5,8 +5,8 @@
 ExcludeArch: %{ix86}
 
 Name:       elisa-player
-Version:    26.08.3
-Release:    2%{?dist}
+Version:    26.11.90
+Release:    1%{?dist}
 Summary:    Elisa music player
 
 # Main program LGPLv3+
@@ -16,11 +16,6 @@ License:    LGPL-3.0-or-later AND LicenseRef-Callaway-CC-BY-SA
 URL:        https://community.kde.org/Elisa
 
 Source0: https://download.kde.org/%{stable_kf6}/release-service/%{version}/src/elisa-%{version}.tar.xz
-
-# Fix some m4a files not being able to be openned
-# https://bugs.kde.org/show_bug.cgi?id=512323
-# https://invent.kde.org/multimedia/elisa/-/merge_requests/807.patch
-Patch:   807.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
@@ -61,6 +56,8 @@ BuildRequires:  cmake(KF6DBusAddons)
 BuildRequires:  cmake(KF6KIO)
 BuildRequires:  cmake(KF6QQC2DesktopStyle)
 
+BuildRequires:  cmake(DragonMediaBackend)
+
 Requires:       hicolor-icon-theme
 Requires:       dbus-common
 # QML module dependencies
@@ -98,8 +95,15 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.el
 %{_kf6_datadir}/qlogging-categories6/elisa.categories
 %{_kf6_metainfodir}/org.kde.elisa.appdata.xml
 %{_kf6_libdir}/elisa/
+%{_kf6_datadir}/config.kcfg/elisa_core.kcfg
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Thu Nov 12 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-2
 - Bump release
 

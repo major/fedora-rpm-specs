@@ -1,5 +1,5 @@
 Name:    libkdepim
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 Summary: Library for common kdepim apps
 
@@ -53,8 +53,8 @@ Developer Documentation files for %{name} for use with KDevelop or QtCreator.
 %files -f %{name}.lang
 %license LICENSES/*
 %{_kf6_datadir}/qlogging-categories6/*%{name}.*
-%{_kf6_libdir}/libKPim6Libkdepim.so.6
-%{_kf6_libdir}/libKPim6Libkdepim.so.6.*
+%{_kf6_libdir}/libKPim6Libkdepim.so.6.8.90
+%{_kf6_libdir}/libKPim6Libkdepim.so.6.9
 
 %files devel
 %{_includedir}/KPim6/Libkdepim/
@@ -68,6 +68,12 @@ Developer Documentation files for %{name} for use with KDevelop or QtCreator.
 %files doc
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

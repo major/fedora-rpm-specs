@@ -26,7 +26,7 @@
 %if %{with preview}
 %global rocm_release 10.2
 %else
-%global rocm_release 10.1
+%global rocm_release 10.2
 %endif
 
 %global rocm_patch 0
@@ -135,13 +135,11 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 # https://github.com/ROCm/aqlprofile/issues/12
 sed -i -e 's@CMAKE_BUILD_TYPE@DO_NO_HARDCODE_CMAKE_BUILD_TYPE@' cmake_modules/env.cmake
 
-%if %{with preview}
 # Try to build the tests
 # This is one problem.
 # Problems with runtime detection
 sed -i '/add_definitions ( -DHSA_DEPRECATED= )/aadd_definitions ( -D__HIP_PLATFORM_AMD__= )' cmake_modules/env.cmake
 # give up and disable testing
-%endif
 
 %build
 %cmake \
@@ -184,6 +182,9 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/hsa-amd-aqlprofile/LICENSE.md
 %endif
 
 %changelog
+* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
+- Update to 10.2
+
 * Fri Oct 9 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
 - Update to 10.1
 

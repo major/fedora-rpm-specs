@@ -1,7 +1,7 @@
 %global __provides_exclude_from ^%{_libdir}/fcitx5/.*\\.so$
 
 Name:           fcitx5-kkc
-Version:        5.1.11
+Version:        5.1.12
 Release:        %autorelease
 Summary:        Libkkc input method support for Fcitx5
 # Automatically converted from old format: GPLv3+ - review is highly recommended.
@@ -62,7 +62,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
 %files -f %{name}.lang
 %doc README.md
 %license LICENSES/GPL-3.0-or-later.txt
-%{_libdir}/fcitx5/kkc.so
+%{_libdir}/fcitx5/libkkc.so
 %{_libdir}/fcitx5/qt6/libfcitx5-kkc-config.so
 
 %{_datadir}/fcitx5/addon/kkc.conf

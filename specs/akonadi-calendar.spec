@@ -3,7 +3,7 @@
 ExcludeArch: %{ix86}
 
 Name:    akonadi-calendar
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 Summary: The Akonadi Calendar Library
 
@@ -34,7 +34,6 @@ BuildRequires:  cmake(KF6SyntaxHighlighting)
 BuildRequires:  cmake(KPim6Libkdepim)
 BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KPim6IdentityManagementCore)
-BuildRequires:  cmake(KPim6CalendarUtils)
 BuildRequires:  cmake(KPim6MessageCore)
 BuildRequires:  cmake(KPim6MessageComposer)
 BuildRequires:  cmake(KPim6Libkleo)
@@ -131,6 +130,7 @@ find ./po -type f -name libakonadi-calendar5-serializer.po -execdir mv {} libako
 %{_kf6_libdir}/libKPim6AkonadiCalendar.so
 %{_includedir}/PySide6/AkonadiCalendar/akonadicalendar_python.h
 %{_kf6_datadir}/PySide6/typesystems/typesystem_akonadi_calendar.xml
+%{_includedir}/KPim6/AkonadiCalendarCore/akonadi/blockalarmsattribute.h
 
 %files doc
 
@@ -138,6 +138,12 @@ find ./po -type f -name libakonadi-calendar5-serializer.po -execdir mv {} libako
 %{python3_sitearch}/AkonadiCalendar.cpython-*-linux-gnu.so
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

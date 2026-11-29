@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 
 Name:    blinken 
 Summary: Memory Enhancement Game 
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 
 License: GPL-2.0-or-later
@@ -76,6 +76,12 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

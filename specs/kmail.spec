@@ -1,6 +1,6 @@
 Name:    kmail
 Summary: Mail client
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 
 License: BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND (GPL-2.0-only OR GPL-3.0-only)
@@ -51,7 +51,6 @@ BuildRequires: cmake(KF6StatusNotifierItem)
 BuildRequires: cmake(KPim6Akonadi)
 BuildRequires: cmake(KPim6AkonadiContactWidgets)
 BuildRequires: cmake(KPim6AkonadiMime)
-BuildRequires: cmake(KPim6CalendarUtils)
 BuildRequires: cmake(KPim6IdentityManagementCore)
 BuildRequires: cmake(KPim6LdapWidgets)
 BuildRequires: cmake(KPim6MailTransport)
@@ -152,6 +151,12 @@ done
 %{_kf6_bindir}/ktnef
 %{_kf6_datadir}/applications/org.kde.ktnef.desktop
 %{_kf6_datadir}/knotifications6/kontact.notifyrc
+%{_kf6_datadir}/config.kcfg/akonadi_unifiedmailbox.kcfg
+%{_kf6_datadir}/config.kcfg/followupreminderagentsettings.kcfg
+%{_kf6_datadir}/config.kcfg/mailmergeagentsettings.kcfg
+%{_kf6_datadir}/config.kcfg/sendlateragentsettings.kcfg
+%{_kf6_datadir}/config.kcfg/snoozeagentsettings.kcfg
+%{_kf6_datadir}/knotifications6/akonadi_snooze_agent.notifyrc
 
 %files libs
 %{_kf6_libdir}/libkmailprivate.so.*
@@ -166,6 +171,12 @@ done
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

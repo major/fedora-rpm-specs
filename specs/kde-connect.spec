@@ -1,7 +1,7 @@
 %global base_name kdeconnect-kde
 
 Name:    kde-connect
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 License: GPL-2.0-or-later
 Summary: KDE Connect client for communication with smartphones
@@ -169,7 +169,6 @@ done
 %{_sysconfdir}/ufw/applications.d/kdeconnect
 %{_kf6_datadir}/applications/org.kde.kdeconnect*.desktop
 %{_kf6_datadir}/icons/hicolor/*/apps/kdeconnect*
-%{_kf6_datadir}/icons/hicolor/*/status/*
 %{_kf6_bindir}/kdeconnect-*
 %{_kf6_datadir}/kdeconnect/kdeconnect_*.qml
 %{_kf6_datadir}/knotifications6/*
@@ -198,6 +197,12 @@ done
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

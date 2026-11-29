@@ -1,5 +1,5 @@
 Name:    kio-extras
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 Summary: Additional components to increase the functionality of KIO Framework
 
@@ -119,6 +119,8 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 %{_libexecdir}/wpad-detector-helper
 %{_kf6_qtplugindir}/kcm_trash.so
 %{_kf6_qtplugindir}/plasma/kcms/systemsettings_qwidgets/kcm_*.so
+%{_kf6_qtplugindir}/plasma/kcms/systemsettings/kcm_proxy.so
+%{_kf6_datadir}/config.kcfg/kioslave.kcfg
 
 %files info
 %{_kf6_plugindir}/kio/info.so
@@ -132,6 +134,12 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

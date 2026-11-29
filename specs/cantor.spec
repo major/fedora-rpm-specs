@@ -24,8 +24,8 @@
 
 Name:    cantor
 Summary: KDE Frontend to Mathematical Software
-Version: 26.08.3
-Release: 3%{?dist}
+Version: 26.11.90
+Release: 1%{?dist}
 
 License: GPL-2.0-or-later
 URL:     https://apps.kde.org/cantor/
@@ -35,13 +35,9 @@ Source:  https://download.kde.org/%{stable_kf6}/release-service/%{version}/src/%
 %{?qt6_qtwebengine_arches:ExclusiveArch: %{qt6_qtwebengine_arches}}
 
 ## upstream fixes
+
 ## upstreamable patches
-# Kill using cantor internal API
-Patch2:  cantor-21.04.3-no-julia-internal.patch
-# Fixes for R API 4.6
-Patch:   cantor-26.04.0-r-api-4.6.patch
-# Fix for Julia API 1.13 (backport of 0d1fd2ede08d3904e1b6781f2f0578bb76ed8601)
-Patch:   cantor-26.08.3-julia-api-1.13.patch
+
 
 BuildRequires: openblas-devel
 
@@ -213,8 +209,6 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 %if 0%{?julia}
 %files julia
 %{_kf6_bindir}/cantor_juliaserver
-# %{_kf6_datadir}/cantor/julia/
-# %{_kf6_datadir}/cantor/juliabackend/
 %{_kf6_qtplugindir}/cantor_plugins/backends/cantor_juliabackend.so
 %{_kf6_datadir}/cantor/julia/graphic_packages.xml
 %{_kf6_datadir}/cantor/juliabackend/scripts/variables_cleaner.jl
@@ -267,6 +261,12 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Fri Nov 13 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-3
 - Bump for julia fix
 

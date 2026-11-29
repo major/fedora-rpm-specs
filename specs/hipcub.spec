@@ -26,7 +26,7 @@
 %if %{with preview}
 %global rocm_release 10.2
 %else
-%global rocm_release 10.1
+%global rocm_release 10.2
 %endif
 
 %global rocm_patch 0
@@ -76,7 +76,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        2%{?dist}
+Release:        1%{?dist}
 %endif
 Summary:        ROCm port of CUDA CUB library
 
@@ -212,6 +212,9 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/hipcub/LICENSE.txt
 %endif
 
 %changelog
+* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
+- Update to 10.2
+
 * Thu Nov 26 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-2
 - Fix gpu_list
 

@@ -3,7 +3,7 @@
 ExcludeArch: %{ix86}
 
 Name:          qrca
-Version:       26.08.3
+Version:       26.11.90
 Release:       1%{?dist}
 License:       CC0-1.0 AND BSD-3-Clause AND BSD-2-Clause AND GPL-2.0-or-later AND LGPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later
 Summary:       QR code scanner for KDE Plasma
@@ -38,6 +38,7 @@ BuildRequires: cmake(KF6Crash)
 BuildRequires: cmake(KF6NetworkManagerQt)
 BuildRequires: cmake(KF6DBusAddons)
 BuildRequires: cmake(KF6KirigamiAddons)
+BuildRequires: cmake(KF6Purpose)
 
 # Qml Imports
 Requires: qt6qml(org.kde.config)
@@ -75,6 +76,12 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.appdata.xml
 %{_kf6_metainfodir}/org.kde.qrca.appdata.xml
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

@@ -1,5 +1,5 @@
 Name:           python-rnc2rng
-Version:        2.8.0
+Version:        2.9.0
 Release:        %autorelease
 Summary:        RELAX NG Compact to regular syntax conversion library
 

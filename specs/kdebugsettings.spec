@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 
 Name:    kdebugsettings
 Summary: Configure debug output from Qt6 applications
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 
 # Automatically converted from old format: LGPLv2+ - review is highly recommended.
@@ -30,6 +30,9 @@ BuildRequires:  cmake(KF6XmlGui)
 BuildRequires:  cmake(KF6IconThemes)
 BuildRequires:  cmake(KF6Crash)
 BuildRequires:  cmake(KF6WindowSystem)
+BuildRequires:  cmake(KF6KCMUtils)
+
+Requires:       hicolor-icon-theme
 
 %description
 An application to enable/disable qCDebug
@@ -70,9 +73,17 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.kd
 %{_kf6_datadir}/qlogging-categories6/kde*
 %{_kf6_libdir}/libkdebugsettings.so.*
 %{_kf6_libdir}/libkdebugsettingscore.so.*
-
+%{_kf6_qtplugindir}/plasma/kcms/systemsettings/kcm_debugsettings.so
+%{_kf6_datadir}/applications/kcm_debugsettings.desktop
+%{_kf6_datadir}/icons/hicolor/*/apps/kdebugsettings.png
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

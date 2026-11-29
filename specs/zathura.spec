@@ -1,7 +1,7 @@
 %bcond synctex %{undefined flatpak}
 
 Name:              zathura
-Version:           2026.07.18
+Version:           2026.10.23
 Release:           1%{?dist}
 Summary:           A lightweight document viewer
 License:           Zlib
@@ -169,17 +169,20 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 
 
 %changelog
+* Sat Nov 28 2026 Ankur Sinha <ankursinha AT fedoraproject DOT org> - 2026.10.23-1
+- feat: update to 2026.10.23 (rhbz#2545685)
+
 * Sun Jul 19 2026 Michael J Gruber <mjg@fedoraproject.org> - 2026.07.18-1
 - feat: update to 2026.07.18 (rhbz#2496712)
+
+* Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2026.05.20-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 
 * Thu Jul 09 2026 Michael J Gruber <mjg@fedoraproject.org> - 2026.07.08-1
 - feat: update to 2026.07.08 (rhbz#2496712)
 
 * Fri Jul 03 2026 Michael J Gruber <mjg@fedoraproject.org> - 2026.07.02-1
 - feat: update to 2026.07.02 (rhbz#2496712)
-
-* Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2026.05.20-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 
 * Wed May 20 2026 Michael J Gruber <mjg@fedoraproject.org> - 2026.05.20-1
 - feat: update to 2026.05.20 (rhbz#2441778)

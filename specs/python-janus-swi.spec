@@ -1,14 +1,18 @@
+# The 1.5.3 release has not been tagged on github
+%global commit  05ec6a237e8f27326c28f7ea4b67a31b89bfee21
+%global shortcommit %{sub %{commit} 1 7}
+%global gitdate 20261124
 %global giturl  https://github.com/SWI-Prolog/packages-swipy
 
 Name:           python-janus-swi
-Version:        1.5.2
+Version:        1.5.3
 Release:        %autorelease
 Summary:        Bidirectional interface between SWI Prolog and Python
 
 License:        BSD-2-Clause
 URL:            https://www.swi-prolog.org/
 VCS:            git:%{giturl}.git
-Source:         %{giturl}/archive/janus-%{version}.tar.gz
+Source:         %{giturl}/archive/%{commit}/janus-%{shortcommit}.tar.gz
 
 # See https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
@@ -33,7 +37,7 @@ Requires:       swi-prolog-core-packages
 %common_desc
 
 %prep
-%autosetup -n packages-swipy-janus-%{version}
+%autosetup -n packages-swipy-%{commit}
 
 %conf
 # Avoid unwanted rpaths

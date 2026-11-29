@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 
 Name:    krfb
 Summary: Desktop sharing
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 
 License: GPL-2.0-only AND LGPL-2.1-only AND GFDL-1.2-no-invariants-only
@@ -107,7 +107,6 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.krfb.desk
 %license COPYING*
 %doc README AUTHORS
 %{_kf6_bindir}/krfb
-# package seperately? -- rdieter
 %{_kf6_bindir}/krfb-virtualmonitor
 %{_kf6_datadir}/krfb/
 %{_kf6_datadir}/applications/org.kde.krfb.desktop
@@ -115,6 +114,7 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.krfb.desk
 %{_kf6_metainfodir}/org.kde.krfb.appdata.xml
 %{_kf6_datadir}/qlogging-categories6/*categories
 %{_datadir}/icons/hicolor/*/apps/krfb.*
+%{_datadir}/config.kcfg/krfb.kcfg
 
 %files libs
 %{_kf6_libdir}/libkrfbprivate.so.5*
@@ -122,6 +122,12 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.krfb.desk
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

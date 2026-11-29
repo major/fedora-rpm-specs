@@ -20,8 +20,8 @@
 %bcond_with  ndi
 
 Name:           mlt
-Version:        7.40.0
-Release:        6%{?dist}
+Version:        7.42.0
+Release:        1%{?dist}
 Summary:        Toolkit for broadcasters, video editors, media players, transcoders
 
 # mlt/src/win32/fnmatch.{c,h} are BSD-licensed.
@@ -32,8 +32,6 @@ URL:            http://www.mltframework.org/
 Source0:        https://github.com/mltframework/mlt/releases/download/v%{version}/%{name}-%{version}.tar.gz
 
 # Upstream backports (0~500)
-# FFmpeg 9 support
-Patch0:         https://github.com/mltframework/mlt/commit/06c4785f951c087c700de942362d1d1c68ffe500.patch#/mlt-ffmpeg9.patch
 
 # Proposed fixes (501~1000)
 
@@ -107,6 +105,7 @@ BuildRequires:  ndi-sdk-devel
 BuildRequires:  opencv-devel
 %endif
 BuildRequires:  pkgconfig(libarchive)
+BuildRequires:  pkgconfig(lilv-0)
 BuildRequires:  pkgconfig(rnnoise)
 
 %if %{with ruby}
@@ -282,6 +281,10 @@ test "$(pkg-config --modversion mlt++-7)" = "%{version}"
 
 
 %changelog
+* Sat Nov 28 2026 Neal Gompa <ngompa@fedoraproject.org> - 7.42.0-1
+- Update to version 7.42.0
+- Resolves: rhbz#2545536
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 7.40.0-6
 - Rebuilt for libxml-2.5.4
 

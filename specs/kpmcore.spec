@@ -1,9 +1,9 @@
 %global kf6min 5.240.0
 %global qt6min 6.5.0
-%global sover 13
+%global sover 14
 
 Name:           kpmcore
-Version:        26.08.3
+Version:        26.11.90
 Release:        1%{?dist}
 Summary:        Library for managing partitions by KDE programs
 License:        GPL-3.0-or-later AND MIT AND CC-BY-4.0 AND CC0-1.0
@@ -91,6 +91,12 @@ developing applications that use %{name}
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

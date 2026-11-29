@@ -7,7 +7,7 @@
 %global crate threecpio
 
 Name:           rust-threecpio
-Version:        0.14.0
+Version:        0.14.1
 Release:        %autorelease
 Summary:        Manage initrd cpio archives
 
@@ -76,7 +76,7 @@ export RUST_LIBC_UNSTABLE_GNU_TIME_BITS=64
 %cargo_build
 %{cargo_license_summary}
 %{cargo_license} > LICENSE.dependencies
-asciidoctor -b manpage man/3cpio.1.adoc
+asciidoctor --backend=manpage man/3cpio.1.adoc
 
 %install
 %if 0%{?__isa_bits} == 32
@@ -84,7 +84,8 @@ asciidoctor -b manpage man/3cpio.1.adoc
 export RUST_LIBC_UNSTABLE_GNU_TIME_BITS=64
 %endif
 %cargo_install
-install -p -m 0644 -D -t '%{buildroot}%{_mandir}/man1' man/3cpio.1
+install -D --preserve-timestamps --mode=0644 \
+    --target='%{buildroot}%{_mandir}/man1' man/3cpio.1
 
 %if %{with check}
 %check

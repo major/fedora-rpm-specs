@@ -4,7 +4,7 @@
 Name:           python-%{pypi_name}
 # NOTICE - Updating this package requires updating python-boto3
 Version:        1.44.4
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Low-level, data-driven core of boto 3
 
 License:        Apache-2.0
@@ -45,7 +45,7 @@ rm -vr tests/integration
 rm -vr tests/functional/leak
 
 # Drop upper dateutil restriction to allow dateutil update
-%pyproject_patch_dependency dateutil:drop_upper
+%pyproject_patch_dependency python-dateutil:drop_upper
 
 %generate_buildrequires
 %pyproject_buildrequires
@@ -71,6 +71,9 @@ rm -vr tests/functional/leak
 %license LICENSE.txt
 
 %changelog
+* Sat Nov 28 2026 Mattia Verga <mattia.verga@protonmail.com> - 1.44.4-3
+- Correction for dateutil upper bound
+
 * Wed Nov 18 2026 Mattia Verga <mattia.verga@protonmail.com> - 1.44.4-2
 - Drop dateutil upper bound
 

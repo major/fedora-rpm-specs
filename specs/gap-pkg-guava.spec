@@ -2,7 +2,7 @@
 %global giturl      https://github.com/gap-packages/guava
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        3.22
+Version:        3.23
 Release:        %autorelease
 Summary:        Computing with error-correcting codes
 
@@ -99,7 +99,7 @@ pdftex manual.tex
 popd
 
 %files
-%doc CHANGES HISTORY README.md README.ctjhai
+%doc CHANGES.md HISTORY README.md README.ctjhai
 %license COPYING
 %dir %{gap_archdir}/pkg/%{gap_upname}/
 %{gap_archdir}/pkg/%{gap_upname}/*.g

@@ -1,6 +1,6 @@
 Name:      python-sphinxcontrib-doxylink
 Version:   1.13.0
-Release:   10%{?dist}
+Release:   11%{?dist}
 Summary:   A Sphinx extension to link to external Doxygen API documentation
 License:   BSD-2-Clause
 URL:       https://github.com/sphinx-contrib/doxylink
@@ -30,7 +30,7 @@ Summary: %{summary}
 %autosetup -n doxylink-%{version} -p1
 
 # Drop upper dateutil restriction to allow dateutil update
-%pyproject_patch_dependency dateutil:drop_upper
+%pyproject_patch_dependency python-dateutil:drop_upper
 
 %generate_buildrequires
 %pyproject_buildrequires
@@ -51,6 +51,9 @@ Summary: %{summary}
 %doc README.rst
 
 %changelog
+* Sat Nov 28 2026 Mattia Verga <mattia.verga@protonmail.com> - 1.13.0-11
+- Correction for dateutil upper bound
+
 * Mon Nov 16 2026 Milan Zamazal <mzamazal@redhat.com> - 1.13.0-10
 - Remove dateutil upper version dependency
 

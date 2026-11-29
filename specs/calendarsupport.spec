@@ -3,8 +3,8 @@
 ExcludeArch: %{ix86}
 
 Name:    calendarsupport
-Version: 26.08.3
-Release: 1%{?dist}
+Version: 26.11.90
+Release: 3%{?dist}
 Summary: KDE PIM library for calendar and event handling
 
 License: BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-or-later AND (GPL-2.0-only OR GPL-3.0-only)
@@ -30,13 +30,13 @@ BuildRequires:  cmake(KF6GuiAddons)
 BuildRequires:  cmake(KF6KIO)
 BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KF6Codecs)
-BuildRequires:  cmake(KPim6CalendarUtils)
 BuildRequires:  cmake(KF6CalendarCore)
 BuildRequires:  cmake(KPim6IdentityManagementCore)
 BuildRequires:  cmake(KF6Holidays)
 BuildRequires:  cmake(KPim6AkonadiCalendar)
 BuildRequires:  cmake(KF6TextCustomEditor)
 BuildRequires:  cmake(KF6SyntaxHighlighting)
+BuildRequires:  cmake(KF6IconThemes)
 
 %description
 %{summary}.
@@ -85,6 +85,18 @@ Developer Documentation files for %{name} for use with KDevelop or QtCreator.
 %files doc
 
 %changelog
+* Sun Nov 29 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-3
+- Undid obsoletes (It hasn't been released yet)
+
+* Sun Nov 29 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-2
+- Added obsoletes for kcalutils
+
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

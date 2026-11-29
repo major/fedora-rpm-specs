@@ -1,5 +1,5 @@
 Name:           mathic
-Version:        1.6
+Version:        1.7
 Release:        %autorelease
 Summary:        Data structures for Groebner basis computations
 

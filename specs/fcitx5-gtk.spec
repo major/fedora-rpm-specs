@@ -1,5 +1,5 @@
 Name:           fcitx5-gtk
-Version:        5.1.7
+Version:        5.1.8
 Release:        %autorelease
 Summary:        Gtk im module and glib based dbus client library
 # Automatically converted from old format: LGPLv2+ - review is highly recommended.

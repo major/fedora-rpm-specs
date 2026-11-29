@@ -1,5 +1,5 @@
 Name:           python-holidays
-Version:        0.108
+Version:        0.109
 Release:        %autorelease
 Summary:        Generate and work with holidays in Python
 
@@ -26,7 +26,7 @@ Summary:        %{summary}
 %autosetup -n holidays-%{version}
 
 # Drop upper dateutil restriction to allow dateutil update
-%pyproject_patch_dependency dateutil:drop_upper
+%pyproject_patch_dependency python-dateutil:drop_upper
 
 %if %{fedora} <= 42
 # correct license declaration: errors on F42

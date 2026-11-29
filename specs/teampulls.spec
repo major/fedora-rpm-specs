@@ -1,6 +1,6 @@
 Name:           teampulls
 Version:        0.2.7
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        CLI tool that lists pull requests from GitHub
 
 # Automatically converted from old format: GPLv3 - review is highly recommended.
@@ -28,6 +28,9 @@ printed in red.
 %prep
 %autosetup -n %{name}-%{version}
 
+# Increase datutil dependency upper bound
+sed -i 's/python-dateutil = "\^2\.8\.2"/python-dateutil = ">=2.8.2,<5"/g' pyproject.toml
+
 %build
 %pyproject_wheel
 
@@ -44,6 +47,9 @@ install -Dpm 0644 teampulls.toml %{buildroot}%{_sysconfdir}/teampulls.toml
 %{python3_sitelib}/teampulls-0.2.6.dist-info/
 
 %changelog
+* Sun Nov 15 2026 Mattia Verga <mattia.verga@protonmail.com> - 0.2.7-6
+- Increase dateutil upper bound
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.2.7-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

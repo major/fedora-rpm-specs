@@ -5,7 +5,7 @@
 ExcludeArch: %{ix86}
 
 Name:           kasts
-Version:        26.08.3
+Version:        26.11.90
 Release:        1%{?dist}
 
 # Automatically converted from old format: GPLv2 and GPLv2+ and GPLv3+ and BSD and LGPLv3+ - review is highly recommended.
@@ -89,10 +89,17 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.%{
 %{_kf6_qmldir}/org/kde/kmediasession/kmediasessionqmlplugin.qmltypes
 %{_kf6_qmldir}/org/kde/kmediasession/libkmediasessionqmlplugin.so
 %{_kf6_qmldir}/org/kde/kmediasession/qmldir
+%{_kf6_datadir}/config.kcfg/kasts.kcfg
 %license LICENSES/*
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

@@ -1,6 +1,6 @@
 Name:           vit
 %global forgeurl https://github.com/scottkosty/%{name}
-Version:        2.3.4
+Version:        2.3.5
 Release:        %autorelease
 Summary:        Visual Interactive Taskwarrior full-screen terminal interface
 
@@ -17,6 +17,7 @@ BuildRequires:  help2man
 
 # use the newest task release
 BuildRequires:  (task >= 3 or task2)
+BuildRequires:  pytest
 # either of these will do, depends on the user
 Requires:       (task >= 3 or task2)
 
@@ -65,7 +66,9 @@ do
     install -t '%{buildroot}%{_mandir}/man1' -p -m 0644 -D "${binary// /-}.1"
 done
 %check
-LC_ALL=C PYTHONPATH=. %{__python3} -m unittest
+%pytest
+
+#LC_ALL=C PYTHONPATH=. %{__python3} -m unittest
 
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Directory_Replacement/
 %pretrans -p <lua>

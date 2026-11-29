@@ -2,7 +2,7 @@
 %bcond adblock 0
 
 Name:    kdepim-addons
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 Summary: Additional plugins for KDE PIM applications
 # Cargo license summary:
@@ -55,10 +55,11 @@ BuildRequires:  cmake(KF6Prison)
 BuildRequires:  cmake(KF6Holidays)
 BuildRequires:  cmake(KF6GuiAddons)
 BuildRequires:  cmake(KF6KCMUtils)
+BuildRequires:  cmake(KF6Crash)
+BuildRequires:  cmake(KF6Notifications)
 
 BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KF6CalendarCore)
-BuildRequires:  cmake(KPim6CalendarUtils)
 BuildRequires:  cmake(KPim6WebEngineViewer)
 BuildRequires:  cmake(KPim6TemplateParser)
 BuildRequires:  cmake(KPim6MailCommon)
@@ -165,10 +166,9 @@ popd
 %{_kf6_libdir}/libfolderconfiguresettings.so.*
 %{_kf6_libdir}/libkmailconfirmbeforedeleting.so.*
 %{_kf6_libdir}/libopenurlwithconfigure.so.*
-%{_kf6_qmldir}/org/kde/plasma/PimCalendars/
+%{_kf6_qmldir}/org/kde/CalendarEventsPlugin/
 %{_kf6_qtplugindir}/pim6/mailtransport/mailtransport_sendplugin.so
 %{_kf6_qtplugindir}/plasmacalendarplugins/pimevents.so
-%{_kf6_qtplugindir}/plasmacalendarplugins/pimevents/
 %{_kf6_qtplugindir}/pim6/webengineviewer/
 %{_kf6_qtplugindir}/pim6/contacteditor/editorpageplugins/cryptopageplugin.so
 %{_kf6_qtplugindir}/pim6/kcms/kleopatra/kcm_kmail_gnupgsystem.so
@@ -202,6 +202,12 @@ popd
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

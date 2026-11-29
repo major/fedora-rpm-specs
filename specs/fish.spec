@@ -1,8 +1,12 @@
-%global version_base 4.6.0
+%global version_base 4.9.3
 %dnl %global version_pre beta.1
 %dnl %global gitnum 1
 %dnl %global githash b82d0fcbcc44eb259cf2209b04f7a41c1f324e27
 %dnl %global githashshort %{lua:print(string.sub(rpm.expand('%{githash}'), 1, 11))}
+
+# Interactive tests driven through tmux (tests/checks/tmux-*.fish) are timing-sensitive
+# and flaky on slow builders (e.g. tmux-abbr.fish on s390x); enable with --with tmux_tests
+%bcond_with tmux_tests
 
 # For forked pcre2 crate that includes https://github.com/BurntSushi/rust-pcre2/pull/38
 %global rust_pcre2_fish_tag 0.2.9-utf32
@@ -14,20 +18,25 @@ Summary:        Friendly interactive shell
 # Non-code licenses, see also doc_src/license.rst
 # MIT
 #   - share/completions/grunt.fish
-#   - share/tools/web_config/js/angular-route.js
-#   - share/tools/web_config/js/angular-sanitize.js
-#   - share/tools/web_config/js/angular.js
+#   - share/tools/web_config/js/alpine.js
 # PSF-2.0
-#   - doc_src/python_docs_theme/,
-# Code licenses, see LICENSE.dependencies for a full license breakdown
+#   - doc_src/python_docs_theme/ (templates/CSS in the HTML docs)
+# Code licenses (from %%{cargo_license_summary}), see LICENSE.dependencies for a full breakdown
+# (MIT OR Apache-2.0) AND Unicode-3.0
+# (MIT OR Apache-2.0) AND Unicode-DFS-2016
+# Apache-2.0
+# Apache-2.0 OR GPL-2.0-only
 # Apache-2.0 OR MIT
+# Apache-2.0 OR MIT OR Zlib
+# CC0-1.0
 # GPL-2.0-only AND LGPL-2.0-or-later AND MIT AND PSF-2.0
 # MIT
 # MIT OR Apache-2.0
+# Unicode-3.0
 # Unlicense OR MIT
-# WTFPL
 # Zlib
-License:        Apache-2.0 OR MIT and GPL-2.0-only AND LGPL-2.0-or-later AND MIT AND PSF-2.0 and Unlicense OR MIT and WTFPL and Zlib
+# The OR expressions above are all satisfied by licenses already required on their own
+License:        GPL-2.0-only AND LGPL-2.0-or-later AND MIT AND PSF-2.0 AND Apache-2.0 AND CC0-1.0 AND Unicode-3.0 AND Unicode-DFS-2016 AND Zlib
 URL:            https://fishshell.com
 %if %{undefined gitnum}
 Source0:        https://github.com/fish-shell/fish-shell/releases/download/%{version}/%{name}-%{version}.tar.xz
@@ -41,6 +50,9 @@ Source0:        https://github.com/fish-shell/fish-shell/archive/%{githash}/%{na
 Source10:       https://github.com/fish-shell/rust-pcre2/archive/%{rust_pcre2_fish_tag}/rust-pcre2-%{rust_pcre2_fish_tag}.tar.gz
 
 # Backports from upstream (0001~500)
+## https://github.com/fish-shell/fish-shell/commit/47a87198f27c0087f12b753477ba6a7c87447461
+## tmux completions break under non-UTF-8 locales (caught by check-completions once tmux is installed)
+Patch0001:      0001-completions-tmux-pass-u-flag-to-fix-parsing-when-locale.patch
 
 # Proposed upstream (501~1000)
 
@@ -48,6 +60,7 @@ Source10:       https://github.com/fish-shell/rust-pcre2/archive/%{rust_pcre2_fi
 Patch1001:      1001-cargo-Use-internal-copy-of-rust-pcre2-instead-of-fet.patch
 Patch1002:      1002-cmake-Use-rpm-profile-for-RelWithDebInfo.patch
 Patch1003:      1003-cargo-Drop-unneeded-dependency-on-unix_path.patch
+Patch1004:      1004-cargo-Use-packaged-fluent-and-drop-fluent-ftl-tools-.patch
 
 # Patches for bundled dependencies (10000+)
 ## For forked pcre2 crate that includes https://github.com/BurntSushi/rust-pcre2/pull/38
@@ -58,12 +71,11 @@ Patch10002:     10002-tests-Raise-the-default-timeout-for-pexpect-tests.patch
 
 BuildRequires:  cargo
 BuildRequires:  cargo-rpm-macros
-BuildRequires:  cmake >= 3.5
+BuildRequires:  cmake >= 3.15
 BuildRequires:  ninja-build
 BuildRequires:  gcc
 BuildRequires:  gettext
 BuildRequires:  git-core
-BuildRequires:  ncurses-devel
 BuildRequires:  pcre2-devel
 BuildRequires:  openpgpverify
 BuildRequires:  python3-devel
@@ -71,22 +83,31 @@ BuildRequires:  python3-pexpect
 BuildRequires:  procps-ng
 BuildRequires:  rust
 BuildRequires:  glibc-langpack-en
-%global __python %{__python3}
 BuildRequires:  /usr/bin/sphinx-build
+%if %{with tmux_tests}
+# Enables the interactive tests (tests/checks/tmux-*.fish), skipped otherwise
+BuildRequires:  tmux
+%endif
 
-# Needed to get terminfo
-Requires:       ncurses-term
+# fish_config and fish_update_completions run Python helpers, which are now
+# embedded in the binary instead of being installed as files
+Requires:       python3
 
 # tab completion wants man-db
 Recommends:     man-db
 Recommends:     man-pages
 Recommends:     groff-base
 
-# For the webconfig interface
-Provides:       bundled(js-alpine)
+# For the webconfig interface (share/tools/web_config/js/alpine.js, embedded in the binary)
+Provides:       bundled(js-alpine) = 3.11.1
 
 # For forked pcre2 crate that includes https://github.com/BurntSushi/rust-pcre2/pull/38
-Provides:       bundled(crate(pcre2)) = %{rust_pcre2_fish_tag}
+Provides:       bundled(crate(pcre2)) = 0.2.9
+Provides:       bundled(crate(pcre2-sys)) = 0.2.9
+
+# crates/widecharwidth, generated from https://github.com/ridiculousfish/widecharwidth
+# (no releases; generate.py from commit 55fd0df, Unicode 17.0.0)
+Provides:       bundled(widecharwidth) = 0^20250911git55fd0df
 
 %description
 fish is a fully-equipped command line shell (like bash or zsh) that is
@@ -103,17 +124,14 @@ nothing to learn or configure.
 # For forked pcre2 crate that includes https://github.com/BurntSushi/rust-pcre2/pull/38
 mkdir -p ./third-party-forks/rust-pcre2
 tar -C ./third-party-forks/rust-pcre2 --strip-components=1 -xf %{SOURCE10}
+# Make sure the system pcre2 is used, never the bundled PCRE2 C sources
+rm -r third-party-forks/rust-pcre2/pcre2-sys/upstream
 
 %autopatch -p1
 
 %if %{defined gitnum}
 echo "%{version}" > version
 %endif
-
-# Change the bundled scripts to invoke the python binary directly.
-for f in $(find share/tools -type f -name '*.py'); do
-    sed -i -e '1{s@^#!.*@#!%{__python3}@}' "$f"
-done
 
 # Do horrible things in our quest to have fish work properly
 mv .cargo/config.toml fishshell-cargo-config.toml
@@ -142,10 +160,6 @@ mkdir -p %{_vpath_builddir}
 
 %cmake_build
 
-# We still need to slightly manually adapt the pkgconfig file and remove
-# some /usr/local/ references (RHBZ#1869376)
-sed -i 's^/usr/local/^/usr/^g' %{_vpath_builddir}/*.pc
-
 # Get Rust licensing data
 %{cargo_license_summary}
 %{cargo_license} > LICENSE.dependencies
@@ -154,13 +168,12 @@ sed -i 's^/usr/local/^/usr/^g' %{_vpath_builddir}/*.pc
 %install
 %cmake_install
 
-# No more automagic Python bytecompilation phase 3
-# * https://fedoraproject.org/wiki/Changes/No_more_automagic_Python_bytecompilation_phase_3
-%py_byte_compile %{python3} %{buildroot}%{_datadir}/%{name}/tools/
-
 # Install docs from tarball root
 cp -a README.rst %{buildroot}%{_pkgdocdir}
 cp -a CONTRIBUTING.rst %{buildroot}%{_pkgdocdir}
+
+# Drop Sphinx build leftovers
+rm -rf %{buildroot}%{_pkgdocdir}/.buildinfo %{buildroot}%{_pkgdocdir}/_sources
 
 
 %check

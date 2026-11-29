@@ -6,7 +6,7 @@
 Name:           redhat-systemd-presets
 # Please only bump the version in the rawhide branch, all other branches
 # should leave the version alone.
-Version:        102
+Version:        103
 Release:        %autorelease
 Summary:        Red Hat family systemd presets
 URL:            https://src.fedoraproject.org/rpms/redhat-systemd-presets

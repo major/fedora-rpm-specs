@@ -7,7 +7,7 @@
 ExcludeArch: %{ix86}
 
 Name:           kwave
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 Summary:        Sound Editor for KDE
 Summary(de):    Sound-Editor für KDE
@@ -45,6 +45,7 @@ BuildRequires:  libvorbis-devel
 BuildRequires:  opus-devel
 BuildRequires:  poxml
 BuildRequires:  pulseaudio-libs-devel >= 0.9.16
+BuildRequires:  pkgconfig(taglib)
 # 'convert' needed for doc generation
 BuildRequires:  ImageMagick
 
@@ -97,7 +98,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.%{
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.desktop
 
 %files -f %{name}.lang
-%doc AUTHORS CHANGES TODO
+%doc AUTHORS CHANGES
 %license GNU-LICENSE LICENSES
 %{_kf6_bindir}/%{name}
 %{_kf6_datadir}/applications/org.kde.%{name}.desktop
@@ -112,6 +113,12 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 %{_kf6_docdir}/HTML/*/%{name}
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

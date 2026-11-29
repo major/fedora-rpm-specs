@@ -3,7 +3,7 @@
 ExcludeArch: %{ix86}
 
 Name:    kirigami-gallery
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 Summary: Gallery application built using Kirigami
 License: LGPL-2.1-or-later
@@ -30,6 +30,8 @@ BuildRequires: cmake(Qt6Widgets)
 BuildRequires: cmake(KF6Kirigami)
 BuildRequires: cmake(KF6KirigamiAddons)
 BuildRequires: cmake(KF6ItemModels)
+BuildRequires: cmake(KF6CoreAddons)
+BuildRequires: cmake(KF6I18n)
 
 Requires:   kf6-kirigami%{?_isa}
 Requires:   kf6-kirigami-addons%{?_isa}
@@ -70,6 +72,12 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.kde.kirigami2.gal
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

@@ -3,7 +3,7 @@
 ExcludeArch: %{ix86}
 
 Name:    eventviews
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 Summary: KDE PIM library for displaying events and calendars
 
@@ -36,7 +36,6 @@ BuildRequires:  cmake(KF6Contacts)
 BuildRequires:  cmake(KF6ConfigWidgets)
 
 BuildRequires:  cmake(KPim6Libkdepim)
-BuildRequires:  cmake(KPim6CalendarUtils)
 BuildRequires:  cmake(KF6CalendarCore)
 BuildRequires:  cmake(KPim6CalendarSupport)
 BuildRequires:  cmake(KPim6AkonadiCalendar)
@@ -52,7 +51,6 @@ Requires:       cmake(KPim6Akonadi)
 Requires:       cmake(KPim6AkonadiCalendar)
 Requires:       cmake(KF6CalendarCore)
 Requires:       cmake(KPim6CalendarSupport)
-Requires:       cmake(KPim6CalendarUtils)
 %description    devel
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
@@ -91,6 +89,12 @@ Developer Documentation files for %{name} for use with KDevelop or QtCreator.
 %files doc
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

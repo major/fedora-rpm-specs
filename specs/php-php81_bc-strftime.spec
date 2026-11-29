@@ -3,7 +3,7 @@
 
 Name: php-%{composer_vendor}-%{composer_project}
 
-Version: 0.7.8
+Version: 0.7.9
 Release: 1%{?dist}
 
 Summary: Backwards-compatible strftime() implementation
@@ -81,6 +81,9 @@ phpunit10 --bootstrap bootstrap.php
 
 
 %changelog
+* Sat Nov 28 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.7.9-1
+- Update to v0.7.9
+
 * Tue Nov 24 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.7.8-1
 - Update to v0.7.8
 

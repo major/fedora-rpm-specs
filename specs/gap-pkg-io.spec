@@ -2,7 +2,7 @@
 %global giturl      https://github.com/gap-packages/io
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        4.11.0
+Version:        4.11.1
 Release:        %autorelease
 Summary:        Unix I/O functionality for GAP
 
@@ -105,7 +105,7 @@ runtest exitcheck.g
 popd
 
 %files
-%doc CHANGES README.md TODO
+%doc CHANGES.md README.md TODO
 %license GPL LICENSE
 %dir %{gap_archdir}/pkg/%{gap_upname}/
 %{gap_archdir}/pkg/%{gap_upname}/*.g

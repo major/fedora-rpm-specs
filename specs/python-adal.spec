@@ -50,7 +50,7 @@ Summary:        %{summary}
 
 
 # Drop upper dateutil restriction to allow dateutil update
-%pyproject_patch_dependency dateutil:drop_upper
+%pyproject_patch_dependency python-dateutil:drop_upper
 
 
 %generate_buildrequires

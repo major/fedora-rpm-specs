@@ -28,7 +28,7 @@
 %if %{with preview}
 %global rocm_release 10.2
 %else
-%global rocm_release 10.1
+%global rocm_release 10.2
 %endif
 
 %global rocm_patch 0
@@ -97,11 +97,6 @@ License:        MIT AND BSD-3-Clause
 #  shared/CLI11.hpp
 URL:            https://github.com/ROCm/rocm-libraries
 Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{upstreamname}-%{version}.tar.gz
-
-%if %{without preview}
-# https://github.com/ROCm/rocm-libraries/pull/12713/changes/0e4902a9ea0c0d5ee3c90aa029f57a121a908568
-Patch1:         0001-fix-cast-unsigned-return-to-ptrdiff_t-in-get_random_.patch
-%endif
 
 # Only x86_64 works right now
 ExclusiveArch:  x86_64
@@ -245,6 +240,9 @@ export LD_LIBRARY_PATH=%{_vpath_builddir}/library:$LD_LIBRARY_PATH
 %endif
 
 %changelog
+* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
+- Update to 10.2
+
 * Sat Oct 10 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
 - Update to 10.1
 

@@ -1,5 +1,5 @@
 Name: merkuro
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 Summary: A calendar application using Akonadi to sync with external services (Nextcloud, GMail, ...)
 
@@ -44,6 +44,7 @@ BuildRequires:  cmake(KF6Notifications)
 BuildRequires:  cmake(KF6Crash)
 BuildRequires:  cmake(KF6Holidays)
 BuildRequires:  cmake(KF6SyntaxHighlighting)
+BuildRequires:  cmake(KF6Purpose)
 
 BuildRequires:  cmake(KF6KirigamiAddons)
 BuildRequires:  cmake(Gpgmepp)
@@ -52,7 +53,6 @@ BuildRequires:  cmake(KPim6Akonadi)
 BuildRequires:  cmake(KPim6AkonadiCalendar)
 BuildRequires:  cmake(KPim6AkonadiContactCore)
 BuildRequires:  cmake(KPim6AkonadiMime)
-BuildRequires:  cmake(KPim6CalendarUtils)
 BuildRequires:  cmake(KPim6IdentityManagementQuick)
 BuildRequires:  cmake(KPim6MailCommon)
 BuildRequires:  cmake(KPim6MailTransport)
@@ -146,11 +146,18 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.me
 %{_kf6_libdir}/libmerkuro_contact.so.{6,%{version}}
 %{_kf6_datadir}/knotifications6/merkuro.mail.notifyrc
 %{_kf6_metainfodir}/org.kde.merkuro.metainfo.xml
+%{_kf6_datadir}/config.kcfg/merkuro-*.kcfg
 
 %files plasma-applet
 %{_kf6_qtplugindir}/plasma/applets/org.kde.merkuro.contact.applet.so
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

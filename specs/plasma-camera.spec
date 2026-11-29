@@ -1,5 +1,5 @@
 Name:          plasma-camera
-Version:       26.08.3
+Version:       26.11.90
 Release:       1%{?dist}
 License:       BSD-3-Clause AND GPL-2.0-or-later AND CC0-1.0 AND GPL-3.0-or-later
 Summary:       Camera application for Plasma Mobile
@@ -8,10 +8,6 @@ URL:           https://apps.kde.org/plasma.camera/
 Source0:       https://download.kde.org/%{stable_kf6}/release-service/%{version}/src/%{name}-%{version}.tar.xz
 
 # Upstream
-
-# Fix for building with libcamera 0.8
-# https://invent.kde.org/plasma-mobile/plasma-camera/-/commit/7faa4d51fb38b6734111297adaf25232f471bdd8
-Patch0:        7faa4d51fb38b6734111297adaf25232f471bdd8.patch
 
 # libcamera does not currently build on these architectures
 ExcludeArch: s390x ppc64le
@@ -68,8 +64,15 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.appdata.xml
 %{_bindir}/plasma-camera
 %{_kf6_datadir}/applications/org.kde.plasma.camera.desktop
 %{_metainfodir}/org.kde.plasma.camera.appdata.xml
+%{_kf6_datadir}/config.kcfg/plasma-camera.kcfg
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

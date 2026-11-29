@@ -5,7 +5,7 @@
 %global crate html2text
 
 Name:           rust-html2text
-Version:        0.16.2
+Version:        0.17.1
 Release:        %autorelease
 Summary:        Render HTML as plain text
 
@@ -96,6 +96,18 @@ This package contains library source intended for building other packages which
 use the "html_trace_bt" feature of the "%{crate}" crate.
 
 %files       -n %{name}+html_trace_bt-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+xml-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+xml-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "xml" feature of the "%{crate}" crate.
+
+%files       -n %{name}+xml-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep

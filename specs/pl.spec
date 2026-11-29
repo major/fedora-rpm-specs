@@ -5,7 +5,7 @@
 %global swipl_arch %{_target_cpu}-linux
 
 Name:           pl
-Version:        10.0.2
+Version:        11.0.1
 Release:        %autorelease
 Summary:        ISO/Edinburgh-style Prolog interpreter
 
@@ -27,10 +27,12 @@ Patch2:         swipl-8.2.0-unbundle-libstemmer.patch
 # Expose inclpr plugin dependency on the math library to RPM
 Patch3:         swipl-9.2.7-inclpr-math.patch
 # Use zlib-ng directly rather than via the zlib compatibility interface
-Patch4:         swipl-10.0.1-zlib-ng.patch
-# Adapt to changes in OpenSSL 4.0
-# https://github.com/SWI-Prolog/packages-ssl/pull/174
-Patch5:         swipl-10.0.2-openssl4.patch
+Patch4:         swipl-11.0.1-zlib-ng.patch
+# Avoid a null pointer dereference
+Patch5:         swipl-11.0.1-null-ptr-deref.patch
+# The video tests that stream video over the network are doomed to fail on koji
+# builders, where no network is available.  Disable them.
+Patch6:         swipl-11.0.1-disable-video-tests.patch
 
 # See https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
@@ -67,11 +69,16 @@ BuildRequires:  pkgconfig(libarchive)
 BuildRequires:  libdb-devel
 # crypt
 BuildRequires:  libxcrypt-devel
+# graphviz
+BuildRequires:  pkgconfig(libgvc)
 # jpl
 %ifarch %{java_arches}
 BuildRequires:  java-25-devel
-BuildRequires:  mvn(junit:junit)
+BuildRequires:  mvn(org.apiguardian:apiguardian-api)
 BuildRequires:  mvn(org.hamcrest:hamcrest)
+BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-api)
+BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-engine)
+BuildRequires:  mvn(org.opentest4j:opentest4j)
 %endif
 # mqi / swiplserver
 BuildRequires:  python3-devel
@@ -85,6 +92,8 @@ BuildRequires:  pkgconfig(openssl)
 BuildRequires:  emacs-devel
 # term
 BuildRequires:  pkgconfig(libedit)
+# utf8proc
+BuildRequires:  pkgconfig(libutf8proc)
 # uuid
 BuildRequires:  pkgconfig(ossp-uuid)
 # win
@@ -92,7 +101,10 @@ BuildRequires:  cmake(Qt6)
 # XPCE
 BuildRequires:  cmake(SDL3)
 BuildRequires:  cmake(SDL3_image)
+BuildRequires:  cmake(SDL3_sound)
+BuildRequires:  ffmpeg-free-devel
 BuildRequires:  pkgconfig(cairo)
+BuildRequires:  pkgconfig(gio-2.0)
 BuildRequires:  pkgconfig(pango)
 BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  pkgconfig(libjpeg)
@@ -104,6 +116,10 @@ BuildRequires:  pkgconfig(yaml-0.1)
 # Doc building
 # Gated to Fedora as EL is currently missing tex(a4wide.sty)
 %if 0%{?fedora}
+BuildRequires:  font(dejavusans)
+BuildRequires:  font(notosanscjksc)
+BuildRequires:  font(notosansdevanagari)
+BuildRequires:  font(symbola)
 BuildRequires:  tex(a4.sty)
 BuildRequires:  tex(a4wide.sty)
 BuildRequires:  tex(color.sty)
@@ -119,6 +135,7 @@ BuildRequires:  texlive-courier
 BuildRequires:  texlive-helvetic
 BuildRequires:  texlive-latex
 BuildRequires:  texlive-latex-base-dev
+BuildRequires:  texlive-tex-gyre
 BuildRequires:  texlive-times
 %endif
 
@@ -233,10 +250,6 @@ Recommends:     swi-prolog-odbc%{?_isa} = %{version}-%{release}
 # packages/clib and packages/semweb both contain an MD5 implementation
 # See https://fedoraproject.org/wiki/Bundled_Libraries_Virtual_Provides
 Provides:       bundled(md5-deutsch)
-
-# An old version of ut8proc is bundled, not fully compatible with the 2.x
-# versions available in Fedora
-Provides:       bundled(utf8proc) = 1.1.6
 
 %description -n swi-prolog-core-packages
 %_desc
@@ -432,6 +445,7 @@ ln -s %{_texmf_main}/tex/texinfo/texinfo.tex packages/xpce/man/info
 
 # Avoid a clash on doc names
 cp -p customize/README.md README-customize.md
+cp -p packages/graphviz/README.md README-graphviz.md
 
 %generate_buildrequires
 %pyproject_buildrequires -d packages/mqi/python
@@ -580,7 +594,7 @@ cp -p packages/jpl/jpl.pl.install packages/jpl/jpl.pl
 %{_libdir}/swipl/library/theme/
 %{_libdir}/swipl/library/unicode/
 %{_libdir}/swipl/swipl.home
-%{_libdir}/libswipl.so.10{,.*}
+%{_libdir}/libswipl.so.11{,.*}
 %{_libdir}/libswipl.so
 %{_mandir}/man1/swipl*
 %{_datadir}/pkgconfig/swipl.pc
@@ -632,6 +646,8 @@ cp -p packages/jpl/jpl.pl.install packages/jpl/jpl.pl
 %{_libdir}/swipl/lib/%{swipl_arch}/turtle.so
 %{_libdir}/swipl/lib/%{swipl_arch}/uid.so
 %{_libdir}/swipl/lib/%{swipl_arch}/unicode4pl.so
+%{_libdir}/swipl/lib/%{swipl_arch}/unicode_security4pl.so
+%{_libdir}/swipl/lib/%{swipl_arch}/uniname4pl.so
 %{_libdir}/swipl/lib/%{swipl_arch}/unix.so
 %{_libdir}/swipl/lib/%{swipl_arch}/uri.so
 %{_libdir}/swipl/lib/%{swipl_arch}/uuid.so
@@ -685,7 +701,7 @@ cp -p packages/jpl/jpl.pl.install packages/jpl/jpl.pl
 %{_libdir}/swipl/library/ext/yaml/
 
 %files -n swi-prolog-win
-%doc packages/xpce/{CUSTOMISE,EXTENDING,README}.md
+%doc packages/xpce/{CUSTOMISE,EXTENDING,README}.md README-graphviz.md
 %{_bindir}/swipl-win
 %{_datadir}/applications/swipl.desktop
 %{_datadir}/applications/swipl-win.desktop
@@ -693,7 +709,9 @@ cp -p packages/jpl/jpl.pl.install packages/jpl/jpl.pl
 %{_datadir}/icons/hicolor/96x96/apps/swipl-cli.png
 %{_datadir}/mime/packages/prolog-mime.xml
 %{_libdir}/swipl/bin/%{swipl_arch}/swipl-win
+%{_libdir}/swipl/lib/%{swipl_arch}/graphviz4pl.so
 %{_libdir}/swipl/lib/%{swipl_arch}/pl2xpce.so
+%{_libdir}/swipl/library/ext/graphviz/
 %{_libdir}/swipl/swipl.rc
 %{_libdir}/swipl/swipl-win.rc
 %{_libdir}/swipl/xpce/

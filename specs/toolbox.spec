@@ -10,7 +10,7 @@
 
 
 Name:          toolbox
-Version:       0.3
+Version:       0.4
 
 %global goipath github.com/containers/%{name}
 
@@ -29,20 +29,20 @@ Version:       0.3
 %global toolbx_go 1.22
 
 %if 0%{?fedora}
-%global toolbx_go 1.24.7
+%global toolbx_go 1.26.11
 %endif
 
 %if 0%{?rhel}
 %if 0%{?rhel} == 9
-%global toolbx_go 1.22.5
+%global toolbx_go 1.27.4
 %elif 0%{?rhel} == 10
-%global toolbx_go 1.22.5
+%global toolbx_go 1.27.4
 %elif 0%{?rhel} > 10
 %global toolbx_go 1.24.4
 %endif
 %endif
 
-Release:       7%{?dist}
+Release:       1%{?dist}
 Summary:       Tool for interactive command line environments on Linux
 
 License:       Apache-2.0
@@ -94,9 +94,10 @@ system, without having to install software on the host. It is built on top of
 Podman and other standard container technologies from OCI.
 
 Toolbx environments have seamless access to the user's home directory, the
-Wayland and X11 sockets, networking (including Avahi), removable devices (like
-USB sticks), systemd journal, SSH agent, D-Bus, ulimits, /dev and the udev
-database, etc..
+Wayland and X11 sockets, networking (including Avahi and CA certificates),
+removable devices (like USB sticks), systemd journal, SSH agent, D-Bus,
+ulimits, /dev and the udev database, etc. The host file system can be accessed
+at /run/host.
 
 
 %package       tests
@@ -197,6 +198,9 @@ install -m0644 %{SOURCE1} %{buildroot}%{_sysconfdir}/containers/%{name}.conf
 
 
 %changelog
+* Sat Nov 28 2026 Debarshi Ray <rishi@fedoraproject.org> - 0.4-1
+- Update to 0.4
+
 * Wed Aug 05 2026 Debarshi Ray <rishi@fedoraproject.org> - 0.3-7
 - Rebuild against shadow-utils-subid ABI version 6.0.0
 

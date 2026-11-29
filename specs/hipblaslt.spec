@@ -25,7 +25,7 @@
 %if %{with preview}
 %global rocm_release 10.2
 %else
-%global rocm_release 10.1
+%global rocm_release 10.2
 %endif
 
 %global rocm_patch 0
@@ -151,23 +151,14 @@ Source2:        %{robinmap_giturl}/archive/v%{robinmap_version}/robin-map-%{robi
 Source3:        %{url}/releases/download/%{pkg_src}/stinkytofu.tar.gz#/stinkytofu-%{version}.tar.gz
 Source4:        %{url}/releases/download/%{pkg_src}/origami.tar.gz#/origami-%{version}.tar.gz
 Source5:        %{url}/releases/download/%{pkg_src}/mxdatagenerator.tar.gz#/mxdatagenerator-%{version}.tar.gz
-%if %{with preview}
-Patch1: 0001-hipblaslt-tensilelite-remove-yappi-dependency.patch
-Patch2: 0002-hipblaslt-find-origami-package.patch
-Patch3: 0003-hipblaslt-tensilelite-use-nanobind-tarball.patch
-Patch4: 0004-hipblaslt-cmake-compile-and-link-job-pools.patch
-%else
 # Remove yappi profiling dependency from tensilelite
-Patch1:         0001-hipblaslt-preview-tensilelit-remove-yappi-dependency.patch
+Patch1: 0001-hipblaslt-tensilelite-remove-yappi-dependency.patch
 # Use find_package for origami instead of subdirectory fallback
-Patch3:         0001-hipblaslt-preview-find-origami-package.patch
+Patch2: 0002-hipblaslt-find-origami-package.patch
 # Use local nanobind tarball URL instead of git fetch for rocisa
-Patch4:         0001-hipblaslt-preview-tensilelit-use-nanobind-tarball.patch
+Patch3: 0003-hipblaslt-tensilelite-use-nanobind-tarball.patch
 # Add separate compile and link job pools to CMakeLists.txt
-Patch5:         0001-hipblaslt-preview-cmake-jobpools.patch
-# Simplify stinkytofu CMake integration with find_package
-Patch6:         0001-hipblaslt-preview-stinktofu.patch
-%endif
+Patch4: 0004-hipblaslt-cmake-compile-and-link-job-pools.patch
 
 BuildRequires:  amdsmi-devel
 BuildRequires:  chrpath
@@ -279,9 +270,7 @@ algorithmic implementations and heuristics.
 Summary:        Libraries and headers for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
-%if %{with preview}
 Requires:       rocm-origami%{pkg_suffix}-devel
-%endif
 Provides:       hipblaslt%{pkg_suffix}-devel = %{version}-%{release}
 
 %description devel
@@ -332,15 +321,10 @@ cp -ar robin-map-*/* ext/robin_map/
 cd ..
 tar czf nanobind.tar.gz nanobind
 cd ../..
-%if %{with preview}
 %patch 1 -p1
 %patch 2 -p1
 %patch 3 -p1
 %patch 4 -p1
-%else
-%patch 1 -p1
-%patch 4 -p1
-%endif
 
 cd projects/hipblaslt
 
@@ -449,9 +433,7 @@ chrpath -r %{pkg_prefix}/%{pkg_libdir} %{buildroot}%{pkg_prefix}/%{pkg_libdir}/l
 %license projects/hipblaslt/LICENSE.md
 %{pkg_prefix}/%{pkg_libdir}/libhipblaslt.so.1{,.*}
 %{pkg_prefix}/%{pkg_libdir}/hipblaslt/
-%if %{with preview}
 %{pkg_prefix}/%{pkg_libdir}/libtensile*.so.1{,.*}
-%endif
 
 %files devel
 %{pkg_prefix}/include/hipblaslt/
@@ -459,13 +441,10 @@ chrpath -r %{pkg_prefix}/%{pkg_libdir} %{buildroot}%{pkg_prefix}/%{pkg_libdir}/l
 %{pkg_prefix}/include/hipblaslt-version.h
 %{pkg_prefix}/%{pkg_libdir}/cmake/hipblaslt/
 %{pkg_prefix}/%{pkg_libdir}/libhipblaslt.so
-%if %{with preview}
 %{pkg_prefix}/include/Tensile
 %{pkg_prefix}/include/rocisa
 %{pkg_prefix}/include/tensilelitehost
 %{pkg_prefix}/%{pkg_libdir}/libtensile*.so
-%endif
-
 
 %if %{with test}
 %files test
@@ -475,6 +454,9 @@ chrpath -r %{pkg_prefix}/%{pkg_libdir} %{buildroot}%{pkg_prefix}/%{pkg_libdir}/l
 %endif
 
 %changelog
+* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
+- Update to 10.2
+
 * Sun Oct 11 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
 - Update to 10.1
 

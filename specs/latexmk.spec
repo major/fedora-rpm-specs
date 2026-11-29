@@ -1,5 +1,5 @@
 Name:           latexmk
-Version:        4.89
+Version:        4.90
 Release:        %autorelease
 Summary:        A make-like utility for LaTeX files
 

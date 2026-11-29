@@ -1,5 +1,5 @@
 Name:           python-citeproc-py
-Version:        0.9.3
+Version:        0.12.3
 Release:        %autorelease
 Summary:        Citations and bibliography formatter
 
@@ -10,8 +10,8 @@ Summary:        Citations and bibliography formatter
 %global forgeurl1 https://github.com/citation-style-language/schema
 %global forgeurl2 https://github.com/citation-style-language/locales
 %global tag0 v%{version}
-%global tag1 e295d63
-%global tag2 bd8d2db
+%global tag1 e3ce254
+%global tag2 3c8a3b3
 %forgemeta -a
 
 # citeproc-py is licensed BSD-3-Clause
@@ -41,6 +41,7 @@ should not expect to see any major API changes soon.}
 Summary:        %{summary}
 BuildRequires:  python3-devel
 BuildRequires:  %{py3_dist pytest}
+BuildRequires:  %{py3_dist jsonschema}
 
 %description -n python3-citeproc-py %{_descr}
 
@@ -70,7 +71,8 @@ sed -i -e '1s|^.*$|#!%{__python3}|' %{buildroot}%{_bindir}/csl_unsorted
 
 %check
 # requires packaging citeproc-py-styles, which bundles styles
-%pytest -r fEs -k "not test_ordinals_with_embedded_locale"
+# test_basic_citation_schema_validates requires net access
+%pytest -r fEs -k "not test_ordinals_with_embedded_locale and not test_basic_citation_schema_validates"
 
 
 %files -n python3-citeproc-py -f %{pyproject_files}

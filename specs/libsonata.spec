@@ -1,7 +1,7 @@
 %bcond tests 1
 
 Name:           libsonata
-Version:        0.2.2
+Version:        0.2.4
 # The SONAME version is constructed from the version number (MAJOR.MINOR), but
 # we repeat it here to avoid undected SONAME version bumps.
 %global so_version 0.2

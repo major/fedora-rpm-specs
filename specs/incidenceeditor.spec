@@ -3,7 +3,7 @@
 ExcludeArch: %{ix86}
 
 Name:    incidenceeditor
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 Summary: KDE PIM library for creating and editing calendar incidences
 
@@ -36,11 +36,9 @@ BuildRequires:  cmake(KPim6LdapWidgets)
 BuildRequires:  cmake(KPim6CalendarSupport)
 BuildRequires:  cmake(KPim6EventViews)
 BuildRequires:  cmake(KPim6Libkdepim)
-BuildRequires:  cmake(KPim6CalendarUtils)
 BuildRequires:  cmake(KPim6AkonadiCalendar)
 BuildRequires:  cmake(KPim6AkonadiMime)
 BuildRequires:  cmake(KPim6CalendarSupport)
-BuildRequires:  cmake(KPim6CalendarUtils)
 BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KPim6PimCommonAkonadi)
 BuildRequires:  cmake(KPim6TextEdit)
@@ -58,7 +56,6 @@ Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       cmake(KF6CalendarCore)
 Requires:       cmake(KPim6CalendarSupport)
-Requires:       cmake(KPim6CalendarUtils)
 Requires:       cmake(KPim6EventViews)
 Requires:       cmake(KF6Mime)
 %description    devel
@@ -96,6 +93,12 @@ Developer Documentation files for %{name} for use with KDevelop or QtCreator.
 %files doc
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

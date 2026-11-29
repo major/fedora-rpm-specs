@@ -2,7 +2,7 @@
 
 Name:           python-phyghtmap
 Version:        2.23
-Release:        24%{?dist}
+Release:        25%{?dist}
 Summary:        Generate OSM contour lines from NASA SRTM data
 License:        GPL-2.0-or-later
 URL:            http://katze.tfiu.de/projects/phyghtmap/
@@ -17,6 +17,8 @@ Patch2:         0003-Array_all_array_equal.patch
 Patch3:         0004-New_gdal_swapped_coords.patch
 # Fix lat/long swapped in PDB files
 Patch4:         0005-Lat_lon_swapped.patch
+# Fix spurious lines due to countourpy returning tuples
+Patch5:         0006-Spurious_lines_countour_py.patch
 BuildArch:      noarch
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch: %{ix86}
@@ -76,6 +78,9 @@ install -Dpm 644 docs/%{modname}.1 %{buildroot}%{_mandir}/man1/%{modname}.1
 %{_mandir}/man1/%{modname}.1*
 
 %changelog
+* Sat Nov 28 2026 Federico Pellegrin <fede@evolware.org> - 2.23-25
+- Try to further fix package: spurious lines on results (rhbz#2469045)
+
 * Fri Nov 27 2026 Federico Pellegrin <fede@evolware.org> - 2.23-24
 - Try to further fix package: swapped coordinates in PDB (rhbz#2469045)
 

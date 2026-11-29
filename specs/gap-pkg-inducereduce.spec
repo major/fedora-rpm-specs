@@ -3,7 +3,7 @@
 %global giturl      https://github.com/gap-packages/InduceReduce
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        1.4
+Version:        1.5
 Release:        %autorelease
 Summary:        Compute the character table of a finite group
 

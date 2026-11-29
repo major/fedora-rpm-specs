@@ -9,7 +9,7 @@ ExcludeArch: %{ix86}
 
 Name:    kwalletmanager5
 Summary: Manage KDE passwords
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
@@ -21,7 +21,7 @@ Source:  https://download.kde.org/%{stable_kf6}/release-service/%{version}/src/%
 
 ## upstreamable patches
 # better/sane defaults (no autoclose mostly)
-Patch1: kwalletmanager-15.12.1-defaults.patch
+# Patch1: kwalletmanager-15.12.1-defaults.patch
 
 BuildRequires: desktop-file-utils
 BuildRequires: extra-cmake-modules
@@ -50,6 +50,8 @@ BuildRequires: cmake(KF6WindowSystem)
 BuildRequires: cmake(KF6XmlGui)
 BuildRequires: cmake(KF6Crash)
 BuildRequires: cmake(KF6StatusNotifierItem)
+# Required for the kwallet.kcfg file
+BuildRequires: kf6-kwallet
 
 %if 0%{?kwalletmanager}
 Obsoletes: kwalletmanager < 15.04.3-100
@@ -63,12 +65,9 @@ KDE Wallet Manager is a tool to manage the passwords on your KDE system.
 %prep
 %autosetup -n %{base_name}-%{version} -p1
 
-
 %build
 %cmake_kf6 %{?flatpak:-DENABLE_KAUTH=OFF}
-
 %cmake_build
-
 
 %install
 %cmake_install
@@ -79,6 +78,7 @@ KDE Wallet Manager is a tool to manage the passwords on your KDE system.
 %check
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.kwalletmanager.desktop
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/kwalletmanager5-kwalletd.desktop
+desktop-file-validate %{buildroot}%{_kf6_datadir}//applications/kcm_kwallet.desktop
 appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.kwalletmanager5.appdata.xml
 
 
@@ -97,11 +97,18 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.kw
 %{_datadir}/dbus-1/system.d/org.kde.kcontrol.kcmkwallet5.conf
 %{_datadir}/polkit-1/actions/org.kde.kcontrol.kcmkwallet5.policy
 %{_kf6_libexecdir}/kauth/kcm_kwallet_helper5
-%{_kf6_qtplugindir}/plasma/kcms/systemsettings_qwidgets/kcm_kwallet5.so
+%{_kf6_qtplugindir}/plasma/kcms/systemsettings/kcm_kwallet.so
+%{_kf6_datadir}/applications/kcm_kwallet.desktop
 %endif
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

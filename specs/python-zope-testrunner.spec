@@ -5,7 +5,7 @@
 %global _docdir_fmt python3-zope-testrunner
 
 Name:           python-zope-testrunner
-Version:        8.3
+Version:        8.4
 Release:        %autorelease
 Summary:        Zope testrunner script
 

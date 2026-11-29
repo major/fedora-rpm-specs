@@ -5,7 +5,7 @@
 ExcludeArch: %{ix86}
 
 Name:           kalk
-Version:        26.08.3
+Version:        26.11.90
 Release:        1%{?dist}
 License:        BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-or-later AND GPL-3.0-or-later
 Summary:        %{name} is a convergent calculator for Plasma.
@@ -25,6 +25,7 @@ BuildRequires: cmake(KF6I18n) >= %{kf6_min_version}
 BuildRequires: cmake(KF6CoreAddons) >= %{kf6_min_version}
 BuildRequires: cmake(KF6UnitConversion) >= %{kf6_min_version}
 BuildRequires: cmake(KF6Kirigami) >= %{kf6_min_version}
+BuildRequires: cmake(KF6KirigamiAddons)
 
 BuildRequires: cmake(Qt6Core)
 BuildRequires: cmake(Qt6Quick)
@@ -72,6 +73,12 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.%{
 %license LICENSES/*
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

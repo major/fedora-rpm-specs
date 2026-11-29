@@ -1,6 +1,6 @@
 Name:    kcalutils
 Version: 26.08.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: The KCalendarUtils Library
 
 License: BSD-3-Clause AND CC0-1.0 AND LGPL-2.0-or-later AND LGPL-2.1-or-later
@@ -73,6 +73,9 @@ find ./po -type f -name libkcalutils5.po -execdir mv {} libkcalutils6.po \;
 
 
 %changelog
+* Sun Nov 29 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-2
+- Rebuild with gear 26.11.90
+
 * Mon Nov 09 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

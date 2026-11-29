@@ -1,6 +1,6 @@
 Name:    akregator
 Summary: Feed Reader
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-or-later AND LGPL-2.0-or-later
@@ -21,6 +21,8 @@ BuildRequires: cmake(Qt6Test)
 BuildRequires: cmake(Qt6WebEngineWidgets)
 BuildRequires: cmake(Qt6Widgets)
 BuildRequires: cmake(QGpgmeQt6)
+BuildRequires: cmake(Qt6TextToSpeech)
+BuildRequires: cmake(Qt6Keychain)
 
 # kf6
 BuildRequires: extra-cmake-modules
@@ -96,6 +98,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.%{
 %{_kf6_datadir}/qlogging-categories6/*%{name}.*
 %{_kf6_metainfodir}/org.kde.akregator.appdata.xml
 %{_kf6_datadir}/knotifications6/akregator.notifyrc
+%{_kf6_qtplugindir}/pim6/akregator/accountplugins/akregator_miniflux_plugin.so
 
 %files libs
 %{_kf6_libdir}/libakregatorinterfaces.so.*
@@ -107,6 +110,12 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.%{
 
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

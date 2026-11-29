@@ -3,7 +3,7 @@
 ExcludeArch: %{ix86}
 
 Name: neochat
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 
 License: GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND GPL-3.0-or-later AND BSD-3-Clause
@@ -50,6 +50,7 @@ BuildRequires: cmake(KF6Purpose)
 BuildRequires: cmake(KF6Crash)
 BuildRequires: cmake(KF6SyntaxHighlighting)
 BuildRequires: cmake(KUnifiedPush)
+BuildRequires: cmake(KF6KirigamiAppComponents)
 
 BuildRequires: pkgconfig(icu-uc)
 BuildRequires: pkgconfig(libcmark)
@@ -128,6 +129,12 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_kf6_datadir}/config.kcfg/neochatconfig.kcfg
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

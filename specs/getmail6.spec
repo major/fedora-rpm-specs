@@ -1,10 +1,11 @@
 Name:           getmail6
-Version:        6.20.2
+Version:        6.21.3
 Release:        %autorelease
 Summary:        A mail retrieval, sorting, and delivering system
 License:        GPL-2.0-only and Apache-2.0
 URL:            https://www.getmail6.org/
 Source:         %{pypi_source getmail6}
+Patch:          9695b2122adb292c7d79dc5378b8ce663fd1adcd.patch
 
 BuildArch:      noarch
 BuildRequires:  python3-devel

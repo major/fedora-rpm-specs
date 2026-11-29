@@ -5,7 +5,7 @@
 %global _lto_cflags %{nil}
 
 Name:    libkgapi
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 Summary: Library to access to Google services
 
@@ -73,7 +73,6 @@ Developer Documentation files for %{name} for use with KDevelop or QtCreator.
 %license LICENSES/*
 %{_kf6_datadir}/qlogging-categories6/*%{name}.*
 %{_libdir}/sasl2/libkdexoauth2.so*
-%{_kf6_libdir}/libKPim6GAPI*.so.6
 %{_kf6_libdir}/libKPim6GAPI*.so.6.*
 
 %files devel
@@ -87,6 +86,12 @@ Developer Documentation files for %{name} for use with KDevelop or QtCreator.
 %{_qt6_docdir}/*.qch
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

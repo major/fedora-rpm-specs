@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 
 Name:    kdenetwork-filesharing
 Summary: Network filesharing
-Version: 26.08.3
+Version: 26.11.90
 Release: 1%{?dist}
 
 # KDE e.V. may determine that future GPL versions are accepted
@@ -75,6 +75,12 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.kd
 %{_kf6_libexecdir}/kauth/sambausershareplugin_authhelper
 
 %changelog
+* Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
+- 26.11.90
+
+* Sun Nov 15 2026 Steve Cossette <farchord@gmail.com> - 26.11.80-1
+- 26.11.80
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 26.08.3-1
 - 26.08.3
 

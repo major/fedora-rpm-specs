@@ -1,6 +1,6 @@
 Name:			ppl
 Version:		1.2
-Release:		40%{?dist}
+Release:		41%{?dist}
 Summary:		The Parma Polyhedra Library: a library of numerical abstractions
 License:		GPL-3.0-or-later
 URL:			http://www.bugseng.com/ppl
@@ -298,6 +298,9 @@ mv \
 %endif
 
 %changelog
+* Sat Nov 28 2026 Jerry James  <loganjerry@gmail.com> - 1.2-41
+- Rebuild for pl 11.0.1
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.2-40
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

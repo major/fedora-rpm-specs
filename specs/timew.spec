@@ -1,5 +1,5 @@
 Name:       timew
-Version:    1.9.1
+Version:    1.10.0
 Release:    %autorelease
 Summary:    Timewarrior tracks and reports time
 # SPDX
@@ -42,6 +42,9 @@ done
 
 # Install themes in _datadir instead of _docdir
 sed -i 's|DESTINATION.*|DESTINATION ${SHARE_INSTALL_PREFIX}/timew/themes/)|' doc/themes/CMakeLists.txt
+
+# Stop installation of libshared headers and static library
+sed -i '/^install/ d' src/libshared/src/CMakeLists.txt
 
 %build
 %cmake -DTIMEW_BINDIR=%{_bindir} -DTIMEW_DOCDIR=%{_pkgdocdir} -DTIMEW_MAN1DIR=%{_mandir}/man1/ -DTIMEW_MAN7DIR=%{_mandir}/man7/
