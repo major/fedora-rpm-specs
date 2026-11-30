@@ -1,11 +1,11 @@
 Name:           borgmatic
-Version:        2.2.0
+Version:        2.2.1
 Release:        %autorelease
 Summary:        Simple Python wrapper script for borgbackup
 
 License:        GPL-3.0-or-later
 URL:            https://torsion.org/borgmatic
-Source0:        https://projects.torsion.org/borgmatic-collective/borgmatic/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source0:        https://projects.torsion.org/borgmatic-collective/borgmatic/releases/download/%{version}/borgmatic-%{version}.tar.gz
 
 BuildArch:      noarch
 
@@ -32,7 +32,7 @@ according to a retention policy, and validates backups for consistency.
 %pyproject_buildrequires
 
 %prep
-%autosetup -n %{name} -p1
+%autosetup -p1
 
 
 %build

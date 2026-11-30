@@ -6,8 +6,8 @@ URL:            https://github.com/pycontribs/enrich
 Source:         https://github.com/pycontribs/enrich/archive/refs/tags/v%{version}.tar.gz
 License:        MIT
 BuildArch:      noarch
-# Fix pyproject.toml and pytest setup
-Patch:          python-enrich-1.3.0-pytest.patch
+Patch0:         0001-Move-reqs-into-pyproject.toml-clean-up-and-simplify-.patch
+Patch1:         0002-Follow-PEP639.patch
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
 BuildRequires:  python3-pytest-mock
@@ -23,7 +23,11 @@ Summary: %summary
 %description -n python3-enrich %{_description}
 
 %prep
-%autosetup -p1 -n enrich-%{version}
+%autosetup -N -n enrich-%{version}
+%autopatch -p1 0
+%if 0%{?fedora}
+%autopatch -p1 1
+%endif
 
 %generate_buildrequires
 export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}

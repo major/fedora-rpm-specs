@@ -1,11 +1,13 @@
+%global _smp_ncpus_max 4
+
 Name:     gsequencer
-Version:  8.4.2
-Release:  2%{?dist}
+Version:  9.4.12
+Release:  0%{?dist}
 Summary:  Audio processing engine
 # Automatically converted from old format: GPLv3+ and AGPLv3+ and GFDL - review is highly recommended.
 License:  GPL-3.0-or-later AND AGPL-3.0-or-later AND LicenseRef-Callaway-GFDL
 URL:      http://nongnu.org/gsequencer
-Source:   http://download.savannah.gnu.org/releases/gsequencer/8.4.x/%{name}-%{version}.tar.gz
+Source:   http://download-mirror.savannah.gnu.org/releases/gsequencer/9.4.x/%{name}-%{version}.tar.gz
 ExcludeArch:        i686
 BuildRequires:      make
 BuildRequires:      libtool
@@ -154,6 +156,9 @@ Advanced Gtk+ Sequencer library development documentation.
 %{_datadir}/doc/libags-audio-doc/
 
 %changelog
+* Sun Nov 29 2026 Joël Krähemann <jkraehemann@gmail.com> 9.4.12-0
+- updated Source to point to new major version directory
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 8.4.2-2
 - Rebuilt for libxml-2.5.4
 

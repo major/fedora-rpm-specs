@@ -7,7 +7,7 @@
 Summary:        Open Source IRC server
 Name:           unrealircd
 Version:        6.1.10
-Release:        5%{?dist}
+Release:        6%{?dist}
 # UnrealIRCd declares itself as GPL-2.0-or-later as it's the common denominator for
 # a GPL-1.0-or-later and GPL-2.0-or-later mixture, breakdown of other source codes:
 # BSD-3-Clause: include/mempool.h and src/mempool.c
@@ -28,6 +28,8 @@ Patch0:         unrealircd-6.0.6-crypto-policy.patch
 Patch1:         unrealircd-6.1.8-geoip.patch
 # Same options like in unrealircd(ctl) shell script
 Patch2:         unrealircd-6.0.3-unrealircdctl.patch
+# Backport of https://github.com/unrealircd/unrealircd/commit/05b5f5fdc8bbb726298f38c22e262e3c833d4986
+Patch3:         unrealircd-6.1.10-cve-2026-114713.patch
 BuildRequires:  gnupg2
 BuildRequires:  gcc
 BuildRequires:  make
@@ -82,6 +84,7 @@ touch -c -r doc/conf/examples/example.conf{.crypto-policy,}
 %patch -P1 -p1 -b .geoip
 touch -c -r doc/conf/modules.default.conf{.geoip,}
 %patch -P2 -p1 -b .unrealircdctl
+%patch -P3 -p1 -b .cve-2026-114713
 
 # Ensure the bundled PCRE2 tarball matches the version in this spec file
 ! tar tfz extras/pcre2.tar.gz | grep -E -m 1 -v '^pcre2-%{pcre2}/'
@@ -231,6 +234,9 @@ fi
 %endif
 
 %changelog
+* Sun Nov 29 2026 Robert Scheck <robert@fedoraproject.org> 6.1.10-6
+- Backport upstream patch for CVE-2026-114713 (#2568818)
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 6.1.10-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

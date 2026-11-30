@@ -4,7 +4,7 @@
 # https://github.com/d2lang/d2
 %global goipath         github.com/d2lang/d2
 %global forgeurl        https://github.com/d2lang/d2
-Version:                0.8.2
+Version:                0.9.0
 
 %global tag             refs/tags/v%{version}
 %global extractdir      %{name}-%{version}
@@ -29,9 +29,6 @@ Source1:        %{archivename}-vendor.tar.bz2
 Source2:        go-vendor-tools.toml
 
 BuildRequires:  go-vendor-tools
-%if %{with check}
-BuildRequires:  git-core
-%endif
 
 %description %{common_description}
 
@@ -56,7 +53,9 @@ install -Dpm0644 -t %{buildroot}%{_mandir}/man1 ci/release/template/man/d2.1
 %go_vendor_license_check -c %{S:2}
 %if %{with check}
 # Disable e2e tests as they require Internet access
-%gocheck -t e2etests-cli
+# Skip TestRasterPackageHasNoIOCapabilities: it shells out to `go list -mod=readonly`,
+# which is incompatible with the vendored build mode.
+%gocheck -t e2etests-cli -s TestRasterPackageHasNoIOCapabilities
 %endif
 
 %files -f %{go_vendor_license_filelist}

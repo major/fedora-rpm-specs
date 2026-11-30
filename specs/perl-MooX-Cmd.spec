@@ -1,10 +1,10 @@
 Name:           perl-MooX-Cmd
-Version:        1.000
-Release:        2%{?dist}
+Version:        1.001
+Release:        1%{?dist}
 Summary:        Giving an easy Moo style way to make command organized CLI apps
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/MooX-Cmd
-Source0:        https://cpan.metacpan.org/authors/id/R/RE/REHSACK/MooX-Cmd-%{version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/G/GE/GETTY/MooX-Cmd-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
 BuildRequires:  perl-generators
@@ -82,11 +82,14 @@ instantiated.
 %{make_build} test
 
 %files
-%doc Changes LICENSE README.md
-%{perl_vendorlib}/*
-%{_mandir}/man3/*
+%doc Changes LICENSE README
+%{perl_vendorlib}/MooX*
+%{_mandir}/man3/MooX*
 
 %changelog
+* Sun Nov 29 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 1.001-1
+- Update to 1.001
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.000-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

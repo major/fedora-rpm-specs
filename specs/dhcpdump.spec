@@ -1,6 +1,6 @@
 Name:           dhcpdump
-Version:        2.00
-Release:        2%{?dist}
+Version:        2.01
+Release:        1%{?dist}
 Summary:        Parse DHCP packets
 
 License:        BSD-2-Clause
@@ -43,6 +43,9 @@ install -D -p -m 644 -t %{buildroot}%{_mandir}/man8/ %{name}.8
 
 
 %changelog
+* Sun Nov 29 2026 Boian Bonev <bbonev@ipacct.com> - 2.01-1
+- New upstream release 2.01
+
 * Thu Oct 22 2026 Jakub Jelen <jjelen@redhat.com> - 2.00-2
 - Verify upstream source signatures with openpgpverify
 

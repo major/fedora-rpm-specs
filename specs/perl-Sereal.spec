@@ -6,7 +6,7 @@
 %endif
 
 Name:           perl-Sereal
-Version:        7.008
+Version:        7.009
 Release:        1%{?dist}
 Summary:        Fast, compact, powerful binary (de-)serialization
 # Makefile.PL defines LICENSE
@@ -102,6 +102,14 @@ make test
 %{_mandir}/man3/Sereal.3*
 
 %changelog
+* Sun Nov 29 2026 Paul Howarth <paul@city-fan.org> - 7.009-1
+- Update to 7.009 (rhbz#2585716)
+  - Fix Encoder builds on threaded Perl 5.14 and 5.16
+  - Fix Decoder test portability on older and extended-precision Perls; fix
+    bundled Zstd builds on Windows without Unix rm
+  - Broaden portability CI and require regeneration, CPAN Testers review and
+    successful CI for the release commit before publication
+
 * Fri Nov 27 2026 Paul Howarth <paul@city-fan.org> - 7.008-1
 - Update to 7.008 (rhbz#2585583)
   - Improve Encoder and Decoder performance with faster scalar and varint

@@ -3,7 +3,7 @@
 
 # https://github.com/bazelbuild/bazelisk
 %global goipath         github.com/bazelbuild/bazelisk
-Version:                1.30.0
+Version:                1.31.0
 
 # Upstream only supports these architectures
 # 2026/06/26 21:18:25 unsupported machine architecture "ppc64le", must be arm64 or x86_64

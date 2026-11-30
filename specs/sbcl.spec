@@ -30,7 +30,7 @@
 
 Name:	 sbcl
 Summary: Steel Bank Common Lisp
-Version: 2.6.10
+Version: 2.6.11
 Release: %autorelease
 
 # See COPYING for a license breakdown
@@ -117,7 +117,7 @@ export SBCL_HOME=%{_prefix}/lib/sbcl
   --fancy \
   --prefix=%{_prefix} \
   --with-sb-core-compression \
-  %{?sbcl_linkable_runtime:--with-sb-linkable-runtime} \
+  %{?sbcl_linkable_runtime:--with%%-sb-linkable-runtime} \
   %{?sbcl_bootstrap_dir:--xc-host='clisp -on-error exit'}
 
 # docs

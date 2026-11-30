@@ -1,5 +1,5 @@
 Name:           python-pytest-env
-Version:        1.8.5
+Version:        1.8.8
 Release:        %autorelease
 Summary:        Set environment variables for pytest sessions
 
@@ -7,6 +7,10 @@ Summary:        Set environment variables for pytest sessions
 License:        MIT
 URL:            https://github.com/pytest-dev/pytest-env
 Source:         %{url}/archive/%{version}/pytest-env-%{version}.tar.gz
+
+# 🧪 test: restore inherited PYTHONPATH in native env-files test
+# https://github.com/pytest-dev/pytest-env/pull/365
+Patch:          %{url}/pull/365.patch
 
 BuildSystem:    pyproject
 BuildOption(install): --assert-license pytest_env
@@ -31,10 +35,6 @@ Summary:        %{summary}
 
 
 %prep -a
-# Loosen some unnecessarily aggressive version bounds
-%if %{defined fc45}
-%pyproject_patch_dependency hatchling:set_lower:1.31.0
-%endif
 # https://bugzilla.redhat.com/show_bug.cgi?id=2544657
 %pyproject_patch_dependency python-dotenv:set_lower:1.2.2
 
@@ -50,6 +50,8 @@ export SETUPTOOLS_SCM_PRETEND_VERSION='%{version}'
 %check -a
 %pyproject_verify_license
 %pytest --verbose
+# https://github.com/pytest-dev/pytest-env/pull/365#issuecomment-7253227326
+find '%{buildroot}%{python3_sitelib}' -name '*.*-pytest-*.pyc' -print -delete
 
 
 %files -n python3-pytest-env -f %{pyproject_files}

@@ -1,5 +1,5 @@
 Name:           ffcall
-Version:        2.5
+Version:        2.6
 Release:        %autorelease
 Summary:        Libraries for foreign function call interfaces
 

@@ -3,7 +3,7 @@
 Summary: The InterNetNews system, an Usenet news server
 Name: inn
 Version: 2.7.4
-Release: 5%{?dist}
+Release: 6%{?dist}
 # most files are under ISC, except:
 # contrib/analyze-traffic.in: public-domain
 # contrib/mm_ckpasswd: GPL-2.0-or-later
@@ -29,8 +29,8 @@ URL: https://www.eyrie.org/~eagle/software/inn/
 Source0: https://downloads.isc.org/isc/inn/inn-%{version}.tar.gz
 Source1: https://downloads.isc.org/isc/inn/inn-%{version}.tar.gz.asc
 Source2: inn-default-distributions
-# gpg2 --recv-key 0xD73934B49674CF5CCD9AC2787D80315C5736DE75
-# gpg2 --export --export-options export-minimal 0xD73934B49674CF5CCD9AC2787D80315C5736DE75
+# Refreshed from keyservers (same keys, newer signatures):
+#   sq --home=none network keyserver search E784364E8DDE7BB370FBD9EAD15D313882004173 --output 0xD73934B49674CF5CCD9AC2787D80315C5736DE75.gpg --overwrite
 Source3: 0xD73934B49674CF5CCD9AC2787D80315C5736DE75.gpg
 Source10: http://www.eyrie.org/~eagle/faqs/inn.html#/inn-faq-%{version}.html
 Source20: innd.service
@@ -72,7 +72,7 @@ BuildRequires: sqlite-devel
 BuildRequires: systemd-rpm-macros
 BuildRequires: wget
 BuildRequires: zlib-devel
-BuildRequires: %{_bindir}/gpgv2
+BuildRequires: openpgpverify
 BuildRequires: make
 %if 0%{?fedora} || 0%{?rhel} >= 8
 Recommends: perl(GD)
@@ -134,7 +134,7 @@ Summary: Libraries provided by INN
 This package contains dynamic libraries provided by INN project
 
 %prep
-gpgv2 --keyring %{S:3} %{S:1} %{S:0}
+%{openpgpverify} --keyring='%{S:3}' --signature='%{S:1}' --data='%{S:0}'
 %autosetup -p1
 
 # Create a sysusers.d config file
@@ -578,6 +578,9 @@ fi
 %{_sysusersdir}/inn.conf
 
 %changelog
+* Thu Nov 05 2026 Jakub Jelen <jjelen@redhat.com> - 2.7.4-6
+- Verify upstream source signatures with openpgpverify
+
 * Fri Jul 24 2026 Python Maint <python-maint@redhat.com> - 2.7.4-5
 - Rebuilt for Python 3.15.0b4 ABI change
 

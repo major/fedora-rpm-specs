@@ -54,7 +54,7 @@
 
 Name:           rocm-validation-suite%{pkg_suffix}
 Version:        %{rocm_version}
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        ROCm Validation Suite (rvs)
 
 Url:            https://github.com/ROCm/ROCmValidationSuite
@@ -170,6 +170,11 @@ sed -i -e 's@-lrocm_smi64 @-L%{pkg_prefix}/%{pkg_libdir} -lhipblaslt @' rvslib/C
 sed -i -e 's@${YAML_CPP_INCLUDE_DIR}@${YAML_CPP_INCLUDE_DIR} "%{pkg_llvm_prefix}/include" @' rvs/CMakeLists.txt
 sed -i -e 's@${YAML_CPP_INCLUDE_DIR}@${YAML_CPP_INCLUDE_DIR} "%{pkg_llvm_prefix}/include" @' rvslib/CMakeLists.txt
 
+# hipblaslt >= 10.2.0 appends to CMAKE_MODULE_PATH in its package config,
+# which defeats the 'if (NOT DEFINED CMAKE_MODULE_PATH)' guard below and
+# makes include(utils) fail with 'could not find requested file: utils'
+sed -i -e 's@if ( NOT DEFINED CMAKE_MODULE_PATH )@if ( NOT CMAKE_MODULE_PATH MATCHES "cmake_modules" )@' CMakeLists.txt
+
 %build
 %cmake -G Ninja \
        -DAMDGPU_TARGETS=%{rocm_gpu_list_default} \
@@ -224,6 +229,9 @@ done
 %{pkg_prefix}/%{pkg_libdir}/rvs/
 
 %changelog
+* Sun Nov 29 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.1-6
+- Fix building for 10.2
+
 * Wed Oct 14 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.1-5
 - Rebuild for 10.1
 

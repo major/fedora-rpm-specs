@@ -23,9 +23,9 @@
 
 %bcond_with preview
 %if %{with preview}
-%global rocm_release 7.14
+%global rocm_release 10.2
 %else
-%global rocm_release 7.14
+%global rocm_release 10.2
 %endif
 
 %global rocm_patch 0
@@ -67,7 +67,7 @@
 
 # some example cmake's do not like :xnack suffix
 # reduce the default list
-%global gpu_list "gfx900;gfx906;gfx908;gfx90a;gfx942;gfx950;gfx1010;gfx1012;gfx1030;gfx1031;gfx1035;gfx1036;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150;gfx1151;gfx1152;gfx1153;gfx1170;gfx1200;gfx1201"
+%global gpu_list "gfx900;gfx906;gfx908;gfx90a;gfx942;gfx950;gfx1010;gfx1012;gfx1030;gfx1031;gfx1035;gfx1036;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150;gfx1151;gfx1152;gfx1153;gfx1170;gfx1171;gfx1200;gfx1201"
 %global _gpu_list gfx1100
 
 Name:           rocm-examples%{pkg_suffix}
@@ -75,7 +75,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        4%{?dist}
+Release:        1%{?dist}
 %endif
 Summary:        A collection of examples for the ROCm software stack
 Url:            https://github.com/ROCm/%{upstreamname}
@@ -223,6 +223,9 @@ rm -f %{buildroot}%{pkg_prefix}/*.jpg
 %{pkg_prefix}/bin/*
 
 %changelog
+* Sun Nov 29 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
+- Update to 10.2
+
 * Thu Oct 22 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-4
 - Add gfx1170
 

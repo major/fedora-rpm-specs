@@ -2,7 +2,7 @@
 %bcond_without perl_Sereal_Decoder_enables_optional_test
 
 Name:           perl-Sereal-Decoder
-Version:        7.008
+Version:        7.009
 Release:        1%{?dist}
 Summary:        Perl deserialization for Sereal format
 # lib/Sereal/Decoder.pm:    GPL+ or Artistic
@@ -123,6 +123,16 @@ make test
 %{_mandir}/man3/Sereal::Performance.3*
 
 %changelog
+* Sun Nov 29 2026 Paul Howarth <paul@city-fan.org> - 7.009-1
+- Update to 7.009 (rhbz#2585718)
+  - Make the Zstd re-entrancy test independent of hash order and temporary
+    reference counts, and distinguish compression levels
+  - Fix false regression-test failures on older Perls and builds with
+    extended-precision NVs (GH#352, GH#353)
+  - Fix bundled Zstd builds on Windows without a Unix rm command
+  - Expand portability CI; require regeneration, CPAN Testers review and
+    successful CI for the release commit before publication
+
 * Fri Nov 27 2026 Paul Howarth <paul@city-fan.org> - 7.008-1
 - Update to 7.008 (rhbz#2585584)
   - Speed up small-varint decoding and arrays of untracked scalar values;

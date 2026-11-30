@@ -9,6 +9,10 @@ Name:           python-py-key-value-aio
 Version:        0.4.6
 Release:        %autorelease
 Summary:        Async Key-Value Store - A pluggable interface for KV Stores
+# key-value-shared was merged into key-value-aio in 0.4.0 (previously packaged
+# as a subpackage of python-py-key-value <= 0.3.0)
+Obsoletes:      python3-py-key-value-shared < 0.4.6
+Provides:       python3-py-key-value-shared = %{version}-%{release}
 
 License:        Apache-2.0
 URL:            https://github.com/strawgate/py-key-value

@@ -1,14 +1,15 @@
-Name:      python-aiorpcx
-Version:   0.24.0
-Release:   8%{?dist}
+%global pypi_name aiorpcx
+
+Name:      python-%{pypi_name}
+Version:   0.25.0
+Release:   1%{?dist}
 Summary:   Generic async RPC implementation
 
 # https://github.com/kyuupichan/aiorpcX/issues/11
 # aiorpcx/curio.py is BSD, rest is MIT
-# Automatically converted from old format: MIT and BSD - review is highly recommended.
-License:   LicenseRef-Callaway-MIT AND LicenseRef-Callaway-BSD
+License:   MIT AND BSD-3-Clause
 URL:       https://pypi.org/project/aiorpcX/
-Source:    %{pypi_source aiorpcx}
+Source:    %{pypi_source}
 
 BuildArch: noarch
 
@@ -18,30 +19,37 @@ and server implementation.}
 
 %description %_description
 
-%package -n python3-aiorpcx
-Summary:        %{summary}
-BuildRequires:  python3-devel
-BuildRequires:  python3-setuptools
+%package -n python3-%{pypi_name}
+Summary: %{summary}
 
-%description -n python3-aiorpcx %_description
+%description -n python3-%{pypi_name} %_description
 
 %prep
-%autosetup -n aiorpcx-%{version}
+%autosetup -n %{pypi_name}-%{version}
 rm -vrf *.egg-info
+chmod -x LICENCE README.rst
+
+%generate_buildrequires
+%pyproject_buildrequires -r
 
 %build
-%py3_build
+%pyproject_wheel
 
 %install
-%py3_install
+%pyproject_install
+%pyproject_save_files %{pypi_name}
 
-%files -n python3-aiorpcx
+%check
+%pyproject_check_import
+
+%files -n python3-%{pypi_name} -f %{pyproject_files}
 %doc README.rst
 %license LICENCE
-%{python3_sitelib}/aiorpcx/
-%{python3_sitelib}/aiorpcX-*.egg-info/
 
 %changelog
+* Sun Nov 08 2026 Vitaly <vitaly@easycoding.org> - 0.25.0-1
+- Updated to version 0.25.0.
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.24.0-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

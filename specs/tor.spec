@@ -13,7 +13,7 @@
 %endif
 
 Name:       tor
-Version:    0.4.9.16
+Version:    0.4.9.17
 Release:    1%{?dist}
 License:    BSD-3-Clause
 Summary:    Anonymizing overlay network for TCP
@@ -22,7 +22,8 @@ URL:        https://www.torproject.org
 Source0:    https://www.torproject.org/dist/tor-%{version}.tar.gz
 Source1:    https://www.torproject.org/dist/tor-%{version}.tar.gz.sha256sum
 Source2:    https://www.torproject.org/dist/tor-%{version}.tar.gz.sha256sum.asc
-# gpg --export --export-options export-minimal,export-clean -a 514102454D0A87DB0767A1EBBE6A0531C18A9179 B74417EDDF22AC9F9E90F49142E86A2A11F48D36  > ./tor-keyring.pub
+# Refresh from keyservers:
+#   sq --home=none network keyserver search B74417EDDF22AC9F9E90F49142E86A2A11F48D36 2133BC600AB133E1D826D173FE43009C4607B1FB 1C1BC007A9F607AA8152C040BEA7B180B1491921 --output tor-keyring.pub --overwrite
 Source5:    tor-keyring.pub
 Source6:    tor.logrotate
 Source7:    tor.defaults-torrc
@@ -44,7 +45,7 @@ BuildRequires: zlib-devel
 BuildRequires: libzstd-devel
 BuildRequires: xz-devel
 BuildRequires: libcap-devel
-BuildRequires: gnupg2
+BuildRequires: openpgpverify
 BuildRequires: systemd-devel
 BuildRequires: systemd-rpm-macros
 %{?sysusers_requires_compat}
@@ -82,7 +83,7 @@ Tor network, or as a client to connect to the Tor network.
 
 %prep
 echo "$(cat %{SOURCE1} | cut -d ' ' -f 1) %{SOURCE0}" | sha256sum --check
-%{gpgverify} --keyring='%{SOURCE5}' --signature='%{SOURCE2}' --data='%{SOURCE1}'
+%{openpgpverify} --keyring='%{SOURCE5}' --signature='%{SOURCE2}' --data='%{SOURCE1}'
 %autosetup -p1
 
 
@@ -168,6 +169,12 @@ rm -rf %{buildroot}%{_datadir}/doc
 %{_sysusersdir}/tor.conf
 
 %changelog
+* Sun Nov 29 2026 Marcel Härry <mh+fedora@scrit.ch> - 0.4.9.17-1
+- Update to latest upstream release https://forum.torproject.org/t/security-release-0-4-9-17/22454
+
+* Tue Nov 24 2026 Jakub Jelen <jjelen@redhat.com> - 0.4.9.16-2
+- Verify upstream source signatures with openpgpverify
+
 * Sun Nov 08 2026 Marcel Härry <mh+fedora@scrit.ch> - 0.4.9.16-1
 - Update to latest upstream release https://forum.torproject.org/t/security-release-0-4-9-16/22372 bz#2567104
 

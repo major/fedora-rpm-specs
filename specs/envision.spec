@@ -2,8 +2,8 @@
 
 %global forgeurl https://gitlab.com/gabmus/envision
 %global version0 3.2.0
-%global commit   733995a6428586d2b3cef3178e3bfb7254df0313
-%global date     20260822
+%global commit   7575ca31666c194289d4a3a62291be4450e51d66
+%global date     20261117
 %forgemeta
 
 Name:           envision
@@ -52,10 +52,8 @@ License:        %{shrink:
 
 URL:            %{forgeurl}
 Source0:        %{forgesource}
-# https://gitlab.com/gabmus/envision/-/merge_requests/167
-Patch2:         0002-update-openxr-to-0.22-and-use-released-libmonado.patch
 # Fedora only: needs a gtk4 0.11 build of delicious-adwaita upstream
-Patch3:         0003-bump-gtk4-libadwaita-vte4-relm4-to-the-0.11-generation.patch
+Patch2:         0002-bump-gtk4-libadwaita-vte4-relm4-to-the-0.11-generation.patch
 
 BuildRequires:  cargo
 BuildRequires:  cargo-rpm-macros >= 26
@@ -116,6 +114,7 @@ Requires:       %{name} = %{version}-%{release}
 Requires:       cmake
 Requires:       gcc-c++
 Requires:       glslc
+Requires:       nanopb-devel
 Requires:       ninja-build
 Requires:       pkgconfig(basalt)
 Requires:       pkgconfig(bluez)
@@ -157,6 +156,7 @@ Requires:       pkgconfig(wayland-protocols)
 Requires:       pkgconfig(wayland-scanner)
 Requires:       pkgconfig(xrandr)
 Requires:       pkgconfig(zlib)
+Requires:       stb_image_write-devel
 
 %description monado
 Build dependencies for Monado. Install this to automatically
@@ -171,6 +171,7 @@ Requires:       %{name} = %{version}-%{release}
 # until we have xrizer as a package
 Recommends:     cargo
 Requires:       clang19-devel
+Requires:       glslc
 Requires:       libxcb-devel
 Requires:       wayland-devel
 

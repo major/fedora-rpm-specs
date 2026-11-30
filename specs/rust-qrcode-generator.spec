@@ -2,24 +2,24 @@
 %bcond check 1
 %global debug_package %{nil}
 
-%global crate html5ever
+%global crate qrcode-generator
 
-Name:           rust-html5ever0.35
-Version:        0.35.0
+Name:           rust-qrcode-generator
+Version:        5.0.0
 Release:        %autorelease
-Summary:        High-performance browser-grade HTML5 parser
+Summary:        Generate QR Code matrices and images in RAW, PNG and SVG formats
 
-License:        MIT OR Apache-2.0
-URL:            https://crates.io/crates/html5ever
+License:        MIT
+URL:            https://crates.io/crates/qrcode-generator
 Source:         %{crates_source}
+Source:         https://github.com/magiclen/qrcode-generator/archive/v%{version}/%{crate}-%{version}.tar.gz
 # Manually created patch for downstream crate metadata changes
-# * drop unused, benchmark-only criterion dev-dependency
-Patch:          html5ever-fix-metadata.diff
+Patch:          qrcode-generator-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 
 %global _description %{expand:
-High-performance browser-grade HTML5 parser.}
+Generate QR Code matrices and images in RAW, PNG and SVG formats.}
 
 %description %{_description}
 
@@ -33,8 +33,7 @@ This package contains library source intended for building other packages which
 use the "%{crate}" crate.
 
 %files          devel
-%license %{crate_instdir}/LICENSE-APACHE
-%license %{crate_instdir}/LICENSE-MIT
+%license %{crate_instdir}/LICENSE
 %doc %{crate_instdir}/README.md
 %{crate_instdir}/
 
@@ -50,20 +49,21 @@ use the "default" feature of the "%{crate}" crate.
 %files       -n %{name}+default-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+trace_tokenizer-devel
+%package     -n %{name}+image-devel
 Summary:        %{summary}
 BuildArch:      noarch
 
-%description -n %{name}+trace_tokenizer-devel %{_description}
+%description -n %{name}+image-devel %{_description}
 
 This package contains library source intended for building other packages which
-use the "trace_tokenizer" feature of the "%{crate}" crate.
+use the "image" feature of the "%{crate}" crate.
 
-%files       -n %{name}+trace_tokenizer-devel
+%files       -n %{name}+image-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep
 %autosetup -n %{crate}-%{version} -p1
+tar xzf %{S:1} --strip-components=1 %{crate}-%{version}/tests
 %cargo_prep
 
 %generate_buildrequires

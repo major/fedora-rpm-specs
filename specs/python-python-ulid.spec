@@ -1,3 +1,9 @@
+# Break a python-ulid → pydantic-extra-types → fastapi → sqlmodel → python-ulid
+# dependency cycle.
+%bcond bootstrap 0
+# Without this, we can’t run the sqlalchemy tests.
+%bcond sqlmodel %{without bootstrap}
+
 # Note that this is https://pypi.org/project/python-ulid/; the canonical
 # project name ulid, https://pypi.org/project/ulid/, belongs to a different and
 # apparently defunct project. See
@@ -6,7 +12,7 @@
 #   Possible confusion with the "ulid" package
 #   https://github.com/mdomke/python-ulid/issues/13
 Name:           python-python-ulid
-Version:        4.1.0
+Version:        4.2.0
 Release:        %autorelease
 Summary:        Universally unique lexicographically sortable identifier
 
@@ -20,7 +26,7 @@ Source11:       ulid-build.1
 Source12:       ulid-show.1
 
 BuildSystem:    pyproject
-BuildOption(generate_buildrequires): --extras pydantic
+BuildOption(generate_buildrequires): --extras pydantic,sqlalchemy
 BuildOption(install): --assert-license ulid
 
 BuildArch:      noarch
@@ -30,6 +36,9 @@ BuildArch:      noarch
 # is easier to maintain a manual list.
 BuildRequires:  %{py3_dist freezegun}
 BuildRequires:  %{py3_dist pytest}
+%if %{with sqlmodel}
+BuildRequires:  %{py3_dist sqlmodel}
+%endif
 
 %global common_description %{expand:
 A ULID is a universally unique lexicographically sortable identifier. It is
@@ -39,7 +48,7 @@ A ULID is a universally unique lexicographically sortable identifier. It is
   * Lexicographically sortable!
   * Canonically encoded as a 26 character string, as opposed to the 36
     character UUID
-  * Uses Crockford's base32 for better efficiency and readability (5 bits per
+  * Uses Crockford’s base32 for better efficiency and readability (5 bits per
     character)
   * Case insensitive
   * No special characters (URL safe)
@@ -47,7 +56,6 @@ A ULID is a universally unique lexicographically sortable identifier. It is
 
 For more information have a look at the original specification,
 https://github.com/alizain/ulid#specification.}
-# this is here to fix vim's syntax highlighting
 
 %description %{common_description}
 
@@ -61,7 +69,7 @@ Summary:        %{summary}
 %description -n python3-python-ulid %{common_description}
 
 
-%pyproject_extras_subpkg --name python3-python-ulid pydantic
+%pyproject_extras_subpkg --name python3-python-ulid pydantic sqlalchemy
 
 
 %generate_buildrequires -p
@@ -80,7 +88,10 @@ install -D --preserve-timestamps --mode 0644 \
 
 %check -a
 %pyproject_verify_license
-%pytest --verbose
+%if %{without sqlmodel}
+x="${x-} --ignore=tests/test_sqlalchemy.py"
+%endif
+%pytest ${x-} --verbose
 
 
 %files -n python3-python-ulid -f %{pyproject_files}

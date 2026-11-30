@@ -1,5 +1,5 @@
 Name:           python-discovery
-Version:        1.9.5
+Version:        1.9.8
 Release:        %autorelease
 Summary:        Python interpreter discovery
 

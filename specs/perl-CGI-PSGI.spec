@@ -1,25 +1,21 @@
 Name:           perl-CGI-PSGI
-Version:        0.15
-Release:        43%{?dist}
+Version:        0.17
+Release:        1%{?dist}
 Summary:        Enable your CGI.pm aware applications to adapt PSGI protocol
-# Automatically converted from old format: GPL+ or Artistic - review is highly recommended.
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
-URL:            https://metacpan.org/release/CGI-PSGI
+URL:            https://metacpan.org/dist/CGI-PSGI
 Source0:        https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/CGI-PSGI-%{version}.tar.gz
+
 BuildArch:      noarch
-BuildRequires:  findutils
-BuildRequires:  make
+BuildRequires:  coreutils
 BuildRequires:  perl-interpreter
 BuildRequires:  perl-generators
-BuildRequires:  perl(inc::Module::Install)
-BuildRequires:  perl(Module::Install::AuthorTests)
-BuildRequires:  perl(Module::Install::Metadata)
-BuildRequires:  perl(Module::Install::Repository)
-BuildRequires:  perl(Module::Install::WriteAll)
+BuildRequires:  perl(Module::Build::Tiny)
+BuildRequires:  perl(warnings)
 BuildRequires:  sed
 # Run-time
-BuildRequires:  perl(base)
 BuildRequires:  perl(CGI)
+BuildRequires:  perl(base)
 BuildRequires:  perl(strict)
 # Tests
 BuildRequires:  perl(CGI::Cookie)
@@ -28,7 +24,7 @@ BuildRequires:  perl(Config)
 BuildRequires:  perl(IO::Handle)
 BuildRequires:  perl(POSIX)
 BuildRequires:  perl(Test::More)
-BuildRequires:  perl(warnings)
+BuildRequires:  perl(URI)
 
 %{?perl_default_filter}
 
@@ -42,28 +38,27 @@ to STDOUT.
 
 %prep
 %setup -q -n CGI-PSGI-%{version}
-# Remove bundled libraries
-rm -r inc
-sed -i -e '/^inc\// d' MANIFEST
 
 %build
-%{__perl} Makefile.PL INSTALLDIRS=vendor
-make %{?_smp_mflags}
+perl Build.PL --installdirs=vendor
+./Build
 
 %install
-make pure_install DESTDIR=$RPM_BUILD_ROOT
-find $RPM_BUILD_ROOT -type f -name .packlist -delete
+./Build install --destdir=$RPM_BUILD_ROOT --create_packlist=0
 %{_fixperms} $RPM_BUILD_ROOT/*
 
 %check
-make test
+./Build test
 
 %files
 %doc Changes README
-%{perl_vendorlib}/*
-%{_mandir}/man3/*
+%{perl_vendorlib}/CGI*
+%{_mandir}/man3/CGI*
 
 %changelog
+* Sun Nov 29 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 0.17-1
+- Update to 0.17 (fixes several CVEs)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.15-43
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

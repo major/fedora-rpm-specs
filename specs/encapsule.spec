@@ -6,7 +6,7 @@
 %global shortname ncpsl
 
 Name:           encapsule
-Version:        0.6
+Version:        0.6.1
 Release:        %autorelease
 Summary:        Run isolated toolbox containers with podman
 
@@ -24,6 +24,7 @@ BuildRequires:  ghc-containers-devel
 BuildRequires:  ghc-directory-devel
 BuildRequires:  ghc-extra-devel
 BuildRequires:  ghc-filepath-devel
+BuildRequires:  ghc-optparse-applicative-devel
 BuildRequires:  ghc-pretty-terminal-devel
 BuildRequires:  ghc-process-devel
 BuildRequires:  ghc-safe-devel
@@ -72,7 +73,7 @@ mkdir -p %{buildroot}%{fish_completions_dir}
 mkdir -p %{buildroot}%{zsh_completions_dir}
 %{buildroot}%{_bindir}/%{name} --bash-completion-script %{name} | sed s/filenames/default/ > %{buildroot}%{bash_completions_dir}/%{name}
 %{buildroot}%{_bindir}/%{name} --fish-completion-script %{name} > %{buildroot}%{fish_completions_dir}/%{name}
-%{buildroot}%{_bindir}/%{name} --zsh-completion-script %{name} | sed s/filenames/default/ > %{buildroot}%{zsh_completions_dir}/_%{name}
+%{buildroot}%{_bindir}/%{name} --zsh-completion-script %{name} > %{buildroot}%{zsh_completions_dir}/_%{name}
 
 mkdir -p %{buildroot}%{_mandir}/man1/
 help2man --no-info %{buildroot}%{_bindir}/%{name} > %{buildroot}%{_mandir}/man1/%{name}.1

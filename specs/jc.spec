@@ -2,7 +2,7 @@ Name: jc
 Summary: Serialize the output of CLI tools and file-types to structured JSON
 License: MIT
 
-Version: 1.26.2
+Version: 1.26.3
 Release: 1%{?dist}
 
 URL: https://github.com/kellyjonbrazil/%{name}
@@ -74,6 +74,9 @@ TZ="America/Los_Angeles" ./runtests.sh
 
 
 %changelog
+* Sun Nov 29 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.26.3-1
+- Update to v1.26.3
+
 * Fri Oct 30 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.26.2-1
 - Update to v1.26.2
 - Include zsh completions file in the package

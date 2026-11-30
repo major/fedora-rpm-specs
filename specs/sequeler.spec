@@ -2,7 +2,7 @@
 
 Name:           sequeler
 Summary:        Easily connect to your local or remote database
-Version:        0.9.0
+Version:        0.9.1
 Release:        %autorelease
 
 # The entire source is GPL-3.0-or-later (the LICENSE file is GPLv3, and both
@@ -55,7 +55,10 @@ Recommends:     libgda5-postgres
 Recommends:     libgda5-sqlite
 
 Summary(de):    Benutzerfreundlicher SQL-Client
+Summary(et):    Lihtne ja sõbralik SQL-i klient
 Summary(fr):    Un simple client SQL
+Summary(it):    Client SQL intuitivo
+Summary(ja):    フレンドリーな SQL クライアント
 Summary(lt):    Draugiška SQL kliento programa
 
 %description
@@ -99,6 +102,27 @@ Zu den Funktionen gehören:
   • Tastenkombinationen zum Beenden (Strg+q), Erstellen einer neuen Verbindung
     (Strg+Shift+n), mehrere Instanzen (Strg+n)
 
+%description -l et
+Lihtne liidestus kohaliku või kaugseadmes asuva andmebaasiga
+
+Salvesta andmebaasiühendused oma kogumikku, loo ühendus SSH tunneli abil,
+sisesta ja käivita SQL-i käske otse rakendusest ning tee kõike seda vajalikku
+ilma terminali avamata.
+
+Toetatud andmebaasid:
+  • SQLite
+  • MySQL
+  • MariaDB
+  • PostgreSQL
+
+Rakenduse funktsionaalsused:
+  • Enne salvestamist testi ühendusi
+  • Vaata tabelite struktuuri, sisu ja relatsioone
+  • Kirjuta SQL-päringuid vastavalt omavajadustele
+  • Kasuta heledat või tumedat kujundust
+  • Mugavad kiirklahvid väljumiseks (ctrl+q), uue ühenduse loomiseks
+    (ctrl+shift+n) ja uue akna avamiseks (ctrl+n)
+
 %description -l fr
 Connectez-vous facilement à une base de données locale ou distante.
 
@@ -106,6 +130,7 @@ Stockez vos connexions de base de données dans la bibliothèque intégrée, tap
 et exécutez les commandes SQL directement dans l’application, et faites tout ce
 dont vous avez besoin pour vous passer la nécessité d’ouvrir le terminal.
 
+Formats de bases de données prises en charge :
   • SQLite
   • MySQL
   • MariaDB
@@ -118,6 +143,48 @@ Fonctionnalités incluses :
   • Changer entre le thème clair et le thème sombre
   • Raccourcis clavier pour quitter (Ctrl+Q), créer une nouvelle
     connexion(Ctrl+Maj+N), Ouvrir une nouvelle instance (Ctrl+N)
+
+%description -l it
+Connettiti facilmente al tuo database locale o remoto
+
+Salva le tue connessioni al database nella libreria, connettiti tramite tunnel
+SSH, digita ed esegui comandi SQL direttamente nell’app e fai tutto ciò che ti
+serve senza la necessità di aprire il terminale.
+
+Database supportati:
+  • SQLite
+  • MySQL
+  • MariaDB
+  • PostgreSQL
+
+Le funzionalità includono:
+  • Verifica le connessioni prima di salvarle
+  • Visualizza la struttura, il contenuto e le relazioni delle tabelle
+  • Scrivi più query SQL personalizzate
+  • Passa dalla modalità chiara alla modalità scura
+  • Comode scorciatoie da tastiera per uscire (ctrl+q), creare una nuova
+    connessione (ctrl+shift+n), aprire una nuova finestra (ctrl+n)
+
+%description -l ja
+ローカルまたはリモートのデータベースに簡単に接続します
+
+データベースへの接続情報をライブラリに保存したり、SSH トンネル経由で接続した
+り、SQL コマンドをアプリ内で直接入力・実行したり。必要なことはすべて、ターミ
+ナルを開かずに完結します。
+
+対応しているデータベース:
+  • SQLite
+  • MySQL
+  • MariaDB
+  • PostgreSQL
+
+含まれる機能:
+  • 保存前の接続確認
+  • テーブルの構造・内容・リレーションの表示
+  • カスタム SQL クエリの複数記述
+  • ライトモードとダークモードの切り替え
+  • 便利なキーボードショートカット: 終了 (Ctrl+Q)、新しい接続を作成
+    (Ctrl+Shift+N)、新しいウィンドウを開く (Ctrl+N)
 
 %description -l lt
 Lengvai prisijunkite prie bet kurios vietinės ar nuotolinės duomenų bazės.

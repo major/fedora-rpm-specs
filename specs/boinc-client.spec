@@ -17,14 +17,13 @@
 
 Summary:       The BOINC client
 Name:          boinc-client
-Version:       8.2.4
-Release:       5%{?dist}
-# Automatically converted from old format: LGPLv2+ - review is highly recommended.
-License:       LicenseRef-Callaway-LGPLv2+
+Version:       8.2.11
+Release:       1%{?dist}
+License:       LGPL-2.1-or-later
 URL:           http://boinc.berkeley.edu/
 
 %global major_version %(v=%{version}; echo ${v:0:3})
-%global commit c0b8b6fd37687aa1b93102129a054837b84cc032
+%global commit 5511380b8980935c25c3ea41df3980445419e59e
 %global gittag client_release/%{major_version}/%{version}
 # gittag_custom is needed in %%setup process because tar.gz unpacks a folder
 # named for example boinc-client_release-7.14-7.14.2
@@ -39,6 +38,7 @@ SOURCE4:       config.properties
 SOURCE5:       edu.berkeley.BOINC.metainfo.xml
 Patch0:        openssl4.patch
 Patch1:        disable_idle_time_detection.patch
+Patch3:        tests_cmake.patch
 # On Linux distributions, BOINC runs as a service. Users must not be able to
 # try stopping the service from exit menu entry.
 # This leads to unexpected behaviour, like:
@@ -57,24 +57,27 @@ Requires:         logrotate
 Requires(post):   systemd
 Requires(preun):  systemd
 Requires(postun): systemd
-%if ! ((%{defined rhel} && 0%{?rhel} >= 10) || (%{defined fedora} && 0%{?fedora} >= 42))
-Requires(pre):    shadow-utils
-%endif
+%{?sysusers_requires_compat}
 
+BuildRequires: cmake
 BuildRequires: curl-devel
+BuildRequires: docbook2X
 BuildRequires: freeglut-devel
 BuildRequires: gcc-c++
 BuildRequires: gettext
+BuildRequires: gtest-devel
 BuildRequires: gtk3-devel
-BuildRequires: docbook2X
-BuildRequires: libXmu-devel
-BuildRequires: pkgconfig(libjpeg)
-BuildRequires: pkgconfig(libnotify)
-BuildRequires: libtool
 %if ! (%{defined rhel} && 0%{?rhel} >= 10)
 BuildRequires: libXScrnSaver-devel
 %endif
+BuildRequires: libXmu-devel
+BuildRequires: libtool
+BuildRequires: make
 BuildRequires: mesa-libGLU-devel
+BuildRequires: pkgconfig(libjpeg)
+BuildRequires: pkgconfig(libnotify)
+BuildRequires: pkgconfig(libunwind)
+BuildRequires: pkgconfig(libzip)
 BuildRequires: pkgconfig(openssl)
 %if %{defined fedora} && 0%{?fedora} > 40 && 0%{?fedora} < 45
 # https://fedoraproject.org/wiki/Changes/OpensslDeprecateEngine
@@ -93,12 +96,9 @@ BuildRequires: pkgconfig(sqlite)
 %else
 BuildRequires: sqlite-devel
 %endif
+BuildRequires: pkgconfig(xcb-util)
 BuildRequires: systemd-rpm-macros
 BuildRequires: wxGTK-devel
-BuildRequires: pkgconfig(xcb-util)
-BuildRequires: pkgconfig(libunwind)
-BuildRequires: make
-
 
 # EPEL8 webkit2gtk3 is missing for s390x, aarch64
 %if 0%{?el8}
@@ -202,6 +202,7 @@ EOF
   --disable-server \
   --disable-fcgi \
   --enable-unicode \
+  --enable-boinczip \
   --with-wx-config=/usr/bin/wx-config-3.2 \
   --with-ssl \
   --with-x \
@@ -213,71 +214,67 @@ EOF
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 
-make %{?_smp_mflags}
+%make_build
 
 %install
-mkdir -p $RPM_BUILD_ROOT%{_datadir}/icons/hicolor/16x16/apps
-mkdir -p $RPM_BUILD_ROOT%{_datadir}/icons/hicolor/32x32/apps
-mkdir -p $RPM_BUILD_ROOT%{_datadir}/icons/hicolor/48x48/apps
-mkdir -p $RPM_BUILD_ROOT%{_metainfodir}
-mkdir -p $RPM_BUILD_ROOT%{_unitdir}
-mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/lib/boinc
-mkdir -p $RPM_BUILD_ROOT%{_mandir}/man1
-mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/logrotate.d
-mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/bash_completion.d
-mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/X11/Xsession.d
-mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/boinc-client
+mkdir -p %{buildroot}%{_datadir}/icons/hicolor/16x16/apps
+mkdir -p %{buildroot}%{_datadir}/icons/hicolor/32x32/apps
+mkdir -p %{buildroot}%{_datadir}/icons/hicolor/48x48/apps
+mkdir -p %{buildroot}%{_metainfodir}
+mkdir -p %{buildroot}%{_unitdir}
+mkdir -p %{buildroot}%{_localstatedir}/lib/boinc
+mkdir -p %{buildroot}%{_mandir}/man1
+mkdir -p %{buildroot}%{_sysconfdir}/logrotate.d
+mkdir -p %{buildroot}%{_sysconfdir}/bash_completion.d
+mkdir -p %{buildroot}%{_sysconfdir}/X11/Xsession.d
+mkdir -p %{buildroot}%{_sysconfdir}/boinc-client
 
-make install INSTALL="%{__install} -p" DESTDIR=$RPM_BUILD_ROOT
+%make_install INSTALL="%{__install} -p"
 
 # Set up links to correct log locations
 #ln -s /var/log/boinc/ %%{_localstatedir}/log/boinc.log 
 #ln -s /var/log/boinc/ %%{_localstatedir}/log/boincerr.log 
 
 # Remove libtool archives
-rm $RPM_BUILD_ROOT%{_libdir}/*.la
+rm %{buildroot}%{_libdir}/*.la
 
 # Use custom systemd script and logrotate configuration file
-rm -f $RPM_BUILD_ROOT%{_sysconfdir}/init.d/%{name} $RPM_BUILD_ROOT%{_sysconfdir}/sysconfig/%{name}
+rm -f %{buildroot}%{_sysconfdir}/init.d/%{name} %{buildroot}%{_sysconfdir}/sysconfig/%{name}
 
-install -p -m644 %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/logrotate.d/%{name}
-install -p -m644 %{SOURCE3} $RPM_BUILD_ROOT%{_sysconfdir}/X11/Xsession.d/36x11-common_xhost-boinc
-install -p -m644 %{SOURCE4} $RPM_BUILD_ROOT%{_sysconfdir}/boinc-client/config.properties
+install -p -m644 %{SOURCE1} %{buildroot}%{_sysconfdir}/logrotate.d/%{name}
+install -p -m644 %{SOURCE3} %{buildroot}%{_sysconfdir}/X11/Xsession.d/36x11-common_xhost-boinc
+install -p -m644 %{SOURCE4} %{buildroot}%{_sysconfdir}/boinc-client/config.properties
 
 # Install Icons
-install -p -m644 packages/generic/sea/boincmgr.16x16.png $RPM_BUILD_ROOT%{_datadir}/icons/hicolor/16x16/apps/boincmgr.png
-install -p -m644 packages/generic/sea/boincmgr.32x32.png $RPM_BUILD_ROOT%{_datadir}/icons/hicolor/32x32/apps/boincmgr.png
-install -p -m644 packages/generic/sea/boincmgr.48x48.png $RPM_BUILD_ROOT%{_datadir}/icons/hicolor/48x48/apps/boincmgr.png
+install -p -m644 packages/generic/sea/boincmgr.16x16.png %{buildroot}%{_datadir}/icons/hicolor/16x16/apps/boincmgr.png
+install -p -m644 packages/generic/sea/boincmgr.32x32.png %{buildroot}%{_datadir}/icons/hicolor/32x32/apps/boincmgr.png
+install -p -m644 packages/generic/sea/boincmgr.48x48.png %{buildroot}%{_datadir}/icons/hicolor/48x48/apps/boincmgr.png
 
 # Install AppStream metainfo file
-install -p -m644 %{SOURCE5} $RPM_BUILD_ROOT%{_metainfodir}/edu.berkeley.BOINC.metainfo.xml
+install -p -m644 %{SOURCE5} %{buildroot}%{_metainfodir}/edu.berkeley.BOINC.metainfo.xml
 
 %find_lang BOINC-Manager
 %find_lang BOINC-Client
 
 # bash-completion
-install -p -m644 client/scripts/boinc.bash $RPM_BUILD_ROOT%{_sysconfdir}/bash_completion.d/boinc-client
-
+install -p -m644 client/scripts/boinc.bash %{buildroot}%{_sysconfdir}/bash_completion.d/boinc-client
 install -m0644 -D boinc-client.sysusers.conf %{buildroot}%{_sysusersdir}/boinc-client.conf
 
-%if ! (0%{?fedora} >= 42 || 0%{?rhel} >= 10)
-# Create BOINC user and group
-getent group boinc >/dev/null || groupadd -r boinc
-getent passwd boinc >/dev/null || \
-useradd -r -g boinc -d %{_localstatedir}/lib/boinc -s /sbin/nologin \
-    -c "BOINC client account." boinc
-exit 0
-%endif
+%check
+%cmake -S tests/unit-tests -B tests/unit-tests/build
+cmake --build tests/unit-tests/build %{?_smp_mflags} --verbose
+%ctest --test-dir tests/unit-tests/build
+
+%pre
+%sysusers_create_compat boinc-client.sysusers.conf
 
 %post
-%{?ldconfig}
 %systemd_post boinc-client.service
 
 %preun
 %systemd_preun boinc-client.service
 
 %postun
-%{?ldconfig}
 %systemd_postun_with_restart boinc-client.service  
 
 %if 0%{?rhel} && 0%{?rhel} <= 7
@@ -295,11 +292,10 @@ fi
 %endif
 
 %files -f BOINC-Client.lang
-%doc COPYING COPYRIGHT
+%license COPYING COPYRIGHT
 %{_bindir}/boinc
 %{_bindir}/boinc_client
 %{_bindir}/boinccmd
-#%{_bindir}/switcher
 %{_unitdir}/%{name}.service
 %{_mandir}/man1/boinccmd.1.gz
 %{_mandir}/man1/boinc.1.gz
@@ -307,8 +303,8 @@ fi
 %config(noreplace) %{_sysconfdir}/logrotate.d/boinc-client
 %config(noreplace) %{_sysconfdir}/bash_completion.d/boinc-client
 %attr(-,boinc,boinc) %{_localstatedir}/lib/boinc/
-%{_sysconfdir}/X11/Xsession.d/36x11-common_xhost-boinc
-%{_sysconfdir}/boinc-client/config.properties
+%config(noreplace) %{_sysconfdir}/X11/Xsession.d/36x11-common_xhost-boinc
+%config(noreplace) %{_sysconfdir}/boinc-client/config.properties
 %{_sysusersdir}/boinc-client.conf
 
 
@@ -334,6 +330,7 @@ fi
 %{_libdir}/libboinc_crypt.a
 %{_libdir}/libboinc_graphics2.a
 %{_libdir}/libboinc_opencl.a
+%{_libdir}/libboinc_zip.a
 
 %files devel
 %{_libdir}/*.so
@@ -343,8 +340,21 @@ fi
 %{_libdir}/pkgconfig/libboinc_crypt.pc
 %{_libdir}/pkgconfig/libboinc_graphics2.pc
 %{_libdir}/pkgconfig/libboinc_opencl.pc
+%{_libdir}/pkgconfig/libboinc_zip.pc
+
 
 %changelog
+* Sun Nov 22 2026 Filipe Rosset <rosset.filipe@gmail.com> - 8.2.11-1
+- Update to 8.2.11
+- Disable_idle_time_detection.patch against 8.2.11
+- Added tests_cmake.patch to build unit tests with CMake
+- Enabled upstream unit tests in %%check
+- Added BuildRequires: cmake, gtest-devel, make, pkgconfig(libzip)
+- Build with --enable-boinczip, ship libboinc_zip in static/devel subpackages
+- Convert license to SPDX format + spec cleanup and modernization
+- Use sysusers.d to create boinc user/group, drop shadow-utils dependency
+- Modernized scriptlets with systemd-rpm-macros
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 8.2.4-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,7 +1,7 @@
 %global forgeurl  https://gitlab.freedesktop.org/monado/demos/xrgears
 # Upstream tag request: https://gitlab.freedesktop.org/monado/demos/xrgears/-/issues/16
-%global commit    6376389139a11eec16138148e17073bbe96f137d
-%global date      20231207
+%global commit    51ef6c779c8d3134d8df9eca1294779e61c8243f
+%global date      20260906
 %forgemeta
 
 Name:           xrgears

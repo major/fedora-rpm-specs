@@ -21,7 +21,7 @@
 #
 
 %global upstreamname rocroller
-%global rocm_release 7.13
+%global rocm_release 10.2
 %global rocm_patch 0
 %global rocm_version %{rocm_release}.%{rocm_patch}
 
@@ -43,7 +43,7 @@
 
 Name:           rocroller
 Version:        %{rocm_version}
-Release:        3%{?dist}
+Release:        1%{?dist}
 Summary:        AMD's rocRoller Assembly Kernel Generator
 License:        MIT
 URL:            https://github.com/ROCm/rocm-libraries
@@ -164,6 +164,9 @@ chrpath -r %{rocmllvm_libdir} %{buildroot}%_bindir/rocroller-tests*
 %endif
 
 %changelog
+* Sun Nov 29 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
+- Update to 10.2
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.13.0-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

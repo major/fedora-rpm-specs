@@ -6,7 +6,7 @@
 %endif
 
 Name:           perl-Sereal-Encoder
-Version:        7.008
+Version:        7.009
 Release:        1%{?dist}
 Summary:        Perl serialization into Sereal format
 # lib/Sereal/Encoder.pm:    GPL+ or Artistic
@@ -130,6 +130,13 @@ make test
 %{_mandir}/man3/Sereal::Encoder.3*
 
 %changelog
+* Sun Nov 29 2026 Paul Howarth <paul@city-fan.org> - 7.009-1
+- Update to 7.009 (rhbz#2585717)
+  - Fix string deduplication builds on threaded Perl 5.14 and 5.16
+  - Fix bundled Zstd builds on Windows without a Unix rm command
+  - Expand portability CI; require regeneration, CPAN Testers review and
+    successful CI for the release commit before publication
+
 * Fri Nov 27 2026 Paul Howarth <paul@city-fan.org> - 7.008-1
 - Update to 7.008 (rhbz#2585582)
   - Speed up scalar, string and small-varint encoding, and reduce stack usage

@@ -1,5 +1,5 @@
 Name:           drm_info
-Version:        2.10.0
+Version:        2.11.0
 Release:        %autorelease
 Summary:        Small utility to dump info about DRM devices
 

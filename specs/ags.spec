@@ -6,16 +6,14 @@
 
 Name: ags
 Summary: Engine for creating and running videogames of adventure (quest) genre
-Version: 3.6.2.22
+Version: 3.6.3.17
 URL:     http://www.adventuregamestudio.co.uk/site/ags/
 Release: 1%{?dist}
 Source0: https://github.com/adventuregamestudio/ags/archive/%{fver}/ags-%{fver}.tar.gz
 Patch0: ags-use-system-libraries.patch
+# Fedora's newer gtest requires C++17
+# https://github.com/adventuregamestudio/ags/issues/2762
 Patch1: ags-build-tests-with-cxx17.patch
-# backport patch for CVE-2026-95512 to bundled freetype
-Patch2: ags-freetype-CVE-2026-95512.patch
-# fix compilation error from https://github.com/adventuregamestudio/ags/commit/713b8bb673fdf4383d0b7fa4f15e021df8e0affb
-Patch3: ags-format-error.patch
 # Most code is under Artistic-2.0, except:
 # Common/libsrc/aastr-0.1.1: LicenseRef-Fedora-UltraPermissive
 # Common/libsrc/alfont-2.0.9: FTL
@@ -63,6 +61,8 @@ Provides: bundled(apeg) = 1.2.1
 # https://web.archive.org/web/20040104090747/http://www.alphalink.com.au/~tjaden/libcda/index.html (zlib)
 # dead upstream
 Provides: bundled(libcda) = 0.5
+# bundled stb_image is modified
+Provides: bundled(stb_image) = 2.30
 
 %description
 Adventure Game Studio (AGS) - is the IDE and the engine meant for creating and
@@ -83,8 +83,6 @@ This package contains the AGS engine game development tools.
 %setup -q
 %patch 0 -p1 -b .orig
 %patch 1 -p1 -b .cxx17
-%patch 2 -p1 -b .CVE-2026-95512
-%patch 3 -p1 -b .cc_error
 # delete unused bundled stuff
 pushd Common/libinclude
 rm -r ogg
@@ -104,7 +102,7 @@ rm -r vorbis
 popd
 pushd libsrc
 rm -r glm
-rm -r miniz
+rm -r miniz/miniz.{c,h}
 %if %{with openal}
 rm -r mojoAL
 %endif
@@ -145,14 +143,20 @@ mv Changes.txt.utf-8 Changes.txt
 %files tools
 %{_bindir}/agscc
 %{_bindir}/agf2dlgasc
+%{_bindir}/agf2dta
 %{_bindir}/agfexport
 %{_bindir}/agspak
-%{_bindir}/agsunpak
-%{_bindir}/crm2ash
 %{_bindir}/crmpak
+%{_bindir}/spritepak
 %{_bindir}/trac
 
 %changelog
+* Sat Nov 28 2026 Dominik Mierzejewski <dominik@greysector.net> - 3.6.3.17-1
+- rebase to 3.6.3 series
+- drop obsolete patch
+- declare bundled stb_image
+- update tools list (drop agsunpak and crm2ash, add agf2dta and spritepak)
+
 * Mon Oct 26 2026 Dominik Mierzejewski <dominik@greysector.net> - 3.6.2.22-1
 - update to 3.6.2.22 (resolves rhbz#2558938)
 - backport patch for CVE-2026-95512 to bundled freetype (resolves rhbz#2544963)

@@ -25,7 +25,7 @@
 %if %{with preview}
 %global rocm_release 10.2
 %else
-%global rocm_release 10.1
+%global rocm_release 10.2
 %endif
 
 %global rocm_patch 0
@@ -146,17 +146,12 @@ Source11:       %{robinmap_giturl}/archive/v%{robinmap_version}/robin-map-%{robi
 Source3:        %{url}/releases/download/%{pkg_src}/stinkytofu.tar.gz#/stinkytofu-%{version}.tar.gz
 Source4:        %{url}/releases/download/%{pkg_src}/origami.tar.gz#/origami-%{version}.tar.gz
 
-%if %{with preview}
+# Remove yappi Python profiling dependency from tensilelit
 Patch1: 0001-hipblaslt-tensilelite-remove-yappi-dependency.patch
 Patch2: 0002-hipblaslt-find-origami-package.patch
+# Use local nanobind tarball instead of Git fetch for tensilelite rocisa build
 Patch3: 0003-hipblaslt-tensilelite-use-nanobind-tarball.patch
 Patch4: 0004-hipblaslt-cmake-compile-and-link-job-pools.patch
-%else
-# Remove yappi Python profiling dependency from tensilelit
-Patch1:         0001-hipblaslt-preview-tensilelit-remove-yappi-dependency.patch
-# Use local nanobind tarball instead of Git fetch for tensilelite rocisa build
-Patch4:         0001-hipblaslt-preview-tensilelit-use-nanobind-tarball.patch
-%endif
 
 %if %{with ninja}
 BuildRequires:  ninja-build
@@ -288,12 +283,10 @@ tar xf %{SOURCE0}
 # hipblaslt
 tar xf %{SOURCE1}
 cd hipblaslt
-%if %{without preview}
 # tensile path to tools need to change
-sed -i -e 's@globalParameters["ROCmPath"] = "/opt/rocm"@globalParameters["ROCmPath"] = "%{pkg_prefix}"@' tensilelite/Tensile/Common/GlobalParameters.py
-sed -i -e 's@DEFAULT_ROCM_BIN_PATH_POSIX = Path("/opt/rocm/bin")@DEFAULT_ROCM_BIN_PATH_POSIX = Path("%{pkg_prefix}/bin")@' tensilelite/Tensile/Toolchain/Validators.py
-sed -i -e 's@DEFAULT_ROCM_LLVM_BIN_PATH_POSIX = Path("/opt/rocm/lib/llvm/bin")@DEFAULT_ROCM_LLVM_BIN_PATH_POSIX = Path("%{rocmllvm_bindir}")@' tensilelite/Tensile/Toolchain/Validators.py
-%endif
+sed -i -e 's@globalParameters["ROCmPath"] = "/opt/rocm"@globalParameters["ROCmPath"] = "%{pkg_prefix}"@' tensilelite/tensilelite/Common/GlobalParameters.py
+sed -i -e 's@DEFAULT_ROCM_BIN_PATH_POSIX = Path("/opt/rocm/bin")@DEFAULT_ROCM_BIN_PATH_POSIX = Path("%{pkg_prefix}/bin")@' tensilelite/tensilelite/Toolchain/Validators.py
+sed -i -e 's@DEFAULT_ROCM_LLVM_BIN_PATH_POSIX = Path("/opt/rocm/lib/llvm/bin")@DEFAULT_ROCM_LLVM_BIN_PATH_POSIX = Path("%{rocmllvm_bindir}")@' tensilelite/tensilelite/Toolchain/Validators.py
 
 # nanobind bundle
 tar xf %{SOURCE10}
@@ -304,15 +297,10 @@ cp -rp robin-map-*/* ext/robin_map/
 cd ..
 tar czf nanobind.tar.gz nanobind
 cd ../..
-%if %{with preview}
 %patch 1 -p1
 %patch 2 -p1
 %patch 3 -p1
 %patch 4 -p1
-%else
-%patch 1 -p1
-%patch 4 -p1
-%endif
 
 %build
 cd projects/hipsparselt
@@ -399,6 +387,9 @@ chrpath -r %{pkg_prefix}/%{pkg_libdir} %{buildroot}%{pkg_prefix}/%{pkg_libdir}/l
 %endif
 
 %changelog
+* Sun Nov 29 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
+- Update to 10.2
+
 * Sun Oct 11 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
 - Update to 10.1
 

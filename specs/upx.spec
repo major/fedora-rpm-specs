@@ -1,5 +1,5 @@
 Name:           upx
-Version:        5.3.0
+Version:        5.3.1
 Release:        1%{?dist}
 Summary:        Ultimate Packer for eXecutables
 
@@ -44,6 +44,9 @@ rm -f %{buildroot}%{_datadir}/doc/upx/*
 
 
 %changelog
+* Sun Nov 29 2026 Gwyn Ciesla <gwync@protonmail.com> - 5.3.1-1
+- 5.3.1
+
 * Wed Oct 28 2026 Gwyn Ciesla <gwync@protonmail.com> - 5.3.0-1
 - 5.3.0
 

@@ -20,7 +20,9 @@
 
 %bcond bzip2     1
 %bcond gnutls    1
-%bcond rust      %[ 0%{?__isa_bits} == 64 ]     # disabled on i686
+# TODO: re-enable once SELinux policy catches up
+# https://bugzilla.redhat.com/show_bug.cgi?id=2585813
+%bcond rust      %[%{?__isa_bits} >= 64 && %{with upstream}]     # disabled on i686
 %bcond lz4       1
 %bcond xz        1
 %bcond zlib      1

@@ -1,13 +1,6 @@
 # gcmd plugins uses symbols defined in gcmd binary
 %undefine	_strict_symbol_defs_build
 
-%global	EXIV2_REQ		0.14
-%global	GLIB_REQ		2.80.0
-%global	GTK_REQ		4.14.0
-%global	LIBGSF_REQ		1.14.46
-%global	TAGLIB_REQ		1.4
-%global	VTE_REQ		0.76
-
 %global	if_pre	0
 
 %global	use_gcc_strict_sanitize	0
@@ -37,8 +30,8 @@
 %global	clamp_mtime_to_source_date_epoch  0
 %endif
 
-%global	shortver	2.0
-%global	fullver	%{shortver}.3
+%global	shortver	2.2
+%global	fullver	%{shortver}.4
 
 %if 0%{?use_release} >= 1
 %global	fedoraver	%{fullver}
@@ -47,7 +40,7 @@
 %global	fedoraver	%{fullver}%{?if_pre:~}%{!?if_pre:^}%{git_version}
 %endif
 
-%global	baserelease	3
+%global	baserelease	1
 
 Name:		gnome-commander
 # Downgrade 3 times, sorry...
@@ -81,17 +74,6 @@ BuildRequires:	libasan
 BuildRequires:	libubsan
 %endif
 
-BuildRequires:	pkgconfig(gobject-2.0)	>= %{GLIB_REQ}
-BuildRequires:	pkgconfig(glib-2.0)	>= %{GLIB_REQ}
-BuildRequires:	pkgconfig(gmodule-2.0)
-BuildRequires:	pkgconfig(gio-2.0)
-BuildRequires:	pkgconfig(gtk4)	>= %{GTK_REQ}
-BuildRequires:	pkgconfig(vte-2.91-gtk4)	>= %{VTE_REQ}
-BuildRequires:	pkgconfig(gdk-pixbuf-2.0)
-BuildRequires:	pkgconfig(exiv2)	>= %{EXIV2_REQ}
-BuildRequires:	pkgconfig(libgsf-1)	>= %{LIBGSF_REQ}
-BuildRequires:	pkgconfig(taglib)	>= %{TAGLIB_REQ}
-BuildRequires:	pkgconfig(poppler-glib)
 BuildRequires:	cargo-rpm-macros
 
 # data/meson.build
@@ -124,6 +106,8 @@ the Linux desktop.
 %prep
 %if 0%{?use_release}
 %setup -q
+
+rm -f Cargo.lock
 
 git init
 %endif
@@ -168,16 +152,14 @@ git commit -m "base" -q
 %endif
 
 # Tweak rpath to move library to project specific directory
-sed -i.rpath src/meson.build \
+sed -i.rpath gnome-commander/meson.build \
 	-e "\@rpath =@s|^.*$|rpath = '%{_libdir}/%{name}'|"
 git commit -m "tweak rpath" -a
 
-# FIXME
-# Is there better way to archive this?
-sed -i src/meson.build \
-	-e 's|RUSTFLAGS=-L |RUSTFLAGS=%{build_rustflags} -L |' \
-	%{nil}
-git commit -m "embed rpmbuild rustflags" -a
+# Relax Cargo deps for now
+sed -i gnome-commander/Cargo.toml \
+	-e '\@const_format.=@s|0.2.36|0.2.35|'
+git commit -m "Relex Cargo deps for now" -a
 
 %cargo_prep
 
@@ -219,12 +201,6 @@ pushd %{name}
 popd
 %endif
 
-# Move library to project specific directory
-pushd %{buildroot}
-mv ./%{_libdir}/libgcmd.so ./%{_libdir}/%{name}/
-
-popd
-
 %find_lang %{name}
 
 %check
@@ -253,6 +229,9 @@ popd
 
 %dir	%{_datadir}/%{name}
 
+# meson.build
+%{_datadir}/icons/hicolor/scalable/apps/*.svg
+
 # data/meson.build
 %{_metainfodir}/org.gnome.%{name}.metainfo.xml
 %{_datadir}/applications/org.gnome.%{name}.desktop
@@ -262,35 +241,17 @@ popd
 %{_mandir}/man1/%{name}.1*
 %{_datadir}/help/*/%{name}/
 
-# libgcmd/meson.build
-%dir	%{_libdir}/%{name}/
-%{_libdir}/%{name}/libgcmd.so
-%dir	%{_libdir}/girepository-1.0
-%{_libdir}/girepository-1.0/GnomeCmd-1.0.typelib
-%dir	%{_datadir}/gir-1.0/
-%{_datadir}/gir-1.0/GnomeCmd-1.0.gir
-%doc	%{_defaultdocdir}/libgcmd-1.0/
-
-# pixmaps/*/meson.build
-%{_datadir}/pixmaps/%{name}/
-%{_datadir}/icons/hicolor/scalable/apps/
-
-# pixmaps/file-type-icons/meson.build
-%{_datadir}/%{name}/icons/*.png
-
-# pixmaps/meson.build
-%dir	%{_datadir}/%{name}/icons/
-%{_datadir}/%{name}/icons/hicolor/
-
 # plugins/*/meson.build
-%dir	%{_libdir}/%{name}/plugins/
-%{_libdir}/%{name}/plugins/lib*plugin.so
-%{_libdir}/%{name}/plugins/*.png
+%dir	%{_datadir}/%{name}/plugins/
+%{_datadir}/%{name}/plugins/*.py
 
-# src/meson.build
+# gnome-commander/meson.build
 %{_bindir}/%{name}
 
 %changelog
+* Sun Nov 29 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 4:2.2.4-1
+- 2.2.4
+
 * Sat Sep 19 2026 Jonathan Steffan <jonathansteffan@gmail.com> - 4:2.0.3-3
 - Build against the current rust gtk4/glib/vte4 generation (gtk4 0.11, glib 0.22,
   vte4 0.10): drop the Cargo.toml downgrades and the rust-gtk4 revert patch
