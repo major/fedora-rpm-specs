@@ -1,6 +1,6 @@
 Name:           perl-XML-Parser
-Version:        2.59
-Release:        4%{?dist}
+Version:        2.61
+Release:        1%{?dist}
 Summary:        Perl module for parsing XML documents
 
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -70,6 +70,7 @@ creation time.
 
 %package tests
 Summary:        Tests for %{name}
+BuildArch:      noarch
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       perl-Test-Harness
 
@@ -105,7 +106,9 @@ done
 
 # Install tests
 mkdir -p %{buildroot}%{_libexecdir}/%{name}
-cp -a t samples %{buildroot}%{_libexecdir}/%{name}
+mkdir -p %{buildroot}%{_libexecdir}/%{name}/samples
+cp -a t %{buildroot}%{_libexecdir}/%{name}
+cp -a samples/REC-xml-19980210.xml %{buildroot}%{_libexecdir}/%{name}/samples/
 cp -a inc %{buildroot}%{_libexecdir}/%{name}
 cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
 #!/bin/bash
@@ -140,6 +143,11 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Mon Nov 30 2026 Michal Josef Špaček <mspacek@redhat.com> - 2.61-1
+- 2.61 bump
+- Fix samples/ dir in tests subpackage
+- Move tests subpackage to noarch
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.59-4
 - Perl 5.44 rebuild
 

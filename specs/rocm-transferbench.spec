@@ -41,7 +41,7 @@
 
 Name:       rocm-transferbench
 Version:    %{rocm_version}
-Release:    3%{?dist}
+Release:    4%{?dist}
 Summary:    Benchmark copies between AMD GPUs
 
 License:    MIT
@@ -88,6 +88,9 @@ rm -f %{buildroot}%{_prefix}/share/doc/transferbench/LICENSE.md
 %{_bindir}/TransferBench
 
 %changelog
+* Mon Nov 30 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
+- Rebuild for 10.2
+
 * Thu Sep 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
 - Rebuild for 10.0
 

@@ -18,7 +18,7 @@
 %define tag v%{version_no_tilde %{quote:%nil}}
 
 Name:           go-vendor-tools
-Version:        0.13.0
+Version:        0.13.1
 %forgemeta
 Release:        1%{?dist}
 Summary:        Tools for handling Go library vendoring in Fedora
@@ -45,7 +45,6 @@ BuildRequires:  trivy
 # TODO: Get rid of Python extras and switch to more fine-grained pyproject
 # dependency groups for dev deps.
 BuildRequires:  %{py3_dist pytest}
-BuildRequires:  %{py3_dist pytest-mock}
 
 %if %{with manpages}
 BuildRequires:  scdoc
@@ -166,6 +165,9 @@ export MACRO_DIR=%{buildroot}%{_rpmmacrodir}
 
 
 %changelog
+* Mon Nov 30 2026 Maxwell G <maxwell@gtmx.me> - 0.13.1-1
+- Update to 0.13.1.
+
 * Wed Aug 5 2026 Maxwell G <maxwell@gtmx.me> - 0.13.0-1
 - Update to 0.13.0.
 

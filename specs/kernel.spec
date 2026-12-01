@@ -167,13 +167,13 @@ Summary: The Linux kernel
 %define specrpmversion 7.4.0
 %define specversion 7.4.0
 %define patchversion 7.4
-%define pkgrelease 0.rc4.261125g4dce97c6c265.35
+%define pkgrelease 0.rc5.40
 %define kversion 7
-%define tarfile_release 7.4-rc4-260-g4dce97c6c265
+%define tarfile_release 7.4-rc5
 # This is needed to do merge window version magic
 %define patchlevel 4
 # The Release tag, including the configurable %%{?dist} tag
-%define specrelease 0.rc4.261125g4dce97c6c265.35%{?buildid}%{?dist}
+%define specrelease 0.rc5.40%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 7.4.0
 
@@ -273,7 +273,7 @@ Summary: The Linux kernel
 %define with_kernel_abi_stablelists %{?_without_kernel_abi_stablelists: 0} %{?!_without_kernel_abi_stablelists: 1}
 # internal samples and selftests
 %define with_selftests %{?_without_selftests: 0} %{?!_without_selftests: 1}
-%global selftests_targets bpf cgroup kmod mm net net/af_unix net/can net/forwarding net/hsr net/mptcp net/netfilter net/packetdrill net/tcp_ao tc-testing memfd drivers/net drivers/net/hw iommu cachestat pid_namespace rlimits timens pidfd capabilities clone3 exec filesystems firmware landlock mount mount_setattr move_mount_set_group filesystems/nsfs filesystems/openat2 proc safesetid seccomp tmpfs uevent vDSO vfio
+%global selftests_targets bpf cgroup kmod mm net net/af_unix net/can net/forwarding net/hsr net/mptcp net/netfilter net/openvswitch net/packetdrill net/tcp_ao tc-testing memfd drivers/net drivers/net/hw iommu cachestat pid_namespace rlimits timens pidfd capabilities clone3 exec filesystems firmware landlock mount mount_setattr move_mount_set_group filesystems/nsfs filesystems/openat2 proc safesetid seccomp tmpfs uevent vDSO vfio
 #
 # Additional options for user-friendly one-off kernel building:
 #
@@ -2300,7 +2300,7 @@ InitBuildVars() {
 BuildBpftool(){
     export BPFBOOTSTRAP_CFLAGS=$(echo "%{__global_compiler_flags}" | sed -r "s/\-specs=[^\ ]+\/redhat-annobin-cc1//")
     export BPFBOOTSTRAP_LDFLAGS=$(echo "%{__global_ldflags}" | sed -r "s/\-specs=[^\ ]+\/redhat-annobin-cc1//")
-    CFLAGS="" LDFLAGS="" make HOST_EXTRACFLAGS="${BPFBOOTSTRAP_CFLAGS}" EXTRA_CFLAGS="${BPFBOOTSTRAP_CFLAGS}" EXTRA_CXXFLAGS="${BPFBOOTSTRAP_CFLAGS}" EXTRA_LDFLAGS="${BPFBOOTSTRAP_LDFLAGS}" %{?make_opts} %{?clang_make_opts} V=1 -C tools/bpf/bpftool bootstrap
+    CFLAGS="" LDFLAGS="" make %{?_smp_mflags} HOST_EXTRACFLAGS="${BPFBOOTSTRAP_CFLAGS}" EXTRA_CFLAGS="${BPFBOOTSTRAP_CFLAGS}" EXTRA_CXXFLAGS="${BPFBOOTSTRAP_CFLAGS}" EXTRA_LDFLAGS="${BPFBOOTSTRAP_LDFLAGS}" %{?make_opts} %{?clang_make_opts} V=1 -C tools/bpf/bpftool bootstrap
 }
 
 #  Main function to compile and install a kernel variant
@@ -2368,7 +2368,7 @@ BuildKernel() {
 %ifarch %{dtb_arches}
     %{log_msg "Build dtb kernel"}
     mkdir -p $RPM_BUILD_ROOT/%{image_install_path}/dtb-$KernelVer
-    %{make} ARCH=$Arch dtbs INSTALL_DTBS_PATH=$RPM_BUILD_ROOT/%{image_install_path}/dtb-$KernelVer
+    %{make} %{?_smp_mflags} ARCH=$Arch dtbs INSTALL_DTBS_PATH=$RPM_BUILD_ROOT/%{image_install_path}/dtb-$KernelVer
     %{make} ARCH=$Arch dtbs_install INSTALL_DTBS_PATH=$RPM_BUILD_ROOT/%{image_install_path}/dtb-$KernelVer
     cp -r $RPM_BUILD_ROOT/%{image_install_path}/dtb-$KernelVer $RPM_BUILD_ROOT/lib/modules/$KernelVer/dtb
     find arch/$Arch/boot/dts -name '*.dtb' -type f -delete
@@ -2491,7 +2491,7 @@ BuildKernel() {
 	%{log_msg "Install modules in RPM_BUILD_ROOT"}
 	# Override $(mod-fw) because we don't want it to install any firmware
 	# we'll get it from the linux-firmware package and we don't want conflicts
-	%{make} %{?_smp_mflags} ARCH=$Arch INSTALL_MOD_PATH=$RPM_BUILD_ROOT %{?_smp_mflags} modules_install KERNELRELEASE=$KernelVer mod-fw=
+	%{make} %{?_smp_mflags} ARCH=$Arch INSTALL_MOD_PATH=$RPM_BUILD_ROOT modules_install KERNELRELEASE=$KernelVer mod-fw=
     fi
 
 %if %{with_gcov}
@@ -3266,7 +3266,7 @@ fi
 %global libperf_make \
   %{__make} %{?make_opts} EXTRA_CFLAGS="${RPM_OPT_FLAGS}" LDFLAGS="%{__global_ldflags}" %{?cross_opts} -C tools/lib/perf V=1
   %{log_msg "build libperf"}
-%{libperf_make} DESTDIR=$RPM_BUILD_ROOT
+%{libperf_make} %{?_smp_mflags} DESTDIR=$RPM_BUILD_ROOT
 %endif
 
 %global tools_make \
@@ -3306,50 +3306,50 @@ popd
     popd
    pushd tools/power/x86/x86_energy_perf_policy/
    %{log_msg "build x86_energy_perf_policy"}
-   %{tools_make}
+   %{tools_make} %{?_smp_mflags}
    popd
    pushd tools/power/x86/turbostat
    %{log_msg "build turbostat"}
-   %{tools_make}
+   %{tools_make} %{?_smp_mflags}
    popd
    pushd tools/power/x86/intel-speed-select
    %{log_msg "build intel-speed-select"}
-   %{tools_make}
+   %{tools_make} %{?_smp_mflags}
    popd
    pushd tools/arch/x86/intel_sdsi
    %{log_msg "build intel_sdsi"}
-   %{tools_make} CFLAGS="${RPM_OPT_FLAGS}"
+   %{tools_make} %{?_smp_mflags} CFLAGS="${RPM_OPT_FLAGS}"
    popd
 %endif
 %endif
 pushd tools/thermal/tmon/
 %{log_msg "build tmon"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 pushd tools/bootconfig/
 %{log_msg "build bootconfig"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 pushd tools/iio/
 %{log_msg "build iio"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 pushd tools/gpio/
 %{log_msg "build gpio"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 # build VM tools
 pushd tools/mm/
 %{log_msg "build slabinfo page_owner_sort"}
-%{tools_make} slabinfo page_owner_sort
+%{tools_make} %{?_smp_mflags} slabinfo page_owner_sort
 popd
 pushd tools/verification/rv/
 %{log_msg "build rv"}
-%{tools_make}
+%{tools_make} %{?_smp_mflags}
 popd
 pushd tools/tracing/rtla
 %{log_msg "build rtla"}
-%{rtla_make}
+%{rtla_make} %{?_smp_mflags}
 popd
 %endif
 
@@ -3674,7 +3674,7 @@ chmod 0644 $docdir/kernel.changelog.xz
 
 %if %{with_headers}
 # Install kernel headers
-%{__make} ARCH=%{hdrarch} INSTALL_HDR_PATH=$RPM_BUILD_ROOT/usr headers_install
+%{__make} %{?_smp_mflags} ARCH=%{hdrarch} INSTALL_HDR_PATH=$RPM_BUILD_ROOT/usr headers_install
 
 find $RPM_BUILD_ROOT/usr/include \
      \( -name .install -o -name .check -o \
@@ -3688,7 +3688,7 @@ mkdir -p $RPM_BUILD_ROOT/usr/tmp-headers
 
 for arch in $HDR_ARCH_LIST; do
 	mkdir $RPM_BUILD_ROOT/usr/tmp-headers/arch-${arch}
-	%{__make} ARCH=${arch} INSTALL_HDR_PATH=$RPM_BUILD_ROOT/usr/tmp-headers/arch-${arch} headers_install
+	%{__make} %{?_smp_mflags} ARCH=${arch} INSTALL_HDR_PATH=$RPM_BUILD_ROOT/usr/tmp-headers/arch-${arch} headers_install
 done
 
 find $RPM_BUILD_ROOT/usr/tmp-headers \
@@ -4612,9 +4612,33 @@ fi\
 #
 #
 %changelog
-* Wed Nov 25 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.4dce97c6c265.35]
+* Mon Nov 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.40]
 - Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
 - sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+
+* Mon Nov 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.39]
+- configs: unify CONFIG_KVM_PRIVATE_MEMATTR_VM between Fedora and RHEL (Paolo Bonzini)
+- redhat/configs: fedora: set qcom icc and pinctrl drivers to built in (Vivek Puar)
+- Linux v7.4.0-0.rc5
+
+* Sun Nov 29 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.4f069ab1ec24.38]
+- Linux v7.4.0-0.rc4.4f069ab1ec24
+
+* Sat Nov 28 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.7cd8495c0f16.37]
+- Linux v7.4.0-0.rc4.7cd8495c0f16
+
+* Fri Nov 27 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.9437ee8b6cf6.36]
+- redhat: add net/openvswitch kselftests to kernel-selftests-internal (Timothy Redaelli) [RHEL-286991]
+- redhat: drop duplicate _smp_mflags on modules_install (Jan Stancek)
+- redhat: build libperf with -j (Jan Stancek)
+- redhat: run headers_install with -j in %%install (Jan Stancek)
+- redhat: build dtbs with -j (Jan Stancek)
+- redhat: build the bootstrap bpftool with -j (Jan Stancek)
+- redhat: build the small tools with -j (Jan Stancek)
+- Linux v7.4.0-0.rc4.9437ee8b6cf6
+
+* Thu Nov 26 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.25faec9ce61c.35]
+- Linux v7.4.0-0.rc4.25faec9ce61c
 
 * Wed Nov 25 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc4.4dce97c6c265.34]
 - Linux v7.4.0-0.rc4.4dce97c6c265

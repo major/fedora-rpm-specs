@@ -2,21 +2,21 @@
 %bcond check 1
 %global debug_package %{nil}
 
-%global crate markup5ever
+%global crate opendal-service-s3
 
-Name:           rust-markup5ever0.35
-Version:        0.35.0
+Name:           rust-opendal-service-s3
+Version:        0.59.5
 Release:        %autorelease
-Summary:        Common code for xml5ever and html5ever
+Summary:        Apache OpenDAL S3 service implementation
 
-License:        MIT OR Apache-2.0
-URL:            https://crates.io/crates/markup5ever
+License:        Apache-2.0
+URL:            https://crates.io/crates/opendal-service-s3
 Source:         %{crates_source}
 
 BuildRequires:  cargo-rpm-macros >= 24
 
 %global _description %{expand:
-Common code for xml5ever and html5ever.}
+Apache OpenDAL S3 service implementation.}
 
 %description %{_description}
 
@@ -30,8 +30,8 @@ This package contains library source intended for building other packages which
 use the "%{crate}" crate.
 
 %files          devel
-%license %{crate_instdir}/LICENSE-APACHE
-%license %{crate_instdir}/LICENSE-MIT
+%license %{crate_instdir}/LICENSE
+%license %{crate_instdir}/NOTICE
 %{crate_instdir}/
 
 %package     -n %{name}+default-devel

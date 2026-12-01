@@ -5,7 +5,7 @@
 
 Summary:           Flexible communications server for Jabber/XMPP
 Name:              prosody
-Version:           13.0.7
+Version:           13.0.8
 Release:           1%{?dist}
 License:           MIT
 URL:               https://prosody.im/
@@ -214,6 +214,9 @@ fi
 %{_mandir}/man1/%{name}ctl.1*
 
 %changelog
+* Mon Nov 30 2026 Robert Scheck <robert@fedoraproject.org> 13.0.8-1
+- Upgrade to 13.0.8 (#2584306)
+
 * Sun Sep 27 2026 Robert Scheck <robert@fedoraproject.org> 13.0.7-1
 - Upgrade to 13.0.7 (#2540201)
 

@@ -4,7 +4,7 @@
 %global crate git-delta
 
 Name:           rust-git-delta
-Version:        0.20.1
+Version:        0.23.0
 Release:        %autorelease
 Summary:        Syntax-highlighting pager for git
 
@@ -100,15 +100,15 @@ cp -p src/utils/bat/LICENSE LICENSE-bat
 %cargo_prep
 
 %generate_buildrequires
-%cargo_generate_buildrequires
+%cargo_generate_buildrequires -n
 
 %build
-%cargo_build
-%{cargo_license_summary}
-%{cargo_license} > LICENSE.dependencies
+%cargo_build -n
+%{cargo_license_summary -n}
+%{cargo_license -n} > LICENSE.dependencies
 
 %install
-%cargo_install
+%cargo_install -n
 # install shell completions
 install -Dpm0644 etc/completion/completion.bash \
     -T %{buildroot}/%{bash_completions_dir}/delta.bash
@@ -122,7 +122,7 @@ install -Dpm0644 themes.gitconfig \
 
 %if %{with check}
 %check
-%cargo_test
+%cargo_test -n
 %endif
 
 %changelog

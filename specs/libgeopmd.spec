@@ -18,6 +18,7 @@ URL:		https://geopm.github.io
 Source0:	https://github.com/geopm/geopm/archive/v%{version}/geopm-%{version}.tar.gz
 
 Patch0:		libgeopmd-fedora.patch
+Patch1:		libgeopmd-include-string.patch
 
 ExclusiveArch:	x86_64
 

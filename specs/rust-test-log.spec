@@ -12,6 +12,10 @@ Summary:        Attribute for initializing logging and/or tracing before running
 License:        Apache-2.0 OR MIT
 URL:            https://crates.io/crates/test-log
 Source:         %{crates_source}
+# Manually created patch for downstream crate metadata changes
+# * Allow rstest through 0.29:
+#   https://github.com/d-e-s-o/test-log/pull/72#issuecomment-7279220643
+Patch:          test-log-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

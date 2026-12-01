@@ -3,7 +3,7 @@
 %global provider org.gnome.Lollypop
 
 Name:           lollypop
-Version:        1.4.48
+Version:        1.4.49
 Release:        1%{?dist}
 Summary:        Music player for GNOME
 License:        GPL-3.0-or-later
@@ -86,6 +86,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.metainf
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Mon Nov 30 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.49-1
+- Update to 1.4.49
+
 * Sun Oct 11 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.48-1
 - Update to 1.4.48
 

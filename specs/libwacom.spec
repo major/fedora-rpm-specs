@@ -1,5 +1,5 @@
 Name:           libwacom
-Version:        2.20.0
+Version:        2.20.1
 Release:        1%{?dist}
 Summary:        Tablet Information Client Library
 Requires:       %{name}-data
@@ -94,6 +94,9 @@ install -d ${RPM_BUILD_ROOT}/%{_udevrulesdir}
 %{_mandir}/man1/libwacom-show-stylus.1*
 
 %changelog
+* Mon Nov 30 2026 Peter Hutterer <peter.hutterer@redhat.com> - 2.20.1-1
+- libwacom 2.20.1
+
 * Mon Sep 07 2026 Peter Hutterer <peter.hutterer@redhat.com> - 2.20.0-1
 - libwacom 2.20.0
 

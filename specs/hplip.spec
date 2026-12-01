@@ -7,7 +7,7 @@
 Summary: HP Linux Imaging and Printing Project
 Name: hplip
 Version: 3.26.6
-Release: 2%{?dist}
+Release: 3%{?dist}
 # most files (base/*, *, ui*/...) - GPL2+
 # prnt/hpijs/ jpeg related files - IJG
 # prnt/* - BSD-3-Clause-HP - it is modified a little, asked here https://gitlab.com/fedora/legal/fedora-license-data/-/issues/267
@@ -1006,6 +1006,9 @@ find doc/images -type f -exec chmod 644 {} \;
 %config(noreplace) %{_sysconfdir}/sane.d/dll.d/hpaio
 
 %changelog
+* Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 3.26.6-3
+- rebuilt for cups 2.4.20
+
 * Mon Oct 12 2026 Zdenek Dohnal <zdohnal@redhat.com> - 3.26.6-2
 - scanning fails on Photosmart 5520 (USB), http_read: response exceeds buffer
   (fedora#2548961)

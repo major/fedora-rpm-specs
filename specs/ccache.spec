@@ -12,7 +12,7 @@
 %global relccache %(%abs2rel %{_bindir}/ccache %{_libdir}/ccache)
 
 Name:           ccache
-Version:        4.14.3
+Version:        4.14.4
 Release:        1%{?dist}
 Summary:        C/C++ compiler cache
 
@@ -240,6 +240,9 @@ done\
 
 
 %changelog
+* Mon Nov 30 2026 Gwyn Ciesla <gwync@protonmail.com> - 4.14.4-1
+- 4.14.4
+
 * Mon Nov 09 2026 Gwyn Ciesla <gwync@protonmail.com> - 4.14.3-1
 - 4.14.3
 

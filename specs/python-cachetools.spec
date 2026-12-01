@@ -1,5 +1,5 @@
 Name:           python-cachetools
-Version:        8.0.3
+Version:        8.0.4
 Release:        %autorelease
 Summary:        Extensible memoizing collections and decorators
 

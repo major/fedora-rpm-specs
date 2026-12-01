@@ -1,6 +1,6 @@
 Name:           chkrootkit
 Version:        0.60
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Tool to locally check for signs of a rootkit
 License:        BSD-2-Clause AND GPL-2.0-or-later
 URL:            http://www.chkrootkit.org
@@ -48,6 +48,7 @@ sed -i -e 's!\s\+@strip.*!!g' Makefile
 
 
 %build
+make clean #Needed for 0.60 which ships prebuild aarch64 binaries
 make sense CC="%{__cc} $RPM_OPT_FLAGS -D_FILE_OFFSET_BITS=64"
 
 
@@ -94,6 +95,9 @@ install -p -m0644 %{SOURCE6} .
 
 
 %changelog
+* Mon Nov 30 2026 Gwyn Ciesla <gwync@protonmail.com> - 0.60-2
+- Remove rebuild aarch64 binaries at build time.
+
 * Wed Nov 18 2026 Gwyn Ciesla <gwync@protonmail.com> - 0.60-1
 - 0.60
 

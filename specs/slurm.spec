@@ -1,10 +1,18 @@
+# The compat packages (slurm26.05, slurm26.11, ...) have a versioned `Name`.
+# Upstream paths and file names contain the unversioned name on every package.
+%global base_name slurm
+
+# `%doc` installs into a directory named after the package by default.
+# The upstream HTML documentation is always installed into `doc/slurm`.
+%global _docdir_fmt %{base_name}
+
 # Upstream tarballs use an additional release number
 %global ups_rel 1
 
 %if "%{ups_rel}" == "1"
-%global name_version %{name}-%{version}
+%global name_version %{base_name}-%{version}
 %else
-%global name_version %{name}-%{version}-%{ups_rel}
+%global name_version %{base_name}-%{version}-%{ups_rel}
 %endif
 
 # follow arch-inclusions for ucx
@@ -128,6 +136,22 @@ Requires:       ucx
 %endif
 %{?systemd_requires}
 
+# A compat package installs the same files as every other Slurm package.
+# Each compat subpackage therefore conflicts with the subpackage of the same
+# unversioned name. It also provides that unversioned name, so that
+# `dnf install slurm-devel` and `Requires: slurm-libs` work with a compat package.
+# rpm and dnf ignore a conflict between a package and its own `Provides`.
+%if "%{name}" != "%{base_name}"
+%define compat_deps() \
+Provides: %{base_name}%{?1:-%{1}} = %{version}-%{release} \
+Provides: %{base_name}%{?1:-%{1}}%{?_isa} = %{version}-%{release} \
+Conflicts: %{base_name}%{?1:-%{1}} \
+%{nil}
+%else
+%define compat_deps() %{nil}
+%endif
+%compat_deps
+
 %description
 Slurm is an open source, fault-tolerant, and highly scalable
 cluster management and job scheduling system for Linux clusters.
@@ -140,6 +164,7 @@ job management, scheduling and accounting modules.
 
 %package devel
 Summary: Development package for Slurm
+%compat_deps devel
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 %description devel
 Development package for Slurm.  This package includes the header files
@@ -147,12 +172,14 @@ and libraries for the Slurm API.
 
 %package doc
 Summary: Slurm documentation
+%compat_deps doc
 %description doc
 Documentation package for Slurm.  Includes documentation and
 html-based configuration tools for Slurm.
 
 %package gui
 Summary: Slurm gui and visual tools
+%compat_deps gui
 Requires: %{name}%{?_isa} = %{version}-%{release}
 %description gui
 This package contains the Slurm visual tool sview and
@@ -160,11 +187,13 @@ its respective man pages.
 
 %package libs
 Summary: Slurm shared libraries
+%compat_deps libs
 %description libs
 Slurm shared libraries.
 
 %package slurmctld
 Summary: Slurm controller daemon
+%compat_deps slurmctld
 Requires: %{name}%{?_isa} = %{version}-%{release}
 %description slurmctld
 Slurm controller daemon. Used to manage the job queue, schedule jobs,
@@ -173,12 +202,14 @@ to launch jobs.
 
 %package slurmd
 Summary: Slurm compute node daemon
+%compat_deps slurmd
 Requires: %{name}%{?_isa} = %{version}-%{release}
 %description slurmd
 Slurm compute node daemon. Used to launch jobs on compute nodes
 
 %package slurmdbd
 Summary: Slurm database daemon
+%compat_deps slurmdbd
 Requires: %{name}%{?_isa} = %{version}-%{release}
 %description slurmdbd
 Slurm database daemon. Used to accept and process database RPCs and upload
@@ -186,6 +217,7 @@ database changes to slurmctld daemons on each cluster.
 
 %package slurmrestd
 Summary: Slurm REST API deamon
+%compat_deps slurmrestd
 Requires: %{name}%{?_isa} = %{version}-%{release}
 %description slurmrestd
 Slurm REST API daemon.  The slurmrestd daemon is designed to allow clients
@@ -193,6 +225,7 @@ to communicate with Slurm via a REST API.
 
 %package sackd
 Summary: Slurm Auth and Cred Kiosk daemon
+%compat_deps sackd
 Requires: %{name}%{?_isa} = %{version}-%{release}
 %description sackd
 Slurm Auth and Cred Kiosk daemon. It can be used on login nodes that are not
@@ -204,6 +237,7 @@ running slurmd daemons to allow authentication to the cluster.
 
 %package contribs
 Summary: Perl tools to print Slurm job state information
+%compat_deps contribs
 Requires: %{name}-perlapi%{?_isa} = %{version}-%{release}
 %description contribs
 Slurm contribution package which includes the programs seff,
@@ -212,6 +246,7 @@ for more information.
 
 %package nss_slurm
 Summary: NSS plugin for slurm
+%compat_deps nss_slurm
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 %description nss_slurm
 nss_slurm is an optional NSS plugin that can permit passwd and group resolution
@@ -221,12 +256,14 @@ SSSD, or NSLCD.
 
 %package openlava
 Summary: Openlava/LSF wrappers for transition from OpenLava/LSF to Slurm
+%compat_deps openlava
 Requires: %{name}-perlapi%{?_isa} = %{version}-%{release}
 %description openlava
 OpenLava wrapper scripts used for helping migrate from OpenLava/LSF to Slurm.
 
 %package pam_slurm
 Summary: PAM module for restricting access to compute nodes via Slurm
+%compat_deps pam_slurm
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 %description pam_slurm
 This module restricts access to compute nodes in a cluster where Slurm
@@ -236,6 +273,7 @@ on the node according to Slurm.
 
 %package perlapi
 Summary: Perl API to Slurm
+%compat_deps perlapi
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 %description perlapi
 Perl API package for Slurm.  This package includes the perl API to provide a
@@ -243,6 +281,7 @@ helpful interface to Slurm through Perl.
 
 %package torque
 Summary: Torque/PBS wrappers for transition from Torque/PBS to Slurm
+%compat_deps torque
 Requires: %{name}%{?_isa} = %{version}-%{release}
 Requires: %{name}-perlapi%{?_isa} = %{version}-%{release}
 %description torque
@@ -257,10 +296,10 @@ cp %SOURCE2 etc/slurmdbd.conf
 cp %SOURCE2 etc/slurmdbd.conf.example
 mkdir -p share/applications
 mkdir -p share/icons/hicolor/128x128/apps
-cp %SOURCE3 share/applications/%{name}-sview.desktop
-cp %SOURCE4 share/icons/hicolor/128x128/apps/%{name}.png
+cp %SOURCE3 share/applications/%{base_name}-sview.desktop
+cp %SOURCE4 share/icons/hicolor/128x128/apps/%{base_name}.png
 mkdir -p extras
-cp %SOURCE5 extras/%{name}-setuser.in
+cp %SOURCE5 extras/%{base_name}-setuser.in
 
 
 %build
@@ -272,7 +311,7 @@ export CFLAGS="%{build_cflags} -fcommon"
 # use -z lazy to allow dlopen with unresolved symbols
 export LDFLAGS="%{build_ldflags} -Wl,-z,lazy"
 %configure \
-  --sysconfdir=%{_sysconfdir}/%{name} \
+  --sysconfdir=%{_sysconfdir}/%{base_name} \
   --with-pam_dir=%{_libdir}/security \
   --enable-pam \
   --enable-really-no-cray \
@@ -300,15 +339,15 @@ sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 
 # configure extras/slurm-setuser script
 sed -r '
-s|^dir_conf=.*|dir_conf="%{_sysconfdir}/%{name}"|g;
-s|^dir_log=.*|dir_log="%{_var}/log/%{name}"|g;
-s|^dir_run=.*|dir_run="%{_rundir}/%{name}"|g;
-s|^dir_spool=.*|dir_spool="%{_var}/spool/%{name}"|g;
+s|^dir_conf=.*|dir_conf="%{_sysconfdir}/%{base_name}"|g;
+s|^dir_log=.*|dir_log="%{_var}/log/%{base_name}"|g;
+s|^dir_run=.*|dir_run="%{_rundir}/%{base_name}"|g;
+s|^dir_spool=.*|dir_spool="%{_var}/spool/%{base_name}"|g;
 s|^dir_tmpfiles_d=.*|dir_tmpfiles_d="%{_tmpfilesdir}"|g;' \
-    extras/%{name}-setuser.in > extras/%{name}-setuser
+    extras/%{base_name}-setuser.in > extras/%{base_name}-setuser
 
 # patch the test files
-sed -i 's|"PluginDir=" SLURM_PREFIX "/lib/slurm/\\n"|"PluginDir=%{buildroot}%{_libdir}/%{name}/\\n"|g' testsuite/slurm_unit/common/serializer-test.c
+sed -i 's|"PluginDir=" SLURM_PREFIX "/lib/slurm/\\n"|"PluginDir=%{buildroot}%{_libdir}/%{base_name}/\\n"|g' testsuite/slurm_unit/common/serializer-test.c
 
 # build base packages
 %make_build
@@ -321,16 +360,16 @@ sed -i 's|"PluginDir=" SLURM_PREFIX "/lib/slurm/\\n"|"PluginDir=%{buildroot}%{_l
 %make_install
 %make_build DESTDIR=%{buildroot} install-contrib
 
-install -d -m 0755 %{buildroot}%{_sysconfdir}/%{name}
+install -d -m 0755 %{buildroot}%{_sysconfdir}/%{base_name}
 install -d -m 0755 %{buildroot}%{_unitdir}
 install -m 0644 -p etc/cgroup.conf.example \
-    %{buildroot}%{_sysconfdir}/%{name}
+    %{buildroot}%{_sysconfdir}/%{base_name}
 install -m 0644 -p etc/cgroup.conf.example \
-    %{buildroot}%{_sysconfdir}/%{name}/cgroup.conf
-install -m 0644 -p etc/slurm.conf %{buildroot}%{_sysconfdir}/%{name}
-install -m 0644 -p etc/slurm.conf.example %{buildroot}%{_sysconfdir}/%{name}
-install -m 0600 -p etc/slurmdbd.conf %{buildroot}%{_sysconfdir}/%{name}
-install -m 0600 -p etc/slurmdbd.conf.example %{buildroot}%{_sysconfdir}/%{name}
+    %{buildroot}%{_sysconfdir}/%{base_name}/cgroup.conf
+install -m 0644 -p etc/slurm.conf %{buildroot}%{_sysconfdir}/%{base_name}
+install -m 0644 -p etc/slurm.conf.example %{buildroot}%{_sysconfdir}/%{base_name}
+install -m 0600 -p etc/slurmdbd.conf %{buildroot}%{_sysconfdir}/%{base_name}
+install -m 0600 -p etc/slurmdbd.conf.example %{buildroot}%{_sysconfdir}/%{base_name}
 install -m 0644 -p etc/slurmctld.service %{buildroot}%{_unitdir}
 install -m 0644 -p etc/slurmd.service %{buildroot}%{_unitdir}
 install -m 0644 -p etc/slurmdbd.service %{buildroot}%{_unitdir}
@@ -338,15 +377,15 @@ install -m 0644 -p etc/slurmrestd.service %{buildroot}%{_unitdir}
 
 # tmpfiles.d file for creating /run/slurm dir after reboot
 install -d -m 0755 %{buildroot}%{_tmpfilesdir}
-cat  >%{buildroot}%{_tmpfilesdir}/%{name}.conf <<EOF
-D %{_rundir}/%{name} 0755 root root -
+cat  >%{buildroot}%{_tmpfilesdir}/%{base_name}.conf <<EOF
+D %{_rundir}/%{base_name} 0755 root root -
 EOF
 
 # logrotate.d file for /var/log/slurm logging
-install -d -m 0755 %{buildroot}%{_var}/log/%{name}
+install -d -m 0755 %{buildroot}%{_var}/log/%{base_name}
 install -d -m 0755 %{buildroot}%{_sysconfdir}/logrotate.d
-cat >%{buildroot}%{_sysconfdir}/logrotate.d/%{name} <<EOF
-%{_var}/log/%{name}/*.log {
+cat >%{buildroot}%{_sysconfdir}/logrotate.d/%{base_name} <<EOF
+%{_var}/log/%{base_name}/*.log {
     missingok
     notifempty
     copytruncate
@@ -355,26 +394,26 @@ cat >%{buildroot}%{_sysconfdir}/logrotate.d/%{name} <<EOF
 EOF
 
 # /var/run/slurm, /var/spool/slurm dirs, (ghost) pid files
-install -d -m 0755 %{buildroot}%{_rundir}/%{name}
-install -d -m 0755 %{buildroot}%{_var}/spool/%{name}/ctld
-install -d -m 0755 %{buildroot}%{_var}/spool/%{name}/d
-touch %{buildroot}%{_rundir}/%{name}/slurmctld.pid
-touch %{buildroot}%{_rundir}/%{name}/slurmd.pid
-touch %{buildroot}%{_rundir}/%{name}/slurmdbd.pid
+install -d -m 0755 %{buildroot}%{_rundir}/%{base_name}
+install -d -m 0755 %{buildroot}%{_var}/spool/%{base_name}/ctld
+install -d -m 0755 %{buildroot}%{_var}/spool/%{base_name}/d
+touch %{buildroot}%{_rundir}/%{base_name}/slurmctld.pid
+touch %{buildroot}%{_rundir}/%{base_name}/slurmd.pid
+touch %{buildroot}%{_rundir}/%{base_name}/slurmdbd.pid
 
 # install desktop file for sview GTK+ program
 desktop-file-install \
     --dir=%{buildroot}%{_datadir}/applications \
-    share/applications/%{name}-sview.desktop
+    share/applications/%{base_name}-sview.desktop
 
 # install desktop icon for sview GTK+ program
 install -d -m 0755 %{buildroot}%{_datadir}/icons/hicolor/128x128/apps
-install -m 0644 share/icons/hicolor/128x128/apps/%{name}.png \
-    %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/%{name}.png
+install -m 0644 share/icons/hicolor/128x128/apps/%{base_name}.png \
+    %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/%{base_name}.png
 
 # install the extras/slurm-setuser script
-install -m 0755 extras/%{name}-setuser \
-    %{buildroot}%{_bindir}/%{name}-setuser
+install -m 0755 extras/%{base_name}-setuser \
+    %{buildroot}%{_bindir}/%{base_name}-setuser
 
 install -m 0755 contribs/sjstat %{buildroot}%{_bindir}/sjstat
 
@@ -391,9 +430,9 @@ do
 done
 
 # contribs docs
-install -d -m 0755 %{buildroot}%{_docdir}/%{name}/contribs/lua
-install -m 0644 contribs/README %{buildroot}%{_docdir}/%{name}/contribs
-install -m 0644 contribs/lua/*.lua %{buildroot}%{_docdir}/%{name}/contribs/lua
+install -d -m 0755 %{buildroot}%{_docdir}/%{base_name}/contribs/lua
+install -m 0644 contribs/README %{buildroot}%{_docdir}/%{base_name}/contribs
+install -m 0644 contribs/lua/*.lua %{buildroot}%{_docdir}/%{base_name}/contribs/lua
 
 # remove libtool archives
 find %{buildroot} -name \*.a -o -name \*.la | xargs rm -f
@@ -401,14 +440,14 @@ find %{buildroot} -name \*.a -o -name \*.la | xargs rm -f
 rm -rf %{buildroot}%{_libdir}/libslurmfull.so
 rm -rf %{buildroot}%{_libdir}/libslurm_pmi.so
 # remove auth_none plugin
-rm -f %{buildroot}%{_libdir}/%{name}/auth_none.so
+rm -f %{buildroot}%{_libdir}/%{base_name}/auth_none.so
 # remove example plugins
-rm -f %{buildroot}%{_libdir}/%{name}/job_submit_defaults.so
-rm -f %{buildroot}%{_libdir}/%{name}/job_submit_logging.so
-rm -f %{buildroot}%{_libdir}/%{name}/job_submit_partition.so
+rm -f %{buildroot}%{_libdir}/%{base_name}/job_submit_defaults.so
+rm -f %{buildroot}%{_libdir}/%{base_name}/job_submit_logging.so
+rm -f %{buildroot}%{_libdir}/%{base_name}/job_submit_partition.so
 # remove cray files
-rm -f %{buildroot}%{_libdir}/%{name}/*datawarp*.so
-rm -f %{buildroot}%{_libdir}/%{name}/*cray*.so
+rm -f %{buildroot}%{_libdir}/%{base_name}/*datawarp*.so
+rm -f %{buildroot}%{_libdir}/%{base_name}/*cray*.so
 rm -f %{buildroot}%{_mandir}/man5/cray*
 rm -f %{buildroot}%{_sbindir}/capmc*
 rm -f %{buildroot}%{_sbindir}/slurmsmwd*
@@ -417,7 +456,7 @@ rm -f %{buildroot}%{perl_vendorarch}/auto/Slurm*/.packlist
 rm -f %{buildroot}%{perl_vendorarch}/auto/Slurm*/Slurm*.bs
 rm -f %{buildroot}%{perl_archlib}/perllocal.pod
 # remove other example stuff
-rm -f %{buildroot}%{_libdir}/%{name}/site_factor_example.so
+rm -f %{buildroot}%{_libdir}/%{base_name}/site_factor_example.so
 
 # Fix the bash-completion symlinks
 pushd %{buildroot}%{_datadir}/bash-completion/completions
@@ -444,16 +483,16 @@ popd
 %files
 %doc CONTRIBUTING.md DISCLAIMER META README.md RELEASE_NOTES.md
 %license COPYING LICENSE.OpenSSL
-%dir %{_libdir}/%{name}
-%dir %{_rundir}/%{name}
-%dir %{_sysconfdir}/%{name}
-%dir %{_var}/log/%{name}
-%dir %{_var}/spool/%{name}
-%dir %{_var}/spool/%{name}/ctld
-%dir %{_var}/spool/%{name}/d
-%config(noreplace) %{_sysconfdir}/%{name}/cgroup.conf
-%config(noreplace) %{_sysconfdir}/%{name}/slurm.conf
-%config(noreplace) %{_sysconfdir}/logrotate.d/%{name}
+%dir %{_libdir}/%{base_name}
+%dir %{_rundir}/%{base_name}
+%dir %{_sysconfdir}/%{base_name}
+%dir %{_var}/log/%{base_name}
+%dir %{_var}/spool/%{base_name}
+%dir %{_var}/spool/%{base_name}/ctld
+%dir %{_var}/spool/%{base_name}/d
+%config(noreplace) %{_sysconfdir}/%{base_name}/cgroup.conf
+%config(noreplace) %{_sysconfdir}/%{base_name}/slurm.conf
+%config(noreplace) %{_sysconfdir}/logrotate.d/%{base_name}
 %{_bindir}/sacct
 %{_bindir}/sacctmgr
 %{_bindir}/salloc
@@ -475,49 +514,49 @@ popd
 %{_bindir}/sstat
 %{_bindir}/strigger
 %{_bindir}/swait
-%{_bindir}/%{name}-setuser
+%{_bindir}/%{base_name}-setuser
 %{_datadir}/bash-completion/completions/*
-%{_libdir}/%{name}/accounting_storage_*.so
-%{_libdir}/%{name}/acct_gather_*.so
-%{_libdir}/%{name}/auth_jwt.so
-%{_libdir}/%{name}/auth_munge.so
-%{_libdir}/%{name}/auth_slurm.so
-%{_libdir}/%{name}/burst_buffer_lua.so
-%{_libdir}/%{name}/certgen_script.so
-%{_libdir}/%{name}/certmgr_script.so
-%{_libdir}/%{name}/cgroup_v1.so
-%{_libdir}/%{name}/cgroup_v2.so
-%{_libdir}/%{name}/cli_filter_*.so
-%{_libdir}/%{name}/compress_lz4.so
-%{_libdir}/%{name}/compress_none.so
-%{_libdir}/%{name}/cred_*.so
-%{_libdir}/%{name}/data_parser_*.so
-%{_libdir}/%{name}/gpu_*.so
-%{_libdir}/%{name}/gres_*.so
-%{_libdir}/%{name}/hash_*.so
-%{_libdir}/%{name}/http_auth_local.so
-%{_libdir}/%{name}/http_parser_llhttp_parser.so
-# %%{_libdir}/%%{name}/job_container_*.so
-%{_libdir}/%{name}/job_submit_*.so
-%{_libdir}/%{name}/jobacct_gather_*.so
-%{_libdir}/%{name}/jobcomp_*.so
-%{_libdir}/%{name}/mcs_*.so
-%{_libdir}/%{name}/metrics_openmetrics.so
-%{_libdir}/%{name}/mpi_*.so
-%{_libdir}/%{name}/namespace_*.so
-%{_libdir}/%{name}/node_features_*.so
-%{_libdir}/%{name}/preempt_*.so
-%{_libdir}/%{name}/prep_script.so
-%{_libdir}/%{name}/priority_*.so
-%{_libdir}/%{name}/proctrack_*.so
-%{_libdir}/%{name}/sched_*.so
-%{_libdir}/%{name}/select_*.so
-%{_libdir}/%{name}/serializer_*.so
-%{_libdir}/%{name}/switch_*.so
-%{_libdir}/%{name}/task_*.so
-%{_libdir}/%{name}/tls_none.so
-%{_libdir}/%{name}/topology_*.so
-%{_libdir}/%{name}/url_parser_internal.so
+%{_libdir}/%{base_name}/accounting_storage_*.so
+%{_libdir}/%{base_name}/acct_gather_*.so
+%{_libdir}/%{base_name}/auth_jwt.so
+%{_libdir}/%{base_name}/auth_munge.so
+%{_libdir}/%{base_name}/auth_slurm.so
+%{_libdir}/%{base_name}/burst_buffer_lua.so
+%{_libdir}/%{base_name}/certgen_script.so
+%{_libdir}/%{base_name}/certmgr_script.so
+%{_libdir}/%{base_name}/cgroup_v1.so
+%{_libdir}/%{base_name}/cgroup_v2.so
+%{_libdir}/%{base_name}/cli_filter_*.so
+%{_libdir}/%{base_name}/compress_lz4.so
+%{_libdir}/%{base_name}/compress_none.so
+%{_libdir}/%{base_name}/cred_*.so
+%{_libdir}/%{base_name}/data_parser_*.so
+%{_libdir}/%{base_name}/gpu_*.so
+%{_libdir}/%{base_name}/gres_*.so
+%{_libdir}/%{base_name}/hash_*.so
+%{_libdir}/%{base_name}/http_auth_local.so
+%{_libdir}/%{base_name}/http_parser_llhttp_parser.so
+# %%{_libdir}/%%{base_name}/job_container_*.so
+%{_libdir}/%{base_name}/job_submit_*.so
+%{_libdir}/%{base_name}/jobacct_gather_*.so
+%{_libdir}/%{base_name}/jobcomp_*.so
+%{_libdir}/%{base_name}/mcs_*.so
+%{_libdir}/%{base_name}/metrics_openmetrics.so
+%{_libdir}/%{base_name}/mpi_*.so
+%{_libdir}/%{base_name}/namespace_*.so
+%{_libdir}/%{base_name}/node_features_*.so
+%{_libdir}/%{base_name}/preempt_*.so
+%{_libdir}/%{base_name}/prep_script.so
+%{_libdir}/%{base_name}/priority_*.so
+%{_libdir}/%{base_name}/proctrack_*.so
+%{_libdir}/%{base_name}/sched_*.so
+%{_libdir}/%{base_name}/select_*.so
+%{_libdir}/%{base_name}/serializer_*.so
+%{_libdir}/%{base_name}/switch_*.so
+%{_libdir}/%{base_name}/task_*.so
+%{_libdir}/%{base_name}/tls_none.so
+%{_libdir}/%{base_name}/topology_*.so
+%{_libdir}/%{base_name}/url_parser_internal.so
 %{_mandir}/man1/sacct.1*
 %{_mandir}/man1/sacctmgr.1*
 %{_mandir}/man1/salloc.1*
@@ -556,8 +595,8 @@ popd
 %{_mandir}/man5/topology.yaml.5*
 %{_mandir}/man8/slurmrestd.8*
 %{_mandir}/man8/spank.8*
-%{_sysconfdir}/%{name}/cgroup*.conf.example
-%{_sysconfdir}/%{name}/slurm.conf.example
+%{_sysconfdir}/%{base_name}/cgroup*.conf.example
+%{_sysconfdir}/%{base_name}/slurm.conf.example
 %{_tmpfilesdir}/slurm.conf
 
 # -----------
@@ -565,21 +604,21 @@ popd
 # -----------
 
 %files devel
-%dir %{_includedir}/%{name}
-%dir %{_libdir}/%{name}/src
-%dir %{_libdir}/%{name}/src/sattach
-%dir %{_libdir}/%{name}/src/srun
-%{_includedir}/%{name}/pmi*.h
-%{_includedir}/%{name}/slurm.h
-%{_includedir}/%{name}/slurm_errno.h
-%{_includedir}/%{name}/slurm_version.h
-%{_includedir}/%{name}/slurmdb.h
-%{_includedir}/%{name}/spank.h
+%dir %{_includedir}/%{base_name}
+%dir %{_libdir}/%{base_name}/src
+%dir %{_libdir}/%{base_name}/src/sattach
+%dir %{_libdir}/%{base_name}/src/srun
+%{_includedir}/%{base_name}/pmi*.h
+%{_includedir}/%{base_name}/slurm.h
+%{_includedir}/%{base_name}/slurm_errno.h
+%{_includedir}/%{base_name}/slurm_version.h
+%{_includedir}/%{base_name}/slurmdb.h
+%{_includedir}/%{base_name}/spank.h
 %{_libdir}/libpmi.so
 %{_libdir}/libpmi2.so
 %{_libdir}/libslurm.so
-%{_libdir}/%{name}/src/sattach/sattach.wrapper.c
-%{_libdir}/%{name}/src/srun/srun.wrapper.c
+%{_libdir}/%{base_name}/src/sattach/sattach.wrapper.c
+%{_libdir}/%{base_name}/src/srun/srun.wrapper.c
 
 # ---------
 # Slurm-doc
@@ -587,11 +626,11 @@ popd
 
 %files doc
 %{_docdir}
-%exclude %{_docdir}/%{name}/CONTRIBUTING.md
-%exclude %{_docdir}/%{name}/DISCLAIMER
-%exclude %{_docdir}/%{name}/META
-%exclude %{_docdir}/%{name}/README.md
-%exclude %{_docdir}/%{name}/RELEASE_NOTES.md
+%exclude %{_docdir}/%{base_name}/CONTRIBUTING.md
+%exclude %{_docdir}/%{base_name}/DISCLAIMER
+%exclude %{_docdir}/%{base_name}/META
+%exclude %{_docdir}/%{base_name}/README.md
+%exclude %{_docdir}/%{base_name}/RELEASE_NOTES.md
 
 # ---------
 # Slurm-gui
@@ -600,7 +639,7 @@ popd
 %files gui
 %{_bindir}/sview
 %{_datadir}/applications/*.desktop
-%{_datadir}/icons/hicolor/*/apps/%{name}.png
+%{_datadir}/icons/hicolor/*/apps/%{base_name}.png
 %{_mandir}/man1/sview.1*
 
 # ----------
@@ -622,7 +661,7 @@ popd
 %{_mandir}/man8/slurmctld.8*
 %{_sbindir}/slurmctld
 %{_unitdir}/slurmctld.service
-%ghost %{_rundir}/%{name}/slurmctld.pid
+%ghost %{_rundir}/%{base_name}/slurmctld.pid
 
 # ------------
 # Slurm-slurmd
@@ -634,29 +673,29 @@ popd
 %{_sbindir}/slurmd
 %{_sbindir}/slurmstepd
 %{_unitdir}/slurmd.service
-%ghost %{_rundir}/%{name}/slurmd.pid
+%ghost %{_rundir}/%{base_name}/slurmd.pid
 
 # --------------
 # Slurm-slurmdbd
 # --------------
 
 %files slurmdbd
-%config(noreplace) %{_sysconfdir}/%{name}/slurmdbd.conf
-%{_libdir}/%{name}/accounting_storage_mysql.so
+%config(noreplace) %{_sysconfdir}/%{base_name}/slurmdbd.conf
+%{_libdir}/%{base_name}/accounting_storage_mysql.so
 %{_mandir}/man5/slurmdbd.conf.5*
 %{_mandir}/man8/slurmdbd.8*
 %{_sbindir}/slurmdbd
-%{_sysconfdir}/%{name}/slurmdbd.conf.example
+%{_sysconfdir}/%{base_name}/slurmdbd.conf.example
 %{_unitdir}/slurmdbd.service
-%ghost %{_rundir}/%{name}/slurmdbd.pid
+%ghost %{_rundir}/%{base_name}/slurmdbd.pid
 
 # ----------------
 # Slurm-slurmrestd
 # ----------------
 
 %files slurmrestd
-%{_libdir}/%{name}/openapi*.so
-%{_libdir}/%{name}/rest*.so
+%{_libdir}/%{base_name}/openapi*.so
+%{_libdir}/%{base_name}/rest*.so
 %{_sbindir}/slurmrestd
 %{_unitdir}/slurmrestd.service
 
@@ -673,11 +712,11 @@ popd
 # --------------
 
 %files contribs
-%dir %{_docdir}/%{name}
-%dir %{_docdir}/%{name}/contribs
-%dir %{_docdir}/%{name}/contribs/lua
-%{_docdir}/%{name}/contribs/README
-%{_docdir}/%{name}/contribs/lua/*.lua
+%dir %{_docdir}/%{base_name}
+%dir %{_docdir}/%{base_name}/contribs
+%dir %{_docdir}/%{base_name}/contribs/lua
+%{_docdir}/%{base_name}/contribs/README
+%{_docdir}/%{base_name}/contribs/lua/*.lua
 %{_bindir}/seff
 %{_bindir}/sgather
 %{_bindir}/sjobexitmod
@@ -747,8 +786,8 @@ popd
 %{_bindir}/qrls
 %{_bindir}/qstat
 %{_bindir}/qsub
-%{_libdir}/%{name}/job_submit_pbs.so
-%{_libdir}/%{name}/spank_pbs.so
+%{_libdir}/%{base_name}/job_submit_pbs.so
+%{_libdir}/%{base_name}/spank_pbs.so
 %{_mandir}/man1/pbsnodes.1*
 %{_mandir}/man1/qalter.1*
 %{_mandir}/man1/qdel.1*

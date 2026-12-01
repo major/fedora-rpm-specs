@@ -9,7 +9,7 @@ Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 BuildRequires:  check-devel
 BuildRequires:  docbook-style-xsl
 BuildRequires:  gcc
-BuildRequires:  gnu-free-mono-fonts
+BuildRequires:  google-noto-sans-mono-fonts
 BuildRequires:  libtsm-devel >= 4.8.0
 BuildRequires:  meson
 BuildRequires:  ncurses

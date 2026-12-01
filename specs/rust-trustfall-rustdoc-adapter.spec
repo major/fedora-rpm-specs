@@ -8,7 +8,7 @@
 %global crate trustfall-rustdoc-adapter
 
 Name:           rust-trustfall-rustdoc-adapter
-Version:        61.0.5
+Version:        61.0.6
 Release:        %autorelease
 Summary:        Trustfall query adapter for rustdoc JSON data
 

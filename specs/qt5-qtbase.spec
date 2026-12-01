@@ -57,7 +57,7 @@
 Name:    qt5-qtbase
 Summary: Qt5 - QtBase components
 Version: 5.15.18
-Release: 6%{?dist}
+Release: 7%{?dist}
 
 # See LGPL_EXCEPTIONS.txt, for exception details
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -1187,8 +1187,11 @@ fi
 
 
 %changelog
+* Mon Nov 30 2026 Jan Grulich <jgrulich@redhat.com> - 5.15.18-7
+- Rebuild (CUPS 2.40.20)
+
 * Tue Oct 13 2026 Than Ngo <than@redhat.com> - 5.15.18-6
-- Fix CVE-2026-19248, denial of Service vulnerability in XML parsing 
+- Fix CVE-2026-19248, denial of Service vulnerability in XML parsing
 
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 5.15.18-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

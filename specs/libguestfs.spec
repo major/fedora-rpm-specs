@@ -35,7 +35,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.61.6
-Release:       1%{?dist}
+Release:       2%{?dist}
 License:       LGPL-2.1-or-later
 
 # Build only for architectures that have a kernel
@@ -135,7 +135,7 @@ BuildRequires: libzstd-devel
 BuildRequires: qemu-img >= 7.2.0
 
 %if 0%{verify_tarball_signature}
-BuildRequires: gnupg2
+BuildRequires: openpgpverify
 %endif
 
 # For language bindings.
@@ -623,7 +623,7 @@ for %{name}.
 
 %prep
 %if 0%{verify_tarball_signature}
-%{gpgverify} --keyring='%{SOURCE7}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE7}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %endif
 %autosetup -S git -N
 %autopatch -p1 -M 999
@@ -1031,6 +1031,9 @@ rm ocaml/html/.gitignore
 
 
 %changelog
+* Mon Nov 30 2026 Jakub Jelen <jjelen@redhat.com> - 1:1.61.6-2
+- Verify upstream source signatures with openpgpverify
+
 * Sat Nov 07 2026 Richard W.M. Jones <rich@annexia.org> - 1:1.61.6-1
 - New upstream development version 1.61.6
 

@@ -19,6 +19,10 @@ Summary:        The Crystal Programming Language
 License:        Apache-2.0 WITH Swift-exception AND Apache-2.0 AND (Apache-2.0 WITH LLVM-exception OR BSL-1.0) AND BSD-3-Clause AND MIT
 URL:            https://crystal-lang.org
 Source0:        https://github.com/crystal-lang/crystal/archive/%{version}/crystal-%{version}.tar.gz
+# Avoid 200x self-forking std_spec GC contention timeouts on many-core builders
+# Upstream: https://github.com/crystal-lang/crystal/issues/17764
+# Upstream: https://github.com/crystal-lang/crystal/pull/17869
+Patch0:         crystal-1.22.3-process-spec-use-sh-exit.patch
 
 # Bootstrap seed tarballs (only used when --with bootstrap is enabled)
 %if %{with bootstrap}
@@ -84,16 +88,16 @@ Requires:       gc-devel%{?_isa} >= 7.6.0
 Requires:       gc-devel%{?_isa} >= 8.2.0
 %endif
 Requires:       gcc
+Requires:       gmp-devel%{?_isa}
 Requires:       libevent-devel%{?_isa}
+Requires:       libxml2-devel%{?_isa}
+Requires:       libyaml-devel%{?_isa}
 Requires:       lld
+Requires:       openssl-devel%{?_isa}
 Requires:       pcre2-devel%{?_isa}
 Requires:       pkgconf-pkg-config
-Recommends:     gmp-devel%{?_isa}
-Recommends:     libxml2-devel%{?_isa}
-Recommends:     libyaml-devel%{?_isa}
-Recommends:     openssl-devel%{?_isa}
+Requires:       zlib-devel%{?_isa}
 Recommends:     shards
-Recommends:     zlib-devel%{?_isa}
 
 Provides:       %{name} = %{version}-%{release}
 Provides:       %{name}%{?_isa} = %{version}-%{release}
@@ -194,7 +198,7 @@ export LLVM_CONFIG=$(find %{_bindir} -name "llvm-config*" -print -quit)
     MANDIR=%{_mandir}
 
 # Ensure Crystal shared directories exist
-mkdir -p %{buildroot}%{_datadir}/crystal
+mkdir -p %{buildroot}%{_datadir}/crystal/shards
 
 %if %{with doc}
 # Install API documentation
@@ -230,6 +234,7 @@ make std_spec \
 %{_bindir}/crystal
 %{_mandir}/man1/crystal*.1*
 %dir %{_datadir}/crystal
+%dir %{_datadir}/crystal/shards
 %{_datadir}/crystal/src
 %{_datadir}/bash-completion/completions/crystal
 %{_datadir}/zsh/site-functions/_crystal

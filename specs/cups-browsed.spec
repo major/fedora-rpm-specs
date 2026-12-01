@@ -10,7 +10,7 @@
 Name: cups-browsed
 Epoch: 1
 Version: 2.1.1
-Release: 8%{?dist}
+Release: 9%{?dist}
 Summary: Daemon for local auto-installation of remote printers
 # the CUPS exception text is the same as LLVM exception, so using that name with
 # agreement from legal team
@@ -217,6 +217,9 @@ fi
 
 
 %changelog
+* Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.1.1-9
+- rebuilt for cups 2.4.20
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.1.1-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

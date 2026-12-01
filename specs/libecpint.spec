@@ -5,14 +5,12 @@
 %endif
 
 Name:           libecpint
-Version:        1.0.7
-Release:        18%{?dist}
+Version:        1.1.0
+Release:        1%{?dist}
 Summary:        Efficient evaluation of integrals over ab initio effective core potentials
 License:        MIT
 Url:            https://github.com/robashaw/libecpint
 Source0:        https://github.com/robashaw/libecpint/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-# Fix build with libcerf 3 - https://github.com/robashaw/libecpint/pull/66
-Patch:          libecpint-cerf3.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  cmake >= 3.12
@@ -51,9 +49,6 @@ This package contains development headers and libraries for libecpint.
 
 %prep
 %autosetup -p1
-# gtest 1.17.0 requires C++17 or later
-# https://github.com/robashaw/libecpint/issues/58
-sed -r -i 's/\b(CMAKE_CXX_STANDARD[[:blank:]]+)11\b/\117/' CMakeLists.txt
 
 %build
 %cmake %{?with_libcerf:-DLIBECPINT_USE_CERF=ON}
@@ -80,6 +75,10 @@ sed -r -i 's/\b(CMAKE_CXX_STANDARD[[:blank:]]+)11\b/\117/' CMakeLists.txt
 %{_libdir}/lib*.so
 
 %changelog
+* Tue Dec 01 2026 Christoph Junghans <junghans@votca.org> - 1.1.0-1
+- Version bump to v1.1.0
+- Fixes: rhbz#2576157
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.7-18
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

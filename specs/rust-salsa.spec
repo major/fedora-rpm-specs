@@ -5,7 +5,7 @@
 %global crate salsa
 
 Name:           rust-salsa
-Version:        0.28.6
+Version:        0.28.7
 Release:        %autorelease
 Summary:        Generic framework for on-demand, incrementalized computation
 
@@ -19,9 +19,10 @@ Patch:          salsa-fix-metadata-auto.diff
 # * Allow older test-log 0.2.19 for now; upstream pinned 0.2.21, but none of the
 #   changes are actually required. See
 #   https://bugzilla.redhat.com/show_bug.cgi?id=2459446.
-# * Allow older trybuild 1.0.120 for now; upstream pinned 1.0.123, but none of
-#   the changes are actually required. See
-#   https://bugzilla.redhat.com/show_bug.cgi?id=2529691.
+# * Until rust-notify-debouncer-mini can be updated to 0.8.0,
+#   https://bugzilla.redhat.com/show_bug.cgi?id=2579755, patch out the
+#   notify-debouncer-mini dev-dependency and the lazy-input example that would
+#   require it.
 Patch:          salsa-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

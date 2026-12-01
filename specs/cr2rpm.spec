@@ -1,5 +1,5 @@
 Name:           cr2rpm
-Version:        0.3.0
+Version:        0.3.1
 Release:        %autorelease
 Summary:        Generate RPM spec files from Crystal shard manifests
 

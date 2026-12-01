@@ -1,24 +1,20 @@
 Name:           autotrace
-Version:        0.31.9
+Version:        0.31.14
 Release:        %autorelease
 Summary:        Utility for converting bitmaps to vector graphics
 License:        GPL-2.0-or-later and LGPL-2.1-or-later
-URL:            http://autotrace.sourceforge.net/
-Source0:        https://github.com/%{name}/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
-# https://github.com/autotrace/autotrace/pull/105
-Patch0:	autotrace-0.31.9-pr105-ImageMagick7.patch
-# https://github.com/autotrace/autotrace/pull/108
-Patch1:	autotrace-0.31.9-expected-test-failure-no-imagemagick.patch
+URL:            https://autotrace.sourceforge.net/
+Source:	        https://github.com/%{name}/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
 # No ImageMagick in RHEL 8 and future releases
 %if 0%{?rhel} < 8
-BuildRequires:	ImageMagick-devel
+BuildRequires:	ImageMagick-devel >= 7.0.1
 %endif
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	gcc
 BuildRequires:	gcc-c++
-BuildRequires:	gettext-devel
-BuildRequires:	glib2-devel
+BuildRequires:	gettext-devel >= 0.19.8
+BuildRequires:	glib2-devel >= 2.58
 BuildRequires:	intltool
 BuildRequires:	libpng-devel > 2:1.2
 BuildRequires:	libstdc++-devel
@@ -26,7 +22,7 @@ BuildRequires:	libtiff-devel
 BuildRequires:	libtool
 BuildRequires:	make
 BuildRequires:	procps-ng
-BuildRequires:	pstoedit-devel
+BuildRequires:	pstoedit-devel >= 3.32.0
 
 
 %description
@@ -76,7 +72,7 @@ make check
 
 %files -f %{name}.lang
 %license COPYING COPYING.LIB
-%doc AUTHORS ChangeLog FAQ NEWS README.md THANKS TODO
+%doc AUTHORS NEWS SECURITY.md README.md THANKS TODO
 %{_bindir}/autotrace
 %{_libdir}/*.so.*
 %{_mandir}/man[^3]/*

@@ -13,7 +13,7 @@
 
 Name: pappl-retrofit
 Version: 1.0b3
-Release: 2%{?dist}
+Release: 3%{?dist}
 # the CUPS exception text is the same as LLVM exception, so using that name with
 # agreement from legal team
 # https://lists.fedoraproject.org/archives/list/legal@lists.fedoraproject.org/message/A7GFSD6M3GYGSI32L2FC5KB22DUAEQI3/
@@ -255,6 +255,9 @@ fi
 
 
 %changelog
+* Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1.0b3-3
+- rebuilt for cups 2.4.20
+
 * Mon Nov 23 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1.0b3-2
 - fix the upgrade script (fedora#2579837)
 

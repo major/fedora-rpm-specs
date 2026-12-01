@@ -13,7 +13,7 @@ for all Elasticsearch-related code in Python. The client's features include:\
 - Pluggable architecture.}
 
 Name:		python-elasticsearch
-Version:	9.4.1
+Version:	9.5.1
 Release:	%autorelease
 Summary:	Client for Elasticsearch
 

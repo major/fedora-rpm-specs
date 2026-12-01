@@ -28,7 +28,7 @@
 }
 
 Name:           sandogasa
-Version:        0.29.0
+Version:        0.29.1
 Release:        %autorelease
 Summary:        A collection of Fedora and CentOS packaging tools
 
@@ -66,10 +66,8 @@ License:        %{shrink:
 }
 # LICENSE.dependencies contains a full license breakdown
 
-URL:            https://github.com/slopfest/sandogasa
+URL:            https://github.com/michel-slm/sandogasa
 Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-# fixes the tests on s390x, where one took s390x for a foreign architecture
-Patch:          %{url}/commit/70eb7154cc70d1a2daf6a9ec2579d5fbb8f68e56.patch#/sandogasa-cbs-host-rpm-arch.patch
 
 # Only binary tools are shipped, no source-only -devel packages for other
 # packages to build against, so nothing needs them on i686. Since 0.28.1,

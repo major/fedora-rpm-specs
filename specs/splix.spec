@@ -1,7 +1,7 @@
 Summary: Driver for QPDL/SPL2 printers (Samsung and several Xerox printers)
 Name: splix
 Version: 2.0.1
-Release: 7%{?dist}
+Release: 8%{?dist}
 License: GPL-2.0-only
 URL: https://openprinting.github.io/splix/
 Source0: https://github.com/OpenPrinting/%{name}/releases/download/%{version}/%{name}-%{version}.tar.xz
@@ -72,6 +72,9 @@ CXXFLAGS="%{optflags} -fno-strict-aliasing" \
 %{_datadir}/cups/drv/splix
 
 %changelog
+* Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 2.0.1-8
+- rebuilt for cups 2.4.20
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.1-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

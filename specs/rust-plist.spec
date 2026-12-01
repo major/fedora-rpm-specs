@@ -5,7 +5,7 @@
 %global crate plist
 
 Name:           rust-plist
-Version:        1.10.4
+Version:        1.10.5
 Release:        %autorelease
 Summary:        Rusty plist parser
 

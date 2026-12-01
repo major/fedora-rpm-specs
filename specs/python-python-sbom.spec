@@ -86,6 +86,15 @@ Summary:        %{summary}
 # https://bugzilla.redhat.com/show_bug.cgi?id=2542129
 %pyproject_patch_dependency pytest-mock:set_lower:3.15.1
 
+%if %{defined fc45}
+# Make do with older versions of a few dependencies. We can’t absolutely
+# guarantee that this has no unintended consequences, but tests pass, and a
+# basically-functional python-sbom is much better than none at all.
+%pyproject_patch_dependency hatchling:set_lower:1.31
+%pyproject_patch_dependency installer:set_lower:1.0.1
+%pyproject_patch_dependency packaging:set_lower:26.2
+%endif
+
 
 %generate_buildrequires -p
 export SETUPTOOLS_SCM_PRETEND_VERSION='%{version}'

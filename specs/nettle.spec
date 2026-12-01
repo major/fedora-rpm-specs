@@ -31,6 +31,8 @@ License:        LGPL-3.0-or-later OR GPL-2.0-or-later
 URL:            http://www.lysator.liu.se/~nisse/nettle/
 Source0:	http://www.lysator.liu.se/~nisse/archive/%{name}-%{version}.tar.gz
 Source1:	http://www.lysator.liu.se/~nisse/archive/%{name}-%{version}.tar.gz.sig
+# Refreshed from keyservers (same keys, newer signatures):
+#   sq --home=none network keyserver search 343C2FF0FBEE5EC2EDBEF399F3599FF828C67298 --output nettle-release-keyring.gpg --overwrite
 Source2:	nettle-release-keyring.gpg
 %if 0%{?bootstrap}
 Source100:	%{name}-%{version_old}-hobbled.tar.xz
@@ -57,7 +59,7 @@ BuildRequires:	libtool, automake, autoconf, gettext-devel
 %if %{with fipshmac}
 BuildRequires:  fipscheck
 %endif
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 
 %package devel
 Summary:        Development headers for a low-level cryptographic library
@@ -81,7 +83,7 @@ applications with nettle.
 %prep
 %autosetup -Tb 0 -p1
 
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 
 %if %{with bundle_gmp}
 mkdir -p bundled_gmp

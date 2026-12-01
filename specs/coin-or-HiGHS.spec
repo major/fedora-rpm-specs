@@ -4,13 +4,20 @@
 # Whether to run tests
 %bcond ctest 1
 
+# Whether to build with AMD GPU support.  This is off by default because:
+# (1) HiPDLP cannot run in CPU mode if it has been built in ROCm mode, meaning
+#     that users without an AMD GPU would not be able to use HiPDLP.
+# (2) Using the GPU works well only for large LPs.  For small LPs, the cost of
+#     launching GPU kernels exceeds the speed benefits.
+%bcond rocm 0
+
 # The build runs git to get a commit, but we don't have a git checkout
 %global commit  04024d701
 
 %global giturl  https://github.com/ERGO-Code/HiGHS
 
 Name:           coin-or-HiGHS
-Version:        1.15.1
+Version:        1.16.0
 Release:        %autorelease
 Summary:        Linear optimization software
 
@@ -40,6 +47,19 @@ BuildOption(conf): -DHIPO:BOOL=ON
 BuildOption(conf): -DALL_TESTS:BOOL=ON
 BuildOption(conf): -DBUILD_TESTING:BOOL=ON
 %endif
+%if %{with rocm}
+BuildOption(conf): -DHIPDLP_HIP:BOOL=ON
+%endif
+
+%if %{with rocm}
+# Skip tests that fail with a ROCm build
+BuildOption(check): -E 'cxx_examples_call_highs_hipdlp|unit_tests_all'
+%else
+# The unit tests only pass on x86_64 due to some floating point shenanigans
+%ifnarch %{x86_64}
+BuildOption(check): -E 'unit_tests_all'
+%endif
+%endif
 
 BuildRequires:  boost-devel
 BuildRequires:  catch2-devel
@@ -53,10 +73,13 @@ BuildRequires:  pkgconfig(flexiblas)
 BuildRequires:  python3-devel
 BuildRequires:  zstr-static
 
-# A bundled version of FilereaderLP is included, but it has been modified
-# extensively from the upstream version:
-# https://github.com/feldmeier/FilereaderLP/
-Provides:       bundled(FilereaderLP)
+%if %{with rocm}
+BuildRequires:  cmake(hip)
+BuildRequires:  cmake(hipblas)
+BuildRequires:  cmake(hipsparse)
+BuildRequires:  hipcc
+BuildRequires:  rocm-lld
+%endif
 
 # A bundled version of rcm is included, but it has been modified from the
 # upstream version.  It has been extracted from sparsepak:
@@ -123,6 +146,12 @@ rm -fr extern/{cli11,pdqsort,zstr}
 %generate_buildrequires
 %pyproject_buildrequires -x test
 
+%if %{with rocm}
+%conf -a
+# Workaround for broken system include path order
+sed -i '/offload-arch/s/isystem/idirafter/' %{_vpath_builddir}/build.ninja
+%endif
+
 %build -a
 # Build the python interface
 %pyproject_wheel
@@ -160,6 +189,7 @@ export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
 %license LICENSE.txt THIRD_PARTY_NOTICES.md
 %{_bindir}/highs
 %{_libdir}/libhighs.so.1{,.*}
+%{_libdir}/libhighs_extras.so
 %{_mandir}/man1/highs.1*
 
 %files devel

@@ -1,5 +1,5 @@
 Name:           pspp
-Version:        2.1.3
+Version:        2.1.4
 Release:        %autorelease
 Summary:        A program for statistical analysis of sampled data
 License:        GPL-3.0-or-later

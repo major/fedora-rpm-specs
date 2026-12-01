@@ -17,7 +17,7 @@ Summary: OpenPrinting CUPS filters for CUPS 2.X
 Name:    cups-filters
 Epoch:   1
 Version: 2.0.1
-Release: 17%{?dist}
+Release: 18%{?dist}
 
 # the CUPS exception text is the same as LLVM exception, so using that name with
 # agreement from legal team
@@ -359,6 +359,9 @@ fi
 
 
 %changelog
+* Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.0.1-18
+- rebuilt for cups 2.4.20
+
 * Tue Sep 01 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.0.1-17
 - reject FoomaticRIPOption in foomatic-rip as well
 

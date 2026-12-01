@@ -1,5 +1,5 @@
 Name:		qtee-tas
-Version:	1.0.0
+Version:	1.1.1
 Release:	%autorelease
 Summary:	Qualcomm TEE Trusted Applications
 
@@ -32,7 +32,7 @@ install -d %{buildroot}%{_prefix}/lib/qtee-tas
 cp -a ta/* %{buildroot}%{_prefix}/lib/qtee-tas
 
 %files
-%license LICENSE.txt NO.LOGIN.BINARY.LICENSE.QTI.pdf
+%license LICENSE.txt
 %doc README.md
 %{_prefix}/lib/qtee-tas
 

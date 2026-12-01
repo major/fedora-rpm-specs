@@ -15,7 +15,7 @@
 %bcond_without zstd
 
 Name:		kmod
-Version:	34.3
+Version:	34.4
 Release:	1%{?dist}
 Summary:	Linux kernel module management utilities
 
@@ -205,6 +205,9 @@ install -m 0644 %{SOURCE2} $RPM_BUILD_ROOT%{_sysconfdir}/depmod.d/dist.conf
 %{_libdir}/libkmod.so
 
 %changelog
+* Mon Nov 23 2026 Fedora Release Monitoring <release-monitoring@fedoraproject.org> - 34.4-1
+- Update to 34.4 (rhbz#2581917)
+
 * Mon Nov 02 2026 Josh Boyer <jwboyer@fedoraproject.org> - 34.3-1
 - New upstream v34.3
 - Resolves: rhbz#2564157

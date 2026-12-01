@@ -48,7 +48,7 @@ BuildRequires: pkgconfig(libsystemd)
 Name:    qt6-qtbase
 Summary: Qt6 - QtBase components
 Version: 6.12.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 Url:     http://qt-project.org/
@@ -956,6 +956,9 @@ make check -k ||:
 %{_qt6_datadir}/wayland/protocols/
 
 %changelog
+* Mon Nov 30 2026 Jan Grulich <jgrulich@redhat.com> - 6.12.0-2
+- Rebuild (CUPS 2.40.20)
+
 * Mon Oct 19 2026 Jan Grulich <jgrulich@redhat.com> - 6.12.0-1
 - 6.12.0
 

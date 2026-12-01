@@ -5,7 +5,7 @@
 %global crate tame-index
 
 Name:           rust-tame-index
-Version:        0.27.2
+Version:        0.28.0
 Release:        %autorelease
 Summary:        Access to local and remote cargo registry indices
 

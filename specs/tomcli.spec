@@ -30,8 +30,8 @@ PATH=%{buildroot}%{_bindir}:${PATH}
 %endif
 
 Name:           tomcli
-Version:        0.10.1
-Release:        6%{?dist}
+Version:        0.10.2
+Release:        1%{?dist}
 Summary:        CLI for working with TOML files. Pronounced "tom clee."
 
 License:        MIT
@@ -42,7 +42,7 @@ Source1:        %{furl}/refs/download/v%{version}/tomcli-%{version}.tar.gz.asc
 Source2:        https://meta.sr.ht/~gotmax23.pgp
 
 BuildArch:      noarch
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 BuildRequires:  python3-devel
 %if %{with manpages}
 BuildRequires:  scdoc
@@ -63,7 +63,7 @@ tomcli is a CLI for working with TOML files. Pronounced "tom clee."
 
 
 %prep
-%gpgverify -d0 -s1 -k2
+%openpgpverify -d0 -s1 -k2
 %autosetup -p1
 
 
@@ -143,6 +143,9 @@ test "${newname}" = "not-tomcli"
 
 
 %changelog
+* Mon Nov 30 2026 Maxwell G <maxwell@gtmx.me> - 0.10.2-1
+- Update to 0.10.2.
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.10.1-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

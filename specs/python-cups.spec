@@ -6,7 +6,7 @@
 Summary:       Python bindings for CUPS
 Name:          python-cups
 Version:       2.0.4
-Release:       11%{?dist}
+Release:       12%{?dist}
 # older URL, but still with useful information about pycups
 #URL:           http://cyberelk.net/tim/software/pycups/
 URL:           https://github.com/OpenPrinting/pycups/
@@ -75,6 +75,9 @@ export PYTHONPATH=%{buildroot}%{python3_sitearch}
 %doc examples html
 
 %changelog
+* Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 2.0.4-12
+- rebuilt for cups 2.4.20
+
 * Wed Jul 22 2026 Python Maint <python-maint@redhat.com> - 2.0.4-11
 - Rebuilt for Python 3.15.0b4 ABI change
 

@@ -6,7 +6,7 @@
 %endif
 
 Name: dnsdist
-Version: 2.1.3
+Version: 2.1.4
 Release: %autorelease
 Summary: Highly DNS-, DoS- and abuse-aware loadbalancer
 # Automatically converted from old format: GPLv2 - review is highly recommended.

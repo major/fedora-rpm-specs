@@ -21,6 +21,9 @@ Patch2: rubygem-curb-pr468-deprecate-rb_iterate.patch
 # https://github.com/taf2/curb/commit/b8d8ea969e481d76cf991aacb6cc9fdd17a11ca3
 # Use TypedData API for ruby4.1
 Patch3: rubygem-curb-b8d8ea9-use-TypedData.patch
+# https://github.com/taf2/curb/pull/475
+# curl 8.24.0 removes NTLM support, skipping corresponding testsuite
+Patch4: rubygem-curb-pr475-disable-NTLM-test-for-curl-8_24.patch
 BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
 BuildRequires: ruby-devel
@@ -52,6 +55,7 @@ Documentation for %{name}.
 %patch 1 -p1
 %patch 2 -p1
 %patch 3 -p1
+%patch 4 -p1
 
 %build
 gem build ../%{gem_name}-%{version}.gemspec

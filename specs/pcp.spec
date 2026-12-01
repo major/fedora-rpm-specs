@@ -1,6 +1,6 @@
 Name:    pcp
-Version: 7.2.2
-Release: 3%{?dist}
+Version: 7.2.3
+Release: 1%{?dist}
 Summary: System-level performance monitoring and performance management
 License: GPL-2.0-or-later AND LGPL-2.1-or-later AND CC-BY-3.0
 URL:     https://pcp.io
@@ -10,8 +10,7 @@ Source0: https://github.com/performancecopilot/pcp/releases/pcp-%{version}.tar.g
 ExcludeArch: %{ix86}
 %endif
 
-Patch1: pcp-libbpf.patch
-Patch2: pcp-bpftool.patch
+Patch1: pcp-bpftool.patch
 
 # The additional linker flags break out-of-tree PMDAs.
 # https://bugzilla.redhat.com/show_bug.cgi?id=2043092
@@ -1827,6 +1826,20 @@ collecting metrics from IBM Db2 database servers.
 The ibm_db Python package must be installed separately before use.
 # end pcp-pmda-db2
 
+#
+# pcp-pmda-db2local
+#
+%package pmda-db2local
+License: GPL-2.0-or-later
+Summary: Performance Co-Pilot (PCP) metrics from local IBM Db2 commands
+URL: https://pcp.io
+Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
+Requires: python3-pcp
+%description pmda-db2local
+This package contains the PCP Performance Metrics Domain Agent (PMDA) for
+collecting local IBM Db2 metrics through the Db2 command-line tools.
+# end pcp-pmda-db2local
+
 %if !%{disable_mssql}
 #
 # pcp-pmda-mssql
@@ -2385,6 +2398,10 @@ PCP_GUI='pmchart|pmconfirm|pmdumptext|pmmessage|pmquery|pmsnap|pmtime'
 
 PCP_CONF=$BACKDIR/src/include/pcp.conf
 export PCP_CONF
+# force pcp.env to use the build configuration rather than inheriting
+# values from the packager's environment
+unset PCP_ENV_DONE
+unset PCP_DEMOS_DIR
 . $BACKDIR/src/include/pcp.env
 CFGFILELIST=''
 for f in `echo $BACKDIR/debian/pcp-conf.{install,dirs}`
@@ -2504,6 +2521,24 @@ dso_files=$(awk '/^[^#]/{print $5}' $RPM_BUILD_ROOT%{_sysconfdir}/pcp/local.conf
     | xargs -I{} basename {} | sort -u | tr '\n' '|' | sed 's/|$//')
 dso_dirs=$(awk '/^[^#]/{print $5}' $RPM_BUILD_ROOT%{_sysconfdir}/pcp/local.conf \
     | xargs -I{} dirname {} | xargs -I{} basename {} | sort -u | tr '\n' '|' | sed 's/|$//')
+# The PMDA installation directories hold files owned by several packages
+# (pcp, pcp-pmda-* and pcp-libs) that are not necessarily erased in the
+# same order in which the directory was created.  Make pcp-conf, which
+# all of them depend on and which is therefore erased last, own the
+# directories as well, so that empty directories are removed with the
+# last package instead of being left behind.
+dso_paths=$(awk '/^[^#]/{print $5}' $RPM_BUILD_ROOT%{_sysconfdir}/pcp/local.conf \
+    | xargs -I{} dirname {} | sort -u)
+for d in $dso_paths
+do
+    echo $d >>pcp-conf-files
+    echo %{_pmdasexecdir}/`basename $d` >>pcp-conf-files
+done
+echo %{_pmdasdir} >>pcp-conf-files
+if [ -d $RPM_BUILD_ROOT%{_confdir}/pmrep ]
+then
+    echo %{_confdir}/pmrep >>pcp-conf-files
+fi
 basic_manifest | grep -E "/($dso_files)$" >>pcp-libs-files
 basic_manifest | grep -E "/pmdas/($dso_dirs)/help\.(dir|pag)$" >>pcp-libs-files
 echo %{_rundir}/pmimport >>pcp-libs-files
@@ -2593,6 +2628,7 @@ basic_manifest | keep '(etc/pcp|pmdas)/mailq(/|$)' >pcp-pmda-mailq-files
 basic_manifest | keep '(etc/pcp|pmdas)/mounts(/|$)' >pcp-pmda-mounts-files
 basic_manifest | keep '(etc/pcp|pmdas)/mongodb(/|$)' >pcp-pmda-mongodb-files
 basic_manifest | keep '(etc/pcp|pmdas)/db2(/|$)' >pcp-pmda-db2-files
+basic_manifest | keep '(etc/pcp|pmdas)/db2local(/|$)' >pcp-pmda-db2local-files
 basic_manifest | keep '(etc/pcp|pmdas|pmieconf)/mssql(/|$)' >pcp-pmda-mssql-files
 basic_manifest | keep '(etc/pcp|pmdas)/mysql(/|$)' >pcp-pmda-mysql-files
 basic_manifest | keep '(etc/pcp|pmdas)/named(/|$)' >pcp-pmda-named-files
@@ -2641,7 +2677,7 @@ for pmda_package in \
     activemq amdgpu apache \
     bash bind2 bonding bpf bpftrace \
     chrony cisco \
-    db2 dbping denki docker dm ds389 ds389log \
+    db2 db2local dbping denki docker dm ds389 ds389log \
     elasticsearch \
     farm \
     gfs2 gluster gpfs gpsd \
@@ -2750,6 +2786,19 @@ $1 == "l" {
 %endif
             print $3 >> f;
           }'
+
+# The documentation and dstat packages share directories with other PCP
+# packages that are not necessarily erased in the same order.  List the
+# shared directories for these packages as well, so that the last package
+# to be removed deletes them instead of leaving empty directories behind.
+for d in %{_datadir}/pcp $PCP_DEMOS_DIR
+do
+    echo "%%dir %%attr(755,root,root) $d" >>pcp-doc-files.rpm
+done
+if [ -d $RPM_BUILD_ROOT%{_confdir}/pmrep ]
+then
+    echo "%%dir %%attr(755,root,root) %{_confdir}/pmrep" >>pcp-dstat-files.rpm
+fi
 
 %if !%{disable_systemd}
 mkdir -p $DIST_ROOT/$PCP_SYSTEMDTMPFILES_DIR
@@ -3035,6 +3084,9 @@ exit 0
 
 %preun pmda-db2
 %{pmda_remove "$1" "db2"}
+
+%preun pmda-db2local
+%{pmda_remove "$1" "db2local"}
 
 %if !%{disable_mssql}
 %preun pmda-mssql
@@ -3400,6 +3452,8 @@ fi
 
 %files pmda-db2 -f pcp-pmda-db2-files.rpm
 
+%files pmda-db2local -f pcp-pmda-db2local-files.rpm
+
 %if !%{disable_mssql}
 %files pmda-mssql -f pcp-pmda-mssql-files.rpm
 %endif
@@ -3559,6 +3613,11 @@ fi
 %files zeroconf -f pcp-zeroconf-files.rpm
 
 %changelog
+* Mon Nov 30 2026 Jan Kurik <jkurik@redhat.com> - 7.2.3-1
+- Latest upstream release
+- New subpackage: pcp-pmda-db2local
+- Drop pcp-libbpf.patch (fix merged upstream in 7.2.3)
+
 * Wed Oct 28 2026 William Cohen <wcohen@redhat.com> - 7.2.2-3
 - Backport libbpf and bpftool patches to allow building with linux 7.3 on aarch64
 

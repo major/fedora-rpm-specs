@@ -1,8 +1,8 @@
 %global modname kajiki
 
 Name:               python-kajiki
-Version:            1.0.2
-Release:            9%{?dist}
+Version:            1.0.3
+Release:            1%{?dist}
 Summary:            Really fast well-formed xml templates
 
 License:            MIT
@@ -60,6 +60,9 @@ speed! Don't delay! Pick up your copy of Kajiki today!
 %{_bindir}/kajiki
 
 %changelog
+* Mon Nov 30 2026 Ján ONDREJ (SAL) <ondrejj(at)salstar.sk> - 1.0.3-1
+- Update to upstream.
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.2-9
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

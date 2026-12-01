@@ -1,11 +1,11 @@
 Name:    testssl
-Version: 3.2.3
+Version: 3.2.5
 Release: %autorelease
 
 Summary: Testing TLS/SSL encryption
 License: GPL-2.0-only
 URL:     https://testssl.sh/
-Source0: https://github.com/drwetter/testssl.sh/archive/refs/tags/v%{version}.tar.gz
+Source0: https://github.com/testssl/testssl.sh/archive/refs/tags/v%{version}.tar.gz
 
 BuildArch: noarch
 

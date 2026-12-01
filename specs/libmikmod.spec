@@ -1,17 +1,14 @@
 Summary:        A MOD music file player library
 Name:           libmikmod
-Version:        3.3.13
-Release:        4%{?dist}
-# Automatically converted from old format: GPLv2 and LGPLv2+ - review is highly recommended.
-License:        GPL-2.0-only AND LicenseRef-Callaway-LGPLv2+
+Version:        3.3.17
+Release:        1%{?dist}
+License:        LGPL-2.0-or-later
 URL:            http://mikmod.sourceforge.net/
 Source0:        http://downloads.sourceforge.net/mikmod/libmikmod-%{version}.tar.gz
-Patch0:         libmikmod-64bit.patch
-Patch1:         libmikmod-multilib.patch
-Patch2:         libmikmod-cflags.patch
+Patch0:         libmikmod-multilib.patch
 BuildRequires:  gcc
 BuildRequires:  alsa-lib-devel pulseaudio-libs-devel
-BuildRequires:  autoconf automake libtool make
+BuildRequires:  cmake texinfo
 
 %description
 libmikmod is a library used by the mikmod MOD music file player for
@@ -30,21 +27,23 @@ applications for mikmod.
 
 %prep
 %autosetup -p1
+# lets keep historically built libmikmod without -ffast-math
+sed -i '/LIST(APPEND COMPILER_FLAGS_TO_CHECK "-ffast-math")/d' CMakeLists.txt
 
 %build
-autoreconf -vi
-%configure --enable-dl --enable-alsa --disable-simd
-%make_build
+%cmake \
+	-DENABLE_DL=ON \
+	-DENABLE_ALSA=ON \
+	-DENABLE_SIMD=OFF \
+	-DENABLE_SHARED=ON \
+	-DENABLE_STATIC=OFF
+%cmake_build
 
 %install
-%make_install INSTALL="install -p"
-rm -f %{buildroot}%{_infodir}/dir %{buildroot}%{_libdir}/*.a
-find %{buildroot} -name '*.la' -print -delete
-
-%ldconfig_scriptlets
+%cmake_install
 
 %files
-%doc AUTHORS NEWS README TODO
+%doc AUTHORS NEWS README TODO mikmod.html
 %license COPYING.LIB COPYING.LESSER
 %{_libdir}/libmikmod.so.3*
 
@@ -58,6 +57,9 @@ find %{buildroot} -name '*.la' -print -delete
 %{_mandir}/man1/%{name}-config*
 
 %changelog
+* Mon Nov 30 2026 Ali Erdinc Koroglu (aekoroglu@fedoraproject.org) - 3.3.17-1
+- Update to 3.3.17 (rhbz#2531820)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.3.13-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -79,6 +79,9 @@
 # Obsolete un-versioned default stream RPMs; can be removed when F43 is EOL
 %define obsolete_default_stream_rpm() %{expand:\
 Obsoletes: nodejs%{?1:-%{1}} < %{?2}%{!?2:1:22.22.0-4%{?dist}}
+# Specifically obsolete anything from F43, where the renaming did not happen
+# This should keep upgrade path clean
+Obsoletes: nodejs%{?1:-%{1}} < %{?2}%{!?2:%{node_epoch}:%{node_version}-%(echo %{node_release}|sed -E 's/fc[0-9]+/fc43/')}
 Provides:  nodejs%{?1:-%{1}} = %{?2}%{!?2:%{node_evr}}
 }
 
@@ -271,6 +274,8 @@ Requires:       %{_bindir}/npm
 Recommends:     %{name}-npm-bin >= %{npm_evr}
 
 Obsoletes:      nodejs-npm < 1:10.9.4-1.22.22.0.4%{?dist}
+# For clean upgrade path from F43
+Obsoletes:      nodejs-npm < %{npm_epoch}:%{npm_version}-%(echo %{npm_release}|sed -E 's/fc[0-9]+/fc43/')
 Provides:       nodejs-npm = %{npm_evr}
 
 %description    npm

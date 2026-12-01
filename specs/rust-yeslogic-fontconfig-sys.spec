@@ -5,7 +5,7 @@
 %global crate yeslogic-fontconfig-sys
 
 Name:           rust-yeslogic-fontconfig-sys
-Version:        6.0.1
+Version:        6.0.2
 Release:        %autorelease
 Summary:        Raw bindings to Fontconfig
 

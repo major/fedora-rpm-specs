@@ -28,7 +28,7 @@
 
 # List all bundled libraries here
 # OpenBLAS is excluded because we set a symlink to libopenblasp
-%global _privatelibs lib(openblas_|openblas64_|ccalltest|llvmcalltest|LLVM-.*|uv|blastrampoline|unwind|gmp|gmpxx|ssl)\\.so.*
+%global _privatelibs lib(openblas_|openblas64_|ccall.*|llvmcalltest|LLVM.*|uv|blastrampoline|unwind|gmp|gmpxx)\\.so.*
 %global __provides_exclude ^(%{_privatelibs})$
 %global __requires_exclude ^(%{_privatelibs})$
 
@@ -37,7 +37,7 @@
 
 Name:           julia
 Version:        1.13.3
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        High-level, high-performance dynamic language for technical computing
 # Julia itself is MIT
 # libuv, libwhich, libblastrampoline and libunwind are MIT
@@ -500,6 +500,9 @@ JULIA_TEST_USE_MULTIPLE_WORKERS=true %{buildroot}%{_bindir}/julia -e "Base.runte
 exit 0
 
 %changelog
+* Sun Nov 8 2026 Milan Bouchet-Valat <nalimilan@club.fr> - 1.13.3-3
+- Fix cleaning of Provides and Requires.
+
 * Sun Nov 8 2026 Milan Bouchet-Valat <nalimilan@club.fr> - 1.13.3-2
 - Use openssl3 package instead of bundling it.
 

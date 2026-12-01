@@ -1,6 +1,6 @@
 Name:           qepcad-B
 Version:        1.74
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        Quantifier elimination tool
 
 License:        ISC
@@ -32,6 +32,10 @@ Patch:          %{name}-unused.patch
 Patch:          %{name}-tty.patch
 # Adapt to GCC 6
 Patch:          %{name}-gcc6.patch
+# When char is unsigned, qepcad-B hangs while reading its rc file
+# Patch courtesy of Doug Torrance
+# See https://bugzilla.redhat.com/show_bug.cgi?id=2587560
+Patch:          %{name}-signed-char-eof.patch
 
 # See https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
@@ -117,6 +121,9 @@ ln -s %{_bindir}/qepcad %{buildroot}%{_datadir}/qepcad/bin
 %{_datadir}/qepcad/
 
 %changelog
+* Mon Nov 30 2026 Jerry James  <loganjerry@gmail.com> - 1.74-14
+- Add Debian patch to fix hang when char is unsigned
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.74-13
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

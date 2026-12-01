@@ -47,7 +47,7 @@
 Name:             ghostscript
 Summary:          Interpreter for PostScript language & PDF
 Version:          10.08.0
-Release:          1%{?dist}
+Release:          2%{?dist}
 
 License:          AGPL-3.0-or-later
 
@@ -482,6 +482,9 @@ done
 # =============================================================================
 
 %changelog
+* Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 10.08.0-2
+- rebuilt for cups 2.4.20
+
 * Tue Sep 15 2026 Zdenek Dohnal <zdohnal@redhat.com> - 10.08.0-1
 - 10.08.0 (fedora#2529848)
 

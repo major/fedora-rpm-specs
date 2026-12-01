@@ -37,7 +37,7 @@
 
 %global ghc_major 9.14
 %global ghc_patchlevel 1
-%global ghc_snapshot 20260916
+%global ghc_snapshot 20261110
 %global ghc_name ghc%{ghc_major}
 
 %global Cabal_ver 3.16.1.0
@@ -91,7 +91,7 @@ Name: %{ghc_name}
 Version: %{ghc_major}.%{ghc_patchlevel}%{?ghc_snapshot:.%{ghc_snapshot}}
 # Since library subpackages are versioned:
 # - release can only be reset if *all* subpackage versions get bumped simultaneously
-Release: 6.2%{?dist}
+Release: 6.3%{?dist}
 Summary: Glasgow Haskell Compiler
 
 License: BSD-3-Clause AND HaskellReport
@@ -106,6 +106,7 @@ Source7: runghc.man
 
 # absolute haddock path (was for html/libraries -> libraries)
 Patch1: ghc-gen_contents_index-haddock-path.patch
+# FIXME not actually used
 Patch2: ghc-Cabal-install-PATH-warning.patch
 Patch3: ghc-gen_contents_index-nodocs.patch
 
@@ -122,6 +123,7 @@ Patch21: ghc-platform-ppc64le.patch
 # see https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9604 above
 #Patch24: buildpath-abi-stability.patch
 Patch26: no-missing-haddock-file-warning.patch
+# FIXME not actually used
 Patch27: haddock-remove-googleapis-fonts.patch
 
 # https://gitlab.haskell.org/ghc/ghc/-/wikis/platforms
@@ -378,7 +380,7 @@ This provides the hadrian tool which can be used to build ghc.
 %ghc_lib_subpackage -d -l %BSDHaskellReport -c gmp-devel%{?_isa},libffi-devel%{?_isa},numactl-devel%{?_isa} base-%{base_ver}
 %ghc_lib_subpackage -d -l BSD-3-Clause binary-0.8.9.3
 %ghc_lib_subpackage -d -l BSD-3-Clause bytestring-0.12.2.0
-%ghc_lib_subpackage -d -l %BSDHaskellReport containers-0.8
+%ghc_lib_subpackage -d -l %BSDHaskellReport containers-0.8.1
 %ghc_lib_subpackage -d -l %BSDHaskellReport deepseq-1.5.2.0
 %ghc_lib_subpackage -d -l %BSDHaskellReport directory-%{directory_ver}
 %ghc_lib_subpackage -d -l %BSDHaskellReport exceptions-0.10.12
@@ -914,12 +916,12 @@ make test
 
 
 %changelog
-* Thu Sep 17 2026 Jens Petersen <petersen@redhat.com> - 9.14.120260916-6.2
+* Fri Nov 27 2026 Jens Petersen <petersen@redhat.com> - 9.14.1.20261110-6.3
+- https://downloads.haskell.org/ghc/9.14.2-rc3/docs/users_guide/9.14.2-notes.html
+
+* Thu Sep 17 2026 Jens Petersen <petersen@redhat.com> - 9.14.1.20260916-6.2
 - Update to 9.14.2 RC2
 - drop --hash-unit-ids
-
-* Fri Jul 31 2026 Jens Petersen <petersen@redhat.com> - 9.14.1.20260728-6.1
-- Update to 9.14.2 RC1
 
 * Fri Jul 31 2026 Jens Petersen <petersen@redhat.com> - 9.14.1.20260728-6.1
 - https://downloads.haskell.org/ghc/9.14.1.20260728/docs/users_guide/9.14.2-notes.html

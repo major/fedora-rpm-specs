@@ -146,7 +146,6 @@ Provides:  rocm-runtime%{pkg_suffix}-static = %{version}-%{release}
 Summary: Test suite for ROCm's KFD kernel module
 Requires: %{name}%{?_isa} = %{version}-%{release}
 Requires: rocm-filesystem%{pkg_suffix}
-Requires: rocm-smi%{pkg_suffix}
 
 %description -n kfdtest
 This package includes ROCm's KFD kernel module test suite (kfdtest), the list of

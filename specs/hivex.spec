@@ -9,7 +9,7 @@
 %global verify_tarball_signature 1
 
 Name:           hivex
-Version:        1.3.25
+Version:        1.3.26
 Release:        1%{?dist}
 Summary:        Read and write Windows Registry binary hive files
 
@@ -319,6 +319,9 @@ fi
 
 
 %changelog
+* Mon Nov 30 2026 Richard W.M. Jones <rjones@redhat.com> - 1.3.26-1
+- New upstream version 1.3.26
+
 * Tue Nov 10 2026 Richard W.M. Jones <rjones@redhat.com> - 1.3.25-1
 - New upstream version 1.3.25
 

@@ -55,7 +55,7 @@ Summary:        Web Console for Linux servers
 License:        LGPL-2.1-or-later AND GPL-3.0-or-later AND MIT AND CC-BY-SA-3.0 AND BSD-3-Clause
 URL:            https://cockpit-project.org/
 
-Version:        372
+Version:        373
 Release:        1%{?dist}
 Source0:        https://github.com/cockpit-project/cockpit/releases/download/%{version}/cockpit-%{version}.tar.xz
 Source1:        https://github.com/cockpit-project/cockpit/releases/download/%{version}/cockpit-node-%{version}.tar.xz
@@ -382,12 +382,12 @@ Provides: bundled(npm(focus-trap)) = 7.6.6
 Provides: bundled(npm(ipaddr.js)) = 2.5.0
 Provides: bundled(npm(json-stable-stringify-without-jsonify)) = 1.0.1
 Provides: bundled(npm(lodash)) = 4.18.1
-Provides: bundled(npm(markdown-to-jsx)) = 9.10.4
+Provides: bundled(npm(markdown-to-jsx)) = 9.10.6
 Provides: bundled(npm(prop-types)) = 15.8.1
 Provides: bundled(npm(react)) = 18.3.1
 Provides: bundled(npm(react-dom)) = 18.3.1
 Provides: bundled(npm(scheduler)) = 0.23.2
-Provides: bundled(npm(tabbable)) = 6.5.1
+Provides: bundled(npm(tabbable)) = 6.5.2
 Provides: bundled(npm(throttle-debounce)) = 5.0.2
 Provides: bundled(npm(tslib)) = 2.9.1
 Provides: bundled(npm(uuid)) = 14.0.3
@@ -505,6 +505,7 @@ fi
 
 %package ws-selinux
 Summary: SELinux security policy for cockpit-ws
+BuildArch: noarch
 # older -ws contained the SELinux policy, now split out
 Conflicts: %{name}-ws < 337-1.2025
 Requires(post): selinux-policy-%{selinuxtype} >= %{_selinux_policy_version}
@@ -666,6 +667,11 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Fri Nov 27 2026 Packit <hello@packit.dev> - 373-1
+- Fix cockpit-bridge crash on misconfigured manifest file (rhbz#2491533)
+- Bug fixes
+- Translations, accessibility, and dependency updates
+
 * Tue Nov 10 2026 Packit <hello@packit.dev> - 372-1
 - CVE-2026-91151
 - CVE-2026-91150

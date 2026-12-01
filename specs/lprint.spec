@@ -3,7 +3,7 @@
 
 Name: lprint
 Version: 1.4.0
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: A Label Printer Application
 
 License: Apache-2.0
@@ -214,6 +214,9 @@ fi
 
 
 %changelog
+* Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1.4.0-3
+- rebuilt for cups 2.4.20
+
 * Fri Nov 27 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1.4.0-2
 - attach right bug (fedora#2486557)
 

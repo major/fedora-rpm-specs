@@ -9,8 +9,8 @@
 
 Summary: A fast, lightweight Source Control Management system
 Name: mercurial
-Version: 7.2.4
-Release: 2%{?dist}
+Version: 7.2.5
+Release: 1%{?dist}
 
 # Release: 1.rc1%%{?dist}
 
@@ -22,7 +22,6 @@ URL: https://mercurial-scm.org/
 Source0: https://www.mercurial-scm.org/release/%{name}-%{upstreamversion}.tar.gz
 # Patch cargo metadata for dependency versions available in Fedora
 Patch0:  mercurial-rust-metadata.patch
-Patch1:  mercurial_without_TLSv1_2.patch
 
 BuildRequires: make
 BuildRequires: gcc
@@ -260,6 +259,9 @@ rm -rf %{buildroot}%{python3_sitearch}/mercurial/locale
 
 
 %changelog
+* Tue Dec 01 2026 Mads Kiilerich <mads@kiilerich.com> - 7.2.5-1
+- mercurial 7.2.5
+
 * Thu Nov 26 2026 Mads Kiilerich <mads@kiilerich.com> - 7.2.4-2
 - Drop obsolete Emacs support (rhbz#2545926)
 

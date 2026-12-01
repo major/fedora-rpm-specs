@@ -640,6 +640,10 @@ Patch2307: 227851.patch
 # Fix bolt rpminspect failure.
 Patch2308: 80ef20addc82619c07b6deaec5f9995000b5dd16.patch
 
+# Backport of https://github.com/llvm/llvm-project/pull/246638.
+Patch2309: 0001-PowerPC-Fix-stack-protector-indirect-tail-call-on-po.patch
+Patch2403: 0001-PowerPC-Fix-stack-protector-indirect-tail-call-on-po.patch
+
 %if 0%{?rhel} == 8
 %global python3_pkgversion 3.12
 %global __python3 /usr/bin/python3.12

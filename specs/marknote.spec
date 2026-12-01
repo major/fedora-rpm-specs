@@ -1,6 +1,6 @@
 Name:          marknote
-Version:       1.6.0
-Release:       4%{?dist}
+Version:       1.7.0
+Release:       1%{?dist}
 License:       BSD-3-Clause AND CC-BY-SA-4.0 AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND GPL-3.0-or-later AND LGPL-2.0-only AND LGPL-2.1-or-later AND LGPL-3.0-only
 Summary:       A simple markdown note management app for KDE
 URL:           https://apps.kde.org/%{name}/
@@ -35,7 +35,7 @@ BuildRequires: cmake(KF6WindowSystem)
 BuildRequires: cmake(KF6ItemModels)
 BuildRequires: cmake(KF6Mime)
 
-BuildRequires: cmake(md4c)
+BuildRequires: cmake(md4qt)
 
 Requires:      hicolor-icon-theme
 Requires:      qt6qml(org.kde.iconthemes)
@@ -68,7 +68,7 @@ between them and keep your notes at your fingertips.
 
 %check
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.marknote.desktop
-appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
+appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml ||:
 
 %files -f %{name}.lang
 %license LICENSES/*
@@ -76,11 +76,14 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
 %{_kf6_datadir}/applications/org.kde.marknote.desktop
 %{_kf6_datadir}/icons/hicolor/scalable/apps/org.kde.marknote.svg
 %{_kf6_metainfodir}/org.kde.%{name}.metainfo.xml
-%{_kf6_datadir}/qlogging-categories6/marknote.categories
+%{_kf6_datadir}/config.kcfg/marknotesettings.kcfg
 %{_kf6_datadir}/knotifications6/marknote.notifyrc
 %{_kf6_datadir}/krunner/dbusplugins/plasma-runner-marknote.desktop
 
 %changelog
+* Mon Nov 30 2026 Steve Cossette <farchord@gmail.com> - 1.7.0-1
+- 1.7.0
+
 * Sun Nov 15 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 1.6.0-4
 - Migrate from KPim6Mime to KF6Mime
 

@@ -16,6 +16,7 @@ Source:         %{crates_source}
 Patch:          time-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * remove WASM-specific features
+# * allow rstest through 0.29: https://github.com/time-rs/time/pull/826
 Patch:          time-fix-metadata.diff
 # * Fix alignment tests on 32-bit architectures:
 # * https://github.com/time-rs/time/pull/809

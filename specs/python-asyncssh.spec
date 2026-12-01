@@ -5,29 +5,27 @@ implements many SSH protocol features such as the various channels,\
 SFTP, SCP, forwarding, session multiplexing over a connection and more.
 
 Name:           python-%{srcname}
-Version:        2.24.1
+Version:        2.24.2
 Release:        %autorelease
 Summary:        Asynchronous SSH for Python
 
-# Automatically converted from old format: EPL-2.0 or GPLv2+ - review is highly recommended.
 License:        EPL-2.0 OR GPL-2.0-or-later
 URL:            https://github.com/ronf/asyncssh
 Source0:        %pypi_source
-# cf. https://github.com/ronf/asyncssh/pull/844
-# XXX remove when fixed
-Patch0:         nettle4.diff
 
-
+# OpenSSL 4.0 (and 3.x without the legacy provider) no longer supports
+# SHA1 for RSA signing, so skip the ssh-rsa / rsa1024-sha1 signature
+# algorithms in the test when the backend cannot do them.
+Patch0:         openssl4-sha1.diff
+# The exact scp error message for a missing direction argument varies
+# between OpenSSH versions, so accept both variants in the test.
+Patch1:         scp-message.diff
 
 BuildArch:      noarch
-
-
 # required by unittests
-BuildRequires:  nmap-ncat
 BuildRequires:  openssh-clients
 BuildRequires:  openssl
 BuildRequires:  python3-gssapi
-
 
 # for OpenSSH private key encryption
 Suggests:       python3-bcrypt
@@ -39,7 +37,6 @@ Suggests:       python3-pyOpenSSL
 # for U2F etc. support
 Suggests:       python3-fido2
 %endif
-
 
 %description
 %{desc}
@@ -55,11 +52,12 @@ Summary:        %{summary}
 %autosetup -p1 -n %{srcname}-%{version}
 
 # remove superfluous build dependencies
-sed -E '/(pytest-cov|coverage_conditional_plugin|\<coverage\>)/d' tox.ini -i  # coverage not desired
-sed -E '/(uvloop|python-pkcs11)/d' tox.ini -i  # not available, tests skipped when missing
-# sometimes upstream is too eager to bump this dependency,
-# e.g. due to 'Vulnerable OpenSSL included in cryptography wheels'
-sed "s/cryptography >= [^']\+/cryptography/" pyproject.toml -i
+%pyproject_patch_dependency coverage:ignore
+%pyproject_patch_dependency coverage_conditional_plugin:ignore
+%pyproject_patch_dependency pytest-cov:ignore
+%pyproject_patch_dependency uvloop:ignore
+%pyproject_patch_dependency python-pkcs11:ignore
+%pyproject_patch_dependency cryptography:drop_upper
 
 # disable optional fido2 dependency on epel,
 # since it is currently (?) not available on epel/rhel
@@ -71,11 +69,9 @@ sed 's@^ *\(fido2\)@# not available on epel/rhel # \1@' pyproject.toml tox.ini -
 %generate_buildrequires
 %pyproject_buildrequires -t
 
-
 %build
 sed -i '1,1s@^#!.*$@#!%{__python3}@' examples/*.py
 %pyproject_wheel
-
 
 %install
 %pyproject_install
@@ -87,7 +83,6 @@ sed -i '1,1s@^#!.*$@#!%{__python3}@' examples/*.py
 %files -n python3-%{srcname} -f %{pyproject_files}
 %license LICENSE COPYRIGHT
 %doc README.rst examples
-
 
 %changelog
 %autochangelog

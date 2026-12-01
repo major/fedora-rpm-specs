@@ -9,7 +9,7 @@
 Name:           libppd
 Epoch:          1
 Version:        2.1.1
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Library for retro-fitting legacy printer drivers
 
 # the CUPS exception text is the same as LLVM exception, so using that name with
@@ -189,6 +189,9 @@ rm -rf %{buildroot}%{_datadir}/ppdc
 %endif
 
 %changelog
+* Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.1.1-6
+- rebuilt for cups 2.4.20
+
 * Tue Nov 10 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.1.1-5
 - rebuilt with new libcupsfilters
 

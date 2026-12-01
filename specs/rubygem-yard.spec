@@ -1,7 +1,7 @@
 %global	gem_name	yard
 
 Name:		rubygem-%{gem_name}
-Version:	0.9.45
+Version:	0.9.46
 Release:	1%{?dist}
 
 Summary:	Documentation tool for consistent and usable documentation in Ruby
@@ -112,6 +112,9 @@ rspec -r spec_helper spec
 %doc	%{gem_instdir}/docs/
 
 %changelog
+* Sun Nov 29 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 0.9.46-1
+- 0.9.46
+
 * Thu Jul 16 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 0.9.45-1
 - 0.9.45
 

@@ -12,7 +12,7 @@
 %global giturl  https://github.com/snowballstem/snowball
 
 Name:           snowball
-Version:        3.1.1
+Version:        3.2.0
 Release:        %autorelease
 Summary:        Snowball compiler and stemming algorithms
 
@@ -57,8 +57,8 @@ a metaphor for how the project grows by gathering contributions over time.}
 - Catalan
 - Czech
 - Danish
-- Dutch
-- English (Standard, Porter)
+- Dutch (Standard, Porter)
+- English (Standard, Porter, Early Modern)
 - Esperanto
 - Estonian
 - Finnish
@@ -84,6 +84,7 @@ a metaphor for how the project grows by gathering contributions over time.}
 - Swedish
 - Tamil
 - Turkish
+- Ukrainian
 - Yiddish}
 
 %description

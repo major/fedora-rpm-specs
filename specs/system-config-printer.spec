@@ -6,7 +6,7 @@
 Summary: A printer administration tool
 Name: system-config-printer
 Version: 1.5.18
-Release: 20%{?dist}
+Release: 21%{?dist}
 License: GPL-2.0-or-later
 URL: https://github.com/%{username}/%{name}
 Source0: %{url}/releases/download/%{version}/%{name}-%{version}.tar.xz
@@ -289,6 +289,9 @@ exit 0
 %endif
 
 %changelog
+* Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1.5.18-21
+- rebuilt for cups 2.4.20
+
 * Tue Aug 18 2026 Carl George <carlwgeorge@fedoraproject.org> - 1.5.18-20
 - Remove desktop-notification-daemon dependency rhbz#2517249
 

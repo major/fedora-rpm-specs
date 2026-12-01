@@ -10,7 +10,7 @@
 Summary: Printer Application Framework (PAPPL)
 Name: pappl
 Version: 1.4.12
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: Apache-2.0 WITH LLVM-exception
 Source: https://github.com/michaelrsweet/pappl/releases/download/v%{version}/pappl-%{version}.tar.gz
 Url: https://www.msweet.org/pappl
@@ -111,6 +111,9 @@ make test
 %{_mandir}/man3/pappl-system.3.gz
 
 %changelog
+* Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1.4.12-2
+- rebuilt for cups 2.4.20
+
 * Sat Oct  3 2026 Dick Marinus <dick@mrns.nl> - 1.4.12-1
 - 1.4.12
 

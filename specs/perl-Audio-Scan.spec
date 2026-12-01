@@ -1,12 +1,9 @@
 Name:           perl-Audio-Scan
-Version:        1.13
+Version:        1.14
 Release:        %{autorelease}
 Summary:        Fast C metadata and tag reader for all common audio file formats
 URL:            https://metacpan.org/dist/Audio-Scan
 Source0:        https://cpan.metacpan.org/authors/id/E/EL/ELBRUS/Audio-Scan-%{version}.tar.gz
-
-# https://github.com/LMS-Community/Audio-Scan/pull/18
-Patch:          0001-Detail-licences.patch
 License:        GPL-2.0-or-later AND BSD-2-Clause AND BSD-3-Clause AND MIT AND SSH-OpenSSH AND Zlib
 
 # Contains code derived from libmpcdec/streaminfo.c
@@ -17,9 +14,8 @@ BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  perl(Digest::MD5)
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
-BuildRequires:  perl(File::Spec::Functions)
+BuildRequires:  perl(ExtUtils::MakeMaker::CPANfile)
 BuildRequires:  perl(FindBin)
-BuildRequires:  perl(Getopt::Long)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Test::Warn)
 BuildRequires:  perl(XSLoader)
@@ -33,8 +29,9 @@ BuildRequires:  zlib-devel
 %{?perl_default_filter}
 
 %description
-This module implements several image resizing algorithms for Perl, with a
-focus on low overhead, speed and minimal features.
+Audio::Scan is a C-based scanner for audio file metadata and tag
+information. It currently supports MP3, MP4, Ogg Vorbis, FLAC, ASF, WAV,
+AIFF, Musepack, Monkey's Audio, and WavPack.
 
 
 %prep
@@ -64,7 +61,7 @@ make test
 %license COPYING.pinttypes
 %license COPYING.pstdint
 %doc Changes
-%doc README
+%doc README.md
 %dir %{perl_vendorarch}/Audio
 %{perl_vendorarch}/Audio/Scan.pm
 %dir %{perl_vendorarch}/auto/Audio

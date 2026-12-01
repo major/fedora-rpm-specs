@@ -1,7 +1,7 @@
 %global filesurl https://www.dns-oarc.net/files/%{name}
 Name:           dnscap
-Version:        2.5.2
-Release:        3%{?dist}
+Version:        2.5.3
+Release:        0%{?dist}
 Summary:        Network capture utility designed specifically for DNS traffic
 License:        BSD-3-Clause AND ISC
 URL:            https://www.dns-oarc.net/tools/dnscap
@@ -61,6 +61,25 @@ rm -f %{buildroot}/%{_docdir}/%{name}/LICENSE
 %doc CONTRIBUTORS CHANGES README.md
 
 %changelog
+* Mon Nov 30 2026 Fedor Vorobev <fvorobev@redhat.com> - 2.5.3-0
+- Updated to version 2.5.3
+- Upstream change notes:
+  * This patch release fixes issues with filtering when combined with
+    reassembling TCP sessions.
+  * Previously, any action by filters to discard, like QTYPE matching, also
+    discarded the whole TCP session, and thus all following packets for it.
+    This has been fixed so that the TCP session is only discarded when
+    filtering for things that does not change during a TCP session, such as
+    IP addresses, initiators, responders etc.
+  * Other changes are related to CI, addition of CONTRIBUTING and SECURITY
+    policies, and PR/issue templates.
+  * Commits:
+    a26471d filter drop tcpstate
+    634c394 scan-build
+    9563e76 filtering
+    e1ec990 PR/Issue template, CONTRIBUTING, SECURITY
+    a73162b actions
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.5.2-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -13,6 +13,8 @@ License:        MIT
 URL:            https://github.com/mateidavid/zstr
 VCS :           git:%{url}.git
 Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+# Do a test decompression if non-text is detected
+Patch:          %{url}/pull/79.patch
 # Use zlib-ng directly rather than via the compatibility interface
 Patch:          %{name}-zlib-ng.patch
 

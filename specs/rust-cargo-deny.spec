@@ -10,7 +10,7 @@
 %global crate cargo-deny
 
 Name:           rust-cargo-deny
-Version:        0.21.0
+Version:        0.22.2
 Release:        %autorelease
 Summary:        Cargo plugin to help you manage large dependency graphs
 

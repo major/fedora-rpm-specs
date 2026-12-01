@@ -2,7 +2,7 @@
 
 Name:           frescobaldi
 Version:        4.0.7
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Edit LilyPond sheet music with ease!
 
 # hyphenator.py is LGPL-2.0-or-later
@@ -26,8 +26,6 @@ BuildRequires:  libappstream-glib
 BuildRequires: make
 Requires:       alsa-utils
 Recommends:     lilypond
-Requires:       portmidi
-Requires:       python3-portmidi
 Requires:       python3-ly >= 0.9.5
 Requires:	python3-pyqt6-webengine
 Requires:       python3-qpageview
@@ -99,6 +97,9 @@ cp frescobaldi/icons/org.frescobaldi.Frescobaldi.svg %{buildroot}%{_datadir}/ico
 %{_metainfodir}/*.metainfo.xml
 
 %changelog
+* Mon Nov 30 2026 Gwyn Ciesla <gwync@protonmail.com> - 4.0.7-4
+- Drop portmidi
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.7-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

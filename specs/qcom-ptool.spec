@@ -1,6 +1,6 @@
 %global with_snapshot 1
-%global gitdate 20261001
-%global commit 481caa203fcde01a7c58f16d11ca985656d5cc54
+%global gitdate 20261127
+%global commit 6ef8205c9cab47cb008a47c28972fb0e5248da01
 %global shortcommit %(c=%{commit}; echo ${c:0:8})
 %global desc %{expand: \
 qcom-ptool contains various device partitioning utilities like ptool.py,

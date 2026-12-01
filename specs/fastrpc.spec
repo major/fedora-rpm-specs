@@ -1,5 +1,5 @@
 Name:		fastrpc
-Version:	1.0.9
+Version:	1.0.10
 Release:	%autorelease
 Summary:	Qualcomm FastRPC and library
 
@@ -59,20 +59,23 @@ autoreconf -fiv
 %make_install
 
 %post services
-%systemd_post adsprpcd.service adsprpcd_audiopd.service
-%systemd_post cdsp1rpcd.service cdsprpcd.service
+%systemd_post adsprpcd.service adsprpcd@.service
+%systemd_post adsprpcd_audiopd.service adsprpcd_audiopd@.service
+%systemd_post cdsp1rpcd.service cdsprpcd.service cdsprpcd@.service
 %systemd_post gdsp0rpcd.service gdsp1rpcd.service
 %systemd_post sdsprpcd.service
 
 %preun services
-%systemd_preun adsprpcd.service adsprpcd_audiopd.service
-%systemd_preun cdsp1rpcd.service cdsprpcd.service
+%systemd_preun adsprpcd.service adsprpcd@.service
+%systemd_preun adsprpcd_audiopd.service adsprpcd_audiopd@.service
+%systemd_preun cdsp1rpcd.service cdsprpcd.service cdsprpcd@.service
 %systemd_preun gdsp0rpcd.service gdsp1rpcd.service
 %systemd_preun sdsprpcd.service
 
 %postun services
-%systemd_postun_with_restart adsprpcd.service adsprpcd_audiopd.service
-%systemd_postun_with_restart cdsp1rpcd.service cdsprpcd.service
+%systemd_postun_with_restart adsprpcd.service adsprpcd@.service
+%systemd_postun_with_restart adsprpcd_audiopd.service adsprpcd_audiopd@.service
+%systemd_postun_with_restart cdsp1rpcd.service cdsprpcd.service cdsprpcd@.service
 %systemd_postun_with_restart gdsp0rpcd.service gdsp1rpcd.service
 %systemd_postun_with_restart sdsprpcd.service
 
@@ -103,7 +106,10 @@ autoreconf -fiv
 %{_sbindir}/gdsprpcd
 %{_sbindir}/sdsprpcd
 %{_unitdir}/adsprpcd.service
+%{_unitdir}/adsprpcd@.service
 %{_unitdir}/adsprpcd_audiopd.service
+%{_unitdir}/adsprpcd_audiopd@.service
+%{_unitdir}/cdsprpcd@.service
 %{_unitdir}/cdsprpcd.service
 %{_unitdir}/cdsp1rpcd.service
 %{_unitdir}/gdsp0rpcd.service

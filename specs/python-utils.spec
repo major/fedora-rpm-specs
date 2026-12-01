@@ -1,5 +1,5 @@
 Name:           python-utils
-Version:        4.0.0
+Version:        4.2.2
 Release:        %autorelease
 Summary:        Python Utils is a module with some convenient utilities
 

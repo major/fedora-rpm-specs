@@ -1,7 +1,7 @@
 %global forgeurl https://codeberg.org/ChiPass/ChiPass/
 
 Name:           ChiPass
-Version:        2026.09.0
+Version:        2026.11.0
 %global tag v%{version}
 %forgemeta
 Summary:        A Qt6 Password Manager
@@ -36,8 +36,7 @@ BuildRequires:  pkgconfig(libpcsclite)
 BuildRequires:  pkgconfig(libusb-1.0)
 BuildRequires:  xclip
 BuildRequires:  wl-clipboard
-# There is a bug with detecting this. We can add the fedora version repo next release
-Provides:       bundled(zxcvbn-c) 
+BuildRequires:  zxcvbn-c-devel
 # Qt 6 Components
 BuildRequires:  pkgconfig(Qt6Core)
 BuildRequires:  pkgconfig(Qt6Core5Compat)
@@ -103,23 +102,26 @@ appstream-util validate-relax --nonet %{buildroot}/%{_metainfodir}/*.metainfo.xm
 %files
 %license LICENSE.* COPYING
 %doc CHANGELOG.md README.md
-# These directories exist due to a bug in ChiPass and will be removed
-# upon next release
-%dir %{_datadir}/%{name}
-%dir %{_datadir}/%{name}/man
-%dir %{_datadir}/%{name}/man/man1
-%{_datadir}/%{name}/man/man1/%{name}*
-# End comment
+%{_mandir}/man1/%{name}*
 %{_bindir}/%{name}*
 %{_datadir}/icons/hicolor/*/*/*%{name}*
 %{_datadir}/applications/org.chipass.ChiPass.desktop
 %{_datadir}/metainfo/org.chipass.ChiPass.metainfo.xml
-%{_datadir}/mime/packages/org.chipass.ChiPass-application-x-chipass.xml
+%{_datadir}/mime/packages/org.chipass.ChiPass-types.xml
 
 %files doc
 %{_datadir}/%{name}/docs/
 
-%changelog 
+%changelog
+* Mon Nov 30 21:44:41 UTC 2026 xc34 <xc34@mailbox.org> - 2026.11.0
+
+- Updated to version 2026.11
+  * Passkey credentials dialog now allows entering the title of a new entry or
+    type the title of an existing entry with autocompletion.
+  * Improved dark mode support
+  * SSH keys can now be imported from 1PUX files
+  * Moved manpages to the correct directory
+  * Updated mimetype
 * Sun Nov 22 20:28:41 UTC 2026 xc34 <xc34@mailbox.org> - 2026.09.0
 
 - Initial package of ChiPass 2026.09.0 for openSUSE and Fedora

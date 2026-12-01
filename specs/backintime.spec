@@ -1,5 +1,5 @@
 Name:             backintime
-Version:          1.6.2
+Version:          1.7.0
 Release:          1%{?dist}
 Summary:          Simple backup tool inspired from the Flyback project and TimeVault
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
@@ -196,6 +196,9 @@ rm qt/test/test_statedata.py
 
 
 %changelog
+* Mon Nov 30 2026 Johannes Lips <hannes@fedoraproject.org> - 1.7.0-1
+- update to latest upstream release
+
 * Fri Oct 16 2026 Johannes Lips <hannes@fedoraproject.org> - 1.6.2-1
 - update to latest upstream release
 

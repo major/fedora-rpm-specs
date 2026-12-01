@@ -8,7 +8,7 @@
 %global debug_package %{nil}
 
 Name:		hexagon-dsp-binaries
-Version:	20261019
+Version:	20261124
 Release:	%autorelease
 Summary:	Hexagon DSP binaries for FastRPC
 
@@ -51,7 +51,7 @@ Hexagon DSP binaries and configuration for %{2}. \
 %boardpkg qualcomm-glymur-crd %{quote:Qualcomm Glymur CRD}
 %boardpkg qualcomm-hawi-mtp %{quote:Qualcomm Hawi MTP}
 %boardpkg qualcomm-kaanapali-mtp %{quote:Qualcomm Kaanapali MTP}
-%boardpkg qualcomm-sa8797p-ride-embedded %{quote:Qualcomm SA8797P Ride Embedded}
+%boardpkg qualcomm-sa8797p-ride %{quote:Qualcomm SA8797P Ride}
 %boardpkg thundercomm-rb1 %{quote:Thundercomm RB1}
 %boardpkg thundercomm-rb3gen2 %{quote:Thundercomm RB3 Gen 2}
 %boardpkg qualcomm-qcs615-ride %{quote:Qualcomm QCS615 Ride}
@@ -69,6 +69,7 @@ Hexagon DSP binaries and configuration for %{2}. \
 %boardpkg qualcomm-qcs8300-ride %{quote:Qualcomm QCS8300 Ride} qualcomm-sa8775p-ride
 # Linked boards (Link only)
 %boardpkg qualcomm-eliza-cqs-evk %{quote:Qualcomm Eliza CQS EVK} qualcomm-eliza-mtp
+%boardpkg qualcomm-kalambo-crd %{quote:Qualcomm Kalambo CRD} qualcomm-glymur-crd
 %boardpkg qualcomm-mahua-crd %{quote:Qualcomm Mahua CRD} qualcomm-glymur-crd
 %boardpkg arduino-imola %{quote:Arduino Imola} thundercomm-rb1
 %boardpkg qualcomm-qcm6490-idp %{quote:Qualcomm QCM6490 IDP} thundercomm-rb3gen2
@@ -81,6 +82,7 @@ Hexagon DSP binaries and configuration for %{2}. \
 %boardpkg qualcomm-shikra-cqm-evk %{quote:Qualcomm Shikra CQM EVK} qualcomm-shikra-cqs-evk
 %boardpkg qualcomm-shikra-iqs-evk %{quote:Qualcomm Shikra IQS EVK} qualcomm-shikra-cqs-evk
 %boardpkg qualcomm-purwa-iot-evk %{quote:Qualcomm Purwa IoT EVK} qualcomm-hamoa-iot-evk
+%boardpkg qualcomm-talos-lyra-evk %{quote:Qualcomm QCS615 Talos Lyra EVK} qualcomm-qcs615-ride
 # Config only
 %boardpkg qualcomm-db410c %{quote:Qualcomm DragonBoard 410c}
 
@@ -115,9 +117,10 @@ sed -i '/schema.json/d' Makefile
 %boardfiles qualcomm-glymur-crd glymur Qualcomm Glymur-CRD
 %boardfiles qualcomm-hawi-mtp hawi Qualcomm Hawi-MTP
 %boardfiles qualcomm-kaanapali-mtp kaanapali Qualcomm Kaanapali-MTP
+%boardfiles qualcomm-kalambo-crd kalambo Qualcomm Kalambo-CRD
 %boardfiles qualcomm-mahua-crd mahua Qualcomm Mahua-CRD
 %boardfiles qualcomm-maili-mtp maili Qualcomm Maili-MTP
-%boardfiles qualcomm-sa8797p-ride-embedded nord Qualcomm SA8797P-Ride-Embedded
+%boardfiles qualcomm-sa8797p-ride nord Qualcomm SA8797P-Ride
 %boardfiles arduino-imola qcm2290 Arduino Imola
 %boardfiles thundercomm-rb1 qcm2290 Thundercomm RB1
 %boardfiles qualcomm-qcm6490-idp qcm6490 Qualcomm QCM6490-IDP
@@ -138,6 +141,7 @@ sed -i '/schema.json/d' Makefile
 %boardfiles qualcomm-shikra-cqm-evk shikra Qualcomm Shikra-CQM-EVK
 %boardfiles qualcomm-shikra-cqs-evk shikra Qualcomm Shikra-CQS-EVK
 %boardfiles qualcomm-shikra-iqs-evk shikra Qualcomm Shikra-IQS-EVK
+%boardfiles qualcomm-talos-lyra-evk qcs615 Qualcomm Talos-Lyra-EVK
 %boardfiles thundercomm-rb5 sm8250 Thundercomm RB5
 %boardfiles qualcomm-sm8750-mtp sm8750 Qualcomm SM8750-MTP
 %boardfiles qualcomm-hamoa-iot-evk x1e80100 Qualcomm Hamoa-IoT-EVK

@@ -2,13 +2,14 @@
 Summary: Analyzes and Reports on system logs
 Name: logwatch
 Version: 7.15
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: MIT
 URL: https://sourceforge.net/projects/logwatch/
 Source0: https://sourceforge.net/projects/logwatch/files/%{name}-%{version}/%{name}-%{version}.tar.gz
 # Updates already in upstream repo
 Patch1: systemd.patch
 Patch2: puppet.patch
+Patch3: dnf5.patch
 BuildRequires: perl-generators
 Requires: grep
 Requires: dnf5
@@ -133,6 +134,9 @@ echo "# Configuration overrides for specific logfiles/services may be placed her
 %{_unitdir}/logwatch.timer
 
 %changelog
+* Mon Nov 30 2026 Frank Crawford <frank@crawford.emu.id.au> - 7.15-3
+- Update dnf5 regex for new details in the history list (bz2585679)
+
 * Fri Nov 20 2026 Frank Crawford <frank@crawford.emu.id.au> - 7.15-2
 - Fix for puppet errors (bz2572332)
 - Match changed outputs in systemd

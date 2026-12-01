@@ -1,5 +1,5 @@
 Name:           dhcpdump
-Version:        2.01
+Version:        2.02
 Release:        1%{?dist}
 Summary:        Parse DHCP packets
 
@@ -43,6 +43,9 @@ install -D -p -m 644 -t %{buildroot}%{_mandir}/man8/ %{name}.8
 
 
 %changelog
+* Mon Nov 30 2026 Boian Bonev <bbonev@ipacct.com> - 2.02-1
+- New upstream release 2.02
+
 * Sun Nov 29 2026 Boian Bonev <bbonev@ipacct.com> - 2.01-1
 - New upstream release 2.01
 

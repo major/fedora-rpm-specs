@@ -13,8 +13,8 @@ ExclusiveArch: %{qt5_qtwebengine_arches}
 
 Name:    digikam
 Summary: A digital camera accessing & photo management application
-Version: 9.1.0
-Release: 6%{?beta}%{?dist}
+Version: 9.2.0
+Release: 1%{?beta}%{?dist}
 
 License: GPL-2.0-or-later
 URL:     http://www.digikam.org/
@@ -89,6 +89,7 @@ BuildRequires: cmake(KF6ItemViews)
 BuildRequires: cmake(KF6Archive)
 BuildRequires: cmake(KF6Solid)
 BuildRequires: cmake(KF6Bookmarks)
+BuildRequires: cmake(KF6Wallet)
 BuildRequires: kf6-rpm-macros
 %else
 BuildRequires: pkgconfig(Qt5NetworkAuth)
@@ -147,6 +148,7 @@ BuildRequires: pkgconfig(libswscale)
 BuildRequires: pkgconfig(libva)
 BuildRequires: pkgconfig(xext)
 %endif
+BuildRequires: pkgconfig(cups)
 BuildRequires: pkgconfig(lensfun) >= 0.2.6
 BuildRequires: pkgconfig(libpgf) >= 6.12.24
 
@@ -333,6 +335,9 @@ update-desktop-database -q &> /dev/null
 
 
 %changelog
+* Mon Nov 30 2026 Alexey Kurov <nucleo@fedoraproject.org> - 9.1.0-1
+- digiKam-9.2.0
+
 * Fri Oct 23 2026 Jan Grulich <jgrulich@redhat.com> - 9.1.0-6
 - Drop unused BR: qt6-qtbase-private-devel
 

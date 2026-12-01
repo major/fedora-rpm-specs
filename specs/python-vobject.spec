@@ -3,7 +3,7 @@
 
 
 Name:           python-vobject
-Version:        0.9.9
+Version:        0.9.10
 Release:        1%{?dist}
 Summary:        %{sum}
 
@@ -34,8 +34,6 @@ generating vCard and vCalendar files.
 %autosetup -n %{modname}-%{version} -p1
 cp -p %{SOURCE1} test_files/
 rm vobject/win32tz.py
-# Use vobject.base.VERSION so setuptools can parse VERSION statically without importing dependencies
-sed -i 's/attr: vobject.VERSION/attr: vobject.base.VERSION/' setup.cfg
 
 
 %generate_buildrequires
@@ -58,12 +56,17 @@ sed -i 's/attr: vobject.VERSION/attr: vobject.base.VERSION/' setup.cfg
 
 %files -n python3-%{modname} -f %{pyproject_files}
 %doc README.md
-%license LICENSE-2.0.txt
+%license LICENSE
 %{_bindir}/change_tz
 %{_bindir}/ics_diff
 
 
 %changelog
+* Mon Nov 30 2026 Peter Bieringer <pb@bieringer.de> - 0.9.10-1
+- Update to 0.9.10
+- Remove no longer required patch of setup.cfg
+- Adjust license file name
+
 * Sun Aug 23 2026 Filipe Rosset <rosset.filipe@gmail.com> - 0.9.9-1
 - Update to 0.9.9
 - Resolves: rhbz#2332538

@@ -5,7 +5,7 @@
 %global crate krates
 
 Name:           rust-krates
-Version:        0.22.0
+Version:        0.22.1
 Release:        %autorelease
 Summary:        Create graphs of crates gathered from cargo metadata
 

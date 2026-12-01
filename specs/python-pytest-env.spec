@@ -37,6 +37,9 @@ Summary:        %{summary}
 %prep -a
 # https://bugzilla.redhat.com/show_bug.cgi?id=2544657
 %pyproject_patch_dependency python-dotenv:set_lower:1.2.2
+%if %{defined fc45}
+%pyproject_patch_dependency hatchling:set_lower:1.31
+%endif
 
 
 %generate_buildrequires -p

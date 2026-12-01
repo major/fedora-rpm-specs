@@ -1,8 +1,8 @@
 %bcond tests %{undefined rhel}
 
 Name:           ansible-collection-community-postgresql
-Version:        3.0.0
-Release:        10%{?dist}
+Version:        5.1.3
+Release:        1%{?dist}
 Summary:        Manage PostgreSQL with Ansible
 
 # See the license files in the repo root and file headers
@@ -17,7 +17,6 @@ BuildArch:      noarch
 BuildRequires:  ansible-packaging
 %if %{with tests}
 BuildRequires:  ansible-packaging-tests
-BuildRequires:  %{py3_dist psycopg}
 %endif
 
 %description
@@ -49,6 +48,9 @@ find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{
 
 
 %changelog
+* Mon Nov 30 2026 Federico Pellegrin <fede@evolware.org> - 5.1.3-1
+- Bump to 5.1.3 (rhbz#2231970)
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.0-10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

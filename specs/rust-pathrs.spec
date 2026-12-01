@@ -7,7 +7,7 @@
 %global crate pathrs
 
 Name:           rust-pathrs
-Version:        0.2.6
+Version:        0.2.7
 Release:        %autorelease
 Summary:        C-friendly API to make path resolution safer on Linux
 

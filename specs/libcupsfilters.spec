@@ -9,7 +9,7 @@
 Name: libcupsfilters
 Epoch: 1
 Version: 2.2.1^%{commitdate}.%{shortcommit}
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Library for developing printing filters
 # the CUPS exception text is the same as LLVM exception, so using that name with
 # agreement from legal team
@@ -204,6 +204,9 @@ rm -f %{buildroot}%{_pkgdocdir}/{LICENSE,COPYING,NOTICE}
 
 
 %changelog
+* Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.2.1^20261125.c13d9e8-2
+- rebuilt for cups 2.4.20
+
 * Thu Nov 26 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.2.1^20261125.c13d9e8-1
 - rebase to newer snapshot - fixes dropping non-copiable pages
 

@@ -1,9 +1,9 @@
 %global github_owner    poeml
 %global github_name     withlock
-%global github_commit   6ffda60e1c91c591ebab41e18a4c5f1e58980f4e
+%global github_commit   40fb6ab02f2b55ba75349c4b73ec2fcaebc02867
 
 Name:           withlock
-Version:        0.6
+Version:        0.7
 Release:        1%{?dist}
 Summary:        Locking wrapper script
 
@@ -11,8 +11,6 @@ Summary:        Locking wrapper script
 License:        Apache-2.0
 URL:            https://github.com/%{github_owner}/%{github_name}
 Source0:        https://github.com/%{github_owner}/%{github_name}/archive/%{github_commit}/%{github_name}-%{version}.tar.gz
-# Specify /usr/bin/python3 to ensure use of py3
-Patch0:         withlock-0.5-python3.patch
 BuildArch:      noarch
 BuildRequires:  gzip
 Requires:       python3
@@ -48,6 +46,9 @@ gzip %{buildroot}%{_mandir}/man1/withlock.1
 %{_mandir}/man1/withlock.1*
 
 %changelog
+* Mon Nov 30 2026 Adam Williamson <adamwill@fedoraproject.org> - 0.7-1
+- New release 0.7
+
 * Wed Nov 25 2026 Adam Williamson <adamwill@fedoraproject.org> - 0.6-1
 - New release 0.6
 

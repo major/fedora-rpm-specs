@@ -10,6 +10,8 @@ URL: http://roy.marples.name/projects/%{name}/
 VCS: git:%{forgeurl0}
 Source0: %{forgeurl0}/releases/download/v%{version}/%{name}-%{version}.tar.xz
 Source1: %{forgeurl0}/releases/download/v%{version}/%{name}-%{version}.tar.xz.asc
+# Refreshed from keyservers (same keys, newer signatures):
+#   sq --home=none network keyserver search A785ED2755955D9E93EA59F6597F97EA9AD45549 --output rsmarples.gpg --overwrite
 Source2: https://github.com/rsmarples.gpg
 Source3: %{name}.service
 Source4: %{name}@.service
@@ -32,7 +34,7 @@ BuildRequires: ypbind
 %endif
 BuildRequires: make
 %if 0%{?fedora} || 0%{?rhel} > 8
-BuildRequires: gnupg2
+BuildRequires: openpgpverify
 %endif
 %{?systemd_requires}
 %description
@@ -42,7 +44,7 @@ through NDP, DHCPv4 and DHCPv6 protocols.
 
 %prep
 %if 0%{?fedora} || 0%{?rhel} > 8
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %endif
 %autosetup -p1
 

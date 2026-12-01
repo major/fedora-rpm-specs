@@ -58,7 +58,7 @@ BuildRequires: libpcap-devel
 BuildRequires: openssl-devel >= 1.1.0
 BuildRequires: gcc-c++
 BuildRequires: doxygen
-BuildRequires: gnupg2
+BuildRequires: openpgpverify
 
 %if %{with python3}
 BuildRequires: python3-devel, swig
@@ -125,7 +125,7 @@ This package contains documentation for the ldns library
 %prep
 %{?extra_version:%global pkgname %{name}-%{version}%{extra_version}}%{!?extra_version:%global pkgname %{name}-%{version}}
 %if 0%{?fedora}
-%gpgverify -d 0 -s 1 -k 2
+%openpgpverify -d 0 -s 1 -k 2
 %endif
 
 %autosetup -n %{pkgname} -p1

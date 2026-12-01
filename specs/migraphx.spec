@@ -49,7 +49,7 @@
 
 Name:           migraphx
 Version:        %{rocm_version}
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        AMD's graph optimization engine
 License:        MIT AND (Apache-2.0 WITH LLVM-exception OR NCSA)
 
@@ -313,6 +313,9 @@ rm -f %{buildroot}%{_prefix}/share/doc/migraphx/LICENSE
 %{_libdir}/cmake/migraphx/
 
 %changelog
+* Mon Nov 30 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.2-9
+- Rebuild for 10.2
+
 * Tue Oct 13 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.2-8
 - Rebuild for 10.1
 
