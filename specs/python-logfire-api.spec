@@ -1,5 +1,5 @@
 Name:           python-logfire-api
-Version:        6.0.1
+Version:        6.1.0
 Release:        %autorelease
 Summary:        Shim for the Logfire SDK which does nothing unless Logfire is installed
 

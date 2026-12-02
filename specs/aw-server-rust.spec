@@ -1,10 +1,10 @@
 %bcond check 1
 
-%global commit 18fb62e992929c2f55b7f1dbd207d5d1e9811de4
+%global commit 4dca3e3fed6c40ced500e49df9ba8146a3828840
 %global short_commit %(c=%{commit}; echo ${c:0:7})
 
 Name:           aw-server-rust
-Version:        0.14.0^20261014.git%{short_commit}
+Version:        0.14.0^20261201.git%{short_commit}
 Release:        %autorelease
 Summary:        A re-implementation of aw-server in Rust
 # (Apache-2.0 OR MIT) AND BSD-3-Clause

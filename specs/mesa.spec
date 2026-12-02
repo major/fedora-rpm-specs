@@ -137,7 +137,6 @@ Source401: 401-python3.11-build.inc
 %if !0%{?rhel} || 0%{?rhel} >= 10
 # Not available in CentOS 9
 %global with_libdisplay_info 1
-%global with_gles1 1
 BuildRequires:  pkgconfig(libdisplay-info)
 BuildRequires:  pkgconfig(wayland-protocols) >= 1.49
 %endif
@@ -488,7 +487,7 @@ rewrite_wrap_file rustc-hash
 %endif
   -Dvulkan-drivers=%{?vulkan_drivers} \
   -Dvulkan-layers=device-select \
-  -Dgles1=%{?with_gles1:enabled}%{!?with_gles1:disabled} \
+  -Dgles1=enabled \
   -Dgles2=enabled \
   -Dopengl=true \
   -Dgbm=enabled \

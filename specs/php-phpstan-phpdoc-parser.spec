@@ -17,7 +17,7 @@
 %global major        %nil
 
 Name:           php-%{gh_owner}-%{gh_project}%{major}
-Version:        2.4.2
+Version:        2.5.1
 Release:        1%{?dist}
 Summary:        PHPDoc parser with support for nullable, intersection and generic types
 
@@ -125,6 +125,9 @@ exit $ret
 
 
 %changelog
+* Sun Nov 29 2026 Remi Collet <remi@remirepo.net> - 2.5.1-1
+- update to 2.5.1
+
 * Wed Nov 25 2026 Remi Collet <remi@remirepo.net> - 2.4.2-1
 - update to 2.4.2
 

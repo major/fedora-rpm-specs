@@ -386,7 +386,9 @@ export RUST_TEST_THREADS=1
 
 
 %files
-%license LICENSE LICENSE.dependencies LICENSE.bundled/
+%license LICENSE
+%license LICENSE.dependencies
+%license LICENSE.bundled/
 %doc BREAKING_CHANGES.md
 %doc CHANGELOG.md
 %doc README.md

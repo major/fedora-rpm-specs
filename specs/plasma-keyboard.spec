@@ -1,6 +1,6 @@
 Name:           plasma-keyboard
 Epoch:          1
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        Virtual Keyboard for Qt based desktops
 
@@ -80,6 +80,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.kde.plasma.keyboa
 %{_datadir}/applications/kcm_plasmakeyboard.desktop
 
 %changelog
+* Tue Dec 01 2026 Steve Cossette <farchord@gmail.com> - 1:6.8.4-1
+- 6.8.4
+
 * Thu Nov 12 2026 Steve Cossette <farchord@gmail.com> - 1:6.8.3-1
 - 6.8.3
 

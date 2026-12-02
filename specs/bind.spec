@@ -8,6 +8,8 @@
 %bcond_with    SYSTEMTEST
 # enable RSA1 during SYSTEMTEST
 %bcond_with    CRYPTO_POLICY_RSA1
+# Allow net configuration using sudo when SYSTEMTEST is enabled
+%bcond_without SUDO
 %bcond_without GSSTSIG
 %bcond_without JSON
 # New MaxMind GeoLite support
@@ -21,47 +23,46 @@
 %bcond_without DNSTAP
 %bcond_without LMDB
 %bcond_without DOC
-# Because of issues with PDF rebuild, include only HTML pages
-# Current error: unable top find isc-logo.pdf
-%if 0%{?fedora}
-# RHEL and ELN do not have all required packages
-# xindy fails on s390x now. Not sure why. rhbz#2332076
-%bcond_with    DOCPDF
-%endif
-%bcond_with    TSAN
+
 # Add experimental extra verbose logging of query processing
 %bcond_with    QUERYTRACE
 %if 0%{?fedora} >= 41 && ! 0%{?rhel}
 # Make this enabled on recent Fedora, but not in ELN or RHEL
   %bcond_with  OPENSSL_ENGINE
 %endif
+%bcond_with    TSAN
+%bcond_without DTRACE
+
 
 %{!?_pkgdocdir:%global _pkgdocdir %{_docdir}/%{name}-%{version}}
 %global        bind_dir          /var/named
 %global        chroot_prefix     %{bind_dir}/chroot
 %global        chroot_create_directories /dev /run/named %{_localstatedir}/{log,named,tmp} \\\
-                                         %{_sysconfdir}/{crypto-policies/back-ends,pki/dnssec-keys,named} \\\
+                                         %{_sysconfdir}/{crypto-policies/back-ends,pki/dnssec-keys,pki/tls,named} \\\
                                          %{_libdir}/bind %{_libdir}/named %{_datadir}/{GeoIP,named} /proc/sys/net/ipv4
 %global        upstream_sources 0 2
 %global        pgp_signature_sources 2
 
-%global        git_commit 973d86462600356a97487a6ba734144ee3014996
-%global        git_short %{sub %git_commit 1 8}
+#global        git_commit d0a87358dad598e830664c78349c31cd0eafacbc
+%dnl global        git_short %{sub %git_commit 1 8}
 # git log --format=%ai -1 $COMMIT | tr -d - | cut -d' ' -f1
 %global        git_date 20261102
 
-## The order of libs is important. See lib/Makefile.in for details
-%define bind_export_libs isc dns isccfg irs
-%{!?_export_dir:%global _export_dir /bind9-export/}
+%define major_ver() %{lua: \
+  local ver = rpm.expand("%{1}"); \
+  local s, e; \
+  s, e = string.find(ver, "^%d+[.]%d+"); \
+  if (s and e) then \
+    print(string.sub(ver, s, e)); \
+  end; \
+}
+
 # libisc-nosym requires to be linked with unresolved symbols
 # When libisc-nosym linking is fixed, it can be defined to 1
 # Visit https://bugzilla.redhat.com/show_bug.cgi?id=1540300
 %undefine _strict_symbol_defs_build
-#
-# significant changes:
-# no more isc-config.sh and bind9-config
-# lib*.so.X versions of selected libraries no longer provided,
-# lib*-%%{version}-RH.so is provided as an internal implementation detail
+# BIND 9 does not work with fortify 3 level, make builds work on Fedora
+%global _fortify_level 2
 
 # Upstream package name
 %global upname bind9
@@ -70,9 +71,8 @@
 %global oldname bind
 
 # Used on shared libraries, snapshot adds -dev suffix
-%global lib_version 9.18.51
+%global lib_version %{version}
 
-# Epoch is intentionally missing from Provides to be lower than bind package
 %if "%{name}" != "%{upname}" && "%{name}" != "%{oldname}"
 # alternative version usually has higher version, do not provide epoch on compat symbols.
 # keeps the default bind package the preferred one on dnf install bind{,-utils}
@@ -100,7 +100,6 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPL-2.0 AND ISC AND MIT AND BSD-3-Clause AND BSD-2-Clause
 # Most of code is licensed under MPL-2.0. Some additions follow:
-# ./contrib/dlz/* ISC and/or MPL-2.0
 # ./lib/isccc/*.c ISC and/or MPL-2.0
 # ./lib/isccc/include/isccc/*.h ISC and/or MPL-2.0
 # ./lib/isc/picohttpparser.c Expat, should be MIT
@@ -116,15 +115,16 @@ License:  MPL-2.0 AND ISC AND MIT AND BSD-3-Clause AND BSD-2-Clause
 #
 # Before rebasing bind, ensure bind-dyndb-ldap is ready to be rebuild and use side-tag with it.
 # Updating just bind will cause freeipa-dns-server package to be uninstallable.
-Version:  %{lib_version}^git%{git_date}.%{git_short}
+Version:  9.20.31
 Release:  %autorelease
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
+VCS:      git:%{forgeurl0}
 #
-%dnl Source0:  https://downloads.isc.org/isc/bind9/%{version}/%{oldname}-%{version}.tar.xz
-Source0:  https://gitlab.isc.org/isc-projects/bind9/-/archive/%{git_commit}/bind9-%{git_commit}.tar.bz2
+Source0:  https://downloads.isc.org/isc/bind9/%{version}/%{oldname}-%{version}.tar.xz
+%dnl Source0:  https://gitlab.isc.org/isc-projects/bind9/-/archive/%{git_commit}/bind9-%{git_commit}.tar.bz2
 Source1:  named.sysconfig
-%dnl Source2:  https://downloads.isc.org/isc/bind9/%{version}/%{oldname}-%{version}.tar.xz.asc
+Source2:  https://downloads.isc.org/isc/bind9/%{version}/%{oldname}-%{version}.tar.xz.asc
 Source3:  named.logrotate
 Source4:  https://www.isc.org/docs/isc-keyblock.asc
 Source16: named.conf
@@ -151,33 +151,12 @@ Source50: named.sysusers
 Source51: bind-chroot.tmpfiles.d
 
 # Common patches
-# FIXME: Is this still required?
-Patch10: bind-9.5-PIE.patch
-Patch16: bind-9.16-redhat_doc.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=2122010
-Patch26: bind-9.18-unittest-netmgr-unstable.patch
-# Downstream backport from 9.20
-# https://issues.redhat.com/browse/FREEIPA-11706
-# https://gitlab.isc.org/isc-projects/bind9/-/merge_requests/6751
-# https://gitlab.isc.org/isc-projects/bind9/-/merge_requests/6752
-Patch28: bind-9.20-nsupdate-tls.patch
-# Man change for patch28 nsupdate
-Patch29: bind-9.20-nsupdate-tls-doc.patch
-# Test suport for patch28 nsupdate
-Patch30: bind-9.20-nsupdate-tls-test.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=2123076
-Patch31: bind-9.18-pkcs11-provider.patch
-# https://gitlab.isc.org/isc-projects/bind9/-/merge_requests/10611
-Patch32: bind-9.18-partial-additional-records.patch
-# https://gitlab.isc.org/isc-projects/bind9/-/merge_requests/9723
-# downstream only
-Patch33: bind-9.18-dig-idn-input-always.patch
-# downstream only too
-Patch34: bind-9.18-dig-idn-input-always-test.patch
+# Red Hat specific documentation is not relevant to upstream
+Patch1: bind-9.16-redhat_doc.patch
+# Try to avoid failure with FreeIPA's openssl
+Patch3: bind-9.20-check-algorithm-provider.patch
 # Downstream only, required on very long build paths.
-Patch37: bind-9.18-d-unittest-dnstap-relative.patch
-# Downstream only, do not use -E pkcs11 in keyfromlabel
-Patch38: bind-9.18-d-systest-keyfromlabel-noengine.patch
+Patch4: bind-9.18-d-unittest-dnstap-relative.patch
 
 %{?systemd_ordering}
 # https://fedoraproject.org/wiki/Changes/RPMSuportForSystemdSysusers
@@ -208,16 +187,26 @@ BuildRequires:  selinux-policy
 BuildRequires:  findutils
 BuildRequires:  sed
 BuildRequires:  pkgconfig(libnghttp2)
-%if %{with JEMALLOC} && 0%{?fedora}
-BuildRequires:  pkgconfig(jemalloc)
-%endif
+BuildRequires:  pkgconfig(liburcu)
 %if 0%{?fedora}
 BuildRequires:  openpgpverify
 %endif
 BuildRequires:  pkgconfig(libuv)
+%if %{with JEMALLOC} && 0%{?fedora}
+BuildRequires:  pkgconfig(jemalloc)
+%endif
+%if %{without JEMALLOC} && ! 0%{?rhel}
+# Used from LD_PRELOAD
+BuildRequires:  jemalloc
+%endif
+%if 0%{?fedora} >= 41 && %{with OPENSSL_ENGINE}
+BuildRequires:  openssl-devel-engine
+%endif
 %if %{with UNITTEST}
 # make unit dependencies
 BuildRequires:  pkgconfig(cmocka)
+# Ensure we have lscpu
+BuildRequires:  util-linux
 %endif
 %if %{with UNITTEST} || %{with SYSTEMTEST}
 BuildRequires:  softhsm
@@ -226,10 +215,16 @@ BuildRequires:  softhsm
 # bin/tests/system dependencies
 BuildRequires:  perl(Net::DNS) perl(Net::DNS::Nameserver) perl(Time::HiRes) perl(Getopt::Long)
 BuildRequires:  perl(English)
+BuildRequires:  python3 >= 3.10
 BuildRequires:  python3-dns
+BuildRequires:  python3-h2
 BuildRequires:  python3-hypothesis
+BuildRequires:  python3-pytest
 # manual configuration requires this tool
 BuildRequires:  iproute
+%if %{with SUDO}
+BuildRequires:  libcap sudo
+%endif
 %endif
 %if %{with GSSTSIG}
 BuildRequires:  pkgconfig(krb5)
@@ -250,15 +245,16 @@ BuildRequires:  pkgconfig(libprotobuf-c)
 # Needed to regenerate dig.1 manpage
 %if %{with DOC}
 BuildRequires:  python3-sphinx
+%if %{undefined rhel}
 BuildRequires:  python3-sphinx_rtd_theme
-BuildRequires:  doxygen
 %endif
-%if %{with DOCPDF}
-# Because remaining issues with COPR, allow turning off PDF (re)generation
-BuildRequires:  python3-sphinx-latex latexmk texlive-xetex texlive-xindy
 %endif
 %if %{with TSAN}
 BuildRequires: libtsan
+%endif
+%if %{with DTRACE}
+# https://gitlab.isc.org/isc-projects/bind9/-/issues/4041
+BuildRequires: systemtap-sdt-devel
 %endif
 
 %description
@@ -322,6 +318,7 @@ Requires: %{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: pkgconfig(libcrypto) pkgconfig(libssl)
 Requires: pkgconfig(libxml-2.0)
 Requires: pkgconfig(libcap)
+Requires: pkgconfig(liburcu)
 %upname_compat -s devel
 %if %{with GSSTSIG}
 Requires: pkgconfig(krb5)
@@ -361,10 +358,21 @@ This package contains a tree of files which can be used as a
 chroot(2) jail for the named(8) program from the BIND package.
 Based on the code from Jan "Yenya" Kasprzak <kas@fi.muni.cz>
 
+%if %{without JEMALLOC} && ! 0%{?rhel}
+%package jemalloc
+Summary:        Jemalloc extension to bind9
+Requires:       %{name}%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:       jemalloc
+
+%description jemalloc
+This package contains addition to %{name} package, enabling
+jemalloc in named service.
+%endif
+
+
 %if %{with DOC}
 %package doc
 Summary:   BIND 9 Administrator Reference Manual
-Requires:  python3-sphinx_rtd_theme
 BuildArch: noarch
 
 %description doc
@@ -375,10 +383,16 @@ which resolves host names to IP addresses; a resolver library
 tools for verifying that the DNS server is operating properly.
 
 This package contains BIND 9 Administrator Reference Manual
-in HTML and PDF format.
+in HTML and epub format.
 %end
 
 %endif
+
+# Extract major version 9.x
+%global mver %{major_ver %{version}}
+
+# customize include directory
+%global bind_include %{_includedir}/bind%{mver}
 
 %prep
 # no signatures for git snapshots
@@ -386,7 +400,7 @@ in HTML and PDF format.
 # RHEL does not yet support this verification
 %{openpgpverify} --keyring='%{SOURCE4}' --signature='%{SOURCE2}' --data='%{SOURCE0}'
 %endif
-%autosetup -n bind9-%{git_commit} -p1
+%autosetup -n %{oldname}-%{version} -p1
 
 # Sparc and s390 arches need to use -fPIE
 %ifarch sparcv9 sparc64 s390 s390x
@@ -395,9 +409,15 @@ for i in bin/named/Makefile.am; do
 done
 %endif
 
-# allow running as root from mock or test machines
-sed -e 's, "enable-developer",& \&\& systemctl is-system-running \&>/dev/null \&\& ! [ -e /mnt/tests ],' \
-    -i bin/tests/system/run.sh
+%ifarch %{ix86}
+# f40 FTBFS on quota_test, bug #2261010
+  sed -e '/^\s*quota_test/ d' -i tests/isc/Makefile.am
+%endif
+
+%if %{with DOC} && ! %{undefined rhel}
+  # do not use sphinx_rtd_theme on RHEL builds, use built-in default
+  sed -i '/^html_theme = /d' doc/arm/conf.py
+%endif
 
 :;
 
@@ -417,21 +437,23 @@ CPPFLAGS="$CPPFLAGS -DOPENSSL_NO_ENGINE=1"
 export CFLAGS CPPFLAGS
 export STD_CDEFINES="$CPPFLAGS"
 
-
 sed -i -e \
 's/([bind_VERSION_EXTRA],\s*\([^)]*\))/([bind_VERSION_EXTRA], \1-RH)/' \
 configure.ac
+
+%if 0%{?rhel} && 0%{?rhel} < 9
+# disable Sphinx warnings as errors, epel8 does not pass cleanly
+sed -e 's/-W\s//' -i Makefile.docs
+%endif
 
 autoreconf --force --install
 
 LIBDIR_SUFFIX=
 export LIBDIR_SUFFIX
 %configure \
-  --localstatedir=%{_var} \
   --with-pic \
   --disable-static \
-  --includedir=%{_includedir}/bind9 \
-  --with-tuning=large \
+  --includedir=%{bind_include} \
   --with-libidn2 \
 %if %{with GEOIP2}
   --with-maxminddb \
@@ -453,26 +475,27 @@ export LIBDIR_SUFFIX
 %if %{with UNITTEST}
   --with-cmocka \
 %endif
-%if %{without JEMALLOC}
+%if %{with JEMALLOC}
+  --with-jemalloc \
+%else
   --without-jemalloc \
 %endif
-  --enable-fixed-rrset \
   --enable-full-report \
   CPPFLAGS="$CPPFLAGS" \
 ;
 
-%if %{with DOCPDF}
-# avoid using home for pdf latex files
-export TEXMFVAR="`pwd`"
-export TEXMFCONFIG="`pwd`"
-fmtutil-user --listcfg || :
-fmtutil-user --missing || :
-%endif
-
 %make_build
 
 %if %{with DOC}
-  make doc
+  %make_build doc SPHINX_W=''
+%endif
+
+%if %{without JEMALLOC} && ! 0%{?rhel}
+  LIB_JEMALLOC=$(ls -1 %{_libdir}/libjemalloc.so.*)
+  cat > "jemalloc.conf" << EOF
+[Service]
+Environment=LD_PRELOAD=${LIB_JEMALLOC}
+EOF
 %endif
 
 %check
@@ -497,7 +520,7 @@ export TSAN_OPTIONS="log_exe_name=true log_path=ThreadSanitizer exitcode=0"
     ulimit -n 8092 || : # Requires on some machines with many cores
   fi
   e=0
-  make unit -j${THREADS} || e=$?
+  %make_build unit -j${THREADS} || e=$?
   # Display details of failure
   cat tests/*/test-suite.log
   if [ "$e" -ne 0 ]; then
@@ -511,18 +534,28 @@ export TSAN_OPTIONS="log_exe_name=true log_path=ThreadSanitizer exitcode=0"
 %if %{with SYSTEMTEST}
 # Runs system test if ip addresses are already configured
 # or it is able to configure them
-if perl bin/tests/system/testsock.pl
-then
-  CONFIGURED=already
-else
-  CONFIGURED=
-  sh bin/tests/system/ifconfig.sh up
-  perl bin/tests/system/testsock.pl && CONFIGURED=build
-fi
+  SUDO=
+  pushd bin/tests/system/
+  if perl ./testsock.pl
+  then
+    CONFIGURED=already
+  else
+    %if %{with SUDO}
+      if [ -x /usr/sbin/capsh ] && ! /usr/sbin/capsh --has-p=cap_net_admin; then
+        echo "Not running as privileged user, using sudo"
+        SUDO=sudo
+      fi
+    %endif
 
-if [ -n "$CONFIGURED" ]
-then
-  set -e
+    CONFIGURED=
+    $SUDO sh ./ifconfig.sh up
+    perl ./testsock.pl && CONFIGURED=build
+  fi
+
+
+  if [ -n "$CONFIGURED" ]
+  then
+    set -e
   %if %{with CRYPTO_POLICY_RSA1}
     # Override crypto-policy to allow RSASHA1 key operations
     OPENSSL_CONF="$(mktemp openssl-XXXXXX.cnf)"
@@ -534,27 +567,29 @@ EOF
     export OPENSSL_CONF
   %endif
   pushd bin/tests
-  chown -R ${USER} . # Can be unknown user
+    export CI_SYSTEM=yes # allow running tests as root
+    chown -R ${USER} . # Can be unknown user
   %make_build test
-  e=$?
-  popd
-  [ "$CONFIGURED" = build ] && sh bin/tests/system/ifconfig.sh down
+    e=$?
+    [ "$CONFIGURED" = build ] && $SUDO sh ./ifconfig.sh down
+    popd
   %if %{with CRYPTO_POLICY_RSA1}
     export -b OPENSSL_CONF
   %endif
-  if [ "$e" -ne 0 ]; then
-    echo "ERROR: this build of BIND failed 'make test'. Aborting."
-    exit $e;
-  fi;
-else
-  echo 'SKIPPED: tests require root, CAP_NET_ADMIN or already configured test addresses.'
-fi
+    if [ "$e" -ne 0 ]; then
+      echo "ERROR: this build of BIND failed 'make test'. Aborting."
+      exit $e;
+    fi;
+  else
+    echo 'SKIPPED: tests require root, CAP_NET_ADMIN or already configured test addresses.'
+  fi
 %endif
 :
 
 %install
 # Build directory hierarchy
 mkdir -p ${RPM_BUILD_ROOT}%{_sysconfdir}/logrotate.d
+mkdir -p ${RPM_BUILD_ROOT}%{_sysconfdir}/sysconfig
 mkdir -p ${RPM_BUILD_ROOT}%{_libdir}/{bind,named}
 mkdir -p ${RPM_BUILD_ROOT}%{_localstatedir}/named/{slaves,data,dynamic}
 mkdir -p ${RPM_BUILD_ROOT}%{_mandir}/{man1,man5,man8}
@@ -577,6 +612,8 @@ touch ${RPM_BUILD_ROOT}/%{chroot_prefix}%{_sysconfdir}/named.conf
 #end chroot
 
 %make_install
+mkdir -p ${RPM_BUILD_ROOT}%{bind_include}/bind9
+sed -e 's/PACKAGE_/BIND9_/' config.h > ${RPM_BUILD_ROOT}%{bind_include}/bind9/config.h
 
 # Remove unwanted files
 rm -f ${RPM_BUILD_ROOT}/etc/bind.keys
@@ -594,17 +631,19 @@ install -m 644 %{SOURCE50} ${RPM_BUILD_ROOT}%{_sysusersdir}/named.conf
 mkdir -p ${RPM_BUILD_ROOT}%{_libexecdir}
 install -m 755 %{SOURCE41} ${RPM_BUILD_ROOT}%{_libexecdir}/setup-named-chroot.sh
 install -m 755 %{SOURCE42} ${RPM_BUILD_ROOT}%{_libexecdir}/generate-rndc-key.sh
-
 install -m 755 %{SOURCE48} ${RPM_BUILD_ROOT}%{_libexecdir}/setup-named-softhsm.sh
 
-install -m 644 %SOURCE3 ${RPM_BUILD_ROOT}/etc/logrotate.d/named
-mkdir -p ${RPM_BUILD_ROOT}%{_sysconfdir}/sysconfig
-install -m 644 %{SOURCE1} ${RPM_BUILD_ROOT}%{_sysconfdir}/sysconfig/named
-install -m 644 %{SOURCE49} ${RPM_BUILD_ROOT}%{_sysconfdir}/named-chroot.files
+install -pm 644 %{SOURCE3} ${RPM_BUILD_ROOT}%{_sysconfdir}/logrotate.d/named
+install -pm 644 %{SOURCE1} ${RPM_BUILD_ROOT}%{_sysconfdir}/sysconfig/named
+install -pm 644 %{SOURCE49} ${RPM_BUILD_ROOT}%{_sysconfdir}/named-chroot.files
 
 %if "%{_sbindir}" != "%{_bindir}"
-# Compatibility with previous major versions, only for selected binaries
-ln -s ../bin/{named-checkconf,named-checkzone,named-compilezone} %{buildroot}%{_sbindir}/
+  ln -s ../bin/{named-checkconf,named-checkzone,named-compilezone} %{buildroot}%{_sbindir}/
+%endif
+
+%if %{without JEMALLOC} && ! 0%{?rhel}
+  mkdir -p ${RPM_BUILD_ROOT}%{_unitdir}/named.service.d
+  install -m 0644 jemalloc.conf ${RPM_BUILD_ROOT}%{_unitdir}/named.service.d
 %endif
 
 # Remove libtool .la files:
@@ -630,20 +669,8 @@ mkdir -p ${RPM_BUILD_ROOT}%{_pkgdocdir}
 cp -a doc/arm/_build/html ${RPM_BUILD_ROOT}%{_pkgdocdir}
 rm -rf ${RPM_BUILD_ROOT}%{_pkgdocdir}/html/.{buildinfo,doctrees}
 # Backward compatible link to 9.11 documentation
-(cd ${RPM_BUILD_ROOT}%{_pkgdocdir} && ln -s html/index.html Bv9ARM.html)
-# Share static data from original sphinx package
-for DIR in %{python3_sitelib}/sphinx_rtd_theme/static/*
-do
-  BASE=$(basename -- "$DIR")
-  BINDTHEMEDIR="${RPM_BUILD_ROOT}%{_pkgdocdir}/html/_static/$BASE"
-  if [ -d "$BINDTHEMEDIR" ]; then
-    rm -rf "$BINDTHEMEDIR"
-    ln -sr "${RPM_BUILD_ROOT}${DIR}" "$BINDTHEMEDIR"
-  fi
-done
-%endif
-%if %{with DOCPDF}
-cp -p doc/arm/_build/latex/Bv9ARM.pdf ${RPM_BUILD_ROOT}%{_pkgdocdir}
+ln -s html/index.html ${RPM_BUILD_ROOT}%{_pkgdocdir}/Bv9ARM.html
+cp -p doc/arm/_build/epub/Bv9ARM.epub ${RPM_BUILD_ROOT}%{_pkgdocdir}
 %endif
 
 # Ghost config files:
@@ -751,33 +778,42 @@ if [ -x %{_sbindir}/selinuxenabled ] && [ -x %{_sbindir}/getsebool ] && [ -x %{_
   fi
 fi
 
+%posttrans devel
+# Make backward compat link after the old package is uninstalled
+if ! [ -L "%{_includedir}/bind9" ]; then
+  # the directory should remain empty now
+  [ -d "%{_includedir}/bind9" ] && rmdir --ignore-fail-on-non-empty "%{_includedir}/bind9"
+  ln -s $(basename -- %{bind_include}) %{_includedir}/bind9 || :
+fi
+%end
+
 # Remove alternatives entries if they are older than this package
 %global program_suffix -9
-%global mver 9.18
+%global oldmver 9.18
 %global alternative_removal_ver 32:9.18.51^git20261102.973d8646-40
 
 # wanted  bind < %%{alternative_removal_ver}, but the package can be referred only once by triggerpostun
 %triggerpostun -- bind-libs < %{alternative_removal_ver}
 if [ -x %{_bindir}/alternatives ] && [ $1 -ge 1 ] && [ -L "%{_sysconfdir}/alternatives/bind9-named" ]; then
-  alternatives --remove bind-named  %{_sbindir}/named-%{mver} 2>/dev/null || :
+  alternatives --remove bind-named  %{_sbindir}/named-%{oldmver} 2>/dev/null || :
   alternatives --remove bind9-named %{_sbindir}/named%{program_suffix} 2>/dev/null|| :
 fi
 
 %triggerpostun utils -- bind-utils < %{alternative_removal_ver}
 if [ -x %{_bindir}/alternatives ] && [ $1 -ge 1 ] && [ -L "%{_sysconfdir}/alternatives/bind9-utils-dig" ]; then
-  alternatives --remove bind-utils-dig %{_bindir}/dig-%{mver} 2>/dev/null || :
+  alternatives --remove bind-utils-dig %{_bindir}/dig-%{oldmver} 2>/dev/null || :
   alternatives --remove bind9-utils-dig %{_bindir}/dig%{program_suffix}
 fi
 
 %triggerpostun dnssec-utils -- bind-dnssec-utils < %{alternative_removal_ver}
 if [ -x %{_bindir}/alternatives ] && [ $1 -ge 1 ] && [ -L "%{_sysconfdir}/alternatives/bind9-dnssec-utils" ]; then
-  alternatives --remove bind-dnssec-utils %{_bindir}/dnssec-verify%{mver} 2>/dev/null || :
+  alternatives --remove bind-dnssec-utils %{_bindir}/dnssec-verify%{oldmver} 2>/dev/null || :
   alternatives --remove bind9-dnssec-utils %{_bindir}/dnssec-verify%{program_suffix} || :
 fi
 
 %triggerpostun devel -- bind-devel <  %{alternative_removal_ver}
 if [ -x %{_bindir}/alternatives ] && [ $1 -ge 1 ] && [ -L "%{_sysconfdir}/alternatives/bind9-devel" ]; then
-  alternatives --remove bind9-devel %{_includedir}/bind%{mver}
+  alternatives --remove bind9-devel %{_includedir}/bind%{oldmver}
 fi
 %end
 
@@ -870,15 +906,12 @@ fi;
 %dir /run/named
 
 %files libs
-%{_libdir}/libbind9-%{lib_version}*.so
+%license COPYRIGHT
 %{_libdir}/libisccc-%{lib_version}*.so
 %{_libdir}/libns-%{lib_version}*.so
 %{_libdir}/libdns-%{lib_version}*.so
-%{_libdir}/libirs-%{lib_version}*.so
 %{_libdir}/libisc-%{lib_version}*.so
 %{_libdir}/libisccfg-%{lib_version}*.so
-%{!?_licensedir:%global license %%doc}
-%license COPYRIGHT
 
 %files utils
 %{_bindir}/dig
@@ -922,22 +955,21 @@ fi;
 %{_mandir}/man1/dnssec*.1*
 
 %files devel
-%{_libdir}/libbind9.so
 %{_libdir}/libisccc.so
 %{_libdir}/libns.so
 %{_libdir}/libdns.so
-%{_libdir}/libirs.so
 %{_libdir}/libisc.so
 %{_libdir}/libisccfg.so
-%dir %{_includedir}/bind9
-%{_includedir}/bind9/bind9
-%{_includedir}/bind9/isccc
-%{_includedir}/bind9/ns
-%{_includedir}/bind9/dns
-%{_includedir}/bind9/dst
-%{_includedir}/bind9/irs
-%{_includedir}/bind9/isc
-%{_includedir}/bind9/isccfg
+%ghost %attr(0755,root,root) %{_includedir}/bind9
+%dir %{bind_include}
+%{bind_include}/isccc
+%{bind_include}/ns
+%{bind_include}/dns
+%{bind_include}/dst
+%{bind_include}/irs
+%{bind_include}/isc
+%{bind_include}/isccfg
+%{bind_include}/bind9
 
 %files chroot
 %config(noreplace) %{_sysconfdir}/named-chroot.files
@@ -957,6 +989,7 @@ fi;
 %dir %{chroot_prefix}%{_sysconfdir}/named
 %dir %{chroot_prefix}%{_sysconfdir}/pki
 %dir %{chroot_prefix}%{_sysconfdir}/pki/dnssec-keys
+%dir %{chroot_prefix}%{_sysconfdir}/pki/tls
 %dir %{chroot_prefix}%{_sysconfdir}/crypto-policies
 %dir %{chroot_prefix}%{_sysconfdir}/crypto-policies/back-ends
 %dir %{chroot_prefix}%{_localstatedir}
@@ -966,6 +999,7 @@ fi;
 %dir %{chroot_prefix}/usr
 %dir %{chroot_prefix}/%{_libdir}
 %dir %{chroot_prefix}/%{_libdir}/bind
+%dir %{chroot_prefix}/%{_datadir}
 %dir %{chroot_prefix}/%{_datadir}/GeoIP
 %dir %{chroot_prefix}/%{_datadir}/named
 %{chroot_prefix}/proc
@@ -977,6 +1011,10 @@ fi;
 %defattr(-,named,named,-)
 %dir %{chroot_prefix}/run/named
 %{chroot_prefix}%{_localstatedir}/run
+%if %{without JEMALLOC} && ! 0%{?rhel}
+%files jemalloc
+%{_unitdir}/named.service.d
+%endif
 
 %if %{with DOC}
 %files doc
@@ -984,9 +1022,7 @@ fi;
 %doc %{_pkgdocdir}/html
 %doc %{_pkgdocdir}/Bv9ARM.html
 %license COPYRIGHT
-%endif
-%if %{with DOCPDF}
-%doc %{_pkgdocdir}/Bv9ARM.pdf
+%doc %{_pkgdocdir}/Bv9ARM.epub
 %endif
 
 %changelog

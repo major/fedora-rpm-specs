@@ -10,7 +10,7 @@
 
 Name:           mod_wsgi
 Version:        5.0.2
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        A WSGI interface for Python web applications in Apache
 License:        Apache-2.0 AND CC-BY-3.0
 URL:            https://modwsgi.readthedocs.io/
@@ -56,7 +56,7 @@ Obsoletes: mod_wsgi < %{version}-%{release}
 %package -n python3-%{name}
 Summary:        %summary
 Requires:       httpd-mmn = %{_httpd_mmn}
-BuildRequires:  python3-devel, python3-sphinx, python3-sphinx_rtd_theme
+BuildRequires:  python3-devel, python3-sphinx
 BuildRequires:  python3-setuptools
 %if !%{with python2}
 Provides: mod_wsgi = %{version}-%{release}
@@ -70,6 +70,9 @@ Obsoletes: mod_wsgi < %{version}-%{release}
 
 %prep
 %autosetup -p1 -n %{name}-%{version}
+
+# Use the default Sphinx theme instead of sphinx_rtd_theme
+sed -i -e "/sphinx_rtd_theme/d" docs/conf.py
 
 : Python2=%{with python2} Python3=%{with python3}
 
@@ -153,6 +156,9 @@ ln -s %{_bindir}/mod_wsgi-express-2 $RPM_BUILD_ROOT%{_bindir}/mod_wsgi-express
 %endif
 
 %changelog
+* Tue Dec 01 2026 Karolina Surma <ksurma@redhat.com> - 5.0.2-11
+- Use the default Sphinx theme for documentation
+
 * Wed Jul 22 2026 Python Maint <python-maint@redhat.com> - 5.0.2-10
 - Rebuilt for Python 3.15.0b4 ABI change
 

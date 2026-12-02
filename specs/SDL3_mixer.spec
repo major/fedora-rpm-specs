@@ -9,20 +9,16 @@ License: Zlib AND (GPL-2.0-or-later OR LGPL-2.0-or-later)
 
 %global ver_major 3
 %global ver_minor 2
-%global ver_micro 4
+%global ver_micro 6
 
 Version: %{ver_major}.%{ver_minor}.%{ver_micro}
-Release: 3%{?dist}
+Release: 1%{?dist}
 
 %global so_major 0
 %global so_version %{so_major}.%{ver_minor}.%{ver_micro}
 
 URL: https://github.com/libsdl-org/SDL_mixer/
 Source0: %{URL}archive/release-%{version}/SDL_mixer-release-%{version}.tar.gz
-
-# Clarify licensing of bundled timidity. Backport from upstream.
-# https://github.com/libsdl-org/SDL_mixer/commit/cfa8d2c106caf89c585a5aae9eae9d75939eaf2f
-Patch0: 0000-timidity-license.patch
 
 BuildRequires: cmake
 BuildRequires: diffutils
@@ -159,6 +155,9 @@ diff -U4 src/SDL_mixer.exports{,.orig}
 
 
 %changelog
+* Tue Dec 01 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 3.2.6-1
+- Update to v3.2.6
+
 * Mon Oct 19 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 3.2.4-3
 - Backport upstream commit clarifying timidity license
 - Build position-independent code

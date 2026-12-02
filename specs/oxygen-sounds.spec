@@ -3,7 +3,7 @@
 ExcludeArch: %{ix86}
 
 Name:           oxygen-sounds
-Version:        6.8.3
+Version:        6.8.4
 Release:        1%{?dist}
 Summary:        The Oxygen Sound Theme
 
@@ -45,6 +45,9 @@ BuildArch:      noarch
 
 
 %changelog
+* Tue Dec 01 2026 Steve Cossette <farchord@gmail.com> - 6.8.4-1
+- 6.8.4
+
 * Thu Nov 12 2026 Steve Cossette <farchord@gmail.com> - 6.8.3-1
 - 6.8.3
 

@@ -197,7 +197,7 @@ fi
 #################################################################################
 Name:		ceph
 Version:	21.2.0
-Release:	4%{?dist}
+Release:	5%{?dist}
 %if 0%{?fedora} || 0%{?rhel}
 Epoch:		2
 %endif
@@ -240,7 +240,6 @@ Patch:		0065-src-os-memstore-CMakelists.txt.patch
 Patch:		0066-src-lss-linux_syscall_support.h.patch
 Patch:		0067-src-os-CMakeLists.txt.patch
 Patch:		0068-add-riscv-support.patch
-Patch:		0069-src-CMakeLists.txt.patch
 
 # ceph 14.0.1 does not support 32-bit architectures, bugs #1727788, #1727787
 ExcludeArch:	i686 armv7hl
@@ -365,7 +364,7 @@ BuildRequires:	python%{python3_pkgversion}-natsort
 %if 0%{?suse_version}
 BuildRequires:	libthrift-devel >= 0.13.0
 %else
-BuildRequires:	thrift-devel >= 0.13.0
+BuildRequires:	thrift0.25-devel
 %endif
 BuildRequires:	re2-devel
 %if 0%{with jaeger}
@@ -412,8 +411,8 @@ BuildRequires:	ragel
 BuildRequires:	systemtap-sdt-devel
 BuildRequires:	libubsan
 BuildRequires:	libasan
-BuildRequires:	protobuf-devel
-BuildRequires:	protobuf-compiler
+BuildRequires:	protobuf3-devel
+BuildRequires:	protobuf3-compiler
 %endif
 #################################################################################
 # distro-conditional dependencies
@@ -1267,7 +1266,7 @@ Group:		System/Filesystems
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-osd-classic = %{_epoch_prefix}%{version}-%{release}
 %if 0%{with crimson}
-Requires:	protobuf
+Requires:	protobuf3
 Requires:	ceph-osd-crimson = %{_epoch_prefix}%{version}-%{release}
 %endif
 Requires:	sudo
@@ -1309,7 +1308,7 @@ Group:		System/Filesystems
 Requires:	ceph-osd = %{_epoch_prefix}%{version}-%{release}
 Obsoletes:	ceph-osd < %{_epoch_prefix}%{version}-%{release}
 Requires:	binutils
-Requires:	protobuf
+Requires:	protobuf3
 Requires(posttrans):	%{_sbindir}/update-alternatives
 Requires(preun):	%{_sbindir}/update-alternatives
 %description osd-crimson
@@ -3214,6 +3213,9 @@ exit 0
 %endif
 
 %changelog
+* Tue Dec 1 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:21.2.0-5
+- rebuild with thrift0.25
+
 * Thu Nov 05 2026 Neil Hanlon <neil@shrug.pw> - 2:21.2.0-4
 - Rebuild for grpc 1.75.1
 

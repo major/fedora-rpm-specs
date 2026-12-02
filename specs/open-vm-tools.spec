@@ -1,9 +1,9 @@
-%global toolsbuild      25218885
+%global toolsbuild      25901045
 %global toolsdaemon     vmtoolsd
 %global vgauthdaemon    vgauthd
 
 Name:             open-vm-tools
-Version:          13.1.0
+Version:          13.1.10
 Release:          %autorelease
 Summary:          Open Virtual Machine Tools for virtual machines hosted on VMware
 License:          GPL-2.0-only AND W3C AND LGPL-2.1-only AND ICU AND ISC AND MIT
@@ -17,8 +17,7 @@ Source4:          open-vm-tools.conf
 Source5:          vmtoolsd.pam
 
 Patch0:           open-vm-tools-gcc16.patch
-Patch1:           open-vm-tools-sigc++3.patch
-Patch2:           open-vm-tools-openssl4.patch
+Patch1:           open-vm-tools-openssl4.patch
 
 ExclusiveArch:    %{ix86} x86_64 aarch64
 
@@ -139,6 +138,7 @@ autoreconf -vif
 
 %configure \
     --disable-static \
+    --enable-libappmonitor \
     --enable-resolutionkms \
 %ifarch x86_64
     --enable-salt-minion \
@@ -295,6 +295,7 @@ fi
 %{_bindir}/vmware-toolbox-cmd
 %{_bindir}/vmware-vgauth-cmd
 %{_bindir}/vmware-xferlogs
+%{_libdir}/libappmonitor.so.*
 %{_libdir}/libDeployPkg.so.*
 %{_libdir}/libguestlib.so.*
 %{_libdir}/libguestStoreClient.so.*
@@ -346,8 +347,10 @@ fi
 %files devel
 %doc docs/api/build/*
 %exclude %{_includedir}/libDeployPkg/
+%{_includedir}/libappmonitor/
 %{_includedir}/vmGuestLib/
 %{_libdir}/pkgconfig/*.pc
+%{_libdir}/libappmonitor.so
 %{_libdir}/libDeployPkg.so
 %{_libdir}/libguestlib.so
 %{_libdir}/libguestStoreClient.so

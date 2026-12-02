@@ -196,8 +196,8 @@
 
 # Work-around fact that RPM SPEC parser does not accept
 # "Version: @VERSION@" in freeipa.spec.in used for Autoconf string replacement
-%define IPA_VERSION 4.13.4
-%global TARBALL_IPA_VERSION 4.13.4
+%define IPA_VERSION 4.13.7
+%global TARBALL_IPA_VERSION 4.13.7
 %global IPA_RELEASE_PATH %(echo $IPA_VERSION|tr . -)
 # Release candidate version -- uncomment with one percent for RC versions
 #%%global rc_version rc1
@@ -211,7 +211,7 @@
 
 Name:           %{package_name}
 Version:        %{IPA_VERSION}
-Release:        4%{?rc_version:.%rc_version}%{?dist}.1
+Release:        1%{?rc_version:.%rc_version}%{?dist}
 Summary:        The Identity, Policy and Audit system
 
 License:        GPL-3.0-or-later
@@ -227,15 +227,15 @@ Source1:        https://codeberg.org/freeipa/freeipa/releases/download/release-%
 #   fpr=0E63D716D76AC080A4A33513F40800B6298EB963
 #   gpg --keyserver keys.openpgp.org --receive-keys $fpr
 #   gpg --armor --export-options export-minimal --export $fpr >gpgkey-$fpr.asc
-# Source2:        gpgkey-0E63D716D76AC080A4A33513F40800B6298EB963.asc
+Source2:        gpgkey-0E63D716D76AC080A4A33513F40800B6298EB963.asc
 # Release 4.13.3 is signed by Rafael Jeffman
 # Rafael's key: 4B7E7AFBB0AAA98947CA2427F17E2569BEE3800C
 # Back to Antonio's key
-Source2:        gpgkey-B40A78FBA576C4A3FC7D7BBC359FAF777296F653.asc
+# Source2:        gpgkey-B40A78FBA576C4A3FC7D7BBC359FAF777296F653.asc
+# Source2: gpgkey-4B7E7AFBB0AAA98947CA2427F17E2569BEE3800C.asc
 %endif
 
 Patch0:         freeipa-version-upgrade-fedora-only.patch
-Patch1:         freeipa-4.13.4-updates.patch
 
 # RHEL spec file only: START: Change branding to IPA and Identity Management
 # Moved branding logos and background to redhat-logos-ipa-80.4:
@@ -272,7 +272,7 @@ BuildRequires:  jansson-devel
 %endif
 BuildRequires:  popt-devel
 BuildRequires:  gcc
-BuildRequires:  openpgpverify
+BuildRequires:  gnupg2
 BuildRequires:  make
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconf
@@ -1082,7 +1082,7 @@ Custom SELinux policy module for Thales Luna HSMs
 %prep
 # Verify release signature
 %if %{NON_DEVELOPER_BUILD}
-%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %endif
 
 %autosetup -n freeipa-%{TARBALL_IPA_VERSION}%{?rc_version} -N -p1
@@ -1973,6 +1973,10 @@ fi
 %endif
 
 %changelog
+* Tue Dec 01 2026 David Hanina <dhanina@redhat.com> - 4.13.7-1
+- Revert changes back to gnupg2 (temporarily, due to key signing)
+- Resolves: rhbz#2587645
+
 * Wed Nov 04 2026 Jakub Jelen <jjelen@redhat.com> - 4.13.4-4.1
 - Verify upstream source signatures with openpgpverify
 

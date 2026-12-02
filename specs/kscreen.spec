@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 
 Name:    kscreen
 Epoch:   1
-Version: 6.8.3
+Version: 6.8.4
 Release: 1%{?dist}
 Summary: KDE Display Management software
 
@@ -84,6 +84,9 @@ KCM and KDED modules for managing displays in KDE.
 %{_userunitdir}/plasma-kscreen-osd.service
 
 %changelog
+* Tue Dec 01 2026 Steve Cossette <farchord@gmail.com> - 1:6.8.4-1
+- 6.8.4
+
 * Thu Nov 12 2026 Steve Cossette <farchord@gmail.com> - 1:6.8.3-1
 - 6.8.3
 

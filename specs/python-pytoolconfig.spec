@@ -1,5 +1,5 @@
 Name:           python-pytoolconfig
-Version:        1.3.1
+Version:        1.4.0
 Release:        %autorelease
 Summary:        Python tool configuration
 
@@ -13,9 +13,8 @@ BuildOption(install): --no-assert-license pytoolconfig
 
 BuildArch:      noarch
 
-# Selected dependencies from [tool.pdm-dev-dependencies] in pyproject.toml for
-# testing:
-BuildRequires:  %{py3_dist pytest} >= 7.2
+# Selected dependencies from tool.pdm-dev-dependencies.test in pyproject.toml:
+BuildRequires:  %{py3_dist pytest}
 
 %global common_description %{expand:
 The goal of this project is to manage configuration for Python tools, such as

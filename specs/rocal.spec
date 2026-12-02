@@ -71,7 +71,7 @@
 
 Name:           rocal%{pkg_suffix}
 Version:        %{rocm_version}
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        ROCm Augmentation Library
 
 Url:            https://github.com/ROCm/rocAL
@@ -265,6 +265,9 @@ chrpath -r %{rocmllvm_libdir} %{buildroot}%{pkg_prefix}/%{pkg_libdir}/librocal.s
 %endif
 
 %changelog
+* Tue Dec 1 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.1-7
+- Rebuild for 10.2
+
 * Thu Oct 15 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.1-6
 - Rebuild for 10.1
 

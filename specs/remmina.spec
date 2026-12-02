@@ -2,7 +2,7 @@
 
 Name: remmina
 Version: 1.4.44
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Remote Desktop Client
 License: GPL-2.0-or-later and MIT
 URL: https://remmina.org
@@ -361,6 +361,9 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*.appdat
 %{_mandir}/man1/remmina-gnome.1*
 
 %changelog
+* Wed Dec 02 2026 Daniel Milnes <daniel@daniel-milnes.uk> - 1.4.44-3
+- Rebuild for CUPS ABI change
+
 * Thu Nov 12 2026 Daniel Milnes <daniel@daniel-milnes.uk> - 1.4.44-2
 - Release bump to link rhbz#2572645
 

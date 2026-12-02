@@ -44,7 +44,7 @@ ExclusiveArch: x86_64
 
 Name:          virt-v2v
 Epoch:         1
-Version:       2.13.10
+Version:       2.13.11
 Release:       1%{?dist}
 Summary:       Convert a virtual machine to run on KVM
 
@@ -370,6 +370,9 @@ done
 
 
 %changelog
+* Tue Dec 01 2026 Richard W.M. Jones <rich@annexia.org> - 1:2.13.11-1
+- New upstream development version 2.13.11
+
 * Mon Nov 16 2026 Richard W.M. Jones <rich@annexia.org> - 1:2.13.10-1
 - New upstream development version 2.13.10
 - Requires libguestfs 1.61.6

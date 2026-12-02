@@ -1,4 +1,4 @@
-%global glibcsrcdir glibc-2.44.9000-404-g685fe0f800
+%global glibcsrcdir glibc-2.44.9000-428-g8fbc272fe8
 %global glibcversion 2.44.9000
 # Pre-release tarballs are pulled in from git using a command that is
 # effectively:
@@ -153,7 +153,7 @@ Version: %{glibcversion}
 # - It allows using the Release number without the %%dist tag in the dependency
 #   generator to make the generated requires interchangeable between Rawhide
 #   and ELN (.elnYY < .fcXX).
-%global baserelease 10
+%global baserelease 11
 Release: %{baserelease}%{?dist}
 
 # Licenses:
@@ -2481,6 +2481,34 @@ update_gconv_modules_cache ()
 %endif
 
 %changelog
+* Tue Dec 01 2026 Frédéric Bérat <fberat@redhat.com> - 2.44.9000-11
+- Auto-sync with upstream branch master,
+  commit 8fbc272fe8f1970ab1d1bbda83dca8398c478f7c:
+- hurd: gethostid: Fix reading /etc/hostid. (Yelninei)
+- riscv: Avoid zero VL on RVV memset exit (Jin Ma)
+- stdlib: Avoid abort PLT from compiler-rt (Adhemerval Zanella)
+- stdlib: Fix __libc_message_impl iovec overflow check (BZ 35022) (Adhemerval Zanella)
+- stdlib: Avoid abort PLT with clang (Adhemerval Zanella)
+- Makerules: Remove the Clang tgmath.h dependency with a sysroot prefix (Adhemerval Zanella)
+- linux: Fix tst-tcgetattr-stack build with clang (Adhemerval Zanella)
+- add check to 2 GB limit in libc fd-write and fd-read (Ahmed Khider)
+- htl: Fix pthread_once hang and qsort leak if callback throws [BZ #35066] (ajrojas)
+- Fix d_fmt to use 4-digit year for NZ, AU, and NU [BZ #33760] (Mike FABIAN)
+- aarch64: tests: Add marking of asm tests (Yury Khrustalev)
+- nptl: Propagate kernel EDEADLK and clear robust list on PI mutex deadlock (Adhemerval Zanella)
+- Add a script to check whether week, first_weekday, first_workday in glibc agrees with CLDR. (Mike FABIAN)
+- localedata: Fix `week`, `first_weekday`, `first_workday` in all locales to agree with CLDR (Mike FABIAN)
+- aarch64: Use canonical type for ifunc resolver arguments (Yury Khrustalev)
+- Rules: Add check for test tunables in *-ENV (Yury Khrustalev)
+- tests: x86: Use new tunable handling (Yury Khrustalev)
+- riscv: Skip vector code for zero length in RVV mem/str routines (Anton Blanchard)
+- math: Sync erfc with CORE-MATH ac1993d8 (BZ 35052) (Adhemerval Zanella)
+- math: Do not set signgam in lgammaf@GLIBC_2.23 (BZ 35053) (Adhemerval Zanella)
+- math: Check the control lanes in the libmvec tests (Adhemerval Zanella)
+- math: Add +/-1 to the libmvec lane control values (Adhemerval Zanella)
+- math: Test vector pow with a qNaN base and zero exponent (Adhemerval Zanella)
+- math: Test libmvec functions with mixed vector lanes (Adhemerval Zanella)
+
 * Wed Nov 25 2026 Frédéric Bérat <fberat@redhat.com> - 2.44.9000-10
 - Auto-sync with upstream branch master,
   commit 685fe0f8007a4d964ae39e69da8411045f8cf705:

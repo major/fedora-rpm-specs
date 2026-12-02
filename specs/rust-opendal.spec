@@ -5,7 +5,7 @@
 %global crate opendal
 
 Name:           rust-opendal
-Version:        0.55.0
+Version:        0.59.5
 Release:        %autorelease
 Summary:        Apache OpenDAL: One Layer, All Storage
 
@@ -15,15 +15,8 @@ Source:         %{crates_source}
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          opendal-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
-# * Remove criterion dev dependency
-# * Remove opentelemetry dev dependency
-# * Remove fasttrace dev dependency
-# * Remove libtest-mimic dev dependency
-# * Remove divan (benchmark) dev dependency
-# * Update quick-xml to 0.41:
-#   https://github.com/apache/opendal/commit/3a28adce704dd2cfee9f9452df9472399188e7f5,
-#   https://github.com/apache/opendal/commit/dd2f2ed0ea3d3060c2997c7b1885a1294f66037e,
-#   https://github.com/apache/opendal/commit/01ca24e6dd94b24a73de057ef23e70525f019ec6
+# * Drop the divan and logforth dev-dependencies: they are not packaged in
+#   Fedora and are only used by benchmarks and debug logging
 Patch:          opendal-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
@@ -46,10 +39,10 @@ use the "%{crate}" crate.
 
 %files          devel
 %license %{crate_instdir}/LICENSE
+%license %{crate_instdir}/NOTICE
 %doc %{crate_instdir}/CHANGELOG.md
 %doc %{crate_instdir}/CONTRIBUTING.md
 %doc %{crate_instdir}/DEPENDENCIES.md
-%doc %{crate_instdir}/README.md
 %doc %{crate_instdir}/upgrade.md
 %doc %{crate_instdir}/users.md
 %{crate_instdir}/
@@ -64,6 +57,18 @@ This package contains library source intended for building other packages which
 use the "default" feature of the "%{crate}" crate.
 
 %files       -n %{name}+default-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+auto-register-services-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+auto-register-services-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "auto-register-services" feature of the "%{crate}" crate.
+
+%files       -n %{name}+auto-register-services-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+blocking-devel
@@ -90,6 +95,54 @@ use the "executors-tokio" feature of the "%{crate}" crate.
 %files       -n %{name}+executors-tokio-devel
 %ghost %{crate_instdir}/Cargo.toml
 
+%package     -n %{name}+http-transport-reqwest-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+http-transport-reqwest-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "http-transport-reqwest" feature of the "%{crate}" crate.
+
+%files       -n %{name}+http-transport-reqwest-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+http-transport-reqwest-native-tls-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+http-transport-reqwest-native-tls-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "http-transport-reqwest-native-tls" feature of the "%{crate}" crate.
+
+%files       -n %{name}+http-transport-reqwest-native-tls-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+http-transport-reqwest-rustls-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+http-transport-reqwest-rustls-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "http-transport-reqwest-rustls" feature of the "%{crate}" crate.
+
+%files       -n %{name}+http-transport-reqwest-rustls-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+http-transport-reqwest-rustls-no-provider-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+http-transport-reqwest-rustls-no-provider-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "http-transport-reqwest-rustls-no-provider" feature of the "%{crate}" crate.
+
+%files       -n %{name}+http-transport-reqwest-rustls-no-provider-devel
+%ghost %{crate_instdir}/Cargo.toml
+
 %package     -n %{name}+internal-tokio-rt-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -100,6 +153,78 @@ This package contains library source intended for building other packages which
 use the "internal-tokio-rt" feature of the "%{crate}" crate.
 
 %files       -n %{name}+internal-tokio-rt-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+layers-concurrent-limit-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+layers-concurrent-limit-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "layers-concurrent-limit" feature of the "%{crate}" crate.
+
+%files       -n %{name}+layers-concurrent-limit-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+layers-logging-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+layers-logging-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "layers-logging" feature of the "%{crate}" crate.
+
+%files       -n %{name}+layers-logging-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+layers-retry-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+layers-retry-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "layers-retry" feature of the "%{crate}" crate.
+
+%files       -n %{name}+layers-retry-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+layers-timeout-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+layers-timeout-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "layers-timeout" feature of the "%{crate}" crate.
+
+%files       -n %{name}+layers-timeout-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+reqwest-rustls-no-provider-tls-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+reqwest-rustls-no-provider-tls-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "reqwest-rustls-no-provider-tls" feature of the "%{crate}" crate.
+
+%files       -n %{name}+reqwest-rustls-no-provider-tls-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+reqwest-rustls-tls-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+reqwest-rustls-tls-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "reqwest-rustls-tls" feature of the "%{crate}" crate.
+
+%files       -n %{name}+reqwest-rustls-tls-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+services-fs-devel
@@ -138,6 +263,18 @@ use the "services-memory" feature of the "%{crate}" crate.
 %files       -n %{name}+services-memory-devel
 %ghost %{crate_instdir}/Cargo.toml
 
+%package     -n %{name}+services-s3-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+services-s3-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "services-s3" feature of the "%{crate}" crate.
+
+%files       -n %{name}+services-s3-devel
+%ghost %{crate_instdir}/Cargo.toml
+
 %package     -n %{name}+services-webdav-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -165,11 +302,7 @@ use the "services-webdav" feature of the "%{crate}" crate.
 
 %if %{with check}
 %check
-# * The documentation requires services-s3 to be enabled:
-# * https://github.com/apache/opendal/issues/5932
-# * tests::assert_size:
-# * https://github.com/apache/opendal/issues/7158
-%cargo_test -- --lib -- --skip tests::assert_size
+%cargo_test
 %endif
 
 %changelog

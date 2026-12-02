@@ -2,7 +2,7 @@
 
 Summary:   A drop in replacement for xpyb, an XCB python binding
 Name:      python-xcffib
-Version:   1.13.0
+Version:   1.14.0
 Release:   %autorelease
 Source0:   %{pypi_source}
 License:   Apache-2.0

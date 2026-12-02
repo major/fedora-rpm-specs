@@ -1,7 +1,7 @@
 %global forgeurl https://codeberg.org/ChiPass/ChiPass/
 
 Name:           ChiPass
-Version:        2026.11.0
+Version:        2026.11.1
 %global tag v%{version}
 %forgemeta
 Summary:        A Qt6 Password Manager
@@ -10,6 +10,9 @@ License:        GPL-2.0-or-later AND BSD-2-Clause AND MIT AND CC0-1.0 AND Apache
 Group:          Productivity/Security
 Url:            https://chipass.org/
 Source:         %{forgesource}
+
+# zxcvbn-c does not package x86
+ExcludeArch:    %{ix86}
 
 BuildRequires:  gcc-c++
 BuildRequires:  cmake >= 3.10.0
@@ -113,9 +116,13 @@ appstream-util validate-relax --nonet %{buildroot}/%{_metainfodir}/*.metainfo.xm
 %{_datadir}/%{name}/docs/
 
 %changelog
+* Tue Dec 1 21:00:05 UTC 2026 xc34 <xc34@mailbox.org> - 2026.11.1
+- Updated to version 2026.11.1
+  * Config migration now gives an error when it fails
+
 * Mon Nov 30 21:44:41 UTC 2026 xc34 <xc34@mailbox.org> - 2026.11.0
 
-- Updated to version 2026.11
+- Updated to version 2026.11.0
   * Passkey credentials dialog now allows entering the title of a new entry or
     type the title of an existing entry with autocompletion.
   * Improved dark mode support

@@ -1,13 +1,17 @@
 # UMR is designed to be a static lib
 %undefine _cmake_shared_libs
 
+%global commit f81fd5663dc44d18760dba7f7c1352b9732cd13f
+%global shortcommit %(c=%{commit}; echo ${c:0:7})
+%global gitdate 20261201
+
 Summary: AMDGPU Userspace Register Debugger
 Name: umr
-Version: 1.0.11
+Version: 1.0.11^%{gitdate}.%{shortcommit}
 Release: %autorelease
 License: MIT
 URL: https://gitlab.freedesktop.org/tomstdenis/umr
-Source0: https://gitlab.freedesktop.org/tomstdenis/%{name}/-/archive/%{version}/%{name}-%{version}.tar.gz
+Source0: %{url}/-/archive/%{commit}/umr-%{commit}.tar.gz
 
 #Glibc is too old prior to EL7, enable rt linking to avoid compilation failure
 %if 0%{?rhel} && 0%{?rhel} < 7
@@ -46,7 +50,10 @@ AMDGPU Userspace Register Debugger (UMR) is a tool to read and display, as well
 as write to AMDGPU device MMIO, PCIE, SMC, and DIDT registers via userspace.
 
 %prep
-%autosetup -p1 -n %{name}-%{version}
+%autosetup -p1 -n %{name}-%{commit}
+# Fixes for diag script
+sed -i '1i\#!/bin/bash' scripts/diag/umr_diag_functions.sh
+chmod a+x scripts/diag/umr_diag_functions.sh
 
 %build
 %{!?cmake:%global cmake %%cmake3}

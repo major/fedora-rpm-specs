@@ -1,5 +1,5 @@
 Name:           munin
-Version:        2.0.78
+Version:        2.0.79
 Release:        1%{?dist}
 Summary:        Network-wide resource monitoring tool
 License:        GPL-2.0-only
@@ -52,7 +52,7 @@ Source300:      00-default
 Source301:      munin-node
 
 BuildRequires:  firewalld-filesystem
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 BuildRequires:  make
 BuildRequires:  perl(Carp)
 BuildRequires:  perl(English)
@@ -228,7 +228,7 @@ FastCGI so you don't need this package.
 
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %setup -q
 
 sed -i -e '
@@ -632,6 +632,9 @@ fi
 
 
 %changelog
+* Tue Dec 1 2026 Gabriele Pohl <contact@dipohl.de> - 2.0.79-1
+- Upgrade to 2.0.79
+
 * Wed Sep 30 2026 Gabriele Pohl <contact@dipohl.de> - 2.0.78-1
 - Upgrade to 2.0.78
 

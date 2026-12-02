@@ -5,7 +5,7 @@
 %global crate archive-trait
 
 Name:           rust-archive-trait
-Version:        0.0.16
+Version:        0.0.18
 Release:        %autorelease
 Summary:        Format-neutral, asynchronous archive construction and extraction
 
@@ -51,6 +51,18 @@ This package contains library source intended for building other packages which
 use the "default" feature of the "%{crate}" crate.
 
 %files       -n %{name}+default-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+fs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+fs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "fs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+fs-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep

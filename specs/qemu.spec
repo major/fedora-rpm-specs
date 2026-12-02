@@ -185,6 +185,11 @@
 %global have_nitro 1
 %endif
 
+%global have_openpgpverify 1
+%if 0%{?rhel} && 0%{?rhel} < 11
+%global have_openpgpverify 0
+%endif
+
 %if %{defined flatpak}
 %global user_dynamic 0
 %global user_static 0
@@ -463,7 +468,9 @@ Patch: 0001-disable-busted-tests.patch
 Patch: 0002-TEMPORARY-increase-test-timeout.patch
 
 BuildRequires: gnupg2
+%if %{have_openpgpverify}
 BuildRequires: openpgpverify
+%endif
 # EL9 uses the Meson wheel bundled with QEMU.
 %if 0%{?rhel} != 9
 BuildRequires: meson >= %{meson_version}
@@ -1582,7 +1589,9 @@ This package provides the QEMU system emulator for Xtensa boards.
 
 
 %prep
+%if %{have_openpgpverify}
 %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%endif
 
 %autosetup -n qemu-%{version}%{?rcstr} -S git_am
 

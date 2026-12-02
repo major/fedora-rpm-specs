@@ -15,7 +15,7 @@
 
 %global ini_name         40-%{pecl_name}.ini
 
-%global upstream_version 3.2.0
+%global upstream_version 4.0.2
 #global upstream_prever  RC3
 #global upstream_postver r1
 
@@ -38,7 +38,7 @@ ExcludeArch:   %{ix86}
 
 BuildRequires: gcc
 BuildRequires: make
-BuildRequires: php-devel
+BuildRequires: php-devel >= 8.1
 BuildRequires: libevent-devel >= 2.0.2
 BuildRequires: openssl-devel
 BuildRequires: pkgconfig
@@ -74,8 +74,7 @@ Documentation: http://php.net/event
 %forgesetup
 
 # Sanity check, really often broken
-DIR=$(%{__php} -r 'echo "php" . PHP_MAJOR_VERSION;')
-extver=$(sed -n '/#define PHP_EVENT_VERSION/{s/.* "//;s/".*$//;p}' $DIR/php_event.h)
+extver=$(sed -n '/#define PHP_EVENT_VERSION/{s/.* "//;s/".*$//;p}' php_event.h)
 if test "x${extver}" != "x%{upstream_version}%{?upstream_prever}%{?upstream_postver}"; then
    : Error: Upstream extension version is ${extver}, expecting %{upstream_version}%{?upstream_prever}%{?upstream_postver}.
    exit 1
@@ -111,11 +110,6 @@ sed -e 's/INSTALL_ROOT/DESTDIR/' -i build/Makefile.global
 : Install the configuration file
 install -D -m 644 %{ini_name} %{buildroot}%{php_inidir}/%{ini_name}
 
-: Install the Documentation
-for i in $(grep 'role="doc"' ../package.xml | sed -e 's/^.*name="//;s/".*$//')
-do install -Dpm 644 $i %{buildroot}%{pecl_docdir}/%{pecl_name}/$i
-done
-
 
 %check
 if [ -f %{php_extdir}/sockets.so ]; then
@@ -132,7 +126,7 @@ fi
 SKIP_ONLINE_TESTS=1 \
 TEST_PHP_EXECUTABLE=%{__php} \
 TEST_PHP_ARGS="-n $OPTS -d extension=$PWD/modules/%{pecl_name}.so" \
-%{__php} -n run-tests.php -q --show-diff
+%{__php} -n run-tests.php -q --show-diff %{?_smp_mflags}
 %endif
 
 
@@ -148,6 +142,20 @@ TEST_PHP_ARGS="-n $OPTS -d extension=$PWD/modules/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec  1 2026 Remi Collet <remi@remirepo.net> - 4.0.2-1
+- update to 4.0.2
+
+* Tue Dec  1 2026 Remi Collet <remi@remirepo.net> - 4.0.1-1
+- update to 4.0.1
+- drop patch merged upstream
+
+* Tue Dec  1 2026 Remi Collet <remi@remirepo.net> - 4.0.0-2
+- add fix for bigendian from
+  https://github.com/rosmanov/pecl-event/pull/15
+
+* Tue Dec  1 2026 Remi Collet <remi@remirepo.net> - 4.0.0-1
+- update to 4.0.0
+
 * Wed Oct 28 2026 Remi Collet <remi@remirepo.net> - 3.2.0-1
 - update to 3.2.0
 - sources from github mirror

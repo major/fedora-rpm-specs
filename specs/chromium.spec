@@ -81,8 +81,8 @@
 %global gtk_version 3
 %endif
 
-%if 0%{?rhel} == 8
-%global chromium_pybin /usr/bin/python3.9
+%if 0%{?rhel} == 9
+%global chromium_pybin /usr/bin/python3.11
 %else
 %global chromium_pybin %{__python3}
 %endif
@@ -364,9 +364,6 @@ Patch138: chromium-150-ffmpeg-AVDynamicHDRSmpte2094App5.patch
 # Workaround for missing AV_CODEC_ID_ITUT_T35|AV_STREAM_GROUP_PARAMS_TREF
 Patch139: chromium-156-system-ffmpeg-api.patch
 
-# Fix FTBFS with python-3.9 on el9
-Patch140: chromium-153-el9-python-3.9-build-error.patch
-
 # file conflict with old kernel on el8/el9
 Patch141: chromium-118-dma_buf_export_sync_file-conflict.patch
 
@@ -381,23 +378,11 @@ Patch150: chromium-124-qt6.patch
 # fix FTBFS caused by missing include file on aarch64/ppc64le
 Patch300: chromium-145-swiftshader-missing-include.patch
 
-# Fix error with llwm < 21 on el9/el10.1/f42: invalid application of 'sizeof' to an incomplete type 'gfx::Transform'
-Patch302: chromium-145-static_assert.patch
-
-# Fix error: invalid suffix 'o666' on integer constant on el9/el10.1/f42 with llvm20
-Patch303: chromium-146-ftfs-llvm-octal-notation.patch
-
-# Workaround for clang++ crash with llvm-20 on el9/el10.1/f42, clang++: error: clang frontend command failed with exit code 139
-Patch304: chromium-146-llvm-crash.patch
-
 # Fix rhbz#2387446, FTBFS with rust-1.89.0
 Patch310: chromium-139-rust-FTBFS-suppress-warnings.patch
 
 # enable fstack-protector-strong
 Patch311: chromium-123-fstack-protector-strong.patch
-
-# error with old rustc
-Patch315: chromium-145-rustc-ftbfs.patch
 
 # llvm <= 22
 # clang++: error: unknown argument: '-fno-lifetime-dse'
@@ -1087,7 +1072,7 @@ Qt6 UI for chromium.
 %endif
 
 %patch -P23 -p1 -b .build-error-libpng_for_testonly
-%if 0%{?fedora} || 0%{?rhel} && 0%{?rhel} > 10
+%if 0%{?fedora} || (0%{?rhel} && 0%{?rhel} > 10)
 %patch -P24 -p1 -b .glibc-2.42-baud-rate-fix
 %endif
 %patch -P25 -p1 -b .ftbfs-pipewire-api
@@ -1099,7 +1084,7 @@ Qt6 UI for chromium.
 %endif
 
 %if ! %{bundlelibxml}
-%if 0%{?fedora} && 0%{?fedora} < 40 || 0%{?rhel} && 0%{?rhel} < 10
+%if 0%{?rhel} && 0%{?rhel} < 10
 %patch -P90 -p1 -b .system-libxml
 %endif
 %endif
@@ -1123,8 +1108,7 @@ Qt6 UI for chromium.
 %patch -P139 -p1 -b .workaround-system-ffmpeg-api
 %endif
 
-%if 0%{?rhel} == 8 || 0%{?rhel} == 9
-%patch -P140 -p1 -b .el9-python-3.9-build-error.patch
+%if 0%{?rhel} == 9
 %patch -P141 -p1 -b .dma_buf_export_sync_file-conflict
 %endif
 
@@ -1132,22 +1116,17 @@ Qt6 UI for chromium.
 
 %patch -P300 -p1 -b .swiftshader-missing-include
 
-# llvm version < 21 on f42/el9/epel10.1
-%if (0%{?fedora} && 0%{?fedora} < 43) || (0%{?rhel} && 0%{?rhel} < 10) || (0%{?rhel} == 10 && 0%{?rhel_minor_version} < 2)
-%patch -P302 -p1 -b .static_assert
-%patch -P303 -p1 -b .ftfs-llvm-octal-notation
-%patch -P304 -p1 -b .llvm-crash
+# llvm version <= 22 on el9/epel10.3
+%if (0%{?rhel} && 0%{?rhel} < 10) || (0%{?rhel} == 10 && 0%{?rhel_minor_version} < 4)
+%patch -P316 -p1 -b .clang++-unknown-argument
 %endif
 
-%patch -P315 -p1 -b .rustc-ftbfs
 %patch -P310 -p1 -b .rust-FTBFS-suppress-warnings
 %patch -P311 -p1 -b .fstack-protector-strong
 
 %if 0%{?rhel} && 0%{?rhel} < 10
 %patch -P354 -p1 -b .split-threshold-for-reg-with-hint
 %endif
-
-%patch -P316 -p1 -b .clang++-unknown-argument
 
 %patch -P318 -p1 -b .memory-allocator-dcheck-assert-fix
 %patch -P319 -p1 -b .swiftshader-llvm-16.0
@@ -1271,14 +1250,6 @@ ln -fs $(which gperf) third_party/gperf/cipd/bin/gperf
 # ERROR at //build/toolchain/concurrent_links.gni:156:19: Script returned non-zero exit code.
 mkdir -p third_party/cpython3/host/bin
 cp $(which python3) third_party/cpython3/host/bin/python3
-
-# Fix FTBFS due to old python3 (version 3.9.25) on epel9
-# /mojo/public/tools/bindings/generators/mojom_rust_generator.py", line 196, in <module>
-#    ) -> str | None:
-# TypeError: unsupported operand type(s) for |: 'type' and 'NoneType'
-%if 0%{?rhel} == 9
-sed -i '1i from __future__ import annotations' mojo/public/tools/bindings/generators/mojom_rust_generator.py
-%endif
 
 %if %{bundlelibusbx}
 # no hackity hack hack

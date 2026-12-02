@@ -1,6 +1,6 @@
 # Initially Generated from mechanize-0.8.5.gem by gem2rpm -*- rpm-spec -*-
 
-%global	majorver		2.14.2
+%global	majorver		2.14.3
 %undefine	preminorver	
 %global	rpmminorver		.%(echo %preminorver | sed -e 's|^\\.\\.*||')
 %global	fullver		%{majorver}%{?preminorver}
@@ -136,6 +136,7 @@ rm -f %{buildroot}%{gem_cache}
 LANG=C.utf8
 LC_ALL=C.utf8
 
+cp -a test/ ./%{gem_instdir}
 pushd ./%{gem_instdir}
 
 # http://pkgs.fedoraproject.org/cgit/openssl.git/tree/openssl-1.0.1e-no-md5-verify.patch
@@ -163,6 +164,9 @@ popd
 %{gem_instdir}/examples/
 
 %changelog
+* Tue Dec 01 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 2.14.3-1
+- 2.14.3
+
 * Tue Oct 27 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 2.14.2-1
 - 2.14.2
 

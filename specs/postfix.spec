@@ -57,7 +57,7 @@
 Name: postfix
 Summary: Postfix Mail Transport Agent
 Version: 3.11.8
-Release: 1%{?dist}
+Release: 2%{?dist}
 Epoch: 2
 URL: http://www.postfix.org
 License: (IPL-1.0 OR EPL-2.0) AND GPL-2.0-or-later AND BSD-4-Clause-UC
@@ -526,6 +526,7 @@ done
 popd
 
 %post -e
+%tmpfiles_create_package %{name} %SOURCE7
 %systemd_post %{name}.service
 
 # upgrade configuration files if necessary
@@ -859,6 +860,10 @@ fi
 %endif
 
 %changelog
+* Tue Dec 01 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 2:3.11.8-2
+- Added workaround to create tmpfiles before the %%post
+  Resolves: rhbz#2587704
+
 * Thu Nov 26 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 2:3.11.8-1
 - New version
   Resolves: rhbz#2581376

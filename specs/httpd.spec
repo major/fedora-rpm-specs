@@ -30,7 +30,7 @@
 Summary: Apache HTTP Server
 Name: httpd
 Version: 2.4.71
-Release: 1%{?dist}
+Release: 3%{?dist}
 URL: https://httpd.apache.org/
 Source0: https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
 Source1: https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2.asc
@@ -70,6 +70,9 @@ Source32: httpd.service.xml
 Source33: htcacheclean.service.xml
 Source34: httpd.conf.xml
 Source35: 00-brotli.conf
+Source36: 10-h2.conf
+Source37: 10-proxy_h2.conf
+Source38: 01-md.conf
 Source40: htcacheclean.service
 Source41: htcacheclean.sysconf
 Source42: httpd-init.service
@@ -262,6 +265,29 @@ Requires: httpd-core = 0:%{version}-%{release}, httpd-mmn = %{mmnisa}
 The mod_lua module allows the server to be extended with scripts
 written in the Lua programming language.
 
+%package -n mod_http2
+Summary: module implementing HTTP/2 for the Apache HTTP Server
+BuildRequires: libnghttp2-devel >= 1.7.0
+Requires: httpd-core = 0:%{version}-%{release}, httpd-mmn = %{mmnisa}
+Obsoletes: mod_http2 <= 2.0.42
+
+%description -n mod_http2
+The mod_h2 Apache httpd module implements the HTTP2 protocol (h2+h2c) on
+top of libnghttp2 for the Apache HTTP Server
+
+%package -n mod_md
+Summary: Certificate provisioning using ACME for the Apache HTTP Server
+Epoch: 2
+BuildRequires: jansson-devel, libcurl-devel
+Requires: httpd-core = 0:%{version}-%{release}, httpd-mmn = %{mmnisa}, mod_ssl >= 1:2.4.41
+Obsoletes: mod_md <= 1:2.6.11
+
+%description -n mod_md
+The mod_md module manages common properties of domains for one or more
+virtual hosts. Specifically it can use the ACME protocol to automate
+certificate provisioning.  Certificates will be configured for managed
+domains and their virtual hosts automatically, including at renewal.
+
 %prep
 %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p1 -S gendiff
@@ -391,9 +417,9 @@ autoheader && autoconf || exit 1
         --enable-cgid-fdpassing \
         --enable-authn-anon --enable-authn-alias \
         --enable-systemd \
+        --enable-http2 --enable-proxy-http2 \
+        --enable-md \
         --disable-imagemap --disable-file-cache \
-        --disable-http2 \
-        --disable-md \
         --disable-dav-lock \
 %if %{without wstunnel}
         --disable-proxy-wstunnel \
@@ -434,7 +460,7 @@ install -m 644 $RPM_SOURCE_DIR/README.confmod \
 for f in 00-base.conf 00-mpm.conf 00-lua.conf 01-cgi.conf 00-dav.conf \
          00-ssl.conf 01-ldap.conf 00-proxyhtml.conf \
          01-ldap.conf 00-systemd.conf 01-session.conf 00-optional.conf \
-         00-brotli.conf; do
+         00-brotli.conf 10-h2.conf 10-proxy_h2.conf 01-md.conf; do
   install -m 644 -p $RPM_SOURCE_DIR/$f \
         $RPM_BUILD_ROOT%{_sysconfdir}/httpd/conf.modules.d/$f
 done
@@ -756,6 +782,8 @@ exit $rv
 %exclude %{_sysconfdir}/httpd/conf.modules.d/00-lua.conf
 %exclude %{_sysconfdir}/httpd/conf.modules.d/01-ldap.conf
 %exclude %{_sysconfdir}/httpd/conf.modules.d/01-session.conf
+%exclude %{_sysconfdir}/httpd/conf.modules.d/10-h2.conf
+%exclude %{_sysconfdir}/httpd/conf.modules.d/10-proxy_h2.conf
 
 %config(noreplace) %{_sysconfdir}/sysconfig/htcacheclean
 %{_prefix}/lib/tmpfiles.d/httpd.conf
@@ -782,6 +810,8 @@ exit $rv
 %exclude %{_libdir}/httpd/modules/mod_xml2enc.so
 %exclude %{_libdir}/httpd/modules/mod_session*.so
 %exclude %{_libdir}/httpd/modules/mod_lua.so
+%exclude %{_libdir}/httpd/modules/mod_http2.so
+%exclude %{_libdir}/httpd/modules/mod_proxy_http2.so
 
 %dir %{contentdir}/error
 %dir %{contentdir}/error/include
@@ -860,6 +890,16 @@ exit $rv
 %{_libdir}/httpd/modules/mod_lua.so
 %config(noreplace) %{_sysconfdir}/httpd/conf.modules.d/00-lua.conf
 
+%files -n mod_http2
+%config(noreplace) %{_sysconfdir}/httpd/conf.modules.d/10-h2.conf
+%config(noreplace) %{_sysconfdir}/httpd/conf.modules.d/10-proxy_h2.conf
+%{_libdir}/httpd/modules/mod_http2.so
+%{_libdir}/httpd/modules/mod_proxy_http2.so
+
+%files -n mod_md
+%config(noreplace) %{_sysconfdir}/httpd/conf.modules.d/01-md.conf
+%{_libdir}/httpd/modules/mod_md.so
+
 %files devel
 %{_includedir}/httpd
 %{_bindir}/apxs
@@ -871,6 +911,12 @@ exit $rv
 %{_rpmconfigdir}/macros.d/macros.httpd
 
 %changelog
+* Tue Dec 01 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.4.71-3
+- mod_md is now built from the httpd source tree
+
+* Tue Dec 01 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.4.71-2
+- mod_http2 is now built from the httpd source tree
+
 * Wed Nov 11 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.4.71-1
 - new version 2.4.71
 

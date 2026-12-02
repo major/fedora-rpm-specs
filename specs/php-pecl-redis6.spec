@@ -35,7 +35,7 @@
 %global ini_name     50-%{pecl_name}.ini
 
 %global upstream_version 6.4.0
-%global upstream_prever  RC1
+%global upstream_prever  RC2
 
 # Github forge
 %global gh_vend          %{pie_vend}
@@ -316,6 +316,9 @@ exit $ret
 
 
 %changelog
+* Tue Dec  1 2026 Remi Collet <remi@remirepo.net> - 6.4.0~RC2-1
+- update to 6.4.0RC2
+
 * Wed Nov 25 2026 Remi Collet <remi@remirepo.net> - 6.4.0~RC1-1
 - update to 6.4.0RC1
 - add option for phpser (not yet available)

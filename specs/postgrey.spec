@@ -13,10 +13,12 @@ Source0:           http://postgrey.schweikert.ch/pub/postgrey-%{version}.tar.gz
 Source1:           postgrey.service
 Source2:           README-rpm
 Source3:           postgrey.sysconfig
+Source4:           postgrey.sysusers
 BuildArch:         noarch
 BuildRequires:     perl-generators
 BuildRequires:     perl-podlators
 BuildRequires:     systemd
+%{?sysusers_requires_compat}
 ## Note: If --privacy specified, perl(Digest::SHA) will be needed.
 #Requires:          perl(BerkeleyDB)
 #Requires:          perl(Fcntl)
@@ -50,11 +52,6 @@ sed -i 's|nogroup|postgrey|g' postgrey
 # No perldoc, man is enough.
 sed -i 's|POD ||g;s|perldoc|man|g' README
 install -pm0644 %{SOURCE2} README.Fedora
-
-# Create a sysusers.d config file
-cat >postgrey.sysusers.conf <<EOF
-u postgrey - 'Postfix Greylisting Service' %{_localstatedir}/spool/postfix/postgrey -
-EOF
 
 %build
 # We only have perl scripts, so just "build" the man page.
@@ -95,8 +92,10 @@ install -pDm0644 postgrey.8 \
 install -pDm0755 contrib/postgreyreport \
     %{buildroot}%{_sbindir}/postgreyreport
 
-install -m0644 -D postgrey.sysusers.conf %{buildroot}%{_sysusersdir}/postgrey.conf
+install -m0644 -D %{SOURCE4} %{buildroot}%{_sysusersdir}/postgrey.conf
 
+%pre
+%sysusers_create_compat %{SOURCE4}
 
 %post
 %systemd_post postgrey.service

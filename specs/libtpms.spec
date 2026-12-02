@@ -1,6 +1,6 @@
 Name:           libtpms
-Version:        0.10.2
-Release:        6%{?dist}
+Version:        0.10.3
+Release:        1%{?dist}
 Summary:        Library providing Trusted Platform Module (TPM) functionality
 License:        BSD-3-Clause AND LicenseRef-TCGL
 
@@ -11,8 +11,6 @@ Source1:        %{url}/releases/download/v%{version}/v%{version}.tar.gz.asc#/%{n
 # Refreshed from keyservers (same keys, newer signatures):
 #   sq --home=none network keyserver search B818B9CADF9089C2D5CEC66B75AD65802A0B4211 --output gpgkey-B818B9CADF9089C2D5CEC66B75AD65802A0B4211.asc --overwrite
 Source2:        gpgkey-B818B9CADF9089C2D5CEC66B75AD65802A0B4211.asc
-
-Patch0001:      0001-Fix-a-compilation-error-in-TPMLIB_GetPlaintext.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -67,6 +65,9 @@ make check
 %{_mandir}/man3/TPM*
 
 %changelog
+* Tue Dec 01 2026 Stefan Berger <stefanb@linux.ibm.com> - 0.10.3-1
+- Upgrade to libtpms 0.10.3 fixing man issues
+
 * Wed Nov 11 2026 Jakub Jelen <jjelen@redhat.com> - 0.10.2-6
 - Verify upstream source signatures with openpgpverify
 

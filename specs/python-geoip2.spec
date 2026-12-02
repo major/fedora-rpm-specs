@@ -5,7 +5,7 @@
 %global test_data_rls b5ff09ebb67d959ae68118a058fe344a6994b046
 
 Name:           python-%{pypi_name}
-Version:        5.3.0
+Version:        5.4.0
 Release:        %autorelease
 Summary:        MaxMind GeoIP2 API
 

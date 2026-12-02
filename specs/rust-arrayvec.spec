@@ -5,7 +5,7 @@
 %global crate arrayvec
 
 Name:           rust-arrayvec
-Version:        0.7.8
+Version:        0.7.9
 Release:        %autorelease
 Summary:        Vector with fixed capacity, backed by an array
 

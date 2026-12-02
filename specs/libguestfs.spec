@@ -34,8 +34,8 @@ ExcludeArch: %{ix86}
 Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
-Version:       1.61.6
-Release:       2%{?dist}
+Version:       1.61.7
+Release:       1%{?dist}
 License:       LGPL-2.1-or-later
 
 # Build only for architectures that have a kernel
@@ -1031,6 +1031,9 @@ rm ocaml/html/.gitignore
 
 
 %changelog
+* Tue Dec 01 2026 Richard W.M. Jones <rich@annexia.org> - 1:1.61.7-1
+- New upstream development version 1.61.7
+
 * Mon Nov 30 2026 Jakub Jelen <jjelen@redhat.com> - 1:1.61.6-2
 - Verify upstream source signatures with openpgpverify
 

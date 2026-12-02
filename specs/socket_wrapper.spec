@@ -1,5 +1,5 @@
 Name:           socket_wrapper
-Version:        1.5.2
+Version:        1.5.3
 Release:        %autorelease
 
 License:        BSD-3-Clause

@@ -1,5 +1,5 @@
 Name:           fedora-easy-karma
-Version:        1.0
+Version:        1.1
 Release:        1%{?dist}
 Summary:        Fedora update feedback made easy
 License:        GPL-3.0-or-later
@@ -10,12 +10,12 @@ Source0:        %{url}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
-BuildRequires:  python3-dnf
+BuildRequires:  python3-libdnf5
 BuildRequires:  pyproject-rpm-macros
 
 Requires:       python3dist(bodhi-client) >= 6
 Requires:       python3dist(colored)
-Requires:       python3dist(dnf)
+Requires:       python3dist(libdnf5)
 Requires:       python3dist(munch)
 Requires:       python3dist(requests)
 
@@ -53,8 +53,10 @@ and allows users to submit karma and comments.
 
 
 %changelog
+* Tue Dec 01 2026 Kamil Páral <kparal@redhat.com> - 1.1-1
+- release 1.1
 
-* Mon Aug 3 2026 Lukas Ruzicka <lruzicka@redhat.con> - 1.0-1
+* Mon Aug 3 2026 Lukas Ruzicka <lruzicka@redhat.com> - 1.0-1
 - release 1.0
 
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.56-4

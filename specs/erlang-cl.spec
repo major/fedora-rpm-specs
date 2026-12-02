@@ -7,39 +7,34 @@ Summary:	OpenCL binding for Erlang
 License:	MIT
 URL:		https://github.com/tonyrog/%{realname}
 VCS:		git:%{url}.git
-Source0:	%{url}/archive/cl-%{version}/%{realname}-%{version}.tar.gz
-Patch1:		erlang-cl-0001-Remove-handmade-makefile.patch
+Source:		%{url}/archive/cl-%{version}/%{realname}-%{version}.tar.gz
+Patch:		erlang-cl-0001-Build-the-NIF-with-the-rebar3-port-compiler-plugin.patch
+Patch:		erlang-cl-0002-Remove-handmade-makefile.patch
+Patch:		erlang-cl-0003-Report-CL_MISALIGNED_SUB_BUFFER_OFFSET-as-an-error-a.patch
+Patch:		erlang-cl-0004-Use-normalized-coordinates-with-the-repeat-sampler-i.patch
+Patch:		erlang-cl-0005-Align-the-sub-buffer-in-cl_buffer-sub-to-the-device.patch
+Patch:		erlang-cl-0006-Don-t-call-erlang-get_stacktrace-0-in-cl_SUITE.patch
+Patch:		erlang-cl-0007-Don-t-run-edoc-and-dialyzer-after-the-tests.patch
 BuildRequires:	erlang-edown
-BuildRequires:	erlang-rebar3
+BuildRequires:	erlang-rebar3-pc
 BuildRequires:	gcc
 BuildRequires:	ocl-icd-devel
 BuildRequires:	opencl-headers
-# We have only one OpenCL runtime for tests. Unfortunately tests fails to pass
-# with this one.
-# BuildRequires:	pocl
-# BuildRequires:	opencl-filesystem
+# The tests run on the CPU with pocl, which isn't available for %%{ix86}
+# and doesn't work on s390x: clCreateProgramWithBinary crashes there, and
+# upstream doesn't support big-endian (https://github.com/pocl/pocl/issues/2129)
+%ifnarch %{ix86} s390x
+BuildRequires:	pocl
+%endif
+BuildSystem:	rebar3
 
 %description
 %{summary}.
 
-%prep
-%autosetup -p1 -n %{realname}-cl-%{version}
-
-%build
-%{erlang3_compile}
-
-# FIXME we don't have a port compiler plugin for rebar3 yet
-mkdir -p ./priv
-gcc c_src/cl_hash.c $CFLAGS -fPIC -c -I%{_libdir}/erlang/usr/include -o c_src/cl_hash.o
-gcc c_src/cl_nif.c  $CFLAGS -fPIC -c -I%{_libdir}/erlang/usr/include -o c_src/cl_nif.o
-gcc c_src/cl_hash.o c_src/cl_nif.o $LDFLAGS -shared -L%{_libdir}/erlang/usr/lib -lei -lOpenCL -o priv/cl_nif.so
-
-%install
-%{erlang3_install}
-
 %check
-# Can't pass autotests for now due to limited OpenCL support in Fedora (?)
-#%%{erlang3_test}
+%ifnarch %{ix86} s390x
+%{erlang3_test}
+%endif
 
 %files
 %license COPYRIGHT

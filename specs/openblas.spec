@@ -15,7 +15,7 @@
 
 Name:           openblas
 Version:        0.3.34
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        An optimized BLAS library based on GotoBLAS2
 
 License:        BSD-3-Clause
@@ -373,6 +373,9 @@ TARGET="TARGET=ZARCH_GENERIC DYNAMIC_ARCH=1 DYNAMIC_OLDER=1"
 %ifarch riscv64
 TARGET="TARGET=RISCV64_GENERIC DYNAMIC_ARCH=0"
 %endif
+%ifarch loongarch64
+TARGET="TARGET=LA464 DYNAMIC_ARCH=1"
+%endif
 
 %if 0%{?rhel} == 5
 # Gfortran too old to recognize -frecursive
@@ -643,6 +646,9 @@ rm -rf %{buildroot}%{_libdir}/pkgconfig
 %endif
 
 %changelog
+* Mon Aug 03 2026 Sun Haiyong <sunhaiyong@zdbr.net> - 0.3.34-2
+- Add support for loongarch64
+
 * Mon Jul 20 2026 Peter Robinson <pbrobinson@fedoraproject.org> - 0.3.34-1
 - Update to 0.3.34 (fixes rhbz#2273704, rhbz#2374021)
 

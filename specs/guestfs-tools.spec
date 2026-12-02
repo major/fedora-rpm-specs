@@ -15,7 +15,7 @@
 
 Summary:       Tools to access and modify virtual machine disk images
 Name:          guestfs-tools
-Version:       1.57.6
+Version:       1.57.7
 Release:       1%{?dist}
 License:       GPL-2.0-or-later AND LGPL-2.0-or-later
 
@@ -388,6 +388,9 @@ end
 
 
 %changelog
+* Tue Dec 01 2026 Richard W.M. Jones <rich@annexia.org> - 1.57.7-1
+- New upstream development version 1.57.7
+
 * Mon Nov 16 2026 Richard W.M. Jones <rich@annexia.org> - 1.57.6-1
 - New upstream development version 1.57.6
 - Requires libguestfs 1.61.6

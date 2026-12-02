@@ -5,7 +5,7 @@
 %global crate tar-codec
 
 Name:           rust-tar-codec
-Version:        0.0.16
+Version:        0.0.18
 Release:        %autorelease
 Summary:        Tar-codec is a small, fast, constrained tar encoder and decoder for Rust
 
@@ -56,6 +56,18 @@ This package contains library source intended for building other packages which
 use the "default" feature of the "%{crate}" crate.
 
 %files       -n %{name}+default-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+fs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+fs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "fs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+fs-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep

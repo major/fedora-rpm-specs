@@ -1,15 +1,6 @@
 # Font-lock support of message bodies was added (Source1) from 
 # http://de.geocities.com/ulf_jasper/emacs.html on 10th February 2007.
 
-# Note on building VM with support for bbdb: if support for VM in BBDB is
-# required, then the source elisp for VM must be installed at build time. If
-# support for BBDB is required in VM, then the BBDB source elisp must be present
-# at build time. Hence there is a circular BuildRequires and bootstrapping is
-# required. The way to do this is (i) build emacs-vm without BuildRequires:
-# emacs-bbdb (ii) build emacs-bbdb with BuildRequires: emacs-vm (iii)
-# rebuild emacs-vm with BuildRequires: emacs-bbdb. Or vice versa.
-%global bbdbsupport 1
-
 %global pkgdir %{_emacs_sitelispdir}/vm
 %global etcdir %{_datadir}/emacs/vm
 %global pixmapdir %{etcdir}/pixmaps
@@ -20,6 +11,7 @@ Summary(sv): Emacs postläsare VM
 Name: emacs-vm
 %global forgeurl https://gitlab.com/emacs-vm/vm/
 %global version0 9.0.0
+%global commit 45bd599673bf17d679020624d231fd813db54b6b
 %forgemeta
 Version: %forgeversion
 Release: %autorelease
@@ -29,16 +21,14 @@ Source0: %forgesource
 Source1: emacs-vm.metainfo.xml
 
 Requires: emacs(bin) >= %{_emacs_version}
+Recommends: emacs-bbdb
+Recommends: emacs-w3m
+
 BuildArch: noarch
 BuildRequires: autoconf
 BuildRequires: emacs texinfo texinfo-tex
 BuildRequires: libappstream-glib
 BuildRequires: make
-
-%if %{bbdbsupport}
-BuildRequires: emacs-bbdb
-Requires: emacs-bbdb
-%endif
 
 %description
 VM (View Mail) is an Emacs subsystem that allows e-mail to be read

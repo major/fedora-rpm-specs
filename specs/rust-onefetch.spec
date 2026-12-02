@@ -7,7 +7,7 @@
 %global crate onefetch
 
 Name:           rust-onefetch
-Version:        3.2.0
+Version:        3.3.0
 Release:        %autorelease
 Summary:        Command-line Git information tool
 
@@ -31,7 +31,8 @@ Patch:          onefetch-fix-metadata-auto.diff
 #   reasonably citing upstream discouragement in
 #   https://github.com/Byron/gitoxide/discussions/900.
 # * Allow older rstest 0.26 for now (upstream wants 0.28):
-#   https://bugzilla.redhat.com/show_bug.cgi?id=2529211
+#   https://bugzilla.redhat.com/show_bug.cgi?id=2529211; allow newer rstest
+#   through 0.29: https://github.com/o2sh/onefetch/pull/1937
 Patch:          onefetch-fix-metadata.diff
 # * Revert the source-code change for gix 0.86+
 # * This allows us to temporarily keep using gix 0.85.
@@ -99,6 +100,7 @@ License:        %{shrink:
 %license LICENSE.dependencies
 %doc ARCHITECTURE.md
 %doc CHANGELOG.md
+%doc DECISIONS.md
 %doc README.md
 %{_bindir}/onefetch
 %{_mandir}/man1/onefetch.1*

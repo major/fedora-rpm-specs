@@ -8,7 +8,7 @@
 %bcond check 1
 
 Name:           ty
-Version:        0.0.114
+Version:        1.0.0
 # The ty package has a permanent exception to the Updates Policy in Fedora,
 # so it can be updated in stable releases across SemVer boundaries (subject to
 # good judgement and actual compatibility of any reverse dependencies). See
@@ -19,9 +19,9 @@ Summary:        Extremely fast Python type checker and language server
 
 # Regarding bundling ruff, see the comments at the beginning of the spec file.
 %global ruff_git https://github.com/astral-sh/ruff
-%global ruff_rev e513ae974844c5f3682474567a6016a9a6b82328
+%global ruff_rev 481071f9f57999c484d5920b5d6ca8f97b132f20
 %global ruff_baseversion 0.17.6
-%global ruff_snapdate 20261130
+%global ruff_snapdate 20261201
 
 # Get this from ruff/crates/ty_vendored/vendor/typeshed/source_commit.txt.
 %global typeshed_rev 2e4d4dcf657f82305709bbe3e86bca4d27d4dd46
@@ -164,7 +164,7 @@ License:        %{full_license} %{shrink:
 
 URL:            https://github.com/astral-sh/ty
 Source:         %{url}/archive/%{version}/ty-%{version}.tar.gz
-Source100:        %{ruff_git}/archive/%{ruff_rev}/ruff-%{ruff_rev}.tar.gz
+Source100:      %{ruff_git}/archive/%{ruff_rev}/ruff-%{ruff_rev}.tar.gz
 
 # Downstream patch: always find the system-wide ty executable
 #
@@ -339,12 +339,11 @@ fi
 #
 # Since maturin always checks for dev-dependencies, we need -t so that they are
 # generated even when the “check” bcond is disabled.
-pushd ruff >/dev/null
+cd ruff
 %cargo_generate_buildrequires -a -t
-pushd crates/ty >/dev/null
+cd crates/ty
 %cargo_generate_buildrequires -a -t
-popd >/dev/null
-popd >/dev/null
+cd ../../..
 
 
 %build -a
@@ -423,7 +422,9 @@ export RUST_TEST_THREADS=1
 
 
 %files
-%license LICENSE ruff/LICENSE.dependencies LICENSE.bundled/
+%license LICENSE
+%license ruff/LICENSE.dependencies
+%license LICENSE.bundled/
 %doc CHANGELOG.md
 %doc README.md
 

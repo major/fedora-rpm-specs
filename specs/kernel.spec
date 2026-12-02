@@ -167,13 +167,13 @@ Summary: The Linux kernel
 %define specrpmversion 7.4.0
 %define specversion 7.4.0
 %define patchversion 7.4
-%define pkgrelease 0.rc5.40
+%define pkgrelease 0.rc5.261201g19cc08c1a6a6.41
 %define kversion 7
-%define tarfile_release 7.4-rc5
+%define tarfile_release 7.4-rc5-25-g19cc08c1a6a6
 # This is needed to do merge window version magic
 %define patchlevel 4
 # The Release tag, including the configurable %%{?dist} tag
-%define specrelease 0.rc5.40%{?buildid}%{?dist}
+%define specrelease 0.rc5.261201g19cc08c1a6a6.41%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 7.4.0
 
@@ -4612,9 +4612,13 @@ fi\
 #
 #
 %changelog
-* Mon Nov 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.40]
+* Tue Dec 01 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.19cc08c1a6a6.41]
 - Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
 - sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+
+* Tue Dec 01 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.19cc08c1a6a6.40]
+- configs/ppc - move to distro-wide HZ=1000 (Dan Horák)
+- Linux v7.4.0-0.rc5.19cc08c1a6a6
 
 * Mon Nov 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.39]
 - configs: unify CONFIG_KVM_PRIVATE_MEMATTR_VM between Fedora and RHEL (Paolo Bonzini)

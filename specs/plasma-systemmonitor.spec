@@ -3,7 +3,7 @@
 ExcludeArch: %{ix86}
 
 Name:    plasma-systemmonitor
-Version: 6.8.3
+Version: 6.8.4
 Release: 1%{?dist}
 Summary: An application for monitoring system resources
 
@@ -82,6 +82,9 @@ resources.
 %{_kf6_datadir}/config.kcfg/systemmonitor.kcfg
 
 %changelog
+* Tue Dec 01 2026 Steve Cossette <farchord@gmail.com> - 6.8.4-1
+- 6.8.4
+
 * Thu Nov 12 2026 Steve Cossette <farchord@gmail.com> - 6.8.3-1
 - 6.8.3
 

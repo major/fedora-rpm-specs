@@ -10,6 +10,9 @@ License:        BSD-3-Clause
 URL:            https://ispc.github.io/
 Source0:        https://github.com/%{name}/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
+# Fix link failure with flex 2.7 (yy_buffer_state type changed)
+Patch0:		flex-2.7.patch
+
 # Build dependencies
 BuildRequires:  bison
 BuildRequires:  cmake

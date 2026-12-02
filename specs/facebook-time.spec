@@ -3,8 +3,8 @@
 
 # https://github.com/facebook/time
 %global goipath         github.com/facebook/time
-%global date            20261124
-%global commit          aabf13579663589c5f31f3822522844f44b24537
+%global date            20261130
+%global commit          6f93a5b4b1b4eca9c6c72c526ea339ef7775f7c1
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
 %gometa -L -f
@@ -277,6 +277,28 @@ rm -f timestamp/timestamp_linux_test.go
 %{_bindir}/fbclock-daemon
 
 %changelog
+* Tue Dec 01 2026 Oleg Obleukhov <leoleovich@fedoraproject.org> - 0^20261130git6f93a5b-1
+- Update to 20261130 snapshot (6f93a5b)
+- reuse DELAY_REQ TLV slice: 4 -> 3 allocs/op (Oleg Obleukhov)
+- Pin event and general sockets to iface (#603) (Oleg Obleukhov)
+- re-enable s390x COPR builds (#604) (Yixin Wei)
+- enable SFTP access in config (Oleg Obleukhov)
+- CIFuzz: bump codeql-action/upload-sarif v3 -> v4 (#605) (Oleg Obleukhov)
+- zero-alloc TX timestamp poll: 2 -> 0 allocs per Sync (Oleg Obleukhov)
+- reuse AlternateResponsePortTLV when decoding into a truncated TLV slice (Oleg Obleukhov)
+- zero-alloc DELAY_REQ receive: store client addresses as netip.AddrPort (Oleg Obleukhov)
+- zero-alloc receive by default: RX-timestamped reads return netip.AddrPort (#607) (Oleg Obleukhov)
+- read sender addresses as netip.AddrPort; drop the unix.Sockaddr receive helpers (Oleg Obleukhov)
+- fix GitHub CI: leaked send worker races TestStartAttemptsTXTS; s390x test build (Oleg Obleukhov)
+- GitHub CI: run apt-get update before installing libpcap-dev (Oleg Obleukhov)
+- ntp: decode timestamps after the 2036 era rollover (#608) (Ivan Wang)
+- lock-free stats on fixed atomic counters (Oleg Obleukhov)
+- accept a measured zero offset and path delay (Oleg Obleukhov)
+- wait up to 1 ms for a write in progress before returning -8 (Yixin Wei)
+- ts2phc: serve the source as sptp stats on / (Oleg Obleukhov)
+- Stamp MSM7 epochs on the whole second (Oleg Obleukhov)
+- bound chronyd following a PHC with that PHC's PTP bound (Oleg Obleukhov)
+
 * Tue Nov 24 2026 Oleg Obleukhov <leoleovich@fedoraproject.org> - 0^20261124gitaabf135-1
 - Update to 20261124 snapshot (aabf135)
 

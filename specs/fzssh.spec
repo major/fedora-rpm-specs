@@ -1,6 +1,6 @@
 Name: fzssh
 Version: 1.4.0
-Release: 3%{?dist}
+Release: 4%{?dist}
 URL: https://fzssh.filezilla-project.org/
 Summary: SSH/SFTP library based on libfilezilla
 License: AGPL-3.0-or-later WITH AdditionRef-fzssh AND MIT
@@ -58,6 +58,9 @@ This package contains files needed to compile code using libfilezilla.
 %{_libdir}/pkgconfig/libfzssh-client.pc
 
 %changelog
+* Tue Dec 01 2026 Gwyn Ciesla <gwync@protonmail.com> - 1.4.0-4
+- libfilezilla rebuild
+
 * Tue Nov 17 2026 Gwyn Ciesla <gwync@protonmail.com> - 1.4.0-3
 - libfilezilla rebuild
 

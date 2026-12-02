@@ -1,6 +1,6 @@
 Name:           perl-File-Path
-Version:        2.18
-Release:        527%{?dist}
+Version:        2.19
+Release:        1%{?dist}
 Summary:        Create or remove directory trees
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/File-Path
@@ -95,6 +95,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Tue Dec 01 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.19-1
+- 2.19 bump (rhbz#2585308)
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.18-527
 - Increase release to favour standalone package
 

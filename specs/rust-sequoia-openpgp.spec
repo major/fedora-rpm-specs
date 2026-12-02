@@ -5,7 +5,7 @@
 %global crate sequoia-openpgp
 
 Name:           rust-sequoia-openpgp
-Version:        2.5.0
+Version:        2.5.1
 Release:        %autorelease
 Summary:        OpenPGP data types and associated machinery
 

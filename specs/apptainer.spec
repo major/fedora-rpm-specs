@@ -27,7 +27,7 @@
 
 # This can be slightly different than %%{version}.
 # For example, it has dash instead of tilde for release candidates.
-%global package_version 1.6.0-rc.2
+%global package_version 1.6.0
 
 %global gocryptfs_version 2.6.1
 %global squashfuse_version 0.6.5
@@ -49,7 +49,7 @@
 
 Summary: Application and environment virtualization formerly known as Singularity
 Name: apptainer
-Version: 1.6.0~rc.2
+Version: 1.6.0
 Release: 1%{?dist}
 # See LICENSE.md for first party code (BSD-3-Clause and BSD-3-Clause-LBNL)
 # See LICENSE_THIRD_PARTY.md for incorporated code (Apache-2.0)
@@ -152,7 +152,6 @@ Provides: bundled(golang(github.com/buger/jsonparser)) = v1.6.1
 Provides: bundled(golang(github.com/ccoveille/go_safecast/v2)) = v2.0.1
 Provides: bundled(golang(github.com/cenkalti/backoff/v4)) = v4.3.0
 Provides: bundled(golang(github.com/cespare/xxhash/v2)) = v2.3.0
-Provides: bundled(golang(github.com/cilium/ebpf)) = v0.22.0
 Provides: bundled(golang(github.com/clipperhouse/uax29/v2)) = v2.7.0
 Provides: bundled(golang(github.com/cloudflare/circl)) = v1.6.3
 Provides: bundled(golang(github.com/containerd/errdefs)) = v1.0.0
@@ -169,7 +168,7 @@ Provides: bundled(golang(github.com/creack/pty)) = v1.1.24
 Provides: bundled(golang(github.com/cyberphone/json_canonicalization)) = v0.0.0_20241213102144_19d51d7fe467
 Provides: bundled(golang(github.com/cyphar/filepath_securejoin)) = v0.7.0
 Provides: bundled(golang(github.com/distribution/reference)) = v0.6.0
-Provides: bundled(golang(github.com/docker/cli)) = v29.9.3+incompatible
+Provides: bundled(golang(github.com/docker/cli)) = v29.10.0+incompatible
 Provides: bundled(golang(github.com/docker/distribution)) = v2.8.3+incompatible
 Provides: bundled(golang(github.com/docker/docker)) = v28.5.2+incompatible
 Provides: bundled(golang(github.com/docker/docker_credential_helpers)) = v0.9.10
@@ -213,11 +212,11 @@ Provides: bundled(golang(github.com/mdlayher/socket)) = v0.6.1
 Provides: bundled(golang(github.com/miekg/pkcs11)) = v1.1.2
 Provides: bundled(golang(github.com/moby/docker_image_spec)) = v1.3.1
 Provides: bundled(golang(github.com/moby/go_archive)) = v0.3.3
-Provides: bundled(golang(github.com/moby/moby/api)) = v1.56.1
-Provides: bundled(golang(github.com/moby/moby/client)) = v0.6.2
+Provides: bundled(golang(github.com/moby/moby/api)) = v1.57.0
+Provides: bundled(golang(github.com/moby/moby/client)) = v0.6.3
 Provides: bundled(golang(github.com/moby/patternmatcher)) = v0.6.1
 Provides: bundled(golang(github.com/moby/sys/atomicwriter)) = v0.1.0
-Provides: bundled(golang(github.com/moby/sys/capability)) = v0.4.0
+Provides: bundled(golang(github.com/moby/sys/capability)) = v0.5.0
 Provides: bundled(golang(github.com/moby/sys/mountinfo)) = v0.7.2
 Provides: bundled(golang(github.com/moby/sys/sequential)) = v0.7.0
 Provides: bundled(golang(github.com/moby/sys/user)) = v0.5.0
@@ -227,16 +226,16 @@ Provides: bundled(golang(github.com/modern_go/reflect2)) = v1.0.3_0.202503222323
 Provides: bundled(golang(github.com/morikuni/aec)) = v1.1.0
 Provides: bundled(golang(github.com/munnerz/goautoneg)) = v0.0.0_20191010083416_a7dc8b61c822
 Provides: bundled(golang(github.com/networkplumbing/go_nft)) = v0.4.0
-Provides: bundled(golang(github.com/opencontainers/cgroups)) = v0.1.0
+Provides: bundled(golang(github.com/opencontainers/cgroups)) = v0.1.1
 Provides: bundled(golang(github.com/opencontainers/go_digest)) = v1.0.0
 Provides: bundled(golang(github.com/opencontainers/image_spec)) = v1.1.1
-Provides: bundled(golang(github.com/opencontainers/runc)) = v1.5.2
+Provides: bundled(golang(github.com/opencontainers/runc)) = v1.5.3
 Provides: bundled(golang(github.com/opencontainers/runtime_spec)) = v1.3.0
 Provides: bundled(golang(github.com/opencontainers/runtime_tools)) = v0.9.1_0.20260316125833_8a4db579f5c8
 Provides: bundled(golang(github.com/opencontainers/selinux)) = v1.15.1
 Provides: bundled(golang(github.com/opencontainers/umoci)) = v0.6.0
 Provides: bundled(golang(github.com/pelletier/go_toml/v2)) = v2.4.3
-Provides: bundled(golang(github.com/pierrec/lz4/v4)) = v4.1.21
+Provides: bundled(golang(github.com/pierrec/lz4/v4)) = v4.1.33
 Provides: bundled(golang(github.com/pkg/errors)) = v0.9.1
 Provides: bundled(golang(github.com/proglottis/gpgme)) = v0.1.6
 Provides: bundled(golang(github.com/prometheus/client_golang)) = v1.23.2
@@ -256,7 +255,7 @@ Provides: bundled(golang(github.com/sigstore/sigstore)) = v1.10.11
 Provides: bundled(golang(github.com/sirupsen/logrus)) = v1.10.2
 Provides: bundled(golang(github.com/smallstep/pkcs7)) = v0.2.1
 Provides: bundled(golang(github.com/spf13/cobra)) = v1.10.2
-Provides: bundled(golang(github.com/spf13/pflag)) = v1.0.10
+Provides: bundled(golang(github.com/spf13/pflag)) = v1.1.0
 Provides: bundled(golang(github.com/stefanberger/go_pkcs11uri)) = v0.0.0_20230803200340_78284954bff6
 Provides: bundled(golang(github.com/stretchr/testify)) = v1.12.1
 Provides: bundled(golang(github.com/u_root/uio)) = v0.0.0_20240224005618_d2acac8f3701
@@ -279,12 +278,12 @@ Provides: bundled(golang(go.opentelemetry.io/otel/log)) = v1.47.0
 Provides: bundled(golang(go.opentelemetry.io/otel/metric)) = v1.47.0
 Provides: bundled(golang(go.opentelemetry.io/otel/trace)) = v1.47.0
 Provides: bundled(golang(go.podman.io/common)) = v0.70.0
-Provides: bundled(golang(go.podman.io/image/v5)) = v5.42.0
-Provides: bundled(golang(go.podman.io/storage)) = v1.65.0
+Provides: bundled(golang(go.podman.io/image/v5)) = v5.42.1
+Provides: bundled(golang(go.podman.io/storage)) = v1.65.1
 Provides: bundled(golang(go.yaml.in/yaml/v3)) = v3.0.5
 Provides: bundled(golang(go.yaml.in/yaml/v4)) = v4.0.0
-Provides: bundled(golang(golang.org/x/crypto)) = v0.58.0
-Provides: bundled(golang(golang.org/x/net)) = v0.60.0
+Provides: bundled(golang(golang.org/x/crypto)) = v0.59.0
+Provides: bundled(golang(golang.org/x/net)) = v0.62.0
 Provides: bundled(golang(golang.org/x/sync)) = v0.25.0
 Provides: bundled(golang(golang.org/x/sys)) = v0.50.0
 Provides: bundled(golang(golang.org/x/term)) = v0.48.0
@@ -297,7 +296,7 @@ Provides: bundled(golang(gopkg.in/yaml.v2)) = v2.4.0
 Provides: bundled(golang(gotest.tools/v3)) = v3.5.2
 Provides: bundled(golang(mvdan.cc/sh/v3)) = v3.14.1
 Provides: bundled(golang(sigs.k8s.io/knftables)) = v0.0.22
-Provides: bundled(golang(tags.cncf.io/container_device_interface)) = v1.1.1
+Provides: bundled(golang(tags.cncf.io/container_device_interface)) = v1.1.2
 Provides: bundled(golang(tags.cncf.io/container_device_interface/specs_go)) = v1.1.1
 
 %if "%{_target_vendor}" == "suse"
@@ -547,6 +546,9 @@ fi
 %attr(4755, root, root) %{_libexecdir}/%{name}/bin/starter-suid
 
 %changelog
+* Tue Dec  1 2026 Dave Dykstra <dwd@cern.ch> - 1.6.0
+- Update to upstream 1.6.0
+
 * Wed Nov 18 2026 Dave Dykstra <dwd@cern.ch> - 1.6.0-rc.2
 - Update to upstream 1.6.0-rc.2.
 

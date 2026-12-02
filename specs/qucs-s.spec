@@ -2,16 +2,13 @@
 
 Summary: Qucs circuit simulator which works with SPICE
 Name:    qucs-s
-Version: 26.1.1
-Release: 2%{?dist}
+Version: 26.2.0
+Release: 1%{?dist}
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License: GPL-2.0-or-later
 URL:     https://ra3xdh.github.io/
 
 Source0: https://github.com/ra3xdh/qucs_s/archive/%{version}/%{name_u}-%{version}.tar.gz
-
-# Desktop file categories must terminate with a semicolon, bug #1424234
-Patch0:  qucs-s-0.0.19-fix-desktop-file.patch
 
 BuildRequires: make
 BuildRequires: cmake
@@ -28,6 +25,7 @@ BuildRequires: qt6-qtcharts-devel
 BuildRequires: qt6-qttools-devel
 Requires: ngspice
 Recommends: %{name}-library
+
 
 %description
 Qucs-S is a spin-off of the Qucs cross-platform circuit simulator. "S" letter
@@ -109,6 +107,10 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/io.github.ra3x
 
 
 %changelog
+* Tue Dec 01 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 26.2.0-1
+- New version
+  Resolves: rhbz#2587766
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 26.1.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

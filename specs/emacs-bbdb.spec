@@ -1,12 +1,3 @@
-# Note on building bbdb with support for VM: if support for VM in bbdb is
-# required, then the source elisp for VM must be installed at build time. If
-# support for BBDB is required in VM, then the BBDB source elisp must be present
-# at build time. Hence there is a circular BuildRequires and bootstrapping is
-# required. The way to do this is (i) build emacs-vm without BuildRequires:
-# emacs-bbdb (ii) build emacs-bbdb with BuildRequires: emacs-vm (iii)
-# rebuild emacs-vm with BuildRequires: emacs-bbdb.  Or vice versa.
-%define vmsupport 1
-
 %define lispdir %{_emacs_sitelispdir}/bbdb
 
 Name:           emacs-bbdb
@@ -34,10 +25,8 @@ Patch2:         bbdb-compiler-warnings.patch
 BuildArch:      noarch
 BuildRequires:  autoconf automake emacs info texinfo texinfo-tex
 BuildRequires:	libappstream-glib
-
-%if %{vmsupport}
 BuildRequires:  emacs-vm
-%endif
+
 BuildRequires: make
 
 Requires:       emacs(bin) >= %{_emacs_version}
@@ -62,11 +51,7 @@ och VM).  BBDB går att anpassa fullständigt.
 
 %build
 ./autogen.sh
-%if %{vmsupport}
 %configure --with-lispdir=%{_emacs_sitelispdir}/bbdb --with-vm-dir=%{_emacs_sitelispdir}/vm
-%else
-%configure --with-lispdir=%{_emacs_sitelispdir}/bbdb
-%endif
 
 # Note: make %{?_smp_mflags} fails.
 make all

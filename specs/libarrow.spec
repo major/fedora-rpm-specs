@@ -33,7 +33,7 @@
 
 Name:		libarrow
 Version:	26.0.1
-Release:	5%{?dist}
+Release:	6%{?dist}
 Summary:	A toolbox for accelerated data interchange and in-memory processing
 License:	Apache-2.0
 URL:		https://arrow.apache.org/
@@ -81,7 +81,7 @@ BuildRequires:	python%{python3_pkgversion}-libcst
 BuildRequires:	xsimd-devel
 BuildRequires:	abseil-cpp-devel
 BuildRequires:	c-ares-devel
-BuildRequires:	thrift-devel
+BuildRequires:	thrift0.25-devel
 BuildRequires:	simdjson-devel
 BuildRequires:	uriparser-devel
 %if %{with have_rapidjson}
@@ -828,8 +828,8 @@ export \
 %pyproject_wheel --config-settings cmake.define.ARROW_SIMD_LEVEL=NONE --config-settings cmake.build-type=RelWithDebInfo --config-settings logging.level=INFO --config-settings build.verbose=true
 %else
 %pyproject_wheel --config-settings cmake.build-type=RelWithDebInfo --config-settings logging.level=INFO --config-settings build.verbose=true
-popd
 %endif
+popd
 rm -rf /tmp%{_prefix}
 
 #--------------------------------------------------------------------
@@ -883,6 +883,9 @@ export LD_LIBRARY_PATH='%{buildroot}%{_libdir}'
 #--------------------------------------------------------------------
 
 %changelog
+* Tue Dec 1 2026  Kaleb S. KEITHLEY <kkeithle [at] redhat.com> - 26.0.1-6
+- rebuild with thrift0.25
+
 * Fri Nov 13 2026  Kaleb S. KEITHLEY <kkeithle [at] redhat.com> - 26.0.1-5
 - revisit ARROW_SIMD_LEVEL
 

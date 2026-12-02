@@ -46,12 +46,12 @@
 %endif
 
 # Hypervisor ABI
-%define hv_abi  4.21
+%define hv_abi  4.22
 
 Summary: Xen is a virtual machine monitor
 Name:    xen
-Version: 4.21.1
-Release: 11%{?dist}
+Version: 4.22.1
+Release: 1%{?dist}
 # Automatically converted from old format: GPLv2+ and LGPLv2+ and BSD - review is highly recommended.
 License: GPL-2.0-or-later AND LicenseRef-Callaway-LGPLv2+ AND LicenseRef-Callaway-BSD
 URL:     http://xen.org/
@@ -66,8 +66,8 @@ Source14: grub-0.97.tar.gz
 Source15: polarssl-1.1.4-gpl.tgz
 # .config file for xen hypervisor
 Source21: xen.hypervisor.config
-# mini-os xen-RELEASE-4.21.0 with .git and .gitignore stripped
-Source22: mini-os-4.21.0.tar.xz
+# mini-os xen-RELEASE-4.22.0 with .git and .gitignore stripped
+Source22: mini-os-4.22.0.tar.xz
 
 Patch1: xen.fedora.systemd.patch
 Patch2: xen.ocaml.selinux.fix.patch
@@ -78,38 +78,6 @@ Patch6: xen.gcc11.fixes.patch
 Patch7: xen.gcc12.fixes.patch
 Patch8: xen.efi.build.patch
 Patch9: xen.python3.12.patch
-Patch11: xen.json.nocpuid.patch
-Patch12: xsa483.patch
-Patch13: xsa484.patch
-Patch14: xsa486.patch
-Patch15: xen.git-90b20547b756a5cf9b0fec9fb0de5b361e8bf4c3.patch
-Patch16: xsa490-4.21.patch
-Patch17: xsa491-4.21.patch
-Patch18: xsa492-4.21-01.patch
-Patch19: xsa492-4.21-02.patch
-Patch20: xsa492-4.21-03.patch
-Patch21: xsa492-4.21-04.patch
-Patch22: xsa492-4.21-05.patch
-Patch23: xsa492-4.21-06.patch
-Patch24: xsa492-4.21-07.patch
-Patch25: xsa492-4.21-08.patch
-Patch26: xsa492-4.21-09.patch
-Patch27: xsa492-4.21-10.patch
-Patch28: xsa492-4.21-11.patch
-Patch29: xsa492-4.21-12.patch
-Patch30: xsa492-4.21-13.patch
-Patch31: xsa492-4.21-14.patch
-Patch32: xsa492-4.21-15.patch
-Patch33: xsa492-4.21-16.patch
-Patch34: xsa492-4.21-17.patch
-Patch35: xsa492-4.21-18.patch
-Patch36: xsa492-4.21-19.patch
-Patch37: xsa492-4.21-20.patch
-Patch38: xsa493-4.21-01.patch
-Patch39: xsa493-4.21-02.patch
-Patch40: xsa493-4.21-03.patch
-Patch41: xsa493-4.21-04.patch
-Patch42: xsa494-4.21.patch
 
 
 # build using Fedora seabios and ipxe packages for roms
@@ -199,7 +167,7 @@ Requires: xen-hypervisor-abi = %{hv_abi}
 # perl is used in /etc/xen/scripts/locking.sh
 Recommends: perl
 %ifnarch aarch64
-# use /usr/bin/qemu-system-i386 in Fedora instead of qemu-xen
+# use /usr/bin/qemu-system-x86_64 in Fedora instead of qemu-xen
 Recommends: qemu-system-x86-core
 %endif
 %if %build_ovmf
@@ -295,38 +263,6 @@ This package contains files used in testing the xen builds
 %patch 7 -p1
 %patch 8 -p1
 %patch 9 -p1
-%patch 11 -p1
-%patch 12 -p1
-%patch 13 -p1
-%patch 14 -p1
-%patch 15 -p1
-%patch 16 -p1
-%patch 17 -p1
-%patch 18 -p1
-%patch 19 -p1
-%patch 20 -p1
-%patch 21 -p1
-%patch 22 -p1
-%patch 23 -p1
-%patch 24 -p1
-%patch 25 -p1
-%patch 26 -p1
-%patch 27 -p1
-%patch 28 -p1
-%patch 29 -p1
-%patch 30 -p1
-%patch 31 -p1
-%patch 32 -p1
-%patch 33 -p1
-%patch 34 -p1
-%patch 35 -p1
-%patch 36 -p1
-%patch 37 -p1
-%patch 38 -p1
-%patch 39 -p1
-%patch 40 -p1
-%patch 41 -p1
-%patch 42 -p1
 
 # stubdom sources
 cp -v %{SOURCE10} %{SOURCE11} %{SOURCE12} %{SOURCE13} %{SOURCE14} %{SOURCE15} stubdom
@@ -370,7 +306,7 @@ CONFIG_EXTRA="$CONFIG_EXTRA --disable-seabios"
 %if %with_systemd_presets
 CONFIG_EXTRA="$CONFIG_EXTRA --enable-systemd"
 %endif
-./configure --prefix=%{_prefix} --libdir=%{_libdir} --libexecdir=%{_libexecdir} --with-system-qemu=/usr/bin/qemu-system-i386 --with-linux-backend-modules="xen-evtchn xen-gntdev xen-gntalloc xen-blkback xen-netback xen-pciback xen-scsiback xen-acpi-processor" $CONFIG_EXTRA
+./configure --prefix=%{_prefix} --libdir=%{_libdir} --libexecdir=%{_libexecdir} --with-system-qemu=/usr/bin/qemu-system-x86_64 --with-linux-backend-modules="xen-evtchn xen-gntdev xen-gntalloc xen-blkback xen-netback xen-pciback xen-scsiback xen-acpi-processor" $CONFIG_EXTRA
 unset CFLAGS CXXFLAGS FFLAGS LDFLAGS
 export LDFLAGS="$LDFLAGS_SAVE"
 export CFLAGS=`echo "$CFLAGS_SAVE -Wno-error=address" | sed -e 's/-specs=\/usr\/lib\/rpm\/redhat/redhat-annobin-cc1//g'`
@@ -488,7 +424,7 @@ ln -s %{_libexecdir}/%{name} %{buildroot}/%{_libdir}/%{name}
 %endif
 
 ############ create symlink to qemu-system-i386 in /usr/bin ############
-ln -s ../../../bin/qemu-system-i386 %{buildroot}/%{_libexecdir}/%{name}/bin/qemu-system-i386
+ln -s ../../../bin/qemu-system-x86_64 %{buildroot}/%{_libexecdir}/%{name}/bin/qemu-system-x86_64
 
 ############ debug packaging: list files ############
 
@@ -666,7 +602,7 @@ fi
 %{_libdir}/libxenlight.so.4.*
 %{_libdir}/libxenstat.so.4.*
 %{_libdir}/libxenstore.so.4
-%{_libdir}/libxenstore.so.4.1
+%{_libdir}/libxenstore.so.4.2
 %{_libdir}/libxentoolcore.so.1
 %{_libdir}/libxentoolcore.so.1.0
 %{_libdir}/libxentoollog.so.1
@@ -787,12 +723,12 @@ fi
 %{_bindir}/xentrace_setmask
 %{_bindir}/xenbaked
 %{_bindir}/xenstored
-%{_bindir}/xenpm
 %{_bindir}/xenpmd
 %{_bindir}/xenperf
 %{_bindir}/xenwatchdogd
 %{_bindir}/xl
 %ifnarch aarch64
+%{_bindir}/xenpm
 %{_bindir}/xen-lowmemd
 %endif
 %{_bindir}/xencov
@@ -882,6 +818,17 @@ fi
 %{_libexecdir}/xen/tests/*
 
 %changelog
+* Tue Dec 01 2026 Michael Young <m.a.young@durham.ac.uk> - 4.22.1-1
+- update to xen 4.22.1
+  remove patches now included or superceded upstream
+  rebase mini-os
+  update libxenstore version
+  replace qemu link with x86_64
+  don't package xenpm in aarch64
+- includes security updates up to and including
+  x86: Incorrect ordering of page-freeing and p2m flush
+  [XSA-535, CVE-2026-119781, CVE-2026-119782, CVE-2026-119783]
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 4.21.1-11
 - OCaml 5.5.1 rebuild
 

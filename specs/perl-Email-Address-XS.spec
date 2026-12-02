@@ -1,6 +1,6 @@
 Name:           perl-Email-Address-XS
-Version:        1.05
-Release:        14%{?dist}
+Version:        1.06
+Release:        1%{?dist}
 Summary:        Parse and format RFC 2822 email addresses and groups
 License:        (GPL-1.0-or-later OR Artistic-1.0-Perl) AND MIT
 URL:            https://metacpan.org/release/Email-Address-XS
@@ -77,14 +77,18 @@ make test
 
 %files
 %doc Changes README
-%{perl_vendorarch}/auto/*
+%{perl_vendorarch}/auto/Email/
 %{perl_vendorarch}/Email*
-%{_mandir}/man3/*
+%{_mandir}/man3/Email::Address::XS*.3*
 
 %files tests
 %{_libexecdir}/%{name}
 
 %changelog
+* Tue Dec 01 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.06-1
+- 1.06 bump (rhbz#2585690)
+- Fix CVE-2026-120362 (phrase injection in format_email_addresses() for phrases containing "=?")
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.05-14
 - Perl 5.44 rebuild
 

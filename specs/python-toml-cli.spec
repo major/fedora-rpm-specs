@@ -6,7 +6,7 @@ Name:           python-toml-cli
 Release:        %autorelease
 Summary:        Read and write keys/values to/from toml files
 
-License:        Apache-2.0
+License:        MIT AND (Apache-2.0 OR BSD-2-Clause)
 URL:            %{forgeurl}
 Source:         %{forgesource}
 

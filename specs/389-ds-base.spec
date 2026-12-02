@@ -462,6 +462,17 @@ Source4:          https://fedorapeople.org/groups/389ds/libdb-5.3.28-59.tar.bz2
 #Source7:          Cargo-%%{version}-1.lock
 #Source8:          cockpit_dist-%%{version}-1.tar.bz2
 
+Patch:            0001-Security-fix-for-CVE-2026-115422.patch
+Patch:            0002-Security-fix-for-CVE-2026-115422.patch
+Patch:            0003-Security-fix-for-CVE-2026-118472.patch
+Patch:            0004-Security-fix-for-CVE-2026-118469.patch
+Patch:            0005-Security-fix-for-CVE-2026-118474.patch
+Patch:            0006-Issue-NNNN-Only-load-plugins-from-cn-plugins-cn-conf.patch
+Patch:            0007-Security-fix-for-CVE-2026-119584.patch
+Patch:            0008-Issue-7921-Fix-StartTLS-plaintext-buffer-handling-79.patch
+Patch:            0009-Issue-7919-CVE-2026-86344-Fix-worker-pool-exhaustion.patch
+Patch:            0010-Issue-7919-Coordinate-PDU-writer-handoff-and-buffere.patch
+
 %description
 389 Directory Server is an LDAPv3 compliant server. The base package includes
 the LDAP server and command line utilities for server administration.

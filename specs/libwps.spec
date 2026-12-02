@@ -1,7 +1,7 @@
 %global apiversion 0.4
 
 Name:		libwps
-Version:	0.4.14
+Version:	0.4.15
 Release:	%autorelease
 Summary:	A library for import of Microsoft Works documents
 

@@ -24,7 +24,7 @@
 Name:           php-pecl-%{pecl_name}
 Summary:        Lockless user data cache
 License:        PHP-3.01
-Version:        3.0.2
+Version:        3.0.3
 Release:        1%{?dist}
 %forgemeta
 URL:            %{forgeurl}
@@ -138,6 +138,9 @@ TEST_PHP_ARGS="$OPTS -d extension=$PWD/modules/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec  1 2026 Remi Collet <remi@remirepo.net> - 3.0.3-1
+- update to 3.0.3
+
 * Thu Oct 29 2026 Remi Collet <remi@remirepo.net> - 3.0.2-1
 - update to 3.0.2
 

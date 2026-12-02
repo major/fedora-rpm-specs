@@ -5,7 +5,7 @@
 %global crate io-extras
 
 Name:           rust-io-extras
-Version:        0.19.0
+Version:        0.19.1
 Release:        %autorelease
 Summary:        File/socket handle/descriptor utilities
 

@@ -2,8 +2,8 @@
 %global repo onedrive
 
 Name:           onedrive
-Version:        2.5.11
-Release:        2%{?dist}
+Version:        2.5.12
+Release:        1%{?dist}
 Summary:        OneDrive Free Client written in D
 # Automatically converted from old format: GPLv3 - review is highly recommended.
 License:        GPL-3.0-only
@@ -42,19 +42,25 @@ make DC=ldmd2 %{?_smp_mflags}
 %make_install \
     PREFIX="%{_prefix}"
 chmod a-x %{buildroot}/%{_mandir}/man1/%{name}*
+%if 0%{?el8} || 0%{?el9} || 0%{?el10}
+# EL used to install onedrive.service as a system unit; keep a copy there.
+install -Dpm 0644 %{buildroot}%{_userunitdir}/%{name}.service %{buildroot}%{_unitdir}/%{name}.service
+%endif
 
 %preun
 %systemd_user_preun %{name}.service
 %systemd_preun %{name}@.service
+%if 0%{?el8} || 0%{?el9} || 0%{?el10}
+%systemd_preun %{name}.service
+%endif
 
 %files
 %{_bindir}/%{name}
 %if 0%{?el8} || 0%{?el9} || 0%{?el10}
 %doc readme.md LICENSE changelog.md
 %{_unitdir}/%{name}.service
-%else
-%{_userunitdir}/%{name}.service
 %endif
+%{_userunitdir}/%{name}.service
 %{_unitdir}/%{name}@.service
 %{_mandir}/man1/%{name}.1.gz
 %{_datadir}/icons/hicolor/scalable/places/onedrive.svg
@@ -63,6 +69,10 @@ chmod a-x %{buildroot}/%{_mandir}/man1/%{name}*
 %config %{_sysconfdir}/logrotate.d/onedrive
 
 %changelog
+* Sat Nov 21 2026 Thomas Drake-Brockman <thomas@drake-brockman.id.au> - 2.5.12-1
+- Update to 2.5.12 (#2560260)
+- On EL, keep installing onedrive.service as a system unit too
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.5.11-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

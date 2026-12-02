@@ -8,7 +8,7 @@ Summary:	Intel Open Volume Kernel Library
 # testing/external/catch.hpp is BSL-1.0
 # testing/external/half.hpp is MIT
 License:	Apache-2.0 AND BSL-1.0 AND MIT
-URL:		https://github.com/RenderKit/openvk
+URL:		https://github.com/RenderKit/openvkl
 Source0:	%{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires:	boost-devel

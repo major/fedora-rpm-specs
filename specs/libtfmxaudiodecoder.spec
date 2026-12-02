@@ -1,11 +1,13 @@
 Name: libtfmxaudiodecoder
 Version: 1.0.17
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 Summary: C wrapper library for TFMX & FC music files
 License: GPL-2.0-or-later
 URL: https://github.com/mschwendt/libtfmxaudiodecoder
 Source0: https://github.com/mschwendt/%{name}/releases/download/%{name}-%{version}/%{name}-%{version}.tar.bz2
+
+Patch0: libtfmxaudiodecoder-1.0.17-FC-songnumber.patch
 
 BuildRequires: autoconf
 BuildRequires: automake
@@ -51,6 +53,9 @@ software that uses %{name}.
 
 
 %changelog
+* Tue Dec 01 2026 Michael Schwendt <mschwendt@fedoraproject.org> - 1.0.17-2
+- merge fix for number of FC songs
+
 * Tue Nov 17 2026 Michael Schwendt <mschwendt@fedoraproject.org> - 1.0.17-1
 - update to 1.0.17
 

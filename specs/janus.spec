@@ -1,20 +1,10 @@
-%global __provides_exclude_from %{_libdir}/%{name}/events/.*\\.so$
-%global __provides_exclude_from %{_libdir}/%{name}/loggers/.*\\.so$
-%global __provides_exclude_from %{_libdir}/%{name}/plugins/.*\\.so$
-%global __provides_exclude_from %{_libdir}/%{name}/transports/.*\\.so$
-
-%global __requires_exclude_from %{_libdir}/%{name}/events/.*\\.so$
-%global __requires_exclude_from %{_libdir}/%{name}/loggers/.*\\.so$
-%global __requires_exclude_from %{_libdir}/%{name}/plugins/.*\\.so$
-%global __requires_exclude_from %{_libdir}/%{name}/transports/.*\\.so$
-
 %global api_version_major 2
 %global api_version_minor 0
-%global api_version_patch 12
+%global api_version_patch 14
 %global api_version %{api_version_major}.%{api_version_minor}.%{api_version_patch}
 
 Name: janus
-Version: 1.4.3
+Version: 1.4.5
 Release: %autorelease
 Summary: An open source WebRTC server designed and developed by Meetecho
 
@@ -24,8 +14,10 @@ Source0: https://github.com/meetecho/%{name}-gateway/archive/v%{version}/%{name}
 Source1: %{name}.service
 Source2: %{name}.sysusers
 
-# this patch changes the use of TLS ciphers to use the system's default
+# Fedora-specific; not upstreamable: enforce Fedora system-wide crypto-policies
+# by default for OpenSSL DTLS (PROFILE=SYSTEM) and GnuTLS HTTPS (@SYSTEM).
 Patch0: janus-dtls.patch
+Patch1: janus-http-crypto-policy.patch
 
 BuildRequires: autoconf
 BuildRequires: automake
@@ -34,17 +26,9 @@ BuildRequires: duktape-devel
 BuildRequires: gcc
 BuildRequires: glib2-devel
 BuildRequires: jansson-devel
-
-%if 0%{?rhel} == 8
-BuildRequires: ffmpeg-devel
-%endif
-
-%if 0%{?fedora} || 0%{?rhel} > 8
 BuildRequires: libavcodec-free-devel
 BuildRequires: libavformat-free-devel
 BuildRequires: libavutil-free-devel
-%endif
-
 BuildRequires: libconfig-devel
 BuildRequires: libcurl-devel
 BuildRequires: libmicrohttpd-devel
@@ -55,6 +39,7 @@ BuildRequires: libsrtp-devel
 BuildRequires: libtool
 BuildRequires: libwebsockets-devel
 BuildRequires: lua-devel
+BuildRequires: make
 BuildRequires: nanomsg-devel
 BuildRequires: openssl-devel
 BuildRequires: opus-devel
@@ -65,6 +50,11 @@ BuildRequires: systemd-devel
 BuildRequires: systemd-rpm-macros
 BuildRequires: usrsctp-devel
 BuildRequires: zlib-devel
+
+# Exclude private module SONAMEs from global Provides and self-Requires
+# while preserving external shared library Requires on module subpackages.
+%global __provides_exclude_from %{?__provides_exclude_from:%{__provides_exclude_from}|}^%{_libdir}/%{name}/(events|loggers|plugins|transports)/.*\\.so.*$
+%global __requires_exclude %{?__requires_exclude:%{__requires_exclude}|}^libjanus_.*\\.so.*$
 
 %description
 Janus is an open source WebRTC server designed and developed by Meetecho.
@@ -341,10 +331,6 @@ rm -fr %{buildroot}%{_docdir}/%{name}-gateway
 rm -fr %{buildroot}%{_datadir}/%{name}/html
 rm -fr %{buildroot}%{_datadir}/%{name}/javascript
 find %{buildroot} -type f -iname '*.la' -delete
-
-
-%pre
-%sysusers_create_compat %{SOURCE2}
 
 
 %post

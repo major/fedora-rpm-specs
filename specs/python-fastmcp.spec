@@ -49,6 +49,8 @@ servers and clients.}
 
 %package -n python3-fastmcp-slim
 Summary:        Core lightweight engine for FastMCP
+# Prevent co-installation with pre-split monolithic python3-fastmcp packages
+Conflicts:      python3-fastmcp < 3.4.11-1
 
 %description -n python3-fastmcp-slim
 Core implementation and protocol engine for FastMCP without extra dependencies.

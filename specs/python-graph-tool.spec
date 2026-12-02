@@ -12,7 +12,7 @@
 %global debug_package %{nil}
 
 Name:           python-graph-tool
-Version:        3.6
+Version:        3.10
 Release:        %autorelease
 Summary:        Efficient network analysis tool written in Python
 
@@ -164,6 +164,8 @@ BuildRequires:  %{py3_dist matplotlib}
 # BR -static package of header-only libraries for tracking per guidelines
 BuildRequires:  pcg-cpp-devel
 BuildRequires:  pcg-cpp-static
+# “enables the parallel algorithms of CGAL”
+BuildRequires:  pkgconfig(tbb)
 
 Recommends:     %{py3_dist pycairo}
 Recommends:     %{py3_dist matplotlib}
@@ -240,6 +242,7 @@ export CXXFLAGS="$(
 %configure \
     --with-python-module-path=%{python3_sitearch} \
     --with-boost-libdir=%{_libdir} \
+    --enable-tbb=yes \
     --enable-debug
 
 

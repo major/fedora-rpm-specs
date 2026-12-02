@@ -1,5 +1,5 @@
 Name:           python-oracledb
-Version:        26.1.0
+Version:        26.2.0
 Release:        %{autorelease}
 Summary:        OracleDB Driver
 

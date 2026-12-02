@@ -1,8 +1,8 @@
 %global forgeurl    https://github.com/musicbrainz/picard/
-%global commit      336b651b4f84b0d9295a212833e39b66098d2ba3
+%global commit      54c545d5fe567b412413dfa4ab09ce256bbdab5c
 
 Name:           picard
-Version:        3.0.5
+Version:        3.0.6
 Summary:        MusicBrainz-based audio tagger
 License:        GPL-2.0-or-later
  
@@ -40,6 +40,8 @@ track-oriented.
 %forgesetup
 
 sed -i 's/"PyJWT~=2\.12"/"PyJWT~=2.0"/' pyproject.toml
+# Allow building against Rawhide's PyQt6 6.12
+sed -i 's/PyQt6>=6.6.1, <6.12/PyQt6>=6.6.1/' pyproject.toml
 
 %generate_buildrequires
 %pyproject_buildrequires

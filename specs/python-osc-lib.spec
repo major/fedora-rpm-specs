@@ -1,5 +1,5 @@
 %global sources_gpg 1
-%global sources_gpg_sign 0x30566c450e41d7c91e442dfb231f942f608ddeff
+%global sources_gpg_sign 0x7f0f63951535b4d12d3fa55dece58d3984d688d7
 
 %global library osc-lib
 %global module osc_lib
@@ -8,7 +8,7 @@
 %global with_doc 1
 
 Name:       python-%{library}
-Version:    4.7.0
+Version:    4.7.1
 Release:    %autorelease
 Summary:    OpenStack library for writing OSC plugins
 License:    Apache-2.0
@@ -73,11 +73,9 @@ This package contains the documentation.
 
 sed -i /^[[:space:]]*-c{env:.*_CONSTRAINTS_FILE.*/d tox.ini
 
-sed -i \
-    -e "/^coverage[[:space:]]*[!><=]/d" \
-    -e "/^osprofiler[[:space:]]*[!><=]/d" \
-    -e "/^reno[[:space:]]*[!><=]/d" \
-    test-requirements.txt doc/requirements.txt
+%pyproject_patch_dependency coverage:ignore
+%pyproject_patch_dependency osprofiler:ignore
+%pyproject_patch_dependency repo:ignore
  
 
 %generate_buildrequires

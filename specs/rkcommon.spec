@@ -1,5 +1,5 @@
 Name:		rkcommon
-Version:	1.15.3
+Version:	1.15.4
 Release:	%autorelease
 Summary:	Intel renderKit common C++/CMake infrastructure
 
@@ -13,6 +13,7 @@ ExclusiveArch:	%{x86_64} %{arm64}
 BuildRequires:	cmake >= 3.1
 BuildRequires:	gcc-c++
 BuildRequires:	tbb-devel
+BuildRequires:	catch-devel
 
 %description
 This project represents a common set of C++ infrastructure and CMake utilities
@@ -28,6 +29,8 @@ applications that use %{name}.
 
 %prep
 %autosetup
+# Use system Catch2 instead of fetching it from GitHub
+echo 'find_package(Catch2 3 REQUIRED GLOBAL)' > tests/external/catch2/CMakeLists.txt
 
 %build
 %cmake

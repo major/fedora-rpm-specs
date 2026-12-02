@@ -23,7 +23,7 @@
 %global forgeurl     https://github.com/%{gh_owner}/%{gh_project}
 
 Name:           php-%{gh_owner}-%{pk_project}%{major}
-Version:        5.9.0
+Version:        5.10.0
 Release:        1%{?dist}
 Summary:        A PHP parser written in PHP - version %{major}
 
@@ -151,6 +151,9 @@ exit $ret
 
 
 %changelog
+* Sun Nov 29 2026 Remi Collet <remi@remirepo.net> - 5.10.0-1
+- update to 5.10.0
+
 * Mon Sep 14 2026 Remi Collet <remi@remirepo.net> - 5.9.0-1
 - update to 5.9.0
 

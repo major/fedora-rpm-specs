@@ -3,7 +3,7 @@
 
 # https://github.com/projectdiscovery/nuclei
 %global goipath         github.com/projectdiscovery/nuclei/v3
-Version:                3.11.0
+Version:                3.11.1
 
 %gometa -L -f
 
@@ -82,6 +82,9 @@ install -m 0755 -vp %{gobuilddir}/bin/nuclei %{buildroot}%{_bindir}/
     -s TestGeneratorPayloadInteractshMarkerRendersBeforeArgs
     -s TestNetworkGeneratorPayloadInteractshMarkerRendersBeforeInput
     -s TestNetworkCompileDefersInteractshMarkerHelpersToRuntime
+    -s TestThreadSafeWithResultCallbackIsolation
+    -s TestThreadSafeGlobalCallbackWithoutPerCallStillWorks
+    -s TestWithResultCallbackNilIsNoop
 }
 %gocheck2 %{ignores} -t pkg/protocols/headless -t pkg/tmplexec
 %endif

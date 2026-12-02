@@ -12,7 +12,8 @@ ExcludeArch:    ppc64le s390x
 %bcond systemd 1
 
 %ifarch x86_64
-%global rocm_gpu_list "gfx9-generic;gfx942;gfx950;gfx10-1-generic;gfx10-3-generic;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150;gfx1151;gfx1152;gfx1153;gfx1200;gfx1201"
+%global rocm_gpu_list "gfx9-generic;gfx942;gfx950;gfx10-1-generic;gfx10-3-generic;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150;gfx1151;gfx1152;gfx1153;gfx1170;gfx1171;gfx1200;gfx1201"
+%global _rocm_gpu_list "gfx1100"
 %bcond rocm 1
 %global backend_config \\\
 	-DOLLAMA_LLAMA_BACKENDS="vulkan;rocm_v7_2" \\\
@@ -44,7 +45,7 @@ ExcludeArch:    ppc64le s390x
 %if %{with next}
 Version:                0.32.8
 %else
-Version:                0.35.1
+Version:                0.40.18
 %endif
 
 %gometa -L -f
@@ -65,7 +66,7 @@ Source10:       ollama.service
 Source11:       ollama.sysusers
 %endif
 # From LLAMA_CPP_VERSION
-%global llama_cpp_version b11232
+%global llama_cpp_version b12651
 Source20:       https://github.com/ggerganov/llama.cpp/archive/%{llama_cpp_version}.tar.gz#/llama.cpp-%{llama_cpp_version}.tar.gz
 
 Patch1:         0001-ollama-download-env-variables.patch
@@ -195,6 +196,9 @@ sed -i 's@zTail = strrchr@zTail = (char \*)strrchr@' vendor/github.com/mattn/go-
 %go_vendor_license_buildrequires -c %{S:2}
 
 %build
+%if %{with rocm}
+export HIPCC_COMPILE_FLAGS_APPEND="--offload-compress -Wno-unused-command-line-argument"
+%endif
 %cmake %{cmake_config}
 %cmake_build
 %global gomodulesmode GO111MODULE=on

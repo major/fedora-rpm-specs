@@ -9,7 +9,7 @@
 Summary:   An enterprise-strength fax server
 Name:      hylafax+
 Version:   7.0.12
-Release:   1%{?dist}
+Release:   2%{?dist}
 # Automatically converted from old format: libtiff and BSD with advertising - review is highly recommended.
 License:   libtiff AND LicenseRef-Callaway-BSD-with-advertising
 URL:       http://hylafax.sourceforge.net
@@ -23,11 +23,13 @@ Source5:   hylafax+_faxq_systemd.service
 Source6:   hylafax+_faxgetty_systemd.service
 Source7:   hylafax+_sysconfig
 
+Patch0:    hylafax-7.0.12-configure.patch
+
 Provides:    hylafax = %{version}-%{release}
 Requires:    %{name}-client%{?_isa} = %{version}-%{release}
 
 BuildRequires: libjpeg-devel, libtiff-devel, zlib-devel, pam-devel, openldap-devel, %{_bindir}/tiffcp
-BuildRequires: openssl3-devel
+BuildRequires: openssl-devel
 BuildRequires: gcc-c++
 BuildRequires: make
 BuildRequires: libxcrypt-devel
@@ -54,7 +56,7 @@ BuildRequires: ghostscript-fonts
 Requires: ghostscript-fonts
 %endif
 Requires:    ghostscript, gawk, sharutils, mailx, crontabs, %{_bindir}/tiffcp
-Requires:    openssl3
+Requires:    openssl
 Conflicts:   mgetty-sendfax
 Obsoletes:   hylafax < 5.5.2-1
 
@@ -429,6 +431,9 @@ fi
 %dir %{faxspool}/etc
 
 %changelog
+* Mon Nov 30 2026 Lee Howard <faxguy@howardsilvan.com> - 7.0.12-2
+- add configure patch to remove openssl3 dependency
+
 * Tue Nov 24 2026 Lee Howard <faxguy@howardsilvan.com> - 7.0.12-1
 - update to 7.0.12
 

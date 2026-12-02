@@ -9,7 +9,7 @@ ExcludeArch: %{ix86}
 Name:    spectacle
 Summary: Screenshot capture utility
 Epoch:   1
-Version: 6.8.3
+Version: 6.8.4
 Release: 1%{?dist}
 
 # Automatically converted from old format: GPLv2 - review is highly recommended.
@@ -138,6 +138,9 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.spectacle
 %{_kf6_datadir}/config.kcfg/spectacle.kcfg
 
 %changelog
+* Tue Dec 01 2026 Steve Cossette <farchord@gmail.com> - 1:6.8.4-1
+- 6.8.4
+
 * Thu Nov 12 2026 Steve Cossette <farchord@gmail.com> - 1:6.8.3-1
 - 6.8.3
 

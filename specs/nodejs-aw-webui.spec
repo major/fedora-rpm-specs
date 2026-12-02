@@ -1,10 +1,10 @@
 %global npm_name aw-webui
 
-%global commit ddf5f7963b696c8515d3d19286791c3dd511288c
+%global commit ddd2697a7c9bf236f212e15bb93d81ba3cb8ed84
 %global short_commit %(c=%{commit}; echo ${c:0:7})
 
 Name:           nodejs-%{npm_name}
-Version:        0^20261014.%{short_commit}
+Version:        0^20261201.%{short_commit}
 Release:        %autorelease
 Summary:        A web-based UI for ActivityWatch, built with Vue.js
 
@@ -44,7 +44,7 @@ cp -p %{SOURCE4} %{SOURCE5} -t static
 # it's not a git repository, so querying git would fail
 sed -ri 's/git rev-parse --short HEAD/echo %{short_commit}/' vue.config.js
 
-sed -ri '/typeface-varela-round/d'  src/main.js
+sed -ri '/typeface-varela-round/d'  src/main.ts
 
 # unpack npm prod dependencies straight to node_modules, because
 # building fails when symlinking from node_modules_prod to node_modules
