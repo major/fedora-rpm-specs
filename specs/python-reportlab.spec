@@ -6,7 +6,7 @@
 %bcond_without tests
 
 Name:           python-%{pypi_name}
-Version:        5.1.2
+Version:        5.1.3
 Release:        %autorelease
 Summary:        Library for generating PDFs and graphics
 License:        BSD-3-Clause AND BSD-4-Clause AND MIT
@@ -32,7 +32,8 @@ Summary:        Library for generating PDFs and graphics
 BuildRequires:  python3-devel
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python3-setuptools
-BuildRequires:  python3-pillow
+BuildRequires:  python3-pillow >= 13.0.0
+BuildRequires:  python3-charset-normalizer
 Requires:       %{fonts}
 %py_provides python3-%{pypi_name}
 Obsoletes:      python2-reportlab < 0:%{version}-%{release}

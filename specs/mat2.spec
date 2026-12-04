@@ -1,7 +1,7 @@
 %global modname lib%{name}
 
 Name:           mat2
-Version:        0.14.0
+Version:        0.15.0
 Release:        %autorelease
 Summary:        Metadata removal tool, supporting a wide range of commonly used file formats
 
@@ -11,18 +11,9 @@ License:        LGPL-3.0-or-later
 URL:            https://github.com/jvoisin/mat2
 VCS:            git:%{url}.git
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Source1:        %{url}/releases/download/%{version}/%{version}.tar.gz.asc
+Source1:        %{url}/releases/download/%{version}/%{name}-%{version}.tar.gz.asc
 Source2:        gpgkey-9FCDEE9E1A381F311EA62A7404D041E8171901CC.gpg
-# Skip two tests that fail on Fedora.  At least one is, and possibly both are,
-# related to the glycin changes in Fedora 43+.  One JPEG test fails because
-# glycin fails when reading a DAC format inside a JPEG.  One TIFF test fails for
-# unknown reasons; it simply fails to clean the metadata.  This implies that
-# this package fails, in part, to fulfill its purpose on F43+.
-Patch0:          %{name}-skip-broken-tests.patch
-# Fix test failures with Python 3.15
-Patch1:          %{name}-py315-fix.patch
-# Fix test failures with FFmpeg 9
-Patch2:         %{name}-ffmpeg9-timescale.patch
+Patch:         %{name}-ffmpeg9-timescale.patch
 
 BuildArch:      noarch
 BuildSystem:    pyproject
@@ -118,6 +109,8 @@ install -D -p dolphin/%{name}.desktop -t \
 # Install Dolphin integration icon
 install -D -p -m 644 data/%{name}.svg -t \
     %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/
+# Upstream installs the man page into site-packages/doc too; it's already in %%{_mandir}
+rm -rf %{buildroot}%{python3_sitelib}/doc
 
 %check
 %{py3_test_envvars} %{python3} -m unittest discover

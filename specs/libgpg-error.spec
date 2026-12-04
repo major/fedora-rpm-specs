@@ -1,5 +1,5 @@
 Name: libgpg-error
-Version: 1.61
+Version: 1.62
 Release: %autorelease
 Summary: Library for error values used by GnuPG components
 URL: https://www.gnupg.org/related_software/libgpg-error/

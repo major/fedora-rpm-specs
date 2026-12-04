@@ -4,7 +4,7 @@
 %bcond CHECK 1
 
 Name:           ngtcp2
-Version:        1.25.0
+Version:        1.26.0
 Release:        %autorelease
 Summary:        Implementation of RFC 9000 QUIC protocol
 

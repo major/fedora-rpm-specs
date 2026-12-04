@@ -5,7 +5,7 @@
 %global crate jiff-icu
 
 Name:           rust-jiff-icu
-Version:        1.0.0
+Version:        1.0.1
 Release:        %autorelease
 Summary:        Conversion routines between Jiff and ICU4X
 

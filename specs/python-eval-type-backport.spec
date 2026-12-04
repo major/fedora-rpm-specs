@@ -6,6 +6,9 @@ Summary:        Newer typing features for older Python versions
 License:        MIT
 URL:            https://github.com/alexmojaki/eval_type_backport
 Source:         %{pypi_source eval_type_backport}
+Patch1:         0001-fix-forwardref-evaluate-attribute-on-python-3.16.patch
+Patch2:         0002-pass-type-params-to-eval-type-on-python-3.15.patch
+Patch3:         0003-fix-tests-for-python-3.15-3.16.patch
 
 BuildSystem:    pyproject
 BuildOption(install):  --assert-license eval_type_backport
@@ -37,17 +40,9 @@ Summary:        %{summary}
 %files -n python3-eval-type-backport -f %{pyproject_files}
 
 %check -a
-# These fail on Python 3.15+: typing._eval_type() gained a required
-# positional "type_params" argument that eval_type_backport does not pass.
-# https://github.com/alexmojaki/eval_type_backport/issues/38
-%pytest \
-    --deselect tests/test_eval_type_backport.py::test_eval_type_backport \
-    --deselect tests/test_eval_type_backport.py::test_other_or_type_error \
-    --deselect tests/test_eval_type_backport.py::test_working_or \
-    --deselect tests/test_eval_type_backport.py::test_subscript \
-    --deselect tests/test_eval_type_backport.py::test_unsupported_subscript_type_error \
-    --deselect tests/test_eval_type_backport.py::test_subscript_other_error \
-    --deselect tests/test_eval_type_backport.py::test_copy_forward_ref_attrs
+# Patches 1-3 fix the Python 3.15+ type_params requirement and the
+# Python 3.16 ForwardRef._evaluate rename, so the full test suite runs.
+%pytest
 
 %changelog
 %autochangelog

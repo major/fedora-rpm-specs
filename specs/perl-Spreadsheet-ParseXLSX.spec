@@ -1,5 +1,5 @@
 Name:           perl-Spreadsheet-ParseXLSX
-Version:        0.37
+Version:        0.38
 Release:        %autorelease
 Summary:        Parse XLSX files
 License:        MIT

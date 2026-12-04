@@ -8,7 +8,7 @@
 %undefine _package_note_flags
 
 Name:           nodejs-rolldown
-Version:        1.2.15
+Version:        1.3.4
 Release:        %autorelease
 Summary:        Fast Rust-based bundler for JavaScript with Rollup-compatible API
 
@@ -99,6 +99,21 @@ rm -f .cargo/config.toml
 # Configure cargo to build offline from the vendored crates (Source5).  Cargo.toml
 # and Cargo.lock are at the workspace root, so prep here.
 %cargo_prep -v vendor
+
+# Cargo.toml [patch]es parking_lot_core to a napi-rs git fork.  The crate is in
+# vendor/, but %%cargo_prep only replaces crates-io, so redirect the git source
+# to the vendored directory too, or cargo tries to clone it (offline failure).
+#
+# TEMPORARY: upstream needs the fork until Amanieu/parking_lot#538 is released.
+# Remove this block once rolldown's workspace Cargo.toml no longer has the
+# parking_lot_core git entry.  If upstream bumps the rev, update it here too.
+cat >> .cargo/config.toml <<'EOF'
+
+[source."git+https://github.com/napi-rs/parking_lot?rev=eb33ab62f79d27d1c7880b60e06187be1cbd21f4"]
+git = "https://github.com/napi-rs/parking_lot"
+rev = "eb33ab62f79d27d1c7880b60e06187be1cbd21f4"
+replace-with = "vendored-sources"
+EOF
 
 
 %build

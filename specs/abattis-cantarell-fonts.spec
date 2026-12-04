@@ -1,6 +1,6 @@
-Version: 0.301
+Version: 0.311
 Release: %autorelease
-URL: https://gitlab.gnome.org/GNOME/cantarell-fonts/
+URL: https://cantarell.gnome.org/
 
 %global	common_description	%{expand:
 The Cantarell font family is a contemporary Humanist sans serif
@@ -32,7 +32,7 @@ This package contains the non-variable font version of the Cantarell font.}
 
 This package contains the variable font version of the Cantarell font.}
 
-Source0: http://download.gnome.org/sources/cantarell-fonts/0.301/cantarell-fonts-%{version}.tar.xz
+Source0: https://cantarell.gnome.org/releases/cantarell-fonts-%{version}.tar.xz
 Source1: 64-cantarell.conf
 Source2: 64-cantarell-vf.conf
 

@@ -2,7 +2,7 @@
 
 Name: rubygem-%{gem_name}
 Version: 3.40.0
-Release: 6%{?dist}
+Release: 7%{?dist}
 Summary: Capybara aims to simplify the process of integration testing Rack applications
 License: MIT
 URL: https://github.com/teamcapybara/capybara
@@ -14,7 +14,12 @@ Source1: %{gem_name}-%{version}-tests.tar.gz
 # https://github.com/teamcapybara/capybara/pull/2812
 Patch0: rubygem-capybara-3.40.0-Disable-Rack-Protection-HostAuthorization-.patch
 # Fix compatibility with minitest 6
+# https://github.com/teamcapybara/capybara/pull/2832
+# https://github.com/teamcapybara/capybara/commit/23c3be3f5a4dda004c272f238023de366cff6281
 Patch1: rubygem-capybara-3.40.0-minitest6.patch
+# https://github.com/teamcapybara/capybara/pull/2868
+# Chrome 158 compatibility
+Patch2: rubygem-capybara-pr2868-support-chrome-158.patch
 
 BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
@@ -53,6 +58,7 @@ Documentation for %{name}.
 
 %patch 0 -p1
 %patch 1 -p1
+%patch 2 -p1
 
 %build
 # Create the gem as gem install only works on a gem file
@@ -100,6 +106,9 @@ cucumber
 %{gem_instdir}/spec
 
 %changelog
+* Thu Dec 03 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.40.0-7
+- Backport upstream patch for Chrome 158 compatibility
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.40.0-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

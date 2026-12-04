@@ -7,7 +7,7 @@
 %undefine _package_note_flags
 
 Name:           nodejs-tailwindcss-oxide
-Version:        4.3.3
+Version:        4.3.5
 Release:        %autorelease
 Summary:        The Oxide engine for Tailwind CSS (native Node.js addon)
 

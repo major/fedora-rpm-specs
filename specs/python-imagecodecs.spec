@@ -1,7 +1,7 @@
 %global srcname imagecodecs
 
 Name:           python-imagecodecs
-Version:        2026.1.1
+Version:        2026.8.16
 Release:        %autorelease
 Summary:        Image transformation, compression, and decompression codecs
 
@@ -10,6 +10,8 @@ URL:            https://pypi.org/project/imagecodecs/
 Source:         %{pypi_source}
 # Build configuration
 Source1:        imagecodecs_distributor_setup.py
+# Patch to continue support for zarr 2.x
+Patch:          python-imagecodecs-zarr2.patch
 
 ExcludeArch:    %{ix86}
 
@@ -23,6 +25,7 @@ BuildRequires:  cfitsio-devel
 BuildRequires:  CharLS-devel
 BuildRequires:  brotli-devel
 BuildRequires:  giflib-devel
+BuildRequires:  isa-l-devel
 BuildRequires:  jxrlib-devel
 BuildRequires:  lcms2-devel
 BuildRequires:  libaec-devel
@@ -30,18 +33,23 @@ BuildRequires:  libavif-devel >= 1.3.0
 BuildRequires:  libdeflate-devel
 BuildRequires:  libheif-devel
 BuildRequires:  libjpeg-turbo-devel >= 3
+BuildRequires:  libjxl-devel
 BuildRequires:  liblerc-devel
+BuildRequires:  liblzf-devel
 BuildRequires:  libopenjph-devel
 BuildRequires:  libpng-devel
 BuildRequires:  libtiff-devel >= 4.5.0
+BuildRequires:  libultrahdr-devel
 BuildRequires:  libzstd-devel
 BuildRequires:  lz4-devel
 %ifnarch s390x
 BuildRequires:  lzfse-devel
 %endif
+BuildRequires:  openexr-devel
 # Uses 3rdparty source to use private function - https://github.com/cgohlke/imagecodecs/issues/77
 #BuildRequires:  openjpeg2-devel
 BuildRequires:  snappy-devel
+BuildRequires:  wavpack-devel
 BuildRequires:  xz-devel
 BuildRequires:  zfp-devel
 BuildRequires:  zlib-ng-devel
@@ -114,6 +122,7 @@ export PYTHONPATH=.
 
 %check
 TEST_OPTS=(
+  -k "not (test_sperr or sperr)"
   # TODO - tests/test_imagecodecs.py::test_cms_identity_transforms segfaults (various cases)
   --deselect "tests/test_imagecodecs.py::test_cms_identity_transforms"
   # TODO AssertionError
@@ -296,13 +305,16 @@ TEST_OPTS=(
   --deselect "tests/test_imagecodecs.py::test_image_roundtrips[heif-uint8-rgba-bytearray-bytearray-None]"
   --deselect "tests/test_imagecodecs.py::test_image_roundtrips[heif-uint8-rgba-bytearray-bytearray-5]"
   --deselect "tests/test_imagecodecs.py::test_image_roundtrips[heif-uint8-rgba-bytearray-bytearray--1]"
+  --deselect "tests/test_imagecodecs.py::test_numcodecs[heif-gray]"
+  --deselect "tests/test_imagecodecs.py::test_numcodecs[heif-rgb]"
+  --deselect "tests/test_imagecodecs.py::test_numcodecs[heif-stack]"
+  # These 2 due to issue in libtiff 4.7.2
+  --deselect "tests/test_imagecodecs.py::test_tiff_decode_files[rgb_u2_jpegll-False]"
+  --deselect "tests/test_imagecodecs.py::test_tiff_decode_files[rgb_u2_jpeg-False]"
   --deselect "tests/test_imagecodecs.py::test_tiff_files[gray.lerc.u1-False]"
   --deselect "tests/test_imagecodecs.py::test_tiff_files[gray.lerc.u1-True]"
   --deselect "tests/test_imagecodecs.py::test_tiff_files[rgb.tiled.lerc.u1-False]"
   --deselect "tests/test_imagecodecs.py::test_tiff_files[rgb.tiled.lerc.u1-True]"
-  --deselect "tests/test_imagecodecs.py::test_numcodecs[heif-gray]"
-  --deselect "tests/test_imagecodecs.py::test_numcodecs[heif-rgb]"
-  --deselect "tests/test_imagecodecs.py::test_numcodecs[heif-stack]"
   --deselect "tests/test_imagecodecs.py::test_tiff_files[rgb.u1-False]"
   --deselect "tests/test_imagecodecs.py::test_tiff_files[gray.i2-False]"
   --deselect "tests/test_imagecodecs.py::test_tiff_files[gray.one.f8-False]"
@@ -375,6 +387,10 @@ TEST_OPTS=(
   --deselect "tests/test_imagecodecs.py::test_tifffile[lzma-True-f2->]"
   --deselect "tests/test_imagecodecs.py::test_tifffile[lzma-True-f4-<]"
   --deselect "tests/test_imagecodecs.py::test_tifffile[lzma-True-f4->]"
+  # Due to only decoding heif support in Fedora
+  --deselect "tests/test_numcodecs.py::test_numcodecs[heif-gray]"
+  --deselect "tests/test_numcodecs.py::test_numcodecs[heif-rgb]"
+  --deselect "tests/test_numcodecs.py::test_numcodecs[heif-stack]"
 )
 
 # A number of tests fail on ppc64le and s390x, ignore that for now

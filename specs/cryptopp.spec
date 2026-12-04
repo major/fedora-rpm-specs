@@ -1,7 +1,7 @@
 %global upstream_url https://github.com/cryptopp-modern/cryptopp-modern
 
 Name:           cryptopp
-Version:        2026.11.1
+Version:        2026.12.0
 Release:        1%{?dist}
 Summary:        C++ class library of cryptographic schemes
 License:        BSL-1.0
@@ -108,4 +108,7 @@ Tests for %{name}.
 %{_datadir}/cryptopp
 
 %changelog
+* Wed Dec 02 2026 Nicolas Chauvet <kwizart@gmail.com> - 2026.12.0-1
+- Update to 2026.12.0
+
 %autochangelog

@@ -1,7 +1,7 @@
 %global octpkg statistics
 
 Name:           octave-%{octpkg}
-Version:        1.9.2
+Version:        2.1.4
 Release:        %autorelease
 Summary:        Additional statistics functions for Octave
 License:        GPL-3.0-or-later AND LicenseRef-Fedora-Public-Domain
@@ -71,13 +71,13 @@ chmod a-x %{buildroot}/%{octpkgdir}/*.m
 %{octpkgdir}/Distribution_Wrappers/
 %{octpkgdir}/Experimental_Design/
 %{octpkgdir}/Hypothesis_Testing/
+%{octpkgdir}/Machine_Learning/
 %{octpkgdir}/Markov_Models/
 %{octpkgdir}/Model_Evaluation/
 %{octpkgdir}/Nearest_Neighbors/
 %{octpkgdir}/Plotting/
 %{octpkgdir}/Random_Sampling/
 %{octpkgdir}/Regression/
-%{octpkgdir}/Supervised_Learning/
 %{octpkgdir}/datasets/
 %{octpkgdir}/packinfo/
 %{octpkglibdir}/

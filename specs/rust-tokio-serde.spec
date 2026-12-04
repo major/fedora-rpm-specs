@@ -5,7 +5,7 @@
 %global crate tokio-serde
 
 Name:           rust-tokio-serde
-Version:        0.8.0
+Version:        0.9.0
 Release:        %autorelease
 Summary:        Send and receive Serde encodable types over the network using Tokio
 
@@ -15,11 +15,7 @@ Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * Allow educe versions up to 0.8;
 #   https://github.com/carllerche/tokio-serde/pull/37
-# * Allow rmp-serde 1, which is what Fedora ships (upstream requires 0.15)
 Patch:          tokio-serde-fix-metadata.diff
-# * Fix possible issues with educe and newer rust editions
-# * https://github.com/carllerche/tokio-serde/commit/a699aa4fa306c276644a5fe877128340a5d9b458
-Patch1:         tokio-serde-educe.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 

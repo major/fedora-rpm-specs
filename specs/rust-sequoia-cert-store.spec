@@ -5,7 +5,7 @@
 %global crate sequoia-cert-store
 
 Name:           rust-sequoia-cert-store
-Version:        0.7.6
+Version:        0.7.7
 Release:        %autorelease
 Summary:        Certificate database interface
 

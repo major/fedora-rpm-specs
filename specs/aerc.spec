@@ -7,7 +7,7 @@
 
 # https://git.sr.ht/~rjarry/aerc
 %global goipath         git.sr.ht/~rjarry/aerc
-%global version0        0.22.0
+%global version0        0.22.1
 
 %gometa -L -f
 

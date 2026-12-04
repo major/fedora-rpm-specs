@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           python-sqlglot
-Version:        30.31.0
+Version:        30.36.0
 Release:        1%{?dist}
 Summary:        SQL Parser and Transpiler
 
@@ -75,6 +75,9 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 
 
 %changelog
+* Wed Dec 02 2026 Terje Røsten <terjeros@gmail.com> - 30.36.0-1
+- 30.36.0
+
 * Tue Nov 17 2026 Terje Røsten <terjeros@gmail.com> - 30.31.0-1
 - 30.31.0
 

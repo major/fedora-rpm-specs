@@ -1,7 +1,7 @@
 %global gem_name sequel
 
 Name: rubygem-%{gem_name}
-Version: 5.109.0
+Version: 5.111.0
 Release: 1%{?dist}
 Summary: The Database Toolkit for Ruby
 License: MIT
@@ -71,6 +71,9 @@ popd
 %doc %{gem_docdir}
 
 %changelog
+* Wed Dec 02 2026 Alejandro Pérez <alejandro.perez.torres@gmail.com> - 5.111.0-1
+- Update to Sequel 5.111
+
 * Mon Oct 05 2026 Alejandro Pérez <alejandro.perez.torres@gmail.com> - 5.109.0-1
 - Updaded to sequel 5.109.0
 

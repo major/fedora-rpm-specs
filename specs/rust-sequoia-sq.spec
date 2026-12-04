@@ -4,7 +4,7 @@
 %global crate sequoia-sq
 
 Name:           rust-sequoia-sq
-Version:        1.5.0
+Version:        1.5.1
 Release:        %autorelease
 Summary:        Command-line frontends for Sequoia
 
@@ -17,8 +17,7 @@ Patch:          sequoia-sq-fix-metadata-auto.diff
 # * switch crypto backend from Nettle to OpenSSL
 # * drop automated generation of upstream integration tests
 # * drop features for unsupported crypto backends
-# * forward-port missing dependency updates from the v1.3.x branch:
-#   https://gitlab.com/sequoia-pgp/sequoia-sq/-/merge_requests/744
+# * drop DANE support (hickory-resolver/dnssec-aws-lc-rs not available)
 Patch:          sequoia-sq-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
@@ -31,27 +30,22 @@ Command-line frontends for Sequoia.}
 %package     -n %{crate}
 Summary:        %{summary}
 # (Apache-2.0 OR MIT) AND BSD-3-Clause
-# (MIT OR Apache-2.0) AND Apache-2.0
 # (MIT OR Apache-2.0) AND Unicode-DFS-2016
 # 0BSD OR MIT OR Apache-2.0
 # Apache-2.0
 # Apache-2.0 AND MIT
-# Apache-2.0 OR BSL-1.0
 # Apache-2.0 OR MIT
 # Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
-# BSD-2-Clause OR Apache-2.0 OR MIT
 # BSD-3-Clause
 # BSL-1.0
 # LGPL-2.0-or-later
 # MIT
 # MIT OR Apache-2.0
-# MIT OR Apache-2.0 OR Zlib
 # MIT OR Zlib OR Apache-2.0
 # MPL-2.0
 # Unicode-3.0
 # Unlicense OR MIT
 # Zlib
-# Zlib OR Apache-2.0 OR MIT
 # bzip2-1.0.6
 License:        %{shrink:
     LGPL-2.0-or-later
@@ -121,7 +115,9 @@ install -Dpm 0644 target/assets/shell-completions/_sq \
 
 %if %{with check}
 %check
-%cargo_test
+# * skip assert_cmd unit tests that fail with build-dir layout v2 (Rust 1.100+):
+#   https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/677
+%cargo_test -- -- --skip cli::
 %endif
 
 %changelog

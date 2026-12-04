@@ -1,7 +1,7 @@
 %global apiversion 0.1
 
 Name: libe-book
-Version: 0.1.4
+Version: 0.1.5
 Release: %autorelease
 Summary: A library for import of reflowable e-book formats
 

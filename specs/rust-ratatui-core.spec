@@ -5,18 +5,21 @@
 %global crate ratatui-core
 
 Name:           rust-ratatui-core
-Version:        0.1.0
+Version:        0.1.2
 Release:        %autorelease
 Summary:        Core types and traits for the Ratatui Terminal UI library
 
 License:        MIT
 URL:            https://crates.io/crates/ratatui-core
 Source:         %{crates_source}
-# * https://github.com/ratatui/ratatui/commit/746e9c9
-Source2:        https://github.com/ratatui/ratatui/raw/refs/tags/ratatui-v0.30.0/LICENSE
 # Manually created patch for downstream crate metadata changes
-# * relax unicode-width dependency upper version bound
+# * allow rstest through 0.29: https://github.com/ratatui/ratatui/pull/2975
+# * allow older palette 0.7.5 for now; 0.7.6+ require by_address, which is
+#   affected by https://github.com/mbrubeck/by_address/issues/9
 Patch:          ratatui-core-fix-metadata.diff
+# * build(deps): bump unicode-width from 0.2.2 to 0.2.3 (#2892)
+# * https://github.com/ratatui/ratatui/commit/fd4546e444f00472f4598f5be82c9aae347095ea
+Patch10:        0001-build-deps-bump-unicode-width-from-0.2.2-to-0.2.3-28.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -164,7 +167,6 @@ use the "underline-color" feature of the "%{crate}" crate.
 %prep
 %autosetup -n %{crate}-%{version} -p1
 %cargo_prep
-cp -pav %{SOURCE2} .
 
 %generate_buildrequires
 %cargo_generate_buildrequires -f std

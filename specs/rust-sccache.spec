@@ -7,7 +7,7 @@
 %global crate sccache
 
 Name:           rust-sccache
-Version:        0.17.0
+Version:        0.20.1
 Release:        %autorelease
 Summary:        Sccache is a ccache-like tool
 
@@ -19,13 +19,14 @@ Patch:          sccache-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * Edited default features
 # * Removed dist-server feature and rouille dependency
-# * Allow opendal 0.55
+# * Allow opendal 0.59
 # * Allow which version 8
-# * Unpin serde_json, allowing < 2.0; pinned upstream only for MSRV
-# * Allow tokio-serde version < 1.0
 # * Allow shlex version 2: https://github.com/mozilla/sccache/pull/2836
-# * Allow typed-path 0.13: https://github.com/mozilla/sccache/pull/2924
 Patch:          sccache-fix-metadata.diff
+# * Rename a test case description that is a Rust keyword: test-case 3.3.1,
+#   which Fedora ships, uses the description alone as the function name, so
+#   `static` fails to compile; test-case 3.4 prefixes the name
+Patch10:        sccache-test-case-keyword-name.patch
 
 BuildRequires:  cargo-rpm-macros >= 26
 
@@ -115,6 +116,9 @@ rm -f tests/oauth.rs
 # * Skip tests which use test-crate which isn't part of the source crate.
 # * Skip tests using ar crate
 # * Skip tests trying to use rustup
+# * Skip tests which assert that reqwest fails to build a client without native
+#   CA files: reqwest as built in Fedora does not fail, so the precondition does
+#   not hold
 %{cargo_test -- -- %{shrink:
     --skip test_rust_cargo_build
     --skip test_rust_cargo_build_readonly
@@ -126,6 +130,12 @@ rm -f tests/oauth.rs
     --skip test_cache_hit_rate
     --skip test_generate_hash_key
     --skip test_rlib_dep_reader_call
+    --skip test_rust_cargo_dep_info_from_other_checkout
+    --skip test_rust_cargo_incremental_cached
+    --skip test_rust_cargo_incremental_allowed_deps_cached
+    --skip test_rust_cargo_incremental_refused_by_default
+    --skip http_transport_builds_with_invalid_native_ca_paths
+    --skip blocking_http_client_builds_with_invalid_native_ca_paths
 }}
 %endif
 

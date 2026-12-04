@@ -1,5 +1,5 @@
 Name:           robotraconteur
-Version:        1.3.0
+Version:        1.3.2
 Release:        1%{?dist}
 Summary:        Robot Raconteur is a communication framework for Robotics and Automation
 
@@ -163,6 +163,11 @@ export LD_LIBRARY_PATH=%{_builddir}/%{?buildsubdir}/%{_vpath_builddir}/out/lib:$
 %{_docdir}/python3-robotraconteur-doc/
 
 %changelog
+* Wed Dec 02 2026 John Wason <wason@wasontech.com> - 1.3.2-1
+- Update to upstream version 1.3.2 (security release)
+- Fixes GHSA-g7rc-vx3r-pq9j, GHSA-cvfj-hx99-4hxj, GHSA-c363-wvv4-g7pw,
+  GHSA-cj95-9m5v-p2wg
+
 * Wed Nov 25 2026 John Wason <wason@wasontech.com> - 1.3.0-1
 - Update to upstream version 1.3.0 (security release)
 - Fixes GHSA-425j-4pc4-9rf5, GHSA-mgp3-vjcp-p65v, GHSA-m382-jpv5-65xp,

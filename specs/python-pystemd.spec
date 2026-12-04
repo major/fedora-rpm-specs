@@ -5,7 +5,7 @@
 %global pypi_name pystemd
 
 Name:           python-%{pypi_name}
-Version:        0.15.3
+Version:        0.16.0
 Release:        %autorelease
 Summary:        A thin Cython-based wrapper on top of libsystemd
 
@@ -16,7 +16,6 @@ Source:         %{url}/archive/v%{version}/%{pypi_name}-%{version}.tar.gz
 BuildRequires:  gcc
 BuildRequires:  pkgconfig(libsystemd)
 BuildRequires:  python3-devel
-BuildRequires:  python3dist(pytest)
 BuildRequires:  sed
 
 %global _description %{expand:
@@ -51,9 +50,7 @@ sed -i pyproject.toml \
 %endif
 
 %generate_buildrequires
-# with -x t this pulls in too many optional deps like cstq and pytest-cov
-#pyproject_buildrequires -x t
-%pyproject_buildrequires
+%pyproject_buildrequires -x t
 
 
 %build
@@ -73,14 +70,12 @@ sed -i '/pystemd\/.*\.c$/d' %{pyproject_files}
 %check
 # e2e: no DBUS
 # tests/test_daemon.py: This test fails in mock because systemd isn't running
-# tests/test_version.py: This test requires additional dependencies (cstq)
 # test_pickle.py::test_loaded_unit: no DBUS
 %pytest -v \
   --ignore e2e/test_dbus.py \
   --ignore e2e/test_manager.py \
   --ignore e2e/test_pystemd_run.py \
   --ignore tests/test_daemon.py \
-  --ignore tests/test_version.py \
   --deselect=tests/test_pickle.py::test_loaded_unit \
 %{nil}
 

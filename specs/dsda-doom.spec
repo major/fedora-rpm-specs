@@ -30,7 +30,7 @@ Summary: Speedrun-oriented Doom source port
 # Check the discussion at: https://gitlab.com/fedora/legal/fedora-license-data/-/issues/310
 License: GPL-2.0-or-later AND BSD-3-Clause AND CC-BY-SA-4.0 AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND LicenseRef-Fedora-Public-Domain AND Zlib
 
-Version: 0.30.1
+Version: 0.30.2
 Release: 1%{?dist}
 
 URL: https://github.com/dsda-org/dsda-doom
@@ -126,6 +126,9 @@ cp -a docs patch_notes AUTHORS README.md %{buildroot}%{_pkgdocdir}
 
 
 %changelog
+* Wed Dec 02 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.30.2-1
+- Update to v0.30.2
+
 * Sat Oct 10 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.30.1-1
 - Update to v0.30.1
 

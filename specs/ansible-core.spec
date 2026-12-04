@@ -13,7 +13,7 @@
 %undefine _py3_shebang_s
 
 Name:           ansible-core
-Version:        2.22.0
+Version:        2.22.1
 %global uversion %{version_no_tilde %{quote:%nil}}
 Release:        1%{?dist}
 Summary:        A radically simple IT automation system
@@ -244,6 +244,9 @@ install -Dpm 0644 licenses/* -t %{buildroot}%{_pkglicensedir}
 
 
 %changelog
+* Wed Dec 02 2026 Maxwell G <maxwell@gtmx.me> - 2.22.1-1
+- Update to 2.22.1. Fixes rhbz#2529942.
+
 * Tue Nov 03 2026 Maxwell G <maxwell@gtmx.me> - 2.22.0-1
 - Update to 2.22.0.
 

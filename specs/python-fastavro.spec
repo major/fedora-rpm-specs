@@ -5,7 +5,7 @@
 %bcond doc_pdf 1
 
 Name:           python-fastavro
-Version:        1.13.1
+Version:        1.14.0
 Release:        %autorelease
 Summary:        Fast Avro for Python
 
@@ -138,6 +138,12 @@ install -D --target='%{buildroot}%{_mandir}/man1' \
 # the root cause, but it doesn’t seem to represent a real problem.
 k="${k-}${k+ and }not test_regular_vs_ordered_dict_map_typeerror"
 k="${k-}${k+ and }not test_regular_vs_ordered_dict_record_typeerror"
+
+%ifarch s390x
+# Test test_deflate_no_trailing_bytes, added in 1.14.0, fails on big-endian
+# s390x architecture: https://github.com/fastavro/fastavro/issues/929
+k="${k-}${k+ and }not test_deflate_no_trailing_bytes"
+%endif
 
 %pytest --import-mode=append -k "${k-}"
 

@@ -1,11 +1,24 @@
 %{?mingw_package_header}
 
 Name:           mingw-SDL3
-Version:        3.4.20
-Release:        2%{?dist}
+Version:        3.4.22
+Release:        1%{?dist}
 Summary:        MinGW Windows port of SDL3 cross-platform multimedia library
 
-License:        Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 OR MIT)
+# Original SDL3 code is Zlib.
+# Apache:
+# - src/video/khronos/EGL/
+# - src/video/khronos/vk_video/
+# - src/video/khronos/vulkan/
+# MIT:
+# - src/video/khronos/GLES2/
+# - src/video/khronos/GLES3/
+# Unlicense:
+# - src/video/miniz.h
+# Public Domain:
+# - src/video/stb_image.h
+License:        Zlib AND MIT AND Apache-2.0 AND Unlicense AND LicenseRef-Fedora-Public-Domain
+
 URL:            http://www.libsdl.org/
 Source0:        https://www.libsdl.org/release/SDL3-%{version}.tar.gz
 Source1:        https://www.libsdl.org/release/SDL3-%{version}.tar.gz.sig
@@ -43,6 +56,10 @@ device.
 Summary:        MinGW32 Windows port of SDL cross-platform multimedia library
 # Long ago forked hidraw customized for SDL
 Provides:       bundled(hidraw)
+# Modified version, adding extra arguments to some functions
+Provides:       bundled(miniz) = 1.15
+# Modified version, adding new types and extra arguments to some functions
+Provides:       bundled(stb_image) = 2.30
 
 %description -n mingw32-SDL3
 Simple DirectMedia Layer (SDL) is a cross-platform multimedia library
@@ -64,6 +81,10 @@ device.
 Summary:        MinGW64 Windows port of SDL cross-platform multimedia library
 # Long ago forked hidraw customized for SDL
 Provides:       bundled(hidraw)
+# Modified version, adding extra arguments to some functions
+Provides:       bundled(miniz) = 1.15
+# Modified version, adding new types and extra arguments to some functions
+Provides:       bundled(stb_image) = 2.30
 
 %description -n mingw64-SDL3
 Simple DirectMedia Layer (SDL) is a cross-platform multimedia library
@@ -135,6 +156,10 @@ rm -rf %{buildroot}%{mingw64_datadir}/licenses
 
 
 %changelog
+* Wed Dec 02 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 3.4.22-1
+- Update to v3.4.22
+- Add Provides for bundled miniz and stb_image
+
 * Wed Nov 04 2026 Jakub Jelen <jjelen@redhat.com> - 3.4.20-2
 - Verify upstream source signatures with openpgpverify
 

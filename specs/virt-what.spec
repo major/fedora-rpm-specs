@@ -7,6 +7,7 @@ License:        GPL-2.0-or-later
 URL:            http://people.redhat.com/~rjones/virt-what/
 Source0:        http://people.redhat.com/~rjones/virt-what/files/%{name}-%{version}.tar.gz
 Source1:        http://people.redhat.com/~rjones/virt-what/files/%{name}-%{version}.tar.gz.sig
+VCS:            git:https://github.com/rwmjones/virt-what
 
 # Keyring used to verify tarball signature.
 Source2:       https://download.libguestfs.org/rich@annexia.org-pubkey.txt

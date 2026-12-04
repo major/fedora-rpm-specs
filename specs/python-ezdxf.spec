@@ -68,6 +68,16 @@ Source17:       ezdxf-info.1
 Source18:       ezdxf-strip.1
 Source19:       ezdxf-view.1
 
+# fix: dxf2code, table names can contain single quotes
+# https://github.com/mozman/ezdxf/commit/8cde125a7370afb5988f73b978599172c05f53fd
+#
+# Fixes CVE-2026-137506, RHBZ#2588045:
+#
+# https://github.com/mozman/ezdxf/issues/1489, ezdxf: code injection in
+# dxf2code output via unescaped DXF table entry names (CWE-94)
+# https://www.cve.org/CVERecord?id=CVE-2026-137506
+Patch:          %{forgeurl}/commit/8cde125a7370afb5988f73b978599172c05f53fd.patch
+
 BuildSystem:    pyproject
 BuildOption(generate_buildrequires): --extras draw,dev,draw5,dev5
 BuildOption(install): --assert-license ezdxf

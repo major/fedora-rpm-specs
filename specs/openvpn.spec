@@ -19,7 +19,7 @@
 %bcond_without tests_long
 
 Name:              openvpn
-Version:           2.7.9
+Version:           2.7.10
 Release:           1%{?dist}
 Summary:           A full-featured TLS VPN solution
 URL:               https://community.openvpn.net/
@@ -30,6 +30,7 @@ Source3:           roadwarrior-client.conf
 # Upstream signing key
 Source10:          gpgkey-F554A3687412CFFEBDEFE0A312F5F7B42F2B01E7.gpg
 Patch1:            fedora-crypto-policy-compliance.patch
+Patch2:            unit_tests-Fix-build-with-CMocka-2.0.3.patch
 Patch50:           openvpn-2.4-change-tmpfiles-permissions.patch
 License:           GPL-2.0-only
 BuildRequires:     openpgpverify
@@ -236,6 +237,9 @@ done
 
 
 %changelog
+* Wed Dec 2 2026 Frank Lichtenheld <frank@lichtenheld.com> - 2.7.10-1
+- Update to upstream 2.7.10 release
+
 * Thu Nov 5 2026 Frank Lichtenheld <frank@lichtenheld.com> - 2.7.9-1
 - Update to upstream 2.7.9 release
 

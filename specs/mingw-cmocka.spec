@@ -1,7 +1,7 @@
 %?mingw_package_header
 
 Name:           mingw-cmocka
-Version:        1.1.8
+Version:        2.0.3
 Release:        %autorelease
 Summary:        MinGW Lightweight library to simplify and generalize unit tests for C
 
@@ -9,8 +9,8 @@ Summary:        MinGW Lightweight library to simplify and generalize unit tests 
 License:        Apache-2.0
 URL:            http://www.cmocka.org/
 
-Source0:        https://cmocka.org/files/1.1/cmocka-%{version}.tar.xz
-Source1:        https://cmocka.org/files/1.1/cmocka-%{version}.tar.xz.asc
+Source0:        https://cmocka.org/files/2.0/cmocka-%{version}.tar.xz
+Source1:        https://cmocka.org/files/2.0/cmocka-%{version}.tar.xz.asc
 # Upstream signing key from its website, completed from keyservers/WKD:
 #   curl -fsSL -o key.asc https://cryptomilk.org/0x8DFF53E18F2ABC8D8F3C92237EE0FC4DCC014E3D_asn_cryptomilk_org_gpgkey.asc
 #   sq --home=none network search --output - 8DFF53E18F2ABC8D8F3C92237EE0FC4DCC014E3D | sq keyring filter --experimental --cert 8DFF53E18F2ABC8D8F3C92237EE0FC4DCC014E3D --output update.pgp
@@ -88,8 +88,6 @@ if test ! -e "obj"; then
 fi
 pushd obj
 %mingw_cmake \
-  -DWITH_STATIC_LIB=ON \
-  -DWITH_CMOCKERY_SUPPORT=ON \
   -DUNIT_TESTING=ON \
   %{_builddir}/cmocka-%{version}
 
@@ -121,12 +119,13 @@ test -f %{buildroot}%{mingw32_bindir}/libcmocka.dll && mv %{buildroot}%{mingw32_
 %{mingw64_libdir}/libcmocka.a
 
 %files -n mingw64-cmocka
-%license COPYING
-%doc AUTHORS README.md ChangeLog
+%license LICENSE
+%doc AUTHORS README.md CHANGELOG.md
 %{mingw64_libdir}/libcmocka.dll.a
 %{mingw64_bindir}/cmocka.dll
-%{mingw64_includedir}/*.h
-%{mingw64_includedir}/cmockery*
+%{mingw64_includedir}/cmocka.h
+%{mingw64_includedir}/cmocka_pbc.h
+%{mingw64_includedir}/cmocka_version.h
 %{mingw64_libdir}/pkgconfig/cmocka.pc
 %{mingw64_libdir}/cmake/cmocka*
 
@@ -134,12 +133,13 @@ test -f %{buildroot}%{mingw32_bindir}/libcmocka.dll && mv %{buildroot}%{mingw32_
 %{mingw32_libdir}/libcmocka.a
 
 %files -n mingw32-cmocka
-%license COPYING
-%doc AUTHORS README.md ChangeLog
+%license LICENSE
+%doc AUTHORS README.md CHANGELOG.md
 %{mingw32_libdir}/libcmocka.dll.a
 %{mingw32_bindir}/cmocka.dll
-%{mingw32_includedir}/*.h
-%{mingw32_includedir}/cmockery*
+%{mingw32_includedir}/cmocka.h
+%{mingw32_includedir}/cmocka_pbc.h
+%{mingw32_includedir}/cmocka_version.h
 %{mingw32_libdir}/pkgconfig/cmocka.pc
 %{mingw32_libdir}/cmake/cmocka*
 

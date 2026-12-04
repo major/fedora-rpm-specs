@@ -5,7 +5,7 @@
 %global crate sequoia-net
 
 Name:           rust-sequoia-net
-Version:        0.30.1
+Version:        0.32.0
 Release:        %autorelease
 Summary:        Network services for OpenPGP
 
@@ -15,6 +15,8 @@ Source:         %{crates_source}
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          sequoia-net-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
+# * drop DANE support (hickory-resolver/dnssec-aws-lc-rs not available)
+# * drop unused isahc client support
 # * swap sequoia-openpgp backend for tests to crypto-openssl
 Patch:          sequoia-net-fix-metadata.diff
 
@@ -36,6 +38,7 @@ use the "%{crate}" crate.
 
 %files          devel
 %license %{crate_instdir}/LICENSE.txt
+%doc %{crate_instdir}/NEWS
 %doc %{crate_instdir}/README.md
 %{crate_instdir}/
 
@@ -49,6 +52,18 @@ This package contains library source intended for building other packages which
 use the "default" feature of the "%{crate}" crate.
 
 %files       -n %{name}+default-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+reqwest-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+reqwest-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "reqwest" feature of the "%{crate}" crate.
+
+%files       -n %{name}+reqwest-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep

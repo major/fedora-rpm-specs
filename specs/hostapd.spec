@@ -1,7 +1,7 @@
 %global _hardened_build 1
 
 Name:           hostapd
-Version:        2.12
+Version:        2.12.1
 Release:        1%{?dist}
 Summary:        IEEE 802.11 AP, IEEE 802.1X/WPA/WPA2/EAP/RADIUS Authenticator
 License:        BSD-3-Clause
@@ -194,6 +194,9 @@ fi
 %{_sysconfdir}/logwatch/scripts/services/%{name}
 
 %changelog
+* Wed Dec  2 2026 Davide Caratti <dcaratti@redhat.com> - 2.12.1-1
+- Update to version 2.12.1 (#2588319)
+
 * Thu Aug 13 2026 Davide Caratti <dcaratti@redhat.com> - 2.12-1
 - Update to version 2.12 (#2512509)
 

@@ -1,11 +1,11 @@
 %global srcname azure-storage-blob
 
 Name:           python-%{srcname}
-Version:        12.30.0
+Version:        12.31.1
 Release:        %autorelease
 Summary:        Azure Storage Blobs client library for Python
 License:        MIT
-URL:            https://pypi.org/project/%{srcname}/
+URL:            https://pypi.org/project/azure-storage-blob
 Source:         %{pypi_source azure_storage_blob}
 
 BuildArch:      noarch

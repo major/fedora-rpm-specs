@@ -7,7 +7,7 @@
 %global crate cargo-semver-checks
 
 Name:           rust-cargo-semver-checks
-Version:        0.51.0
+Version:        0.52.0
 Release:        %autorelease
 Summary:        Scan your Rust crate for semver violations
 
@@ -22,14 +22,22 @@ Source10:       https://github.com/obi1kenobi/cargo-semver-checks/archive/v%{ver
 #   https://bugzilla.redhat.com/show_bug.cgi?id=2454122
 # * Allow older v0.5 of dev-dependency bugreport for now;
 #   https://bugzilla.redhat.com/show_bug.cgi?id=2450149
-# * Allow clap-cargo 0.19:
-#   https://github.com/obi1kenobi/cargo-semver-checks/pull/1750
+# * Use older v0.85 of dependency gix for now;
+#   https://bugzilla.redhat.com/show_bug.cgi?id=2450149. This requires an
+#   accompanying source-code patch.
+# * Allow older v0.27 of dependency tame-index for now;
+#   https://bugzilla.redhat.com/show_bug.cgi?id=2585601
 Patch:          cargo-semver-checks-fix-metadata.diff
 
 # The build runs out of memory on i686. This could probably be worked around by
 # reducing the debuginfo level on that architecture, but:
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
+
+# * Downstream-only: work with gix 0.85; upstream wants 0.90
+# * Partial revert of
+#   https://github.com/obi1kenobi/cargo-semver-checks/commit/6a87524f0abe8fffd58218f208ef5b4e51fccdb7
+Patch10:        cargo-semver-checks-0.52.0-gix-0.85.patch
 
 BuildRequires:  cargo-rpm-macros >= 26
 
@@ -104,7 +112,7 @@ License:        %{shrink:
 # their dependencies, then remove them in %%build to prove that the binary RPMs
 # are derived solely from the published crate sources, and finally restore them
 # in %%check where they are needed for testing.
-tar -xzvf '%{SOURCE10}' --strip-components=1 \
+tar --extract --gzip --verbose --file='%{SOURCE10}' --strip-components=1 \
     cargo-semver-checks-%{version}/test_crates
 %cargo_prep
 
@@ -135,7 +143,7 @@ rm --recursive test_crates/
 # required to run tests, but not included in the released crate. By doing so
 # here in %%check rather than in %%prep, we prove that the binary RPMs are
 # derived solely from the published crate sources.
-tar -xzvf '%{SOURCE10}' --strip-components=1 \
+tar --extract --gzip --verbose --file='%{SOURCE10}' --strip-components=1 \
     cargo-semver-checks-%{version}/test_crates \
     cargo-semver-checks-%{version}/test_outputs \
     cargo-semver-checks-%{version}/scripts/regenerate_test_rustdocs.sh
@@ -143,27 +151,13 @@ tar -xzvf '%{SOURCE10}' --strip-components=1 \
 NUM_JOBS='%{_smp_build_ncpus}' bash -x scripts/regenerate_test_rustdocs.sh
 # * A few snapshot tests that rely on precise error messages are too brittle, or
 #   are sensitive to being run outside the workspace.
-s="${s-} --skip snapshot_tests::workspace_baseline_compile_error"
-s="${s-} --skip snapshot_tests::workspace_baseline_conditional_compile_error"
-s="${s-} --skip query::tests_lints::enum_no_repr_variant_discriminant_changed"
-s="${s-} --skip snapshot_tests::no_new_snapshots stdout"
-%if %{defined el10}
 # * A few more snapshot tests fail with Rust 1.97 in EPEL10.
-s="${s-} --skip query::tests_lints::exported_function_requires_more_target_features"
-s="${s-} --skip query::tests_lints::exported_function_target_feature_added"
-s="${s-} --skip query::tests_lints::pub_api_sealed_trait_method_target_feature_removed"
-s="${s-} --skip query::tests_lints::safe_function_requires_more_target_features"
-s="${s-} --skip query::tests_lints::safe_inherent_method_requires_more_target_features"
-s="${s-} --skip query::tests_lints::trait_method_target_feature_removed"
-s="${s-} --skip query::tests_lints::unsafe_function_requires_more_target_features"
-s="${s-} --skip query::tests_lints::unsafe_function_target_feature_added"
-s="${s-} --skip query::tests_lints::unsafe_inherent_method_requires_more_target_features"
-s="${s-} --skip query::tests_lints::unsafe_inherent_method_target_feature_added"
-s="${s-} --skip query::tests_lints::unsafe_trait_method_requires_more_target_features"
-s="${s-} --skip query::tests_lints::unsafe_trait_method_target_feature_added"
-s="${s-} --skip snapshot_tests::no_new_snapshots"
-%endif
-%{cargo_test -- -- --exact ${s-}}
+%{cargo_test -- -- --exact %{shrink:
+    --skip snapshot_tests::workspace_baseline_compile_error
+    --skip snapshot_tests::workspace_baseline_conditional_compile_error
+    --skip query::tests_lints::enum_no_repr_variant_discriminant_changed
+    --skip snapshot_tests::no_new_snapshots stdout
+}}
 %endif
 
 %changelog

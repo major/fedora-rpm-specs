@@ -1,7 +1,7 @@
 %global npm_name vite
 
 Name:           nodejs-%{npm_name}
-Version:        8.3.5
+Version:        8.4.1
 Release:        %autorelease
 Summary:        Next Generation NodeJS Frontend Tooling
 

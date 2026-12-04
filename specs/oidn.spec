@@ -1,6 +1,6 @@
 # Use clang by default.
 %bcond          gcc 0
-%bcond          hip %{undefined flatpak}
+%bcond          hip 0 #%%{undefined flatpak}
 #%%global       prerelease beta
 Name:           oidn
 Version:        2.5.1

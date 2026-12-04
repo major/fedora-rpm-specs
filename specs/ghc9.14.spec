@@ -36,8 +36,8 @@
 %endif
 
 %global ghc_major 9.14
-%global ghc_patchlevel 1
-%global ghc_snapshot 20261110
+%global ghc_patchlevel 2
+# %%global ghc_snapshot 20261110
 %global ghc_name ghc%{ghc_major}
 
 %global Cabal_ver 3.16.1.0
@@ -49,7 +49,7 @@
 %global ghc_version_for_lib %{ghc_major}0%{ghc_patchlevel}.0
 %global ghc_platform_ver 0.1.0.0
 %global ghc_toolchain_ver 0.1.0.0
-%global haddock_api_ver 2.33.0
+%global haddock_api_ver 2.33.1
 %global hpc_ver 0.7.0.2
 %global rts_ver 1.0.3
 %global xhtml_ver 3000.2.2.1
@@ -91,7 +91,7 @@ Name: %{ghc_name}
 Version: %{ghc_major}.%{ghc_patchlevel}%{?ghc_snapshot:.%{ghc_snapshot}}
 # Since library subpackages are versioned:
 # - release can only be reset if *all* subpackage versions get bumped simultaneously
-Release: 6.3%{?dist}
+Release: 7%{?dist}
 Summary: Glasgow Haskell Compiler
 
 License: BSD-3-Clause AND HaskellReport
@@ -106,7 +106,6 @@ Source7: runghc.man
 
 # absolute haddock path (was for html/libraries -> libraries)
 Patch1: ghc-gen_contents_index-haddock-path.patch
-# FIXME not actually used
 Patch2: ghc-Cabal-install-PATH-warning.patch
 Patch3: ghc-gen_contents_index-nodocs.patch
 
@@ -119,11 +118,7 @@ Patch20: ghc-rts.cabal-ppc64le.patch
 Patch21: ghc-platform-ppc64le.patch
 
 # Debian patches:
-# bad according to upstream: https://gitlab.haskell.org/ghc/ghc/-/issues/10424
-# see https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9604 above
-#Patch24: buildpath-abi-stability.patch
 Patch26: no-missing-haddock-file-warning.patch
-# FIXME not actually used
 Patch27: haddock-remove-googleapis-fonts.patch
 
 # https://gitlab.haskell.org/ghc/ghc/-/wikis/platforms
@@ -309,6 +304,7 @@ Conflicts: ghc9.6-compiler-default
 Conflicts: ghc9.8-compiler-default
 Conflicts: ghc9.10-compiler-default
 Conflicts: ghc9.12-compiler-default
+Conflicts: ghc10.0-compiler-default
 
 %description compiler-default
 The package contains symlinks to make %{name} the default GHC compiler.
@@ -457,7 +453,7 @@ Installing this package causes %{name}-*-prof packages corresponding to
 )
 
 %patch -P1 -p1 -b .orig
-#%%patch -P2 -p1 -b .orig
+%patch -P2 -p1 -b .orig
 %patch -P3 -p1 -b .orig
 
 rm libffi-tarballs/libffi-*.tar.gz
@@ -476,9 +472,8 @@ rm libffi-tarballs/libffi-*.tar.gz
 %patch -P21 -p1 -b .orig
 
 #debian
-#%%patch -P24 -p1 -b .orig
-#%%patch -P26 -p1 -b .orig
-#%%patch -P27 -p1 -b .orig
+%patch -P26 -p1 -b .orig
+%patch -P27 -p1 -b .orig
 
 
 %build
@@ -916,15 +911,9 @@ make test
 
 
 %changelog
-* Fri Nov 27 2026 Jens Petersen <petersen@redhat.com> - 9.14.1.20261110-6.3
-- https://downloads.haskell.org/ghc/9.14.2-rc3/docs/users_guide/9.14.2-notes.html
-
-* Thu Sep 17 2026 Jens Petersen <petersen@redhat.com> - 9.14.1.20260916-6.2
-- Update to 9.14.2 RC2
+* Wed Dec 02 2026 Jens Petersen <petersen@redhat.com> - 9.14.2-7
+- https://downloads.haskell.org/ghc/9.14.2/docs/users_guide/9.14.2-notes.html
 - drop --hash-unit-ids
-
-* Fri Jul 31 2026 Jens Petersen <petersen@redhat.com> - 9.14.1.20260728-6.1
-- https://downloads.haskell.org/ghc/9.14.1.20260728/docs/users_guide/9.14.2-notes.html
 
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 9.14.1-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild

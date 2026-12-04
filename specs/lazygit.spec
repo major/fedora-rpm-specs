@@ -4,7 +4,7 @@
 %global builddate       %(date -u '+%Y-%m-%dT%H:%M:%SZ')
 # https://github.com/jesseduffield/lazygit
 %global goipath         github.com/jesseduffield/lazygit
-Version:                0.66.3
+Version:                0.67.0
 
 %gometa -L -f
 

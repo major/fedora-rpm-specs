@@ -18,7 +18,7 @@
 # We have to bundle the linbox package.  It has global constructors that cause
 # the same problem as libfplll.
 
-%global emacscommit ae882ab04da19f62c62462ef9604251a0b30a9f5
+%global emacscommit aeac7105993337648eae572d2f8fbec3d4aeeaca
 %global emacsurl    https://github.com/Macaulay2/M2-emacs
 %global emacsshort  %{sub %{emacscommit} 1 7}
 %global m2url       https://github.com/Macaulay2/M2
@@ -47,7 +47,7 @@
 
 Summary:        System for algebraic geometry and commutative algebra
 Name:           Macaulay2
-Version:        1.26.06
+Version:        1.26.11
 Release:        %autorelease
 
 # GPL-2.0-only OR GPL-3.0-only:
@@ -113,6 +113,7 @@ Release:        %autorelease
 #   - Macaulay2/e/mpreal.h
 #   - Macaulay2/packages/BettiCharacters.m2
 #   - Macaulay2/packages/CodingTheory.m2
+#   - Macaulay2/packages/CotangentCohomology.m2
 #   - Macaulay2/packages/FGLM.m2
 #   - Macaulay2/packages/HighestWeights*
 #   - Macaulay2/packages/Jets.m2
@@ -198,7 +199,7 @@ Source101:      https://www.mpfr.org/mpfr-%{mpfrver}/mpfr-%{mpfrver}.tar.gz
 Provides:       bundled(mpfr) = %{mpfrver}
 
 # FLINT is bundled because it must be linked with the specially-built MPFR
-%global flintver 3.5.0
+%global flintver 3.6.0
 Source102:      https://github.com/flintlib/flint/archive/v%{flintver}/flint-%{flintver}.tar.gz
 Provides:       bundled(flint) = %{flintver}
 
@@ -216,11 +217,11 @@ Provides:       bundled(linbox) = %{linboxver}
 # No patches
 
 ## FAKE library tarballs that convince Macaulay2 to use the system versions
-Source300:      frobby_v0.9.9.tar.gz
+Source300:      frobby_v0.10.0.tar.gz
 Source301:      cddlib-094n.tar.gz
 # lapack
 Source302:      v3.12.1.tar.gz
-Source303:      4ti2-1.6.15.tar.gz
+Source303:      4ti2-1.6.16.tar.gz
 Source304:      fplll-5.5.0.tar.gz
 Source305:      gfan0.8beta.tar.gz
 Source306:      givaro-4.2.2.tar.gz
@@ -231,17 +232,15 @@ Source310:      glpk-5.0.tar.gz
 Source311:      Csdp-6.2.0.tgz
 Source312:      mpsolve-3.2.3.tar.gz
 # msolve
-%global msolvever 0.9.5
+%global msolvever 0.11.0
 Source313:      v%{msolvever}.tar.gz
 
 # let Fedora optflags override the defaults
 Patch:          %{name}-1.25-optflags.patch
 # give the build a little more time and space than upstream permits
-Patch:          %{name}-1.16-ulimit.patch
+Patch:          %{name}-1.26-ulimit.patch
 # drop checking of html links from default make target
 Patch:          %{name}-1.25-default_make_targets.patch
-# do not override the debug level
-Patch:          %{name}-1.17-configure.patch
 # Fix LTO warnings about mismatched declarations and definitions
 Patch:          %{name}-1.18-lto.patch
 
@@ -317,6 +316,7 @@ BuildRequires:  pkgconfig(qd)
 BuildRequires:  pkgconfig(readline)
 BuildRequires:  pkgconfig(tbb)
 BuildRequires:  pkgconfig(tinyxml2)
+BuildRequires:  palp
 BuildRequires:  polymake
 BuildRequires:  python3-devel
 BuildRequires:  pythoncapi-compat-devel
@@ -338,6 +338,7 @@ Requires:       hicolor-icon-theme
 Requires:       lrslib-utils
 Requires:       nauty
 Requires:       normaliz
+Requires:       palp
 Requires:       TOPCOM
 
 # M2-help
@@ -345,7 +346,6 @@ Requires:       xdg-utils
 
 Recommends:     mathicgb
 Recommends:     msolve
-Recommends:     palp
 Recommends:     %{py3_dist matplotlib}
 Recommends:     scip
 
@@ -465,8 +465,8 @@ sed -e 's/BUILD_cddlib=yes/BUILD_cddlib=no/' \
 # Do not try to download tarballs
 sed -i '/^fetch: download-enabled/d' libraries/Makefile.library.in
 
-# Do not try to fetch sources with git
-sed -i 's/^\(fetch:\) .submodule-updated/\1/' libraries/Makefile.library.in
+# Do not try to checkout submodules with git
+sed -i '/SUBMODULE/s/true/false/' libraries/{flint,givaro}/Makefile.in
 
 # All examples should produce expected results on x86_64.  Other platforms
 # sometimes encounter problems; e.g., due to differences in rounding error of
@@ -521,12 +521,8 @@ for fil in $(grep -Erl -e '-lfplll|-lgivaro' .); do
   rm -f $fil.orig
 done
 
-# Do not try to checkout submodules with git
-mkdir -p BUILD/%{_target_platform}/libraries/{flint,givaro}
-touch BUILD/%{_target_platform}/libraries/{flint,givaro}/.submodule-updated
-
 # Build
-make -C BUILD/%{_target_platform} VERBOSE=true Verbose=true IgnoreExampleErrors=true
+%make_build -C BUILD/%{_target_platform} VERBOSE=true Verbose=true IgnoreExampleErrors=true
 
 # log errors
 find BUILD/%{_target_platform}/ -name *.errors -execdir echo {} \; -execdir cat {} \;

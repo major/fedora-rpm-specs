@@ -1,6 +1,6 @@
 %global realname ct_helper
-%global git_commit f5b31c3ab5516be169b1873441a12ce7dbc93186
-%global git_date 20250208
+%global git_commit ffe567e65b7b3fc7e25a1be0d109170ed06167fa
+%global git_date 20261009
 
 Name:		erlang-%{realname}
 Version:	0
@@ -10,23 +10,11 @@ Summary:	Helper modules for common_test suites
 License:	ISC
 URL:		https://github.com/ninenines/%{realname}
 VCS:		git:%{url}.git
-Source0:	%{url}/archive/%{git_commit}/%{realname}-%{git_commit}.tar.gz
-BuildRequires:  erlang-rebar3
+Source:		%{url}/archive/%{git_commit}/%{realname}-%{git_commit}.tar.gz
+BuildSystem:	rebar3
 
 %description
 %{summary}.
-
-%prep
-%autosetup -p1 -n %{realname}-%{git_commit}
-
-%build
-%{erlang3_compile}
-
-%install
-%{erlang3_install}
-
-%check
-%{erlang3_test}
 
 %files
 %license LICENSE

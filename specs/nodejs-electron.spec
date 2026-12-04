@@ -67,11 +67,11 @@
 %endif
 
 # set nodejs_version
-%global nodejs_version v24.22.2
+%global nodejs_version v24.23.0
 
 ## ELECTRON
 # Electron version
-%global electron_version 44.11.3
+%global electron_version 44.12.0
 # https://github.com/nodejs/node/blob/main/doc/abi_version_registry.json
 %define abi_version 149
 %global electron_path %{_libdir}/electron

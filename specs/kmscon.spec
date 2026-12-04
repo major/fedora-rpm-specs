@@ -1,5 +1,5 @@
 Name:           kmscon
-Version:        10.1.2
+Version:        10.1.3
 Release:        %autorelease
 Summary:        Linux KMS/DRM based virtual Console Emulator
 # MIT for the source code, and OFL-1.1 for the unifont font.

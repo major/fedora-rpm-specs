@@ -1,12 +1,11 @@
 Name:           jello
-Version:        1.6.1
+Version:        2.0.0
 Release:        %autorelease
 Summary:        Query JSON at the command line with Python syntax
 
 # SPDX
 License:        MIT
 URL:            https://github.com/kellyjonbrazil/jello
-# GitHub archive contains tests; PyPI sdist does not.
 Source:         %{url}/archive/v%{version}/jello-%{version}.tar.gz
 
 BuildArch:      noarch

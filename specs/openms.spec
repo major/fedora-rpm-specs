@@ -33,7 +33,7 @@ Epoch:     2
 %if 0%{?use_intermediate}
 Release:  %autorelease -p -s %{date}git%{shortcommit}
 %else
-Release:  %autorelease -b 1
+Release:  %autorelease -b 100
 %endif
 
 # BSD-3-Clause is the main license
@@ -98,7 +98,7 @@ Requires: percolator%{?_isa}
 Requires: %{name}-data%{?_isa} = 2:%{version}-%{release}
 Requires: R-core%{?_isa}
 
-Obsoletes: python3-openms < 2:3.6.0-1
+Obsoletes: python3-openms < 2:3.6.0-100
 
 # Remove -O0 flag for tests compiling
 Patch0: %{name}-remove_testflag.patch

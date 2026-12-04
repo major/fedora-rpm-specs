@@ -1,7 +1,7 @@
 %bcond tests 1
 
 Name:           python-wcwidth
-Version:        0.9.2
+Version:        0.9.5
 Release:        %autorelease
 Summary:        Measures number of Terminal column cells of wide-character codes
 
@@ -46,12 +46,12 @@ sed -i -e 's|--cov[^[:space:]]*||g' tox.ini
 
 %check
 %pyproject_check_import
-%if %{with tests}
 export PYTHONSAFEPATH=1
-%pytest -v --import-mode=importlib tests
-%endif
 # Check to make sure C extension loads
 %{py3_test_envvars} %{python3} -c "import wcwidth; assert wcwidth.HAS_C_EXTENSION"
+%if %{with tests}
+%pytest -v --import-mode=importlib tests
+%endif
 
 %files -n python3-wcwidth -f %{pyproject_files}
 %doc docs/*.rst

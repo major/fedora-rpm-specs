@@ -1,5 +1,5 @@
 Name:           python-jwcrypto
-Version:        1.6.2
+Version:        1.6.3
 Release:        %autorelease
 Summary:        Implements JWK, JWS, JWE specifications using python-cryptography
 

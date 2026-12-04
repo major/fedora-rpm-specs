@@ -5,7 +5,7 @@
 %bcond tests_jose %{undefined rhel}
 
 Name:           python-authlib
-Version:        1.9.10
+Version:        1.9.11
 Release:        %autorelease
 Summary:        Build OAuth and OpenID Connect servers in Python
 

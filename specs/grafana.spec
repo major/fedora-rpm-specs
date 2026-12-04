@@ -8,7 +8,7 @@
 
 Name:             grafana
 Version:          12.4.16
-Release:          1%{?dist}
+Release:          2%{?dist}
 Summary:          Metrics dashboard and graph editor
 License:          AGPL-3.0-only
 URL:              https://grafana.org
@@ -19,7 +19,7 @@ Source0:          https://github.com/grafana/grafana/archive/v%{version}/%{name}
 # Source1 contains the bundled Go and Node.js dependencies
 # Note: In case there were no changes to this tarball, the NVR of this tarball
 # lags behind the NVR of this package.
-Source1:          grafana-vendor-%{version}-1.tar.xz
+Source1:          grafana-vendor-%{version}-2.tar.xz
 
 # Source3 contains the systemd-sysusers configuration
 Source3:          grafana.sysusers
@@ -676,7 +676,7 @@ Provides:         bundled(npm(i18next-cli)) = 1.24.22
 Provides:         bundled(npm(i18next-pseudo)) = 2.2.1
 Provides:         bundled(npm(identity-obj-proxy)) = 3.0.0
 Provides:         bundled(npm(immer)) = 10.2.0
-Provides:         bundled(npm(immutable)) = 3.8.4
+Provides:         bundled(npm(immutable)) = 4.3.9
 Provides:         bundled(npm(imports-loader)) = 5.0.0
 Provides:         bundled(npm(infinite-viewer)) = 0.29.1
 Provides:         bundled(npm(ini)) = 1.3.8
@@ -1163,6 +1163,10 @@ done
 %endif
 
 %changelog
+* Wed Dec 02 2026 Jan Kurik <jkurik@redhat.com> - 12.4.16-2
+- Bump bundled immutable npm dependency to 5.1.9 and replace the
+  remaining 3.x copies (CVE-2026-29063, CVE-2026-59879, CVE-2026-59880)
+
 * Tue Dec 01 2026 Jan Kurik <jkurik@redhat.com> - 12.4.16-1
 - Rebase to grafana v12.4.16
 - Bump bundled npm dependencies affected by known CVEs:

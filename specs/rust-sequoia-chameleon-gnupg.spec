@@ -5,15 +5,11 @@
 %ifarch %{ix86}
 %global rustflags_debuginfo 1
 %endif
-# workaround for ppc64 vectorization bug in LLVM 23 (RHBZ#2553620)
-%ifarch ppc64le
-%global build_rustflags %{build_rustflags} -Cno-vectorize-loops
-%endif
 
 %global crate sequoia-chameleon-gnupg
 
 Name:           rust-sequoia-chameleon-gnupg
-Version:        0.13.1
+Version:        0.13.2
 Release:        %autorelease
 Summary:        Sequoia's reimplementation of the GnuPG interface
 
@@ -26,24 +22,12 @@ Source:         %{crates_source}
 Source1:        gpgconf-sq.sh
 Source2:        activate.sh
 # Manually created patch for downstream crate metadata changes
-# * relax bzip2 dev-dependency to allow building with v0.4, v0.5, and v0.6; see
-#   https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg/-/merge_requests/222
 # * drop gpg-recorder executable
 # * drop features for unavailable crypto backends
 # * build with OpenSSL crypto backend
-# * update pty-process dependency from v0.4 to v0.5:
-#   https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg/-/commit/c56743ac36efb9e12f29e31fd36aeba12ff111f7;
-#   a source-code patch in the tests is also required
-# * bump sequoia-wot dependency from 0.14 to 0.15
-# * Update clap_mangen to version 0.3; still allow version 0.2, as upstream:
-#   https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg/-/commit/e504b30e2e09d34d87526838e4e429d1095a119a
+# * drop DANE support (hickory-resolver/dnssec-aws-lc-rs not available)
+# * relax ntest dev-dependency to allow both v0.9 and v0.10
 Patch:          sequoia-chameleon-gnupg-fix-metadata.diff
-# * fix running integration tests in release mode with prebuilt executable
-Patch2:         0001-fix-integration-tests-for-release-mode-and-use-prebu.patch
-# * update pty-process dependency from v0.4 to v0.5
-# * https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg/-/commit/c56743ac36efb9e12f29e31fd36aeba12ff111f7
-# * This is the necessary source-code patch in the tests.
-Patch3:         0001-Upgrade-pty-process.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 %if %{with check}
@@ -62,48 +46,40 @@ Sequoia's reimplementation of the GnuPG interface.}
 Summary:        %{summary}
 # (Apache-2.0 OR MIT) AND BSD-3-Clause
 # (MIT OR Apache-2.0) AND Unicode-DFS-2016
-# 0BSD OR Apache-2.0
 # 0BSD OR MIT OR Apache-2.0
 # Apache-2.0
 # Apache-2.0 AND MIT
-# Apache-2.0 OR BSL-1.0
 # Apache-2.0 OR MIT
 # Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
-# BSD-2-Clause OR Apache-2.0 OR MIT
 # BSD-3-Clause
 # BSL-1.0
 # GPL-3.0-or-later
 # LGPL-2.0-or-later
 # MIT
 # MIT OR Apache-2.0
-# MIT OR Apache-2.0 OR Zlib
 # MIT OR Zlib OR Apache-2.0
 # MPL-2.0
 # Unicode-3.0
 # Unlicense OR MIT
 # Zlib
-# Zlib OR Apache-2.0 OR MIT
 # bzip2-1.0.6
 License:        %{shrink:
-    GPL-3.0-or-later AND
-    Apache-2.0 AND
-    BSD-3-Clause AND
-    BSL-1.0 AND
-    LGPL-2.0-or-later AND
-    MIT AND
-    MPL-2.0 AND
-    Unicode-3.0 AND
-    Unicode-DFS-2016 AND
-    Zlib AND
-    bzip2-1.0.6 AND
-    (0BSD OR Apache-2.0) AND
-    (0BSD OR MIT OR Apache-2.0) AND
-    (Apache-2.0 OR BSL-1.0) AND
-    (Apache-2.0 OR MIT) AND
-    (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND
-    (BSD-2-Clause OR Apache-2.0 OR MIT) AND
-    (MIT OR Apache-2.0 OR Zlib) AND
-    (Unlicense OR MIT)
+    GPL-3.0-or-later AND LGPL-2.1-or-later
+    AND Apache-2.0
+    AND BSD-3-Clause
+    AND BSL-1.0
+    AND LGPL-2.0-or-later
+    AND MIT
+    AND MPL-2.0
+    AND Unicode-3.0
+    AND Unicode-DFS-2016
+    AND Zlib
+    AND bzip2-1.0.6
+    AND (0BSD OR MIT OR Apache-2.0)
+    AND (Apache-2.0 OR MIT)
+    AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT)
+    AND (MIT OR Zlib OR Apache-2.0)
+    AND (Unlicense OR MIT)
 }
 # LICENSE.dependencies contains a full license breakdown
 
@@ -137,6 +113,7 @@ Requires:       /usr/bin/gpgconf
 %cargo_generate_buildrequires
 
 %build
+export ASSET_OUT_DIR=target/assets
 %cargo_build
 %{cargo_license_summary}
 %{cargo_license} > LICENSE.dependencies
@@ -154,43 +131,39 @@ ln -s /usr/bin/gpgv-sq %{buildroot}/%{_datadir}/%{crate}/shims/gpgv2
 
 # install manual pages
 mkdir -p %{buildroot}/%{_mandir}/man1
-cp -pav target/release/build/%{crate}-*/out/man-pages/*.1 \
+cp -pav target/assets/man-pages/*.1 \
     %{buildroot}/%{_mandir}/man1/
 
 # install shell completions
 install -Dpm 0644 \
-    target/release/build/%{crate}-*/out/shell-completions/gpg-sq.bash \
+    target/assets/shell-completions/gpg-sq.bash \
     %{buildroot}/%{bash_completions_dir}/gpg-sq.bash
 install -Dpm 0644 \
-    target/release/build/%{crate}-*/out/shell-completions/gpgv-sq.bash \
+    target/assets/shell-completions/gpgv-sq.bash \
     %{buildroot}/%{bash_completions_dir}/gpgv-sq.bash
 install -Dpm 0644 \
-    target/release/build/%{crate}-*/out/shell-completions/gpg-sq.fish \
+    target/assets/shell-completions/gpg-sq.fish \
     %{buildroot}/%{fish_completions_dir}/gpg-sq.fish
 install -Dpm 0644 \
-    target/release/build/%{crate}-*/out/shell-completions/gpgv-sq.fish \
+    target/assets/shell-completions/gpgv-sq.fish \
     %{buildroot}/%{fish_completions_dir}/gpgv-sq.fish
 install -Dpm 0644 \
-    target/release/build/%{crate}-*/out/shell-completions/_gpg-sq \
+    target/assets/shell-completions/_gpg-sq \
     %{buildroot}/%{zsh_completions_dir}/_gpg-sq
 install -Dpm 0644 \
-    target/release/build/%{crate}-*/out/shell-completions/_gpgv-sq \
+    target/assets/shell-completions/_gpgv-sq \
     %{buildroot}/%{zsh_completions_dir}/_gpgv-sq
 
 %if %{with check}
 %check
 # limit parallelism to avoid hitting resource limits (open files)
 export RUST_TEST_THREADS=8
-# * skip tests that fail due to keys that expired on 2025-12-16:
-#   https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg/-/issues/156
+# * skip tests that fail due to different handling of DSA in the ossl crate:
+#   https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg/-/work_items/164
 %{cargo_test -- -- %{shrink:
-    --skip gpg::decrypt::general_purpose_
-    --skip gpg::decrypt::restricted_agent
     --skip gpg::generate_key::dsa_rsa2k_by_id
     --skip gpg::quick::add_key_dsa
     --skip gpg::quick::generate_key_dsa
-    --skip gpg::sign::general_purpose_
-    --skip gpg::sign::restricted_agent
 }}
 %endif
 

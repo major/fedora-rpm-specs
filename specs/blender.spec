@@ -102,14 +102,9 @@ Source1:        %{name}-macros-source
 # Adapt Cycles logging to the system HIPRT API
 Patch1:         %{name}-hiprt-log-level-upstream.patch
 
-%if 0%{?fedora} < 45
-# Keep the bundled configuration compatible with OpenColorIO 2.4.x.
-Patch2:         %{name}-ocio24-config.patch
-%endif
-
 # Fix build failure with oneTBB, which requires const comparator arguments
 # (upstream commit af82c3ca2d0f, landed after the 5.3.0 release).
-Patch3:         %{name}-onetbb-const-comparator-upstream.patch
+Patch2:         %{name}-onetbb-const-comparator-upstream.patch
 
 # versions.cmake pins the libraries used for Blender's official precompiled
 # dependency bundle. Those pins are tested versions, not general minimums for
@@ -414,7 +409,7 @@ Recommends:     (oidn-libs-hip%{?_isa} if rocm-hip%{?_isa})
 %endif
 %if %{with hip} && %{with hiprt}
 # Cycles' Linux HIPRT availability check loads libamdhip64.so.
-Requires:       rocm-hip-devel%{?_isa}
+Recommends:     rocm-hip-devel%{?_isa}
 %endif
 Requires:       rsms-inter-fonts
 Requires:       shared-mime-info
@@ -467,9 +462,7 @@ export HIP_PATH HIP_CLANG_PATH
     -DWITH_CYCLES=%{cyclesflag} \
     -DWITH_EMBREE=%{with embree} \
     -DWITH_CYCLES_EMBREE=%{with embree} \
-    -DWITH_CYCLES_DEVICE_CUDA=OFF \
     -DWITH_CYCLES_DEVICE_OPTIX=OFF \
-    -DWITH_CYCLES_CUDA_BINARIES=OFF \
     -DWITH_CYCLES_DEVICE_HIP=%{with hip} \
     -DWITH_CYCLES_DEVICE_HIPRT=%{with hiprt} \
     -DWITH_CYCLES_HIP_BINARIES=%{with hip} \

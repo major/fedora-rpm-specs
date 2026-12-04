@@ -1,6 +1,6 @@
 Name:          kwin-zones
 Version:       1.0.13
-Release:       4%{?dist}
+Release:       5%{?dist}
 Summary:       Wayland ext-zones for KWin
 
 License:       BSD-3-Clause AND GPL-2.0-or-later AND CC0-1.0 AND MIT
@@ -49,6 +49,9 @@ BuildRequires: pkgconfig(wayland-client)
 %{_kf6_qmldir}/org/kde/zones/
 
 %changelog
+* Wed Dec 02 2026 Steve Cossette <farchord@gmail.com> - 1.0.13-5
+- Rebuild for kwin update
+
 * Fri Nov 13 2026 Steve Cossette <farchord@gmail.com> - 1.0.13-4
 - Bump for kwin update
 

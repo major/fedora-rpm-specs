@@ -3,7 +3,7 @@
 
 # https://github.com/xvzc/SpoofDPI
 %global goipath         github.com/xvzc/SpoofDPI
-Version:                1.5.3
+Version:                1.6.0
 
 %gometa -L -f
 

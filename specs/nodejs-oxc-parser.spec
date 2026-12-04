@@ -9,7 +9,7 @@
 %undefine _package_note_flags
 
 Name:           nodejs-oxc-parser
-Version:        0.158.0
+Version:        0.161.0
 Release:        %autorelease
 Summary:        Fast JavaScript/TypeScript parser implemented in Rust
 

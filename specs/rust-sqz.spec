@@ -5,18 +5,17 @@
 %global crate sqz
 
 Name:           rust-sqz
-Version:        0.1.0
+Version:        0.2.0
 Release:        %autorelease
 Summary:        High-Level library for Sequoia PGP
 
 License:        LGPL-2.0-or-later
 URL:            https://crates.io/crates/sqz
 Source:         %{crates_source}
-# * https://gitlab.com/sequoia-pgp/sequoia-sq/-/merge_requests/743
-Source2:        https://gitlab.com/sequoia-pgp/sequoia-sq/-/raw/sqz/v0.1.0/LICENSE.txt
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          sqz-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
+# * drop DANE support (hickory-resolver/dnssec-aws-lc-rs not available)
 # * swap sequoia-openpgp backend for tests to crypto-openssl
 Patch:          sqz-fix-metadata.diff
 
@@ -38,6 +37,7 @@ use the "%{crate}" crate.
 
 %files          devel
 %license %{crate_instdir}/LICENSE.txt
+%doc %{crate_instdir}/NEWS
 %doc %{crate_instdir}/README.md
 %{crate_instdir}/
 
@@ -104,7 +104,6 @@ use the "net" feature of the "%{crate}" crate.
 %prep
 %autosetup -n %{crate}-%{version} -p1
 %cargo_prep
-cp -pav %{SOURCE2} .
 
 %generate_buildrequires
 # ensure all dependencies for tests are generated

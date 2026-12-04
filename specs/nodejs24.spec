@@ -74,6 +74,16 @@ URL:            https://nodejs.org
 # Generate unversioned names; TODO: figure out the condition
 %bcond rolling_stream 0
 
+# === Build toolchain adjustments ===
+# Newer Node.js versions are built with clang; be explicit about using gcc
+%global toolchain gcc
+# Node.js is glued together from a number of other projects,
+# and not all of those projects handle global LTO flags well
+# (usual suspects are v8 and ICU).
+# Rely on --enable-lto configure flag instead;
+# that should enable the optimization only on supported parts.
+%global _lto_cflags %{nil}
+
 # === Additional definitions ===
 # Architecture-dependent suffix for requiring/providing .so names
 %if 0%{?__isa_bits} == 64
@@ -214,7 +224,7 @@ Release:        %{v8_release}
 Requires:       nodejs%{node_version_major}-devel%{?_isa} = %{node_evr}
 Requires:       nodejs%{node_version_major}-libs%{?_isa}  = %{node_evr}
 Provides:       v8-devel = %{v8_evr}
-Obsoletes:      v8-devel <= 2:10.2.154, v8-314-devel <= 2:3.14
+Obsoletes:      v8-devel <= 2:10.2.154
 
 %description -n v8-%{v8_version_major}.%{v8_version_minor}-devel
 Development headers for the v8 runtime.
@@ -276,10 +286,10 @@ Provides:       alternative-for(nodejs-bin) = %{node_evr}
 Conflicts:      alternative-for(nodejs-bin)
 
 %description    bin
-Binary symlinks for Node.js JavaScript runtime.
+Unversioned aliases (symlinks) for Node.js JavaScript runtime binaries.
 
 %package        npm-bin
-Summary:        Node.js Package Manager – binary symlinks
+Summary:        Node.js Package Manager – unversioned symlinks
 Epoch:          %{npm_epoch}
 Version:        %{npm_version}
 Release:        %{npm_release}
@@ -290,7 +300,7 @@ Provides:       alternative-for(nodejs-npm-bin) = %{npm_evr}
 Conflicts:      alternative-for(nodejs-npm-bin)
 
 %description    npm-bin
-Binary symlinks for Node.js Package Manager.
+Unversioned aliases (symlinks) for Node.js Package Manager binaries.
 
 # === Rolling stream metadata ===
 %if %{with rolling_stream}
@@ -360,8 +370,12 @@ readonly -a potential_python_scripts=(
 )
 %py3_shebang_fix "${potential_python_scripts[@]}"
 
-# LTO breaks V8's inline assembly symbols (PushAllRegistersAndIterateStack)
-%global _lto_cflags %{nil}
+# prune empty and otherwise unused files
+find deps/npm/node_modules -type f \(\
+    -empty \
+    -o -name '.travis.yml' \
+    -o -name '.release-please-manifest.json' \
+\) -delete
 
 %build
 # additional build flags
@@ -393,6 +407,8 @@ readonly -a configure_flags=(
     --openssl-is-fips
     --openssl-conf-name=openssl_conf
     --openssl-use-def-ca-store
+    # Enable LTO in supported parts. Use this instead of %%_lto_cflags.
+    # --enable-lto  # causes segfault with gcc. We'll need to live without it.
     # Link with system libraries where appropriate
     %{?!with_bundled_brotli:--shared-brotli}
     %{?!with_bundled_c_ares:--shared-cares}
@@ -464,7 +480,9 @@ mv node/config.gypi node/config-%{_arch}.gypi
 popd  # ${RPM_BUILD_ROOT}%%{_includedir}
 
 # Install node-gyp configuration files
-install -p -Dt "${RPM_BUILD_ROOT}%{nodejs_datadir}" common.gypi
+# The common.gypi is already included in /usr/include/node by the install script; let's not duplicate it.
+mkdir -p "${RPM_BUILD_ROOT}%{nodejs_datadir}"
+ln -srt "${RPM_BUILD_ROOT}%{nodejs_datadir}" "${RPM_BUILD_ROOT}%{_includedir}/node/common.gypi"
 
 # Create pkg-config files
 readonly PKGCONFDIR="${RPM_BUILD_ROOT}%{_libdir}/pkgconfig"
@@ -475,11 +493,14 @@ mkconfig -e 's;@PKGCONFNAME@;v8-%{v8_version_major}.%{v8_version_minor};g' \
     <%{SOURCE4} >"${PKGCONFDIR}/v8-%{v8_version_major}.%{v8_version_minor}.pc"
 
 # Create automatic RPM requires generator for this stream
-mkdir -p "${RPM_BUILD_ROOT}%{_rpmconfigdir}/fileattrs"
-sed -e 's;@NODEJS_VERSION_MAJOR@;%{node_version_major};g' \
-    <%{SOURCE6} >"${RPM_BUILD_ROOT}%{_rpmconfigdir}/fileattrs/nodejs%{node_version_major}_abi.attr"
-sed -e 's;@NODEJS_VERSION_MAJOR@;%{node_version_major};g' \
-    <%{SOURCE7} >"${RPM_BUILD_ROOT}%{_rpmconfigdir}/nodejs%{node_version_major}_abi.req"
+readonly RPMCONFIGDIR="${RPM_BUILD_ROOT}%{_rpmconfigdir}"
+readonly nodejs_abi_attr="${RPMCONFIGDIR}/fileattrs/nodejs%{node_version_major}_abi.attr"
+readonly nodejs_abi_req="${RPMCONFIGDIR}/nodejs%{node_version_major}_abi.req"
+
+mkdir -p "${RPMCONFIGDIR}/fileattrs"
+sed -e 's;@NODEJS_VERSION_MAJOR@;%{node_version_major};g' <%{SOURCE6} >"${nodejs_abi_attr}"
+sed -e 's;@NODEJS_VERSION_MAJOR@;%{node_version_major};g' <%{SOURCE7} >"${nodejs_abi_req}"
+chmod 0755 "${nodejs_abi_req}"
 
 # Install documentation
 mkdir -p "${RPM_BUILD_ROOT}%{_pkgdocdir}/html"
@@ -709,7 +730,8 @@ end
 %files      devel %{files_devel}
 
 %files -n   v8-%{v8_version_major}.%{v8_version_minor}-devel
-%license    LICENSE
+%doc        deps/v8/docs/README.md
+%license    deps/v8/LICENSE
 %{_includedir}/cppgc
 %{_includedir}/libplatform
 %{_includedir}/v8*.h
@@ -735,7 +757,7 @@ end
 # Versioned man pages for case when -bins are not installed
 %{_mandir}/man1/npm-%{node_version_major}.1*
 %{_mandir}/man1/npx-%{node_version_major}.1*
-# No %dir means recursive (own files)
+# No %%dir means recursive (own files)
 %{nodejs_datadir}/man
 %{nodejs_private_sitelib}/npm/
 %exclude    %{nodejs_datadir}/man/man1/node*.1*
@@ -744,7 +766,9 @@ end
 %license    deps/npm/LICENSE
 %{_bindir}/npm
 %{_bindir}/npx
-%{_mandir}/
+%{_mandir}/man1/*
+%{_mandir}/man5/*
+%{_mandir}/man7/*
 %exclude %{_mandir}/man1/node.1*
 %exclude %{_mandir}/man1/node-%{node_version_major}.1*
 %exclude %{_mandir}/man1/npm-%{node_version_major}.1*
@@ -753,7 +777,6 @@ end
 %files      npm-bin %{files_npm_bin}
 
 %files      docs
-%doc        doc/README.md
 %license    LICENSE
 %dir        %{_pkgdocdir}
 %{_pkgdocdir}/html/

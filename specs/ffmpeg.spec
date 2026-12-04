@@ -99,8 +99,8 @@
 Name:           ffmpeg
 %global pkg_name %{name}%{?pkg_suffix}
 
-Version:        9.0.2
-Release:        5%{?dist}
+Version:        9.0.3
+Release:        1%{?dist}
 Summary:        A complete solution to record, convert and stream audio and video
 License:        GPL-3.0-or-later
 URL:            https://ffmpeg.org/
@@ -127,8 +127,6 @@ Patch5:         https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/883e8a6336b2651f7be
 # fix H.264/HEVC streamcopy timestamps without native decoders
 # https://bugzilla.redhat.com/show_bug.cgi?id=2483137
 Patch6:         https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24968.patch#/ffmpeg-fix-streamcopy-pts.patch
-# fix build with openapv >= 1.1
-Patch7:         https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/a7502e5ff39ef53d475b9ee7dd6d4aeb48f047e6.patch#/ffmpeg-openapv1.1.patch
 
 # Add first_dts getter to libavformat for Chromium
 # See: https://bugzilla.redhat.com/show_bug.cgi?id=2240127
@@ -984,6 +982,10 @@ rm -rf %{buildroot}%{_datadir}
 
 
 %changelog
+* Wed Dec 02 2026 Dominik Mierzejewski <dominik@greysector.net> - 9.0.3-1
+- update to 9.0.3 (resolves rhbz#2577545)
+- drop merged patch
+
 * Sat Nov 14 2026 Nicolas Chauvet <kwizart@gmail.com> - 9.0.2-5
 - Rebuilt for libplacebo 7.387
 

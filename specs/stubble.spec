@@ -1,5 +1,5 @@
-%global commit 138aba8c6bd13c07aeef88e85b44de61d65f17a7
-%global commitdate 20260922
+%global commit 55691bad5da0754df23cb001e7f2dd1d3f560ef7
+%global commitdate 20261129
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 # This builds an UEFI binary, not a Linux ELF binary, disable distro cflags and debug pkg
@@ -8,7 +8,7 @@
 
 Name:           stubble
 Version:        0.0~%{commitdate}git%{shortcommit}
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        UEFI kernel boot stub with auto-DTB selection
 License:        LGPL-2.1-or-later
 URL:            https://github.com/ubuntu/%{name}
@@ -17,8 +17,10 @@ Patch1:         0001-Makefile-Add-fPIC-to-CFLAGS.patch
 BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  python3-pyelftools
-# This is only useful on aarch64
-ExclusiveArch:  %{arm64}
+# For stubble-finddtbs script
+Requires:       python3-libfdt
+# Upstream stubble only supports these architectures
+ExclusiveArch:  aarch64 riscv64 x86_64
 
 %description
 A minimal UEFI kernel boot stub that serves a single purpose:
@@ -40,16 +42,24 @@ stubble is compatible with systemd-stub(7) and ukify(1).
 %make_install PREFIX=/usr
 # Remove this systemd ukify copy
 rm ${RPM_BUILD_ROOT}%{_bindir}/stubblify
+# Install the finddtbs.py script for kernel.spec to find the DTBs
+install -p -m 755 hwids/finddtbs.py ${RPM_BUILD_ROOT}%{_bindir}/%{name}-finddtbs
 
 
 %files
 %license LICENSE.LGPL2.1
 %doc README.md
+%{_bindir}/%{name}-finddtbs
 %{_prefix}/lib/%{name}/
 %{_datadir}/%{name}/
 
 
 %changelog
+* Wed Dec 02 2026 Hans de Goede <johannes.goede@oss.qualcomm.com> - 0.0~20261129git55691ba-7)
+- Sync with upstream for new hwids
+- Also build for x86_64 and riscv64
+- Package stubble-finddtbs script
+
 * Thu Sep 24 2026 Hans de Goede <johannes.goede@oss.qualcomm.com> - 0.0~20260922git138aba8-6)
 - Sync with upstream for new hwids
 

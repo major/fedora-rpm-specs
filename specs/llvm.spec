@@ -2,7 +2,7 @@
 #region version
 %global maj_ver 23
 %global min_ver 1
-%global patch_ver 6
+%global patch_ver 7
 #global rc_ver rc3
 
 %bcond_with snapshot_build
@@ -643,6 +643,9 @@ Patch2308: 80ef20addc82619c07b6deaec5f9995000b5dd16.patch
 # Backport of https://github.com/llvm/llvm-project/pull/246638.
 Patch2309: 0001-PowerPC-Fix-stack-protector-indirect-tail-call-on-po.patch
 Patch2403: 0001-PowerPC-Fix-stack-protector-indirect-tail-call-on-po.patch
+
+# Backport of https://github.com/llvm/llvm-project/pull/247127.
+Patch2310: 0001-compiler-rt-Map-ppc64le-powerpc64le.patch
 
 %if 0%{?rhel} == 8
 %global python3_pkgversion 3.12
@@ -1798,6 +1801,7 @@ popd
 %global cmake_config_args %{cmake_config_args} \\\
 	-DCOMPILER_RT_INCLUDE_TESTS:BOOL=OFF \\\
 	-DCOMPILER_RT_INSTALL_PATH=%{_prefix}/lib/clang/%{maj_ver} \\\
+	-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON \\\
 	-DLLVM_BUILD_EXTERNAL_COMPILER_RT:BOOL=ON
 #endregion compiler-rt options
 
@@ -2439,18 +2443,14 @@ echo " %{cfg_file_content}" >> %{buildroot}%{_sysconfdir}/%{pkg_name_clang}/i386
 # also a symlink llvm_triple -> compiler_rt_triple.
 %global compiler_rt_triple %{llvm_triple}
 
-%ifarch ppc64le
-# Fix install path on ppc64le so that the directory name matches the triple used
-# by clang.
-mkdir -pv %{buildroot}%{_prefix}/lib/clang/%{maj_ver}/lib/%{llvm_triple}
-mv %{buildroot}%{_prefix}/lib/clang/%{maj_ver}/lib/powerpc64le-redhat-linux-gnu/* %{buildroot}%{_prefix}/lib/clang/%{maj_ver}/lib/%{llvm_triple}
-%endif
-
 %ifarch %{ix86}
 # Fix install path on ix86 so that the directory name matches the triple used
 # by clang on both actual ix86 (i686) and on x86_64 with -m32 (i386):
 %global compiler_rt_triple i386-redhat-linux-gnu
 %if "%{llvm_triple}" != "%{compiler_rt_triple}"
+# This move is just to preserve existing layout, we could drop it for LLVM 24 and invert the
+# symlink direction instead.
+mv %{buildroot}%{_prefix}/lib/clang/%{maj_ver}/lib/{%{llvm_triple},%{compiler_rt_triple}}
 ln -s %{compiler_rt_triple} %{buildroot}%{_prefix}/lib/clang/%{maj_ver}/lib/%{llvm_triple}
 %endif
 %endif
@@ -2928,37 +2928,6 @@ export LIT_XFAIL="$LIT_XFAIL;api/ompx_3d.cpp"
 %endif
 
 %ifarch ppc64le
-export LIT_XFAIL="$LIT_XFAIL;barrier/barrier.c"
-export LIT_XFAIL="$LIT_XFAIL;critical/critical.c"
-export LIT_XFAIL="$LIT_XFAIL;critical/lock-nested.c"
-export LIT_XFAIL="$LIT_XFAIL;critical/lock.c"
-export LIT_XFAIL="$LIT_XFAIL;parallel/parallel-firstprivate.c"
-export LIT_XFAIL="$LIT_XFAIL;parallel/parallel-nosuppression.c"
-export LIT_XFAIL="$LIT_XFAIL;parallel/parallel-simple.c"
-export LIT_XFAIL="$LIT_XFAIL;parallel/parallel-simple2.c"
-export LIT_XFAIL="$LIT_XFAIL;races/critical-unrelated.c"
-export LIT_XFAIL="$LIT_XFAIL;races/lock-nested-unrelated.c"
-export LIT_XFAIL="$LIT_XFAIL;races/lock-unrelated.c"
-export LIT_XFAIL="$LIT_XFAIL;races/parallel-simple.c"
-export LIT_XFAIL="$LIT_XFAIL;races/task-dependency.c"
-export LIT_XFAIL="$LIT_XFAIL;races/task-taskgroup-unrelated.c"
-export LIT_XFAIL="$LIT_XFAIL;races/task-two.c"
-export LIT_XFAIL="$LIT_XFAIL;races/taskwait-depend.c"
-export LIT_XFAIL="$LIT_XFAIL;races/task-taskwait-nested.c"
-export LIT_XFAIL="$LIT_XFAIL;reduction/parallel-reduction-nowait.c"
-export LIT_XFAIL="$LIT_XFAIL;reduction/parallel-reduction.c"
-export LIT_XFAIL="$LIT_XFAIL;task/omp_task_depend_all.c"
-export LIT_XFAIL="$LIT_XFAIL;task/task-barrier.c"
-export LIT_XFAIL="$LIT_XFAIL;task/task-create.c"
-export LIT_XFAIL="$LIT_XFAIL;task/task-dependency.c"
-export LIT_XFAIL="$LIT_XFAIL;task/task-taskgroup-nested.c"
-export LIT_XFAIL="$LIT_XFAIL;task/task-taskgroup.c"
-export LIT_XFAIL="$LIT_XFAIL;task/task-taskwait-nested.c"
-export LIT_XFAIL="$LIT_XFAIL;task/task-taskwait.c"
-export LIT_XFAIL="$LIT_XFAIL;task/task_early_fulfill.c"
-export LIT_XFAIL="$LIT_XFAIL;task/task_late_fulfill.c"
-export LIT_XFAIL="$LIT_XFAIL;task/taskwait-depend.c"
-export LIT_XFAIL="$LIT_XFAIL;worksharing/ordered.c"
 export LIT_XFAIL="$LIT_XFAIL;api/omp_dynamic_shared_memory.c"
 export LIT_XFAIL="$LIT_XFAIL;jit/empty_kernel_lvl1.c"
 export LIT_XFAIL="$LIT_XFAIL;jit/empty_kernel_lvl2.c"

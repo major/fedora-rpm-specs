@@ -5,20 +5,21 @@
 %global crate ratatui
 
 Name:           rust-ratatui
-Version:        0.30.0
+Version:        0.30.2
 Release:        %autorelease
 Summary:        Library that's all about cooking up terminal user interfaces
 
 License:        MIT
 URL:            https://crates.io/crates/ratatui
 Source:         %{crates_source}
-# * https://github.com/ratatui/ratatui/commit/746e9c9
-Source2:        https://github.com/ratatui/ratatui/raw/refs/tags/ratatui-v0.30.0/LICENSE
 # Manually created patch for downstream crate metadata changes
 # * drop support for crossterm v0.28
+# * drop unused support for termina
 # * drop unused support for termwiz
-# * drop unused dev-dependencies (criterion, fakeit, futures, indoc, rand,
-#   rand_chacha, tokio, tracing, tracing-appender, tracing-subscriber)
+# * drop unused dev-dependencies (criterion, fakeit, indoc, rand)
+# * allow rstest through 0.29: https://github.com/ratatui/ratatui/pull/2975
+# * allow older palette 0.7.5 for now; 0.7.6+ require by_address, which is
+#   affected by https://github.com/mbrubeck/by_address/issues/9
 Patch:          ratatui-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
@@ -273,7 +274,6 @@ use the "widget-calendar" feature of the "%{crate}" crate.
 %prep
 %autosetup -n %{crate}-%{version} -p1
 %cargo_prep
-cp -pav %{SOURCE2} .
 
 %generate_buildrequires
 %cargo_generate_buildrequires

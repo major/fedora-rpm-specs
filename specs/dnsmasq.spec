@@ -36,7 +36,7 @@
 
 Name:           dnsmasq
 Version:        2.93
-Release:        3%{?extraversion:.%{extraversion}}%{?extrabuild:.%{extrabuild}}%{?dist}
+Release:        4%{?extraversion:.%{extraversion}}%{?extrabuild:.%{extrabuild}}%{?dist}
 Summary:        A lightweight DHCP/caching DNS server
 
 # SPDX identifiers already
@@ -61,6 +61,11 @@ Patch1:         dnsmasq-2.77-underflow.patch
 Patch2:         dnsmasq-2.81-configuration.patch
 Patch3:         dnsmasq-2.78-fips.patch
 Patch7:         dnsmasq-2.90-dbus-interfaces.patch
+# https://thekelleys.org.uk/gitweb-noai/?p=dnsmasq.git;a=commit;h=9785e2ec41b9b4e9bac40608565f5a18d4035a17
+# http://thekelleys.org.uk/gitweb-noai/?p=dnsmasq.git;a=commit;h=34b9f9117fcf4b16f206898624e7decb950182d1
+Patch8:         dnsmasq-2.94-CVE-2026-133730.patch
+
+
 
 
 Requires:       nettle
@@ -257,6 +262,9 @@ fi
 %endif
 
 %changelog
+* Wed Dec 02 2026 Petr Menšík <pemensik@redhat.com> - 2.93-4
+- Prevent use-after-free in DHCP6 relay (CVE-2026-133730)
+
 * Wed Sep 16 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 2.93-3
 - Rebuilt for nettle 4.0
 

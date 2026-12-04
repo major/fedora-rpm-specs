@@ -5,15 +5,13 @@
 %global crate ratatui-termion
 
 Name:           rust-ratatui-termion
-Version:        0.1.0
+Version:        0.1.2
 Release:        %autorelease
 Summary:        Termion backend for the Ratatui Terminal UI library
 
 License:        MIT
 URL:            https://crates.io/crates/ratatui-termion
 Source:         %{crates_source}
-# * https://github.com/ratatui/ratatui/commit/746e9c9
-Source2:        https://github.com/ratatui/ratatui/raw/refs/tags/ratatui-v0.30.0/LICENSE
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -111,7 +109,6 @@ use the "unstable-backend-writer" feature of the "%{crate}" crate.
 %prep
 %autosetup -n %{crate}-%{version} -p1
 %cargo_prep
-cp -pav %{SOURCE2} .
 
 %generate_buildrequires
 %cargo_generate_buildrequires

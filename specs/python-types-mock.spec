@@ -1,9 +1,11 @@
-%global pypi_name types-mock
-%global pypi_version 5.1.0.20240425
+%global pypi_name types_mock
+%global pypi_version 5.2.0.20261122
 
-Name:           python-%{pypi_name}
+# getting some name inconsistencies here unfortunately since upstream renamed from dash to underscore
+
+Name:           python-types-mock
 Version:        %{pypi_version}
-Release:        7%{?dist}
+Release:        1%{?dist}
 Summary:        Typing stubs for mock
 
 License:        Apache-2.0
@@ -48,6 +50,9 @@ cp %{SOURCE1} LICENSE
 %{python3_sitelib}/types_mock-%{version}.dist-info
 
 %changelog
+* Wed Dec 02 2026 David Auer <dreua@posteo.de> - 5.2.0.20261122-1
+- new version
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 5.1.0.20240425-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

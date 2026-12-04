@@ -7,7 +7,7 @@
 %global crate sequoia-git
 
 Name:           rust-sequoia-git
-Version:        0.6.0
+Version:        0.6.1
 Release:        %autorelease
 Summary:        Tool for managing and enforcing a commit signing policy
 
@@ -16,8 +16,6 @@ URL:            https://crates.io/crates/sequoia-git
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * switch crypto backend from Nettle to OpenSSL
-# * bump git2 dependency to only v0.20
-# * bump toml dependency to only v1
 Patch:          sequoia-git-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 26
@@ -38,22 +36,18 @@ Summary:        %{summary}
 # (MIT OR Apache-2.0) AND Unicode-DFS-2016
 # 0BSD OR MIT OR Apache-2.0
 # Apache-2.0
-# Apache-2.0 OR BSL-1.0
 # Apache-2.0 OR MIT
 # Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
-# BSD-2-Clause OR Apache-2.0 OR MIT
 # BSD-3-Clause
 # BSL-1.0
 # LGPL-2.0-or-later
 # MIT
 # MIT OR Apache-2.0
-# MIT OR Apache-2.0 OR Zlib
 # MIT OR Zlib OR Apache-2.0
 # MPL-2.0
 # Unicode-3.0
 # Unlicense OR MIT
 # Zlib
-# Zlib OR Apache-2.0 OR MIT
 # bzip2-1.0.6
 License:        %{shrink:
     LGPL-2.0-or-later
@@ -67,11 +61,9 @@ License:        %{shrink:
     AND Zlib
     AND bzip2-1.0.6
     AND (0BSD OR MIT OR Apache-2.0)
-    AND (Apache-2.0 OR BSL-1.0)
     AND (Apache-2.0 OR MIT)
     AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT)
-    AND (BSD-2-Clause OR Apache-2.0 OR MIT)
-    AND (MIT OR Apache-2.0 OR Zlib)
+    AND (MIT OR Zlib OR Apache-2.0)
     AND (Unlicense OR MIT)
 }
 # LICENSE.dependencies contains a full license breakdown

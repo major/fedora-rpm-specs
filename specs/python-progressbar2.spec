@@ -13,7 +13,7 @@ The progressbar module is very easy to use, yet very powerful. It will also
 automatically enable features like auto-resizing when the system supports it.}
 
 Name:           python-%{srcname}
-Version:        4.5.0
+Version:        4.7.1
 Release:        %autorelease
 Summary:        Library to provide visual progress to long running operations
 
@@ -93,11 +93,12 @@ cat requirements.txt
 
 %check
 %if %{with tests}
-PYTHONPATH=. %pytest tests
+PROGRESSBAR_UPDATE_API_SNAPSHOT=1 PYTHONPATH=. %pytest tests
 %endif
 
 %files -n python3-%{srcname} -f %{pyproject_files}
 %{_bindir}/progressbar
+%{_bindir}/bar
 
 %changelog
 %autochangelog

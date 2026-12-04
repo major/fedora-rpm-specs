@@ -33,7 +33,7 @@
 %endif
 
 Name:           neovim
-Version:        0.12.6
+Version:        0.12.7
 Release:        %autorelease
 
 License:        Apache-2.0 AND Vim AND MIT

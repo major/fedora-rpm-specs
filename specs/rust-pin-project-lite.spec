@@ -6,7 +6,7 @@
 %global crate pin-project-lite
 
 Name:           rust-pin-project-lite
-Version:        0.2.18
+Version:        0.2.19
 Release:        %autorelease
 Summary:        Lightweight version of pin-project written with declarative macros
 

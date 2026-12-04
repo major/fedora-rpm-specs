@@ -1,6 +1,6 @@
 # Increment the serial number every time we update the commit hash.
-%global serial 6
-%global commit 9b616e38da51772923aa52d3049dd548ea387163
+%global serial 7
+%global commit 5662186083407c4eac5f7d9218a589044275586f
 
 Name:           pythoncapi-compat
 Summary:        Python C API compatibility

@@ -146,6 +146,12 @@ mktexfmt xelatex.fmt
 
 export %{py3_test_envvars}
 
+# Activate Matplotlib's CI timeout multiplier (6x) for subprocess-based tests
+# (test_fontcache_thread_safe, test_determinism_check, test_tinypages,
+# test_srcset_version); without it they time out on slow architectures
+# such as riscv64.
+export CI=1
+
 %{python3} -c 'import mplcairo.base'
 
 MPLBACKEND=module://mplcairo.base %{python3} - <<EOF

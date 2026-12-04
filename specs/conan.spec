@@ -2,7 +2,7 @@
 %bcond_without check
 
 Name: conan
-Version: 2.34.0
+Version: 2.35.0
 Release: %autorelease
 
 License: MIT
