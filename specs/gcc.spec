@@ -1,10 +1,10 @@
-%global DATE 20261029
-%global gitrev 9854b2abd1c53ec5909a0c6fc2a89d27110865e9
+%global DATE 20261204
+%global gitrev b7e1b7cdaffdc8c57e3b889e76ab4f70bcd4baea
 %global gcc_version 16.2.1
 %global gcc_major 16
 # Note, gcc_release must be integer, if you want to add suffixes to
 # %%{release}, append them after %%{gcc_release} on Release: line.
-%global gcc_release 4
+%global gcc_release 5
 %global nvptx_tools_gitrev 212da2e781ed0f9423824e85eb04819958513f7a
 %global newlib_cygwin_gitrev d35cc82b5ec15bb8a5fe0fe11e183d1887992e99
 %global _unpackaged_files_terminate_build 0
@@ -164,9 +164,9 @@
 %endif
 %else
 %dnl rhel != 10
-%if 0%{?fedora} >= 45
+%if 0%{?fedora} >= 46
 %ifnarch %{ix86}
-%global build_cross 0
+%global build_cross 1
 %else
 %global build_cross 0
 %endif
@@ -177,8 +177,8 @@
 %if 0%{?rhel} >= 10
 %global build_sysroot 0
 %else
-%if 0%{?fedora} >= 45
-%global build_sysroot 0
+%if 0%{?fedora} >= 46
+%global build_sysroot 1
 %else
 %global build_sysroot 0
 %endif
@@ -1010,13 +1010,8 @@ so that there cannot be any synchronization problems.
 Summary: Cross targeted AArch64 gcc for developer use.  Not intended for production.
 Provides: cross-gcc-aarch64 = %{version}-%{release}
 %if %{build_cross}
-%if 0%{?fedora:1}%{?eln:1}
-Requires: binutils-aarch64-linux-gnu >= 2.41
-BuildRequires: binutils-aarch64-linux-gnu >= 2.41
-%else
 Requires: cross-binutils-aarch64 >= 2.41
 BuildRequires: cross-binutils-aarch64 >= 2.41
-%endif
 BuildRequires: sysroot-aarch64-%{sysroot_dist}-glibc >= 2.39
 %endif
 # Don't provide e.g. liblto_plugin.so()(64bit).
@@ -1064,13 +1059,8 @@ plugins for use with the non-production AArch64 cross compiler.
 Summary: Cross targeted PPC64le gcc for developer use.  Not intended for production.
 Provides: cross-gcc-ppc64le = %{version}-%{release}
 %if %{build_cross}
-%if 0%{?fedora:1}%{?eln:1}
-Requires: binutils-powerpc64le-linux-gnu >= 2.41
-BuildRequires: binutils-powerpc64le-linux-gnu >= 2.41
-%else
 Requires: cross-binutils-ppc64le >= 2.41
 BuildRequires: cross-binutils-ppc64le >= 2.41
-%endif
 BuildRequires: sysroot-ppc64le-%{sysroot_dist}-glibc >= 2.39
 %endif
 # Don't provide e.g. liblto_plugin.so()(64bit).
@@ -1118,13 +1108,8 @@ plugins for use with the non-production PPC64le cross compiler.
 Summary: Cross targeted S/390 gcc for developer use.  Not intended for production.
 Provides: cross-gcc-s390x = %{version}-%{release}
 %if %{build_cross}
-%if 0%{?fedora:1}%{?eln:1}
-Requires: binutils-s390x-linux-gnu >= 2.41
-BuildRequires: binutils-s390x-linux-gnu >= 2.41
-%else
 Requires: cross-binutils-s390x >= 2.41
 BuildRequires: cross-binutils-s390x >= 2.41
-%endif
 BuildRequires: sysroot-s390x-%{sysroot_dist}-glibc >= 2.39
 %endif
 # Don't provide e.g. liblto_plugin.so()(64bit).
@@ -1172,13 +1157,8 @@ plugins for use with the non-production S/390 cross compiler.
 Summary: Cross targeted x86-64 gcc for developer use.  Not intended for production.
 Provides: cross-gcc-x86_64 = %{version}-%{release}
 %if %{build_cross}
-%if 0%{?fedora:1}%{?eln:1}
-Requires: binutils-x86_64-linux-gnu >= 2.41
-BuildRequires: binutils-x86_64-linux-gnu >= 2.41
-%else
 Requires: cross-binutils-x86_64 >= 2.41
 BuildRequires: cross-binutils-x86_64 >= 2.41
-%endif
 BuildRequires: sysroot-x86_64-%{sysroot_dist}-glibc >= 2.39
 %endif
 # Don't provide e.g. liblto_plugin.so()(64bit).
@@ -1860,19 +1840,6 @@ for crossarch in %{cross_targets}; do
   mkdir obj-$crossarch
   cd obj-$crossarch
 
-  # Workaround for Fedora/ELN cross-binutils providing *-linux-gnu-{as,ld} etc.
-  # programs rather then the RHEL *-redhat-linux-{as,ld} etc.
-%if 0%{?fedora:1}%{?eln:1}
-  OLDPATH=$PATH
-  ALTCROSS=`echo $crossarch | sed 's/redhat-linux/linux-gnu/;s/ppc64le/powerpc64le/'`
-  mkdir binutils-bin
-  for i in addr2line ar as c++filt ld ld.bfd nm objcopy objdump ranlib readelf \
-	   size strings strip; do
-    ln -sf %{_prefix}/bin/${ALTCROSS}-$i binutils-bin/${crossarch}-$i
-  done
-  PATH=`pwd`/binutils-bin:$PATH
-%endif
-
   # Temporarily replace DEV-PHASE.
   cp -p ../gcc/DEV-PHASE{.cross,}
 
@@ -1887,9 +1854,6 @@ for crossarch in %{cross_targets}; do
 	  $CONFIGURE_OPTS_FOR_ARCH
   make %{?_smp_mflags} LDFLAGS_FOR_TARGET=-Wl,-z,relro,-z,now
 
-%if 0%{?fedora:1}%{?eln:1}
-  PATH=$OLDPATH
-%endif
   # Restore DEV-PHASE.
   cp -p ../gcc/DEV-PHASE{.native,}
   # Out of obj-$crossarch.
@@ -2128,13 +2092,6 @@ for crossarch in %{cross_targets}; do
   # Temporarily replace DEV-PHASE.
   cp -p ../gcc/DEV-PHASE{.cross,}
 
-  # Workaround for Fedora/ELN cross-binutils providing *-linux-gnu-{as,ld} etc.
-  # programs rather then the RHEL *-redhat-linux-{as,ld} etc.
-%if 0%{?fedora:1}%{?eln:1}
-  OLDPATH=$PATH
-  PATH=`pwd`/binutils-bin:$PATH
-%endif
-
   # --with-gxx-include-dir= doesn't prefix its argument with $(DESTDIR)
   # and you can't install things into /usr unless you're root.
   mkdir scratch
@@ -2355,10 +2312,6 @@ INPUT ( =%{_prefix}/lib64/libubsan.so.1 )" > $CROSS_LIBPATH/libubsan.so
 
   # Help plugins find out nvra.
   echo gcc-%{version}-%{release}.%{_arch} > $CROSS_LIBPATH/rpmver
-
-%if 0%{?fedora:1}%{?eln:1}
-  PATH=$OLDPATH
-%endif
 
   # TODO
   # Add symlink to lto plugin in the binutils plugin directory.
@@ -4800,13 +4753,6 @@ end
 %{_prefix}/libexec/gcc/aarch64-redhat-linux/%{gcc_major}/lto1
 %{_prefix}/libexec/gcc/aarch64-redhat-linux/%{gcc_major}/lto-wrapper
 %{_prefix}/libexec/gcc/aarch64-redhat-linux/%{gcc_major}/liblto_plugin.so
-%if 0%{?fedora:1}%{?eln:1}
-%{_prefix}/libexec/gcc/aarch64-redhat-linux/%{gcc_major}/as
-%{_prefix}/libexec/gcc/aarch64-redhat-linux/%{gcc_major}/ld
-%{_prefix}/libexec/gcc/aarch64-redhat-linux/%{gcc_major}/ld.bfd
-%{_prefix}/libexec/gcc/aarch64-redhat-linux/%{gcc_major}/nm
-%{_prefix}/libexec/gcc/aarch64-redhat-linux/%{gcc_major}/strip
-%endif
 %dir %{_prefix}/lib/gcc
 %dir %{_prefix}/lib/gcc/aarch64-redhat-linux
 %dir %{_prefix}/lib/gcc/aarch64-redhat-linux/%{gcc_major}
@@ -4885,13 +4831,6 @@ end
 %{_prefix}/libexec/gcc/ppc64le-redhat-linux/%{gcc_major}/lto1
 %{_prefix}/libexec/gcc/ppc64le-redhat-linux/%{gcc_major}/lto-wrapper
 %{_prefix}/libexec/gcc/ppc64le-redhat-linux/%{gcc_major}/liblto_plugin.so
-%if 0%{?fedora:1}%{?eln:1}
-%{_prefix}/libexec/gcc/ppc64le-redhat-linux/%{gcc_major}/as
-%{_prefix}/libexec/gcc/ppc64le-redhat-linux/%{gcc_major}/ld
-%{_prefix}/libexec/gcc/ppc64le-redhat-linux/%{gcc_major}/ld.bfd
-%{_prefix}/libexec/gcc/ppc64le-redhat-linux/%{gcc_major}/nm
-%{_prefix}/libexec/gcc/ppc64le-redhat-linux/%{gcc_major}/strip
-%endif
 %dir %{_prefix}/lib/gcc
 %dir %{_prefix}/lib/gcc/ppc64le-redhat-linux
 %dir %{_prefix}/lib/gcc/ppc64le-redhat-linux/%{gcc_major}
@@ -4968,13 +4907,6 @@ end
 %{_prefix}/libexec/gcc/s390x-redhat-linux/%{gcc_major}/lto1
 %{_prefix}/libexec/gcc/s390x-redhat-linux/%{gcc_major}/lto-wrapper
 %{_prefix}/libexec/gcc/s390x-redhat-linux/%{gcc_major}/liblto_plugin.so
-%if 0%{?fedora:1}%{?eln:1}
-%{_prefix}/libexec/gcc/s390x-redhat-linux/%{gcc_major}/as
-%{_prefix}/libexec/gcc/s390x-redhat-linux/%{gcc_major}/ld
-%{_prefix}/libexec/gcc/s390x-redhat-linux/%{gcc_major}/ld.bfd
-%{_prefix}/libexec/gcc/s390x-redhat-linux/%{gcc_major}/nm
-%{_prefix}/libexec/gcc/s390x-redhat-linux/%{gcc_major}/strip
-%endif
 %dir %{_prefix}/lib/gcc
 %dir %{_prefix}/lib/gcc/s390x-redhat-linux
 %dir %{_prefix}/lib/gcc/s390x-redhat-linux/%{gcc_major}
@@ -5051,13 +4983,6 @@ end
 %{_prefix}/libexec/gcc/x86_64-redhat-linux/%{gcc_major}/lto1
 %{_prefix}/libexec/gcc/x86_64-redhat-linux/%{gcc_major}/lto-wrapper
 %{_prefix}/libexec/gcc/x86_64-redhat-linux/%{gcc_major}/liblto_plugin.so
-%if 0%{?fedora:1}%{?eln:1}
-%{_prefix}/libexec/gcc/x86_64-redhat-linux/%{gcc_major}/as
-%{_prefix}/libexec/gcc/x86_64-redhat-linux/%{gcc_major}/ld
-%{_prefix}/libexec/gcc/x86_64-redhat-linux/%{gcc_major}/ld.bfd
-%{_prefix}/libexec/gcc/x86_64-redhat-linux/%{gcc_major}/nm
-%{_prefix}/libexec/gcc/x86_64-redhat-linux/%{gcc_major}/strip
-%endif
 %dir %{_prefix}/lib/gcc
 %dir %{_prefix}/lib/gcc/x86_64-redhat-linux
 %dir %{_prefix}/lib/gcc/x86_64-redhat-linux/%{gcc_major}
@@ -5182,8 +5107,47 @@ end
 %endif
 
 %changelog
+* Fri Dec  4 2026 Jakub Jelinek <jakub@redhat.com> 16.2.1-5
+- update from releases/gcc-16 branch
+  - PRs ada/128457, ada/128510, ada/128693, ada/128723, ada/129058,
+	analyzer/125265, c/128184, c/128518, c/128554, c++/124977, c++/125819,
+	c++/128508, c++/128970, fortran/124975, fortran/127892,
+	fortran/128042, fortran/128664, fortran/128682, ipa/127967,
+	ipa/128106, libfortran/127893, libstdc++/88947, libstdc++/118099,
+	libstdc++/126274, libstdc++/127815, libstdc++/128264,
+	libstdc++/128413, lto/127922, middle-end/128302, middle-end/128699,
+	middle-end/128920, middle-end/128930, middle-end/128982,
+	middle-end/128994, middle-end/129091, modula2/125129, modula2/125512,
+	modula2/125544, modula2/126174, modula2/126847, modula2/126863,
+	modula2/126911, modula2/127359, modula2/127469, modula2/127554,
+	modula2/127567, modula2/127622, modula2/127657, modula2/127991,
+	modula2/128293, rtl-optimization/128738, rtl-optimization/128910,
+	rtl-optimization/128997, rtl-optimization/129010,
+	rtl-optimization/129169, rtl-optimization/129193,
+	rtl-optimization/129222, target/122965, target/125932, target/126063,
+	target/127142, target/127274, target/127908, target/128270,
+	target/128271, target/128283, target/128310, target/128360,
+	target/128373, target/128388, target/128409, target/128437,
+	target/128440, target/128533, target/128640, target/128665,
+	target/128670, target/128751, target/128770, target/128836,
+	target/128906, target/128911, target/128960, target/128985,
+	target/129020, target/129188, testsuite/124262, testsuite/124342,
+	testsuite/124619, tree-optimization/126460, tree-optimization/126465,
+	tree-optimization/126592, tree-optimization/126593,
+	tree-optimization/126961, tree-optimization/127475,
+	tree-optimization/127876, tree-optimization/127877,
+	tree-optimization/127899, tree-optimization/127924,
+	tree-optimization/127966, tree-optimization/127975,
+	tree-optimization/127978, tree-optimization/128008,
+	tree-optimization/128051, tree-optimization/128054,
+	tree-optimization/128069, tree-optimization/128080,
+	tree-optimization/128095, tree-optimization/128142,
+	tree-optimization/128869, tree-optimization/129081,
+	tree-optimization/129090
+- enable cross-compiler support for aarch64, ppc64le, s390x and x86_64
+
 * Tue Nov 24 2026 Yaakov Selkowitz <yselkowi@redhat.com> 16.2.1-4
-- Increase RHEL 11 ppc64le to POWER10 baseline, tune to POWER11
+- increase RHEL 11 ppc64le to POWER10 baseline, tune to POWER11
 
 * Thu Oct 29 2026 Jakub Jelinek <jakub@redhat.com> 16.2.1-3
 - update from releases/gcc-16 branch

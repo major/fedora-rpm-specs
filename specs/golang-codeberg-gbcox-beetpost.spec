@@ -1,12 +1,7 @@
-# Add a rebuild comment to force a new build
-#
-# This commit forces a rebuild due to infrastructure changes or similar.
-# No functional changes are present in this commit.
-
 %global project beetpost
 %global goipath codeberg.org/gbcox/%{project}
 %global forgeurl https://codeberg.org/gbcox/%{project}/
-%global commit da0c0949cee5c847b3964ad5dac68b39d264c749
+%global commit 3923fcba49e30385604381d3f35c2621435be020
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global golicenses LICENSE.md
@@ -17,10 +12,16 @@
 the gap between your local media playback and
 Beetbrainz.}
 
-Version:        1.8.2
-Release:        %autorelease
+Version:        1.8.3
 
+%if 0%{?buildtag:1}
 %gometa
+%global build_id %{lua:print((rpm.expand("%{buildtag}"):gsub("^%.copr", "")))}
+Release:        %autorelease -s %{build_id}
+%else
+Release:        %autorelease
+%gometa
+%endif
 
 Name:           %{goname}
 Summary:        Playback Event Dispatcher for Beetbrainz

@@ -185,18 +185,6 @@ use the "h2" feature of the "%{crate}" crate.
 %files       -n %{name}+h2-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+hickory-dns-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+hickory-dns-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "hickory-dns" feature of the "%{crate}" crate.
-
-%files       -n %{name}+hickory-dns-devel
-%ghost %{crate_instdir}/Cargo.toml
-
 %package     -n %{name}+http2-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -387,18 +375,6 @@ This package contains library source intended for building other packages which
 use the "system-proxy" feature of the "%{crate}" crate.
 
 %files       -n %{name}+system-proxy-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+trust-dns-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+trust-dns-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "trust-dns" feature of the "%{crate}" crate.
-
-%files       -n %{name}+trust-dns-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+zstd-devel

@@ -5,7 +5,7 @@
 %global crate anstyle-lossy
 
 Name:           rust-anstyle-lossy
-Version:        1.1.5
+Version:        1.1.6
 Release:        %autorelease
 Summary:        Lossy conversion between ANSI Color Codes
 

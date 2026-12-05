@@ -179,6 +179,11 @@ utilities.
 %install
 %meson_install
 
+# desktop-file-utils 0.29 rejects empty entries in Keywords and some
+# translations have stray semicolons (e.g. "a;;b" or ";a;b")
+sed -i -E '/^Keywords(\[[^]]*\])?=/ { s/;;+/;/g; s/^([^=]+=);/\1/ }' \
+    %{buildroot}%{_datadir}/applications/*.desktop
+
 # We do want this
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/gnome/wm-properties
 

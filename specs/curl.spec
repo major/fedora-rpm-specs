@@ -12,7 +12,7 @@
 
 Summary: A utility for getting files from remote servers (FTP, HTTP, and others)
 Name: curl
-Version: 8.24.0~rc2
+Version: 8.24.0~rc3
 Release: 1%{?dist}
 License: curl
 Source0: https://curl.se/download/%{name}-%{version_no_tilde}.tar.xz
@@ -387,7 +387,7 @@ for size in minimal full; do (
     export LD_LIBRARY_PATH="${PWD}/lib/.libs"
 
     # tests that must run in serial to avoid intermittent failures under parallel execution
-    serial_tests="766 1399 1451 2402 2404 2500 2502 3301 3231 3232"
+    serial_tests="590 766 1399 1451 2402 2404 2500 2502 3301 3231 3232"
     serial_excludes=$(for t in $serial_tests; do printf ' !%s' "$t"; done)
     # run the bulk of tests in parallel, excluding serial ones
     # cap at 64 jobs to avoid overwhelming system resources on high-CPU machines
@@ -467,6 +467,9 @@ rm -f ${RPM_BUILD_ROOT}%{_mandir}/man1/wcurl.1*
 %{_libdir}/libcurl.so.4.[0-9].[0-9].minimal
 
 %changelog
+* Thu Dec 03 2026 Jan Macku <jamacku@redhat.com> - 8.24.0~rc3-1
+- new upstream release candidate
+
 * Wed Nov 25 2026 Jan Macku <jamacku@redhat.com> - 8.24.0~rc2-1
 - new upstream release candidate
 

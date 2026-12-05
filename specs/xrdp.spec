@@ -22,10 +22,10 @@
 Summary:   Open source remote desktop protocol (RDP) server
 Name:      xrdp
 Epoch:     1
-Version:   0.10.6.1
-Release:   3%{?dist}
+Version:   0.10.7
+Release:   1%{?dist}
 # Automatically converted from old format: ASL 2.0 and GPLv2+ and MIT - review is highly recommended.
-License:   Apache-2.0 AND GPL-2.0-or-later AND LicenseRef-Callaway-MIT
+License:   Apache-2.0 AND GPL-2.0-or-later AND MIT AND MIT-open-group AND HPND-sell-variant
 URL:       http://www.xrdp.org/
 Source0:   https://github.com/neutrinolabs/xrdp/releases/download/v%{version}%{?prerelease}/xrdp-%{version}%{?prerelease}.tar.gz
 Source1:   xrdp-sesman.pamd
@@ -44,7 +44,7 @@ Patch4:    xrdp-0.9.6-script-interpreter.patch
 Patch5:    xrdp-0.9.16-arch.patch
 Patch6:    xrdp-0.9.18-vnc-uninit.patch
 %if 0%{?fedora} >= 32 || 0%{?rhel} >= 8
-Patch8:    xrdp-0.10.5-sesman-ini.patch
+Patch8:    xrdp-0.10.7-sesman-ini.patch
 %endif
 
 BuildRequires: make
@@ -350,6 +350,9 @@ fi
 %{_datadir}/selinux/*/%{name}.pp
 
 %changelog
+* Fri Dec 04 2026 Bojan Smojver <bojan@rexursive.com> - 1:0.10.7-1
+- Bump to 0.10.7
+
 * Sat Jul 18 2026 Bojan Smojver <bojan@rexursive.com> - 1:0.10.6.1-3
 - Fix bug #2499948
 
@@ -399,11 +402,11 @@ fi
 - Rebuild for noopenh264 2.6.0
 
 * Thu Mar  6 2025 Bojan Smojver <bojan@rexursive.com> - 1:0.10.2-11
-- Drop call to %sysusers_create_compat only in Fedora 42 and above
+- Drop call to %%sysusers_create_compat only in Fedora 42 and above
 - Add fuse3 dependency BZ#2350108
 
 * Tue Feb 11 2025 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 1:0.10.2-10
-- Drop call to %sysusers_create_compat
+- Drop call to %%sysusers_create_compat
 
 * Thu Feb  6 2025 Bojan Smojver <bojan@rexursive.com> - 1:0.10.2-9
 - Add utmp support contributed upstream by Magnus Lewis-Smith

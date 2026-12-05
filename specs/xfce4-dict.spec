@@ -1,7 +1,7 @@
 # Review: https://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=215169
 
 %global minor_version 0.8
-%global xfceversion 4.16
+%global xfceversion 4.18
 
 Name:           xfce4-dict
 Version:        0.8.10
@@ -14,13 +14,12 @@ URL:            https://docs.xfce.org/apps/xfce4-dict/start
 Source0:        https://archive.xfce.org/src/apps/%{name}/%{minor_version}/%{name}-%{version}.tar.xz
 
 BuildRequires:  desktop-file-utils
-BuildRequires:  gcc-c++
+BuildRequires:  gcc
 BuildRequires:  libxfce4ui-devel >= %{xfceversion}
-BuildRequires:  make
 BuildRequires:  meson
 BuildRequires:  xfce4-panel-devel >= %{xfceversion}
 
-Requires:       enchant
+Requires:       enchant2
 Requires:       xdg-utils
 
 %description
@@ -43,6 +42,9 @@ for the Xfce panel.
 
 %prep
 %autosetup
+# Drop obsolete ISO 639-2 'hye' translation (duplicate of hy_AM); fixes rpmlint invalid-lc-messages-dir
+rm -f po/hye.po
+sed -i '/^hye$/d' po/LINGUAS
 
 %build
 %meson

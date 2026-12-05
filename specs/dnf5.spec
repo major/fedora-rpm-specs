@@ -1,6 +1,6 @@
 %global project_version_prime 5
 %global project_version_major 4
-%global project_version_minor 8
+%global project_version_minor 9
 %global project_version_micro 0
 
 # ========== build options ==========
@@ -64,7 +64,6 @@
 # Testing
 %bcond_without tests
 %bcond_with    performance_tests
-%bcond_with    dnf5daemon_tests
 
 %if %{with clang}
 %global toolchain clang
@@ -72,12 +71,11 @@
 
 Name:           dnf5
 Version:        %{project_version_prime}.%{project_version_major}.%{project_version_minor}.%{project_version_micro}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Command-line package manager
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.0-or-later
 URL:            https://github.com/rpm-software-management/dnf5
 Source0:        %{url}/archive/%{version}/dnf5-%{version}.tar.gz
-Patch1:         0001-dnfdaemon-authorize-command-line-specs.patch
 
 Requires:       libdnf5%{?_isa} = %{version}-%{release}
 Requires:       libdnf5-cli%{?_isa} = %{version}-%{release}
@@ -143,7 +141,7 @@ Provides:       dnf5-command(versionlock) = %{version}-%{release}
 
 # ========== versions of dependencies ==========
 
-%global libpkgmanifest_version 0.5.10
+%global libpkgmanifest_version 0.6.0
 %if %{with modulemd}
 %global libmodulemd_version 2.5.0
 %endif
@@ -237,12 +235,6 @@ BuildRequires:  pkgconfig(libpkgmanifest) >= %{libpkgmanifest_version}
 # required for dnf5daemon-server
 BuildRequires:  pkgconfig(sdbus-c++) >= 0.9.0
 BuildRequires:  systemd-rpm-macros
-%if %{with dnf5daemon_tests}
-BuildRequires:  dbus-daemon
-BuildRequires:  polkit
-BuildRequires:  python3-devel
-BuildRequires:  python3dist(dbus-python)
-%endif
 %endif
 
 %if %{with plugin_rhsm_container}
@@ -1037,7 +1029,9 @@ automatically and regularly from systemd timers, cron jobs or similar.
 %license lgpl-2.1.txt
 %license lgpl-2.0.txt
 %{_datadir}/dnf5/dnf5-plugins/automatic.conf
+%dir %{_datadir}/dnf5/dnf5-plugins/automatic.conf.d
 %{_datadir}/dbus-1/system.d/org.rpm.dnf.v0.Automatic.conf
+%dir %{_sysconfdir}/dnf/automatic.conf.d
 %ghost %attr(0644, root, root) %config(noreplace) %{_sysconfdir}/dnf/automatic.conf
 %ghost %attr(0644, root, root) %config(noreplace) %{_sysconfdir}/dnf/dnf5-plugins/automatic.conf
 %if %{with man}
@@ -1125,7 +1119,6 @@ DNF5 plugin for working with RPM package manifest files.
     -DWITH_SANITIZERS=%{?with_sanitizers:ON}%{!?with_sanitizers:OFF} \
     -DWITH_TESTS=%{?with_tests:ON}%{!?with_tests:OFF} \
     -DWITH_PERFORMANCE_TESTS=%{?with_performance_tests:ON}%{!?with_performance_tests:OFF} \
-    -DWITH_DNF5DAEMON_TESTS=%{?with_dnf5daemon_tests:ON}%{!?with_dnf5daemon_tests:OFF} \
     \
     -DVERSION_PRIME=%{project_version_prime} \
     -DVERSION_MAJOR=%{project_version_major} \
@@ -1236,6 +1229,9 @@ mkdir -p %{buildroot}%{_libdir}/libdnf5/plugins
 %ldconfig_scriptlets
 
 %changelog
+* Thu Dec 03 2026 Packit <hello@packit.dev> - 5.4.9.0-1
+- Update to version 5.4.9.0
+
 * Thu Nov 12 2026 Marek Blaha <mblaha@redhat.com> - 5.4.8.0-2
 - dnf5daemon-server: Authorize command line specs (CVE-2026-123177)
 

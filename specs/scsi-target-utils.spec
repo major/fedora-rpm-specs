@@ -19,7 +19,7 @@
 
 Summary:        The SCSI target daemon and utility programs
 Name:           scsi-target-utils
-Version:        1.0.98
+Version:        1.0.99
 Release:        1%{?dist}
 # Automatically converted from old format: GPLv2 - review is highly recommended.
 License:        GPL-2.0-only
@@ -140,6 +140,9 @@ pushd usr
 %endif
 
 %changelog
+* Thu Dec 03 2026 Terje Røsten <terjeros@gmail.com> - 1.0.99-1
+- 1.0.99
+
 * Sun Nov 01 2026 Terje Røsten <terjeros@gmail.com> - 1.0.98-1
 - 1.0.98
 

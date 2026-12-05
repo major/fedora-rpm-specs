@@ -1,6 +1,6 @@
 Name:          libmnl
 Version:       1.0.5
-Release:       10%{?dist}
+Release:       11%{?dist}
 Summary:       Minimalistic Netlink user-space library
 
 License:       LGPL-2.1-or-later
@@ -10,7 +10,7 @@ Source1:       https://netfilter.org/projects/libmnl/files/%{name}-%{version}.ta
 Source2:       https://netfilter.org/files/coreteam-gpg-key-0xD55D978A8A1420E4.txt
 
 BuildRequires: gcc
-BuildRequires: gnupg2
+BuildRequires: openpgpverify
 BuildRequires: make
 
 %description
@@ -40,7 +40,7 @@ applications that use %{name}.
 
 %prep
 %setup -q
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 
 
 %build
@@ -74,6 +74,9 @@ mv examples examples-%{_arch}
 %{_libdir}/%{name}.a
 
 %changelog
+* Fri Oct 09 2026 Jakub Jelen <jjelen@redhat.com> - 1.0.5-11
+- Verify upstream source signatures with openpgpverify
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.5-10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

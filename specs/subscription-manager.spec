@@ -95,8 +95,8 @@
 %global exclude_packages %{exclude_packages}"
 
 Name: subscription-manager
-Version: 1.30.14
-Release: 6%{?dist}
+Version: 1.30.17
+Release: 1%{?dist}
 Summary: Tools and libraries for subscription and repository management
 %if 0%{?suse_version}
 Group:   Productivity/Networking/System
@@ -112,8 +112,6 @@ URL:     http://www.candlepinproject.org/
 # yum install tito
 # tito build --tag subscription-manager-$VERSION-$RELEASE --tgz
 Source0: %{name}-%{version}.tar.gz
-
-Patch0: 0001-Fix-OpenSSL-4.0-compatibility.patch
 
 # Especially for the OpenSuse Build Service we need to have another lint config
 %if 0%{?suse_version}
@@ -739,6 +737,10 @@ rm -f /var/lib/rhsm/cache/rhsm_icon.json
 rm -f /var/lib/rhsm/cache/content_access_mode.json
 
 %changelog
+* Tue Dec 01 2026 Packit <hello@packit.dev> - 1.30.17-1
+- Update to version 1.30.17
+- Resolves: rhbz#2491311
+
 * Tue Oct 13 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 1.30.14-6
 - Disable dnf-4 plugins on RHEL 11
 

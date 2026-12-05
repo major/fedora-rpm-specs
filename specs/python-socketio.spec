@@ -2,7 +2,7 @@
 %bcond uvicorn 1
 
 Name:           python-socketio
-Version:        5.18.1
+Version:        5.19.0
 Release:        %autorelease
 Summary:        Socket.IO server
 

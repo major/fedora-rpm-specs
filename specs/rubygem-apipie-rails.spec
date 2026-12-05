@@ -3,7 +3,7 @@
 
 Name: rubygem-%{gem_name}
 Version: 1.4.2
-Release: 4%{?dist}
+Release: 5%{?dist}
 Summary: Rails REST API documentation tool
 # The project itself is MIT
 # For ASL 2.0, see https://github.com/Apipie/apipie-rails/issues/66
@@ -14,6 +14,9 @@ Source0: https://rubygems.org/gems/%{gem_name}-%{version}.gem
 # Fix Rails 7.2+ compatibility
 # https://github.com/Apipie/apipie-rails/pull/948
 Patch0: rubygem-apipie-rails-1.4.2-Fix-ActiveSupport-Deprecation-warn-deprecation.patch
+# Make RDoc.to_html compatible with rdoc-8.0
+# https://github.com/Apipie/apipie-rails/pull/971/
+Patch1: rubygem-apipie-rails-pr971-support-rdoc8.patch
 BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
 BuildRequires: ruby
@@ -56,6 +59,7 @@ Documentation for %{name}.
 %setup -q -n %{gem_name}-%{version}
 
 %patch 0 -p1
+%patch 1 -p1
 
 %build
 # Create the gem as gem install only works on a gem file
@@ -126,6 +130,9 @@ popd
 %{gem_instdir}/spec
 
 %changelog
+* Thu Dec 03 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 1.4.2-5
+- Apply upstream patch to support rdoc 8.0
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.2-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

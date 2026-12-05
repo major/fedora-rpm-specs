@@ -30,13 +30,7 @@ D-Bus python bindings for use with python programs.
 
 %package -n python3-dbus
 Summary: D-Bus bindings for python3
-%{?python_provide:%python_provide python3-dbus}
 BuildRequires: python3-devel
-# for py3_build
-BuildRequires: python3dist(setuptools)
-BuildRequires: python3dist(setuptools-scm)
-BuildRequires: python3dist(pip)
-BuildRequires: python3dist(ninja)
 BuildRequires: make
 
 %description -n python3-dbus
@@ -52,24 +46,34 @@ bindings.
 %prep
 %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p1 -n %{srcname}-%{version}
+# patchelf is only needed for manylinux wheel, so we can build without it
+%pyproject_patch_dependency patchelf:ignore
+# see https://github.com/fedora-eln/eln/issues/284 -- wheel is not needed since setuptools 70.1+
+%pyproject_patch_dependency wheel:ignore
+
+%generate_buildrequires
+%pyproject_buildrequires -p
 
 %build
 %meson
 %meson_build
+%pyproject_wheel
 
 %install
 %meson_install
-%py3_install
+%pyproject_install
+%pyproject_save_files -l dbus _dbus_bindings _dbus_glib_bindings
+# the wheel reinstalls the header and pkgconfig files
+# we only keep the ones installed by %%meson_install
+rm -rf %{buildroot}%{_includedir}/python%{python3_version}/%{srcname}
+rm -rf %{buildroot}%{python3_sitearch}/.%{srcname}.mesonpy.libs
 
 %check
 %meson_test
+%pyproject_check_import
 
-%files -n python3-dbus
+%files -n python3-dbus -f %{pyproject_files}
 %doc NEWS
-%license COPYING
-%{python3_sitearch}/*.so
-%{python3_sitearch}/dbus/
-%{python3_sitearch}/dbus_python*egg-info
 
 %files devel
 %doc README doc/API_CHANGES.txt doc/tutorial.txt

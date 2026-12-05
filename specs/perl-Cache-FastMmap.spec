@@ -1,5 +1,5 @@
 Name:           perl-Cache-FastMmap
-Version:        1.65
+Version:        1.67
 Release:        1%{?dist}
 Summary:        Uses an mmap'ed file to act as a shared memory interprocess cache
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -97,6 +97,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Thu Dec 03 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.67-1
+- 1.67 bump (rhbz#2589097)
+
 * Fri Sep 18 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.65-1
 - 1.65 bump (rhbz#2535966)
 

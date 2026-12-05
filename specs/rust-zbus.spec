@@ -6,7 +6,7 @@
 %global crate zbus
 
 Name:           rust-zbus
-Version:        6.3.0
+Version:        6.6.0
 Release:        %autorelease
 Summary:        API for D-Bus communication and its wire format
 
@@ -111,6 +111,30 @@ This package contains library source intended for building other packages which
 use the "comms" feature of the "%{crate}" crate.
 
 %files       -n %{name}+comms-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+core-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+core-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "core" feature of the "%{crate}" crate.
+
+%files       -n %{name}+core-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+core-p2p-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+core-p2p-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "core-p2p" feature of the "%{crate}" crate.
+
+%files       -n %{name}+core-p2p-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+default-rt-devel

@@ -5,7 +5,7 @@
 %global crate char_str
 
 Name:           rust-char_str
-Version:        0.0.4
+Version:        0.0.5
 Release:        %autorelease
 Summary:        Compact owned string types forked from lean_string for Ruff and ty
 

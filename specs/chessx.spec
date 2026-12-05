@@ -26,9 +26,10 @@ URL:            https://sourceforge.net/projects/chessx/
 Source0:        https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tgz
 
 # (downstream patch)
-Patch001:       0001-Work-around-Qt-Wayland-integration-issue.patch
-Patch002:       https://github.com/Isarhamster/chessx/pull/61.patch#/0002-Fix-install-path-of-icons-on-Linux.patch
-Patch003:       https://github.com/Isarhamster/chessx/pull/63.patch#/0003-Allow-linking-against-system-libraries-via-pkg-confi.patch
+Patch:          0001-Work-around-Qt-Wayland-integration-issue.patch
+Patch:          0002-Dont-mess-with-library-paths.patch
+Patch:          https://github.com/Isarhamster/chessx/pull/61.patch#/0003-Fix-install-path-of-icons-on-Linux.patch
+Patch:          https://github.com/Isarhamster/chessx/pull/63.patch#/0004-Allow-linking-against-system-libraries-via-pkg-confi.patch
 
 BuildRequires:  gcc-c++
 %if %{with qt6}

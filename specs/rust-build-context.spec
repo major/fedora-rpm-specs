@@ -5,7 +5,7 @@
 %global crate build-context
 
 Name:           rust-build-context
-Version:        0.1.5
+Version:        0.1.6
 Release:        %autorelease
 Summary:        Make build environment/target information available as constants
 

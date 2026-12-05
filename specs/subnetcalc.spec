@@ -1,5 +1,5 @@
 Name:           subnetcalc
-Version:        2.7.6
+Version:        3.0.0
 Release:        %autorelease
 Summary:        IPv4/IPv6 Subnet Calculator
 License:        GPL-3.0-or-later
@@ -11,6 +11,8 @@ BuildRequires:  gcc gcc-c++
 BuildRequires:  libmaxminddb-devel
 BuildRequires:  cmake
 BuildRequires:  gettext
+# tests
+BuildRequires:  glibc-all-langpacks
 
 %description
 SubNetCalc is an IPv4/IPv6 subnet address calculator. For given IPv4 or IPv6 
@@ -30,6 +32,9 @@ interface ID, etc.).
 %install
 %cmake_install
 %find_lang %{name}
+
+%check
+%ctest
 
 %files -f %{name}.lang
 %doc AUTHORS ChangeLog README.md

@@ -5,8 +5,8 @@
 %global         tarball_name azure_mgmt_sql
 
 Name:           python-%{srcname}
-Version:        4.0.0~b22
-%global         pypi_version    4.0.0b22
+Version:        5.0.0~b2
+%global         pypi_version    5.0.0b2
 Release:        %autorelease
 Summary:        Microsoft Azure SQL Management Client Library for Python
 License:        MIT

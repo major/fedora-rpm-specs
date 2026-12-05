@@ -55,7 +55,7 @@ Summary:        Web Console for Linux servers
 License:        LGPL-2.1-or-later AND GPL-3.0-or-later AND MIT AND CC-BY-SA-3.0 AND BSD-3-Clause
 URL:            https://cockpit-project.org/
 
-Version:        373
+Version:        374
 Release:        1%{?dist}
 Source0:        https://github.com/cockpit-project/cockpit/releases/download/%{version}/cockpit-%{version}.tar.xz
 Source1:        https://github.com/cockpit-project/cockpit/releases/download/%{version}/cockpit-node-%{version}.tar.xz
@@ -382,7 +382,7 @@ Provides: bundled(npm(focus-trap)) = 7.6.6
 Provides: bundled(npm(ipaddr.js)) = 2.5.0
 Provides: bundled(npm(json-stable-stringify-without-jsonify)) = 1.0.1
 Provides: bundled(npm(lodash)) = 4.18.1
-Provides: bundled(npm(markdown-to-jsx)) = 9.10.6
+Provides: bundled(npm(markdown-to-jsx)) = 9.11.0
 Provides: bundled(npm(prop-types)) = 15.8.1
 Provides: bundled(npm(react)) = 18.3.1
 Provides: bundled(npm(react-dom)) = 18.3.1
@@ -667,6 +667,12 @@ via PackageKit.
 
 # The changelog is automatically generated and merged
 %changelog
+* Fri Dec 04 2026 Packit <hello@packit.dev> - 374-1
+- systemd: Fix hiding of tag/priority input fields
+- networking: anaconda installer specific interface detail page
+- tools/make-sysext: Support openSUSE and SLES
+- translations and dependency updates
+
 * Fri Nov 27 2026 Packit <hello@packit.dev> - 373-1
 - Fix cockpit-bridge crash on misconfigured manifest file (rhbz#2491533)
 - Bug fixes

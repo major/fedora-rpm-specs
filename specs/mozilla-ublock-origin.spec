@@ -6,7 +6,7 @@
 %global firefox_inst_dir %{_datadir}/mozilla/extensions/%{firefox_app_id}
 
 Name:           mozilla-ublock-origin
-Version:        1.76.4
+Version:        1.77.4
 Release:        %autorelease
 Summary:        An efficient blocker for Firefox
 

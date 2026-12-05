@@ -1,5 +1,5 @@
 Name:           python-array-api-strict
-Version:        2.0.1
+Version:        2.6.1
 Release:        %{autorelease}
 Summary:        Strict implementation of the Python array API
 
@@ -8,15 +8,15 @@ License:        BSD-3-Clause
 URL:            https://github.com/data-apis/array-api-strict
 Source:         %{pypi_source array_api_strict}
 
-# Fix test_iter with Python 3.14.0b1
-# Rebased from https://github.com/data-apis/array-api-strict/pull/154 (merged)
-Patch:          Fix-test_iter-with-Python-3.14-beta-1.patch
-
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
 BuildRequires:  python3-hypothesis
+
+# To manipulate pyproject.toml
+BuildRequires:  tomcli
+
 
 %global _description %{expand:
 array_api_strict is a strict, minimal implementation of the Python array API.
@@ -41,6 +41,8 @@ Summary:        %{summary}
 
 %prep
 %autosetup -p1 -n array_api_strict-%{version}
+# Relax requirements to meet Fedora availability
+tomcli set pyproject.toml arrays str 'build-system.requires' 'setuptools >= 61.0' 'setuptools_scm>8'
 
 %generate_buildrequires
 %pyproject_buildrequires

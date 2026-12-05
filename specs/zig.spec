@@ -3,17 +3,24 @@
 %if 0%{?rhel}
 # Zig depends on a C compiler (gcc) during bootstrapping.
 # Older versions of gcc fail to compile the transpiled source, so limit to x86_64.
-%global         zig_arches x86_64
+%global         zig_arches %{x86_64}
 %else
 # Supported architectures: https://ziglang.org/download/VERSION/release-notes.html#Support-Table
-%global         zig_arches x86_64 aarch64 riscv64 %{mips64}
+%global         zig_arches %{x86_64} %{arm64} riscv64 %{mips64} ppc64le
 %endif
+
+%bcond toolchain_clang 0
 
 # GCC < 16.0 miscompiles on RISC-V; use Clang instead on older Fedora versions
 %ifarch riscv64
-%if 0%{?fedora} < 44
+%if 0%{?fedora} && 0%{?fedora} < 44
 %bcond toolchain_clang 1
 %endif
+%endif
+
+# LTO related link failure with GCC
+%ifarch ppc64le
+%bcond toolchain_clang 1
 %endif
 
 %if %{with toolchain_clang}
@@ -27,24 +34,20 @@
 # dependency versions and cache
 
 # Compatible LLVM/Clang version definitions
-%if 0%{?fedora} >= 44 || 0%{?rhel} >= 11 || (0%{?rhel} == 10 && "%{?distcore}" != ".el10_2" && "%{?dist}" != ".el10_2")
-%global         llvm_compat 21
+%if 0%{?fedora} >= 45 || 0%{?rhel} >= 11
+%global         llvm_compat 22
 %endif
-%global         llvm_version 21.1.8
+%global         llvm_version 22.1.8
 
 %global zig_cache_dir %{_vpath_builddir}/zig-cache
 
-
 # build conditionals
-
 %bcond bootstrap 0
 %bcond docs      %{without bootstrap}
 %bcond macro     %{without bootstrap}
 %bcond test      1
 
-
 # build and install options
-
 %global zig_build_options %{shrink: \
     --verbose \
     --release=fast \
@@ -52,11 +55,9 @@
     \
     -Dtarget=native \
     -Dcpu=baseline \
-    --zig-lib-dir lib \
     --build-id=sha1 \
     \
     --cache-dir "%{zig_cache_dir}" \
-    --global-cache-dir "%{zig_cache_dir}" \
     \
     -Dversion-string="%{?dev_version}%{!?dev_version:%{version}}" \
     -Dstatic-llvm=false \
@@ -73,23 +74,22 @@
 }
 
 Name:           zig
-Version:        0.16.0
+Version:        0.17.1
 Release:        %autorelease
 Summary:        Programming language for maintaining robust, optimal, and reusable software
 
 # The minisign file references a specific archive name so we store for ease of use
 %global         archive_name %{name}-%{version}.tar.xz
 
-License:        MIT AND NCSA AND LGPL-2.1-or-later AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND GPL-2.0-or-later AND GPL-2.0-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND Inner-Net-2.0 AND ISC AND LicenseRef-Fedora-Public-Domain AND GFDL-1.1-or-later AND ZPL-2.1
+License:        MIT AND Apache-2.0 WITH LLVM-exception AND NCSA AND LGPL-2.1-or-later AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND GPL-2.0-or-later AND GPL-2.0-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND BSD-2-Clause AND CC0-1.0 AND Inner-Net-2.0 AND ISC AND LicenseRef-Fedora-Public-Domain AND GFDL-1.1-or-later AND ZPL-2.1
 URL:            https://ziglang.org
 Source0:        %{url}/download/%{version}/%{archive_name}
 Source1:        %{url}/download/%{version}/%{archive_name}.minisig
 Source2:        macros.%{name}
 
-# Remove native lib directories from rpath
-# this is unlikely to be upstreamed in its current state because upstream
-# wants to work around the shortcomings of NixOS
-Patch0:         0001-remove-native-lib-directories-from-rpath.patch
+# Prevents rpaths from being included for native builds
+# https://codeberg.org/ziglang/zig/pulls/35778
+Patch0:         0001-compiler-don-t-include-lib-directory-as-rpath-for-na.patch
 
 # LLVM on RHEL/EPEL only provides fewer targets so we patch the required targets down
 # Targets come from https://src.fedoraproject.org/rpms/llvm/blob/rawhide/f/llvm.spec
@@ -107,13 +107,13 @@ BuildRequires:  clang%{?llvm_compat}-devel
 BuildRequires:  lld%{?llvm_compat}-devel
 BuildRequires:  zlib-devel
 BuildRequires:  libxml2-devel
-# for man page generation
-BuildRequires:  help2man
 # for signature verification
 BuildRequires:  minisign
 
 %if %{without bootstrap}
-BuildRequires:  (zig >= 0.16 with zig < 0.17)
+BuildRequires:  (zig >= 0.17 with zig < 0.18)
+# for man page generation
+BuildRequires:  help2man
 %endif
 
 %if %{with test}
@@ -122,37 +122,39 @@ BuildRequires:  elfutils-libelf-devel
 BuildRequires:  libstdc++-static
 %endif
 
-Requires:       %{name}-libs = %{version}
-
-# These packages are bundled as source
-
-# Apache-2.0 WITH LLVM-exception OR NCSA OR MIT
-Provides: bundled(compiler-rt) = %{llvm_version}
-# LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only
-Provides: bundled(glibc) = 2.43
-# Apache-2.0 WITH LLVM-exception OR MIT OR NCSA
-Provides: bundled(libcxx) = %{llvm_version}
-# Apache-2.0 WITH LLVM-exception OR MIT OR NCSA
-Provides: bundled(libcxxabi) = %{llvm_version}
-# NCSA
-Provides: bundled(libunwind) = %{llvm_version}
-# BSD, LGPG, ZPL
-Provides: bundled(mingw) = 3839e21b08807479a31d5a9764666f82ae2f0356
-# MIT
-Provides: bundled(musl) = 1.2.5
-# Apache-2.0 WITH LLVM-exception AND Apache-2.0 AND MIT AND BSD-2-Clause
-Provides: bundled(wasi-libc) = d03829489904d38c624f6de9983190f1e5e7c9c5
+Requires:       %{name}-libs = %{version}-%{release}
 
 ExclusiveArch: %{zig_arches}
 
 %description
-Zig is an open-source programming language designed for robustness, optimality,
-and clarity. This package provides the zig compiler and the associated runtime.
+Zig is an open-source programming language designed for robustness, optimal
+performance, and clarity. This package provides the zig compiler and the
+associated runtime.
 
 # The Zig stdlib only contains uncompiled code
 %package libs
 Summary:        %{name} Standard Library
 BuildArch:      noarch
+
+# These packages are bundled as source under %%{_prefix}/lib/%%{name}
+# Apache-2.0 WITH LLVM-exception OR NCSA OR MIT
+Provides: bundled(compiler-rt) = %{llvm_version}
+# LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.0-or-later AND Unicode-3.0 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only
+Provides: bundled(glibc-devel) = 2.44
+# Apache-2.0 WITH LLVM-exception OR MIT OR NCSA
+Provides: bundled(libcxx) = %{llvm_version}
+# Apache-2.0 WITH LLVM-exception OR MIT OR NCSA
+Provides: bundled(libcxxabi) = %{llvm_version}
+# Apache-2.0 WITH LLVM-exception
+Provides: bundled(libtsan) = %{llvm_version}
+# NCSA
+Provides: bundled(libunwind) = %{llvm_version}
+# BSD, LGPL, ZPL
+Provides: bundled(mingw) = 31bd54ab7d5fe03c67ed2bb1a57e531b9c7f8cc4
+# MIT
+Provides: bundled(musl) = 1.2.5
+# Apache-2.0 WITH LLVM-exception AND Apache-2.0 AND MIT AND BSD-2-Clause AND CC0-1.0
+Provides: bundled(wasi-libc) = c89896107d7b57aef69dcadede47409ee4f702ee
 
 %description libs
 %{name} Standard Library
@@ -161,7 +163,7 @@ BuildArch:      noarch
 %package doc
 Summary:        Documentation for %{name}
 BuildArch:      noarch
-Requires:       %{name} = %{version}
+Requires:       %{name} = %{version}-%{release}
 
 %description doc
 Documentation for %{name}. For more information, visit %{url}
@@ -170,8 +172,10 @@ Documentation for %{name}. For more information, visit %{url}
 %if %{with macro}
 %package        rpm-macros
 Summary:        Common RPM macros for %{name}
+License:        MIT
 Requires:       rpm
 BuildArch:      noarch
+Requires:       zig-srpm-macros
 
 %description    rpm-macros
 This package contains common RPM macros for %{name}.
@@ -197,6 +201,9 @@ rm -f stage1/zig1.wasm
 # Zig generates a large C file for bootstrapping which does not
 # behave well with ccache so we explicitly disable it.
 export CCACHE_DISABLE=1
+
+export ZIG_GLOBAL_CACHE_DIR="%{zig_cache_dir}"
+export ZIG_LIB_DIR="lib"
 
 # zig doesn't know how to dynamically link llvm on its own so we need cmake to generate a header ahead of time
 # if we provide the header we need to also build zigcpp
@@ -235,11 +242,11 @@ help2man --no-discard-stderr --no-info "./zig-out/bin/zig" --version-option=vers
 %endif
 
 %install
+export ZIG_GLOBAL_CACHE_DIR="%{zig_cache_dir}"
+export ZIG_LIB_DIR="lib"
 %if %{with bootstrap}
 %cmake_install
-%if 0%{?rhel}
 rm -rf %{buildroot}%{_prefix}/doc
-%endif
 %else
 DESTDIR="%{buildroot}" zig build install %{zig_install_options}
 
@@ -253,6 +260,7 @@ install -D -pv -m 0644 %{SOURCE2} %{buildroot}%{_rpmmacrodir}/macros.%{name}
 
 %if %{with test}
 %check
+export ZIG_GLOBAL_CACHE_DIR="%{zig_cache_dir}"
 # Run reduced set of tests, based on the Zig CI
 "%{buildroot}%{_bindir}/zig" test test/behavior.zig -Itest
 %endif
@@ -265,6 +273,7 @@ install -D -pv -m 0644 %{SOURCE2} %{buildroot}%{_rpmmacrodir}/macros.%{name}
 %endif
 
 %files libs
+%license LICENSE
 %{_prefix}/lib/%{name}
 
 %if %{with docs}
@@ -276,6 +285,7 @@ install -D -pv -m 0644 %{SOURCE2} %{buildroot}%{_rpmmacrodir}/macros.%{name}
 
 %if %{with macro}
 %files rpm-macros
+%license LICENSE
 %{_rpmmacrodir}/macros.%{name}
 %endif
 

@@ -2,16 +2,12 @@
 %global debug_package %{nil}
 
 Name:           parallel-hashmap
-Version:        2.0.0
+Version:        2.1.0
 Release:        %autorelease
 Summary:        Family of header-only hashmap and btree containers
 License:        Apache-2.0
 URL:            https://github.com/greg7mdp/parallel-hashmap
 Source:         %{url}/archive/v%{version}/parallel-hashmap-%{version}.tar.gz
-# https://github.com/greg7mdp/parallel-hashmap/commit/8bd66dc8ed98ba0e941864edf4d3670e60543f8b
-Patch:          0001-CMakeLists.txt-use-external-gtest-fallback-to-fetching-the-source-288.patch
-# https://github.com/greg7mdp/parallel-hashmap/commit/8d29d955366a90ffbdb50d3b57694a3b765e17eb
-Patch:          0002-Download-gtest-unless-PHMAP_DOWNLOAD_GTEST-is-turned-off.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  cmake

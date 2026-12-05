@@ -50,6 +50,8 @@ BuildRequires: nodejs-lightningcss
 BuildRequires: nodejs-tailwindcss-oxide
 BuildRequires: nodejs-oxc-parser
 BuildRequires: nodejs-oxc-resolver
+# llhttp.wasm for the msw-based specs run in %check
+BuildRequires: nodejs-undici
 
 %electron_req
 Requires: podman
@@ -195,9 +197,9 @@ Provides: bundled(nodejs-ws)
 # Fonts bundled in the renderer (vite copies them into the app output)
 # resources/app/packages/renderer/dist/assets/fa-*.woff2 https://fontawesome.com/ OFL-1.1
 Provides: bundled(fontawesome-fonts) = 7.3.1
-# resources/app/packages/renderer/dist/assets/codicon-*.ttf https://github.com/microsoft/vscode-codicons
-# (from monaco-editor; the font's own license still needs to be verified: the
-# monaco-editor package is MIT, upstream codicons may be CC-BY-4.0)
+# resources/app/packages/renderer/dist/codicon-*.ttf https://github.com/microsoft/vscode-codicons
+# (from monaco-editor; the font files are CC-BY-4.0, already covered by the
+# CC-BY-4.0 entries in License:)
 Provides: bundled(codicon-fonts)
 # The kind-icon, kube and podman woff2 icon fonts in extensions/* are the
 # project's own logo glyphs, not third-party fonts, so are not listed above.
@@ -384,32 +386,15 @@ mkdir -p "$HOME"
 # download is disabled in this build).  Point it at the system Electron instead.
 export ELECTRON_OVERRIDE_DIST_PATH=%{_libdir}/electron
 
-# Specs that use msw (a devDependency used only for tests) cannot run: its
+# Specs that use msw (a devDependency used only for tests): its
 # @mswjs/interceptors loads lib/node/llhttp/llhttp.wasm when it is imported.
-# That is a prebuilt WASM blob, which is removed from the source bundle, so
-# each of these suites fails to load.  Remove them from the build tree (this is
-# a copy) so that they are not run.  The files are found by what they import,
-# so the list needs no maintenance; each removed file is printed in the log.
-#
-# TODO: to run these specs, provide llhttp.wasm from a separate package built
-# from source (like nodejs-lightningcss and the other native modules we use) and
-# symlink or install it as node_modules/@mswjs/interceptors/lib/node/llhttp/llhttp.wasm.
-# Notes for whoever packages it:
-#   - The .wasm is not in the npm tarball of @mswjs/interceptors (only lib/ and
-#     src/ are); the build recipe and the C wrapper are in
-#     https://github.com/mswjs/interceptors at the matching tag.
-#   - It is a custom wrapper around llhttp (imports env.wasm_on_* callbacks;
-#     exports memory, llhttp_alloc, malloc, free, _initialize, llhttp_execute and
-#     the llhttp_get_* accessors), built for wasm with a WASI libc.  Fedora has
-#     clang, lld and wasi-libc-devel; whether clang has the wasm32 target enabled
-#     has not been checked.
-#   - Find which llhttp release it is built from (the Fedora llhttp is 9.3.1)
-#     before assuming the system library sources can be used.
-# Once the file exists, the find below should be dropped.
-find . -path '*/node_modules' -prune -o -type f \
-    \( -name '*.spec.*' -o -name '*.test.*' \) -print0 |
-    xargs -r0 grep -lZE "['\"]msw(/[a-z]+)?['\"]" |
-    xargs -r0 rm -fv
+# That prebuilt WASM blob is removed from the source bundle, so provide the
+# llhttp.wasm that the system nodejs-undici package builds from source.  It has
+# the same interface msw uses (the eight env.wasm_on_* callbacks and the
+# llhttp_alloc/llhttp_execute/llhttp_get_* exports).  This is test-only: the
+# symlink is made in the build tree and is not installed.
+find node_modules -type d -path '*/@mswjs/interceptors/lib/node/llhttp' -print0 |
+    xargs -r0 -I{} ln -sfv /usr/lib/node_modules/undici/lib/llhttp/llhttp.wasm {}/llhttp.wasm
 
 # Run every vitest project that upstream's "test:unit" script runs (plain
 # "vitest --run": the projects are discovered from the vite/vitest configs, so

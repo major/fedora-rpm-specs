@@ -167,13 +167,13 @@ Summary: The Linux kernel
 %define specrpmversion 7.4.0
 %define specversion 7.4.0
 %define patchversion 7.4
-%define pkgrelease 0.rc5.261202g693c2e04e3f1.42
+%define pkgrelease 0.rc5.261203gd06ce6f1eb5e.43
 %define kversion 7
-%define tarfile_release 7.4-rc5-48-g693c2e04e3f1
+%define tarfile_release 7.4-rc5-103-gd06ce6f1eb5e
 # This is needed to do merge window version magic
 %define patchlevel 4
 # The Release tag, including the configurable %%{?dist} tag
-%define specrelease 0.rc5.261202g693c2e04e3f1.42%{?buildid}%{?dist}
+%define specrelease 0.rc5.261203gd06ce6f1eb5e.43%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 7.4.0
 
@@ -719,7 +719,6 @@ Release: %{specrelease}
 # DO NOT CHANGE THE 'ExclusiveArch' LINE TO TEMPORARILY EXCLUDE AN ARCHITECTURE BUILD.
 # SET %%nobuildarches (ABOVE) INSTEAD
 ExclusiveArch: noarch x86_64 s390x aarch64 ppc64le riscv64
-ExclusiveOS: Linux
 %ifnarch %{nobuildarches}
 Requires: %{name}-core-uname-r = %{KVERREL}
 Requires: %{name}-modules-uname-r = %{KVERREL}
@@ -758,7 +757,7 @@ BuildRequires: rsync
 BuildRequires: xmlto, asciidoc, python3-sphinx, python3-sphinx_rtd_theme
 %endif
 %if %{with_perf}
-BuildRequires: zlib-devel binutils-devel newt-devel perl(ExtUtils::Embed) bison flex xz-devel
+BuildRequires: zlib-devel binutils-devel newt-devel perl(ExtUtils::Embed) xz-devel
 BuildRequires: audit-libs-devel python3-setuptools
 BuildRequires: capstone-devel
 BuildRequires: elfutils-debuginfod-client-devel
@@ -800,7 +799,7 @@ BuildRequires: libnl3-devel
 %endif
 
 %if %{with_ynl}
-BuildRequires: python3-pyyaml python3-jsonschema python3-pip python3-setuptools >= 61
+BuildRequires: python3-jsonschema python3-pip python3-setuptools >= 61
 BuildRequires: (python3-wheel if python3-setuptools < 70)
 %endif
 
@@ -884,8 +883,6 @@ BuildRequires: lld
 
 %if %{with_efiuki}
 BuildRequires: dracut
-# For dracut UEFI uki binaries
-BuildRequires: binutils
 # For the initrd
 BuildRequires: lvm2
 # For systemd-stub and systemd-pcrphase
@@ -1287,7 +1284,7 @@ Summary: The perf library from kernel source
 This package contains the kernel source perf library.
 
 %package -n libperf-devel
-Summary: Developement files for the perf library from kernel source
+Summary: Development files for the perf library from kernel source
 Requires: libperf = %{specrpmversion}-%{release}
 %description -n libperf-devel
 This package includes libraries and header files needed for development
@@ -1319,13 +1316,13 @@ This package contains the tools/ directory from the kernel source
 and the supporting documentation.
 
 %package -n %{name}-tools-libs
-Summary: Libraries for the kernels-tools
+Summary: Libraries for the kernel-tools
 %description -n %{name}-tools-libs
 This package contains the libraries built from the tools/ directory
 from the kernel source.
 
 %package -n %{name}-tools-libs-devel
-Summary: Assortment of tools for the Linux kernel
+Summary: Development files for the kernel-tools libraries
 Requires: %{name}-tools = %{specrpmversion}-%{release}
 Requires: %{name}-tools-libs = %{specrpmversion}-%{release}
 Provides: %{name}-tools-devel
@@ -1426,7 +1423,6 @@ This package provides debug information for the rv package.
 %if %{with_kmap} && %{with_base}
 %package -n %{name}-kmap-internal
 Summary: Kernel source-to-module mapping data and module list
-BuildRequires: python3
 %description -n %{name}-kmap-internal
 The %{name}-kmap-internal package contains a JSON mapping file that describes
 which C source files contributed to each kernel module and to the built-in
@@ -1465,7 +1461,7 @@ Kernel sample programs and selftests.
 
 %define kernel_gcov_package() \
 %package %{?1:%{1}-}gcov\
-Summary: gcov graph and source files for coverage data collection.\
+Summary: gcov graph and source files for coverage data collection\
 %description %{?1:%{1}-}gcov\
 %{?1:%{1}-}gcov includes the gcov graph and source files for gcov coverage collection.\
 %{nil}
@@ -1477,7 +1473,7 @@ AutoReqProv: no
 %description -n %{name}-abi-stablelists
 The kABI package contains information pertaining to the Red Hat Enterprise
 Linux kernel ABI, including lists of kernel symbols that are needed by
-external Linux kernel modules, and a yum plugin to aid enforcement.
+external Linux kernel modules.
 %endif
 
 %if %{with_kabidw_base}
@@ -1558,7 +1554,7 @@ This meta package is used to install matching core and devel packages for a give
 #
 %define kernel_modules_extra_matched_package() \
 %package modules-extra-matched\
-Summary: Meta package which requires modules-extra to be installed for all kernels.\
+Summary: Meta package which requires modules-extra to be installed for all kernels\
 %description modules-extra-matched\
 This meta package provides a single reference that other packages can Require to have modules-extra installed for all kernels.\
 %{nil}
@@ -1569,7 +1565,7 @@ This meta package provides a single reference that other packages can Require to
 #
 %define kernel_modules_internal_package() \
 %package %{?1:%{1}-}modules-internal\
-Summary: Extra kernel modules to match the %{?1:%{1} }kernel\
+Summary: Extra/test kernel modules to match the %{?1:%{1} }kernel\
 Provides: installonlypkg(kernel-module)\
 Provides: %{name}%{?1:-%{1}}-modules-internal-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Requires: %{name}-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
@@ -1579,7 +1575,7 @@ Supplements: (%{name}-selftests-internal-present and %{name}-uname-r = %{KVERREL
 AutoReq: no\
 AutoProv: yes\
 %description %{?1:%{1}-}modules-internal\
-This package provides kernel modules for the %{?1:%{1} }kernel package for Red Hat internal usage.\
+This package provides extra/test kernel modules for the %{?1:%{1} }kernel package.\
 %{nil}
 
 #
@@ -1612,7 +1608,7 @@ This package provides less commonly used kernel modules for the %{?1:%{1} }kerne
 #
 %define kernel_modules_package() \
 %package %{?1:%{1}-}modules\
-Summary: kernel modules to match the %{?1:%{1}-}core kernel\
+Summary: Kernel modules to match the %{?1:%{1} }kernel\
 Provides: installonlypkg(kernel-module)\
 Provides: %{name}%{?1:-%{1}}-modules-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Requires: %{name}-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
@@ -1629,7 +1625,7 @@ This package provides commonly used kernel modules for the %{?1:%{1}-}core kerne
 #
 %define kernel_modules_core_package() \
 %package %{?1:%{1}-}modules-core\
-Summary: Core kernel modules to match the %{?1:%{1}-}core kernel\
+Summary: Core kernel modules to match the %{?1:%{1} }kernel\
 Provides: installonlypkg(kernel-module)\
 Provides: %{name}%{?1:-%{1}}-modules-core-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Requires: %{name}-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
@@ -1645,7 +1641,7 @@ This package provides essential kernel modules for the %{?1:%{1}-}core kernel pa
 #
 %define kernel_meta_package() \
 %package %{1}\
-summary: kernel meta-package for the %{1} kernel\
+Summary: Kernel meta-package for the %{1} kernel\
 Requires: %{name}-%{1}-core-uname-r = %{KVERREL}%{uname_suffix %{1}}\
 Requires: %{name}-%{1}-modules-uname-r = %{KVERREL}%{uname_suffix %{1}}\
 Requires: %{name}-%{1}-modules-core-uname-r = %{KVERREL}%{uname_suffix %{1}}\
@@ -1729,7 +1725,7 @@ Conflicts: %{name}%{?1:-%{1}}-core = %{specrpmversion}-%{release}\
 #
 %define kernel_modules_partner_package() \
 %package %{?1:%{1}-}modules-partner\
-Summary: Extra kernel modules to match the %{?1:%{1} }kernel\
+Summary: Kernel modules used by Red Hat partners to match the %{?1:%{1} }kernel\
 Provides: installonlypkg(kernel-module)\
 Provides: %{name}%{?1:-%{1}}-modules-partner-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Requires: %{name}-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
@@ -1738,7 +1734,7 @@ Requires: %{name}%{?1:-%{1}}-modules-core-uname-r = %{KVERREL}%{uname_suffix %{?
 AutoReq: no\
 AutoProv: yes\
 %description %{?1:%{1}-}modules-partner\
-This package provides kernel modules for the %{?1:%{1} }kernel package for Red Hat partners usage.\
+This package provides kernel modules for the %{?1:%{1} }kernel package for use by Red Hat partners.\
 %{nil}
 
 # Now, each variant package.
@@ -1767,7 +1763,7 @@ The debug kernel package contains a variant of the ARM64 Linux kernel using
 a 16K page size.
 This variant of the kernel has numerous debugging options enabled.
 It should only be installed when trying to gather additional information
-on kernel bugs, as some of these options impact performance noticably.
+on kernel bugs, as some of these options impact performance noticeably.
 %endif
 
 %if %{with_arm64_64k_base}
@@ -1786,7 +1782,7 @@ The debug kernel package contains a variant of the ARM64 Linux kernel using
 a 64K page size.
 This variant of the kernel has numerous debugging options enabled.
 It should only be installed when trying to gather additional information
-on kernel bugs, as some of these options impact performance noticably.
+on kernel bugs, as some of these options impact performance noticeably.
 %endif
 
 %if %{with_debug} && %{with_realtime}
@@ -1800,7 +1796,7 @@ input and output, etc.
 
 This variant of the kernel has numerous debugging options enabled.
 It should only be installed when trying to gather additional information
-on kernel bugs, as some of these options impact performance noticably.
+on kernel bugs, as some of these options impact performance noticeably.
 %endif
 
 %if %{with_realtime_base}
@@ -1827,7 +1823,7 @@ The debug kernel package contains a variant of the ARM64 Linux PREEMPT_RT kernel
 a 64K page size.
 This variant of the kernel has numerous debugging options enabled.
 It should only be installed when trying to gather additional information
-on kernel bugs, as some of these options impact performance noticably.
+on kernel bugs, as some of these options impact performance noticeably.
 %endif
 
 %if %{with_debug} && %{with_automotive} && !%{with_automotive_build}
@@ -1841,7 +1837,7 @@ input and output, etc.
 
 This variant of the kernel has numerous debugging options enabled.
 It should only be installed when trying to gather additional information
-on kernel bugs, as some of these options impact performance noticably.
+on kernel bugs, as some of these options impact performance noticeably.
 %endif
 
 %if %{with_automotive_base}
@@ -1863,7 +1859,7 @@ input and output, etc.
 
 This variant of the kernel has numerous debugging options enabled.
 It should only be installed when trying to gather additional information
-on kernel bugs, as some of these options impact performance noticably.
+on kernel bugs, as some of these options impact performance noticeably.
 %endif
 
 %if %{with_stock_base}
@@ -3487,7 +3483,7 @@ popd
 %{log_msg "start install docs"}
 # Make the HTML pages.
 %{log_msg "build html docs"}
-%{__make} PYTHON=/usr/bin/python3 htmldocs
+%{__make} PYTHON=%{python3} htmldocs
 
 # sometimes non-world-readable files sneak into the kernel source tree
 chmod -R a=rX Documentation
@@ -3998,9 +3994,9 @@ fi\
 %endif\
 rm -f %{_localstatedir}/lib/rpm-state/%{name}/installing_core_%{KVERREL}%{?-v:+%{-v*}}\
 /bin/kernel-install add %{KVERREL}%{?-v:+%{-v*}} /lib/modules/%{KVERREL}%{?-v:+%{-v*}}/vmlinuz%{?-u:-%{-u*}.efi} || exit 0\
-if [[ ! -e "/boot/symvers-%{KVERREL}%{?-v:+%{-v*}}.%compext" ]]; then\
+if [ ! -e "/boot/symvers-%{KVERREL}%{?-v:+%{-v*}}.%compext" ]; then\
     cp "/lib/modules/%{KVERREL}%{?-v:+%{-v*}}/symvers.%compext" "/boot/symvers-%{KVERREL}%{?-v:+%{-v*}}.%compext"\
-    if command -v restorecon &>/dev/null; then\
+    if command -v restorecon >/dev/null 2>&1; then\
         restorecon "/boot/symvers-%{KVERREL}%{?-v:+%{-v*}}.%compext"\
     fi\
 fi\
@@ -4042,7 +4038,8 @@ exit 0\
 #
 # This macro defines a %%post script for a kernel package and its devel package.
 #	%%kernel_variant_post [-v <subpackage>] [-r <replace>]
-# More text can follow to go at the end of this variant's %%post.
+# A variant-specific addition to its %%post go before %%end at the end of this
+# macro; e.g. %%if "%%{?-v*}" == "rt"\ ... %%endif\ %%end\
 #
 # Options:
 #   -v <variant>: Variant name (e.g., "debug", "rt")
@@ -4068,12 +4065,13 @@ exit 0\
 %{expand:%%kernel_variant_verify %{?-v*:-v %{-v*}}}\
 %{expand:%%post %{?-v*:%{-v*}-}core}\
 %{-r:\
-if [ `uname -i` == "x86_64" ] &&\
+if [ `uname -i` = "x86_64" ] &&\
    [ -f /etc/sysconfig/kernel ]; then\
   /bin/sed -r -i -e 's/^DEFAULTKERNEL=%{-r*}$/DEFAULTKERNEL=kernel%{?-v:-%{-v*}}/' /etc/sysconfig/kernel || exit 0\
 fi}\
 mkdir -p %{_localstatedir}/lib/rpm-state/%{name}\
 touch %{_localstatedir}/lib/rpm-state/%{name}/installing_core_%{KVERREL}%{?-v:+%{-v*}}\
+%end\
 %{nil}
 
 #
@@ -4081,6 +4079,8 @@ touch %{_localstatedir}/lib/rpm-state/%{name}/installing_core_%{KVERREL}%{?-v:+%
 #	%%kernel_variant_preun [-v <subpackage>] [-u uki-suffix] [-e]
 # Add kernel-install's --entry-type=type1|type2|all option (if supported) to limit removal
 # to a specific boot entry type.
+# A variant-specific addition to its %%preun go before %%end at the end of this
+# macro; e.g. %%if "%%{?-v*}" == "rt"\ ... %%endif\ %%end\
 #
 # Options:
 #   -v <variant>: Variant name (e.g., "debug", "rt")
@@ -4106,6 +4106,7 @@ then\
 fi\
 %endif\
 %endif\
+%end\
 %{nil}
 
 %if %{with_stock_base} && %{with_efiuki}
@@ -4239,7 +4240,6 @@ fi\
 %if %{with_kabidw_base}
 %ifarch x86_64 s390x ppc64le aarch64 riscv64
 %files -n %{name}-kabidw-base-internal
-%defattr(-,root,root)
 /kabidw-base/%{_target_cpu}*/*
 %endif
 %endif
@@ -4247,7 +4247,6 @@ fi\
 # only some architecture builds need kernel-doc
 %if %{with_doc}
 %files doc
-%defattr(-,root,root)
 %{_datadir}/doc/kernel-doc-%{specversion}-%{pkgrelease}/Documentation/*
 %dir %{_datadir}/doc/kernel-doc-%{specversion}-%{pkgrelease}/Documentation
 %dir %{_datadir}/doc/kernel-doc-%{specversion}-%{pkgrelease}
@@ -4429,7 +4428,6 @@ fi\
 
 %if %{with_kmap} && %{with_base}
 %files -n %{name}-kmap-internal
-%defattr(-,root,root)
 %{_datadir}/%{name}-kmap-internal/
 %endif
 
@@ -4538,6 +4536,9 @@ fi\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/modules.builtin*\
 %attr(0644, root, root) /lib/modules/%{KVERREL}%{?3:+%{3}}/vmlinuz-virt.efi\
 %attr(0644, root, root) /lib/modules/%{KVERREL}%{?3:+%{3}}/.vmlinuz-virt.efi.hmac\
+# kernel-install copies a uki image to <entry_token>-KVERREL.efi. <entry_token> is known only at\
+# install time, so the following records a ghost file with a literal * in the name. Informational\
+# only as rpm can not use this to modify the real file. kernel-install properly adds/removes still.\
 %ghost /%{image_install_path}/efi/EFI/Linux/*-%{KVERREL}%{?3:+%{3}}.efi\
 %{expand:%%files %{?3:%{3}-}uki-virt-addons}\
 %dir /lib/modules/%{KVERREL}%{?3:+%{3}}/vmlinuz-virt.efi.extras.optional/ \
@@ -4612,9 +4613,27 @@ fi\
 #
 #
 %changelog
-* Wed Dec 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.693c2e04e3f1.42]
+* Thu Dec 03 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.d06ce6f1eb5e.43]
 - Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
 - sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+
+* Thu Dec 03 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.d06ce6f1eb5e.42]
+- redhat/configs: riscv: enable 64 MiB default CMA area (Iker Pedrosa)
+- redhat/Makefile: remove an empty line from the dist-fedora-release rule (Jan Stancek)
+- redhat/Makefile: drop the quotes from DIST_PUSH and RH_DIST_GIT_TEST (Jan Stancek)
+- redhat/Makefile: add the release files with one git command (Jan Stancek)
+- redhat/Makefile: do not update the release on a dry run (Jan Stancek)
+- redhat/Makefile: print the DISTLOCALVERSION message in one place (Jan Stancek)
+- redhat/Makefile: use RELEASE_LOCALVERSION for the release commit (Jan Stancek)
+- redhat/configs: Remove CONFIG_CRYPTO_SHA256_S390 & CONFIG_CRYPTO_SHA256_RISCV64 (Eric Chanudet)
+- redhat/configs: Remove CONFIG_CRYPTO_SHA256_ARM (Eric Chanudet)
+- redhat: Remove comments leaked into variant -core packages (Charles Haithcock)
+- redhat: Making scriplets POSIX compliant (Charles Haithcock)
+- redhat: A series of spec hygiene changes (Charles Haithcock)
+- redhat: Spelling/grammar revisions and description updates (Charles Haithcock)
+- redhat/configs: Disable Ssqosid support on RISC-V (Charles Mirabile)
+- redhat/configs: Merge shared RISC-V config into common (Charles Mirabile)
+- Linux v7.4.0-0.rc5.d06ce6f1eb5e
 
 * Wed Dec 02 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc5.693c2e04e3f1.41]
 - Linux v7.4.0-0.rc5.693c2e04e3f1

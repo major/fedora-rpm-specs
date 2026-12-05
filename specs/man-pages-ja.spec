@@ -1,5 +1,5 @@
 Name: man-pages-ja
-Version: 20260815
+Version: 20261115
 Release: %autorelease
 
 # BSD-3-Clause - shadow, bsd-games, byacc, bzip2, dhcpcd, dump, file, hdparm, rssh, tcp_wrappers, tcsh

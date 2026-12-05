@@ -1,7 +1,7 @@
-%global sover 1.8.3
+%global sover 1.8.4
 
 Name:           liquid-dsp
-Version:        1.8.3
+Version:        1.8.4
 Release:        1%{?dist}
 Summary:        Digital Signal Processing Library for Software-Defined Radios
 
@@ -68,6 +68,9 @@ popd > /dev/null 2>&1
 
 
 %changelog
+* Thu Dec 03 2026 Richard Shaw <hobbes1069@gmail.com> - 1.8.4-1
+- Update to 1.8.4.
+
 * Mon Sep 28 2026 Richard Shaw <hobbes1069@gmail.com> - 1.8.3-1
 - Update to 1.8.3.
 

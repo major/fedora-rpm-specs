@@ -5,7 +5,7 @@
 %global crate impl-more
 
 Name:           rust-impl-more
-Version:        0.3.10
+Version:        0.3.11
 Release:        %autorelease
 Summary:        Concise, declarative trait implementation macros
 

@@ -73,6 +73,9 @@ with text processing functionality needed for AI.
 
 rm -rf third_party/*
 
+# torch/include/ATen/ATen.h:5:2: error: #error C++20 or later compatible compiler is required to use ATen.
+sed -i -e 's@set(CMAKE_CXX_STANDARD 17)@set(CMAKE_CXX_STANDARD 20)@' CMakeLists.txt
+
 %generate_buildrequires
 %pyproject_buildrequires
 

@@ -12,8 +12,8 @@
 Name:           php-pecl-lzf
 Summary:        Extension to handle LZF de/compression
 License:        PHP-3.01
-Version:        1.7.0
-Release:        20%{?dist}
+Version:        1.7.1
+Release:        1%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
@@ -71,6 +71,7 @@ install -D -p -m 644 %{ini_name} %{buildroot}%{php_inidir}/%{ini_name}
 %license LICENSE
 %doc composer.json
 %doc CREDITS
+%doc *.md
 %doc examples
 
 %config(noreplace) %{php_inidir}/%{ini_name}
@@ -78,6 +79,9 @@ install -D -p -m 644 %{ini_name} %{buildroot}%{php_inidir}/%{ini_name}
 
 
 %changelog
+* Fri Dec  4 2026 Remi Collet <remi@remirepo.net> - 1.7.1-1
+- update to 1.7.1
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.7.0-20
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

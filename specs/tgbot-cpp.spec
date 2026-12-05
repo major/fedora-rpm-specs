@@ -1,79 +1,74 @@
-Name: tgbot-cpp
-Version: 1.6
-Release: 10%{?dist}
+%bcond tests 1
 
-Summary: C++ library for Telegram bot API
-License: MIT
-URL: https://github.com/reo7sp/%{name}
-Source0: %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+Name:           tgbot-cpp
+Version:        1.14
+Release:        %autorelease
+Summary:        C++ library for the Telegram Bot API
 
-BuildRequires: openssl-devel
-BuildRequires: ninja-build
-BuildRequires: boost-devel
-BuildRequires: curl-devel
-BuildRequires: zlib-devel
-BuildRequires: gcc-c++
-BuildRequires: cmake
-BuildRequires: gcc
+License:        MIT
+URL:            https://github.com/reo7sp/%{name}
+Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+
+# Upstream PR #373 (commit 9520759d, fixing #372): add Version.cmake with
+# TGBOT_VERSION 1.14 and TGBOT_SOVERSION 2 on target TgBot.
+# Drop on the next upstream release after 1.14.
+Patch0:         tgbot-cpp-1.14-upstream-soversion.patch
+
+BuildRequires:  boost-devel >= 1.65.1
+BuildRequires:  cmake >= 3.16
+BuildRequires:  cmake(nlohmann_json) >= 3.7.3
+BuildRequires:  gcc-c++
+BuildRequires:  ninja-build
+BuildRequires:  pkgconfig(libcurl) >= 7.58.0
+%if %{with tests}
+BuildRequires:  cmake(GTest)
+%endif
 
 %description
-C++ library for Telegram bot API.
+C++20 library for the Telegram Bot API supporting long polling, web hook
+servers, and libcurl-based HTTPS requests.
 
 %package devel
-Summary: Development files for %{name}
-Requires: %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+Summary:        Development files for %{name}
+Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+# TgBotConfig.cmake calls find_dependency() on Boost, CURL, and nlohmann_json
+Requires:       boost-devel%{?_isa}
+Requires:       json-devel%{?_isa}
+Requires:       libcurl-devel%{?_isa}
 
 %description devel
-%{summary}.
+Header files, CMake package configuration, and development symbolic links for
+%{name}.
 
 %prep
-%autosetup
+%autosetup -p1
+
+%conf
+%cmake -G Ninja \
+    -DBUILD_SHARED_LIBS:BOOL=ON \
+    -DENABLE_TESTS:BOOL=%{?with_tests:ON}%{!?with_tests:OFF}
 
 %build
-%cmake -G Ninja \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DENABLE_TESTS=ON
 %cmake_build
-
-%check
-%ctest
 
 %install
 %cmake_install
 
+%check
+%if %{with tests}
+%ctest
+%endif
+
 %files
-%doc README.md
 %license LICENSE
-%{_libdir}/libTgBot.so.1*
+%doc README.md
+%{_libdir}/libTgBot.so.2
+%{_libdir}/libTgBot.so.%{version}
 
 %files devel
-%{_includedir}/tgbot
+%{_includedir}/tgbot/
 %{_libdir}/libTgBot.so
+%{_libdir}/cmake/TgBot/
 
 %changelog
-* Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.6-10
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Fri Jun 12 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 1.6-9
-- Rebuilt for openssl 4.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.6-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 1.6-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Sun Jan 19 2025 Fedora Release Engineering <releng@fedoraproject.org> - 1.6-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Sat Jul 20 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.6-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_41_Mass_Rebuild
-
-* Sat Jan 27 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.6-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.6-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Sat Jan 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.6-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
+%autochangelog

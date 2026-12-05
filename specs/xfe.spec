@@ -1,7 +1,7 @@
 %global	hash_thread1	2501673c
 %global	hash_thread2	5d70
 
-%global	main_version	2.1.12
+%global	main_version	2.2.0
 
 %global	use_gcc_strict_sanitize	0
 
@@ -34,6 +34,7 @@ BuildRequires:	libXrandr-devel
 BuildRequires:	startup-notification-devel
 BuildRequires:	/usr/bin/pkexec
 BuildRequires:	pkgconfig(freetype2)
+BuildRequires:	pkgconfig(gio-unix-2.0)
 BuildRequires:	pkgconfig(libnotify)
 BuildRequires:	pkgconfig(polkit-gobject-1)
 BuildRequires:	pkgconfig(udisks2)
@@ -172,6 +173,9 @@ ln -sf ../../../%{_sysconfdir}/xferc %{buildroot}%{_datadir}/%{name}/xferc
 %exclude	%{_datadir}/%{name}/icons/gnome*-theme/
 
 %changelog
+* Thu Dec 03 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 2.2.0-1
+- 2.2.0
+
 * Wed Oct 14 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 2.1.12-1
 - 2.1.12
 

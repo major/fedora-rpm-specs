@@ -1,5 +1,5 @@
 Name:           perlbrew
-Version:        1.02
+Version:        1.03
 Release:        1%{?dist}
 Summary:        Manage perl installations in your $HOME
 License:        MIT
@@ -7,30 +7,30 @@ URL:            https://metacpan.org/release/App-perlbrew
 Source0:        https://cpan.metacpan.org/authors/id/G/GU/GUGOD/App-perlbrew-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  coreutils
+BuildRequires:  git-core
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
 BuildRequires:  perl(Module::Build::Tiny) >= 0.044
 # Run-time
-BuildRequires:  perl(Capture::Tiny) >= 0.48
+BuildRequires:  perl(Capture::Tiny) >= 0.50
 BuildRequires:  perl(Config)
-BuildRequires:  perl(CPAN::Perl::Releases) >= 5.20240920
+BuildRequires:  perl(CPAN::Perl::Releases) >= 5.20261119
 BuildRequires:  perl(Cwd)
-BuildRequires:  perl(Devel::PatchPerl) >= 2.08
+BuildRequires:  perl(Devel::PatchPerl) >= 2.14
 BuildRequires:  perl(Exporter)
-BuildRequires:  perl(ExtUtils::MakeMaker) >= 7.22
 BuildRequires:  perl(File::Basename)
 BuildRequires:  perl(File::Copy)
 BuildRequires:  perl(File::Glob)
 BuildRequires:  perl(File::Path)
 BuildRequires:  perl(File::Spec)
-BuildRequires:  perl(File::Temp) >= 0.2304
+BuildRequires:  perl(File::Temp) >= 0.2312
 BuildRequires:  perl(FindBin)
 BuildRequires:  perl(Getopt::Long)
 BuildRequires:  perl(JSON::PP)
 BuildRequires:  perl(local::lib) >= 2.000014
 BuildRequires:  perl(overload)
 #BuildRequires:  perl(Pod::Markdown) >= 2.002
-BuildRequires:  perl(Pod::Usage) >= 1.69
+BuildRequires:  perl(Pod::Usage) >= 2.05
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 # Tests
@@ -50,17 +50,16 @@ BuildRequires:  perl(Test2::Tools::Mock)
 BuildRequires:  perl(Test2::Tools::Spec)
 BuildRequires:  perl(Test2::V0) >= 0.000163
 BuildRequires:  wget
-Requires:       perl(Capture::Tiny) >= 0.48
-Requires:       perl(CPAN::Perl::Releases) >= 5.20240920
+Requires:       perl(Capture::Tiny) >= 0.50
+Requires:       perl(CPAN::Perl::Releases) >= 5.20261119
 Requires:       perl(Cwd)
 Requires:       perl(Data::Dumper)
-Requires:       perl(Devel::PatchPerl) >= 2.08
-Requires:       perl(ExtUtils::MakeMaker) >= 7.22
+Requires:       perl(Devel::PatchPerl) >= 2.14
 Requires:       perl(File::Spec)
-Requires:       perl(File::Temp) >= 0.2304
+Requires:       perl(File::Temp) >= 0.2312
 Requires:       perl(FindBin)
 Requires:       perl(local::lib) >= 2.000014
-Requires:       perl(Pod::Usage) >= 1.69
+Requires:       perl(Pod::Usage) >= 2.05
 Requires:       curl
 
 # maybe someone expects to find
@@ -86,6 +85,7 @@ almost like an isolated perl environments.
 %package tests
 Summary:        Tests for %{name}
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       git-core
 Requires:       perl-Test-Harness
 
 %description tests
@@ -132,7 +132,7 @@ chmod +x %{buildroot}%{_libexecdir}/%{name}/test
 
 %files
 %license LICENSE
-%doc Changes README
+%doc Changes README SECURITY.md
 %dir %{perl_vendorlib}/App
 %{perl_vendorlib}/App/Perlbrew*
 %{perl_vendorlib}/App/perlbrew.pm
@@ -144,6 +144,9 @@ chmod +x %{buildroot}%{_libexecdir}/%{name}/test
 %{_libexecdir}/%{name}
 
 %changelog
+* Tue Dec 01 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.03-1
+- 1.03 bump (rhbz#2585786)
+
 * Tue Aug 04 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.02-1
 - 1.02 bump (rhbz#2382331)
 

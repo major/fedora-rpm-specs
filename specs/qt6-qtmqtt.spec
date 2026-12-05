@@ -10,7 +10,7 @@
 
 Summary: Qt6 - Mqtt module
 Name:    qt6-%{qt_module}
-Version: 6.12.0
+Version: 6.12.1
 Release: 1%{?dist}
 
 License: GPL-3.0-only WITH Qt-GPL-exception-1.0
@@ -90,6 +90,9 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %{_qt6_examplesdir}
 
 %changelog
+* Thu Dec 03 2026 Jan Grulich <jgrulich@redhat.com> - 6.12.1-1
+- 6.12.1
+
 * Mon Oct 19 2026 Jan Grulich <jgrulich@redhat.com> - 6.12.0-1
 - 6.12.0
 

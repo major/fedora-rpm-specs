@@ -6,26 +6,31 @@
 %global xfceversion 4.20
 
 Name:           xfce4-screenshooter
-Version:        1.11.3
+Version:        1.11.4
 Release:        %autorelease
 Summary:        Screenshot utility for the Xfce desktop
 
-# Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
-URL:            http://goodies.xfce.org/projects/applications/%{name}
-Source0:        http://archive.xfce.org/src/apps/%{name}/%{minorversion}/%{name}-%{version}.tar.xz
+URL:            https://goodies.xfce.org/projects/applications/%{name}
+Source0:        https://archive.xfce.org/src/apps/%{name}/%{minorversion}/%{name}-%{version}.tar.xz
 
 BuildRequires:  desktop-file-utils
 BuildRequires:  exo-devel
 BuildRequires:  gcc
+BuildRequires:  gtk3-devel
 BuildRequires:  gtk-layer-shell-devel
+BuildRequires:  libX11-devel >= 1.6.7
 BuildRequires:  libXext-devel >= 1.0.0
+BuildRequires:  libXi-devel >= 1.7.8
 BuildRequires:  libXfixes-devel >= 4.0.0
 BuildRequires:  libappstream-glib
 BuildRequires:  libxfce4ui-devel >= %{xfceversion}
+BuildRequires:  libxfce4util-devel
 BuildRequires:  meson
-BuildRequires:  wayland-protocols-devel
+BuildRequires:  wayland-devel >= 1.20
+BuildRequires:  wayland-protocols-devel >= 1.37
 BuildRequires:  xfce4-panel-devel >= %{xfceversion}
+BuildRequires:  xfconf-devel
 
 %description
 The Xfce Screenshooter utility allows you to capture the entire screen, the 
@@ -53,6 +58,11 @@ echo "NotShowIn=KDE;GNOME;" >> src/xfce4-screenshooter.desktop.in.in
 %build
 %meson
 %meson_build
+
+
+%check
+# Upstream test suite (test/test.sh) requires a running X session
+# (xfwm4, xdotool, xrandr, ImageMagick) and cannot run in a mock chroot.
 
 
 %install

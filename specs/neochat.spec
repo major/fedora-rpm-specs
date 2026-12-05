@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 
 Name: neochat
 Version: 26.11.90
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND GPL-3.0-or-later AND BSD-3-Clause
 URL: https://invent.kde.org/network/%{name}
@@ -82,6 +82,7 @@ Requires: kquickimageeditor-qt6%{?_isa}
 Requires: qt6-qtlocation%{?_isa}
 Requires: qt6-qtmultimedia%{?_isa}
 Requires: qt6-qtpositioning%{?_isa}
+Requires: qt6qml(org.kde.kirigami.actioncollection)
 %ifarch %{qt6_qtwebengine_arches}
 Requires: qt6-qtwebview%{?_isa}
 %endif
@@ -129,6 +130,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_kf6_datadir}/config.kcfg/neochatconfig.kcfg
 
 %changelog
+* Fri Dec 04 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-2
+- Added missing runtime requirement
+
 * Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
 - 26.11.90
 

@@ -1,4 +1,3 @@
-%global nm_dispatcher_dir %{_prefix}/lib/NetworkManager
 %global puppet_libdir %{ruby_vendorlibdir}
 %global puppet_vendor_mod_dir %{_datadir}/%{name}/vendor_modules
 
@@ -24,7 +23,6 @@ Source9:        https://forge.puppet.com/v3/files/puppetlabs-sshkeys_core-2.5.0.
 Source10:       https://forge.puppet.com/v3/files/puppetlabs-yumrepo_core-2.1.0.tar.gz
 Source11:       https://forge.puppet.com/v3/files/puppetlabs-zfs_core-1.6.1.tar.gz
 Source12:       https://forge.puppet.com/v3/files/puppetlabs-zone_core-1.2.0.tar.gz
-Source13:       puppet-nm-dispatcher.systemd
 Source14:       start-puppet-wrapper
 Source15:       logrotate
 
@@ -124,11 +122,6 @@ install -D -m0644 puppet.sysusers.conf %{buildroot}%{_sysusersdir}/puppet.conf
 # Note(hguemar): Conflicts with config file from hiera package
 rm %{buildroot}%{_sysconfdir}/%{name}/hiera.yaml
 
-# Install a NetworkManager dispatcher script to pickup changes to
-# /etc/resolv.conf and such (https://bugzilla.redhat.com/532085).
-install -Dpv -m0755 %{SOURCE13} \
- %{buildroot}%{nm_dispatcher_dir}/dispatcher.d/98-%{name}
-
 # Install the ext/ directory to %%{_datadir}/%%{name}
 install -d %{buildroot}%{_datadir}/%{name}
 cp -a ext/ %{buildroot}%{_datadir}/%{name}
@@ -161,9 +154,6 @@ export RUBYLIB=%{buildroot}%{_datadir}/ruby/vendor_ruby
 %attr(-, root, root) %{_datadir}/%{name}
 %{_unitdir}/%{name}.service
 %{_tmpfilesdir}/%{name}.conf
-%dir %{nm_dispatcher_dir}
-%dir %{nm_dispatcher_dir}/dispatcher.d
-%{nm_dispatcher_dir}/dispatcher.d/98-puppet
 
 # Vendor modules
 %doc %{_datadir}/%{name}/vendor_modules/*/*.md

@@ -4,7 +4,7 @@
 %global crate crypto-auditing-event-monitor
 
 Name:           rust-crypto-auditing-event-monitor
-Version:        0.3.2
+Version:        0.4.0
 Release:        %autorelease
 Summary:        Event monitor for crypto-auditing project
 
@@ -68,7 +68,7 @@ install -p -m 644 %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/crypto-auditing
 
 %if %{with check}
 %check
-%cargo_test
+%cargo_test -- -- --skip config::tests::dist_config_file
 %endif
 
 %changelog

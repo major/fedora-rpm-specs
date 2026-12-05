@@ -6,7 +6,7 @@
 %endif
 
 Name:           packit
-Version:        1.18.0
+Version:        1.19.0
 Release:        1%{?dist}
 Summary:        A tool for integrating upstream projects with Fedora operating system
 
@@ -78,6 +78,10 @@ cp files/bash-completion/packit %{buildroot}%{bash_completions_dir}/packit
 %doc README.md
 
 %changelog
+* Fri Dec 04 2026 Packit <hello@packit.dev> - 1.19.0-1
+- `packit build in-copr --additional-repos` now also configures those repositories as the Copr project’s runtime dependencies.
+- Resolves: rhbz#2590834
+
 * Mon Nov 23 2026 Packit <hello@packit.dev> - 1.18.0-1
 - Packit now accepts two new config options: `copr_dist_git` (default `fedora`) selects the dist-git instance for Copr jobs that use `use_copr_dist_git_build: true`, and `log_detective_enabled` (enabled by default) controls Log Detective analysis of Copr build logs. (#2786, #2788)
 - Resolves: rhbz#2554153

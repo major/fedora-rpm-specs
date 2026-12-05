@@ -1,13 +1,12 @@
 %global         pypi_name mycli
 Summary:        Interactive CLI for MySQL Database with auto-completion and syntax highlighting
 Name:           mycli
-Version:        2.32.0
+Version:        2.32.3
 Release:        1%{?dist}
 # Automatically converted from old format: BSD - review is highly recommended.
 License:        LicenseRef-Callaway-BSD
 URL:            https://mycli.net
 Source0:        %{pypi_source}
-Patch:          mycli-2.29.4-no-version-dep.patch
 Patch:          mycli-2.31.0-revert.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
@@ -35,6 +34,29 @@ syntax highlighting.
 
 %prep
 %autosetup -p1
+%pyproject_patch_dependency cli-helpers:drop_constraints
+%pyproject_patch_dependency click:drop_constraints
+%pyproject_patch_dependency clickdc:drop_constraints
+%pyproject_patch_dependency configobj:drop_constraints
+%pyproject_patch_dependency cryptography:drop_constraints
+%pyproject_patch_dependency jinja2:drop_constraints
+%pyproject_patch_dependency keyring:drop_constraints
+%pyproject_patch_dependency llm:drop_constraints
+%pyproject_patch_dependency markupsafe:drop_constraints
+%pyproject_patch_dependency pip:drop_constraints
+%pyproject_patch_dependency prompt-toolkit:drop_constraints
+%pyproject_patch_dependency pycryptodomex:drop_constraints
+%pyproject_patch_dependency pygments:drop_constraints
+%pyproject_patch_dependency pymysql:drop_constraints
+%pyproject_patch_dependency pyperclip:drop_constraints
+%pyproject_patch_dependency rapidfuzz:drop_constraints
+%pyproject_patch_dependency setuptools:drop_constraints
+%pyproject_patch_dependency setuptools-scm:drop_constraints
+%pyproject_patch_dependency sqlglot:drop_constraints
+%pyproject_patch_dependency sqlparse:drop_constraints
+%pyproject_patch_dependency wcwidth:drop_constraints
+%pyproject_patch_dependency yaspin:drop_constraints
+%pyproject_patch_dependency sqlglotc:ignore
 
 %build
 %pyproject_wheel
@@ -47,7 +69,7 @@ syntax highlighting.
 %pyproject_save_files %{pypi_name}
 
 %check
-%pytest --ignore-glob='*polars*' --ignore-glob='*test_main_modes_repl*' \
+%pytest -o addopts='' --ignore-glob='*polars*' --ignore-glob='*test_main_modes_repl*' \
 	-k 'not test_execute_from_file_does_not_use_locale_encoding and not test_open_external_editor_filename_does_not_use_locale_encoding'
 
 %files -f %{pyproject_files}
@@ -57,6 +79,9 @@ syntax highlighting.
 %exclude %{python3_sitelib}/mycli_test
 
 %changelog
+* Thu Dec 03 2026 Terje Røsten <terjeros@gmail.com> - 2.32.3-1
+- 2.32.3
+
 * Sun Nov 22 2026 Terje Røsten <terjeros@gmail.com> - 2.32.0-1
 - 2.32.0
 

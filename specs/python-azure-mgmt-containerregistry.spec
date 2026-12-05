@@ -5,13 +5,12 @@
 %global         tarball_name     azure_mgmt_containerregistry
 
 Name:           python-%{srcname}
-Version:        15.1.0~b1
-%global         pypi_version 15.1.0b1
+Version:        16.0.0
 Release:        %autorelease
 Summary:        Microsoft Azure Container Registry Client Library for Python
 License:        MIT
 URL:            https://pypi.org/project/%{srcname}/
-Source0:        %{pypi_source %{tarball_name} %{pypi_version}}
+Source0:        %{pypi_source %{tarball_name} %{version}}
 
 BuildArch:      noarch
 
@@ -42,7 +41,7 @@ Summary:        %{summary}
 
 
 %prep
-%autosetup -n %{tarball_name}-%{pypi_version}
+%autosetup -n %{tarball_name}-%{version}
 
 
 %generate_buildrequires

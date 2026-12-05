@@ -5,7 +5,7 @@
 %global crate zbus_xml
 
 Name:           rust-zbus_xml
-Version:        5.2.1
+Version:        6.1.0
 Release:        %autorelease
 Summary:        API to handle D-Bus introspection XML
 

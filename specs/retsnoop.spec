@@ -49,6 +49,8 @@ Patch:          retsnoop-0.11-gimli-0.32-etc.patch
 
 # needs to be applied after we unpack libbpf
 Source4:        https://github.com/libbpf/libbpf/commit/99bf90957ae767842646effa29da8c9a9ecdb696.diff#/libbpf-fix-ppc-stack-reg-definition.diff
+# https://bugzilla.redhat.com/show_bug.cgi?id=2527141
+Source5:        libbpf-fix-aarch64-linux-headers.patch
 
 # has a Rust component
 ExclusiveArch:  %{rust_arches}
@@ -91,6 +93,7 @@ mv libbpf/LICENSE libbpf-LICENSE
 mv libbpf/LICENSE.BSD-2-Clause  libbpf-LICENSE.BSD-2-Clause
 mv libbpf/LICENSE.LGPL-2.1 libbpf-LICENSE.LGPL-2.1
 (cd libbpf && cat %{SOURCE4} | patch -p1)
+(cd libbpf && cat %{SOURCE5} | patch -p1)
 
 # README.Fedora
 cp -p %{SOURCE3} .

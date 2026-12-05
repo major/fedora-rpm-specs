@@ -4,7 +4,7 @@
 Name:    libnvme
 Summary: Linux-native nvme device management library
 Version: 1.16.2
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: LGPL-2.1-or-later
 URL:     https://github.com/linux-nvme/libnvme
 Source0: %{url}/archive/v%{version_no_tilde}/%{name}-%{version_no_tilde}.tar.gz
@@ -41,7 +41,6 @@ Summary: Reference manual for libnvme
 BuildArch: noarch
 BuildRequires: perl-interpreter
 BuildRequires: python3-sphinx
-BuildRequires: python3-sphinx_rtd_theme
 
 %description doc
 This package contains the reference manual for %{name}.
@@ -99,6 +98,9 @@ rm -r %{buildroot}%{_pkgdocdir}/html/{.buildinfo,.doctrees/}
 %{python3_sitearch}/libnvme/*
 
 %changelog
+* Wed Nov 11 2026 Karolina Surma <ksurma@redhat.com> - 1.16.2-2
+- Remove the unused BR on python3-sphinx_rtd_theme
+
 * Mon Aug 03 2026 Tomas Bzatek <tbzatek@redhat.com> - 1.16.2-1
 - Upstream v1.16.2 release
 

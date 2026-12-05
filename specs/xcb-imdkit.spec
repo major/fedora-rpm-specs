@@ -1,5 +1,5 @@
 Name:       xcb-imdkit
-Version:    1.0.10
+Version:    1.0.11
 Release:    %autorelease
 Summary:    Input method development support for xcb
 # source files in src/xlibi18n use the "old style" MIT license known as NTP.

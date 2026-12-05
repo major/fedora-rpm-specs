@@ -13,7 +13,8 @@ License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/testresult
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * Downgrade rstest to 0.26
+# * Allow older rstest 0.26, and newer rstest through 0.29:
+#   https://github.com/wiktor-k/testresult/pull/23
 Patch:          testresult-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

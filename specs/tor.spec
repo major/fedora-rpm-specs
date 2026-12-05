@@ -13,7 +13,7 @@
 %endif
 
 Name:       tor
-Version:    0.4.9.17
+Version:    0.4.9.18
 Release:    1%{?dist}
 License:    BSD-3-Clause
 Summary:    Anonymizing overlay network for TCP
@@ -169,6 +169,9 @@ rm -rf %{buildroot}%{_datadir}/doc
 %{_sysusersdir}/tor.conf
 
 %changelog
+* Thu Dec 03 2026 Marcel Härry <mh+fedora@scrit.ch> - 0.4.9.18-1
+- Update to latest upstream release https://forum.torproject.org/t/security-release-0-4-9-18/22725
+
 * Sun Nov 29 2026 Marcel Härry <mh+fedora@scrit.ch> - 0.4.9.17-1
 - Update to latest upstream release https://forum.torproject.org/t/security-release-0-4-9-17/22454
 

@@ -9,7 +9,7 @@
 
 Name:		qpdfview
 Version:	0.5.0
-Release:	28%{?dist}
+Release:	29%{?dist}
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:	GPL-2.0-or-later
 Summary:	Tabbed PDF Viewer
@@ -115,6 +115,9 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/%{name}.desktop
 
 
 %changelog
+* Thu Dec 03 2026 Jan Grulich <jgrulich@redhat.com> - 0.5.0-29
+- Rebuild (CUPS 2.4.20)
+
 * Sun Aug 16 2026 Michael J Gruber <mjg@fedoraproject.org> - 0.5.0-28
 - Rebuild (mupdf)
 

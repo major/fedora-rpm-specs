@@ -14,7 +14,7 @@
 
 Name:           lttng-ust
 Version:        2.16.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 
 License:        LGPL-2.1-only AND MIT AND GPL-2.0-only AND BSD-3-Clause AND BSD-2-Clause
 Summary:        LTTng Userspace Tracer library
@@ -28,7 +28,7 @@ Patch0:         lttng-gen-tp-shebang.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  g++
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 BuildRequires:  libtool
 BuildRequires:  libuuid-devel
 BuildRequires:  pkgconfig
@@ -68,7 +68,7 @@ applications that use %{name}'s Python logging backend.
 
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p1
 
 %build
@@ -138,6 +138,9 @@ make check
 %{python3_sitelib}/lttngust-*.egg-info
 
 %changelog
+* Mon Oct 12 2026 Jakub Jelen <jjelen@redhat.com> - 2.16.0-2
+- Verify upstream source signatures with openpgpverify
+
 * Fri Aug 28 2026 Michael Jeanson <mjeanson@efficios.com> - 2.16.0-1
 - New upstream release
 

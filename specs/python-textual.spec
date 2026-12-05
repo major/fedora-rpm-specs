@@ -1,6 +1,6 @@
 Name:           python-textual
 Version:        8.2.8
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        TUI (Text User Interface) framework for Python
 License:        MIT
 URL:            https://github.com/Textualize/textual
@@ -31,6 +31,8 @@ Summary:        %{summary}
 %description -n python3-textual
 %{_description}
 
+%pyproject_extras_subpkg -n python3-textual syntax
+
 %package -n python3-textual-doc
 Summary:        Docs and examples for python3-textual
 
@@ -41,7 +43,7 @@ Summary:        Docs and examples for python3-textual
 %autosetup -n textual-%{version}
 
 %generate_buildrequires
-%pyproject_buildrequires -r
+%pyproject_buildrequires -r -x syntax
 
 
 %build
@@ -70,6 +72,9 @@ rm -rf tests/test_slug.py
 
 
 %changelog
+* Fri Dec 04 2026 Maxime Ripard <mripard@kernel.org> - 8.2.8-2
+- Add syntax extra subpackage
+
 * Mon Aug 17 2026 Jonathan Wright <jonathan@almalinux.org> - 8.2.8-1
 - update to 8.2.8 rhbz#2383367
 

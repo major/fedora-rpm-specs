@@ -145,7 +145,7 @@ ExcludeArch: i686
 %if %{?system_nss}
 %global nspr_version 4.38.2
 %global nspr_build_version %{nspr_version}
-%global nss_version 3.133
+%global nss_version 3.134
 %global nss_build_version %{nss_version}
 %endif
 
@@ -189,14 +189,14 @@ ExcludeArch: i686
 
 Summary:        Mozilla Firefox Web browser
 Name:           firefox
-Version:        161.0
-Release:        2%{?dist}
+Version:        162.0
+Release:        1%{?dist}
 URL:            https://www.mozilla.org/firefox/
 # Automatically converted from old format: MPLv1.1 or GPLv2+ or LGPLv2+ - review is highly recommended.
 License:        LicenseRef-Callaway-MPLv1.1 OR GPL-2.0-or-later OR LicenseRef-Callaway-LGPLv2+
 Source0:        https://archive.mozilla.org/pub/firefox/releases/%{version}%{?pre_version}/source/firefox-%{version}%{?pre_version}.source.tar.xz
 %if %{with langpacks}
-Source1:        firefox-langpacks-%{version}%{?pre_version}-20261123.tar.xz
+Source1:        firefox-langpacks-%{version}%{?pre_version}-20261204.tar.xz
 %endif
 Source2:        cbindgen-vendor.tar.xz
 Source3:        dump_syms-vendor.tar.xz
@@ -245,7 +245,6 @@ Patch44:        build-arm-libopus.patch
 Patch71:        0001-GLIBCXX-fix-for-GCC-12.patch
 Patch78:        firefox-i686-build.patch
 Patch85:        build-wasm32-wasip1.patch
-Patch90:        pgo-simple-programs-2.patch
 
 # Fedora specific patches
 Patch215:        firefox-enable-addons.patch
@@ -528,7 +527,6 @@ This package contains results of tests executed during build.
 cat %{SOURCE49} | sed -e "s|LIBCLANG_RT_PLACEHOLDER|`pwd`/wasi-sdk-30/build/sysroot/install/wasi-resource-dir/lib/wasm32-unknown-wasip1/libclang_rt.builtins.a|" > wasi.patch
 patch -p1 -b --suffix .wasi < wasi.patch
 %endif
-%patch -P90 -p2 -b .pgo-simple
 
 # Fedora patches
 %patch -P215 -p1 -b .addons
@@ -543,7 +541,7 @@ patch -p1 -b --suffix .wasi < wasi.patch
 # PGO patches
 %if %{build_with_pgo}
 %if !%{with build_with_clang}
-%patch -P600 -p2 -b .pgo
+%patch -P600 -p1 -b .pgo
 %patch -P602 -p1 -b .1516803
 %endif
 %endif
@@ -1189,6 +1187,9 @@ fi
 #---------------------------------------------------------------------
 
 %changelog
+* Fri Dec 04 2026 Martin Stransky <stransky@redhat.com> - 162.0-1
+- Update to latest upstream (162.0)
+
 * Mon Nov 23 2026 Martin Stransky <stransky@redhat.com> - 161.0-1
 - Update to latest upstream (161.0)
 

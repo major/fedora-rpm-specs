@@ -1,5 +1,5 @@
 Name:           perl-Locale-Codes
-Version:        3.91
+Version:        3.92
 Release:        1%{?dist}
 Summary:        Distribution of modules to handle locale codes
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -89,6 +89,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Fri Dec 04 2026 Michal Josef Špaček <mspacek@redhat.com> - 3.92-1
+- 3.92 bump
+
 * Fri Sep 11 2026 Michal Josef Špaček <mspacek@redhat.com> - 3.91-1
 - 3.91 bump
 

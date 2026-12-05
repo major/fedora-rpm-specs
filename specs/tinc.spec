@@ -1,12 +1,11 @@
 Name:           tinc
-Version:        1.0.36
-Release:        19%{?dist}
+Version:        1.0.37
+Release:        1%{?dist}
 Summary:        A virtual private network daemon
 
-# Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
-URL:            http://www.tinc-vpn.org/
-Source0:        http://www.tinc-vpn.org/packages/%{name}-%{version}.tar.gz
+URL:            https://www.tinc-vpn.org/
+Source0:        https://www.tinc-vpn.org/packages/%{name}-%{version}.tar.gz
 
 BuildRequires: make
 BuildRequires:  gcc
@@ -60,6 +59,10 @@ rm -f %{buildroot}%{_infodir}/dir
 %{_unitdir}/%{name}*.service
 
 %changelog
+* Thu Dec 3 2026 Chen Chen <aflyhorse@hotmail.com> - 1.0.37-1
+- Update to new upstream version 1.0.37
+- Drop Linux ethertap support (upstream)
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.36-19
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

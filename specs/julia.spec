@@ -270,9 +270,6 @@ popd
 # It is not enabled upstream anyway
 %global _lto_cflags %nil
 
-# Disable test that fails because Julia process doesn't error as expected
-#sed "s/mktempdir() do pfx/false \&\& mktempdir() do pfx/" -i Compiler/test/codegen.jl
-
 # Increase tolerance as times on build machines are not very reliable
 sed "s/after_comp - before_comp < 6_000_000_000/after_comp - before_comp < 600_000_000_000/" -i test/misc.jl
 
@@ -501,7 +498,7 @@ exit 0
 
 %changelog
 * Tue Dec 1 2026 Milan Bouchet-Valat <nalimilan@club.fr> - 1.13.4-1
-- Fix cleaning of Provides and Requires.
+- New upstream release.
 
 * Sun Nov 8 2026 Milan Bouchet-Valat <nalimilan@club.fr> - 1.13.3-3
 - Fix cleaning of Provides and Requires.

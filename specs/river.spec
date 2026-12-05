@@ -1,20 +1,18 @@
 %global zig_pixman_ver 0.3.0
-%global zig_wayland_ver 0.6.0
-%global zig_wlroots_commit c183af18ae35dd5fb3dde709697c8f84bb1dc7f3
-%global zig_xkbcommon_ver 0.4.0
-%global translatec_commit 64570104eeed461dc221e77574cd3f1c5b7eb974
-%global aro_commit 1bf978f1e63d4fe66a90b6637ba709e9abc3c854
+%global zig_wayland_ver 0.7.0
+%global zig_wlroots_ver 0.20.3
+%global zig_xkbcommon_ver 0.5.0
 
 # llvm needs to be explicitly enabled because Zigs
 # own ELF2 linker doesn't support build-id's yet
 %global zig_build_options %{shrink:
-    -Dpie  \
-    -Dxwayland \
-    -Dllvm=true \
+    -Dpie
+    -Dxwayland
+    -Dllvm
 }
 
 Name:           river
-Version:        0.5.1
+Version:        0.5.2
 Release:        %autorelease
 Summary:        Non-monolithic Wayland compositor
 
@@ -39,17 +37,16 @@ Source2:        https://isaacfreund.com/public_key.txt#/gpgkey-86DED400DDFD7A11.
 Source3:        %{name}.desktop
 Source4:        https://codeberg.org/ifreund/zig-pixman/archive/v%{zig_pixman_ver}.tar.gz#/zig-pixman-%{zig_pixman_ver}.tar.gz
 Source5:        https://codeberg.org/ifreund/zig-wayland/archive/v%{zig_wayland_ver}.tar.gz#/zig-wayland-%{zig_wayland_ver}.tar.gz
-Source6:        https://codeberg.org/ifreund/zig-wlroots/archive/%{zig_wlroots_commit}.tar.gz#/zig-wlroots-%{zig_wlroots_commit}.tar.gz
+Source6:        https://codeberg.org/ifreund/zig-wlroots/archive/v%{zig_wlroots_ver}.tar.gz#/zig-wlroots-%{zig_wlroots_ver}.tar.gz
 Source7:        https://codeberg.org/ifreund/zig-xkbcommon/archive/v%{zig_xkbcommon_ver}.tar.gz#/zig-xkbcommon-%{zig_xkbcommon_ver}.tar.gz
-Source8:        https://codeberg.org/ifreund/translate-c/archive/%{translatec_commit}.tar.gz#/translate-c-%{translatec_commit}.tar.gz
-Source9:        https://codeberg.org/ifreund/arocc/archive/%{aro_commit}.tar.gz#/arocc-%{aro_commit}.tar.gz
 
 ExclusiveArch:  %{zig_arches}
 
 BuildRequires:  gcc
 BuildRequires:  openpgpverify
+BuildRequires:  pkg-config
 BuildRequires:  scdoc
-BuildRequires:  (zig >= 0.16 with zig < 0.17)
+BuildRequires:  (zig >= 0.17.1 with zig < 0.18)
 BuildRequires:  zig-rpm-macros
 
 BuildRequires:  pkgconfig(libevdev)
@@ -64,7 +61,7 @@ BuildRequires:  pkgconfig(xkbcommon) >= 1.12.0
 # so for the time being they are bundled as part of the project.
 Provides:       bundled(zig-pixman) = %{zig_pixman_ver}
 Provides:       bundled(zig-wayland) = %{zig_wayland_ver}
-Provides:       bundled(zig-wlroots) = %{zig_wlroots_commit}
+Provides:       bundled(zig-wlroots) = %{zig_wlroots_ver}
 Provides:       bundled(zig-xkbcommon) = %{zig_xkbcommon_ver}
 
 # Lack of graphical drivers may hurt the common use case
@@ -97,14 +94,12 @@ License:        MIT
 
 %prep
 %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
-%setup -q -a 4 -a 5 -a 6 -a 7 -a 8 -a 9
+%setup -q -a 4 -a 5 -a 6 -a 7
 
 %zig_fetch zig-pixman
 %zig_fetch zig-wayland
 %zig_fetch zig-wlroots
 %zig_fetch zig-xkbcommon
-%zig_fetch translate-c
-%zig_fetch arocc
 
 
 %build

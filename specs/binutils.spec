@@ -7,7 +7,7 @@ Name: binutils%{?_with_debug:-debug}
 # The variable %%{source} (see below) should be set to indicate which of these
 # origins is being used.
 Version: 2.47.50
-Release: 32%{?dist}
+Release: 33%{?dist}
 License: GPL-3.0-or-later AND (GPL-3.0-or-later WITH Bison-exception-2.2) AND (LGPL-2.0-or-later WITH GCC-exception-2.0) AND BSD-3-Clause AND GFDL-1.3-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.0-or-later
 URL: https://sourceware.org/binutils
 
@@ -400,6 +400,10 @@ Patch20: binutils-gold-s390-configure.patch
 # Purpose:  Fix ld testsuite failures when enable_textrel is set.
 # Lifetime: Permanent.
 Patch21: binutils-ld-default-z-text.patch
+
+# Purpose:  Fix a predictable directory name in gprofng.
+# Lifetime: Fixed n 2.48
+Patch22: binutils-CVE-2026-140038.patch
 
 #----------------------------------------------------------------------------
 
@@ -1864,6 +1868,9 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Thu Dec 03 2026 Nick Clifton <nickc@redhat.com> - 2.47.50-33
+- Fix a potentially exploitable temporary directory name in gprofng: CVE-2026-140038.  (#2587563)
+
 * Thu Nov 26 2026 Davide Bolcioni <dbolcioni@gmail.com> - 2.47.50-32
 - Fix dangling build-id symlinks by explicitly listing files rather than using regexps.  (#2479661)
 

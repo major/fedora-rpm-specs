@@ -1038,13 +1038,15 @@ export PETSC_DIR=./
 export PYTHONPATH=%{buildroot}$MPI_PYTHON3_SITEARCH
 export LD_LIBRARY_PATH=%{buildroot}$MPI_LIB:${LD_LIBRARY_PATH}
 export MPIEXEC=lib/petsc/bin/petscmpiexec
-export PMIX_MCA_gds=hash
-export PMIX_MCA_psec=native
-make V=1 petsc4pytest PETSC4PY_NP=2
+#https://github.com/openpmix/openpmix/issues/3717#issuecomment-7141681254
+%if 0%{?fedora} > 45
+make V=0 petsc4pytest PETSC4PY_NP=2 PETSCPYTHONPATH=%{buildroot}$MPI_PYTHON3_SITEARCH
+%endif
 unset PETSC_ARCH
 unset PETSC_DIR
 %{_openmpi_unload}
 unset LD_LIBRARY_PATH
+unset LD_PRELOAD
 popd
 %endif
 %endif
@@ -1074,10 +1076,12 @@ export TESTFLAGS="-o"
 make alltests V=1 %{?valgrind_arches:VALGRIND=1} TIMEOUT=240 NP=2
 make print-test test-fail=1 | tr ' ' '\n' | sort
 %else
-make check V=0 NP=2
+#https://github.com/openpmix/openpmix/issues/3717#issuecomment-7141681254
+#make check V=0 NP=2
 %endif
 %{_openmpi_unload}
 unset LD_LIBRARY_PATH
+unset LD_PRELOAD
 popd
 %endif
 %endif
@@ -1092,14 +1096,12 @@ export PETSC_DIR=./
 export PYTHONPATH=%{buildroot}$MPI_PYTHON3_SITEARCH
 export LD_LIBRARY_PATH=%{buildroot}$MPI_LIB:${LD_LIBRARY_PATH}
 export MPIEXEC=lib/petsc/bin/petscmpiexec
-export PMIX_MCA_gds=hash
-export PMIX_MCA_psec=native
-# petsc4py test fails with MPICH
-#make V=1 petsc4pytest PETSC4PY_NP=2
+make V=0 petsc4pytest PETSC4PY_NP=2 PETSCPYTHONPATH=%{buildroot}$MPI_PYTHON3_SITEARCH
 unset PETSC_ARCH
 unset PETSC_DIR
 %{_mpich_unload}
 unset LD_LIBRARY_PATH
+unset LD_PRELOAD
 popd
 %endif
 %endif
@@ -1131,6 +1133,7 @@ make check V=0 NP=2
 %endif
 %{_mpich_unload}
 unset LD_LIBRARY_PATH
+unset LD_PRELOAD
 popd
 %endif
 %endif

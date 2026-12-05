@@ -10,7 +10,7 @@
 %global         srcname     azure-appconfiguration
 
 Name:           python-%{srcname}
-Version:        1.7.2
+Version:        1.10.1
 Release:        %autorelease
 Summary:        Microsoft App Configuration Data Library for Python
 License:        MIT
@@ -56,7 +56,7 @@ Summary:        %{summary}
 
 %install
 %pyproject_install
-%pyproject_save_files azure
+%pyproject_save_files -l azure
 
 
 %check

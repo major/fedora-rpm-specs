@@ -2,7 +2,7 @@
 
 Name: pdfio
 Version: 1.6.5
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: C library for PDF I/O
 # Apache 2.0 with exception - pdfio code
 # GPL-2.0-or-later - code128 font from examples
@@ -14,7 +14,7 @@ URL: https://msweet.org/pdfio
 Source0: https://github.com/michaelrsweet/pdfio/releases/download/v%{version}/%{name}-%{version}.tar.gz
 Source1: https://github.com/michaelrsweet/pdfio/releases/download/v%{version}/%{name}-%{version}.tar.gz.sig
 # Mike's public key from here https://www.msweet.org/pgp.html
-Source2: msweet-pub.gpg
+Source2: https://keys.openpgp.org/vks/v1/by-fingerprint/9086C3CDC66C3F563CF8F405BE67C75EC81F3244#/msweet-pub.asc
 
 
 # Patches
@@ -25,7 +25,7 @@ BuildRequires: git-core
 # builds with gcc
 BuildRequires: gcc
 # for verifying the tarball signature
-BuildRequires: gpgverify
+BuildRequires: openpgpverify
 # use make for Makefile
 BuildRequires: make
 # uses pkg-config in SPEC and in configure
@@ -64,7 +64,7 @@ The package contains HTML documentation and man page for PDFIO library.
 
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -S git
 
 
@@ -130,6 +130,9 @@ make test
 
 
 %changelog
+* Thu Nov 05 2026 Jakub Jelen <jjelen@redhat.com> - 1.6.5-2
+- Verify upstream source signatures with openpgpverify
+
 * Mon Aug 31 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1.6.5-1
 - 1.6.5
 

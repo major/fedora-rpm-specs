@@ -14,7 +14,7 @@
 
 Name:      %{libname}
 Summary:   The companion C library for client side encryption in drivers
-Version:   1.21.2
+Version:   1.21.3
 Release:   1%{?dist}
 
 # see kms-message/THIRD_PARTY_NOTICES
@@ -112,6 +112,9 @@ fi
 
 
 %changelog
+* Thu Dec  3 2026 Remi Collet <remi@remirepo.net> - 1.21.3-1
+- update to 1.21.3
+
 * Thu Nov 26 2026 Remi Collet <remi@remirepo.net> - 1.21.2-1
 - update to 1.21.2
 

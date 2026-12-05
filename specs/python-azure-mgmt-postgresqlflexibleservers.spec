@@ -2,13 +2,12 @@
 %global         tarball_name    azure_mgmt_postgresqlflexibleservers
 
 Name:           python-%{srcname}
-Version:        3.0.0~b2
-%global         pypi_version    3.0.0b2
+Version:        3.0.0
 Release:        %autorelease
 Summary:        The Microsoft Azure Postgresqlflexibleservers Management Client Library
 License:        MIT
 URL:            https://pypi.org/project/%{srcname}/
-Source0:        %{pypi_source %{tarball_name} %{pypi_version}}
+Source0:        %{pypi_source %{tarball_name} %{version}}
 
 BuildArch:      noarch
 
@@ -29,7 +28,7 @@ Summary:        %{summary}
 
 
 %prep
-%autosetup -n %{tarball_name}-%{pypi_version}
+%autosetup -n %{tarball_name}-%{version}
 
 
 %generate_buildrequires

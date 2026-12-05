@@ -2,12 +2,14 @@ Summary:       Python module for GNU parted
 Name:          pyparted
 Epoch:         1
 Version:       3.13.0
-Release:       17%{?dist}
+Release:       18%{?dist}
 License:       GPL-2.0-or-later
 URL:           https://github.com/dcantrell/pyparted
 
 Source0:       https://github.com/dcantrell/pyparted/releases/download/v%{version}/%{name}-%{version}.tar.gz
 Source1:       https://github.com/dcantrell/pyparted/releases/download/v%{version}/%{name}-%{version}.tar.gz.asc
+# Refreshed from keyservers (same keys, newer signatures):
+#   sq --home=none network keyserver search 08F7C8B3C621950C138F766162977BB9C841B965 --output keyring.gpg --overwrite
 Source2:       keyring.gpg
 Source3:       trustdb.gpg
 
@@ -16,7 +18,7 @@ BuildRequires: gcc
 BuildRequires: parted-devel >= 3.4
 BuildRequires: pkgconfig
 BuildRequires: e2fsprogs
-BuildRequires: gnupg2
+BuildRequires: openpgpverify
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 
@@ -33,7 +35,7 @@ partition tables. This package provides Python 3 bindings for parted.
 
 %prep
 # Verify source archive signature
-gpg --no-default-keyring --keyring %{SOURCE2} --trustdb-name %{SOURCE3} --verify %{SOURCE1} %{SOURCE0} || exit 1
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 
 %autosetup
 
@@ -54,6 +56,9 @@ make test
 %{python3_sitearch}/%{name}-%{version}-*.egg-info
 
 %changelog
+* Thu Nov 05 2026 Jakub Jelen <jjelen@redhat.com> - 1:3.13.0-18
+- Verify upstream source signatures with openpgpverify
+
 * Wed Jul 22 2026 Python Maint <python-maint@redhat.com> - 1:3.13.0-17
 - Rebuilt for Python 3.15.0b4 ABI change
 

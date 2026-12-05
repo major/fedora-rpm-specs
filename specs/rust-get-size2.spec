@@ -8,11 +8,11 @@
 %global crate get-size2
 
 Name:           rust-get-size2
-Version:        0.11.1
+Version:        0.12.0
 Release:        %autorelease
 Summary:        Determine the size in bytes an object occupies inside RAM
 
-License:        MIT OR Apache-2.0
+License:        MIT
 URL:            https://crates.io/crates/get-size2
 Source:         %{crates_source}
 
@@ -227,6 +227,18 @@ This package contains library source intended for building other packages which
 use the "portable-atomic" feature of the "%{crate}" crate.
 
 %files       -n %{name}+portable-atomic-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+portable-atomic-critical-section-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+portable-atomic-critical-section-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "portable-atomic-critical-section" feature of the "%{crate}" crate.
+
+%files       -n %{name}+portable-atomic-critical-section-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+smallvec-devel

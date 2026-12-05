@@ -13,7 +13,7 @@
 %global tag v%{version}
 
 Name:           python-pydantic-settings
-Version:        2.16.3
+Version:        2.16.4
 %forgemeta
 Release:        %autorelease
 Summary:        Settings management using pydantic
@@ -84,11 +84,32 @@ ignore="${ignore-} --ignore=tests/test_docs.py"
 # This works in a git checkout, but fails in the mock build environment
 # (nothing is read from the FIFO). Why?
 k="${k-}${k+ and }not test_read_dotenv_vars_from_fifo"
+# Similarly, this works in a git checkout only:
+# >       assert obj.toml_file_path == tmp_path / 'foo' / 'pyproject.toml'
+# E       AssertionError: assert PosixPath('/builddir/build/BUILD/
+#           python-pydantic-settings-2.16.4-build/pydantic-settings-2.16.4/
+#           pyproject.toml') == ((PosixPath('/builddir/build/BUILD/
+#           python-pydantic-settings-2.16.4-build/pydantic-settings-2.16.4/
+#           pytest-tmp/test___init___no_file_99_0') / 'foo') /
+#           'pyproject.toml')
+# E        +  where PosixPath('/builddir/build/BUILD/
+#               python-pydantic-settings-2.16.4-build/pydantic-settings-2.16.4/
+#               pyproject.toml') = PyprojectTomlConfigSettingsSource(
+#               toml_file=/builddir/build/BUILD/
+#               python-pydantic-settings-2.16.4-build/pydantic-settings-2.16.4/
+#               pyproject.toml,
+#               toml_table_header=('tool', 'pydantic-settings')).toml_file_path
+k="${k-}${k+ and }not (TestPyprojectTomlConfigSettingsSource and test___init___no_file[99])"
+
+# Some tests create such long paths that mock may have a hard time cleaning
+# them up from outside the chroot.
+trap 'rm --recursive pytest-tmp' EXIT INT TERM
 
 # Normally we would test solely against the installed package in the buildroot,
 # but TestTraversableSupport only works if importlib.resources can recognize
 # “tests” as a package. Thus we set PYTHONPATH:
-PYTHONPATH="${PWD}" %pytest ${ignore-} -k "${k-}" -rs --verbose
+PYTHONPATH="${PWD}" %pytest ${ignore-} -k "${k-}" -rs --verbose \
+    --basetemp="${PWD}/pytest-tmp"
 %endif
 
 

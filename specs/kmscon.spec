@@ -32,6 +32,8 @@ BuildRequires:  pkgconfig(xkbcommon) >= 0.5.0
 BuildRequires:  pkgconfig(zlib)
 Recommends:     (kmscon-freetype if freetype)
 
+Patch1: 0001-freetype-disable-fontconfig-home-cache.patch
+
 %description
 Kmscon is a simple terminal emulator based on linux kernel mode setting (KMS).
 It is an attempt to replace the in-kernel VT implementation with a userspace

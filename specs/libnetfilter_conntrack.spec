@@ -9,7 +9,7 @@ Source1:        http://netfilter.org/projects/libnetfilter_conntrack/files/%{nam
 Source2:        coreteam-gpg-key-0xD70D1A666ACF2B21.txt
 
 BuildRequires:  gcc
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 BuildRequires:  kernel-headers
 BuildRequires:  libmnl-devel >= 1.0.3
 BuildRequires:  libnfnetlink-devel >= 1.0.1
@@ -30,7 +30,7 @@ libnetfilter_conntrack is a userspace library providing a programming
 interface (API) to the in-kernel connection tracking state table.
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p1
 
 %build

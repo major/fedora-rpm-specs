@@ -4,8 +4,8 @@
 %global git_tag %{version}
 
 Name:           gns3-gui
-Version:        2.2.61
-Release:        2%{?dist}
+Version:        2.2.62
+Release:        1%{?dist}
 Summary:        GNS3 graphical user interface
 
 # Automatically converted from old format: GPLv3+ - review is highly recommended.
@@ -45,7 +45,6 @@ sed -i -r 's/truststore.*//g' requirements.txt
 sed -i -r 's/psutil>=7.2.2/psutil>=5.8.0/' requirements.txt
 sed -i -r 's/distro>=1.9.*/distro>=1.5.0/' requirements.txt
 sed -i -r 's/jsonschema>=4.26.0,<4.27.*/jsonschema>=3.2.0/' requirements.txt
-sed -i -r '/jsonschema>=4.25.1/d' requirements.txt
 
 # Disable update alerts
 sed -i 's/"check_for_update": True,/"check_for_update": False,/' gns3/settings.py
@@ -95,6 +94,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/gns3*.desktop
 %{_datadir}/appdata/%{name}.appdata.xml
 
 %changelog
+* Fri Dec 04 2026 Alexey Kurov <nucleo@fedoraproject.org> - 2.2.62-1
+- Update to 2.2.62
+
 * Sun Aug 02 2026 Alexey Kurov <nucleo@fedoraproject.org> - 2.2.61-2
 - Remove BR: python3-sip-devel
 

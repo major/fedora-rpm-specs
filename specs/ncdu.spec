@@ -1,22 +1,22 @@
-%global translate_c_commit 119c5d0551c4b025d7a5d6963cf4dd32f9151a4b
-%global aro_commit c32de628ac29c765f8794e86374810ae5fb5c115
+%global translate_c_version 2.0.2
+
+# From https://codeberg.org/ziglang/translate-c/src/tag/2.0.2/build.zig.zon#L12
+%global aro_commit 630d99ed60fe61ccabe721f1af60881f8b2adde3
 
 %global zig_build_options -Dpie
 
-# Specify package directory using an absolute path
-# Required for translate-c to build
-%global _zig_system_integration --system %{builddir}/ncdu-%{version}/zig-pkg
+%global zig_fetch_options --save
 
 Name:           ncdu
-Version:        2.11.1
+Version:        2.13.0
 Release:        1%{?dist}
 Summary:        Text-based disk usage viewer
 
 License:        MIT
 URL:            https://github.com/BratishkaErik/ncdu
 Source0:        https://github.com/BratishkaErik/ncdu/releases/download/v%{version}/ncdu-%{version}-src.tar.gz
-Source1:        https://codeberg.org/vancluever/translate-c/archive/%{translate_c_commit}.tar.gz#/translate-c-%{translate_c_commit}.tar.gz
-Source2:        https://github.com/vancluever/arocc/archive/%{aro_commit}.tar.gz#/arocc-%{aro_commit}.tar.gz
+Source1:        https://codeberg.org/ziglang/translate-c/archive/%{translate_c_version}.tar.gz#/translate-c-%{translate_c_version}.tar.gz
+Source2:        https://codeberg.org/ziglang/arocc/archive/%{aro_commit}.tar.gz#/arocc-%{aro_commit}.tar.gz
 
 Patch0:         ncdu-allow-shlib-undefined.patch
 
@@ -53,6 +53,12 @@ and provides a fast way to see what directories are using your disk space.
 %{_bindir}/ncdu
 
 %changelog
+* Fri Dec 04 2026 Richard Fearn <richardfearn@gmail.com> - 2.13.0-1
+- Update to 2.13.0 (#2545537)
+
+* Thu Dec 03 2026 Richard Fearn <richardfearn@gmail.com> - 2.12.0-1
+- Update to 2.12.0 (#2545537)
+
 * Sat Aug 22 2026 Richard Fearn <richardfearn@gmail.com> - 2.11.1-1
 - Update to 2.11.1 (#2517344)
 

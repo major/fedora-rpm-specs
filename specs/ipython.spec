@@ -14,7 +14,7 @@
 %endif
 
 Name:           ipython
-Version:        9.18.1
+Version:        9.19.1
 Release:        %autorelease
 Summary:        An enhanced interactive Python shell
 

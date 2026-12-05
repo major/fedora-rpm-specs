@@ -1,20 +1,18 @@
 %global debug_package %{nil}
 
 Name:           python-sqlglot
-Version:        30.36.0
+Version:        30.37.0
 Release:        1%{?dist}
 Summary:        SQL Parser and Transpiler
-
 License:        MIT
 URL:            https://github.com/tobymao/sqlglot
 Source0:        https://github.com/tobymao/sqlglot/archive/refs/tags/v%{version}.tar.gz
-
 BuildRequires:  python3-devel
 # for tests
 BuildRequires:  python3-pytest
 BuildRequires:  python3-pytz
+BuildRequires:  python3-dateutil
 BuildRequires:  python-unversioned-command
-
 Recommends:     python3-dateutil
 
 %global _description %{expand:
@@ -40,7 +38,6 @@ Summary: %{summary}
 
 %description -n python3-sqlglot %{_description}
 
-
 %prep
 %autosetup -n sqlglot-%{version}
 
@@ -48,20 +45,18 @@ Summary: %{summary}
 export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_buildrequires
 
-
 %build
 export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_wheel
 
-
 %check
-# Two files needs python-duckdb which is too complex to build at the moment
-
 %ifarch %ix86
 %global _extra -k 'not test_postgres and not test_bigquery_functions and not test_bigquery_functions and not test_to_int'
 %else
 %global _extra -k ""
 %endif
+
+# Two files needs python-duckdb which is too complex to build at the moment
 %pytest --pyargs %{_extra} --ignore tests/test_optimizer.py --ignore tests/test_executor.py
 
 %install
@@ -69,12 +64,16 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_install
 %pyproject_save_files sqlglot
 
-
 %files -n python3-sqlglot -f %{pyproject_files}
 %doc README.md
 
-
 %changelog
+* Thu Dec 03 2026 Terje Røsten <terjeros@gmail.com> - 30.37.0-1
+- 30.37.0
+
+* Thu Dec 03 2026 Terje Røsten <terjeros@gmail.com> - 30.36.0-2
+- Fix Python 3.16 buils
+
 * Wed Dec 02 2026 Terje Røsten <terjeros@gmail.com> - 30.36.0-1
 - 30.36.0
 

@@ -1,7 +1,7 @@
 %global pypi_name ipython-pygments-lexers
 
 Name:           python-%{pypi_name}
-Version:        1.1.1
+Version:        1.2.0
 Release:        %{autorelease}
 Summary:        Defines a variety of Pygments lexers for highlighting IPython code
 

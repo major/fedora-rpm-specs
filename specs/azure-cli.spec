@@ -9,7 +9,7 @@
 
 %global         srcname     azure-cli
 %global         forgeurl    https://github.com/Azure/azure-cli
-Version:        2.88.0
+Version:        2.94.0
 %global         tag         %{srcname}-%{version}
 %global         distprefix  %{nil}
 %forgemeta
@@ -96,6 +96,7 @@ Microsoft Azure CLI SDK testing tools
 %prep
 %forgeautosetup -p1
 # Azure CLI *loves* to pin alpha/beta/random versions
+%pyproject_patch_dependency azure-appconfiguration:set_upper:2.0
 %pyproject_patch_dependency azure-common:set_upper:2.0
 %pyproject_patch_dependency azure-data-tables:set_upper:13.0
 %pyproject_patch_dependency azure-keyvault-administration:set_upper:5.0
@@ -106,18 +107,25 @@ Microsoft Azure CLI SDK testing tools
 %pyproject_patch_dependency azure-mgmt-batchai:set_upper:8.0
 %pyproject_patch_dependency azure-mgmt-cdn:set_upper:14.0
 %pyproject_patch_dependency azure-mgmt-cognitiveservices:set_upper:16.0
+%pyproject_patch_dependency azure-mgmt-containerregistry:set_upper:17.0
 %pyproject_patch_dependency azure-mgmt-containerservice:set_upper:42.0
+%pyproject_patch_dependency azure-mgmt-cosmosdb:set_upper:11.0
 %pyproject_patch_dependency azure-mgmt-datamigration:set_upper:11.0
 %pyproject_patch_dependency azure-mgmt-domainregistration:set_upper:2.0
 %pyproject_patch_dependency azure-mgmt-eventgrid:set_upper:11.0
 %pyproject_patch_dependency azure-mgmt-extendedlocation:set_upper:2.0
 %pyproject_patch_dependency azure-mgmt-hdinsight:set_upper:10.0
+%pyproject_patch_dependency azure-mgmt-keyvault:set_upper:15.0
 %pyproject_patch_dependency azure-mgmt-loganalytics:set_upper:14.0
 %pyproject_patch_dependency azure-mgmt-managementgroups:set_upper:2.0
 %pyproject_patch_dependency azure-mgmt-maps:set_upper:3.0
 %pyproject_patch_dependency azure-mgmt-marketplaceordering:set_upper:2.0
+%pyproject_patch_dependency azure-mgmt-mysqlflexibleservers:set_upper:2.0
 %pyproject_patch_dependency azure-mgmt-postgresqlflexibleservers:set_upper:4.0
 %pyproject_patch_dependency azure-mgmt-privatedns:set_upper:2.0
+%pyproject_patch_dependency azure-mgmt-recoveryservicesbackup-passivestamp:set_upper:2.0
+%pyproject_patch_dependency azure-mgmt-recoveryservicesbackup:set_upper:12.0
+%pyproject_patch_dependency azure-mgmt-recoveryservices:set_upper:5.0
 %pyproject_patch_dependency azure-mgmt-search:set_upper:10.0
 %pyproject_patch_dependency azure-mgmt-servicefabricmanagedclusters:set_upper:3.0
 %pyproject_patch_dependency azure-mgmt-storage:set_upper:26.0
@@ -137,15 +145,19 @@ Microsoft Azure CLI SDK testing tools
 %pyproject_patch_dependency paramiko:set_upper:6.0
 %pyproject_patch_dependency portalocker:set_upper:5.0
 %pyproject_patch_dependency pyjwt:set_upper:3.0
+%pyproject_patch_dependency argcomplete:drop_upper
+%pyproject_patch_dependency chardet:drop_upper
+%pyproject_patch_dependency javaproperties:drop_upper
+%pyproject_patch_dependency jsondiff:drop_upper
+%pyproject_patch_dependency pygithub:drop_upper
+%pyproject_patch_dependency scp:drop_upper
+%pyproject_patch_dependency sshtunnel:drop_upper
+%pyproject_patch_dependency websocket-client:drop_upper
 
 # Remove upper version boundaries on anything that isn't azure-related.
 # Upstream has strict requirements on azure SDK packages, but many of the
 # other requirements are set to versions too old for Fedora.
 sed -i '/azure/!s/==/>=/' src/azure-cli/requirements.py3.Linux.txt
-sed -i '/azure/!s/~=/>=/' src/azure-cli/setup.py
-sed -i '/azure/!s/==/>=/' src/azure-cli/setup.py
-sed -i '/azure/!s/~=/>=/' src/azure-cli-core/setup.py
-sed -i '/azure/!s/==/>=/' src/azure-cli-core/setup.py
 
 # Namespace packages are no longer needed after Python 3.7, but upstream
 # insists on carrying them.
@@ -155,18 +167,12 @@ sed -i '/nspkg/d' src/azure-cli/requirements.py3.Linux.txt
 # but we can't install those until we actually build this package.
 sed -i '/azure-cli.*/d' src/azure-cli/requirements.py3.Linux.txt
 
-
-# Remove the unnecessary secure extra from urllib3.
-sed -i 's/urllib3\[secure\]/urllib3/' src/azure-cli/setup.py
-
 # Remove the broker extra from msal because it would require the closed-source
 # pymsalruntime.
-sed -i 's/msal\[broker\]/msal/' src/azure-cli/setup.py
 sed -i 's/msal\[broker\]/msal/' src/azure-cli/requirements.py3.Linux.txt
-sed -i 's/msal\[broker\]/msal/' src/azure-cli-core/setup.py
 
 # Bring in the antlr4 python runtime manually to avoid a requires/provides mismatch.
-sed -i '/antlr4-python3-runtime/d' src/azure-cli/requirements.py3.Linux.txt src/azure-cli/setup.py
+sed -i '/antlr4-python3-runtime/d' src/azure-cli/requirements.py3.Linux.txt
 
 # Allow older versions for EPEL 9.
 %if %{defined el9}
@@ -185,13 +191,6 @@ sed -i \
     -e 's/^urllib3>=.*$/urllib3>=1.26.5/' \
     -e 's/^websocket-client>=.*$/websocket-client>=1.2.3/' \
     src/azure-cli/requirements.py3.Linux.txt
-sed -i \
-    -e 's/websocket-client>=1.3.1/websocket-client>=1.2.3/' \
-    src/azure-cli/setup.py
-sed -i \
-    -e 's/argcomplete>=3.1.1/argcomplete/' \
-    -e 's/psutil>=5.9/psutil/' \
-    src/azure-cli-core/setup.py
 %endif
 
 

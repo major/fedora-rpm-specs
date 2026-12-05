@@ -40,14 +40,15 @@
 %global	fedoraver	%{fullver}%{?if_pre:~}%{!?if_pre:^}%{git_version}
 %endif
 
-%global	baserelease	1
+%global	baserelease	2
 
 Name:		gnome-commander
 # Downgrade 3 times, sorry...
 Epoch:	4
 Version:	%{fedoraver}
 Release:	%{baserelease}%{?dist}%{flagrel}
-Summary:	Fast and powerful twin-panel file manager for the Linux desktop
+# data/org.gnome.gnome-commander.metainfo.xml.in
+Summary:	Dual-panel file manager
 
 # Overall	GPL-3.0-or-later
 # data/org.gnome.gnome-commander.appdata.xml.in		CC0-1.0
@@ -65,6 +66,9 @@ Source0:	https://gitlab.gnome.org/GNOME/%{name}/-/archive/%{version}/%{name}-%{v
 %if		0%{?use_gitbare}
 Source0:		%{name}-%{gittardate}T%{gittartime}.tar.gz
 %endif
+# https://gitlab.gnome.org/GNOME/gnome-commander/-/merge_requests/727
+# Make image-metadata plugin work with python-exif 3.5.1
+Patch0:		gnome-commander-pr727-image-metadata-support-python_exif-351.patch
 # meson.build
 BuildRequires:	meson
 BuildRequires:	gcc
@@ -99,9 +103,25 @@ BuildRequires:	/usr/bin/git
 Requires:	meld
 Requires:	gnome-icon-theme-legacy
 
+# plugins
+# document-metadata.py
+Recommends:	python3dist(pypdf)
+# image-metadata.py
+Recommends:	python3dist(exifread)
+# multimedia-metadata.py
+Recommends:	python3dist(mutagen)
+
+# data/org.gnome.gnome-commander.metainfo.xml.in
 %description
-Gnome Commander is a fast and powerful twin-panel file manager for
-the Linux desktop.
+Gnome Commander is a “dual-panel” graphical file manager.
+It features separate tabs for each panel,
+setting up custom device buttons, bookmark manager, fully integrated
+commandline, file quick search, an internal image viewer, a powerful
+batch renaming tool, and FTP and Samba access.
+
+Gnome Commander aims to advanced users who like to focus on precise
+file management, working in parallel through special applications,
+and running smart commands.
 
 %prep
 %if 0%{?use_release}
@@ -150,6 +170,8 @@ git config user.email "%{name}-maintainer@fedoraproject.org"
 git add .
 git commit -m "base" -q
 %endif
+
+cat %PATCH0 | git am
 
 # Tweak rpath to move library to project specific directory
 sed -i.rpath gnome-commander/meson.build \
@@ -249,6 +271,11 @@ popd
 %{_bindir}/%{name}
 
 %changelog
+* Fri Dec 04 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 4:2.2.4-2
+- Make image-metadata plugin work with python-exif 3.5.1
+- Add Recommends deps for python written plugin (bug 2588360)
+- Update summary / description (bug 2588360)
+
 * Sun Nov 29 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 4:2.2.4-1
 - 2.2.4
 

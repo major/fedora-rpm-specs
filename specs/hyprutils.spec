@@ -6,6 +6,7 @@ Summary:        Hyprland utilities library used across the ecosystem
 License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprutils
 Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+Patch:          f1d0879444e1ed86e3df4ee273b916d651b36f4f.patch
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}

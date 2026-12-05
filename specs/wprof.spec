@@ -1,5 +1,5 @@
 %global forgeurl https://github.com/anakryiko/wprof
-Version:        0.7.1
+Version:        0.8.1
 %forgemeta
 
 # run `fedpkg prep --define 'with_skip_vendored 1'`
@@ -16,14 +16,14 @@ Version:        0.7.1
 # we need to declare this to show it in the version string
 # since we 'backport' the first two commits after 0.5, just
 # use the commit hash of the latest commit we use
-%global wprof_commit b05f951c4514d926547a96098816ec068908120a
+%global wprof_commit c93f845e5aaedec77ecab979fa3028d6b9c5ecaf
 
 # upstream build system requires the use of these sources
 %global blazesym_url https://github.com/libbpf/blazesym
-%global blazesym_commit ae290f612af8f0243b2a3f53ec7c0cf304e0bbad 
+%global blazesym_commit 532687fd20eaf322e3295335637171eba15d09bb
 %global blazesym_shortcommit %(c=%{blazesym_commit}; echo ${c:0:7})
-%global blazesym_date 20260722
-%global blazesym_version 0.2.6^%{blazesym_date}git%{blazesym_shortcommit}
+%global blazesym_date 20261123
+%global blazesym_version 0.2.7^%{blazesym_date}git%{blazesym_shortcommit}
 
 %global bpftool_url https://github.com/libbpf/bpftool
 %global bpftool_commit c231921d11b37056875ebc991547b63d1679568d
@@ -41,9 +41,9 @@ Version:        0.7.1
 %global libbpf_version 1.8~^%{libbpf_date}git%{libbpf_shortcommit}
 
 %global strobelight_libs_url https://github.com/facebookincubator/strobelight-libs
-%global strobelight_libs_commit 8793294940192d1b4d334e69d18f57928426379b
+%global strobelight_libs_commit e4991b7ad6d8f72bc034ba5c6768237076771c19
 %global strobelight_libs_shortcommit %(c=%{strobelight_libs_commit}; echo ${c:0:7})
-%global strobelight_libs_date 20260717
+%global strobelight_libs_date 20261012
 %global strobelight_libs_version 0.0.0^%{strobelight_libs_date}git%{strobelight_libs_shortcommit}
 
 %global usdt_url https://github.com/libbpf/usdt
@@ -80,6 +80,7 @@ SourceLicense:  BSD-3-Clause
 # Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
 # BSD-2-Clause
 # BSD-3-Clause
+# BSD-3-Clause AND BSD-2-Clause
 # CDLA-Permissive-2.0
 # ISC
 # LGPL-2.1-only OR BSD-2-Clause
@@ -96,6 +97,13 @@ SourceLicense:  BSD-3-Clause
 # Apache-2.0
 # Apache-2.0 OR MIT
 # MIT
+### src/wrust
+# 0BSD OR MIT OR Apache-2.0
+# Apache-2.0 OR MIT
+# MIT
+# MIT OR Apache-2.0
+# MIT OR Zlib OR Apache-2.0
+# Unlicense OR MIT
 License:        %{shrink:
   BSD-3-Clause
   AND (GPL-2.0-only OR BSD-2-Clause)
@@ -136,6 +144,9 @@ Source101:      wprof-demangle-%{version}-vendor.tar.gz
 # (cd src/wpb && cargo vendor)
 # tar cfz ../../wprof-wpb-%%{version}-vendor.tar.gz src/wpb/vendor
 Source102:      wprof-wpb-%{version}-vendor.tar.gz
+# (cd src/wrust && cargo vendor)
+# tar cfz ../../wprof-wrust-%%{version}-vendor.tar.gz src/wrust/vendor
+Source103:      wprof-wrust-%{version}-vendor.tar.gz
 
 # share the bundled vmlinux header, don't try to fetch it again
 Patch:          wprof-blazesym-shared-vmlinux.diff
@@ -191,6 +202,7 @@ mv usdt-%{usdt_commit} usdt
 tar xf %{SOURCE100}
 tar xf %{SOURCE101}
 tar xf %{SOURCE102}
+tar xf %{SOURCE103}
 
 # Rust parts
 pushd blazesym
@@ -202,6 +214,10 @@ pushd src/demangle
 popd
 
 pushd src/wpb
+%cargo_prep -v vendor
+popd
+
+pushd src/wrust
 %cargo_prep -v vendor
 popd
 %endif
@@ -224,10 +240,15 @@ pushd src/wpb
 cat cargo-vendor.txt >> ../../cargo-vendor-unsorted.txt
 popd
 
+pushd src/wrust
+%cargo_vendor_manifest
+cat cargo-vendor.txt >> ../../cargo-vendor-unsorted.txt
+popd
+
 cat cargo-vendor-unsorted.txt | sort -u > cargo-vendor.txt
 
 
-for proj in blazesym src/demangle src/wpb; do
+for proj in blazesym src/demangle src/wpb src/wrust; do
   pushd ${proj}
   echo === ${proj} ===
   %{cargo_license_summary}
@@ -256,6 +277,7 @@ done
 %license LICENSE*
 # blazesym vendored deps already got collected earlier
 %license src/demangle/LICENSE.demangle.dependencies src/wpb/LICENSE.wpb.dependencies
+%license src/wrust/LICENSE.wrust.dependencies
 %license cargo-vendor.txt
 %doc README.md UTRACE.md
 %{_bindir}/wprof

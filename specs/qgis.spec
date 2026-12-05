@@ -2,7 +2,7 @@
 
 Name:           qgis
 Version:        4.4.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A user friendly Open Source Geographic Information System
 
 # http://issues.qgis.org/issues/3789
@@ -322,6 +322,9 @@ rm -f %{buildroot}%{_prefix}/lib/liboauth2authmethod_static.a
 
 
 %changelog
+* Fri Dec 04 2026 Sandro Mani <manisandro@gmail.com> - 4.4.0-2
+- Rebuild (geos)
+
 * Tue Nov 24 2026 Sandro Mani <manisandro@gmail.com> - 4.4.0-1
 - Update to 4.4.0
 

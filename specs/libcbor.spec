@@ -1,5 +1,5 @@
 Name:		libcbor
-Version:	0.15.0
+Version:	0.15.1
 Release:	1%{?dist}
 Summary:	A CBOR parsing library
 
@@ -13,7 +13,6 @@ BuildRequires:	gcc
 BuildRequires:	gcc-c++
 BuildRequires:	python3-breathe
 BuildRequires:	python3-sphinx
-BuildRequires:	python3-sphinx_rtd_theme
 BuildRequires:	make
 BuildRequires:	pkgconfig(cmocka)
 
@@ -29,6 +28,10 @@ Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %prep
 %autosetup
+
+# Since sphinx is only used to produce the manpages, don't use sphinx_rtd_theme,
+# let sphinx fall back to its default theme
+sed -i -e "/^\s*'sphinx_rtd_theme'\s*$/d" -e "/^html_theme = 'sphinx_rtd_theme'/d" doc/source/conf.py
 
 
 %build
@@ -62,6 +65,12 @@ cp doc/build/man/libcbor.3 %{buildroot}%{_mandir}/man3/
 %{_mandir}/man3/libcbor.3{,.*}
 
 %changelog
+* Thu Dec 03 2026 Gary Buhrmaster <gary.buhrmaster@gmail.com> - 0.15.1-1
+- Update to version 0.15.1 ( resolves: rhbz:2588760 )
+
+* Tue Dec 01 2026 Karolina Surma <ksurma@redhat.com> - 0.15.0-2
+- Don't pull in the python3-sphinx_rtd_theme to generate manpages
+
 * Sun Nov 15 2026 Gary Buhrmaster <gary.buhrmaster@gmail.com> - 0.15.0-1
 - Update to version 0.15.0 ( resolves: rhbz:2573611 )
 

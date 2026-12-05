@@ -6,7 +6,7 @@
 %global crate zbus_macros
 
 Name:           rust-zbus_macros
-Version:        6.3.0
+Version:        6.6.0
 Release:        %autorelease
 Summary:        Proc-macros for zbus
 

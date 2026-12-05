@@ -1,7 +1,7 @@
 %global srcname archspec
 
 Name:           python-%{srcname}
-Version:        0.2.8
+Version:        0.2.9
 Release:        %autorelease
 Summary:        A library to query system architecture
 

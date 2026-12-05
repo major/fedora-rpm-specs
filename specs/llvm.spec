@@ -468,6 +468,11 @@ end
 %endif
 #endregion libclc globals
 
+# Explicitly use a config file (created later) that has the same contents as the one we're
+# shipping. This makes sure that the configuration used by the main build, and by the runtimes
+# build are the same, and that any config changes actually work.
+%global optflags %{optflags} --config /tmp/clang.cfg
+
 # RHEL 8 does not support "global toolchain clang", so manually switch to clang here.
 # We need to replace -specs files by --config files, which will be created later.
 %if 0%{?rhel} == 8
@@ -642,7 +647,6 @@ Patch2308: 80ef20addc82619c07b6deaec5f9995000b5dd16.patch
 
 # Backport of https://github.com/llvm/llvm-project/pull/246638.
 Patch2309: 0001-PowerPC-Fix-stack-protector-indirect-tail-call-on-po.patch
-Patch2403: 0001-PowerPC-Fix-stack-protector-indirect-tail-call-on-po.patch
 
 # Backport of https://github.com/llvm/llvm-project/pull/247127.
 Patch2310: 0001-compiler-rt-Map-ppc64le-powerpc64le.patch
@@ -1703,6 +1707,9 @@ cd llvm/utils/lit
 %global cfg_file_content %{cfg_file_content} --gcc-install-dir=/opt/rh/gcc-toolset-%{gts_version}/root/%{_exec_prefix}/lib/gcc/%{_target_cpu}-redhat-linux/%{gts_version}
 %endif
 
+# Create temporary config file used during the build.
+echo "%{cfg_file_content}" > /tmp/clang.cfg
+
 # Create config files for "global toolchain clang" emulation on RHEL 8.
 %if 0%{?rhel} == 8
 echo "-fPIE" > /tmp/redhat-hardened-clang.cfg
@@ -1799,7 +1806,7 @@ popd
 
 #region compiler-rt options
 %global cmake_config_args %{cmake_config_args} \\\
-	-DCOMPILER_RT_INCLUDE_TESTS:BOOL=OFF \\\
+	-DCOMPILER_RT_INCLUDE_TESTS:BOOL=ON \\\
 	-DCOMPILER_RT_INSTALL_PATH=%{_prefix}/lib/clang/%{maj_ver} \\\
 	-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON \\\
 	-DLLVM_BUILD_EXTERNAL_COMPILER_RT:BOOL=ON
@@ -3149,6 +3156,17 @@ adjust_lit_filter_out test_list_filter_out
 
 %endif
 #endregion flang tests
+
+#region compiler-rt tests
+reset_test_opts
+
+# TODO: Test other parts of compiler-rt.
+# TODO: compiler-rt does not support IEEE 128 long double on PowerPC,
+# and the tests correctly catch that. Enable them once supported.
+%ifnarch ppc64le
+%cmake_build --target check-builtins
+%endif
+#endregion
 
 %endif
 

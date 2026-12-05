@@ -1,26 +1,50 @@
-Name: tdlib
-Version: 1.8.0
-Release: 11%{?dist}
+%bcond tests 1
 
-License: BSL-1.0
-URL: https://github.com/%{name}/td
-Summary: Cross-platform library for building Telegram clients
-Source0: %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+# Upstream does not create Git tags for 1.8.x releases; this commit is
+# upstream's "Update version to 1.8.71." commit.
+%global commit f10611ee1f03f91ddae8185483a1ccfd3d664668
+%global shortcommit %(c=%{commit}; echo ${c:0:7})
 
-BuildRequires: gperftools-devel
-BuildRequires: openssl-devel
-BuildRequires: ninja-build
-BuildRequires: zlib-devel
-BuildRequires: gcc-c++
-BuildRequires: gperf
-BuildRequires: cmake
-BuildRequires: gcc
+Name:           tdlib
+Version:        1.8.71
+Release:        %autorelease
+Summary:        Cross-platform library for building Telegram clients
 
-Provides: bundled(sqlite) = 3.31.0
+# TDLib core: BSL-1.0 (LICENSE_1_0.txt)
+# Bundled SQLCipher 4.4.0: BSD-3-Clause (sqlite/sqlite/LICENSE)
+# Bundled SQLite 3.31.0: blessing (sqlite/sqlite/sqlite3.c)
+# td/generate/tl-parser is a build-time code generator only and is neither
+# linked into nor shipped by binary packages.
+License:        BSL-1.0 AND BSD-3-Clause AND blessing
+URL:            https://github.com/tdlib/td
+Source0:        %{url}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
 
-# Building with default settings require at least 16 GB of free RAM.
-# Builds on ARM and other low-memory architectures are failing.
-ExclusiveArch: x86_64 aarch64
+# Fedora-specific, not suitable for upstream: obey Fedora system-wide crypto
+# policies instead of OpenSSL's hardcoded "DEFAULT" cipher list.
+Patch0:         tdlib-1.8.71-crypto-policy.patch
+# Downstream-only (unsubmitted at https://github.com/tdlib/td), adapted from
+# https://src.fedoraproject.org/rpms/tdlib/pull-request/3: install tde2e public
+# headers alongside libtde2e.a and tde2e.pc when static libraries are installed.
+Patch1:         tdlib-1.8.71-tde2e-install-headers.patch
+
+# TDLib aborts at runtime on big-endian platforms (td/telegram/Td.cpp:448
+# "TDLib requires little-endian platform"; tdutils/td/utils/bits.h:51-55),
+# so s390x is unsupported (rhbz#2589425).
+# 32-bit x86 exhausts virtual address space during linking (leaf package).
+ExcludeArch:    %{ix86} s390x
+
+BuildRequires:  cmake >= 3.10
+BuildRequires:  gcc
+BuildRequires:  gcc-c++
+BuildRequires:  gperf
+BuildRequires:  ninja-build
+BuildRequires:  pkgconfig(openssl)
+BuildRequires:  pkgconfig(zlib)
+
+# TDLib statically embeds a custom tdsqlite3-namespaced SQLite 3.31.0
+# amalgamation with SQLCipher 4.4.0 codec (upstream issue #3758).
+Provides:       bundled(sqlite) = 3.31.0
+Provides:       bundled(sqlcipher) = 4.4.0
 
 %description
 TDLib (Telegram Database library) is a cross-platform library for
@@ -28,99 +52,91 @@ building Telegram clients. It can be easily used from almost any
 programming language.
 
 %package devel
-Summary: Development files for %{name}
-Requires: %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
-
-%package static
-Summary: Static libraries for %{name}
-Requires: %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
-Requires: %{name}-devel%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+Summary:        Development files for %{name}
+License:        BSL-1.0
+Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+# Both tdlib-devel and tde2e-devel install td/e2e public headers; symmetric
+# with tde2e-devel declaring Conflicts: tdlib-devel.
+Conflicts:      tde2e-devel
 
 %description devel
-%{summary}.
+Development headers, CMake configuration files, pkg-config metadata, and
+shared library symbolic links for building applications against %{name}.
+
+%package static
+Summary:        Static libraries for %{name}
+Requires:       %{name}-devel%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       openssl-devel%{?_isa}
+Requires:       zlib-devel%{?_isa}
+Provides:       bundled(sqlite) = 3.31.0
+Provides:       bundled(sqlcipher) = 4.4.0
+# Both tdlib-static and tde2e-devel install libtdutils.a, libtde2e.a,
+# tdutils.pc, and tde2e.pc; symmetric with tde2e-devel declaring
+# Conflicts: tdlib-static.
+Conflicts:      tde2e-devel
 
 %description static
-%{summary}.
+Static libraries, static CMake targets, and static pkg-config metadata
+for linking applications against the C++ and internal %{name} libraries.
 
 %prep
-%autosetup -n td-%{version} -p1
-sed -e 's/"DEFAULT"/"PROFILE=SYSTEM"/g' -i tdnet/td/net/SslStream.cpp
+%autosetup -n td-%{commit} -p1
+cp -p sqlite/sqlite/LICENSE LICENSE_SQLCIPHER.txt
 
-%build
-# TODO: Please submit an issue to upstream (rhbz#2380812)
-export CMAKE_POLICY_VERSION_MINIMUM=3.5
+%conf
+# Serialize LTO link jobs to prevent OOM on multi-core builders.
 %cmake -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_LIBDIR=%{_lib} \
+    -DCMAKE_INSTALL_LIBDIR:PATH=%{_lib} \
+    -DCMAKE_JOB_POOLS:STRING=link=1 \
+    -DCMAKE_JOB_POOL_LINK:STRING=link \
+    -DBUILD_TESTING:BOOL=%{?with_tests:ON}%{!?with_tests:OFF} \
     -DTD_ENABLE_JNI:BOOL=OFF \
     -DTD_ENABLE_DOTNET:BOOL=OFF
-%cmake_build
+
+%build
+# Build only the installed library targets, skipping uninstalled tg_cli and
+# benchmark executables.
+%cmake_build --target tdjson --target tdjson_static
 
 %install
 %cmake_install
 
+%if %{with tests}
+%check
+%cmake_build --target run_all_tests
+%ctest
+%endif
+
 %files
-%license LICENSE_1_0.txt
+%license LICENSE_1_0.txt LICENSE_SQLCIPHER.txt
 %doc README.md CHANGELOG.md
-%{_libdir}/libtd*.so.%{version}
+%{_libdir}/libtdjson.so.%{version}
 
 %files devel
-%{_includedir}/td
-%{_libdir}/libtd*.so
-%{_libdir}/cmake/Td
-%{_libdir}/pkgconfig/td*.pc
+%{_includedir}/td/
+%{_libdir}/libtdjson.so
+%dir %{_libdir}/cmake/Td
+%{_libdir}/cmake/Td/TdConfig.cmake
+%{_libdir}/cmake/Td/TdConfigVersion.cmake
+%{_libdir}/cmake/Td/TdTargets*.cmake
+%{_libdir}/pkgconfig/tdjson.pc
 
 %files static
 %{_libdir}/libtd*.a
+%{_libdir}/cmake/Td/TdStaticTargets*.cmake
+%{_libdir}/pkgconfig/tdactor.pc
+%{_libdir}/pkgconfig/tdapi.pc
+%{_libdir}/pkgconfig/tdclient.pc
+%{_libdir}/pkgconfig/tdcore.pc
+%{_libdir}/pkgconfig/tddb.pc
+%{_libdir}/pkgconfig/tde2e.pc
+%{_libdir}/pkgconfig/tdjson_private.pc
+%{_libdir}/pkgconfig/tdjson_static.pc
+%{_libdir}/pkgconfig/tdmtproto.pc
+%{_libdir}/pkgconfig/tdnet.pc
+%{_libdir}/pkgconfig/tdsqlite.pc
+%{_libdir}/pkgconfig/tdutils.pc
 
 %changelog
-* Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.0-11
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Fri Jun 12 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 1.8.0-10
-- Rebuilt for openssl 4.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.0-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.0-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Sun Jan 19 2025 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.0-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Sat Jul 20 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_41_Mass_Rebuild
-
-* Sat Jan 27 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Sat Jul 22 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Sat Jan 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Tue Feb 15 2022 Onuralp Sezer <thunderbirdtr@fedoraproject.org> - 1.8.0-1
-- Version 1.8.0
-
-* Sat Jan 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.7.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Tue Sep 14 2021 Sahana Prasad <sahana@redhat.com> - 1.7.0-4
-- Rebuilt with OpenSSL 3.0.0
-
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.7.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.7.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Sat Nov 28 2020 Vitaly Zaitsev <vitaly@easycoding.org> - 1.7.0-1
-- Updated to version 1.7.0.
-
-* Wed Jul 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.6.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
+%autochangelog

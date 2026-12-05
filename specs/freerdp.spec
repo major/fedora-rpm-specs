@@ -24,7 +24,7 @@
 Name:           freerdp
 Epoch:          2
 Version:        3.34.1
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        Free implementation of the Remote Desktop Protocol (RDP)
 
 # The effective license is Apache-2.0 but:
@@ -40,6 +40,10 @@ URL:            http://www.freerdp.com/
 # Run the ./freerdp_download_and_repack.sh script to prepare tarball.
 Source0:        FreeRDP-%{version}-repack.tar.gz
 Source1:        freerdp_download_and_repack.sh
+
+# Fix build with SDL 3.4.22
+# https://github.com/FreeRDP/FreeRDP/commit/afaa5ee40d601be137da26370f5a8340bb5f0a07
+Patch:          client-sdl-guard-events-with-unknown-target-release.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -378,6 +382,12 @@ find %{buildroot} -name "*.a" -delete
 %{_libdir}/pkgconfig/winpr-tools3.pc
 
 %changelog
+* Thu Dec 03 2026 Ondrej Holy <oholy@redhat.com> - 2:3.34.1-3
+- Fix build with SDL 3.4.22
+
+* Wed Dec 02 2026 Ondrej Holy <oholy@redhat.com> - 2:3.34.1-2
+- Rebuild for CUPS 2.4.20
+
 * Wed Dec 02 2026 Ondrej Holy <oholy@redhat.com> - 2:3.34.1-1
 - Update to 3.34.1
   Resolves: rhbz#2586129

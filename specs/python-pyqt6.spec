@@ -6,8 +6,8 @@
 
 Summary: PyQt6 is Python bindings for Qt6
 Name:    python-pyqt6
-Version: 6.12.0
-Release: 2%{?dist}
+Version: 6.12.1
+Release: 1%{?dist}
 License: gpl-3.0-only
 Url:     http://www.riverbankcomputing.com/software/pyqt/
 Source0: https://pypi.python.org/packages/source/P/PyQt6/pyqt6-%{version}%{?snap:.%{snap}}.tar.gz
@@ -232,6 +232,9 @@ sed -i \
 
 
 %changelog
+* Fri Dec 04 2026 Jan Grulich <jgrulich@redhat.com> - 6.12.1-1
+- 6.12.1
+
 * Fri Oct 23 2026 Jan Grulich <jgrulich@redhat.com> - 6.12.0-2
 - Rebuild (qt6)
 

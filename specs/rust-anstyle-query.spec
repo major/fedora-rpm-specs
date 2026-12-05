@@ -5,7 +5,7 @@
 %global crate anstyle-query
 
 Name:           rust-anstyle-query
-Version:        1.1.5
+Version:        1.1.6
 Release:        %autorelease
 Summary:        Look up colored console capabilities
 

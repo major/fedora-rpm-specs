@@ -12,12 +12,12 @@
 %bcond rocm 0
 
 # The build runs git to get a commit, but we don't have a git checkout
-%global commit  04024d701
+%global commit  ae2dc9ee9
 
 %global giturl  https://github.com/ERGO-Code/HiGHS
 
 Name:           coin-or-HiGHS
-Version:        1.16.0
+Version:        1.16.1
 Release:        %autorelease
 Summary:        Linear optimization software
 
@@ -33,8 +33,6 @@ Patch:          %{name}-popcount.patch
 Patch:          %{name}-vector.patch
 # Unbundle cli11, pdqsort, and zstr
 Patch:          %{name}-unbundle.patch
-# Patch courtesy of Gentoo to fix the tests on some arches
-Patch:          %{name}-ignore-test-iterations.patch
 
 # See https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
@@ -178,6 +176,8 @@ g++ %{build_cxxflags} -fPIC -shared -I ../highs -I ../%{_vpath_builddir} \
   -I ../extern -I %{_includedir}/python%{python3_version} highs_bindings.cpp \
   -o %{buildroot}%{python3_sitearch}/highspy/_core%{python3_ext_suffix} \
   %{build_ldflags} -L %{buildroot}%{_libdir} -lhighs
+# This makes one test fail, because we don't hide symbols
+sed -i '/DLLs/s/platform/platform == "linux" or &/' tests/test_highspy.py
 cd -
 
 %check -a

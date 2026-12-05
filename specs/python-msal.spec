@@ -115,6 +115,7 @@ ignore="${ignore-} --ignore=tests/test_cryptography.py"
 ignore="${ignore-} --ignore=tests/test_e2e.py"
 ignore="${ignore-} --ignore=tests/test_e2e_manual.py"
 %if %{with bootstrap}
+ignore="${ignore-} --ignore=tests/test_agentic_e2e.py"
 ignore="${ignore-} --ignore=tests/test_fmi_e2e.py"
 %endif
 %else

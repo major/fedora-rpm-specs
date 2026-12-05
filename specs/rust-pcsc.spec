@@ -2,21 +2,23 @@
 %bcond check 1
 %global debug_package %{nil}
 
-%global crate web_atoms
+%global crate pcsc
 
-Name:           rust-web_atoms0.1
-Version:        0.1.3
+Name:           rust-pcsc
+Version:        2.9.0
 Release:        %autorelease
-Summary:        Atoms for xml5ever and html5ever
+Summary:        Bindings to the PC/SC API for smart card communication
 
-License:        MIT OR Apache-2.0
-URL:            https://crates.io/crates/web_atoms
+License:        MIT
+URL:            https://crates.io/crates/pcsc
 Source:         %{crates_source}
+# * https://github.com/bluetech/pcsc-rust/pull/63
+Source2:        https://github.com/bluetech/pcsc-rust/raw/refs/tags/v2.9.0/LICENSE-MIT
 
 BuildRequires:  cargo-rpm-macros >= 24
 
 %global _description %{expand:
-Atoms for xml5ever and html5ever.}
+Bindings to the PC/SC API for smart card communication.}
 
 %description %{_description}
 
@@ -30,8 +32,8 @@ This package contains library source intended for building other packages which
 use the "%{crate}" crate.
 
 %files          devel
-%license %{crate_instdir}/LICENSE-APACHE
 %license %{crate_instdir}/LICENSE-MIT
+%doc %{crate_instdir}/README.md
 %{crate_instdir}/
 
 %package     -n %{name}+default-devel
@@ -49,6 +51,7 @@ use the "default" feature of the "%{crate}" crate.
 %prep
 %autosetup -n %{crate}-%{version} -p1
 %cargo_prep
+cp -pav %{S:2} .
 
 %generate_buildrequires
 %cargo_generate_buildrequires

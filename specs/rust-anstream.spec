@@ -5,7 +5,7 @@
 %global crate anstream
 
 Name:           rust-anstream
-Version:        1.0.0
+Version:        1.0.1
 Release:        %autorelease
 Summary:        IO stream adapters for writing colored text
 

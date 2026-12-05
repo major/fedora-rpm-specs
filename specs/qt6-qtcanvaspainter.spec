@@ -9,7 +9,7 @@
 
 Summary: Qt6 - Canvas Painter component
 Name:    qt6-%{qt_module}
-Version: 6.12.0
+Version: 6.12.1
 Release: 1%{?dist}
 
 License: BSD-3-Clause AND GFDL-1.3-no-invariants-only AND GPL-3.0-only AND (GPL-3.0-only WITH Qt-GPL-exception-1.0) AND OFL-1.1 AND Zlib
@@ -106,6 +106,9 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %endif
 
 %changelog
+* Thu Dec 03 2026 Jan Grulich <jgrulich@redhat.com> - 6.12.1-1
+- 6.12.1
+
 * Mon Oct 19 2026 Jan Grulich <jgrulich@redhat.com> - 6.12.0-1
 - 6.12.0
 

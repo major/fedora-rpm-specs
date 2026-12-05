@@ -6,7 +6,7 @@
 %global crate anstyle-parse
 
 Name:           rust-anstyle-parse
-Version:        1.0.0
+Version:        1.0.1
 Release:        %autorelease
 Summary:        Parse ANSI Style Escapes
 

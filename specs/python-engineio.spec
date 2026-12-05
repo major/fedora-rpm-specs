@@ -1,5 +1,5 @@
 Name:           python-engineio
-Version:        4.15.1
+Version:        4.15.2
 Release:        %autorelease
 Summary:        Python Engine.IO server and client
 

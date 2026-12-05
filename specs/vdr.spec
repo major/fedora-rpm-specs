@@ -14,7 +14,7 @@
 
 Name:           vdr
 Version:        2.8.4
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Video Disk Recorder
 
 License:        GPL-2.0-or-later
@@ -97,6 +97,8 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  doxygen
 BuildRequires:  graphviz
 %endif
+
+Recommends:     dvb-tools
 
 # sudo authorizes the shutdown script's privileged commands (sudoers.d/vdr);
 # util-linux provides "rtcwake -m no" for timer-driven wakeups
@@ -426,6 +428,10 @@ if grep -n 'VDR_USER\|VDR_GROUP\|VDR_PLUGIN_VERSION\|/var/run/' $scripts ; then 
 
 
 %changelog
+* Fri Dec 23 2026 Martin Gansser <martinkg@fedoraproject.org> - 2.8.4-3
+- Add Recommends: dvb-tools, which provides dvbv5-scan for creating
+  channels.conf (rhbz#2590787)
+
 * Thu Oct 29 2026 Dirk Nehring  <dnehring@gmx.net> - 2.8.4-2
 - Add 16-numtracks-lock (for upstream), found with ThreadSanitizer and the
   dvd plugin: count the available tracks under mutexCurrentAudioTrack,

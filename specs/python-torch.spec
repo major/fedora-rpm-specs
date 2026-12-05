@@ -15,7 +15,7 @@
 %global miniz_version 3.0.2
 %global pybind11_version 3.0.1
 %else
-%global pypi_version 2.13.0
+%global pypi_version 2.14.1
 %global flatbuffers_version 24.12.23
 %global miniz_version 3.0.2
 %global pybind11_version 3.0.1
@@ -127,7 +127,7 @@ Source70:       https://github.com/yhirose/cpp-httplib/archive/%{hl_commit}/cpp-
 %if %{with gitcommit}
 %global ki_commit b2103f78d13fde4937af010c0ef8e24313568bc5
 %else
-%global ki_commit b2103f78d13fde4937af010c0ef8e24313568bc5
+%global ki_commit 15f4784a3471d4db8b31720d528f2f57cd2b1f40
 %endif
 %global ki_scommit %(c=%{ki_commit}; echo ${c:0:7})
 Source80:       https://github.com/pytorch/kineto/archive/%{ki_commit}/kineto-%{ki_scommit}.tar.gz
@@ -213,8 +213,12 @@ BuildRequires:  python3dist(filelock)
 BuildRequires:  python3dist(jinja2)
 BuildRequires:  python3dist(networkx)
 BuildRequires:  python3dist(numpy)
+BuildRequires:  python3dist(packaging)
 BuildRequires:  python3dist(pip)
 BuildRequires:  python3dist(pyyaml)
+BuildRequires:  python3dist(scikit-build-core)
+BuildRequires:  python3dist(six)
+
 %if %{with setuptools}
 BuildRequires:  python3dist(setuptools)
 %endif
@@ -238,6 +242,7 @@ BuildRequires:  hipblas-devel
 BuildRequires:  hipblaslt-devel
 BuildRequires:  hipcub-devel
 BuildRequires:  hipfft-devel
+BuildRequires:  hipfile-devel
 BuildRequires:  hiprand-devel
 BuildRequires:  hipsparse-devel
 BuildRequires:  hipsparselt-devel
@@ -333,21 +338,6 @@ cp %{SOURCE1000} .
 
 %else
 %autosetup -p1 -n pytorch-v%{version}
-
-# to fix handling of environment variable
-# comment out broken
-sed -i -e 's@include(cmake/EnvVarForwarding.cmake)@#include(cmake/EnvVarForwarding.cmake)@' CMakeLists.txt
-# copy new environment reading function in
-cp %{SOURCE1001} tools/setup_helpers/
-# patch in the function
-sed -i '/import sysconfig.*/afrom . import inject' tools/setup_helpers/cmake.py
-# patch in the call
-sed -i -E 's@# NVSHMEM .*@inject.build_options(build_options)@' tools/setup_helpers/cmake.py
-
-# System setuptools is too new
-sed -i -e 's@setuptools>=70.1.0,<82@setuptools@' pyproject.toml
-sed -i -e 's@setuptools>=70.1.0,<82@setuptools@' requirements-build.txt
-sed -i -e 's@setuptools<82@setuptools@' setup.py
 
 # GitHub release tarballs identify the version as an alpha, so replace that
 echo "%{pypi_version}" > version.txt
@@ -471,13 +461,6 @@ sed -i -e 's@list(APPEND Caffe2_DEPENDENCY_LIBS fmt::fmt-header-only)@#list(APPE
 sed -i -e 's@if(NOT TARGET fxdiv)@if(MSVC AND USE_XNNPACK)@' caffe2/CMakeLists.txt
 sed -i -e 's@TARGET_LINK_LIBRARIES(torch_cpu PRIVATE fxdiv)@#TARGET_LINK_LIBRARIES(torch_cpu PRIVATE fxdiv)@' caffe2/CMakeLists.txt
 
-# https://github.com/pytorch/pytorch/issues/149803
-# Tries to checkout nccl
-sed -i -e 's@    checkout_nccl()@    True@' tools/build_pytorch_libs.py
-
-# Disable the use of check_submodule's in the setup.py, we are a tarball, not a git repo
-sed -i -e 's@check_submodules()$@#check_submodules()@' setup.py
-
 # Disable the USE_MIMALLOC option, which is now default on AArch64
 # The comments in setup.py say that the env var is respected.
 # This seems to be wrong on AArch64, where the default is overriden to ON.
@@ -533,6 +516,10 @@ mv third_party/mslk .
 mv third_party/googletest .
 %endif
 
+# Need at least the license files for scikit
+mv third_party/python-peachpy/LICENSE.rst python-peachpy.LICENSE.rst
+mv third_party/sleef/LICENSE.txt sleef.LICENSE.txt 
+
 # Remove everything
 rm -rf third_party/*
 # Put stuff back
@@ -568,6 +555,12 @@ mv mslk third_party
 %if %{with test}
 mv googletest third_party
 %endif
+
+# Move license files back
+mkdir -p third_party/python-peachpy
+mv python-peachpy.LICENSE.rst third_party/python-peachpy/LICENSE.rst
+mkdir -p third_party/sleef
+mv sleef.LICENSE.txt third_party/sleef/LICENSE.txt 
 
 #
 # Fake out pocketfft, and system header will be used
@@ -801,9 +794,7 @@ PYTHONPATH=$PWD/extra-python/%{python3_sitelib}:$PYTHONPATH \
 %license LICENSE
 %doc README.md 
 %{_bindir}/torchrun
-%if 0%{?rhel}
 %{_bindir}/torchfrtrace
-%endif
 %{python3_sitearch}/%{pypi_name}*
 %{python3_sitearch}/functorch
 

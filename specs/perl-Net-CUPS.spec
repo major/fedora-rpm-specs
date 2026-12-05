@@ -1,6 +1,6 @@
 Name:           perl-Net-CUPS
 Version:        0.65
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Perl bindings to the CUPS C API Interface
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Net-CUPS
@@ -91,6 +91,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Thu Dec 03 2026 Jan Grulich <jgrulich@redhat.com> - 0.65-4
+- Rebuild (CUPS 2.4.20)
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 0.65-3
 - Perl 5.44 rebuild
 

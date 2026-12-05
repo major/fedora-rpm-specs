@@ -1,5 +1,5 @@
 Name:           python-ogr
-Version:        0.63.1
+Version:        0.64.0
 Release:        1%{?dist}
 Summary:        One API for multiple git forges
 
@@ -47,6 +47,10 @@ One Git library to Rule!
 
 
 %changelog
+* Fri Dec 04 2026 Packit <hello@packit.dev> - 0.64.0-1
+- Forgejo API errors raised by ogr now carry the HTTP status code and Forgejo's error message (`ForgejoAPIException.forgejo_message`) without the response headers, and errors from paginated lists such as `get_pr_list()` are wrapped in ogr exceptions too. (#1022)
+- Resolves: rhbz#2590826
+
 * Wed Nov 25 2026 Packit <hello@packit.dev> - 0.63.1-1
 - Status checks are now supported for the Forgejo client via `ForgejoPullRequest.get_statuses()` (#1018)
 - An error when listing files in Forgejo repositories with `pyforgejo` 2.0.0 has been fixed. (#1018)

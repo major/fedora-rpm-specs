@@ -37,7 +37,7 @@
 %endif
 
 Name:           slurm
-Version:        26.05.6
+Version:        26.11.0
 Release:        %autorelease
 Summary:        Simple Linux Utility for Resource Management
 # ./src/common/log.c: BSD 2-Clause License
@@ -51,6 +51,8 @@ Source2:        slurmdbd.conf
 Source3:        slurm-sview.desktop
 Source4:        slurm-128x128.png
 Source5:        slurm-setuser.in
+Source6:        slurm.sysusers
+Source7:        slurmrestd.sysusers
 
 # Release-style versioning of libslurmfull/libslurm_pmi
 Patch0:         slurm_release_version.patch
@@ -58,7 +60,6 @@ Patch0:         slurm_release_version.patch
 # Build-related patches
 Patch11:        slurm_html_doc_path.patch
 Patch12:        slurm_perlapi_rpaths.patch
-Patch13:        slurm-24.05.2-perlapi_vendor_installpath.patch
 # Use htonl to have proper network byte order in dns_test (on big-endian platforms)
 Patch14:	slurm-25.11.4-dns_test-s390-fix.patch
 
@@ -79,6 +80,7 @@ BuildRequires:  pkgconfig(check)
 BuildRequires:  pkgconfig(lua)
 BuildRequires:  python3
 BuildRequires:  systemd
+BuildRequires:  systemd-rpm-macros
 
 %if 0%{?rhel}
 BuildRequires:  bash-completion
@@ -135,6 +137,18 @@ Requires:       pmix
 Requires:       ucx
 %endif
 %{?systemd_requires}
+%{?sysusers_requires_compat}
+
+# Upstream supports a major version for 18 months after its release.
+# The first two parts of the version are the year and month of that release.
+# https://slurm.schedmd.com/upgrades.html#release_cycle lists the resulting dates.
+%global support_end %{lua:
+  local months = {"January", "February", "March", "April", "May", "June", "July",
+                  "August", "September", "October", "November", "December"}
+  local year, month = rpm.expand("%{version}"):match("^(%d+)%.(%d+)")
+  local total = year * 12 + (month - 1) + 18
+  print(months[total % 12 + 1] .. " " .. 2000 + math.floor(total / 12))
+}
 
 # A compat package installs the same files as every other Slurm package.
 # Each compat subpackage therefore conflicts with the subpackage of the same
@@ -157,6 +171,9 @@ Slurm is an open source, fault-tolerant, and highly scalable
 cluster management and job scheduling system for Linux clusters.
 Components include machine status, partition management,
 job management, scheduling and accounting modules.
+
+This package contains Slurm %{lua:print((rpm.expand("%{version}"):match("^%d+%.%d+")))}.
+Upstream support for this version ends in %{support_end}.
 
 # -------------
 # Base Packages
@@ -346,8 +363,9 @@ s|^dir_spool=.*|dir_spool="%{_var}/spool/%{base_name}"|g;
 s|^dir_tmpfiles_d=.*|dir_tmpfiles_d="%{_tmpfilesdir}"|g;' \
     extras/%{base_name}-setuser.in > extras/%{base_name}-setuser
 
-# patch the test files
-sed -i 's|"PluginDir=" SLURM_PREFIX "/lib/slurm/\\n"|"PluginDir=%{buildroot}%{_libdir}/%{base_name}/\\n"|g' testsuite/slurm_unit/common/serializer-test.c
+# The upstream makefiles install the Perl API into the site directories
+# unless `SLURM_PERL_INSTALLDIRS` is set to `vendor`.
+export SLURM_PERL_INSTALLDIRS=vendor
 
 # build base packages
 %make_build
@@ -357,6 +375,7 @@ sed -i 's|"PluginDir=" SLURM_PREFIX "/lib/slurm/\\n"|"PluginDir=%{buildroot}%{_l
 
 
 %install
+export SLURM_PERL_INSTALLDIRS=vendor
 %make_install
 %make_build DESTDIR=%{buildroot} install-contrib
 
@@ -375,10 +394,15 @@ install -m 0644 -p etc/slurmd.service %{buildroot}%{_unitdir}
 install -m 0644 -p etc/slurmdbd.service %{buildroot}%{_unitdir}
 install -m 0644 -p etc/slurmrestd.service %{buildroot}%{_unitdir}
 
+# The upstream unit files of slurmctld, slurmdbd and sackd contain `User=slurm`.
+# The upstream unit file of slurmrestd contains `User=slurmrestd`.
+install -p -D -m 0644 %{SOURCE6} %{buildroot}%{_sysusersdir}/%{base_name}.conf
+install -p -D -m 0644 %{SOURCE7} %{buildroot}%{_sysusersdir}/slurmrestd.conf
+
 # tmpfiles.d file for creating /run/slurm dir after reboot
 install -d -m 0755 %{buildroot}%{_tmpfilesdir}
 cat  >%{buildroot}%{_tmpfilesdir}/%{base_name}.conf <<EOF
-D %{_rundir}/%{base_name} 0755 root root -
+D %{_rundir}/%{base_name} 0755 slurm slurm -
 EOF
 
 # logrotate.d file for /var/log/slurm logging
@@ -484,11 +508,11 @@ popd
 %doc CONTRIBUTING.md DISCLAIMER META README.md RELEASE_NOTES.md
 %license COPYING LICENSE.OpenSSL
 %dir %{_libdir}/%{base_name}
-%dir %{_rundir}/%{base_name}
+%attr(0755,slurm,slurm) %dir %{_rundir}/%{base_name}
 %dir %{_sysconfdir}/%{base_name}
-%dir %{_var}/log/%{base_name}
+%attr(0755,slurm,slurm) %dir %{_var}/log/%{base_name}
 %dir %{_var}/spool/%{base_name}
-%dir %{_var}/spool/%{base_name}/ctld
+%attr(0755,slurm,slurm) %dir %{_var}/spool/%{base_name}/ctld
 %dir %{_var}/spool/%{base_name}/d
 %config(noreplace) %{_sysconfdir}/%{base_name}/cgroup.conf
 %config(noreplace) %{_sysconfdir}/%{base_name}/slurm.conf
@@ -534,6 +558,7 @@ popd
 %{_libdir}/%{base_name}/gpu_*.so
 %{_libdir}/%{base_name}/gres_*.so
 %{_libdir}/%{base_name}/hash_*.so
+%{_libdir}/%{base_name}/hres_lua.so
 %{_libdir}/%{base_name}/http_auth_local.so
 %{_libdir}/%{base_name}/http_parser_llhttp_parser.so
 # %%{_libdir}/%%{base_name}/job_container_*.so
@@ -549,6 +574,8 @@ popd
 %{_libdir}/%{base_name}/prep_script.so
 %{_libdir}/%{base_name}/priority_*.so
 %{_libdir}/%{base_name}/proctrack_*.so
+%{_libdir}/%{base_name}/relay_io_uds_json.so
+%{_libdir}/%{base_name}/runtime_*.so
 %{_libdir}/%{base_name}/sched_*.so
 %{_libdir}/%{base_name}/select_*.so
 %{_libdir}/%{base_name}/serializer_*.so
@@ -589,15 +616,18 @@ popd
 %{_mandir}/man5/mpi.conf.5*
 %{_mandir}/man5/namespace.yaml.5*
 %{_mandir}/man5/oci.conf.5*
+%{_mandir}/man5/resctrl.yaml.5*
 %{_mandir}/man5/resources.yaml.5*
 %{_mandir}/man5/slurm.conf.5*
 %{_mandir}/man5/topology.conf.5*
 %{_mandir}/man5/topology.yaml.5*
+%{_mandir}/man5/tpu.yaml.5*
 %{_mandir}/man8/slurmrestd.8*
 %{_mandir}/man8/spank.8*
 %{_sysconfdir}/%{base_name}/cgroup*.conf.example
 %{_sysconfdir}/%{base_name}/slurm.conf.example
 %{_tmpfilesdir}/slurm.conf
+%{_sysusersdir}/%{base_name}.conf
 
 # -----------
 # Slurm-devel
@@ -680,7 +710,8 @@ popd
 # --------------
 
 %files slurmdbd
-%config(noreplace) %{_sysconfdir}/%{base_name}/slurmdbd.conf
+# slurmdbd runs as the `slurm` user and cannot read a file that only root can read.
+%attr(0600,slurm,slurm) %config(noreplace) %{_sysconfdir}/%{base_name}/slurmdbd.conf
 %{_libdir}/%{base_name}/accounting_storage_mysql.so
 %{_mandir}/man5/slurmdbd.conf.5*
 %{_mandir}/man8/slurmdbd.8*
@@ -698,6 +729,7 @@ popd
 %{_libdir}/%{base_name}/rest*.so
 %{_sbindir}/slurmrestd
 %{_unitdir}/slurmrestd.service
+%{_sysusersdir}/slurmrestd.conf
 
 # ----------------
 # Slurm-sackd
@@ -797,6 +829,12 @@ popd
 %{_mandir}/man1/qstat.1*
 %{_mandir}/man1/qsub.1*
 %{_mandir}/man1/mpiexec.1*
+
+%pre
+%sysusers_create_compat %{SOURCE6}
+
+%pre slurmrestd
+%sysusers_create_compat %{SOURCE7}
 
 %post slurmctld
 %systemd_post slurmctld.service

@@ -13,8 +13,8 @@
 %bcond_with          phpspec
 
 Name:           php-phpspec-prophecy
-Version:        1.26.1
-Release:        2%{?dist}
+Version:        1.27.0
+Release:        1%{?dist}
 Summary:        Highly opinionated mocking framework for PHP
 
 License:        MIT
@@ -159,7 +159,7 @@ phpspec --version
 %endif
 
 ret=0
-for cmd in php php82 php83 php84 php85; do
+for cmd in php php82 php83 php84 php85 php86; do
   if which $cmd; then
     $cmd -d auto_prepend_file=vendor/autoload.php \
        %{_bindir}/phpunit11 \
@@ -167,7 +167,7 @@ for cmd in php php82 php83 php84 php85; do
   fi
 done
 if [ -x %{_bindir}/phpunit12 ]; then
-for cmd in php php83 php84 php85; do
+for cmd in php php83 php84 php85 php86; do
   if which $cmd; then
     $cmd -d auto_prepend_file=vendor/autoload.php \
        %{_bindir}/phpunit12 \
@@ -176,7 +176,7 @@ for cmd in php php83 php84 php85; do
 done
 fi
 if [ -x %{_bindir}/phpunit13 ]; then
-for cmd in php php84 php85; do
+for cmd in php php84 php85 php86; do
   if which $cmd; then
     $cmd -d auto_prepend_file=vendor/autoload.php \
        %{_bindir}/phpunit13 \
@@ -198,6 +198,9 @@ exit $ret
 
 
 %changelog
+* Tue Dec  1 2026 Remi Collet <remi@remirepo.net> - 1.27.0-1
+- update to 1.27.0
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.26.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

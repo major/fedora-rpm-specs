@@ -71,7 +71,7 @@
 # change is a SONAME change and dependencies need to be rebuilt
 Name:    thrift0.25
 Version: 0.25.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Software framework for cross-language services development
 
 # Parts of the source are used under the BSD and zlib licenses, but
@@ -94,6 +94,7 @@ Patch: configure-java-prefix.patch
 # fix python install to not require pip (not in buildroot)
 Patch: no-pip-install.patch
 
+Obsoletes:	thrift <= %{version}-%{release}
 
 # BuildRequires for language-specific bindings are listed under these
 # subpackages, to facilitate enabling or disabling individual language
@@ -457,5 +458,8 @@ find %{buildroot} -name \*.py -exec grep -q /usr/bin/env {} \; -print | xargs -r
 %endif
 
 %changelog
+* Thu Dec 3 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 0.25.0-2
+- missed one Obsoletes (the most important one!)
+
 * Tue Dec 1 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 0.25.0-1
 - renamed to thrift0.25 from thrift

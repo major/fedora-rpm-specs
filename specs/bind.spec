@@ -157,6 +157,8 @@ Patch1: bind-9.16-redhat_doc.patch
 Patch3: bind-9.20-check-algorithm-provider.patch
 # Downstream only, required on very long build paths.
 Patch4: bind-9.18-d-unittest-dnstap-relative.patch
+# Fix cmocka builds since cmocka 2.0.3
+Patch5: bind-cmocka-mock_assert.patch
 
 %{?systemd_ordering}
 # https://fedoraproject.org/wiki/Changes/RPMSuportForSystemdSysusers
@@ -740,6 +742,19 @@ else
       sed -e 's/named\.iscdlv\.key/named.root.key/' \
         /etc/named.conf.rpmbackup > /etc/named.conf || \
       mv /etc/named.conf.rpmbackup /etc/named.conf
+    fi
+  fi
+  if [ -x "%{_sbindir}/systemctl" ] && systemctl is-system-running -q; then
+    if systemctl -q is-enabled bind.service; then
+      # bind.service was enabled, enable named.service and remove dangling symlink
+      systemctl -q is-enabled named.service || systemctl enable named.service
+      systemctl -q disable bind.service || :
+    fi
+    if ! systemctl -q is-active named.service && systemctl -q is-active bind.service; then
+      # bind.service provided by alternatives was removed, but errored on uninstall.
+      # Start the correct service, stop the removed service.
+      systemctl stop bind.service
+      systemctl start named.service
     fi
   fi
 fi

@@ -204,6 +204,12 @@ Source10: pip-requests-CVE-2026-25645.patch
 # Resolved upstream: https://github.com/pypa/pip/pull/13870
 Source11: pip-CVE-2026-3219.patch
 
+# Use the system level root certificate instead of the one bundled in certifi
+# in the pip wheel bundled in ensurepip.
+# https://bugzilla.redhat.com/1655253
+# The same patch is a part of the RPM-packaged python-pip and python-certifi.
+Source12: pip-dummy-certifi.patch
+
 # Patch pypy.translator.platform so that stdout from "make" etc gets logged,
 # rather than just stderr, so that the command-line invocations of the compiler
 # and linker are captured:
@@ -322,6 +328,8 @@ BuildRequires:  %{_bindir}/git
 %if %{with rpmwheels}
 BuildRequires: python-setuptools-wheel < 45
 BuildRequires: python-pip-wheel
+%else
+BuildRequires: ca-certificates
 %endif
 
 # Metadata for the core package (the JIT build):
@@ -421,6 +429,8 @@ Provides: bundled(python2dist(setuptools)) = 44.0.0
 Provides: bundled(python2dist(six)) = 1.14.0
 Provides: bundled(python2dist(urllib3)) = 1.25.7
 Provides: bundled(python2dist(webencodings)) = 0.5.1
+
+Requires: ca-certificates
 %endif
 
 # Find the version in lib_pypy/cffi/_pycparser/__init__.py
@@ -487,6 +497,7 @@ patch -p1 < %{SOURCE7}
 patch -p1 < %{SOURCE9}
 patch -p1 < %{SOURCE10}
 patch -p1 < %{SOURCE11}
+patch -p2 < %{SOURCE12}
 zip -rq lib-python/2.7/ensurepip/_bundled/pip-20.0.2-py2.py3-none-any.whl pip pip-20.0.2.dist-info
 rm -rf pip/ pip-20.0.2.dist-info/
 

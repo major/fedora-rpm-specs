@@ -5,7 +5,7 @@
 %global         tarball_name     azure_mgmt_recoveryservices
 
 Name:           python-%{srcname}
-Version:        4.0.0
+Version:        4.3.0
 Release:        %autorelease
 Summary:        Microsoft Azure Recovery Services Client Library for Python
 License:        MIT

@@ -1,7 +1,6 @@
-
 Name:           zig-srpm-macros
 Version:        1
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        SRPM macros required for Zig packages
 
 License:        MIT
@@ -21,14 +20,18 @@ Requires:       rpm
 cp -a %{sources} .
 
 %install
-mkdir -p %{buildroot}%{rpmmacrodir}
-install -pm 644 macros.* %{buildroot}%{rpmmacrodir}/
+mkdir -p %{buildroot}%{_rpmmacrodir}
+install -pm 644 macros.* %{buildroot}%{_rpmmacrodir}/
 
 %files
 %license LICENSE
-%{rpmmacrodir}/macros.zig-srpm
+%{_rpmmacrodir}/macros.zig-srpm
 
 %changelog
+* Wed Dec 02 2026 Rénich Bon Ćirić <renich@evalinux.com> - 1-10
+- Add ppc64le to %%zig_arches on Fedora
+- Use %%{x86_64} and %%{arm64} arch macros in %%zig_arches
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1-9
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

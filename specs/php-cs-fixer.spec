@@ -11,7 +11,7 @@
 %global gh_project   PHP-CS-Fixer
 
 Name:           php-cs-fixer
-Version:        3.95.32
+Version:        3.95.33
 Release:        1%{?dist}
 Summary:        PHP Coding Standards Fixer
 
@@ -99,6 +99,9 @@ PHP_CS_FIXER_IGNORE_ENV=1 ./%{name} --version | grep %{version}
 
 
 %changelog
+* Fri Dec  4 2026 Remi Collet <remi@remirepo.net> - 3.95.33-1
+- update to 3.95.33
+
 * Thu Nov 19 2026 Remi Collet <remi@remirepo.net> - 3.95.32-1
 - update to 3.95.32
 

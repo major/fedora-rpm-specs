@@ -89,7 +89,7 @@
 Summary: Qt6 - QtWebEngine components
 Name:    qt6-qtwebengine
 Version: 6.140.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 # See LICENSE.GPL LICENSE.LGPL LGPL_EXCEPTION.txt, for details
 # See also http://qt-project.org/doc/qt-5.0/qtdoc/licensing.html
@@ -865,6 +865,9 @@ done
 %endif
 
 %changelog
+* Fri Dec 04 2026 Jan Grulich <jgrulich@redhat.com> - 6.140.0-2
+- Rebuild (Qt 6.11.2)
+
 * Mon Nov 16 2026 Jan Grulich <jgrulich@redhat.com> - 6.140.0-1
 - 6.140.0
 

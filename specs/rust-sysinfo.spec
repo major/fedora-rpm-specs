@@ -6,7 +6,7 @@
 %global crate sysinfo
 
 Name:           rust-sysinfo
-Version:        0.39.6
+Version:        0.40.5
 Release:        %autorelease
 Summary:        Get system information such as processes, CPUs, disks, components and networks
 
@@ -99,6 +99,18 @@ This package contains library source intended for building other packages which
 use the "disk" feature of the "%{crate}" crate.
 
 %files       -n %{name}+disk-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+gpu-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+gpu-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "gpu" feature of the "%{crate}" crate.
+
+%files       -n %{name}+gpu-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+linux-netdevs-devel

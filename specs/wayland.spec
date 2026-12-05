@@ -2,7 +2,7 @@
 
 Name:           wayland
 Version:        1.26.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Wayland Compositor Infrastructure
 
 # SPDX
@@ -10,7 +10,7 @@ License:        MIT
 URL:            http://wayland.freedesktop.org/
 Source0:        https://gitlab.freedesktop.org/%{name}/%{name}/-/releases/%{version}/downloads/%{name}-%{version}.tar.xz
 Source1:        https://gitlab.freedesktop.org/%{name}/%{name}/-/releases/%{version}/downloads/%{name}-%{version}.tar.xz.sig
-Source2:        emersion-gpg-key.asc
+Source2:        https://keys.openpgp.org/vks/v1/by-fingerprint/34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48#/gpgkey-0FDE7BE0E88F5E48.asc
 
 # https://gitlab.freedesktop.org/wayland/wayland/-/merge_requests/548
 Patch0:         0001-doc-add-option-to-not-build-the-book.patch
@@ -31,7 +31,7 @@ BuildRequires:  pkgconfig(libffi)
 BuildRequires:  xmlto
 
 # For origin certification
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 
 %description
 Wayland is a protocol for a compositor to talk to its clients as well as a C
@@ -136,7 +136,7 @@ Wayland server library
 %dnl ------------------------------------------------------------------------
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p1
 
 %conf
@@ -152,6 +152,9 @@ Wayland server library
 %meson_test
 
 %changelog
+* Wed Nov 04 2026 Jakub Jelen <jjelen@redhat.com> - 1.26.0-4
+- Verify upstream source signatures with openpgpverify
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 1.26.0-3
 - Rebuilt for libxml-2.5.4
 

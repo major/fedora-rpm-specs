@@ -87,8 +87,8 @@ BuildRequires: cmake(Qt6Widgets)
 BuildRequires: cmake(Qt6Xml)
 %endif
 BuildRequires: boost-devel
-# for %%gpgverify
-BuildRequires: gnupg2
+# for %%openpgpverify
+BuildRequires: openpgpverify
 
 Requires: poppler-data
 
@@ -190,7 +190,7 @@ Command line tools for manipulating PDF files and converting them to
 other formats.
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p1 -b 3
 
 chmod -x poppler/CairoFontEngine.cc

@@ -1,24 +1,22 @@
-%global clap_hash clap-0.11.0-oBajB7foAQC3Iyn4IVCkUdYaOVVng5IZkSncySTjNig1
-%global zigini_hash zigini-0.5.0-BSkB7e9WAACfyCBABNZiWL3gFMw18GKn3qBcPs8L1Ec1
-%global ini_hash ini-0.1.0-YCQ9YiwsAACghqF8LZyjAF2H_NnL6n29QLuCe0fsmPTo
-%global termbox2_hash N-V-__8AAAUXBQD6Fwpi9m0MBqWXFFaqW5l1lVrJC2Ynj7a-
-%global translate_c_hash translate_c-1.0.0-Q_BUWo_5BgD4flHdUhA31zOz0XvZk9k7lQv1ouzyNXj2
-%global zlua_hash zlua-0.1.0-hGRpC2aABQD4D9PBVH3wAW8k32-I4969MRQ0CpOwoley
+%global clap_hash clap-0.12.0-oBajB4XpAQCF1WRKnD5KOKPsnwwT_NNdAJ7Ww3irYJac
+%global zigini_hash zigini-0.6.0-BSkB7UtYAAB6b6HEm3Pjj5WIy-uiuBYsNTNCUENVwL1t
+%global ini_hash ini-0.1.0-YCQ9YnsrAAAxl1kQHi95ths2vSkdPIJxzUg6e2Oo83w_
+%global termbox2_hash N-V-__8AAOEWBQDt5tNdIzIFY6n8DdZsCP-6MyLoNS20wgpA
+%global translate_c_hash translate_c-0.0.0-Q_BUWoROBwAyokT5SJSw4YIrwdLd1w53i-pEYwBDqXZt
+%global zlua_hash zlua-0.1.0-hGRpC9eYBQDYOfd1aKlHG8hy8eTgKiaAdIyQEQgLREpI
 %global luajit_hash N-V-__8AAODpQgCVrpfzE2ze9FA_rOuByh3WKyIyk5iS_o9a
 
 %global selinuxtype targeted
 
 Name:           ly
-Version:        1.5.0~rc1
+Version:        1.5.0
 Release:        %autorelease
 Summary:        Lightweight TUI display manager
 
-%global upstream_version %{gsub %{version} ~ -}
-
 License:        WTFPL AND MIT
 URL:            https://codeberg.org/fairyglade/ly
-Source0:        %{url}/archive/v%{upstream_version}.tar.gz#/%{name}-%{upstream_version}.tar.gz
-Source1:        %{url}/releases/download/v%{upstream_version}/vendor.tar.zst#/%{name}-%{upstream_version}-vendor.tar.zst
+Source0:        %{url}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source1:        %{url}/releases/download/v%{version}/vendor.tar.zst#/%{name}-%{version}-vendor.tar.zst
 # SELinux policy module, https://codeberg.org/fairyglade/ly/issues/494
 Source2:        ly.te
 Source3:        ly.fc
@@ -28,8 +26,8 @@ Patch0:         0001-build-enable-pie.patch
 Patch1:         0002-build-use-system-luajit.patch
 
 ExclusiveArch:  %{zig_arches}
-# LuaJIT is not available on riscv64
-ExcludeArch:    riscv64
+# LuaJIT is not available on riscv64 or ppc64le
+ExcludeArch:    riscv64 ppc64le
 
 BuildRequires:  gcc
 BuildRequires:  help2man
@@ -38,7 +36,7 @@ BuildRequires:  pkgconfig(xcb)
 BuildRequires:  pam-devel
 BuildRequires:  selinux-policy-devel
 BuildRequires:  systemd-rpm-macros
-BuildRequires:  zig >= 0.16
+BuildRequires:  (zig >= 0.17 with zig < 0.18)
 BuildRequires:  zig-rpm-macros
 
 # ly@.service launches ly through agetty
@@ -47,11 +45,10 @@ Requires:       (%{name}-selinux if selinux-policy-%{selinuxtype})
 
 # Right now there is no established way of managing Zig dependencies systemwide,
 # so for the time being they are bundled as part of the project.
-Provides:       bundled(zig-clap) = 0.11.0
-Provides:       bundled(zigini) = 0.5.0
+Provides:       bundled(zig-clap) = 0.12.0
+Provides:       bundled(zigini) = 0.6.0
 Provides:       bundled(ini) = 0.1.0
 Provides:       bundled(termbox2)
-Provides:       bundled(zig-translate-c) = 1.0.0
 Provides:       bundled(zig-translate-c) = 0.0.0
 Provides:       bundled(aro) = 0.0.0
 Provides:       bundled(ziglua) = 0.1.0

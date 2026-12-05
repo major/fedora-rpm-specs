@@ -5,7 +5,7 @@
 %global crate zbus_utils
 
 Name:           rust-zbus_utils
-Version:        6.1.0
+Version:        6.2.0
 Release:        %autorelease
 Summary:        Various utilities used by the zbus and zgvariant crates
 
@@ -45,6 +45,18 @@ This package contains library source intended for building other packages which
 use the "default" feature of the "%{crate}" crate.
 
 %files       -n %{name}+default-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+codegen-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+codegen-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "codegen" feature of the "%{crate}" crate.
+
+%files       -n %{name}+codegen-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+gvariant-devel

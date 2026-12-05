@@ -11,7 +11,7 @@
 
 Name:          budgie-control-center
 Version:       2.1.3
-Release:       3%{?dist}
+Release:       4%{?dist}
 Summary:       A fork of GNOME Control Center for the Budgie 10 Series
 
 # GPL-2.0-or-later: the entire project
@@ -173,6 +173,11 @@ This package contains architecture-agnostic common assets for ${name}
 
 %install
 %meson_install
+
+# desktop-file-utils 0.29 rejects empty entries in Keywords and several
+# translations contain stray ";;" (e.g. Keywords[pa], Keywords[vi])
+sed -i 's/;;*/;/g' %{buildroot}%{_datadir}/applications/*.desktop
+
 install -p -m 644 %{SOURCE1} %{buildroot}%{_datadir}/%{name}/introduction/introduction.list
 mkdir -p %{buildroot}%{_datadir}/budgie/wm-properties
 rm -rf %{buildroot}%{_datadir}/budgie/autostart
@@ -233,6 +238,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/%{rdnn_na
 %{_datadir}/sounds/budgie/default/alerts/*.ogg
 
 %changelog
+* Thu Dec 03 2026 Jan Grulich <jgrulich@redhat.com> - 2.1.3-4
+- Rebuild (CUPS 2.4.20)
+
 * Mon Sep 28 2026 Joshua Strobl <joshua@buddiesofbudgie.org> - 2.1.3-3
 - Add patch to fix some runtime criticals and warnings, as well as handling images when no loader is installed
 

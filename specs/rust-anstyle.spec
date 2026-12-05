@@ -5,7 +5,7 @@
 %global crate anstyle
 
 Name:           rust-anstyle
-Version:        1.0.14
+Version:        1.0.15
 Release:        %autorelease
 Summary:        ANSI text styling
 

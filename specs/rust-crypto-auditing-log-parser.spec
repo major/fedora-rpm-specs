@@ -4,7 +4,7 @@
 %global crate crypto-auditing-log-parser
 
 Name:           rust-crypto-auditing-log-parser
-Version:        0.3.2
+Version:        0.4.0
 Release:        %autorelease
 Summary:        Event log parser for crypto-auditing project
 
@@ -12,6 +12,8 @@ License:        GPL-3.0-or-later
 URL:            https://crates.io/crates/crypto-auditing-log-parser
 Source:         %{crates_source}
 Source1:        query.conf
+# Manually created patch for downstream crate metadata changes
+Patch:          crypto-auditing-log-parser-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -66,7 +68,8 @@ install -p -m 644 %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/crypto-auditing
 
 %if %{with check}
 %check
-%cargo_test
+# * these tests requires binary fixtures only available in workspace
+%cargo_test -- -- --skip implicit_context --skip since_until --skip test_event_window --skip test_event_window_until
 %endif
 
 %changelog

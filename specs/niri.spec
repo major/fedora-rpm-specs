@@ -165,7 +165,7 @@ export RAYON_NUM_THREADS=2
 %systemd_user_preun niri.service
 
 %postun
-%systemd_user_postun_with niri.service
+%systemd_user_postun niri.service
 
 %files
 %license LICENSE

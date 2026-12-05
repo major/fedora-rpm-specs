@@ -25,7 +25,7 @@ Name:          php-%{pie_vend}-%{pie_proj}
 Summary:       PHP serialization extension
 License:       BSD-3-Clause
 Version:       0.11.0
-Release:       1%{?dist}
+Release:       2%{?dist}
 %forgemeta
 URL:           %{forgeurl}
 Source0:       %{forgesource}
@@ -133,6 +133,9 @@ TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{ext_name}.so" \
 
 
 %changelog
+* Thu Dec  3 2026 Remi Collet <remi@remirepo.net> - 0.11.0-2
+- add upstream patch for https://github.com/iliaal/phpser/issues/98
+
 * Tue Nov 24 2026 Remi Collet <remi@remirepo.net> - 0.11.0-1
 - new package
 - add upstream patch for https://github.com/iliaal/phpser/issues/89

@@ -10,7 +10,7 @@
 
 Name:           mod_wsgi
 Version:        5.0.2
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        A WSGI interface for Python web applications in Apache
 License:        Apache-2.0 AND CC-BY-3.0
 URL:            https://modwsgi.readthedocs.io/
@@ -57,7 +57,6 @@ Obsoletes: mod_wsgi < %{version}-%{release}
 Summary:        %summary
 Requires:       httpd-mmn = %{_httpd_mmn}
 BuildRequires:  python3-devel, python3-sphinx
-BuildRequires:  python3-setuptools
 %if !%{with python2}
 Provides: mod_wsgi = %{version}-%{release}
 Provides: mod_wsgi%{?_isa} = %{version}-%{release}
@@ -76,6 +75,16 @@ sed -i -e "/sphinx_rtd_theme/d" docs/conf.py
 
 : Python2=%{with python2} Python3=%{with python3}
 
+%if %{with python3}
+mkdir py3build/
+# this always produces an error (because of trying to copy py3build
+# into itself) but we don't mind, so || :
+cp -R * py3build/ || :
+
+%generate_buildrequires
+%pyproject_buildrequires --directory py3build
+%endif
+
 %build
 %if %{with python3}
 %make_build -C docs html
@@ -85,14 +94,10 @@ export LDFLAGS="$RPM_LD_FLAGS -L%{_libdir}"
 export CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing"
 
 %if %{with python3}
-mkdir py3build/
-# this always produces an error (because of trying to copy py3build
-# into itself) but we don't mind, so || :
-cp -R * py3build/ || :
 pushd py3build
 %configure --enable-shared --with-apxs=%{_httpd_apxs} --with-python=%{python3}
 %make_build
-%py3_build
+%pyproject_wheel
 popd
 %endif
 
@@ -113,7 +118,8 @@ install -d -m 755 $RPM_BUILD_ROOT%{_httpd_modconfdir}
 # httpd >= 2.4.x
 install -p -m 644 %{SOURCE2} $RPM_BUILD_ROOT%{_httpd_modconfdir}/10-wsgi-python3.conf
 
-%py3_install
+%pyproject_install
+%pyproject_save_files -l mod_wsgi
 mv $RPM_BUILD_ROOT%{_bindir}/mod_wsgi-express{,-3}
 popd
 
@@ -145,17 +151,24 @@ ln -s %{_bindir}/mod_wsgi-express-2 $RPM_BUILD_ROOT%{_bindir}/mod_wsgi-express
 %endif
 
 %if %{with python3}
-%files -n python3-%{name}
-%license LICENSE
+%check
+# mod_wsgi.server.environ imports apache, which only exists inside a
+# running mod_wsgi-embedded Apache process, not a real installable module.
+# mod_wsgi.server.management.commands.runmodwsgi is an optional Django integration;
+# django is not a mandatory dependency.
+%pyproject_check_import -e mod_wsgi.server.environ -e mod_wsgi.server.management.commands.runmodwsgi
+
+%files -n python3-%{name} -f %{pyproject_files}
 %doc CREDITS.rst README.rst
 %config(noreplace) %{_httpd_modconfdir}/*wsgi-python3.conf
 %{_httpd_moddir}/mod_wsgi_python3.so
-%{python3_sitearch}/mod_wsgi-*.egg-info
-%{python3_sitearch}/mod_wsgi
 %{_bindir}/mod_wsgi-express-3
 %endif
 
 %changelog
+* Thu Dec 03 2026 Miro Hrončok <miro@hroncok.cz> - 5.0.2-12
+- Convert to pyproject RPM macros (rhbz#2377332)
+
 * Tue Dec 01 2026 Karolina Surma <ksurma@redhat.com> - 5.0.2-11
 - Use the default Sphinx theme for documentation
 

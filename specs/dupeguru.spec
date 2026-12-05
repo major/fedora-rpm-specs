@@ -1,7 +1,7 @@
 %global         forgeurl0 https://github.com/carlbyington2/dupeguru
 %global         version0  4.3.1
-%global         date      20261120
-%global         commit    c1af49cd9dc023567ebbcaa43cbe7f63612c4d61
+%global         date      20261203
+%global         commit    d45e6d37d8cd5b9309670aa65fe920ddbb7a23eb
 %forgemeta
 
 Summary:        GUI tool to find duplicate files by content
@@ -55,6 +55,9 @@ BuildRequires:  google-noto-sans-fonts
 # packages required at runtime
 # since we have icons
 Requires:       hicolor-icon-theme
+# since we need a browser for F1 - help
+Recommends:     webclient
+
 
 %description
 
@@ -82,7 +85,7 @@ make %{?_smp_mflags} dupeguru/qt/dg_rc.py
 # build the python code
 %pyproject_wheel
 # build the locale files
-make %{?_smp_mflags} i18n
+%{python3} build.py --loc
 # build the help files
 %{python3} build.py --alldoc
 # remove sphinx artifacts
@@ -95,22 +98,20 @@ rm -rf build/help/*/.doctrees
 %pyproject_save_files dupeguru
 # install in the proper places
 mkdir -p                                       %{buildroot}%{_datadir}/%{name}
-cp -a locale                                   %{buildroot}%{_datadir}/%{name}
+cp -a build/locale                             %{buildroot}%{_datadir}/%{name}
 cp -a build/help                               %{buildroot}%{_datadir}/%{name}
 install -p -m 644 -D pkg/dupeguru.desktop      %{buildroot}%{_datadir}/applications/dupeguru.desktop
 install -p -m 644 -D images/dgse_logo_128.png  %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/%{name}.png
 install -p -m 755 -D run.py                    %{buildroot}%{_bindir}/%{name}
 install -p -m 644 -D README.md                 %{buildroot}%{_pkgdocdir}/README.md
 install -p -m 644    help/changelog            %{buildroot}%{_pkgdocdir}/changelog
-install -p -m 644    notes.txt                 %{buildroot}%{_pkgdocdir}/notes.txt
+install -p -m 644    notes.md                  %{buildroot}%{_pkgdocdir}/notes.md
 ## symlinks since dupeguru wants locale and help in %%{python3_sitearch}/%%{name}
 ## but we want those in installed in %%{_datadir}/%%{name}
 ln -sf %{_datadir}/%{name}/locale  %{buildroot}%{python3_sitearch}/%{name}/locale
 ln -sf %{_datadir}/%{name}/help    %{buildroot}%{python3_sitearch}/%{name}/help
 
 # remove installed but unpackaged files
-find %{buildroot} -name '*.po' -delete
-find %{buildroot} -name '*.pot' -delete
 rm  %{buildroot}%{_includedir}/python%{python3_version}/%{name}/common.h
 find %{buildroot}%{python3_sitearch}/%{name} -name '*.c' -delete
 

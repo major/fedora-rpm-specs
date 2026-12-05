@@ -17,7 +17,7 @@
 %define qt_version %(echo %{version} | cut -d~ -f1)
 
 Name:           mingw-qt6-%{qt_module}
-Version:        6.12.0
+Version:        6.12.1
 Release:        1%{?dist}
 Summary:        Qt6 for Windows - QtWebsockets component
 
@@ -137,6 +137,9 @@ export MINGW64_CXXFLAGS="%{mingw64_cflags} -msse2"
 
 
 %changelog
+* Fri Dec 04 2026 Jan Grulich <jgrulich@redhat.com> - 6.12.1-1
+- 6.12.1
+
 * Wed Oct 21 2026 Jan Grulich <jgrulich@redhat.com> - 6.12.0-1
 - 6.12.0
 

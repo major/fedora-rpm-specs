@@ -1,13 +1,12 @@
 Name: xtrkcad
 Summary: CAD for Model Railroad layout
-Version: 5.3.1
-Release: 3%{?dist}
-# Automatically converted from old format: GPLv2 - review is highly recommended.
+Version: 5.3.1HS1
+Release: 1%{?dist}
 License: GPL-2.0-only
 URL: https://sourceforge.net/projects/xtrkcad-fork
-Source0: https://sourceforge.net/projects/xtrkcad-fork/files/XTrackCad/Version%20%{version}/xtrkcad-source-%{version}GA.tar.gz
+Source0: https://sourceforge.net/projects/xtrkcad-fork/files/XTrackCad/Version%20%{version}/xtrkcad-source-%{version}.tar.gz
 # fix build to use dynamic libzip
-Patch0: xtrkcad-5.3.1GA.libzip.patch
+Patch0: xtrkcad-5.3.1HS1.libzip.patch
 
 BuildRequires: gcc
 BuildRequires: gcc-c++
@@ -39,11 +38,11 @@ XTrkCad lets you manipulate track much like you would with actual
 flex-track to modify, extend and join tracks and turnouts.
 Additional features include tunnels, 'post-it' notes, on-screen
 ruler, parts list, 99 drawing layers, undo/redo commands,
-benchwork, 'Print to BitMap', elevations, train simulation and
+bench work, 'Print to BitMap', elevations, train simulation and
 car inventory. Documents/help is in xtrkcad-doc rpm.
 
 %prep
-%setup -n xtrkcad-source-%{version}GA -q
+%setup -n xtrkcad-source-%{version} -q
 %patch 0 -p1
 
 %package doc
@@ -70,10 +69,6 @@ mv %{buildroot}/%{_datadir}/%{name}/pixmaps/xtrkcad.png \
 	%{buildroot}/%{_datadir}/pixmaps/xtrkcad.png
 rm -rf %{buildroot}/%{_datadir}/%{name}/pixmaps
 
-mkdir -p %{buildroot}/%{_datadir}/mime/packages
-mv %{buildroot}/%{_datadir}/%{name}/applications/xtrkcad.xml \
-	%{buildroot}/%{_datadir}/mime/packages/xtrkcad.xml
-
 # Tests require a feature in the next release
 #%check
 #%ctest
@@ -83,7 +78,6 @@ mv %{buildroot}/%{_datadir}/%{name}/applications/xtrkcad.xml \
 %{_bindir}/%{name}
 %{_datadir}/applications/xtrkcad.desktop
 %{_datadir}/pixmaps/xtrkcad.png
-%{_datadir}/mime/packages/xtrkcad.xml
 %{_datadir}/%{name}
 %exclude %{_datadir}/%{name}/demos
 %exclude %{_datadir}/%{name}/examples
@@ -101,6 +95,9 @@ mv %{buildroot}/%{_datadir}/%{name}/applications/xtrkcad.xml \
 %{_datadir}/locale/ru/LC_MESSAGES/%{name}.mo
 
 %changelog
+* Mon Nov 30 2026 Phil Cameron <pecameron1 -at- gmail.com> 5.3.1HS1-1
+- V5.3.1HS1
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 5.3.1-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

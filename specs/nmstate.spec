@@ -17,7 +17,7 @@ Patch0:         0001-Change-dependent-toml-version-from-1.0.3-to-1.0.patch
 # https://issues.redhat.com/browse/RHEL-52890
 Requires:       (nmstate-libs%{?_isa} = %{version}-%{release} if nmstate-libs)
 BuildRequires:  python3-devel
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 BuildRequires:  systemd-devel
 BuildRequires:  systemd-rpm-macros
 %if 0%{?rhel}
@@ -164,9 +164,7 @@ which use "%{name}" crate with gen_revert feature.
 %endif
 
 %prep
-gpg2 --import --import-options import-export,import-minimal \
-    %{SOURCE2} > ./gpgkey-mantainers.gpg
-gpgv2 --keyring ./gpgkey-mantainers.gpg %{SOURCE1} %{SOURCE0}
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 
 %autosetup -n %{name}-%{version_no_tilde} -p1 %{?rhel:-a3}
 

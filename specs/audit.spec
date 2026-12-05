@@ -1,11 +1,13 @@
 Summary: User space tools for kernel auditing
 Name: audit
-Version: 4.2.1
+Version: 4.2.2
 Release: 2%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.0-or-later
 URL: https://github.com/linux-audit/audit-userspace/
 Source0: audit-userspace-%{version}.tar.gz
 Source1: https://www.gnu.org/licenses/lgpl-2.1.txt
+# Avoid SE Linux AVCs
+Patch1: dir-fd.patch
 BuildRequires: make gcc
 BuildRequires: autoconf automake libtool
 BuildRequires: kernel-headers >= 5.0
@@ -98,6 +100,7 @@ The audit rules package contains the rules and utilities to load audit rules.
 %prep
 %setup -q -n %{name}-userspace-%{version}
 cp %{SOURCE1} .
+%patch -P1 -p1
 
 %build
 autoreconf -fv --install
@@ -305,6 +308,10 @@ fi
 %attr(750,root,root) %{_sbindir}/audispd-zos-remote
 
 %changelog
+* Thu Dec 03 2026 Steve Grubb <sgrubb@redhat.com> 4.2.2-2
+- New upstream release
+- Avoid SE Linux AVCs on daemon startup
+
 * Fri Aug 07 2026 Attila Lakatos <alakatos@redhat.com> - 4.2.1-2
 - Enable TLS transport support in audisp-remote
 - Use upstream GitHub tarball as Source0

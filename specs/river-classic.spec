@@ -1,7 +1,9 @@
 %global zig_pixman_ver 0.3.0
-%global zig_wayland_ver 0.6.0
-%global zig_wlroots_ver 0.20.1
-%global zig_xkbcommon_ver 0.3.0
+%global zig_wayland_ver 0.7.0
+%global zig_wlroots_ver 0.20.3
+%global zig_xkbcommon_ver 0.5.0
+%global translatec_commit cfac21f3199b2b02ce3fd7db652aa456421fe4ab
+%global aro_commit 630d99ed60fe61ccabe721f1af60881f8b2adde3
 
 # llvm needs to be explicitly enabled because Zigs
 # own ELF2 linker doesn't support build-id's yet
@@ -12,7 +14,7 @@
 }
 
 Name:           river-classic
-Version:        0.3.17
+Version:        0.3.18
 Release:        %autorelease
 Summary:        Dynamic tiling Wayland compositor
 
@@ -37,15 +39,16 @@ Source4:        https://codeberg.org/ifreund/zig-pixman/archive/v%{zig_pixman_ve
 Source5:        https://codeberg.org/ifreund/zig-wayland/archive/v%{zig_wayland_ver}.tar.gz#/zig-wayland-%{zig_wayland_ver}.tar.gz
 Source6:        https://codeberg.org/ifreund/zig-wlroots/archive/v%{zig_wlroots_ver}.tar.gz#/zig-wlroots-%{zig_wlroots_ver}.tar.gz
 Source7:        https://codeberg.org/ifreund/zig-xkbcommon/archive/v%{zig_xkbcommon_ver}.tar.gz#/zig-xkbcommon-%{zig_xkbcommon_ver}.tar.gz
-
-Patch:          river-classic-0.3.16-Revert-build-switch-to-translate-c-package.patch
+Source8:        https://codeberg.org/ziglang/translate-c/archive/%{translatec_commit}.tar.gz#/translate-c-%{translatec_commit}.tar.gz
+Source9:        https://codeberg.org/ziglang/arocc/archive/%{aro_commit}.tar.gz#/arocc-%{aro_commit}.tar.gz
 
 ExclusiveArch:  %{zig_arches}
 
 BuildRequires:  gcc
 BuildRequires:  openpgpverify
+BuildRequires:  pkg-config
 BuildRequires:  scdoc
-BuildRequires:  (zig >= 0.16 with zig < 0.17)
+BuildRequires:  (zig >= 0.17.1 with zig < 0.18)
 BuildRequires:  zig-rpm-macros
 
 BuildRequires:  pkgconfig(libevdev)
@@ -102,13 +105,14 @@ License:        ISC
 
 %prep
 %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
-%setup -q -a 4 -a 5 -a 6 -a 7
-%autopatch -p1
+%setup -q -a 4 -a 5 -a 6 -a 7 -a 8 -a 9
 
 %zig_fetch zig-pixman
 %zig_fetch zig-wayland
 %zig_fetch zig-wlroots
 %zig_fetch zig-xkbcommon
+%zig_fetch translate-c
+%zig_fetch arocc
 
 
 %build

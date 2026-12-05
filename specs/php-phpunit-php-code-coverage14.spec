@@ -20,10 +20,10 @@
 %global ns_project   CodeCoverage
 %global php_home     %{_datadir}/php
 %global ver_major    14
-%global ver_minor    5
+%global ver_minor    6
 
 Name:           php-%{pk_vendor}-%{pk_project}%{ver_major}
-Version:        14.5.2
+Version:        14.6.0
 Release:        1%{?dist}
 Summary:        PHP code coverage information, version %{ver_major}
 
@@ -45,7 +45,7 @@ BuildArch:      noarch
 BuildRequires:  php(language) >= 8.4.1
 BuildRequires:  php-fedora-autoloader-devel >= 1.0.0
 %if %{with tests}
-BuildRequires:  (php-composer(nikic/php-parser)                   >= 5.9.0  with php-composer(nikic/php-parser)                   < 6)
+BuildRequires:  (php-composer(nikic/php-parser)                   >= 5.10.0 with php-composer(nikic/php-parser)                   < 6)
 # temp for RPM_NIKIC_PHP_PARSER_VERSION
 BuildRequires:   php-nikic-php-parser5 >= 5.8.0-3
 BuildRequires:  (php-composer(phpunit/php-text-template)          >= 6.0.1  with php-composer(phpunit/php-text-template)          < 7)
@@ -53,7 +53,7 @@ BuildRequires:  (php-composer(sebastian/complexity)               >= 6.0    with
 BuildRequires:  (php-composer(sebastian/environment)              >= 9.3.3  with php-composer(sebastian/environment)              < 10)
 BuildRequires:  (php-composer(sebastian/git-state)                >= 1.1.0  with php-composer(sebastian/git-state)                < 2)
 BuildRequires:  (php-composer(sebastian/lines-of-code)            >= 5.0.2  with php-composer(sebastian/lines-of-code)            < 6)
-BuildRequires:  (php-composer(sebastian/version)                  >= 7.0.1  with php-composer(sebastian/version)                  < 8)
+BuildRequires:  (php-composer(sebastian/version)                  >= 7.1.0  with php-composer(sebastian/version)                  < 8)
 BuildRequires:  php-dom
 BuildRequires:  php-json
 BuildRequires:  php-libxml
@@ -72,25 +72,25 @@ BuildRequires:  php-xdebug
 #        "ext-libxml": "*",
 #        "ext-mbstring": "*",
 #        "ext-xmlwriter": "*",
-#        "nikic/php-parser": "^5.9.0",
+#        "nikic/php-parser": "^5.10.0",
 #        "phpunit/php-text-template": "^6.0.1",
 #        "sebastian/complexity": "^6.0",
 #        "sebastian/environment": "^9.3.3",
 #        "sebastian/git-state": "^1.1.0",
 #        "sebastian/lines-of-code": "^5.0.2",
-#        "sebastian/version": "^7.0.1",
+#        "sebastian/version": "^7.1.0",
 Requires:       php(language) >= 8.3
 Requires:       php-dom
 Requires:       php-libxml
 Requires:       php-mbstring
 Requires:       php-xmlwriter
-Requires:       (php-composer(nikic/php-parser)                   >= 5.9.0  with php-composer(nikic/php-parser)                   < 6)
+Requires:       (php-composer(nikic/php-parser)                   >= 5.10.0 with php-composer(nikic/php-parser)                   < 6)
 Requires:       (php-composer(phpunit/php-text-template)          >= 6.0.1  with php-composer(phpunit/php-text-template)          < 7)
 Requires:       (php-composer(sebastian/complexity)               >= 6.0    with php-composer(sebastian/complexity)               < 7)
 Requires:       (php-composer(sebastian/environment)              >= 9.3.3  with php-composer(sebastian/environment)              < 10)
 Requires:       (php-composer(sebastian/git-state)                >= 1.1.0  with php-composer(sebastian/git-state)                < 2)
 Requires:       (php-composer(sebastian/lines-of-code)            >= 5.0.2  with php-composer(sebastian/lines-of-code)            < 6)
-Requires:       (php-composer(sebastian/version)                  >= 7.0.1  with php-composer(sebastian/version)                  < 8)
+Requires:       (php-composer(sebastian/version)                  >= 7.1.0  with php-composer(sebastian/version)                  < 8)
 # From composer.json, suggest
 #        "ext-pcov": "*",
 #        "ext-xdebug": "*"
@@ -185,7 +185,7 @@ for cmd in php php84 php85 php86; do
     $cmd $EXT \
       -d auto_prepend_file=%{buildroot}%{php_home}/%{ns_vendor}/%{ns_project}%{ver_major}/autoload.php \
         %{_bindir}/phpunit13 \
-          --filter "^((?!(testCanBeCreatedFromDefaults)).)*$" \
+          --filter "^((?!(testCanBeCreatedFromDefaults|testDeterminesExecutableLinesOfFileWhenOpenBasedirRestrictionIsInEffect)).)*$" \
           --do-not-warn-when-php-is-not-configured-for-development || ret=1
   fi
 done
@@ -202,6 +202,11 @@ exit $ret
 
 
 %changelog
+* Fri Dec  4 2026 Remi Collet <remi@remirepo.net> - 14.6.0-1
+- update to 14.6.0
+- raise dependency on nikic/php-parser 5.10.0
+- raise dependency on sebastian/version 7.1.0
+
 * Mon Nov  9 2026 Remi Collet <remi@remirepo.net> - 14.5.2-1
 - update to 14.5.2
 

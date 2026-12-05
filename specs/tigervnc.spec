@@ -7,7 +7,7 @@
 
 Name:           tigervnc
 Version:        1.16.2
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        A TigerVNC remote display system
 
 %global _hardened_build 1
@@ -423,6 +423,12 @@ fi
 %{_datadir}/icons/hicolor/*/apps/*
 
 %changelog
+* Fri Dec 04 2026 Jan Grulich <jgrulich@redhat.com> - 1.16.2-10
+- Rebuild tigervnc against fixed xorg-x11-server
+  Fixes CVE-2026-109091, CVE-2026-109092, CVE-2026-109093,
+        CVE-2026-109904, CVE-2026-109094, CVE-2026-109095,
+        CVE-2026-109096, CVE-2026-109903
+
 * Tue Nov 03 2026 Jan Grulich <jgrulich@redhat.com> - 1.16.2-9
 - Rebuild tigervnc against fixed xorg-x11-server
   Fixes CVE-2026-88812, CVE-2026-93516, CVE-2026-93517,

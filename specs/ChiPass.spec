@@ -1,7 +1,7 @@
 %global forgeurl https://codeberg.org/ChiPass/ChiPass/
 
 Name:           ChiPass
-Version:        2026.11.1
+Version:        2026.11.2
 %global tag v%{version}
 %forgemeta
 Summary:        A Qt6 Password Manager
@@ -116,6 +116,10 @@ appstream-util validate-relax --nonet %{buildroot}/%{_metainfodir}/*.metainfo.xm
 %{_datadir}/%{name}/docs/
 
 %changelog
+* Thu Dec 3 07:27:28 UTC 2026 xc34 <xc34@mailbox.org> - 2026.11.2
+- Updated to version 2026.11.2
+  * Added support for post-quantum encryption keys in the SSH Agent
+
 * Tue Dec 1 21:00:05 UTC 2026 xc34 <xc34@mailbox.org> - 2026.11.1
 - Updated to version 2026.11.1
   * Config migration now gives an error when it fails

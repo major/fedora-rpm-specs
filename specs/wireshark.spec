@@ -2,39 +2,33 @@
 %global with_lua 1
 %global with_maxminddb 1
 %global with_pytools 1
-%global plugins_version 4.6
+%global plugins_version 5.0
 
 %bcond http3 %[0%{?fedora} >= 43]
 
 Summary:	Network traffic analyzer
 Name:		wireshark
-Version:	4.6.10
+Version:	5.0.0
 Release:	1%{?dist}
 Epoch:		1
 License:	BSD-1-Clause AND BSD-2-Clause AND BSD-3-Clause AND MIT AND GPL-2.0-or-later AND LGPL-2.0-or-later AND Zlib AND ISC AND (BSD-3-Clause OR GPL-2.0-only) AND (GPL-2.0-or-later AND Zlib)
-Url:		http://www.wireshark.org/
+Url:			https://www.wireshark.org/
 
 Source0:	https://wireshark.org/download/src/%{name}-%{version}.tar.xz
-Source1:        https://www.wireshark.org/download/src/all-versions/SIGNATURES-%{version}.txt
+Source1:	https://www.wireshark.org/download/src/all-versions/SIGNATURES-%{version}.txt
 Source2:	90-wireshark-usbmon.rules
 Source3:	wireshark.sysusers
+Source4:	wireshark.rpmlintrc
+Source5:	preferences
 
 # Fedora-specific
 Patch2:   wireshark-0002-Customize-permission-denied-error.patch
-# Proposed upstream - https://gitlab.com/wireshark/wireshark/-/merge_requests/26506
-Patch6:   wireshark-0006-Move-tmp-to-var-tmp.patch
-# Merged upstream - https://gitlab.com/wireshark/wireshark/-/merge_requests/26425
-Patch9:   wireshark-0009-remove-strato-manpages.patch
 
 #install tshark together with wireshark GUI
 Requires:	%{name}-cli = %{epoch}:%{version}-%{release}
 
 Requires:	xdg-utils
 Requires:	hicolor-icon-theme
-
-%if %{with_maxminddb} && 0%{?fedora}
-Requires:	libmaxminddb
-%endif
 
 BuildRequires:	bzip2-devel
 BuildRequires:	c-ares-devel
@@ -58,26 +52,23 @@ BuildRequires:	perl(Pod::Html)
 BuildRequires:	perl(Pod::Man)
 BuildRequires:	perl(open)
 BuildRequires:	pcre2-devel
-Buildrequires:	libssh-devel
+BuildRequires:	libssh-devel
 BuildRequires:	qt6-qttools-devel
 BuildRequires:	qt6-linguist
 BuildRequires:	qt6-qtbase-devel
 BuildRequires:	qt6-qt5compat-devel
 BuildRequires:	qt6-qtmultimedia-devel
 BuildRequires:	qt6-qtsvg-devel
-BuildRequires:  qt6-qtimageformats
+BuildRequires:	qt6-qtimageformats
 BuildRequires:	zlib-devel
 BuildRequires:	asciidoctor
-%if %{with_maxminddb} && 0%{?fedora}
-BuildRequires:	libmaxminddb-devel
-%endif
 %if %{with_lua}
 BuildRequires:	lua-devel
 %endif
-Buildrequires:	git-core
-Buildrequires:	python3-devel
-Buildrequires:	cmake
-Buildrequires:	speexdsp-devel
+BuildRequires:	git-core
+BuildRequires:	python3-devel
+BuildRequires:	cmake
+BuildRequires:	speexdsp-devel
 #needed for sdjournal external capture interface
 BuildRequires:	systemd-devel
 BuildRequires:	libnghttp2-devel
@@ -99,6 +90,8 @@ BuildRequires:	bcg729-devel
 BuildRequires:	spandsp-devel
 # wireshark needs the -compat package
 %endif
+BuildRequires:	python3-pytest
+BuildRequires:	python3-pytest-xdist
 
 
 %description
@@ -114,6 +107,10 @@ transferred over HTTP or CIFS, or play back an RTP audio stream.
 
 %package	cli
 Summary:	Network traffic analyzer
+
+%if %{with_maxminddb} && 0%{?fedora}
+BuildRequires:	libmaxminddb-devel
+%endif
 
 %description cli
 This package contains command-line utilities, plugins, and documentation for
@@ -148,12 +145,12 @@ and plugins.
 %else
   -DENABLE_LUA=OFF \
 %endif
-%if %{with_maxminddb} && 0%{?fedora} 
+%if %{with_maxminddb} && 0%{?fedora}
   -DBUILD_mmdbresolve=ON \
 %else
   -DBUILD_mmdbresolve=OFF \
 %endif
-  -DBUILD_randpktdump=OFF \
+  -DBUILD_randpktdump=ON \
   -DBUILD_androiddump=ON \
   -DENABLE_SMI=ON \
   -DUSE_qt6=ON \
@@ -178,23 +175,27 @@ IDIR="%{buildroot}%{_includedir}/wireshark"
 mkdir -p %{buildroot}%{_udevrulesdir}
 install -m 0644 %{SOURCE2}		%{buildroot}%{_udevrulesdir}
 install -Dpm 0644 %{SOURCE3}		%{buildroot}%{_sysusersdir}/%{name}.conf
+install -Dpm 0644 %{SOURCE5}		%{buildroot}%{_datadir}/wireshark/preferences
 
 %if %{with_pytools} && 0%{?fedora}
 #install asn2wrs.py, idl2wrs and make-plugin-reg.py tools
 mkdir -p %{buildroot}%{_libexecdir}/wireshark/pytools
-install -m 0755 tools/asn2wrs.py %{buildroot}%{_libexecdir}/wireshark/pytools/
+install -m 0755 tools/dissector_generators/asn2wrs.py %{buildroot}%{_libexecdir}/wireshark/pytools/
 install -m 0755 tools/make-plugin-reg.py %{buildroot}%{_libexecdir}/wireshark/pytools/
-install -m 0755 tools/idl2wrs %{buildroot}%{_libexecdir}/wireshark/pytools/
+install -m 0755 tools/dissector_generators/idl2wrs %{buildroot}%{_libexecdir}/wireshark/pytools/
 
 #install idl2wrs dependent scripts
-install -m 0644 tools/wireshark_be.py %{buildroot}%{_libexecdir}/wireshark/pytools/
-install -m 0644 tools/wireshark_gen.py %{buildroot}%{_libexecdir}/wireshark/pytools/
+install -m 0644 tools/dissector_generators/idl2wrs_be.py %{buildroot}%{_libexecdir}/wireshark/pytools/
+install -m 0644 tools/dissector_generators/idl2wrs_gen.py %{buildroot}%{_libexecdir}/wireshark/pytools/
 %endif
 
 touch %{buildroot}%{_bindir}/%{name}
 
 # Remove libtool archives and static libs
 find %{buildroot} -type f -name "*.la" -delete
+
+# Only ship the license in wireshark-cli since it includes all the binaries
+rm %{buildroot}%{_datadir}/doc/wireshark/COPYING
 
 
 %post cli
@@ -207,6 +208,14 @@ fi
 
 %ldconfig_postun cli
 
+%check
+%cmake_build --target test-programs
+%{__python3} -m pytest \
+	--program-path %{__cmake_builddir}/run \
+	--disable-capture \
+	--disable-gui \
+	--skip-missing-programs=stratoshark,strato,falcodump,sshdig,randpktdump
+
 %files
 %{_datadir}/applications/org.wireshark.Wireshark.desktop
 %{_datadir}/metainfo/*.xml
@@ -218,7 +227,7 @@ fi
 
 %files cli
 %license COPYING
-%doc AUTHORS INSTALL README*
+%doc AUTHORS INSTALL README.md README.linux
 %{_bindir}/capinfos
 %{_bindir}/captype
 %{_bindir}/editcap
@@ -226,6 +235,7 @@ fi
 %{_bindir}/mergecap
 %{_bindir}/randpkt
 %{_bindir}/reordercap
+%{_bindir}/sdjournal
 %{_bindir}/sharkd
 %{_bindir}/text2pcap
 %{_bindir}/tshark
@@ -244,9 +254,9 @@ fi
 %{_libexecdir}/wireshark/extcap/udpdump
 %{_libexecdir}/wireshark/extcap/wifidump
 %{_libexecdir}/wireshark/extcap/sshdump
-%{_libexecdir}/wireshark/extcap/sdjournal
 %{_libexecdir}/wireshark/extcap/dpauxmon
 %{_libexecdir}/wireshark/extcap/androiddump
+%{_libexecdir}/wireshark/extcap/randpktdump
 #the version wireshark uses to store plugins is only x.y, not .z
 %dir %{_libdir}/wireshark/plugins/%{plugins_version}
 %dir %{_libdir}/wireshark/plugins/%{plugins_version}/epan
@@ -264,6 +274,7 @@ fi
 %{_mandir}/man4/wireshark-filter.*
 %{_mandir}/man1/rawshark.*
 %{_mandir}/man1/randpkt.*
+%{_mandir}/man1/randpktdump.*
 %{_mandir}/man1/reordercap.*
 %{_mandir}/man1/sshdump.*
 %{_mandir}/man1/udpdump.*
@@ -275,6 +286,7 @@ fi
 %{_mandir}/man1/sdjournal.*
 %{_mandir}/man1/sharkd.*
 %{_mandir}/man4/extcap.*
+%dir %{_datadir}/doc/wireshark
 %{_datadir}/doc/wireshark/*
 
 %if %{with_maxminddb} && 0%{?fedora}
@@ -290,6 +302,7 @@ fi
 %{_includedir}/wireshark/*
 %{_libdir}/lib*.so
 %{_libdir}/pkgconfig/%{name}.pc
+%dir %{_libdir}/cmake/%{name}
 %{_libdir}/cmake/%{name}/*.cmake
 %if %{with_pytools} && 0%{?fedora}
 %dir %{_libexecdir}/wireshark/pytools
@@ -298,6 +311,9 @@ fi
 %endif
 
 %changelog
+* Thu Dec 03 2026 Michal Ruprich <mruprich@redhat.com> - 1:5.0.0-1
+- New version 5.0.0
+
 * Thu Nov 19 2026 Michal Ruprich <mruprich@redhat.com> - 1:4.6.10-1
 - New version 4.6.10
 
@@ -382,7 +398,7 @@ fi
 - New version 4.4.4
 
 * Tue Feb 11 2025 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 1:4.4.3-2
-- Drop call to %sysusers_create_compat
+- Drop call to %%sysusers_create_compat
 
 * Wed Jan 22 2025 Michal Ruprich <mruprich@redhat.com> - 1:4.4.3-1
 - New version 4.4.3

@@ -3,8 +3,8 @@
 
 # https://github.com/facebook/time
 %global goipath         github.com/facebook/time
-%global date            20261202
-%global commit          d27160da48fed47450582929ec79072871ee8ddb
+%global date            20261203
+%global commit          8c9ba4bd30cb31d0242e3eaa63284f28eeeb160b
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
 %gometa -L -f
@@ -277,6 +277,12 @@ rm -f timestamp/timestamp_linux_test.go
 %{_bindir}/fbclock-daemon
 
 %changelog
+* Fri Dec 04 2026 Oleg Obleukhov <leoleovich@fedoraproject.org> - 0^20261203git8c9ba4b-1
+- Update to 20261203 snapshot (8c9ba4b)
+- sptp: skip unstamped event packets from unknown senders (#610) (Anuj Yamdagni)
+- block test reads like the server so signals can't fail them (#611) (Oleg Obleukhov)
+- drop the pre-SCM_TS_OPT_ID TX timestamp fallback (Oleg Obleukhov)
+
 * Wed Dec 02 2026 Oleg Obleukhov <leoleovich@fedoraproject.org> - 0^20261202gitd27160d-1
 - Update to 20261202 snapshot (d27160d)
 - ts2phc: drop /metrics (Oleg Obleukhov)

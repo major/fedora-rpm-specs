@@ -1,8 +1,8 @@
 %global modname dbusmock
 
 Name:             python-%{modname}
-Version:          0.38.0
-Release:          3%{?dist}
+Version:          0.38.2
+Release:          1%{?dist}
 Summary:          Mock D-Bus objects
 
 License:          LGPL-3.0-or-later
@@ -53,6 +53,11 @@ rm -rf python-%{modname}.egg-info
 %doc README.md COPYING
 
 %changelog
+* Thu Dec 03 2026 Packit <hello@packit.dev> - 0.38.2-1
+- mockobject: Fix UpdateProperties for ObjectPath and Signature values (thanks Lars Smith Eier)
+- mockobject: Fix property values with UnixFd, containers, or nested variants
+- bluez5: Fix StartDiscovery/StopDiscovery without a discovery filter (thanks Lars Smith Eier)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.38.0-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

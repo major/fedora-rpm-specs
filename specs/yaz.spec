@@ -1,5 +1,5 @@
 Name:           yaz
-Version:        5.38.1
+Version:        5.39.0
 Release:        1%{?dist}
 Summary:        Z39.50/SRW/SRU toolkit
 # SPDX confirmed
@@ -25,6 +25,7 @@ BuildRequires:  pkgconfig(libmemcached)
 BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  pkgconfig(libxslt)
 
+BuildRequires:  libstemmer-devel
 BuildRequires:  ncurses-devel
 BuildRequires:  readline-devel
 BuildRequires:  /usr/bin/tclsh
@@ -150,6 +151,9 @@ make check
 %{_pkgdocdir}
 
 %changelog
+* Thu Dec 03 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 5.39.0-1
+- 5.39.0
+
 * Sat Oct 17 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 5.38.1-1
 - 5.38.1
 

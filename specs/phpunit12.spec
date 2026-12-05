@@ -28,7 +28,7 @@
 %global ver_minor    5
 
 Name:           %{pk_project}%{ver_major}
-Version:        12.5.45
+Version:        12.5.47
 Release:        1%{?dist}
 Summary:        The PHP Unit Testing framework version %{ver_major}
 
@@ -283,6 +283,12 @@ exit $ret
 
 
 %changelog
+* Fri Dec  4 2026 Remi Collet <remi@remirepo.net> - 12.5.47-1
+- update to 12.5.47
+
+* Fri Dec  4 2026 Remi Collet <remi@remirepo.net> - 12.5.46-1
+- update to 12.5.46
+
 * Sat Nov 21 2026 Remi Collet <remi@remirepo.net> - 12.5.45-1
 - update to 12.5.45
 

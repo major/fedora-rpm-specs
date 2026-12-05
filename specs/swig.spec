@@ -68,7 +68,7 @@
 Summary: Connects C/C++/Objective C to some high-level programming languages
 Name:    swig
 Version: 4.5.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 License: GPL-3.0-or-later AND BSD-3-Clause
 URL:     https://www.swig.org/
 Source0: http://downloads.sourceforge.net/project/swig/swig/swig-%{version}/swig-%{version}.tar.gz
@@ -262,7 +262,7 @@ export LDFLAGS="$LDFLAGS -Wl,-z,notext"
 
 %if %{with testsuite}
 # Test suite
-make check PY3=1
+%{make_build} check PY3=1
 %endif
 
 %install
@@ -397,6 +397,9 @@ _EOF
 %endif
 
 %changelog
+* Wed Dec 02 2026 Benjamin A. Beasley <code@musicinmybrain.net> - 4.5.1-3
+- Run tests in parallel
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 4.5.1-2
 - OCaml 5.5.1 rebuild
 

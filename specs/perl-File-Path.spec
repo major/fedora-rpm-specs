@@ -1,5 +1,5 @@
 Name:           perl-File-Path
-Version:        2.19
+Version:        2.20
 Release:        1%{?dist}
 Summary:        Create or remove directory trees
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -95,6 +95,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Thu Dec 03 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.20-1
+- 2.20 bump (rhbz#2588702)
+
 * Tue Dec 01 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.19-1
 - 2.19 bump (rhbz#2585308)
 

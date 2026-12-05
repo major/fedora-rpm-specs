@@ -2,7 +2,7 @@
 
 Name:     open62541
 Version:  1.5.10
-Release:  1%{?dist}
+Release:  2%{?dist}
 Summary:  OPC UA implementation
 License:  MPL-2.0
 URL:      http://open62541.org
@@ -54,7 +54,7 @@ The %{name}-doc package contains documentation for %{name}.
   -DUA_ENABLE_DA=ON \
   -DUA_ENABLE_DISCOVERY=ON \
   -DUA_ENABLE_DISCOVERY_SEMAPHORE=ON \
-  -DUA_ENABLE_ENCRYPTION_OPENSSL=ON \
+  -DUA_ENABLE_ENCRYPTION=OPENSSL \
   -DUA_ENABLE_JSON_ENCODING=ON \
   -DUA_ENABLE_METHODCALLS=ON \
   -DUA_ENABLE_NODEMANAGEMENT=ON \
@@ -114,6 +114,9 @@ cd -
 %endif
 
 %changelog
+* Fri Dec 04 2026 Federico Pellegrin <fede@evolware.org> - 1.5.10-2
+- Fix flag for OpenSSL encryption enabling as per upstream changes
+
 * Sat Oct 31 2026 Peter Robinson <pbrobinson@fedoraproject.org> - 1.5.10-1
 - Update to 1.5.10
 

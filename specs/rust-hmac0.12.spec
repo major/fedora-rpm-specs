@@ -14,10 +14,15 @@ URL:            https://crates.io/crates/hmac
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * Omit streebog dev-dependency to avoid a compat package
+# * Omit sha-1 dev-dependency to avoid keeping rust-sha-1
 Patch:          hmac-fix-metadata.diff
 # * Downstream-only: skip compiling tests that would require a rust-streebog0.10
 #   compat package.
 Patch10:        hmac-0.12.1-no-streebog.patch
+# * Downstream-only: skip compiling tests that would require a rust-sha-1
+#   package, noting that the sha-1 crate is deprecated in favor of sha1. Applies
+#   on top of hmac-0.12.1-no-streebog.patch.
+Patch11:        hmac-0.12.1-no-sha1.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 

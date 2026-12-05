@@ -1,7 +1,7 @@
 
 Name:    annobin
 Summary: Annotate and examine compiled binary files
-Version: 13.33
+Version: 13.34
 Release: 1%{?dist}
 License: GPL-3.0-or-later AND LGPL-2.0-or-later AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (LGPL-2.0-or-later WITH GCC-exception-2.0) AND GFDL-1.3-or-later
 URL: https://sourceware.org/annobin/
@@ -536,6 +536,9 @@ make check
 #---------------------------------------------------------------------------------
 
 %changelog
+* Fri Dec 04 2026 Nick Clifton  <nickc@redhat.com> - 13.34-1
+- GCC Plugin: Replace suspicious characters in the input filename with underscores.
+
 * Tue Oct 20 2026 Nick Clifton  <nickc@redhat.com> - 13.33-1
 - GCC Plugin: Accept a quote mark following the numeric argument to the -D_FORTIFY_SOURCE option.  (#2554731)
 

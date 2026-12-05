@@ -1,5 +1,5 @@
 Name:           cmocka
-Version:        2.0.3
+Version:        2.0.4
 Release:        %autorelease
 
 License:        Apache-2.0

@@ -93,10 +93,10 @@ rm cliff/tests/test_sphinxext.py
 
 
 %check
-%pyproject_check_import -e cliff.tests.*
 %if %{with bootstrap}
-%pyproject_check_import -e cliff.tests.*
+%pyproject_check_import -e cliff.tests.* -e cliff.sphinxext
 %else
+%pyproject_check_import -e cliff.tests.*
 %tox -e %{default_toxenv}
 %endif
 

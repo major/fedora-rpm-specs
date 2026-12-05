@@ -1,5 +1,5 @@
 Name:           python-google-genai
-Version:        3.6.1
+Version:        3.7.0
 Release:        %autorelease
 Summary:        Google GenAI Python SDK
 

@@ -5,7 +5,7 @@
 %global crate console
 
 Name:           rust-console
-Version:        0.16.6
+Version:        0.16.7
 Release:        %autorelease
 Summary:        Terminal and console abstraction for Rust
 
@@ -16,6 +16,7 @@ Source:         %{crates_source}
 Patch:          console-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * drop obsolete "proptest/break-dead-code" dev-dependency
+# * drop unused, windows-specific windows-bindgen dev-dependency
 Patch:          console-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

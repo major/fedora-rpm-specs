@@ -22,7 +22,7 @@
 Name:      php-pecl-%{pecl_name}
 Summary:   PHP PECL package for parsing and working with email messages
 License:   PHP-3.01
-Version:   3.2.1
+Version:   3.2.2
 Release:   1%{?dist}
 %forgemeta
 URL:       %{forgeurl}
@@ -117,6 +117,9 @@ NO_INTERACTION=1 \
 
 
 %changelog
+* Thu Dec  3 2026 Remi Collet <remi@remirepo.net> - 3.2.2-1
+- update to 3.2.2
+
 * Thu Nov 26 2026 Remi Collet <remi@remirepo.net> - 3.2.1-1
 - update to 3.2.1
 

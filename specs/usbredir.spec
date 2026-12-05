@@ -1,13 +1,15 @@
 Name:           usbredir
 Version:        0.15.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        USB network redirection protocol libraries
 License:        LGPL-2.1-or-later
 URL:            https://www.spice-space.org/usbredir.html
 Source0:        http://spice-space.org/download/%{name}/%{name}-%{version}.tar.xz
 Source1:        http://spice-space.org/download/%{name}/%{name}-%{version}.tar.xz.sig
+# Refreshed from keyservers (same keys, newer signatures):
+#   sq --home=none network keyserver search 206D3B352F566F3B0E6572E997D9123DE37A484F --output victortoso-E37A484F.keyring --overwrite
 Source2:        victortoso-E37A484F.keyring
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 BuildRequires:  gcc g++
 BuildRequires:  glib2-devel
 BuildRequires:  libusb1-devel >= 1.0.9
@@ -49,7 +51,7 @@ Includes usbredirect that uses libusbredirhost to export an USB device for use
 in another (virtual) machine
 
 %prep
-gpgv2 --quiet --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -S git_am
 
 
@@ -88,6 +90,9 @@ gpgv2 --quiet --keyring %{SOURCE2} %{SOURCE1} %{SOURCE0}
 
 
 %changelog
+* Thu Nov 05 2026 Jakub Jelen <jjelen@redhat.com> - 0.15.0-5
+- Verify upstream source signatures with openpgpverify
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.15.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

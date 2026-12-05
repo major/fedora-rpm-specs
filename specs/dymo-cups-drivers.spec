@@ -2,7 +2,7 @@
 
 Name: dymo-cups-drivers
 Version: %{short_version}.5
-Release: 26%{?dist}
+Release: 27%{?dist}
 Summary: DYMO LabelWriter Drivers for CUPS
 License: GPL-2.0-or-later
 URL: http://www.dymo.com
@@ -62,6 +62,9 @@ autoreconf --force --install
 %{_datadir}/cups/model/*
 
 %changelog
+* Thu Dec 03 2026 Jan Grulich <jgrulich@redhat.com> - 1.4.0.5-27
+- Rebuild (CUPS 2.4.20)
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.0.5-26
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

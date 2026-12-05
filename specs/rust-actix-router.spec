@@ -6,7 +6,7 @@
 %global crate actix-router
 
 Name:           rust-actix-router
-Version:        0.5.5
+Version:        0.5.6
 Release:        %autorelease
 Summary:        Resource path matching and router
 

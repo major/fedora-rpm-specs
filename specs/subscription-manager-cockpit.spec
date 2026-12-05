@@ -1,5 +1,5 @@
 Name: subscription-manager-cockpit
-Version: 20
+Version: 21
 Release: 1%{?dist}
 Summary: Subscription Manager Cockpit UI
 %if 0%{?suse_version}
@@ -94,6 +94,9 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/*
 %{_datadir}/icons/hicolor/symbolic/apps/*.svg
 
 %changelog
+* Fri Dec 04 2026 Packit <hello@packit.dev> - 21-1
+- translations and dependency updates
+
 * Thu Nov 05 2026 Packit <hello@packit.dev> - 20-1
 - Updated to PatternFly 6.7.0
 - Resolves: rhbz#2566796

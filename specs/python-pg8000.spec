@@ -1,7 +1,7 @@
 %global srcname pg8000
 
 Name:           python-%{srcname}
-Version:        1.31.7
+Version:        1.31.8
 Release:        %autorelease
 Summary:        Pure Python PostgreSQL Driver
 

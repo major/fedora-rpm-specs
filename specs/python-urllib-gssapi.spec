@@ -3,7 +3,7 @@
 
 Name:           python-%{sname}
 Version:        1.0.2
-Release:        22%{?dist}
+Release:        23%{?dist}
 Summary:        A GSSAPI/SPNEGO authentication handler for urllib/urllib2
 
 License:        Apache-2.0
@@ -17,7 +17,6 @@ BuildRequires:  git-core
 
 BuildRequires:  python3-devel
 BuildRequires:  python3-gssapi
-BuildRequires:  python3-setuptools
 
 %global _description\
 urllib_gssapi is a backend for urllib.  It provides GSSAPI/SPNEGO\
@@ -29,28 +28,32 @@ behaves in the same ways.
 %package -n python3-%{sname}
 Summary:        %summary
 Requires:       python3-gssapi
-%{?python_provide:%python_provide python3-%{sname}}
 %description -n python3-%{sname} %_description
 
 %prep
 %autosetup -S git -n %{s_name}-%{version}
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %build
-%py3_build
+%pyproject_wheel
 
 
 %install
-%py3_install
+%pyproject_install
+%pyproject_save_files -l %{s_name}
 
 %check
-%py3_check_import %{s_name}
+%pyproject_check_import
 
-%files -n python3-%{sname}
+%files -n python3-%{sname} -f %{pyproject_files}
 %doc README.md
-%license COPYING
-%{python3_sitelib}/%{s_name}*
 
 %changelog
+* Wed Nov 04 2026 Miro Hrončok <miro@hroncok.cz> - 1.0.2-23
+- Convert to pyproject RPM macros (rhbz#2378311)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.2-22
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

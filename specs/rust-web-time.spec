@@ -16,6 +16,7 @@ Source:         %{crates_source}
 Patch:          web-time-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * Drop unused benchmark example
+# * Drop unused pollster dev-dependency (only used by tests not shipped in the crate)
 Patch:          web-time-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

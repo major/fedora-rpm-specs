@@ -9,7 +9,7 @@
 
 Summary: A fast, lightweight Source Control Management system
 Name: mercurial
-Version: 7.2.5
+Version: 7.2.6
 Release: 1%{?dist}
 
 # Release: 1.rc1%%{?dist}
@@ -259,6 +259,9 @@ rm -rf %{buildroot}%{python3_sitearch}/mercurial/locale
 
 
 %changelog
+* Thu Dec 03 2026 Mads Kiilerich <mads@kiilerich.com> - 7.2.5-2
+- mercurial 7.2.6 with important secuerity fixes
+
 * Tue Dec 01 2026 Mads Kiilerich <mads@kiilerich.com> - 7.2.5-1
 - mercurial 7.2.5
 

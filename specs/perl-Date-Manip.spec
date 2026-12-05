@@ -1,5 +1,5 @@
 Name:           perl-Date-Manip
-Version:        7.00
+Version:        7.01
 Release:        1%{?dist}
 Summary:        Date manipulation routines
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -123,6 +123,10 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Tue Dec 01 2026 Packit <hello@packit.dev> - 7.01-1
+- Update to version 7.01
+- Resolves: rhbz#2588162
+
 * Tue Sep 01 2026 Packit <hello@packit.dev> - 7.00-1
 - Update to version 7.00
 - Resolves: rhbz#2526952

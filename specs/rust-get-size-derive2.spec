@@ -6,11 +6,11 @@
 %global crate get-size-derive2
 
 Name:           rust-get-size-derive2
-Version:        0.11.1
+Version:        0.12.0
 Release:        %autorelease
 Summary:        Derives the GetSize trait
 
-License:        MIT OR Apache-2.0
+License:        MIT
 URL:            https://crates.io/crates/get-size-derive2
 Source:         %{crates_source}
 

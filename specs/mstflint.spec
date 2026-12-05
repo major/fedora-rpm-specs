@@ -144,7 +144,7 @@ find . -type f -perm /a+x \( -name '*.[ch]' -o -name '*.cpp' \) -exec chmod a-x 
 %if %{__remake_config}
 autoreconf -fiv
 %endif
-%configure --enable-fw-mgr --enable-openssl --enable-adb-generic-tools --enable-cables
+%configure --enable-fw-mgr --enable-openssl --enable-adb-generic-tools --enable-cables --enable-xml2
 %make_build
 
 %install

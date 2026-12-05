@@ -5,7 +5,7 @@
 %global crate xcursor
 
 Name:           rust-xcursor
-Version:        0.3.11
+Version:        0.3.12
 Release:        %autorelease
 Summary:        Library for loading XCursor themes
 
@@ -61,7 +61,9 @@ use the "default" feature of the "%{crate}" crate.
 
 %if %{with check}
 %check
-%cargo_test
+# * skip a test that fails on i686:
+#   https://github.com/esposm03/xcursor-rs/issues/34
+%cargo_test -- -- --exact --skip parser::tests::test_truncated_max_dimensions_does_not_overallocate
 %endif
 
 %changelog

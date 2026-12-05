@@ -1,12 +1,10 @@
-%global upstream_version 3.3
-
 Name:           ongres-scram
-Version:        %{gsub %{upstream_version} - ~}
+Version:        3.4
 Release:        %autorelease
 Summary:        Salted Challenge Response Authentication Mechanism (SCRAM) - Java Implementation
 License:        BSD-2-Clause
 URL:            https://github.com/ongres/scram
-Source0:        https://github.com/ongres/scram/archive/%{upstream_version}/scram-%{upstream_version}.tar.gz
+Source0:        https://github.com/ongres/scram/archive/%{version}/scram-%{version}.tar.gz
 BuildArch:      noarch
 ExclusiveArch:  %{java_arches} noarch
 

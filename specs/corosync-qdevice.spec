@@ -7,10 +7,12 @@
 Name: corosync-qdevice
 Summary: The Corosync Cluster Engine Qdevice
 Version: 3.0.5
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: BSD-3-Clause
 URL: https://github.com/corosync/corosync-qdevice
 Source0: https://github.com/corosync/corosync-qdevice/releases/download/v%{version}/%{name}-%{version}.tar.gz
+
+Patch0: 0001-qdevice-Harden-message-processing.patch
 
 # Runtime bits
 Requires: corosync >= 2.4.0
@@ -149,6 +151,10 @@ script for creating NSS certificates and an init script.
 %{_sysusersdir}/corosync-qnetd.conf
 
 %changelog
+* Thu Dec 03 2026 Jan Friesse <jfriesse@redhat.com> - 3.0.5-2
+- qdevice: Harden message processing
+  (fixes CVE-2026-137818)
+
 * Thu Nov 12 2026 Jan Friesse <jfriesse@redhat.com> - 3.0.5-1
 - New upstream release
 

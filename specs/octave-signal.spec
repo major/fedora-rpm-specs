@@ -1,7 +1,7 @@
 %global octpkg signal
 
 Name:           octave-%{octpkg}
-Version:        1.4.8
+Version:        1.4.9
 Release:        1%{?dist}
 Summary:        Signal processing tools for Octave
 # Automatically converted from old format: GPLv3+ - review is highly recommended.
@@ -69,6 +69,9 @@ done;
 %{octpkgdir}/compatibility/pre-11.0.0
 
 %changelog
+* Thu Dec 03 2026 Thomas Sailer <fedora@tsailer.ch> - 1.4.9-1
+- update to 1.4.9
+
 * Wed Nov 18 2026 Fedora Release Monitoring <release-monitoring@fedoraproject.org> - 1.4.8-1
 - Update to 1.4.8 (rhbz#2576003)
 

@@ -27,6 +27,8 @@ Patch5:             python314.patch
 Patch6:             prompt-toolkit-3.0.52.patch
 # fix Python 3.15 incompatibilities
 Patch7:             python315.patch
+# fix Python 3.16 incompatibilities
+Patch8:             python316.patch
 
 BuildArch:          noarch
 

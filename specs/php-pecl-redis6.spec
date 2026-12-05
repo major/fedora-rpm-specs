@@ -18,15 +18,15 @@
 %bcond_without       igbinary
 %bcond_without       msgpack
 %bcond_without       liblzf
+%bcond_without       phpser
 %else
 # optional compressors/serializers disabled by default
 %bcond_with          igbinary
 %bcond_with          msgpack
 %bcond_with          liblzf
+%bcond_with          phpser
 %endif
 %bcond_without       valkey
-# not yet available in Fedora/EPEL
-%bcond_with          phpser
 
 %global pie_vend     phpredis
 %global pie_proj     phpredis
@@ -47,7 +47,7 @@ Name:          %{php_base}-pecl-redis6
 Summary:       PHP extension for interfacing with key-value stores
 License:       PHP-3.01
 Version:       %{upstream_version}%{?upstream_prever:~%{upstream_prever}}
-Release:       1%{?dist}
+Release:       2%{?dist}
 %forgemeta
 URL:           %{forgeurl}
 Source0:       %{forgesource}
@@ -316,6 +316,9 @@ exit $ret
 
 
 %changelog
+* Thu Dec  3 2026 Remi Collet <remi@remirepo.net> - 6.4.0~RC2-2
+- enable suport for phpser optional serializer
+
 * Tue Dec  1 2026 Remi Collet <remi@remirepo.net> - 6.4.0~RC2-1
 - update to 6.4.0RC2
 

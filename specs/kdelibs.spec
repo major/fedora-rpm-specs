@@ -41,6 +41,9 @@
 %if 0%{?fedora} < 44
 %define libpcre 1
 %endif
+%if 0%{?fedora} < 46
+%define polkit 1
+%endif
 
 # unconditionally enable hardening, http://bugzilla.redhat.com/965527
 %global _hardened_build 1
@@ -56,7 +59,7 @@ Summary: KDE Libraries
 # shipped with kde applications, version...
 %global apps_version 17.08.3
 Version: 4.14.38
-Release: 56%{?dist}
+Release: 57%{?dist}
 
 Name: kdelibs
 Epoch: 6
@@ -318,7 +321,9 @@ BuildRequires: pkgconfig(OpenEXR) < 3
 BuildRequires: openssl-devel
 BuildRequires: perl(Getopt::Long)
 BuildRequires: pkgconfig(phonon) >= %{phonon_ver} 
+%if 0%{?polkit}
 BuildRequires: pkgconfig(polkit-qt-1)
+%endif
 # BuildRequires: pkgconfig(qca2)
 BuildRequires: pkgconfig(shared-mime-info)
 BuildRequires: pkgconfig(zlib)
@@ -594,7 +599,9 @@ pushd %{_target_platform}
 %{cmake_kde4} \
   -Wno-dev \
   -DHUPNP_ENABLED:BOOL=ON \
+%if 0%{?polkit}
   -DKAUTH_BACKEND:STRING="PolkitQt-1" \
+%endif
   -DKDE_DISTRIBUTION_TEXT="%{version}-%{release}%{?fedora: Fedora}%{?rhel: Red Hat Enterprise Linux}" \
   -DKIO_NO_SOPRANO:BOOL=ON \
   -DCMAKE_PROJECT_TOP_LEVEL_INCLUDES=cmake4-kde4-compat.cmake \
@@ -803,7 +810,9 @@ time xvfb-run -a dbus-launch --exit-with-session make -C %{_target_platform}/ te
 %{_kde4_libdir}/kde4/*.so
 %{_kde4_libexecdir}/filesharelist
 %{_kde4_libexecdir}/fileshareset
+%if 0%{?polkit}
 %{_kde4_libexecdir}/kauth-policy-gen
+%endif
 %{_kde4_libexecdir}/kconf_update
 %{_kde4_libexecdir}/kdesu_stub
 %{_kde4_libexecdir}/kio_http_cache_cleaner
@@ -943,6 +952,9 @@ time xvfb-run -a dbus-launch --exit-with-session make -C %{_target_platform}/ te
 
 
 %changelog
+* Thu Dec 03 2026 Jan Grulich <jgrulich@redhat.com> - 6:4.14.38-57
+- Rebuild (CUPS 2.4.20)
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 6:4.14.38-56
 - Rebuilt for libxml-2.5.4
 
