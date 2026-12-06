@@ -6,8 +6,8 @@
 compression library. A C extension and CFFI interface are provided.
 
 Name: python-%{pypi_name}
-Version: 0.25.0
-Release: 7%{?dist}
+Version: 0.26.0
+Release: 1%{?dist}
 Summary: Zstandard bindings for Python
 License: (BSD-3-Clause OR GPL-2.0-only) AND MIT
 URL: https://github.com/indygreg/python-zstandard
@@ -28,7 +28,7 @@ BuildRequires: python3dist(pytest-xdist)
 %endif
 %endif
 # https://github.com/indygreg/python-zstandard/issues/48
-Provides: bundled(zstd) = 1.5.7
+Provides: bundled(zstd) = 1.6.0
 
 %description -n python3-%{pypi_name}
 %{desc}
@@ -63,6 +63,9 @@ mv zstandard{.src,}
 %doc README.rst
 
 %changelog
+* Fri Dec 04 2026 Dominik Mierzejewski <dominik@greysector.net> - 0.26.0-1
+- update to 0.26.0 (resolves rhbz#2591212)
+
 * Fri Aug 14 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 0.25.0-7
 - Avoid pytest-xdist dependency on RHEL
 

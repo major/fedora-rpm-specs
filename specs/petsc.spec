@@ -1077,7 +1077,9 @@ make alltests V=1 %{?valgrind_arches:VALGRIND=1} TIMEOUT=240 NP=2
 make print-test test-fail=1 | tr ' ' '\n' | sort
 %else
 #https://github.com/openpmix/openpmix/issues/3717#issuecomment-7141681254
-#make check V=0 NP=2
+%if 0%{?fedora} > 45
+make check V=0 NP=2
+%endif
 %endif
 %{_openmpi_unload}
 unset LD_LIBRARY_PATH

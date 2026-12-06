@@ -8,6 +8,9 @@ Summary:       A thread-safe disk based persistent queue in Python
 License:       BSD-3-Clause
 URL:           https://github.com/peter-wangxu/persist-queue
 Source:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+# A fix for https://bugzilla.redhat.com/show_bug.cgi?id=2584231
+Patch0:        https://github.com/peter-wangxu/persist-queue/commit/107f80d65cd8325ac9da17eabec4a662a5a68024.patch
+Patch1:        https://github.com/peter-wangxu/persist-queue/commit/90e07c04dfd66cb7336c3d0203182c0616828e81.patch
 
 BuildArch:     noarch
 
@@ -34,7 +37,7 @@ Summary:    %{summary}
 %description -n python3-%{srcname} %{_description}
 
 %prep
-%autosetup -n %{srcname}-%{version}
+%autosetup -n %{srcname}-%{version} -p1
 
 %generate_buildrequires
 %pyproject_buildrequires

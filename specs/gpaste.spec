@@ -1,7 +1,7 @@
 %global alt_name GPaste
 
 Name:           gpaste
-Version:        51.0
+Version:        51.3
 Release:        1%{?dist}
 Summary:        Clipboard management system
 
@@ -17,6 +17,7 @@ BuildRequires:  meson
 BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(gcr-4)
 BuildRequires:  pkgconfig(gio-2.0)
+BuildRequires:  pkgconfig(gio-unix-2.0)
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gnome-keybindings)
 BuildRequires:  pkgconfig(gobject-2.0)
@@ -31,6 +32,7 @@ BuildRequires:  pkgconfig(pango)
 BuildRequires:  pkgconfig(pwquality)
 BuildRequires:  pkgconfig(sqlite3)
 BuildRequires:  pkgconfig(systemd)
+BuildRequires:  pkgconfig(xfixes)
 BuildRequires:  python3
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  vala
@@ -223,6 +225,9 @@ appstream-util validate-relax --nonet $RPM_BUILD_ROOT%{_datadir}/metainfo/org.gn
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 51.3-1
+- Update to 51.3
+
 * Tue Oct 13 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 51.0-1
 - Update to 51.0
 

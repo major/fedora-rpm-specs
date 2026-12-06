@@ -9,7 +9,7 @@
 Summary: Statistics collection daemon for filling RRD files
 Name: collectd
 Version: 5.12.0
-Release: 72%{?dist}
+Release: 74%{?dist}
 # Automatically converted from old format: GPLv2 - review is highly recommended.
 License: GPL-2.0-only
 URL: https://collectd.org/
@@ -35,7 +35,7 @@ Patch3: %{name}-py311-dont-include-longintrepr.patch
 Patch4: collectd-c99.patch
 Patch5: collectd-c99-2.patch
 %if 0%{?fedora} || 0%{?rhel} >= 11
-Patch6: collectd-5.12.0-automake-1.18.patch
+Patch6: collectd-5.12.0-automake-1.20.patch
 %endif
 
 BuildRequires: automake
@@ -704,6 +704,7 @@ sed -r -i 's/ATTRIBUTE_UNUSED/__attribute__((unused))/' src/virt.c
     --disable-werror \
     AR_FLAGS="-cr"
 
+autoreconf
 make %{?_smp_mflags}
 
 
@@ -1233,6 +1234,12 @@ make check
 
 
 %changelog
+* Sat Dec 05 2026 Kevin Fenzi <kevin@scrye.com> - 5.12.0-74
+- Fix automake patch for automake 1.20
+
+* Sat Dec 05 2026 Kevin Fenzi <kevin@scrye.com> - 5.12.0-73
+- Rebuild for xen 4.22.1
+
 * Fri Oct 16 2026 Kevin Fenzi <kevin@scrye.com> - 5.12.0-72
 - Rebuild for varnish 9.1.0
 

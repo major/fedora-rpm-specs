@@ -12,7 +12,7 @@ Summary: File archiver utility
 # The AppStream metainfo file borrowed from FlatHub is subject to FTL.
 License: LGPL-3.0-only AND Zlib AND FTL
 
-Version: 11.4.0
+Version: 11.5.0
 Release: 1%{?dist}
 
 URL:     https://peazip.github.io
@@ -251,29 +251,37 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/io.github.peazip.PeaZ
 appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{rtld_name}-*.metainfo.xml
 
 
+%if 0%{?ws_gtk2}
 %files gtk2
 %{_bindir}/pea.gtk2
 %{_bindir}/peazip.gtk2
 %{_datadir}/applications/%{rtld_name}.desktop
 %{_metainfodir}/%{rtld_name}-gtk2.metainfo.xml
+%endif
 
+%if 0%{?ws_gtk3}
 %files gtk3
 %{_bindir}/pea.gtk3
 %{_bindir}/peazip.gtk3
 %{_datadir}/applications/%{rtld_name}.desktop
 %{_metainfodir}/%{rtld_name}-gtk3.metainfo.xml
+%endif
 
+%if 0%{?ws_qt5}
 %files qt5
 %{_bindir}/pea.qt5
 %{_bindir}/peazip.qt5
 %{_datadir}/applications/%{rtld_name}.desktop
 %{_metainfodir}/%{rtld_name}-qt5.metainfo.xml
+%endif
 
+%if 0%{?ws_qt6}
 %files qt6
 %{_bindir}/pea.qt6
 %{_bindir}/peazip.qt6
 %{_datadir}/applications/%{rtld_name}.desktop
 %{_metainfodir}/%{rtld_name}-qt6.metainfo.xml
+%endif
 
 %files common
 %{_datadir}/%{name}/
@@ -281,6 +289,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{rtld_name}-*
 
 
 %changelog
+* Sat Dec 05 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 11.5.0-1
+- Update to v11.5.0
+
 * Sat Oct 17 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 11.4.0-1
 - Update to v11.4.0
 

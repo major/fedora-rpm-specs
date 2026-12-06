@@ -1,21 +1,22 @@
 Name:           wildmidi
-Version:        0.5.0
-Release:        2%{?dist}
+Version:        0.5.1
+Release:        1%{?dist}
 Summary:        Softsynth midi player
-License:        GPL-3.0-or-later
+
+# WildMIDI's original code is GPL3.
+# * Apache-2.0:
+#   - src/mafm/
+# * MIT:
+#   - src/tsf/
+# Check NOTICE file for details.
+License:        GPL-3.0-or-later AND Apache-2.0 AND MIT
+
 URL:            https://github.com/Mindwerks/wildmidi
 Source0:        https://github.com/Mindwerks/%{name}/archive/%{name}-%{version}.tar.gz
 
-# Fix signed-integer-overflow UB in big-endian 32-bit reads across format parsers
-# https://github.com/Mindwerks/wildmidi/pull/293
-Patch0:         293.patch
-
-# Bound variable-length shift and clamp float->uint casts in parsers
-# https://github.com/Mindwerks/wildmidi/pull/294
-Patch1:         294.patch
-
+BuildRequires:  alsa-lib-devel
+BuildRequires:  cmake
 BuildRequires:  gcc
-BuildRequires:  alsa-lib-devel cmake
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
@@ -28,6 +29,8 @@ be used with other applications.
 Summary:        WildMidi Midi Wavetable Synth Lib
 License:        LGPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
 Requires:       timidity++-patches
+
+Provides:       bundled(tinysoundfont2)
 
 %description libs
 This package contains the WildMidi core softsynth library. The library is
@@ -48,9 +51,13 @@ developing applications that use %{name}.
 %prep
 %autosetup -p1 -n %{name}-%{name}-%{version}
 
+# So it's more apparent which license applies to which code
+ln docs/license/LGPLv3.txt LICENSE-wildmidi.txt
+ln src/tsf/LICENSE LICENSE-tsf2.txt
+
 
 %build
-%cmake
+%cmake -DWANT_MAFM=ON -DWANT_SF2=ON
 %cmake_build
 
 
@@ -64,13 +71,12 @@ ln -s ../timidity.cfg $RPM_BUILD_ROOT%{_sysconfdir}/%{name}/%{name}.cfg
 
 
 %files
-%license docs/license/GPLv3.txt
 %{_sysconfdir}/%{name}
 %{_bindir}/%{name}
 %{_mandir}/man1/*
 
 %files libs
-%license docs/license/LGPLv3.txt
+%license LICENSE-wildmidi.txt LICENSE-tsf2.txt NOTICE
 %{_libdir}/libWildMidi.so.2*
 %{_mandir}/man5/*
 
@@ -83,6 +89,9 @@ ln -s ../timidity.cfg $RPM_BUILD_ROOT%{_sysconfdir}/%{name}/%{name}.cfg
 
 
 %changelog
+* Sat Dec 05 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.5.1-1
+- Update to v0.5.1
+
 * Sat Oct 24 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.5.0-2
 - Backport some upstream patches adding better bounds checking and integer overflow protection
 

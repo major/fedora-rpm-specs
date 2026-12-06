@@ -14,7 +14,7 @@ License:        ISC
 URL:            https://crates.io/crates/rustls-webpki
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * drop support for aws-lc-rs crypto backend
+# * drop support for aws-lc-rs FIPS backend
 Patch:          rustls-webpki-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
@@ -60,6 +60,30 @@ This package contains library source intended for building other packages which
 use the "alloc" feature of the "%{crate}" crate.
 
 %files       -n %{name}+alloc-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+aws-lc-rs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+aws-lc-rs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "aws-lc-rs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+aws-lc-rs-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+aws-lc-rs-unstable-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+aws-lc-rs-unstable-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "aws-lc-rs-unstable" feature of the "%{crate}" crate.
+
+%files       -n %{name}+aws-lc-rs-unstable-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+ring-devel

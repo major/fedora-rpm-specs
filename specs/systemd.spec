@@ -20,7 +20,8 @@
 
 %bcond bzip2     1
 %bcond gnutls    1
-%bcond rust      %[%{?__isa_bits} >= 64]     # disabled on i686
+# Rust is disabled on i686 and on C9S, where Meson predates Rust bindgen support.
+%bcond rust      %[%{?__isa_bits} >= 64 && (0%{?rhel} == 0 || 0%{?rhel} >= 10)]
 %bcond lz4       1
 %bcond xz        1
 %bcond zlib      1
@@ -272,7 +273,7 @@ BuildRequires:  python3dist(pyelftools)
 # gzip and lzma are provided by the stdlib
 BuildRequires:  firewalld-filesystem
 BuildRequires:  libseccomp-devel
-BuildRequires:  meson >= 0.43
+BuildRequires:  meson >= %[%{with rust}?"1.4.0":"0.43"]
 BuildRequires:  gettext
 # We use RUNNING_ON_VALGRIND in tests, so the headers need to be available
 %ifarch %{valgrind_arches}
@@ -684,8 +685,8 @@ Requires: (glibc-common if shim-%{efi_arch})
 
 %description boot
 Tools, services and documentation for managing systemd-boot. On EFI systems
-with Fedora shim installed and no GRUB EFI package selected, installing this
-package configures shim to start the signed systemd-boot loader. A lower
+with Fedora shim, the signed loader installed and no GRUB EFI package selected,
+this package configures shim to start systemd-boot. A lower
 priority Fedora (fallback) entry uses shim to start the fallback loader.
 %endif
 

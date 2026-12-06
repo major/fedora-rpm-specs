@@ -1,6 +1,6 @@
 Name:           gcompris-qt
 Version:        26.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Educational software suite for children aged 2 to 10
 
 License:        AGPL-3.0-only
@@ -36,6 +36,7 @@ BuildRequires:  kf6-kdoctools-devel
 BuildRequires:  gettext
 BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
+BuildRequires:  openpgpverify
 Requires:       qt6-qtmultimedia
 Requires:       qt6-qtdeclarative
 Requires:       qt6-qtsvg
@@ -74,7 +75,7 @@ More than 100 activities are available.
 
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' \
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' \
   --data='%{SOURCE0}'
 %autosetup
 
@@ -115,6 +116,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.gc
 
 
 %changelog
+* Sat Oct 31 2026 Jakub Jelen <jjelen@redhat.com> - 26.2-2
+- Verify upstream source signatures with openpgpverify
+
 * Fri Sep 25 2026 Andrea Musuruane <musuruan@gmail.com> - 26.2-1
 - Updated to new upstream release
 

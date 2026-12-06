@@ -3,7 +3,7 @@
 a Python DB-API (PEP-249) interface to Microsoft SQL Server.}
 
 Name:           python-%{pypi_name}
-Version:        2.4.5
+Version:        2.4.7
 Release:        1%{?dist}
 Summary:        DB-API interface to Microsoft SQL Server
 
@@ -13,10 +13,7 @@ Source0:        %{pypi_source}
 
 BuildRequires:  freetds-devel
 BuildRequires:  gcc
-BuildRequires:  krb5-devel
-BuildRequires:  openssl-devel
 BuildRequires:  python3-devel
-BuildRequires:  %{py3_dist cython}
 # For easy patching of pyproject.toml
 BuildRequires:  tomcli
 
@@ -30,7 +27,6 @@ BuildRequires:  tomcli
 
 %package -n python3-%{pypi_name}
 Summary:        %{summary}
-%{?python_provide:%python_provide python3-%{pypi_name}}
 
 %description -n python3-%{pypi_name}
 %{_description}
@@ -42,40 +38,22 @@ Summary:        %{summary}
 # Drop unneeded dependencies not available in Fedora
 tomcli set pyproject.toml arrays delitem "build-system.requires" "standard-distutils\b.*"
 %if %{with tests}
-sed -i -E '/^\s*standard-distutils\b/d' dev/requirements-dev.txt
 %if !0%{?fedora} || 0%{?fedora} >= 45
 # pytest-subtests is unmaintained but pytest >= 9 provides the functionality
-for f in dev/requirements-dev.txt dev/requirements-test.txt; do
-    sed -i -E '/^\s*pytest\b/d; /^\s*pytest-subtests\b/d' "$f"
-    echo "pytest>=9" >> "$f"
-done
+sed -i -E '/^\s*pytest\s*([<>=!~;]|$)/d; /^\s*pytest-subtests\b/d' dev/requirements-test.txt
+echo "pytest>=9" >> dev/requirements-test.txt
 %endif
-%endif
-
-%if 0%{?fedora} >= 45
-# Drop max version constraint on setuptools_scm[toml]
-sed -i -E 's/^(\s*setuptools_scm\[toml\]>=[^,<]+),<.*$/\1/' setup.cfg %{?with_tests:dev/requirements-dev.txt}
-%endif
-
-%if 0%{?fedora} <= 43
-# Drop version constraint on setuptools
-tomcli set pyproject.toml arrays replace "build-system.requires" "(setuptools)\s*[><=]+.*" "\1"
-sed -i -E 's/^(\s*setuptools)\s*[><=]+.*$/\1/' setup.cfg %{?with_tests:dev/requirements-dev.txt}
-%endif
-
-%if 0%{?fedora} < 43
-# Drop version constraint on Cython
-tomcli set pyproject.toml arrays replace "build-system.requires" "(Cython)\s*[><=]+.*" "\1"
-sed -i -E 's/^(\s*cython)\s*[><=]+.*$/\1/' setup.cfg %{?with_tests:dev/requirements-dev.txt}
 %endif
 
 
 %generate_buildrequires
-%pyproject_buildrequires -r %{?with_tests:dev/requirements-dev.txt}
+%pyproject_buildrequires -r %{?with_tests:dev/requirements-test.txt}
 
 
 %build
-LINK_FREETDS_STATICALLY=no %pyproject_wheel
+# Use the shared FreeTDS library, which already handles Kerberos and TLS
+export LINK_FREETDS_STATICALLY=no LINK_KRB5=no
+%pyproject_wheel
 
 
 %install
@@ -98,6 +76,10 @@ LINK_FREETDS_STATICALLY=no %pyproject_wheel
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 2.4.7-1
+- Update to 2.4.7
+- Drop unneeded build dependencies and obsolete workarounds
+
 * Sat Oct 24 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 2.4.5-1
 - Update to 2.4.5
 

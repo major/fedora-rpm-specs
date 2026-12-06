@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        196
+Version:        197
 %global         osbuild_initrd_version 0.2
 
 %forgemeta
@@ -489,6 +489,32 @@ fi
 %endif
 
 %changelog
+* Wed Dec 02 2026 Packit <hello@packit.dev> - 197-1
+Changes with 197
+----------------
+  - Update images dependency ref to latest (#2600)
+    - Author: SchutzBot, Reviewers: Anna Vítová, Simon de Vlieger
+  - Update images dependency ref to latest (#2616)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou, Anna Vítová
+  - Update snapshots to 20261124 (#2607)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou, Anna Vítová
+  - Update snapshots to 20261129 (#2615)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou, Anna Vítová
+  - osbuild/solver: pass along the repository username (#2617)
+    - Author: Sanne Raymaekers, Reviewers: Achilleas Koutsou, Simon de Vlieger
+  - source/librepo: set user-agent (#2603)
+    - Author: Simon de Vlieger, Reviewers: Achilleas Koutsou, Anna Vítová
+  - stages/cpio.out: sort files, fix symlinks (#2606)
+    - Author: Simon de Vlieger, Reviewers: Brian C. Lane, Loris Fauster
+  - stages/rpm: exclude artifacts (#2604)
+    - Author: Simon de Vlieger, Reviewers: Achilleas Koutsou, Loris Fauster
+  - test/data: regenerate certs with SAN (#2614)
+    - Author: Simon de Vlieger, Reviewers: Loris Fauster, Sanne Raymaekers
+  - workflows: Remove coverity (#2601)
+    - Author: Brian C. Lane, Reviewers: Achilleas Koutsou, Simon de Vlieger
+
+— Somewhere on the Internet, 2026-12-02
+
 * Wed Nov 25 2026 Packit <hello@packit.dev> - 196-1
 Changes with 196
 ----------------

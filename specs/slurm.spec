@@ -133,6 +133,7 @@ Recommends:     bash-completion
 Requires:       /bin/mailx
 Requires:       munge
 Requires:       pmix
+Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 %if 0%{?fedora} && %{with ucx}
 Requires:       ucx
 %endif

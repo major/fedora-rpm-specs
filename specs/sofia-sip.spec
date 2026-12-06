@@ -1,5 +1,5 @@
 Name:           sofia-sip
-Version:        1.13.19
+Version:        1.13.20
 Release:        %autorelease
 Summary:        Sofia SIP User-Agent library
 

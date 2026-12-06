@@ -1,12 +1,12 @@
-%global libpqos_ver 7.1.0
+%global libpqos_ver 8.0.0
 %global desc %{expand: \
 This package provides basic support for Intel Resource Director Technology
 including, Cache Monitoring Technology (CMT), Memory Bandwidth Monitoring
-(MBM), Cache Allocation Technology (CAT), Code and Data Prioritization 
+(MBM), Cache Allocation Technology (CAT), Code and Data Prioritization
 (CDP) and Memory Bandwidth Allocation (MBA).}
 
 Name:		intel-cmt-cat
-Version:	26.06
+Version:	26.11
 Release:	1%{?dist}
 Summary:	Intel cache monitoring and allocation technology config tool
 
@@ -51,7 +51,7 @@ Development files.
 %{_sbindir}/pqos
 %{_sbindir}/pqos-msr
 %{_sbindir}/pqos-os
-%{_libdir}/libpqos.so.7
+%{_libdir}/libpqos.so.8
 %{_libdir}/libpqos.so.%{libpqos_ver}
 %{_mandir}/man8/membw.8*
 %{_mandir}/man8/pqos.8*
@@ -63,6 +63,9 @@ Development files.
 %{_libdir}/libpqos.so
 
 %changelog
+* Sat Dec 05 2026 Raghavan Kanagaraj <raghavan.kanagaraj@intel.com> - 26.11-1
+- Update to 26.11
+
 * Fri Jul 31 2026 Ali Erdinc Koroglu <aekoroglu@fedoraproject.org> - 26.06-1
 - Update to 26.06 (rhbz#2447338)
 

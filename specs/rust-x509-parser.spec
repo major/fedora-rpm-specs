@@ -52,6 +52,18 @@ use the "default" feature of the "%{crate}" crate.
 %files       -n %{name}+default-devel
 %ghost %{crate_instdir}/Cargo.toml
 
+%package     -n %{name}+aws-lc-rs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+aws-lc-rs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "aws-lc-rs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+aws-lc-rs-devel
+%ghost %{crate_instdir}/Cargo.toml
+
 %package     -n %{name}+ring-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -86,6 +98,18 @@ This package contains library source intended for building other packages which
 use the "verify" feature of the "%{crate}" crate.
 
 %files       -n %{name}+verify-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+verify-aws-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+verify-aws-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "verify-aws" feature of the "%{crate}" crate.
+
+%files       -n %{name}+verify-aws-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep

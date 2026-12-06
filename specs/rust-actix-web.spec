@@ -6,7 +6,7 @@
 %global crate actix-web
 
 Name:           rust-actix-web
-Version:        4.15.0
+Version:        4.21.0
 Release:        %autorelease
 Summary:        Powerful, pragmatic, and extremely fast web framework for Rust
 
@@ -155,6 +155,18 @@ This package contains library source intended for building other packages which
 use the "cookies" feature of the "%{crate}" crate.
 
 %files       -n %{name}+cookies-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+cookies-0_18-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+cookies-0_18-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "cookies-0_18" feature of the "%{crate}" crate.
+
+%files       -n %{name}+cookies-0_18-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+experimental-introspection-devel

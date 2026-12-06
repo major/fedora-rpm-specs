@@ -2,13 +2,14 @@
 
 Name:           python-feedparser
 Version:        6.0.12
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Parse RSS and Atom feeds in Python
 
-# Automatically converted from old format: BSD - review is highly recommended.
-License:        LicenseRef-Callaway-BSD
+License:        BSD-2-Clause
 URL:            https://github.com/kurtmckee/feedparser
 Source0:        %{pypi_source}
+
+Patch0:         feedparser-python316-iso8601-isdst-test.patch
 
 BuildArch:      noarch
 
@@ -74,6 +75,15 @@ find -type f -exec chmod 0644 {} ';'
 # build documentation
 rm -rf __tmp_docs ; mkdir __tmp_docs
 sphinx-build -b html -d __tmp_docs/ docs/ __tmp_docs/html/
+# Drop build-generated artifacts that would be packaged into the -doc
+# subpackage: Sphinx copies the ReST sources into html/_sources (duplicating
+# the docs/ tree) and imports docs/ helper modules, leaving __pycache__ .pyc
+# files whose mtimes are inconsistent with the SOURCE_DATE_EPOCH sources.
+rm -rf __tmp_docs/html/_sources
+find docs -name __pycache__ -type d -exec rm -rf {} +
+# Sphinx copies docs/_static into html/_static and writes a hidden .buildinfo
+# marker; neither adds content beyond the docs/ tree, so drop them.
+rm -rf __tmp_docs/html/_static __tmp_docs/html/.buildinfo
 
 
 %install
@@ -84,7 +94,7 @@ sphinx-build -b html -d __tmp_docs/ docs/ __tmp_docs/html/
 %check
 %pyproject_check_import
 
-PYTHONPATH=%{buildroot}%{python3_sitelib} %{__python3} tests/runtests.py || :
+PYTHONPATH=%{buildroot}%{python3_sitelib} %{__python3} tests/runtests.py
 
 
 %files -n python3-%{pypi_name} -f %{pyproject_files}
@@ -97,6 +107,16 @@ PYTHONPATH=%{buildroot}%{python3_sitelib} %{__python3} tests/runtests.py || :
 
 
 %changelog
+* Fri Dec 04 2026 Filipe Rosset <rosset.filipe@gmail.com> - 6.0.12-6
+- Fix iso8601 date tests for Python 3.16: time.localtime() now normalizes
+  the tm_isdst=-1 sentinel to 1 in US timezones (CPython gh-72346, PR
+  gh-72416), so the test now ignores the platform-dependent trailing isdst
+  field.
+- License: LicenseRef-Callaway-BSD -> BSD-2-Clause (SPDX).
+- %check: removed "|| :" so the test suite gates the build.
+- -doc: drop Sphinx build-generated artifacts (_sources, _static,
+  .buildinfo, __pycache__) that broke rpmlint.
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 6.0.12-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

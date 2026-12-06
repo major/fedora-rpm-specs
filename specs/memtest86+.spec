@@ -3,18 +3,20 @@
 # Turn off debuginfo package
 %global debug_package %{nil}
 %global common_description %{expand:
-Memtest86+ is a thorough stand-alone memory test for x86, x86-64 and loongarch64
-architecture computers. BIOS based memory tests are only a quick
-check and often miss many of the failures that are detected by
-Memtest86+.
+Memtest86+ is a thorough stand-alone memory test for x86, x86-64, loongarch64
+and aarch64 architecture computers. BIOS based memory tests are only a quick
+check and often miss many of the failures that are detected by Memtest86+.
 }
 %global mt_isa x64
 %ifarch loongarch64
 %global mt_isa la64
 %endif
+%ifarch aarch64
+%global mt_isa aa64
+%endif
 
 Name:          memtest86+
-Version:       9.00
+Version:       9.10
 Release:       %autorelease
 Summary:       Stand-alone memory tester for x86-64 computers
 License:       GPL-2.0-only
@@ -24,7 +26,7 @@ Source1:       memtest86+.kernel-install-plugin
 
 BuildRequires: gcc, make, xorriso, dosfstools, mtools
 Requires(pre): systemd-udev >= 252
-ExclusiveArch: x86_64 loongarch64
+ExclusiveArch: x86_64 loongarch64 aarch64
 
 %description
 %wordwrap -v common_description

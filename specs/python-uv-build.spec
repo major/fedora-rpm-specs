@@ -1,7 +1,7 @@
 %bcond check 1
 
 Name:           python-uv-build
-Version:        0.13.11
+Version:        0.13.13
 Release:        %autorelease
 Summary:        The uv build backend
 
@@ -168,7 +168,8 @@ tomcli set Cargo.toml false profile.release.strip
 skip="${skip-} --skip tests::built_by_uv_building"
 skip="${skip-} --skip tests::built_by_uv_building_tar_codec"
 skip="${skip-} --skip tests::built_by_uv_building_tokio_tar"
-skip="${skip-} --skip tests::editable_wheel_compression"
+skip="${skip-} --skip tests::editable_wheel_compression::editable"
+skip="${skip-} --skip tests::editable_wheel_compression::wheel"
 skip="${skip-} --skip wheel::test::test_prepare_metadata"
 
 %cargo_test -- -- --exact ${skip-}

@@ -5,7 +5,7 @@
 %global crate ureq-proto
 
 Name:           rust-ureq-proto
-Version:        0.7.1
+Version:        0.7.2
 Release:        %autorelease
 Summary:        Ureq support crate
 

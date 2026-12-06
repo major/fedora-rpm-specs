@@ -1,7 +1,7 @@
 %global framework oxygen-icons
 
 Name:           kf6-oxygen-icons
-Version:        6.32.0
+Version:        6.33.0
 Release:        1%{?dist}
 Summary:        Oxygen icon theme
 
@@ -87,6 +87,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.ox
 
 
 %changelog
+* Sat Dec 05 2026 Steve Cossette <farchord@gmail.com> - 6.33.0-1
+- 6.33.0
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 6.32.0-1
 - 6.32.0
 

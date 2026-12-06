@@ -14,6 +14,7 @@ URL:            https://crates.io/crates/webpki-root-certs
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * Omit the aws-lc-rs dev-dependency, and the codegen test that requires it
+#   (and would also require webpki-ccadb, not packaged).
 Patch:          webpki-root-certs-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

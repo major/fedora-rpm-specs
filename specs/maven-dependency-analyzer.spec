@@ -44,9 +44,16 @@ dependency.
 
 %prep
 %autosetup -p1 -C
+%pom_remove_dep org.assertj:assertj-bom
+%if %{with bootstrap}
+%pom_remove_dep org.mockito:mockito-junit-jupiter
+%endif
 
 %build
-%mvn_build -j
+%if %{with bootstrap}
+mvn_opts='-Dmaven.test.skip=true'
+%endif
+%mvn_build -j -- ${mvn_opts}
 
 %install
 %mvn_install

@@ -1,6 +1,6 @@
 
 Name:		php-oojs-oojs-ui
-Version:	0.53.2
+Version:	0.54.2
 Release:	1%{?dist}
 Summary:	Object-Oriented JavaScript – User Interface
 
@@ -14,7 +14,7 @@ BuildArch:	noarch
 
 BuildRequires:	php-theseer-autoload
 
-Requires:	php(language) >= 7.4.3
+Requires:	php(language) >= 8.3.0
 
 Provides:	php-composer(oojs/oojs-ui) = %{version}
 
@@ -44,6 +44,9 @@ cp -rp php/* %{buildroot}%{_datadir}/php/OOUI
 
 
 %changelog
+* Sat Dec 05 2026 Michael Cronenworth <mike@cchtml.com> - 0.54.2-1
+- Update to 0.54.2
+
 * Tue Sep 29 2026 Michael Cronenworth <mike@cchtml.com> - 0.53.2-1
 - Update to 0.53.2
 

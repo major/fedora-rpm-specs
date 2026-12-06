@@ -159,7 +159,8 @@ sed -i "
 %mvn_alias :maven-resolver-provider :maven-aether-provider
 
 %build
-%mvn_build -j -- -Dproject.build.sourceEncoding=UTF-8
+# TODO Remove maven.compiler settings after updating modello > 2.1.2
+%mvn_build -j -- -Dproject.build.sourceEncoding=UTF-8 -Dmaven.compiler.source=8 -Dmaven.compiler.target=8
 
 mkdir m2home
 (cd m2home

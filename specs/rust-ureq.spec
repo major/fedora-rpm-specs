@@ -5,7 +5,7 @@
 %global crate ureq
 
 Name:           rust-ureq
-Version:        3.5.1
+Version:        3.5.2
 Release:        %autorelease
 Summary:        Simple, safe HTTP client
 
@@ -15,9 +15,8 @@ Source:         %{crates_source}
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          ureq-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
-# * Drop the rustls/aws-lc-rs feature dependency; we don’t have rust-aws-lc-rs.
-#   Upstream says that this is enabled “for tests so we can demonstrate using
-#   ureq without compiling ring.”
+# * Drop the rustls/aws-lc-rs feature in the dev-dependency; we don’t have
+#   rust-aws-lc-rs.
 # * Drop the auto_args dev-dependency since we don’t have rust-auto_args; drop
 #   the cureq example that would have required it.
 Patch:          ureq-fix-metadata.diff

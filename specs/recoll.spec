@@ -17,7 +17,7 @@
 
 Summary:        Desktop full text search tool with Qt GUI
 Name:           recoll
-Version:        1.46.0
+Version:        1.46.2
 Release:        1%{?dist}
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
@@ -254,6 +254,12 @@ echo "%{_libdir}/recoll" > %{buildroot}%{_sysconfdir}/ld.so.conf.d/recoll-%{_arc
 %{_datadir}/gnome-shell/search-providers/org.recoll.Recoll.search-provider.ini
 
 %changelog
+* Sat Dec 05 2026 Terje Røsten <terjeros@gmail.com> - 1.46.2-1
+- 1.46.2
+
+* Sat Nov 28 2026 Terje Røsten <terjeros@gmail.com> - 1.46.1-1
+- 1.46.1
+
 * Sat Nov 21 2026 Terje Røsten <terjeros@gmail.com> - 1.46.0-1
 - 1.46.0
 

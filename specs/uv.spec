@@ -5,7 +5,7 @@
 %bcond other_python_versions %{undefined epel}
 
 Name:           uv
-Version:        0.13.11
+Version:        0.13.13
 # The uv package has a permanent exception to the Updates Policy in Fedora, so
 # it can be updated in stable releases across SemVer boundaries (subject to
 # good judgement and actual compatibility of any reverse dependencies). See
@@ -536,6 +536,11 @@ tomcli set crates/uv/Cargo.toml del dependencies.tracing-durations-export
 tomcli set Cargo.toml lists delitem workspace.dependencies.rustls.features \
     '(aws_lc_rs|prefer-post-quantum)'
 tomcli set Cargo.toml append workspace.dependencies.rustls.features ring
+# Similarly, for rcgen:
+tomcli set crates/uv-sigstore/Cargo.toml lists delitem \
+    dev-dependencies.rcgen.features aws_lc_rs
+tomcli set crates/uv-sigstore/Cargo.toml append \
+    dev-dependencies.rcgen.features ring
 
 # We retain the following example even when there are currently no dependencies
 # that need to be adjusted.

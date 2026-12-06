@@ -7,7 +7,7 @@ who want access to the video stream data. This project was forked from
 Livestreamer, which is no longer maintained.}
 
 Name:           python-%{srcname}
-Version:        8.6.2
+Version:        8.6.3
 Release:        1%{?dist}
 Summary:        Python library for extracting streams from various websites
 
@@ -15,8 +15,6 @@ Summary:        Python library for extracting streams from various websites
 License:        BSD-2-Clause AND Apache-2.0
 URL:            https://streamlink.github.io
 Source0:        %{pypi_source %{srcname}}
-# Fix tests with pytest < 8.4.0 (F43)
-Patch0:         %{name}-8.1.0-pytest_8.3.patch
 BuildRequires:  make
 BuildRequires:  python3-devel
 # For easy patching of pyproject.toml
@@ -61,11 +59,23 @@ Supplements:    (%{name} and zsh)
 Zsh command line completion support for %{srcname}.
 
 
+%if 0%{?fedora} > 45
+%package fish-completion
+Summary:        Fish completion for %{srcname}
+Requires:       %{name} = %{version}-%{release}
+Requires:       fish
+Supplements:    (%{name} and fish)
+
+%description fish-completion
+Fish command line completion support for %{srcname}.
+%endif
+
+
 %pyproject_extras_subpkg -n %{name} decompress
 
 
 %prep
-%autosetup -p0 -n %{srcname}-%{version}
+%autosetup -n %{srcname}-%{version}
 
 # Replace pycryptodome dependency with pycryptodomex
 tomcli set pyproject.toml arrays replace "project.dependencies" "(pycryptodome)(\s*[><=]+.*)" "\1x\2"
@@ -74,14 +84,19 @@ tomcli set pyproject.toml arrays replace "project.dependencies" "(pycryptodome)(
 tomcli set pyproject.toml arrays delitem "dependency-groups.docs" "furo\s*[><=]+.*"
 
 # Allow shtab < 1.9.0, as shtab >= 1.9.0 (required for fish completion) is not
-# available in Fedora yet, and drop the pre-built fish completion file
+# available in Fedora 45 and older, and drop the pre-built fish completion file
+%if 0%{?fedora} <= 45
 tomcli set pyproject.toml arrays replace "dependency-groups.script" "(shtab)\s*[><=]+.*" "\1"
 rm -r completions/fish/
+%endif
 
 # Allow Sphinx 9 (sphinx-doc/sphinx#14332 only affects the HTML documentation)
 %if 0%{?fedora} > 44
 tomcli set pyproject.toml arrays replace "dependency-groups.docs" "(sphinx\s*>=[^,]+),\s*<9" "\1"
 %endif
+
+# Allow sphinx-design 0.8 (see https://github.com/streamlink/streamlink/pull/7197)
+tomcli set pyproject.toml arrays replace "dependency-groups.docs" "(sphinx-design\s*>=[^,]+),\s*<0\.8" "\1"
 
 
 %generate_buildrequires
@@ -95,9 +110,9 @@ tomcli set pyproject.toml arrays replace "dependency-groups.docs" "(sphinx\s*>=[
 PYTHONPATH=$PWD/src %make_build -C docs/ man SPHINXOPTS=-j%{?_smp_build_ncpus} SPHINXTAGS="-t no_intersphinx"
 
 # Generate shell completion files
-# TODO: drop the shell list (and the shtab/fish workarounds in %%prep) once
-# shtab >= 1.9.0 is available in Fedora
-PYTHONPATH=$PWD/src %{python3} script/build-shell-completions.py bash zsh
+# TODO: drop the conditionals (and the shtab/fish workarounds in %%prep) once
+# shtab >= 1.9.0 is available in all Fedora releases
+PYTHONPATH=$PWD/src %{python3} script/build-shell-completions.py bash zsh %[0%{?fedora} > 45 ? "fish" : ""]
 
 
 %install
@@ -110,6 +125,9 @@ install -Dpm 0644 docs/_build/man/%{srcname}.1 $RPM_BUILD_ROOT%{_mandir}/man1/%{
 # Install shell completion files
 install -Dpm 0644 -t $RPM_BUILD_ROOT%{bash_completions_dir} completions/bash/%{srcname}
 install -Dpm 0644 -t $RPM_BUILD_ROOT%{zsh_completions_dir} completions/zsh/_%{srcname}
+%if 0%{?fedora} > 45
+install -Dpm 0644 -t $RPM_BUILD_ROOT%{fish_completions_dir} completions/fish/%{srcname}.fish
+%endif
 
 
 %check
@@ -131,7 +149,16 @@ install -Dpm 0644 -t $RPM_BUILD_ROOT%{zsh_completions_dir} completions/zsh/_%{sr
 %{_datadir}/zsh/site-functions/_%{srcname}
 
 
+%if 0%{?fedora} > 45
+%files fish-completion
+%{fish_completions_dir}/%{srcname}.fish
+%endif
+
+
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 8.6.3-1
+- Update to 8.6.3
+
 * Sat Oct 24 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 8.6.2-1
 - Update to 8.6.2
 

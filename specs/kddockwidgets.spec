@@ -4,7 +4,7 @@
 
 Name:           kddockwidgets
 Version:        2.4.0
-Release:        14%{?dist}
+Release:        15%{?dist}
 Summary:        Qt dock widget library
 
 License:        GPL-3.0-only AND GPL-2.0-only AND BSD-3-Clause
@@ -143,6 +143,9 @@ rm -r %{buildroot}%{_datadir}/doc/KDDockWidgets-qt6
 
 
 %changelog
+* Sat Dec 05 2026 Jan Grulich <jgrulich@redhat.com> - 2.4.0-15
+- Rebuild (qt6)
+
 * Fri Oct 23 2026 Jan Grulich <jgrulich@redhat.com> - 2.4.0-14
 - Rebuild (qt6)
 

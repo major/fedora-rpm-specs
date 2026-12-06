@@ -1,5 +1,5 @@
 Name:           python-nh3
-Version:        0.3.7
+Version:        0.3.8
 Release:        %autorelease
 Summary:        Python binding to Ammonia HTML sanitizer Rust crate
 License:        MIT

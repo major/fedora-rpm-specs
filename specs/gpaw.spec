@@ -19,8 +19,8 @@ ExcludeArch: %{ix86}
 %endif
 
 Name:			gpaw
-Version:		26.7.0
-Release:		4%{?dist}
+Version:		26.11.0
+Release:		1%{?dist}
 Summary:		A grid-based real-space PAW method DFT code
 
 # Automatically converted from old format: GPLv3+ - review is highly recommended.
@@ -51,6 +51,15 @@ BuildRequires:		%{name}-setups
 
 
 %generate_buildrequires
+cp -f siteconfig_example.py siteconfig.py
+sed -i 's/# compiler =.*/compiler = "g++"/' siteconfig.py
+sed -i 's/.*mpi =.*/mpi = False/' siteconfig.py
+sed -i 's/.*scalapack =.*/scalapack = False/' siteconfig.py
+# Disable automatic BLAS and LibXC detection
+echo "noblas = False" >> siteconfig.py
+echo "nolibxc = False" >> siteconfig.py
+# Explicitly enable libraries
+echo "libraries += ['flexiblas', 'xc']" >> siteconfig.py
 %pyproject_buildrequires
 
 
@@ -113,7 +122,7 @@ This package contains the mpich Python 3 version.
 %prep
 %setup -qn %{name}-%{version}
 
-cp siteconfig_example.py siteconfig.py
+cp -f siteconfig_example.py siteconfig.py
 
 # Relax pybind version
 sed -i "s/'pybind11 .*'/'pybind11'/" pyproject.toml
@@ -130,10 +139,6 @@ sed -i "/^license-files =/d" pyproject.toml
 # https://gitlab.com/gpaw/gpaw-data would need to be packaged
 sed -i  "s|'gpaw-data'||" setup.py
 sed -i  "s|'gpaw-data',||" pyproject.toml
-
-# Remove test failing with pytest-9.1 and higher
-# https://gitlab.com/gpaw/gpaw/-/work_items/1602
-rm -f gpaw/test/test_diagonalizer_backend.py
 
 
 %build
@@ -160,8 +165,8 @@ echo "libraries += ['flexiblas']" >> siteconfig.py
 %else
 echo "libraries += ['openblas']" >> siteconfig.py
 %endif
-# force -fPIC
-echo "extra_compile_args += ['-fPIC']" >> siteconfig.py
+# force compile flagd
+echo "extra_compile_args += ['-fPIC', '-std=c++17']" >> siteconfig.py
 # specify MPI_INCLUDE (use /usr/include for serial build)
 echo "import os" >> siteconfig.py
 echo "include_dirs += [os.environ.get('MPI_INCLUDE', '/usr/include')]" >> siteconfig.py
@@ -307,6 +312,10 @@ PYTHONPATH=$(echo $(pwd)/build$MPI_SUFFIX/lib.*) PATH=$RPM_BUILD_ROOT/$MPI_BIN:$
 
 
 %changelog
+* Fri Dec 04 2026 Marcin Dulak <marcindulak@fedoraproject.org> - 26.11.0-1
+- New upstream release
+- Provide dummy siteconfig.py to generate_buildrequires so it succeeds
+
 * Tue Oct 27 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 26.7.0-4
 - Rebuilt for mpich-5.0.2
 

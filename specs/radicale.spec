@@ -20,8 +20,8 @@
 
 %define radicale_major  3
 
-%define radicale_version  3.9.2
-%define radicale_release  1
+%define radicale_version  3.9.3
+%define radicale_release  2
 #define gitcommit 8e9fdf391acb79d3fb1cb6e6b8f882f8999192cf
 
 %define radicale_name  radicale
@@ -128,6 +128,8 @@ Upgrade hints from major version 2 -> 3 can be found here:
 
 %package -n python3-%{radicale_package_name}
 Summary:          Python module for Radicale
+Recommends:       python3-cheroot >= 8.5.0
+Recommends:       python3-hypercorn >= 0.17
 Recommends:       python3-bcrypt
 Recommends:       python3-argon2-cffi
 Recommends:       python3-passlib
@@ -237,8 +239,8 @@ sed -i 's|\(/var/run\)|%{_rundir}|' SELinux/%{name}.fc
 # restore original version after applying patches
 %{__sed} -i 's|version = "%{radicale_major}.dev"|version = "%{radicale_version}"|' pyproject.toml
 
-# restore "passlib" requirement until "libpass" is available
-%{__sed} -i 's|libpass[^"]*|passlib|' pyproject.toml
+# downgrade "passlib" requirement to 1.9.3
+%{__sed} -i 's|passlib>=[^"]*|passlib>=1.9.3|' pyproject.toml
 
 %if (0%{?rhel} >= 11) || (0%{?fedora} >= 43)
 # Create a sysusers.d config file
@@ -526,6 +528,11 @@ fi
 
 
 %changelog
+* Sat Dec 05 2026 Peter Bieringer <pb@bieringer.de> - 3.9.3-2
+- Update to 3.9.3
+- Recommends: python3-cheroot >= 8.5.0, python3-hypercorn >= 0.17
+- Downgrade python3-passlib require to >= 1.9.3
+
 * Tue Nov 17 2026 Peter Bieringer <pb@bieringer.de> - 3.9.2-1
 - Update to 3.9.2
 

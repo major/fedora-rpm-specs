@@ -5,7 +5,7 @@
 %global crate rustls-native-certs
 
 Name:           rust-rustls-native-certs
-Version:        0.8.4
+Version:        0.8.5
 Release:        %autorelease
 Summary:        Allows rustls to use the platform native certificate store
 
@@ -14,6 +14,9 @@ URL:            https://crates.io/crates/rustls-native-certs
 Source:         %{crates_source}
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          rustls-native-certs-fix-metadata-auto.diff
+# Manually created patch for downstream crate metadata changes
+# * relax serial_test dev-dependency to allow both v3 and v4
+Patch:          rustls-native-certs-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

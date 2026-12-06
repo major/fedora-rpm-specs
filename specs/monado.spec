@@ -1,5 +1,5 @@
-%global commit      4f5025c4d420cd1057ab4a3999d53f5acfa114db
-%global date        20261109
+%global commit      cdfc873450f86376ffe5a1b2c4ab87bd53d107a8
+%global date        20261205
 %global shortcommit %{sub %{commit} 1 7}
 
 %global libmonado_somajor 25
@@ -85,6 +85,7 @@ BuildRequires:  pkgconfig(libonnxruntime)
 BuildRequires:  pkgconfig(libudev)
 BuildRequires:  pkgconfig(libusb-1.0)
 BuildRequires:  pkgconfig(libuvc)
+BuildRequires:  pkgconfig(nlohmann_json)
 BuildRequires:  pkgconfig(opencv)
 BuildRequires:  pkgconfig(openhmd)
 BuildRequires:  pkgconfig(openvr)
@@ -211,7 +212,7 @@ ctest --output-on-failure
 %files
 %license LICENSE LICENSES/*
 %doc CONTRIBUTING.md README.md doc/*.md
-%{_bindir}/monado-service
+%caps(cap_sys_nice=eip) %{_bindir}/monado-service
 %{_bindir}/monado-cli
 %{_bindir}/monado-ctl
 %{_bindir}/monado-gui

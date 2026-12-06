@@ -1,8 +1,8 @@
 %global		framework kcalendarcore
 
 Name:		kf6-%{framework}
-Version:	6.32.0
-Release:	2%{?dist}
+Version:	6.33.0
+Release:	1%{?dist}
 Summary:	KDE Frameworks 6 Tier 1 KCalendarCore Library
 License:	BSD-3-Clause AND LGPL-2.0-or-later AND LGPL-3.0-or-later
 URL:		https://invent.kde.org/frameworks/%{framework}
@@ -96,6 +96,9 @@ Developer Documentation files for %{name} in HTML format
 %exclude %{_qt6_docdir}/*/*.index
 
 %changelog
+* Sat Dec 05 2026 Steve Cossette <farchord@gmail.com> - 6.33.0-1
+- 6.33.0
+
 * Wed Nov 11 2026 Steve Cossette <farchord@gmail.com> - 6.32.0-2
 - Rebuild for ical
 

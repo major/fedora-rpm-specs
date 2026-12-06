@@ -5,13 +5,12 @@
 %global cargo_install_lib 0
 
 Name:           bign-handheld-thumbnailer
-Version:        1.2.1
-Release:        3%{?dist}
+Version:        2.0.0
+Release:        1%{?dist}
 Summary:        Thumbnailer for Nintendo handheld game consoles
 
 SourceLicense:  GPL-2.0-or-later
 # 0BSD OR MIT OR Apache-2.0
-# Apache-2.0 OR MIT
 # BSD-3-Clause OR Apache-2.0
 # GPL-2.0-or-later
 # MIT
@@ -69,6 +68,9 @@ Thumbnailer for Nintendo handheld game consoles (DS and 3DS) roms and homebrew.}
 %{_metainfodir}/dev.mateusrodcosta.bign_handheld_thumbnailer.metainfo.xml
 
 %changelog
+* Sat Dec 05 2026 Mateus Rodrigues Costa <mateusrodcosta@gmail.com> - 2.0.0-1
+- Update to 2.0.0
+
 * Sun Aug 16 2026 Mateus Rodrigues Costa <mateusrodcosta@gmail.com> - 1.2.1-3
 - Stop building x86 32-bits (ExcludeArch: %%{ix86})
 

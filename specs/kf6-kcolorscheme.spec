@@ -1,7 +1,7 @@
 %global framework kcolorscheme
 
 Name:    kf6-%{framework}
-Version: 6.32.0
+Version: 6.33.0
 Release: 1%{?dist}
 Summary: Classes to read and interact with KColorScheme
 License: BSD-2-Clause and CC0-1.0 and LGPL-2.0-or-later and LGPL-2.1-only and LGPL-3.0-only and (LGPL-2.1-only OR LGPL-3.0-only)
@@ -79,6 +79,9 @@ Developer Documentation files for %{name} in HTML format
 %exclude %{_qt6_docdir}/*/*.index
 
 %changelog
+* Sat Dec 05 2026 Steve Cossette <farchord@gmail.com> - 6.33.0-1
+- 6.33.0
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 6.32.0-1
 - 6.32.0
 

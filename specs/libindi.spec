@@ -27,7 +27,7 @@ ExcludeArch:    %{ix86}
 %endif
 
 Name:       libindi
-Version:    2.2.5
+Version:    2.2.6
 Release:    %autorelease
 Summary:    Instrument Neutral Distributed Interface
 
@@ -38,7 +38,12 @@ Summary:    Instrument Neutral Distributed Interface
 License:    GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.0-or-later and BSD-3-Clause AND ISC AND MIT AND CFITSIO
 
 URL:        http://www.indilib.org
-Source0:    https://github.com/indilib/indi/archive/v%{version}/indi-%{version}.tar.gz
+Source:     https://github.com/indilib/indi/archive/v%{version}/indi-%{version}.tar.gz
+
+# Upstream uses a pinned gtest version for tests
+# this patch will re-add the ability to use system's provided libs
+# the patch has been submitted to upstream #2574
+Patch:      indi_system_gtest.patch
 
 BuildRequires: cmake
 BuildRequires: libev-devel
@@ -62,6 +67,7 @@ BuildRequires: pkgconfig(hidapi-libusb)
 %endif
 
 BuildRequires: pkgconfig(cfitsio)
+BuildRequires: pkgconfig(erfa)
 BuildRequires: pkgconfig(fftw3)
 BuildRequires: pkgconfig(libcurl)
 BuildRequires: pkgconfig(gsl)
@@ -160,6 +166,7 @@ rm -rf libs/hid
 %cmake \
     -DINDI_BUILD_QT_CLIENT="%{qt_client}" \
     -DINDI_BUILD_UNITTESTS="%{tests}" \
+    -DINDI_SYSTEM_GTEST="%{tests}" \
     -DINDI_SYSTEM_HTTPLIB="%{system_httplib}" \
     -DINDI_SYSTEM_JSONLIB="%{system_jsonlib}" \
     -DINDI_SYSTEM_HIDAPILIB="%{system_hidlib}" \

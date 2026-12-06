@@ -16,10 +16,8 @@ Source:         %{crates_source}
 Patch:          reqwest-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * switch default tls backend from rustls to native-tls
-# * switch default rustls backend from aws-lc to ring
 # * drop unused support for HTTP/3
 Patch:          reqwest-fix-metadata.diff
-Patch:          0001-replace-references-to-rustls-aws-lc-with-rustls-ring.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -91,16 +89,16 @@ use the "__rustls" feature of the "%{crate}" crate.
 %files       -n %{name}+__rustls-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+__rustls-ring-devel
+%package     -n %{name}+__rustls-aws-lc-rs-devel
 Summary:        %{summary}
 BuildArch:      noarch
 
-%description -n %{name}+__rustls-ring-devel %{_description}
+%description -n %{name}+__rustls-aws-lc-rs-devel %{_description}
 
 This package contains library source intended for building other packages which
-use the "__rustls-ring" feature of the "%{crate}" crate.
+use the "__rustls-aws-lc-rs" feature of the "%{crate}" crate.
 
-%files       -n %{name}+__rustls-ring-devel
+%files       -n %{name}+__rustls-aws-lc-rs-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+__tls-devel

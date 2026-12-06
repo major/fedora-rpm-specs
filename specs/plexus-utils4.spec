@@ -1,7 +1,7 @@
 %bcond_with bootstrap
 
 Name:           plexus-utils4
-Version:        4.0.2
+Version:        4.0.3
 Release:        %autorelease
 Summary:        Plexus Common Utilities
 # ASL 1.1: several files in src/main/java/org/codehaus/plexus/util/
@@ -37,7 +37,7 @@ is like a J2EE application server, without all the baggage.
 
 %prep
 %autosetup -p1 -C
-%mvn_compat_version : 4.0.2 4.0.1
+%mvn_compat_version : 4.0.3 4.0.2 4.0.1
 
 %build
 %mvn_build -j -f

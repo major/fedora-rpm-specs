@@ -1,5 +1,5 @@
 Name:          notcurses
-Version:       3.0.17
+Version:       3.0.18
 Release:       %autorelease
 Summary:       Character graphics and TUI library
 License:       Apache-2.0

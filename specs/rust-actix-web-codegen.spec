@@ -6,7 +6,7 @@
 %global crate actix-web-codegen
 
 Name:           rust-actix-web-codegen
-Version:        4.4.0
+Version:        4.6.0
 Release:        %autorelease
 Summary:        Routing and runtime macros for Actix Web
 

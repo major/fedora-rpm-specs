@@ -1,6 +1,6 @@
 Name:           primecount
 Version:        9.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Fast prime counting function implementation
 License:        BSD-2-Clause
 URL:            https://github.com/kimwalisch/%{name}/
@@ -97,6 +97,9 @@ libprimecount.
 %{_libdir}/pkgconfig/primecount.pc
 
 %changelog
+* Sat Dec 05 2026 Kim Walisch <walki@fedoraproject.org> - 9.1-2
+- Rebuild for new primesieve-13.0 library
+
 * Thu Nov 26 2026 Kim Walisch <walki@fedoraproject.org> - 9.1-1
 - Fix incorrect changelog formatting
 

@@ -6,7 +6,7 @@
 
 Name:           qt-creator
 Version:        21.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Cross-platform IDE for Qt
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
@@ -219,6 +219,9 @@ diff -u %{SOURCE1} $outfile
 
 
 %changelog
+* Sat Dec 05 2026 Jan Grulich <jgrulich@redhat.com>
+- Rebuild (qt6)
+
 * Wed Nov 25 2026 Sandro Mani <manisandro@gmail.com> - 21.0.0-1
 - Update to 21.0.0
 

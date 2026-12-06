@@ -32,12 +32,15 @@ BuildRequires: cmake(Qt6Bluetooth)
 BuildRequires: cmake(Qt6DBus)
 BuildRequires: cmake(Qt6Designer)
 BuildRequires: cmake(Qt6Gui)
+BuildRequires: cmake(Qt6GuiPrivate)
 BuildRequires: cmake(Qt6Multimedia)
 BuildRequires: cmake(Qt6Nfc)
 BuildRequires: cmake(Qt6Network)
 BuildRequires: cmake(Qt6OpenGL)
 BuildRequires: cmake(Qt6Positioning)
-BuildRequires: cmake(Qt6Quick) cmake(Qt6QuickWidgets)
+BuildRequires: cmake(Qt6Quick)
+BuildRequires: cmake(Qt6QuickControls2)
+BuildRequires: cmake(Qt6QuickWidgets)
 BuildRequires: cmake(Qt6Sensors)
 BuildRequires: cmake(Qt6SerialPort)
 BuildRequires: cmake(Qt6Sql)
@@ -174,6 +177,7 @@ sed -i \
 %{python3_sitearch}/PyQt6/QtPositioning.*
 %{python3_sitearch}/PyQt6/QtQml.*
 %{python3_sitearch}/PyQt6/QtQuick.*
+%{python3_sitearch}/PyQt6/QtQuickControls2.*
 %{python3_sitearch}/PyQt6/QtQuickWidgets.*
 %{python3_sitearch}/PyQt6/QtSensors.*
 %{python3_sitearch}/PyQt6/QtSerialPort.*

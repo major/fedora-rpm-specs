@@ -1,7 +1,7 @@
 Summary:        Automate BGP filter generation based on routing database information
 Name:           bgpq4
-Version:        1.16
-Release:        2%{?dist}
+Version:        1.17
+Release:        1%{?dist}
 # bgpq4 itself is BSD-2-Clause but uses other source codes, breakdown:
 # BSD-3-Clause: include/sys/queue.h
 # ISC: compat/strlcpy.c
@@ -43,6 +43,9 @@ make check
 %{_mandir}/man8/%{name}.8*
 
 %changelog
+* Sat Dec 05 2026 Robert Scheck <robert@fedoraproject.org> 1.17-1
+- Upgrade to 1.17 (#2577095)
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.16-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

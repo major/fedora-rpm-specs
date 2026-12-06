@@ -16,7 +16,7 @@ ase-3.23 requires pyproject.toml setuptools support
 %global upstream_name ase
 
 Name:			python-ase
-Version:		3.29.0
+Version:		3.30.0
 Release:		1%{?dist}
 Summary:		Atomic Simulation Environment
 
@@ -89,8 +89,6 @@ sed -i "s/'typing_extensions.*'/'typing_extensions'/" pyproject.toml
 
 # https://gitlab.com/ase/ase/-/issues/1461
 rm -f ase/test/fio/test_espresso.py
-# Fixed some time after 3.25.0
-rm -f ase/test/db/test_cli.py
 
 # copy required sources and remove doc directory
 cp -p doc/static/%{upstream_name}256.png %{upstream_name}.png
@@ -146,8 +144,10 @@ export PATH=$RPM_BUILD_ROOT%{_bindir}:${PATH}
 # Don't write pyc files under $RPM_BUILD_ROOT during tests
 export PYTHONDONTWRITEBYTECODE=1
 # Ignore pytest deprecation warnings treated as errors https://gitlab.com/ase/ase/-/issues/909
-LC_ALL=C.UTF-8 ase test --verbose --pytest -W ignore -W 'once::DeprecationWarning'
-rm -rf $RPM_BUILD_ROOT%{python3_sitelib}/%{upstream_name}/test/.pytest_cache
+LC_ALL=C.UTF-8 ase test --verbose --pytest -m "not slow" -W ignore -W 'once::DeprecationWarning'
+rm -rfv $RPM_BUILD_ROOT%{python3_sitelib}/%{upstream_name}/test/.pytest_cache
+# https://gitlab.com/ase/ase/-/work_items/2072
+rm -rfv $RPM_BUILD_ROOT%{python3_sitelib}/%{upstream_name}/test/testdata/rotated_bz-failed-diff.png
 
 
 %files -n python3-ase -f files3.list
@@ -159,6 +159,10 @@ rm -rf $RPM_BUILD_ROOT%{python3_sitelib}/%{upstream_name}/test/.pytest_cache
 
 
 %changelog
+* Fri Dec 04 2026 Marcin Dulak <marcindulak@fedoraproject.org> - 3.30.0-1
+- New upstream release
+- Run "not slow" tests
+
 * Fri Jul 17 2026 Marcin Dulak <marcindulak@fedoraproject.org> - 3.29.0-1
 - New upstream release
 

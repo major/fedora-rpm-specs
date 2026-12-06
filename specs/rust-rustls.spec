@@ -6,7 +6,7 @@
 %global crate rustls
 
 Name:           rust-rustls
-Version:        0.23.47
+Version:        0.23.48
 Release:        %autorelease
 Summary:        Rustls is a modern TLS library written in Rust
 
@@ -14,8 +14,7 @@ License:        Apache-2.0 OR ISC OR MIT
 URL:            https://crates.io/crates/rustls
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * default to the ring crypto backend
-# * drop support for the aws-lc-rs crypto backend
+# * drop support for the aws-lc FIPS backend
 # * drop unused, benchmark-only bencher dev-dependency
 Patch:          rustls-fix-metadata.diff
 
@@ -52,6 +51,30 @@ This package contains library source intended for building other packages which
 use the "default" feature of the "%{crate}" crate.
 
 %files       -n %{name}+default-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+aws-lc-rs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+aws-lc-rs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "aws-lc-rs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+aws-lc-rs-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+aws_lc_rs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+aws_lc_rs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "aws_lc_rs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+aws_lc_rs-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+brotli-devel
@@ -112,6 +135,18 @@ This package contains library source intended for building other packages which
 use the "logging" feature of the "%{crate}" crate.
 
 %files       -n %{name}+logging-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+prefer-post-quantum-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+prefer-post-quantum-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "prefer-post-quantum" feature of the "%{crate}" crate.
+
+%files       -n %{name}+prefer-post-quantum-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+read_buf-devel

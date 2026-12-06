@@ -92,7 +92,7 @@ mv NEWS.new NEWS
 # project sphinx makefile tries to set up a venv downloading packages
 # from pypi
 %if %{with doc}
-sphinx-build -M html ./docs ./docs/_build
+PYTHONPATH=$PWD/src sphinx-build -M html ./docs ./docs/_build
 %endif
 
 

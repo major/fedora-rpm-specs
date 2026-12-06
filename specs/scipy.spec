@@ -44,7 +44,7 @@
 Summary:    Scientific Tools for Python
 Name:       scipy
 Version:    1.18.0
-Release:    3%{?dist}
+Release:    4%{?dist}
 
 # BSD-3-Clause -- whole package except:
 # BSD-2-Clause -- scipy/_lib/_pep440.py
@@ -170,9 +170,6 @@ sed -i '/^[[:blank:]]*"pytest-xdist"/d' pyproject.toml
 
 # Loosen the upper bound on numpy
 sed -i "/numpy/s/,<2\.8//" pyproject.toml
-
-# Loosen the lower bound on array-api-strict
-sed -i "/array-api-strict/s/>=2\.3\.1/>=2/" pyproject.toml
 
 # Loosen the upper bound on Cython
 sed -i '/Cython/s/,<[0-9.]\+//' pyproject.toml
@@ -330,6 +327,9 @@ popd
 %endif
 
 %changelog
+* Sat Dec 05 2026 Federico Pellegrin <fede@evolware.org> - 1.18.0-4
+- Remove loosening of array-api-strict version as it is now available in Fedora
+
 * Sat Sep 26 2026 Benjamin A. Beasley <code@musicinmybrain.net> - 1.18.0-3
 - Allow building with meson-python 0.22 (and later)
 

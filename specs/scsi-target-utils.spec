@@ -32,6 +32,7 @@ Source4:        sample.conf
 Source5:        tgtd.conf
 Patch:          0002-remove-check-for-xsltproc.patch
 Patch:          0003-default-config.patch
+Patch:          tgt-1.0.99-race.fix.patch
 BuildRequires:  docbook-style-xsl
 BuildRequires:  gcc
 BuildRequires:  libaio-devel

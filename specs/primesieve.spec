@@ -1,5 +1,5 @@
 Name:     primesieve
-Version:  12.18
+Version:  13.0
 Release:  1%{?dist}
 Summary:  Fast prime number generator
 License:  BSD-2-Clause
@@ -54,7 +54,7 @@ It also contains the API documentation of the library.
 
 %files -n primesieve-libs
 %license COPYING
-%{_libdir}/libprimesieve.so.12*
+%{_libdir}/libprimesieve.so.13*
 
 %files -n primesieve-devel
 %doc doc/C_API.md doc/CPP_API.md
@@ -71,6 +71,22 @@ It also contains the API documentation of the library.
 %{_libdir}/pkgconfig/primesieve.pc
 
 %changelog
+* Sat Dec 05 2026 Kim Walisch <walki@fedoraproject.org> - 13.0-1
+- build_clang_arm64.ps1: Update to LLVM/Clang 23.1.7, MSVC STL requires Clang >= 22
+- Mod30Wheel.hpp, Erat.cpp: Start wheel turns at 7, shrinks overflow area by 14%
+- ParallelSieve.cpp: Stop creating threads once the first thread has finished
+- MemoryPool.cpp: Allocate 10, 10 and 12 buckets first to reduce memory usage
+- EratBig.cpp, Wheel.hpp: Use consistent factor and add names for wheel entries
+- Mod30Wheel.hpp: Cross off 7 multiples without branches in alignSievingPrime()
+- CountPrintPrimes.cpp: Count prime k-tuplets using popcnt instead of lookup tables
+- CountPrintPrimes.cpp: Print prime k-tuplets by processing 64 bits at once
+- EratSmall.cpp: Store sieving primes in bucket lists to reduce memory allocations
+- EratSmall.cpp: Cross off full wheel turns, align sieving primes to wheel turns
+- EratMedium.cpp: Align sieving primes <= sieve size / 2 to wheel turns
+- Erat.cpp: Merge the overflow area after the sieve array into the next segment
+- config.hpp: Increase FACTOR_ERATSMALL from 0.2 to 1.0
+- config.hpp: Reduce FACTOR_ERATMEDIUM from 3.0 to 1.5
+
 * Sun Nov 15 2026 Kim Walisch <walki@fedoraproject.org> - 12.18-1
 - multiarch_arm_sve.cmake: Disable ARM SVE runtime dispatching for GCC < 14 due to miscompilation
 - RiemannR.cpp: Use max() instead of infinity() for -ffast-math compatibility

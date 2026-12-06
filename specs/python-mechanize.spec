@@ -2,16 +2,17 @@
 %global sum Stateful programmatic web browsing
 
 Name:           python-mechanize
-Version:        0.4.10
+Version:        0.4.11
 Release:        %autorelease
 Summary:        Stateful programmatic web browsing
 
-# Automatically converted from old format: BSD or ZPLv2.1 - review is highly recommended.
-License:        LicenseRef-Callaway-BSD OR ZPL-2.1
+License:        BSD-3-Clause
 URL:            https://github.com/python-mechanize/
 Source0:        https://github.com/python-mechanize/mechanize/archive/v%{version}.tar.gz
-# Upstream already patch to fix cookie test with python 3.14
-Patch:          https://github.com/python-mechanize/mechanize/commit/0c1cd4b65697dee4e4192902c9a2965d94700502.patch
+
+# Python 3.16 compatibility (upstream PR #111)
+# https://github.com/python-mechanize/mechanize/pull/111
+Patch1:         mechanize-0.4.11-python3.16-compat.patch
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
@@ -39,7 +40,6 @@ Andy Lester (WWW::Mechanize).  urllib2 was written by Jeremy Hylton.
 
 %package -n python3-%{srcname}
 Summary:        %{sum}
-%{?python_provide:%python_provide python3-%{srcname}}
 
 %description -n python3-%{srcname}
 Stateful programmatic web browsing, after Andy Lester's Perl module
@@ -61,25 +61,30 @@ Andy Lester (WWW::Mechanize).  urllib2 was written by Jeremy Hylton.
 %prep
 %autosetup -n %{srcname}-%{version} -p 1
 chmod -x examples/forms/{echo.cgi,example.py,simple.py}
+# Strip shebangs from importable modules (not executable scripts)
+sed -i '1{/^#!\/usr\/bin\/env python$/d}' mechanize/{_entities,_equiv,_form_controls,polyglot}.py
 # Workaround for https://github.com/rpm-software-management/rpm/issues/2532:
 rm -rf SPECPARTS
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %build
-%py3_build
+%pyproject_wheel
 
 %install
-%py3_install
+%pyproject_install
+%pyproject_save_files -l mechanize
 
 %check
+%pyproject_check_import
+
 chmod +x examples/forms/{echo.cgi,example.py,simple.py}
 python3 run_tests.py
 chmod -x examples/forms/{echo.cgi,example.py,simple.py}
 
-%files -n python3-%{srcname}
-%license LICENSE
+%files -n python3-%{srcname} -f %{pyproject_files}
 %doc README.rst ChangeLog COPYRIGHT
-%{python3_sitelib}/mechanize/
-%{python3_sitelib}/mechanize*.egg-info/
 
 %changelog
 %autochangelog

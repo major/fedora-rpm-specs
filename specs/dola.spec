@@ -23,6 +23,7 @@ Patch:          0004-Add-commons-lang3-to-dola-generator-classpath.patch
 Patch:          0005-Switch-to-Lua-5.5.patch
 # https://github.com/mizdebsk/dola/pull/53
 Patch:          0006-Allow-override-of-classworlds-configuration-dir.patch
+Patch:          Load-plexus-utils-version-4.0.3-from-dola-generator.patch
 
 Requires:       %{name}-bsx = %{version}-%{release}
 Requires:       %{name}-generator = %{version}-%{release}

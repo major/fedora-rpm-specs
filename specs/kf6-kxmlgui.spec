@@ -1,7 +1,7 @@
 %global framework kxmlgui
 
 Name:    kf6-%{framework}
-Version: 6.32.0
+Version: 6.33.0
 Release: 1%{?dist}
 Summary: KDE Frameworks 6 Tier 3 solution for user-configurable main windows
 
@@ -114,6 +114,9 @@ mkdir -p %{buildroot}%{_kf6_datadir}/kxmlgui5/
 %exclude %{_qt6_docdir}/*/*.index
 
 %changelog
+* Sat Dec 05 2026 Steve Cossette <farchord@gmail.com> - 6.33.0-1
+- 6.33.0
+
 * Sun Nov 08 2026 Steve Cossette <farchord@gmail.com> - 6.32.0-1
 - 6.32.0
 
