@@ -1,7 +1,7 @@
 %global srcname libcobblersignatures
 
 Name:           python-libcobblersignatures
-Version:        0.4.0
+Version:        0.5.1
 Release:        %autorelease
 Summary:        Library for working with cobbler signatures
 

@@ -9,7 +9,7 @@
 %global llvm_major 22
 
 Name:           python-llvmlite
-Version:        0.48.0
+Version:        0.50.0
 %global srcversion %(echo '%{version}' | tr -d '~')
 Release:        %{autorelease}
 Summary:        Lightweight LLVM Python binding for writing JIT compilers
@@ -22,11 +22,10 @@ Summary:        Lightweight LLVM Python binding for writing JIT compilers
 #     830d88d4d89ee5596839de5b2c1f48426488841f:
 #     https://gitlab.com/fedora/legal/fedora-license-data/-/merge_requests/210
 #   - ffi/memorymanager.{h,cpp} are Apache-2.0 WITH LLVM-exception
-License:        %{shrink:
-                BSD-2-Clause AND
-                Apache-2.0 WITH LLVM-exception AND
-                LicenseRef-Fedora-Public-Domain
-                }
+License:        BSD-2-Clause %{shrink:
+    AND Apache-2.0 WITH LLVM-exception
+    AND LicenseRef-Fedora-Public-Domain
+    }
 # Additionally, the following does not affect the license of the binary RPMs:
 #   - conda-recipes/appveyor/run_with_env.cmd is CC0-1.0; for distribution in
 #     the source RPM, it is covered by “Existing uses of CC0-1.0 on code files
@@ -35,19 +34,20 @@ License:        %{shrink:
 #     Fedora package maintainers to ask upstreams to relicense such files.”
 #     https://gitlab.com/fedora/legal/fedora-license-data/-/issues/91#note_1151947383
 SourceLicense:  %{license} AND CC0-1.0
-URL:            http://llvmlite.pydata.org/
+URL:            https://llvmlite.readthedocs.io
 %global forgeurl https://github.com/numba/llvmlite
 Source:         %{forgeurl}/archive/v%{srcversion}/llvmlite-%{srcversion}.tar.gz
 
-BuildRequires:  python3-devel
+%if %{with tests}
 BuildRequires:  %{py3_dist pytest}
+%endif
 
 BuildRequires:  llvm-devel(major) = %{llvm_major}
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
 
 %global _description %{expand:
-llvmlite is a project originally tailored for Numba‘s needs, using the
+llvmlite is a project originally tailored for Numba’s needs, using the
 following approach:
 
   • A small C wrapper around the parts of the LLVM C++ API we need that are not
@@ -88,7 +88,8 @@ BuildArch:      noarch
 %autosetup -n llvmlite-%{srcversion} -p1
 
 # increase verbosity of tests to 2
-sed -i 's/\(def run_tests.*verbosity=\)1/\12/' llvmlite/tests/__init__.py
+sed --in-place 's/\(def run_tests.*verbosity=\)1/\12/' \
+    llvmlite/tests/__init__.py
 
 # Comment out to remove /usr/bin/env shebangs
 # Can use something similar to correct/remove /usr/bin/python shebangs also
@@ -110,35 +111,32 @@ export VERBOSE=1
 %pyproject_wheel
 
 %if %{with doc_pdf}
-%make_build -C docs latex SPHINXOPTS='-j%{?_smp_build_ncpus}'
-%make_build -C docs/_build/latex LATEXMKOPTS='-quiet'
+%make_build --directory=docs latex SPHINXOPTS='-j%{?_smp_build_ncpus}'
+%make_build --directory=docs/_build/latex LATEXMKOPTS='-quiet'
 %endif
 
 %install
 %pyproject_install
-%pyproject_save_files -l llvmlite
+%pyproject_save_files --assert-license llvmlite
 
 %check
+%pyproject_check_import --exclude=llvmlite.binding.libllvmlite
 %if %{with tests}
 %ifarch riscv64
-# Disable JIT tests on riscv64 since that feature is not supported
-# upstream yet. See:
-# https://github.com/numba/llvmlite/issues/923
-# https://github.com/felixonmars/archriscv-packages/blob/master/python-llvmlite/riscv64.patch
-export PYTEST_ADDOPTS="\
-        --deselect llvmlite/tests/test_binding.py::TestMCJit \
-        --deselect llvmlite/tests/test_binding.py::TestGlobalConstructors \
-        --deselect llvmlite/tests/test_binding.py::TestObjectFile::test_add_object_file \
-        --deselect llvmlite/tests/test_binding.py::TestOrcLLJIT \
-        --deselect llvmlite/tests/test_binding.py::TestDylib::test_bad_library"
+# Disable JIT tests on riscv64 since that feature is not supported upstream
+# yet. See: https://github.com/numba/llvmlite/issues/923
+k="${k-}${k+ and }not (TestDylib and test_bad_library)"
+k="${k-}${k+ and }not TestGlobalConstructors"
+k="${k-}${k+ and }not TestMCJit"
+k="${k-}${k+ and }not (TestObjectFile and test_add_object_file)"
+k="${k-}${k+ and }not TestOrcLLJIT"
 %endif
 %ifarch %{ix86} s390x riscv64
 # Test test_optsize_minsize fails on at least i686, s390x, and riscv64
-# architectures
-# https://github.com/numba/llvmlite/issues/1449
+# architectures: https://github.com/numba/llvmlite/issues/1449
 k="${k-}${k+ and }not test_optsize_minsize"
 %endif
-%{pytest} -vv -k "${k-}" llvmlite/tests
+%pytest --verbosity=2 -k "${k-}" llvmlite/tests
 %endif
 
 %files -n python3-llvmlite -f %{pyproject_files}

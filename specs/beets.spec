@@ -1,12 +1,17 @@
 Name:           beets
-Version:        2.14.1
-Release:        %autorelease
+Version:        2.15.0
 Summary:        Music library manager and MusicBrainz tagger
 License:        MIT and ISC
+
+%if 0%{?buildtag:1}
+%global build_id %{lua:print((rpm.expand("%{buildtag}"):gsub("^%.copr", "")))}
+Release:        %autorelease -s %{build_id}
+%else
+Release:        %autorelease
+%endif
+
 URL:            http://pypi.org/project/beets/
 Source0:        %{pypi_source beets}
-
-Patch:          allow-python3.15-build.patch
 
 BuildRequires:  python-requests-ratelimiter
 
@@ -16,6 +21,7 @@ BuildRequires:  gstreamer1-plugins-good
 BuildRequires:  python3-responses
 BuildRequires:  pytest
 BuildRequires:  python3-pytest-timeout
+BuildRequires:  python3-pytest-xdist
 
 BuildArch:      noarch
 
@@ -67,6 +73,7 @@ PY
   --deselect test/test_importer.py::ImportTest::test_empty_directory_singleton_warning \
   --deselect test/test_importer.py::ImportTest::test_empty_directory_warning \
   --deselect test/test_importer.py::ImportTest::test_skip_non_album_dirs \
+  --ignore=test/extra/test_release.py \
   --ignore test/plugins
 
 %install

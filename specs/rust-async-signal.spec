@@ -5,7 +5,7 @@
 %global crate async-signal
 
 Name:           rust-async-signal
-Version:        0.2.14
+Version:        0.2.15
 Release:        %autorelease
 Summary:        Async signal handling
 

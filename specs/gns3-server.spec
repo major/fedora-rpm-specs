@@ -5,7 +5,7 @@
 %global __requires_exclude_from ^%{python3_sitelib}/gns3server/compute/docker/resources/.*$
 
 Name:           gns3-server
-Version:        2.2.62
+Version:        2.2.63
 Release:        1%{?dist}
 Summary:        Graphical Network Simulator 3
 
@@ -59,6 +59,7 @@ sed -i -r 's/aiohttp>=3.14.5,<3.15/aiohttp>=3.9.3/' requirements.txt
 sed -i -r 's/aiohttp-cors>=0.8.1,<0.9/aiohttp-cors>=0.7.0/' requirements.txt
 sed -i -r 's/Jinja2>=3.1.6,<3.2/jinja2>=2.11.3/' requirements.txt
 sed -i -r 's/jsonschema>=4.26.0,<4.27.*/jsonschema>=3.2.0/' requirements.txt
+sed -i -r '/jsonschema>=4.25.1/d' requirements.txt
 sed -i -r 's/platformdirs>=2.4.0,<3/platformdirs>=2.4.0/' requirements.txt
 sed -i -r 's/py-cpuinfo>=9.0.0,<10.0/py-cpuinfo>=8.0.0/' requirements.txt
 sed -i -r "s/async-timeout>=5.0.1,<5.1/async-timeout>=4.0.2; python_version < '3.11'/" requirements.txt
@@ -138,6 +139,9 @@ cp -fp %{_datadir}/edk2/ovmf/OVMF_VARS.fd %{python3_sitelib}/gns3server/disks/OV
 %systemd_postun_with_restart gns3.service
 
 %changelog
+* Sun Dec 06 2026 Alexey Kurov <nucleo@fedoraproject.org> - 2.2.63-1
+- Update to 2.2.63
+
 * Fri Dec 04 2026 Alexey Kurov <nucleo@fedoraproject.org> - 2.2.62-1
 - Update to 2.2.62
 

@@ -4,15 +4,13 @@
 %global commonname sstpc
 
 Name:           sstp-client
-Version:        1.0.18
-Release:        17%{?dist}
+Version:        1.0.21
+Release:        1%{?dist}
 Summary:        Secure Socket Tunneling Protocol(SSTP) Client
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
-Url:            https://gitlab.com/eivnaes/sstp-client
-Source0:        https://gitlab.com/eivnaes/%{name}/-/releases/%{version}/downloads/dist-gzip/%{name}-%{version}.tar.gz
-Patch0:         0001-pppd-plugin-workaround-broken-pppd.h-header-for-memc.patch
-Patch1:         0001-Adding-support-for-compiling-against-pppd-version-2..patch
+Url:            https://gitlab.com/sstp-project/sstp-client
+Source0:        https://gitlab.com/sstp-project/%{name}/-/releases/%{version}/downloads/dist-gzip/%{name}-%{version}.tar.gz
 BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  libevent-devel
@@ -20,9 +18,6 @@ BuildRequires:  openssl-devel
 BuildRequires:  ppp
 BuildRequires:  pkgconfig
 BuildRequires:  ppp-devel >= 2.5.0
-# ppp 2.5.0 patches require autoreconf, drop this when a new version
-# is released and those patches are dropped
-BuildRequires:  autoconf automake libtool
 # PPP bumps location of the libraries with every new release.
 Requires:       ppp = %{ppp_version}
 
@@ -60,8 +55,6 @@ u sstpc - 'Secure Socket Tunneling Protocol(SSTP) Client' %{_localstatedir}/run/
 EOF
 
 %build
-# for ppp 2.5.0 patches
-autoreconf -fi
 %configure --disable-static                                          \
            --disable-silent-rules                                    \
            --with-libevent=2                                         \
@@ -106,6 +99,12 @@ rm -rf %{_localstatedir}/run/%{commonname}
 %{_libdir}/pkgconfig/sstp-client-1.0.pc
 
 %changelog
+* Sun Dec 06 2026 Marcin Zajaczkowski <mszpak ATT wp DOTT pl> - 1.0.21-1
+- Update to 1.0.21
+- Fix stack buffer overflow when parsing HTTP response (CVE-2026-138700, rhbz#2586058)
+- Drop upstreamed ppp 2.5.0 and pppd.h workaround patches
+- Update URL and Source0 to gitlab.com/sstp-project/sstp-client
+
 * Mon Nov 02 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 1.0.18-17
 - Rebuilt for new ppp
 

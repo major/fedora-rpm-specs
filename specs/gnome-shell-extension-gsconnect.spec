@@ -5,7 +5,7 @@
 %global app_id org.gnome.Shell.Extensions.GSConnect
 
 Name:           gnome-shell-extension-gsconnect
-Version:        73
+Version:        74
 Release:        1%{?dist}
 Summary:        KDE Connect implementation for GNOME Shell
 
@@ -17,7 +17,7 @@ Source2:        nemo-gsconnect.metainfo.xml
 # Fix Firewalld path
 Patch0:         %{name}-42-firewalld.patch
 # Drop unneeded C language from Meson project() to avoid requiring gcc
-Patch1:         %{name}-73-no-c.patch
+Patch1:         %{name}-74-no-c.patch
 
 BuildRequires:  desktop-file-utils
 BuildRequires:  firewalld-filesystem
@@ -29,6 +29,7 @@ BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(glib-2.0)
 Requires:       firewalld-filesystem
 Requires:       gnome-shell
+Requires:       gtk3
 # Needed for ssh-keygen
 Requires:       openssh
 # Needed for ssh-add
@@ -55,7 +56,6 @@ Connect desktop application and will not work with it installed.
 
 %package -n nautilus-gsconnect
 Summary:        Nautilus extension for GSConnect
-Requires:       gobject-introspection
 Requires:       nautilus-extensions
 Requires:       nautilus-python
 Requires:       %{name} = %{version}-%{release}
@@ -69,7 +69,6 @@ enabled.
 
 %package -n nemo-gsconnect
 Summary:        Nemo extension for GSConnect
-Requires:       gobject-introspection
 Requires:       nemo-extensions
 Requires:       nemo-python
 Requires:       %{name} = %{version}-%{release}
@@ -152,12 +151,18 @@ appstream-util validate-relax --nonet \
 
 
 %files -n webextension-gsconnect
-%{_libdir}/mozilla/native-messaging-hosts/
+%{_libdir}/mozilla/native-messaging-hosts/org.gnome.shell.extensions.gsconnect.json
 %{_sysconfdir}/chromium/
 %{_sysconfdir}/opt/chrome/
 
 
 %changelog
+* Sun Dec 06 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 74-1
+- Update to 74
+- Add missing runtime dependency on gtk3
+- Drop unneeded dependency on gobject-introspection from the file manager extensions
+- Do not own the Firefox native messaging hosts directory
+
 * Tue Oct 13 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 73-1
 - Update to 73
 - Fix typo in package description (RHBZ #2543043)

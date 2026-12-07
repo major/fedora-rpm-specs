@@ -49,10 +49,10 @@ BuildRequires: libbsd-devel
 %endif
 BuildRequires: make
 
-# user-space and kernel changes are only available for x86_64, arm,
-# ppc64le, aarch64 and s390x
-# https://bugzilla.redhat.com/show_bug.cgi?id=902875
-ExclusiveArch: x86_64 %{arm} ppc64le aarch64 s390x riscv64
+# CRIU has no port for i686. Fedora does not require a tracker bug for
+# a package that is not built for i686:
+# https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
+ExclusiveArch: x86_64 ppc64le aarch64 s390x riscv64
 
 %description
 criu is the user-space part of Checkpoint/Restore in User-space

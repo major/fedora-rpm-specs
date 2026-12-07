@@ -6,16 +6,13 @@
 %global crate pest_meta
 
 Name:           rust-pest_meta
-Version:        2.8.6
+Version:        2.9.7
 Release:        %autorelease
 Summary:        Pest meta language parser and validator
 
 License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/pest_meta
 Source:         %{crates_source}
-# Manually created patch for downstream crate metadata changes
-# * drop feature and dependencies for bootstrap build mode
-Patch:          pest_meta-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

@@ -5,16 +5,13 @@
 %global crate pest_generator
 
 Name:           rust-pest_generator
-Version:        2.8.6
+Version:        2.9.7
 Release:        %autorelease
 Summary:        Pest code generator
 
 License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/pest_generator
 Source:         %{crates_source}
-# Manually created patch for downstream crate metadata changes
-# * drop feature and dependencies for bootstrap build mode
-Patch:          pest_generator-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

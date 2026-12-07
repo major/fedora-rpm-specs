@@ -1,5 +1,5 @@
 Name:           devscripts
-Version:        2.26.16
+Version:        2.26.18
 Release:        1%{?dist}
 Summary:        Scripts for Debian Package maintainers
 BuildArch:      noarch
@@ -9,10 +9,8 @@ URL:            https://tracker.debian.org/pkg/%{name}
 Source0:        http://ftp.debian.org/debian/pool/main/d/%{name}/%{name}_%{version}.tar.xz
 # Fixes path to xsl-stylesheet manpages docbook.xsl
 Patch0:         devscripts_docbook.patch
-# Removes the debian-only --install-layout python-setuptools option
-Patch1:         devscripts_install-layout.patch
 # Install some additional man pages
-Patch2:         devscripts_install-man.patch
+Patch1:         devscripts_install-man.patch
 
 BuildRequires:  make
 BuildRequires:  perl-interpreter
@@ -71,8 +69,10 @@ BuildRequires:  perl(warnings)
 BuildRequires:  docbook-style-xsl
 BuildRequires:  libxslt
 BuildRequires:  po4a
-BuildRequires:  python%{python3_pkgversion}-devel
-BuildRequires:  python%{python3_pkgversion}-setuptools
+BuildRequires:  python3-build
+BuildRequires:  python3-devel
+BuildRequires:  python3-installer
+BuildRequires:  python3-setuptools
 BuildRequires:  /usr/bin/dpkg-buildflags
 BuildRequires:  /usr/bin/dpkg-vendor
 BuildRequires:  /usr/bin/dpkg-parsechangelog
@@ -133,7 +133,7 @@ rm -f %{buildroot}%{_datadir}/bash-completion/completions/bts
 %{_datadir}/bash-completion
 %{_bindir}/*
 %{python3_sitelib}/%{name}
-%{python3_sitelib}/%{name}*.egg-info/
+%{python3_sitelib}/%{name}*.dist-info/
 %{_datadir}/%{name}/
 %{_mandir}/man1/*
 %{_mandir}/man7/*
@@ -153,6 +153,12 @@ rm -f %{buildroot}%{_datadir}/bash-completion/completions/bts
 
 
 %changelog
+* Sat Dec 05 2026 Sandro Mani <manisandro@gmail.com> - 2.26.18-1
+- Update to 2.26.18
+
+* Sat Nov 28 2026 Sandro Mani <manisandro@gmail.com> - 2.26.17-1
+- Update to 2.26.17
+
 * Thu Nov 26 2026 Sandro Mani <manisandro@gmail.com> - 2.26.16-1
 - Update to 2.26.16
 

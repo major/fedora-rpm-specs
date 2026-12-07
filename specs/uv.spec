@@ -96,7 +96,6 @@ SourceLicense:  %{full_license} AND BSD-2-Clause-Patent
 # (MIT OR Apache-2.0) AND Unicode-DFS-2016
 # 0BSD OR MIT OR Apache-2.0
 # Apache-2.0
-# Apache-2.0 AND ISC AND (MIT OR Apache-2.0)
 # Apache-2.0 OR Apache-2.0 WITH LLVM-exception
 # Apache-2.0 OR BSD-2-Clause
 # Apache-2.0 OR BSL-1.0
@@ -109,6 +108,8 @@ SourceLicense:  %{full_license} AND BSD-2-Clause-Patent
 # BSD-3-Clause
 # CDLA-Permissive-2.0
 # ISC
+# ISC AND (Apache-2.0 OR ISC)
+# ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)
 # LGPL-3.0-or-later OR MPL-2.0
 # MIT
 # MIT AND (MIT OR Apache-2.0)
@@ -133,7 +134,9 @@ License:        %{full_license} %{shrink:
     AND (Apache-2.0 OR Apache-2.0 WITH LLVM-exception)
     AND (Apache-2.0 OR BSD-2-Clause OR MIT)
     AND (Apache-2.0 OR BSL-1.0)
+    AND (Apache-2.0 OR ISC)
     AND (Apache-2.0 OR ISC OR MIT)
+    AND (Apache-2.0 OR ISC OR MIT-0)
     AND (Apache-2.0 OR MIT OR Zlib)
     AND (Apache-2.0 OR MIT-0)
     AND (Apache-2.0 WITH LLVM-exception)
@@ -529,18 +532,6 @@ tomcli set crates/uv/Cargo.toml del dependencies.axoupdater
 tomcli set crates/uv/Cargo.toml del features.self-update
 tomcli set crates/uv/Cargo.toml del features.tracing-durations-export
 tomcli set crates/uv/Cargo.toml del dependencies.tracing-durations-export
-
-# Reproduce the patch we carry in the rust-rustls package:
-# - default to the ring crypto backend
-# - drop support for the aws-lc-rs crypto backend
-tomcli set Cargo.toml lists delitem workspace.dependencies.rustls.features \
-    '(aws_lc_rs|prefer-post-quantum)'
-tomcli set Cargo.toml append workspace.dependencies.rustls.features ring
-# Similarly, for rcgen:
-tomcli set crates/uv-sigstore/Cargo.toml lists delitem \
-    dev-dependencies.rcgen.features aws_lc_rs
-tomcli set crates/uv-sigstore/Cargo.toml append \
-    dev-dependencies.rcgen.features ring
 
 # We retain the following example even when there are currently no dependencies
 # that need to be adjusted.

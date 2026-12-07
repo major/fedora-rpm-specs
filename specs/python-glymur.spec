@@ -1,5 +1,7 @@
 Name:           python-glymur
-Version:        0.14.8
+Version:        0.15.0.post2
+%global srcversion %( \
+  sed --regexp-extended 's/\\.(post[^.]+)$/\\1/' <<<'%{version}')
 Release:        %autorelease
 Summary:        Interface to the OpenJPEG library for working with JPEG 2000 files
 
@@ -7,7 +9,7 @@ Summary:        Interface to the OpenJPEG library for working with JPEG 2000 fil
 License:        MIT
 URL:            https://github.com/quintusdias/glymur
 # The PyPI sdist lacks documentation.
-Source0:        %{url}/archive/v%{version}/glymur-%{version}.tar.gz
+Source0:        %{url}/archive/v%{srcversion}/glymur-%{srcversion}.tar.gz
 # Man pages hand-written for Fedora in groff_man(7) format based on --help
 # output:
 Source1:        jp2dump.1

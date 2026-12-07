@@ -5,7 +5,7 @@
 %global crate pest
 
 Name:           rust-pest
-Version:        2.8.6
+Version:        2.9.7
 Release:        %autorelease
 Summary:        Elegant Parser
 
@@ -96,6 +96,18 @@ This package contains library source intended for building other packages which
 use the "pretty-print" feature of the "%{crate}" crate.
 
 %files       -n %{name}+pretty-print-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+stack-guard-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+stack-guard-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "stack-guard" feature of the "%{crate}" crate.
+
+%files       -n %{name}+stack-guard-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+std-devel

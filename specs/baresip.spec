@@ -1,6 +1,6 @@
 Summary:        Modular SIP user-agent with audio and video support
 Name:           baresip
-Version:        4.12.0
+Version:        4.13.0
 Release:        1%{?dist}
 License:        BSD-3-Clause
 URL:            https://github.com/baresip/baresip
@@ -10,10 +10,13 @@ Source11:       https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/1e1d6921
 Source12:       https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/master/COPYING#/COPYING.adwaita-icon-theme
 Source13:       https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/master/COPYING_CCBYSA3#/COPYING_CCBYSA3.adwaita-icon-theme
 Source14:       https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/master/COPYING_LGPL#/COPYING_LGPL.adwaita-icon-theme
+Patch0:         https://github.com/baresip/baresip/pull/3913.patch#/baresip-4.13.0-shutdown.patch
+Patch1:         https://github.com/baresip/baresip/pull/3914.patch#/baresip-4.13.0-ring-group.patch
+Patch2:         https://github.com/robert-scheck/baresip/commit/832ff694e31e082649620733edb4485b0bdef5ff.patch#/baresip-4.13.0-vu-meter.patch
 BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
-BuildRequires:  libre-devel >= 4.12.0
+BuildRequires:  libre-devel >= 4.13.0
 %if 0%{?fedora} || 0%{?rhel} >= 9
 BuildRequires:  openssl-devel
 Recommends:     %{name}-pipewire%{?_isa} = %{version}-%{release}
@@ -456,7 +459,7 @@ gtk-update-icon-cache --force %{_datadir}/icons/Adwaita &>/dev/null || :
 %license LICENSE
 %doc CHANGELOG.md docs/THANKS docs/examples
 %{_bindir}/%{name}
-%{_libdir}/lib%{name}.so.29*
+%{_libdir}/lib%{name}.so.30*
 %dir %{_libdir}/%{name}/
 %dir %{_libdir}/%{name}/modules/
 %{_libdir}/%{name}/modules/account.so
@@ -606,6 +609,10 @@ gtk-update-icon-cache --force %{_datadir}/icons/Adwaita &>/dev/null || :
 %{_libdir}/%{name}/modules/x11.so
 
 %changelog
+* Sun Dec 06 2026 Robert Scheck <robert@fedoraproject.org> 4.13.0-1
+- Upgrade to 4.13.0 (#2567163)
+- Add experimental patches to (hopefully) fix various GTK+ crashes
+
 * Sat Oct 03 2026 Robert Scheck <robert@fedoraproject.org> 4.12.0-1
 - Upgrade to 4.12.0 (#2544204)
 

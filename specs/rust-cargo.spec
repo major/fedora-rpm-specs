@@ -12,7 +12,7 @@
 %global crate cargo
 
 Name:           rust-cargo
-Version:        0.100.0
+Version:        0.101.0
 Release:        %autorelease
 Summary:        Package manager for Rust
 
@@ -23,7 +23,7 @@ Source:         %{crates_source}
 Patch:          cargo-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * drop features for statically linking cURL, libgit2, OpenSSL, and SQLite
-# * relax rusqlite dependency to '>=0.38,<0.42'
+# * relax rusqlite dependency to '>=0.40,<0.44'
 # * bump opener dependency from v0.8.4 to v0.9:
 #   https://github.com/rust-lang/cargo/commit/83a3d2d
 Patch:          cargo-fix-metadata.diff

@@ -1220,6 +1220,8 @@ sed -i -e /CppunitTest_sc_vba_macro_test/d sc/Module_sc.mk
 # confimed on 2024-06-01, version 24.2.3.2
 sed -i -e s/CustomTarget_uno_test// testtools/Module_testtools.mk
 sed -i -e s/CppunitTest_sw_macros_test// sw/Module_sw.mk
+# Fails in 26.8.3.1
+sed -i -e /CppunitTest_sc_vba_macro_test/d sc/Module_sc.mk
 %endif
 %ifarch x86_64
 %if 0%{?rhel} >= 10

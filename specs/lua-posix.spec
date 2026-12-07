@@ -2,7 +2,7 @@
 %bcond_with check
 
 Name:           lua-posix
-Version:        36.3
+Version:        37.0
 Release:        %autorelease
 Summary:        POSIX library for Lua
 License:        MIT

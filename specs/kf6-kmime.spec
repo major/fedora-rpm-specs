@@ -2,7 +2,7 @@
 
 Name:    kf6-%{framework}
 Version: 6.33.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: The KMime Library
 
 License: BSD-2-Clause AND BSD-3-Clause AND CC-BY-SA-4.0 AND CC0-1.0 AND LGPL-2.0-only AND LGPL-2.0-or-later
@@ -20,6 +20,8 @@ BuildRequires:  cmake(Qt6Core)
 
 BuildRequires:  cmake(KF6Codecs)
 
+Obsoletes:      kmime <= 26.08.0
+
 %description
 %{summary}.
 
@@ -27,6 +29,7 @@ BuildRequires:  cmake(KF6Codecs)
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       cmake(KF6Codecs)
+Obsoletes:      kmime-devel <= 26.08.0
 %description    devel
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
@@ -75,6 +78,9 @@ Developer Documentation files for %{name} in HTML format
 %exclude %{_qt6_docdir}/*/*.index
 
 %changelog
+* Sun Dec 06 2026 Steve Cossette <farchord@gmail.com> - 6.33.0-2
+- Obsoletes kmime
+
 * Sat Dec 05 2026 Steve Cossette <farchord@gmail.com> - 6.33.0-1
 - 6.33.0
 

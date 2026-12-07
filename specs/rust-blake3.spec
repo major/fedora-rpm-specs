@@ -6,13 +6,15 @@
 %global crate blake3
 
 Name:           rust-blake3
-Version:        1.8.8
+Version:        1.8.9
 Release:        %autorelease
 Summary:        BLAKE3 hash function
 
 License:        Apache-2.0 OR Apache-2.0 WITH LLVM-exception
 URL:            https://crates.io/crates/blake3
 Source:         %{crates_source}
+# Automatically generated patch to strip dependencies and normalize metadata
+Patch:          blake3-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * remove CC0-1.0 from license metadata (not acceptable for code in Fedora)
 Patch:          blake3-fix-metadata.diff

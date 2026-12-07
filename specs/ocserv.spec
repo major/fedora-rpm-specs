@@ -1,4 +1,4 @@
-Version:	1.6.0
+Version:	1.6.1
 Release: %autorelease
 %global _hardened_build 1
 
@@ -12,8 +12,8 @@ Summary:	OpenConnect SSL VPN server
 # To simplify licenses LGPLv2+ files have been promoted to GPLv2+.
 License:	GPL-2.0-or-later AND BSD-3-Clause AND MIT AND CC0-1.0
 URL:		https://ocserv.openconnect-vpn.net/
-Source0:	https://www.infradead.org/ocserv/download/%{name}-%{version}.tar.xz
-Source1:	https://www.infradead.org/ocserv/download/%{name}-%{version}.tar.xz.sig
+Source0:	https://gitlab.com/openconnect/ocserv/-/releases/%{version}/downloads/%{name}-%{version}.tar.xz
+Source1:	https://gitlab.com/openconnect/ocserv/-/releases/%{version}/downloads/%{name}-%{version}.tar.xz.sig
 # Refreshed from keyservers (same keys, newer signatures):
 #   sq --home=none network keyserver search 1F42418905D8206AA754CCDC29EE58B996865171 --output gpgkey-1F42418905D8206AA754CCDC29EE58B996865171.gpg --overwrite
 Source2:	gpgkey-1F42418905D8206AA754CCDC29EE58B996865171.gpg

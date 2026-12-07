@@ -5,16 +5,13 @@
 %global crate pest_derive
 
 Name:           rust-pest_derive
-Version:        2.8.6
+Version:        2.9.7
 Release:        %autorelease
 Summary:        Pest's derive macro
 
 License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/pest_derive
 Source:         %{crates_source}
-# Manually created patch for downstream crate metadata changes
-# * drop feature and dependencies for bootstrap build mode
-Patch:          pest_derive-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -89,7 +86,8 @@ use the "std" feature of the "%{crate}" crate.
 
 %if %{with check}
 %check
-%cargo_test
+# * skip a test that overflows its stack on i686, ppc64le, s390x
+%cargo_test -- -- --exact --skip depth_limit::issue_1129_deep_nesting
 %endif
 
 %changelog

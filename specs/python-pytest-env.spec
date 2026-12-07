@@ -1,5 +1,5 @@
 Name:           python-pytest-env
-Version:        1.8.8
+Version:        1.9.0
 Release:        %autorelease
 Summary:        Set environment variables for pytest sessions
 
@@ -7,10 +7,6 @@ Summary:        Set environment variables for pytest sessions
 License:        MIT
 URL:            https://github.com/pytest-dev/pytest-env
 Source:         %{url}/archive/%{version}/pytest-env-%{version}.tar.gz
-
-# 🧪 test: restore inherited PYTHONPATH in native env-files test
-# https://github.com/pytest-dev/pytest-env/pull/365
-Patch:          %{url}/pull/365.patch
 
 BuildSystem:    pyproject
 BuildOption(install): --assert-license pytest_env

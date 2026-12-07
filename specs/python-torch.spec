@@ -729,6 +729,10 @@ export USE_ROCM_CK_SDPA=OFF
 export USE_ROCM_CK_GEMM=OFF
 export USE_FBGEMM_GENAI=OFF
 
+# NCCL backend = RCCL on ROCm
+export USE_NCCL=ON
+export USE_SYSTEM_NCCL=ON
+
 export USE_MAGMA=ON
 export HIP_PATH=`hipconfig -p`
 export ROCM_PATH=`hipconfig -R`

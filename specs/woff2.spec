@@ -1,8 +1,8 @@
 %undefine __cmake_in_source_build
 
 Name:           woff2
-Version:        1.0.2
-Release:        26%{?dist}
+Version:        1.0.3
+Release:        1%{?dist}
 Summary:        Web Open Font Format 2.0 library
 
 License:        MIT
@@ -80,6 +80,9 @@ cd -
 %{_libdir}/pkgconfig/libwoff2enc.pc
 
 %changelog
+* Sun Dec 06 2026 Parag Nemade <pnemade AT redhat DOT com> - 1.0.3-1
+- Update to 1.0.3 version (#2587697)
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.2-26
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

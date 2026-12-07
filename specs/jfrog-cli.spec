@@ -3,7 +3,7 @@
 
 # https://github.com/jfrog/jfrog-cli
 %global goipath         github.com/jfrog/jfrog-cli
-Version:                2.134.0
+Version:                2.136.0
 
 %gometa -L -f
 
@@ -22,6 +22,8 @@ Source2:        go-vendor-tools.toml
 Patch0:         0001-Disable-new-version-check-by-default.patch
 # https://github.com/golang/sys/commit/f5cb0306ac0e (fixes ppc64le crashes, x/sys v0.49.0)
 Patch1:         0002-x-sys-unix-set-R12-before-the-ppc64x-syscall-branch.patch
+# Go 1.27 is not available on all branches.
+Patch2:         0003-Build-with-Go-1.26.patch
 
 BuildRequires:  go-vendor-tools
 

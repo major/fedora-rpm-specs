@@ -1,17 +1,24 @@
-%global	urlver	3.6
-%global	mainver	3.6.2
+%global	urlver	3.7
+%global	mainver	3.7.0
 
-%global	plugin_least_ver	3.6.0
+%global	plugin_least_ver	3.7.0
 
 %dnl %global	use_git	1
-%global	gitdate	20250922
-%global	githash	bbdf30b67241dbf61dea651b636a07da5cc39049
+%global	gitdate	20261203
+%global	githash	68263939640c61747be6594b80ee693c03979643
 %global	shorthash	%(c=%{githash} ; echo ${c:0:7})
 
 %global	tarballver	%{mainver}%{?use_git:-%{gitdate}git%{shorthash}}
 
-%global	baserelease	5
+%global	baserelease	1
 %dnl %global	alphatag		.rcb
+
+%if	0%{?use_git} >= 1
+%undefine       _changelog_trimtime
+%undefine		clamp_mtime_to_source_date_epoch
+%undefine		source_date_epoch_from_changelog
+%undefine		build_mtime_policy
+%endif
 
 %undefine _ld_strict_symbol_defs
 %undefine __brp_mangle_shebangs
@@ -43,8 +50,6 @@ Source0:		cairo-dock-fedora-%{tarballver}.tar.gz
 Source1:		cairo-dock-create-fedora-tarball.sh
 # And some legal explanation
 Source2:		LEGAL.fedora.cairo-dock
-# https://github.com/Cairo-Dock/cairo-dock-core/pull/157
-Patch0:		cairo-dock-pr157-disabled-zoom-feature.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -60,6 +65,7 @@ BuildRequires:	desktop-file-utils
 BuildRequires:	gettext
 BuildRequires:	intltool
 
+BuildRequires:	pkgconfig(libarchive)
 BuildRequires:	pkgconfig(cairo)
 BuildRequires:	pkgconfig(dbus-1)
 BuildRequires:	pkgconfig(dbus-glib-1)
@@ -72,7 +78,9 @@ BuildRequires:	pkgconfig(gtk-layer-shell-0)
 BuildRequires:	pkgconfig(gtk+-3.0)
 BuildRequires:	pkgconfig(json-c)
 BuildRequires:	pkgconfig(libcurl)
+BuildRequires:	pkgconfig(libevdev)
 BuildRequires:	pkgconfig(librsvg-2.0)
+BuildRequires:	pkgconfig(libsecret-1)
 BuildRequires:	pkgconfig(libxml-2.0)
 BuildRequires:	pkgconfig(systemd)
 BuildRequires:	pkgconfig(wayland-egl)
@@ -86,9 +94,6 @@ BuildRequires:	pkgconfig(xtst)
 
 Requires:	%{name}-core%{?isa} = %{version}-%{release}
 Requires:	%{name}-plug-ins%{?isa} >= %{plugin_least_ver}
-# Per upstream's request, install the below by default
-Requires:	%{name}-plug-ins-xfce%{?isa} >= %{plugin_least_ver}
-Requires:	%{name}-plug-ins-kde%{?isa} >= %{plugin_least_ver}
 
 %description
 This is a metapackage for installing all default packages
@@ -270,6 +275,9 @@ popd
 %{_libdir}/pkgconfig/gldi.pc
 
 %changelog
+* Sun Dec 06 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.7.0-1
+- 3.7.0
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 3.6.2-5
 - Rebuilt for libxml-2.5.4
 

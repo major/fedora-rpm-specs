@@ -1,13 +1,16 @@
 %{?mingw_package_header}
 
 Name:           mingw-expat
-Version:        2.10.0
+Version:        2.11.0
 Release:        1%{?dist}
 Summary:        MinGW Windows port of expat XML parser library
 
 License:        MIT
 URL:            http://www.libexpat.org/
 Source0:        http://downloads.sourceforge.net/expat/expat-%{version}.tar.bz2
+# Backport fix for CVE-2026-137992
+# https://github.com/libexpat/libexpat/commit/ae1ada35c87169f48202ac37b007c27c92cc5a61
+Patch0:         CVE-2026-137992.patch
 
 BuildArch:      noarch
 
@@ -125,6 +128,10 @@ rm -r %{buildroot}%{mingw64_mandir}
 
 
 %changelog
+* Sun Dec 06 2026 Sandro Mani <manisandro@gmail.com> - 2.11.0-1
+- Update to 2.11.0
+- Backport fix for CVE-2026-137992
+
 * Fri Nov 13 2026 Sandro Mani <manisandro@gmail.com> - 2.10.0-1
 - Update to 2.10.0
 

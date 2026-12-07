@@ -3,7 +3,7 @@
 %global giturl      https://github.com/gap-packages/xmod
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        2.99
+Version:        3.01
 Release:        %autorelease
 Summary:        Crossed Modules and Cat1-Groups for GAP
 

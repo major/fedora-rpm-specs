@@ -1,17 +1,24 @@
-%global	urlver		3.6
-%global	mainver		3.6.2
+%global	urlver		3.7
+%global	mainver		3.7.0
 
-%global	core_least_ver	3.6.0
+%global	core_least_ver	3.7.0
 
-%dnl %global	use_git	1
-%global	gitdate	20250922
-%global	githash	f45372c1fbce5dc9a34a991ff6e2485d39603279
+%dnl	%global	use_git	1
+%global	gitdate	20261203
+%global	githash	8f2e019c5def551662461ea1f6fe3c5a0ae06c6e
 %global	shorthash	%(c=%{githash} ; echo ${c:0:7})
 
 %global	tarballver	%{mainver}%{?use_git:-%{gitdate}git%{shorthash}}
 
-%global	baserelease	11
+%global	baserelease	1
 %dnl %global	alphatag		.rc9
+
+%if	0%{?use_git} >= 1
+%undefine       _changelog_trimtime
+%undefine		clamp_mtime_to_source_date_epoch
+%undefine		source_date_epoch_from_changelog
+%undefine		build_mtime_policy
+%endif
 
 %global	ruby_vendorlib	%(ruby -rrbconfig -e "puts RbConfig::CONFIG['vendorlibdir']")
 %global	dbus_datadir	%{_datadir}/cairo-dock/plug-ins/Dbus
@@ -30,30 +37,29 @@
 ##########################################
 
 Name:			cairo-dock-plug-ins
-Version:		%{mainver}%{?use_git:^%{gitdate}git%{shorthash}}
+Version:		%{mainver}%{?use_git:^%{gitdate}.2git%{shorthash}}
 Release:		%{baserelease}%{?alphatag}%{?dist}%{flagrel}
 Summary:		Plug-ins files for Cairo-Dock
 
 # SPDX confirmed
-License:		GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-2.0-only
+License:		%{shrink:
+	GPL-3.0-or-later AND
+	GPL-2.0-or-later AND
+	LGPL-2.1-or-later AND
+	GPL-2.0-only AND
+	CC-BY-SA-3.0 AND
+	CC-BY-SA-4.0
+}
 URL:			http://glx-dock.org/
 #Source0:		http://launchpad.net/cairo-dock-plug-ins/%%{urlver}/%%{mainver}/+download/cairo-dock-plugins-%%{mainver}.tar.gz
 # Some contents removed: see https://bugzilla.redhat.com/show_bug.cgi?id=1178912
 Source0:		cairo-dock-plugins-fedora-%{tarballver}.tar.gz
 # Source0 is created from Source1
 Source1:		cairo-dock-plug-ins-create-fedora-tarball.sh
-# https://github.com/Cairo-Dock/cairo-dock-plug-ins/pull/132/
-# Support ical 4
-Patch0:		cairo-dock-plug-ins-pr132-support-ical-4.patch
-# https://github.com/Cairo-Dock/cairo-dock-plug-ins/pull/144
-# Fix linkage with ical 4
-Patch1:		cairo-dock-plug-ins-pr144-ical-4-linkage.patch
-# https://github.com/Cairo-Dock/cairo-dock-plug-ins/pull/146
-# Drop mail plugin for libetpan 2 for now
-Patch2:		cairo-dock-plug-ins-pr146-drop-mail-for-libetpan2.patch
 
-BuildRequires:  gcc-c++
+BuildRequires:	gcc-c++
 BuildRequires:	cmake
+BuildRequires:	extra-cmake-modules
 BuildRequires:	gettext
 
 BuildRequires:	pkgconfig(gldi) >= %{core_least_ver}
@@ -85,9 +91,11 @@ BuildRequires:	pkgconfig(vte-2.91)
 # https://fedoraproject.org/wiki/Changes/Remove_webkit2gtk-4.0_API_Version
 # Use webkit2gtk-4.1 for F-39+
 BuildRequires:	pkgconfig(webkit2gtk-4.1)
+BuildRequires:	pkgconfig(x11)
 BuildRequires:	pkgconfig(xxf86vm)
 BuildRequires:	pkgconfig(zeitgeist-2.0)
 
+BuildRequires:	/usr/bin/wayland-scanner
 BuildRequires:	libetpan-devel
 BuildRequires:	lm_sensors-devel
 
@@ -117,6 +125,8 @@ Requires:	%{name}-common = %{version}-%{release}
 %if 0%{?fedora} >= 41
 Requires:	gdk-pixbuf2-modules-extra
 %endif
+Obsoletes:	%{name}-xfce < 3.6.103
+Obsoletes:	%{name}-kde < 3.6.103
 
 %description	base
 This package contains plug-ins files for Cairo-Dock.
@@ -137,24 +147,6 @@ Requires:	%{name}-common = %{version}-%{release}
 %description	dbus
 This package contains plug-ins files for Cairo-Dock related
 to Dbus.
-
-%package	xfce
-Summary:	Plug-ins files for Cairo-Dock related to Xfce
-Requires:	cairo-dock-core%{?_isa} >= %{core_least_ver}
-Requires:	%{name}-common = %{version}-%{release}
-
-%description	xfce
-This package contains plug-ins files for Cairo-Dock related
-to Xfce.
-
-%package	kde
-Summary:	Plug-ins files for Cairo-Dock related to KDE
-Requires:	cairo-dock-core%{?_isa} >= %{core_least_ver}
-Requires:	%{name}-common = %{version}-%{release}
-
-%description	kde
-This package contains plug-ins files for Cairo-Dock related
-to KDE.
 
 %package	webkit
 Summary:	Plug-ins files for Cairo-Dock related to WebKit
@@ -217,9 +209,6 @@ binding for Cairo-Dock.
 
 %prep
 %setup -q -n cairo-dock-plugins-%{mainver}%{?use_git:-%{gitdate}git%{shorthash}}
-%patch -P0 -p1 -b .ical_4
-%patch -P1 -p1 -b .ical_4_link
-%patch -P2 -p1 -b .etpan2
 
 ## permission
 # %%_fixperms cannot fix permissions completely here
@@ -284,7 +273,9 @@ rm -f CMakeCache.txt
 	-Denable-disks=TRUE \
 	-Denable-doncky=TRUE \
 	-Denable-global-menu=TRUE \
+%if 0
 	-Denable-network-monitor=TRUE \
+%endif
 	-Denable-weblets=TRUE \
 %if 0
 	-Denable-scooby-do=TRUE \
@@ -306,6 +297,8 @@ mkdir documents-dbus/Dbus
 cp -a Dbus/demos \
 	documents-dbus/Dbus/
 cp -a \
+	CC-SA-3.0 \
+	CC-SA-4.0 \
 	LGPL-2 \
 	LICENSE \
 	copyright \
@@ -356,24 +349,20 @@ popd
 %{_datadir}/cairo-dock/gauges/*/
 
 %exclude	%{_libdir}/cairo-dock/*weblet*
-%exclude	%{_libdir}/cairo-dock/*xfce*
-%exclude	%{_libdir}/cairo-dock/*kde*
 %exclude	%{_libdir}/cairo-dock/*Dbus*
 %exclude	%{_datadir}/cairo-dock/plug-ins/*weblet*
-%exclude	%{_datadir}/cairo-dock/plug-ins/*xfce*
-%exclude	%{_datadir}/cairo-dock/plug-ins/*kde*
 %exclude	%{_datadir}/cairo-dock/plug-ins/Dbus/
 %if 0%{?build_unstable} >= 1
 %exclude	%{_libdir}/cairo-dock/appmenu-registrar
 %exclude	%{_libdir}/cairo-dock/libcd-Global-Menu.so
 %exclude	%{_libdir}/cairo-dock/libcd-disks.so
 %exclude	%{_libdir}/cairo-dock/libcd-doncky.so
-%exclude	%{_libdir}/cairo-dock/libcd-network-monitor.so
+%dnl %exclude	%{_libdir}/cairo-dock/libcd-network-monitor.so
 #%%exclude	%%{_libdir}/cairo-dock/libcd-scooby-do.so
 %exclude	%{_datadir}/cairo-dock/plug-ins/Disks/
 %exclude	%{_datadir}/cairo-dock/plug-ins/Doncky/
 %exclude	%{_datadir}/cairo-dock/plug-ins/Global-Menu/
-%exclude	%{_datadir}/cairo-dock/plug-ins/Network-Monitor/
+%dnl %exclude	%{_datadir}/cairo-dock/plug-ins/Network-Monitor/
 #%%exclude	%%{_datadir}/cairo-dock/plug-ins/Scooby-Do/
 %endif
 # Vala
@@ -385,12 +374,12 @@ popd
 %{_libdir}/cairo-dock/libcd-Global-Menu.so
 %{_libdir}/cairo-dock/libcd-disks.so
 %{_libdir}/cairo-dock/libcd-doncky.so
-%{_libdir}/cairo-dock/libcd-network-monitor.so
+%dnl %{_libdir}/cairo-dock/libcd-network-monitor.so
 #%%{_libdir}/cairo-dock/libcd-scooby-do.so
 %{_datadir}/cairo-dock/plug-ins/Disks/
 %{_datadir}/cairo-dock/plug-ins/Doncky/
 %{_datadir}/cairo-dock/plug-ins/Global-Menu/
-%{_datadir}/cairo-dock/plug-ins/Network-Monitor/
+%dnl %{_datadir}/cairo-dock/plug-ins/Network-Monitor/
 #%%{_datadir}/cairo-dock/plug-ins/Scooby-Do/
 %endif
 
@@ -402,20 +391,11 @@ popd
 %{dbus_datadir}/Dbus.conf
 %{dbus_datadir}/icon.svg
 
-%files	xfce
-%{_libdir}/cairo-dock/*xfce*
-%{_datadir}/cairo-dock/plug-ins/*xfce*
-
-%files	kde
-%{_libdir}/cairo-dock/*kde*
-%{_datadir}/cairo-dock/plug-ins/*kde*
-
 %files	webkit
 %{_libdir}/cairo-dock/*weblet*
 %{_datadir}/cairo-dock/plug-ins/*weblet*
 
 %files	-n cairo-dock-python3
-%{dbus_datadir}/CairoDock.py*
 %{dbus_datadir}/CDApplet.py*
 %{dbus_datadir}/CDBashApplet.py*
 %{dbus_datadir}/__pycache__/
@@ -433,6 +413,9 @@ popd
 %{_datadir}/cairo-dock/plug-ins/Dbus/CDApplet.h
 
 %changelog
+* Sun Dec 06 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.7.0-1
+- 3.7.0
+
 * Thu Nov 26 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.6.2-11
 - Fix linkage with ical 4
 - Drop mail for libetpan 2.x for now

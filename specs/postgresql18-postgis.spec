@@ -20,13 +20,18 @@
 
 Name:          postgresql%{pgversion}-postgis
 Version:       3.7.0
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       Geographic Information Systems Extensions to PostgreSQL
 License:       GPL-2.0-or-later
 
 URL:           https://www.postgis.net
 Source0:       https://download.osgeo.org/postgis/source/postgis-%{version}.tar.gz
 Source2:       https://download.osgeo.org/postgis/docs/postgis-%{version}-en.pdf
+
+# Backport fix for CVE-2026-144604
+Patch0:        https://github.com/postgis/postgis/commit/ab5b0255a487b5859db3ce94636f46446158b379.patch
+# Backport fix for CVE-2026-144605
+Patch1:        https://github.com/postgis/postgis/commit/54ee375b4d06d713d9524e9493a30f36eeac091d.patch
 
 %if %upgrade_prev
 Source3:       https://download.osgeo.org/postgis/source/postgis-%{prevversion}.tar.gz
@@ -482,6 +487,9 @@ fi
 
 
 %changelog
+* Sun Dec 06 2026 Sandro Mani <manisandro@gmail.com> - 3.7.0-2
+- Backport fixes for CVE-2026-144604 and CVE-2026-144605
+
 * Sat Oct 31 2026 Sandro Mani <manisandro@gmail.com> - 3.7.0-1
 - Update to 3.7.0
 

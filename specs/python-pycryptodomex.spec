@@ -28,15 +28,15 @@ Note: all modules are installed under the Cryptodome package to avoid conflicts
 with the PyCrypto library.}
 
 Name:           python-%{srcname}
-Version:        3.23.0
-Release:        8%{?dist}
+Version:        3.24.2
+Release:        1%{?dist}
 Summary:        A self-contained cryptographic library for Python
 
 # PyCrypto-based code is public domain, further PyCryptodome contributions are
 # BSD
 License:        BSD-2-Clause AND LicenseRef-Fedora-Public-Domain
 URL:            http://www.pycryptodome.org/
-Source0:        https://github.com/Legrandin/pycryptodome/archive/v%{version}/%{srcname}-%{version}.tar.gz
+Source0:        https://github.com/Legrandin/pycryptodome/archive/v%{version}x/%{srcname}-%{version}.tar.gz
 # Use external libtomcrypt library
 Patch0:         %{name}-3.15.0-use_external_libtomcrypt.patch
 
@@ -73,7 +73,7 @@ This package provides the PyCryptodome test suite module (Cryptodome.SelfTest).
 
 
 %prep
-%autosetup -n pycryptodome-%{version} -p0
+%autosetup -n pycryptodome-%{version}x -p0
 
 # Drop bundled libraries
 rm -r src/libtom/
@@ -89,7 +89,6 @@ mv lib/Crypto/SelfTest/__main__.py.new lib/Crypto/SelfTest/__main__.py
 
 
 %build
-touch .separate_namespace
 %pyproject_wheel
 
 # Build man pages
@@ -106,7 +105,8 @@ install -Dpm 0644 Doc/_build/man/pycryptodome.1 $RPM_BUILD_ROOT%{_mandir}/man1/p
 
 
 %check
-PYTHONPATH=$RPM_BUILD_ROOT%{python3_sitearch}/ %{__python3} %{py_setup} test
+# Load the test vectors from the sources, so that the extended tests are run
+PYTHONPATH=$RPM_BUILD_ROOT%{python3_sitearch}/:$PWD/test_vectors/ %{__python3} -m Cryptodome.SelfTest
 
 
 %files -n python3-%{srcname} -f %{pyproject_files}
@@ -121,6 +121,10 @@ PYTHONPATH=$RPM_BUILD_ROOT%{python3_sitearch}/ %{__python3} %{py_setup} test
 
 
 %changelog
+* Sun Dec 06 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 3.24.2-1
+- Update to 3.24.2
+- Run the upstream test suite on the installed package, with the test vectors
+
 * Wed Jul 22 2026 Python Maint <python-maint@redhat.com> - 3.23.0-8
 - Rebuilt for Python 3.15.0b4 ABI change
 

@@ -1,20 +1,26 @@
-%global basever 0.8.2
-%global commit b9aeec6eaf3d5610503439b4fae3581d9aff08e8
+# Version 0.8.4+cpprest-lts
+%global ver 0.8.4
+%global ltsver cpprest-lts
+# Underscore used in basever, because dash (-) is not allowed.
+%global basever %{ver}+cpprest_lts
+%global commit c011de4608e8221412f2ea9be5d755a68a4e5e29
 %global shortcommit %{sub %{commit} 1 7}
-%global snapdate 20220525
+# %%global snapdate 20261126
 
 Name:    websocketpp
 Summary: C++ WebSocket Protocol Library
 Version: %{basever}%{?snapdate:^git%{snapdate}.%{shortcommit}}
-Release: 3%{?dist}
+Release: 1%{?dist}
 
 # Automatically converted from old format: BSD - review is highly recommended.
 License: LicenseRef-Callaway-BSD
 Url:     https://www.zaphoyd.com/websocketpp
+# Url of updated, maintained fork: https://github.com/cpprest-lts/websocketpp
+
 %if %{defined snapdate}
-Source0: https://github.com/zaphoyd/websocketpp/archive/%{commit}/%{name}-%{commit}.tar.gz
+Source0: https://github.com/cpprest-lts/websocketpp/archive/%{commit}/%{name}-%{commit}.tar.gz
 %else
-Source0: https://github.com/zaphoyd/websocketpp/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source0: https://github.com/cpprest-lts/websocketpp/archive/%{ver}+%{ltsver}.tar.gz#/%{name}-%{ver}+%{ltsver}.tar.gz
 %endif
 Source1: websocketpp.pc
 BuildArch: noarch
@@ -22,21 +28,8 @@ BuildArch: noarch
 # put cmake files in share/cmake instead of lib/cmake
 Patch1: websocketpp-0.8.3-cmake_noarch.patch
 
-# Switch from ExactVersion to AnyNewerVersion to improve compatibility
-# https://cmake.org/cmake/help/v3.0/module/CMakePackageConfigHelpers.html
-# Fixes build failure of tomahawk, which uses "find_package(websocketpp 0.2.99 REQUIRED)"
-# PR submitted upstream: https://github.com/zaphoyd/websocketpp/pull/740
-# Disable check for same 32/64bit-ness in websocketpp-configVersion.cmake by setting CMAKE_SIZEOF_VOID_P
-# PR submitted upstream: https://github.com/zaphoyd/websocketpp/pull/770
-Patch2: websocketpp-0.8.1-cmake-configversion-compatibility-anynewerversion.patch
-
 # Disable the following tests, which fail occasionally: test_transport, test_transport_asio_timers
-Patch3: websocketpp-0.7.0-disable-test_transport-test_transport_asio_timers.patch
-
-# Compatibility fixes for Boost 1.87
-# https://github.com/zaphoyd/websocketpp/pull/1164
-# Patch from PR at commit ee8cf42, 2025-04-09
-Patch4: websocketpp-0.8.2-compatibility_fixes_for_boost_1.87.patch
+Patch2: websocketpp-0.7.0-disable-test_transport-test_transport_asio_timers.patch
 
 BuildRequires:  boost-devel
 BuildRequires:  cmake
@@ -67,7 +60,9 @@ iostreams and one based on Boost Asio.
 %if %{defined snapdate}
 %autosetup -p1 -n %{name}-%{commit}
 %else
-%autosetup -p1
+# Attention: A minus is used inside the tar file between ver and ltsver:
+# "websocketpp-0.8.4-cpprest-lts" instead of "websocketpp-0.8.4+cpprest-lts".
+%autosetup -p1 -n %{name}-%{ver}-%{ltsver}
 %endif
 
 
@@ -99,6 +94,11 @@ rm -rfv %{buildroot}%{_includedir}/test_connection/
 
 
 %changelog
+* Sun Dec 06 2026 Wolfgang Stöggl <c72578@yahoo.de> - 0.8.4+cpprest_lts-1
+- Drop patches (fixed upstream):
+  websocketpp-0.8.1-cmake-configversion-compatibility-anynewerversion.patch
+  websocketpp-0.8.2-compatibility_fixes_for_boost_1.87.patch
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.8.2^git20220525.b9aeec6-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

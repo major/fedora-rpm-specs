@@ -1,7 +1,7 @@
 %undefine   __brp_mangle_shebangs
 
 Name:		magic
-Version:	8.3.708
+Version:	8.3.710
 Release:	1%{?dist}
 Summary:	A very capable VLSI layout tool
 
@@ -186,6 +186,9 @@ rm -f %{buildroot}%{_mandir}/man1/extcheck.1*
 %doc	scmos/
 
 %changelog
+* Sun Dec 06 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 8.3.710-1
+- 8.3.710
+
 * Thu Nov 26 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 8.3.708-1
 - 8.3.708
 

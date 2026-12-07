@@ -8,10 +8,10 @@
 %endif
 
 %global crate cargo-c
-%global crate_version 0.10.26+cargo-0.100.0
+%global crate_version 0.10.28+cargo-0.101.0
 
 Name:           rust-cargo-c
-Version:        0.10.26
+Version:        0.10.28
 Release:        %autorelease
 Summary:        Helper program to build and install c-like libraries
 
@@ -22,6 +22,8 @@ Source1:        macros.cargo-c
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          cargo-c-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
+# * relax object dependency to allow both v0.40 and v0.41:
+#   https://github.com/lu-zero/cargo-c/commit/2640f23
 # * remove feature for building / statically linking vendored OpenSSL sources
 Patch:          cargo-c-fix-metadata.diff
 
@@ -42,11 +44,9 @@ Summary:        %{summary}
 # Apache-2.0 OR MIT
 # Apache-2.0 WITH LLVM-exception
 # Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
-# BSD-3-Clause
 # ISC
 # MIT
 # MIT OR Apache-2.0
-# MIT OR Apache-2.0 OR BSD-1-Clause
 # MIT OR Apache-2.0 OR Zlib
 # MIT-0 OR Apache-2.0
 # MPL-2.0
@@ -69,7 +69,6 @@ License:        %{shrink:
     AND (Apache-2.0 OR MIT)
     AND (Apache-2.0 OR Apache-2.0 WITH LLVM-exception)
     AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT)
-    AND (MIT OR Apache-2.0 OR BSD-1-Clause)
     AND (MIT OR Apache-2.0 OR Zlib)
     AND (MIT-0 OR Apache-2.0)
     AND (Unlicense OR MIT)

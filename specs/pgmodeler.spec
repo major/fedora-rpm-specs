@@ -3,7 +3,7 @@
 %global __requires_exclude (%{_privatelibs})
 
 Name:             pgmodeler
-Version:          2.0.0
+Version:          2.0.1
 Release:          1%{?dist}
 Summary:          PostgreSQL Database Modeler
 
@@ -92,6 +92,9 @@ rm -f %{buildroot}%{_defaultdocdir}/%{name}/LICENSE
 
 
 %changelog
+* Sun Dec 06 2026 Sandro Mani <manisandro@gmail.com> - 2.0.1-1
+- Update to 2.0.1
+
 * Fri Oct 30 2026 Sandro Mani <manisandro@gmail.com> - 2.0.0-1
 - Update to 2.0.0
 

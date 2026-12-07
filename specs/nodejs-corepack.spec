@@ -1,7 +1,7 @@
 %global npm_name corepack
 
 Name:           nodejs-%{npm_name}
-Version:        0.36.0
+Version:        0.37.0
 Release:        %autorelease
 Summary:        Package manager version manager for Node.js projects
 

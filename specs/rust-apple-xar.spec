@@ -5,7 +5,7 @@
 %global crate apple-xar
 
 Name:           rust-apple-xar
-Version:        0.18.0
+Version:        0.20.0
 Release:        %autorelease
 Summary:        XAR archive reading and writing
 
@@ -14,7 +14,6 @@ URL:            https://crates.io/crates/apple-xar
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * Drop static feature from xz2
-# * Temporarily downgrade serde-xml-rs to 0.4
 # * Relax bzip2 dependency to allow 0.4 through 0.6:
 #   https://github.com/indygreg/apple-platform-rs/pull/181,
 #   https://github.com/indygreg/apple-platform-rs/pull/224

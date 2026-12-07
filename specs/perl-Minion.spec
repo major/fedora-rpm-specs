@@ -1,6 +1,6 @@
 Name:           perl-Minion
-Version:        12.0
-Release:        2%{?dist}
+Version:        13.0
+Release:        1%{?dist}
 Summary:        High performance job queue for the Perl programming language
 # Minion itself is Artistic-2.0
 # Minion Artwork is CC-SA License, Version 4.0
@@ -61,7 +61,6 @@ leak protection and multiple backends (such as PostgreSQL).
 
 %prep
 %setup -q -n Minion-%{version}
-chmod -x lib/Mojolicious/Plugin/Minion/resources/public/minion/epoch/*
 
 %build
 /usr/bin/perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
@@ -83,6 +82,9 @@ chmod -x lib/Mojolicious/Plugin/Minion/resources/public/minion/epoch/*
 %{_mandir}/man3/Mojolicious::Plugin::Minion*
 
 %changelog
+* Sun Dec 06 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 13.0-1
+- Update to 13.0
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 12.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

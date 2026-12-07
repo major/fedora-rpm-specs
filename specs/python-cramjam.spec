@@ -1,23 +1,11 @@
 %bcond tests 1
 
-# Workaround for ppc64 vectorization bug in LLVM 23:
-# https://bugzilla.redhat.com/show_bug.cgi?id=2553620
-#
-# This can be removed in F45 after the fix is backported, and in F46+ after the
-# fix is backported and/or LLVM is updated to version 24. Set the conditional
-# for F45/F46 only, expecting that this will be fixed before F46 branching.
-%if %{defined fc45} || %{defined fc46}
-%ifarch ppc64le
-%global build_rustflags %{build_rustflags} -Cno-vectorize-loops
-%endif
-%endif
-
 # Note: cramjam and cramjam_pure_rust are developed together in the same git
 # repository and are released synchronously with the same version numbers.
 # Therefore, this source RPM produces both python3-cramjam and
 # python3-httpcore2.
 Name:           python-cramjam
-Version:        2.14.0
+Version:        2.15.0
 Release:        %autorelease
 Summary:        Thin Python bindings to de/compression algorithms in Rust
 

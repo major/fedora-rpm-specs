@@ -13,9 +13,9 @@
 %bcond tests 0
 
 Name:           ghc-%{pkg_name}
-Version:        1.1
+Version:        1.1.0.1
 # can only be reset when subpkg bumped
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        SPDX license expression language, Extras
 
 License:        BSD-3-Clause
@@ -151,6 +151,9 @@ This package provides the Haskell %{pkg_name} profiling library.
 
 
 %changelog
+* Sun Dec 06 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 1.1.0.1-7
+- https://hackage.haskell.org/package/spdx-1.1.0.1/changelog
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.1-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

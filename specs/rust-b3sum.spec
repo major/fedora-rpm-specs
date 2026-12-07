@@ -4,7 +4,7 @@
 %global crate b3sum
 
 Name:           rust-b3sum
-Version:        1.8.8
+Version:        1.8.9
 Release:        %autorelease
 Summary:        Command line implementation of the BLAKE3 hash function
 
@@ -35,13 +35,12 @@ Summary:        %{summary}
 # MIT
 # MIT OR Apache-2.0
 # MIT-0 OR Apache-2.0
-License:        %{shrink:
-                (Apache-2.0 OR MIT) AND
-                (Apache-2.0 WITH LLVM-exception OR Apache-2.0) AND
-                (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND
-                MIT AND
-                (MIT-0 OR Apache-2.0)
-                }
+License:        (Apache-2.0 OR Apache-2.0 WITH LLVM-exception) %{shrink:
+    AND MIT
+    AND (Apache-2.0 OR MIT)
+    AND (Apache-2.0 OR MIT-0)
+    AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT)
+    }
 # LICENSE.dependencies contains a full license breakdown
 
 %description -n %{crate} %{_description}

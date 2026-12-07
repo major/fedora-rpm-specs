@@ -62,31 +62,33 @@ Apprise is a Python package that simplifies access to many popular \
 notification services. It supports sending alerts to platforms such as: \
 \
 `46elks`, `800.com`, `AfricasTalking`, `AMQP`, \
-`Apprise API`, `APRS`, \
+`anypush`, `Apprise API`, `APRS`, \
 `AWS End User Messaging Social`, `AWS SES`, `AWS SNS`, `Bale`, \
 `Azure Communication Services`, `Bark`, \
 `Better Stack`, `Blink(1)`, `BlueSky`, \
-`Brevo`, `Burst SMS`, `BulkSMS`, `BulkVS`, \
-`Chanify`, `Clickatell`, `ClickSend`, `CM.com`, `DAPNET`, `Delta Chat`, \
-`DingTalk`, `Discord`, \
+`Brevo`, `Burst SMS`, `BulkSMS`, `BulkVS`, `CallMeBot`, \
+`CallMeMCP`, \
+`Chanify`, `Clickatell`, `ClickSend`, `CM.com`, `CUPS`, `DAPNET`, \
+`Delta Chat`, `DingTalk`, `Discord`, \
 `Dot. (Quote/0)`, `E-Mail`, `Emby`, `Evolution API`, `Exotel`, \
 `FCM`, `Feishu`, `FireHydrant`, `Flock`, `Flowtriq`, `Fluxer`, \
 `Free Mobile`, `GitHub`, `GoAlert`, `Google Chat`, `Gorush`, `Gotify`, \
 `Groundmail`, `GroupMe`, \
 `Growl`, `Guilded`, `Gupshup`, `Home Assistant`, `httpSMS`, \
-`HumHub`, `IFTTT`, `ilert`, `incident.io`, `Infobip`, `Instagram`, \
+`HumHub`, `IFTTT`, `ilert`, `incident.io`, `Infobip`, `Instagram`, `IPP`, \
 `IRC`, `Jellyfin`, `Jira`, `Join`, `KakaoTalk`, `Kaleyra`, `Kavenegar`, \
 `KODI`, `Kook`, `Kudosity`, `Kumulos`, `LaMetric`, `Lark`, `Lauther`, \
 `LFG Alarm`, `Line`, `MacOSX`, `Mailgun`, \
 `MailerSend`, \
 `Mastodon`, \
-`Mattermost`, `Matrix`, `MessageBird`, `Microsoft Windows`, \
+`Mattermost`, `Matrix`, `MAX`, `MessageBird`, \
+`Microsoft Windows`, \
 `Microsoft Teams`, `Misskey`, `Mobile Message`, \
 `MQTT`, `MSG91`, `MyAndroid`, `Nexmo`, `Nextcloud`, \
-`NextcloudTalk`, `Nostr`, `Notica`, `Notifiarr`, `Notifico`, \
-`Notify!`, `Notifyre`, \
+`NextcloudTalk`, `NextMsg`, `Nostr`, `Notica`, `Notifiarr`, `Notifico`, \
+`Notifly`, `Notify!`, `Notifyre`, \
 `ntfy`, `Octopush`, `Office365`, `OneBot`, `OneSignal`, \
-`Opsgenie`, `OpsiMate`, `PagerDuty`, \
+`Opsgenie`, `OpsiMate`, `Opush`, `PagerDuty`, \
 `PagerTree`, `ParsePlatform`, `Pinglet`, `Pingram`, `Plivo`, `Prowl`, \
 `Postmark`, `Pushalot`, `PushBullet`, \
 `Pushjet`, `PushMe`, `Pushover`, `Pushplus`, `PushSafer`, `PushWard`, \
@@ -98,19 +100,20 @@ notification services. It supports sending alerts to platforms such as: \
 `Signal`, `Signalgrid`, `SIGNL4`, `Simplepush`, \
 `Sinch`, `Slack`, `SMPP`, `SMSC`, `SMSEagle`, `SMS Manager`, `SMSTunnel`, \
 `SMTP2Go`, \
-`SparkPost`, `Splunk`, `Spike`, `Spug Push`, `Squadcast`, \
-`Stackfield`, `Super Toasty`, \
+`Sparetext`, `SparkPost`, `Splunk`, `Spike`, `Spug Push`, `Squadcast`, \
+`Stackfield`, `Stoat`, `Super Toasty`, \
 `Streamlabs`, `Stride`, \
-`Synology Chat`, `Syslog`, `Techulus Push`, `Telegram`, `Telesign`, \
-`Telnyx`, \
+`Synology Chat`, `Syslog`, `Taskade`, `Techulus Push`, `Telegram`, \
+`Telesign`, `Telnyx`, `Teltonika`, `textbee`, \
 `Threema Gateway`, `Trigv`, `Twilio`, `Twitter`, `Twist`, `Vapid`, \
-`Viber`, `VictorOps`, \
-`Voipms`, `Vonage`, `WebPush`, `WeChat (WeCom)`, `WeCom Bot`, `Whapi.Cloud`, \
-`WhatsApp`, `Webex Teams`, `Workflows`, `WPUSH`, `WxPusher`, `XBMC`, \
-`xMatters`, `XMPP`, `YouLMK`, `Zalo`, `Zoho Cliq`, `Zoom`, and `Zulip`.}
+`Viber`, `VictorOps`, `Vikunja`, `VK`, `Voipms`, `Vonage`, `WAHA`, \
+`WebPush`, `WeChat (WeCom)`, `WeCom Bot`, `Whapi.Cloud`, \
+`WhatsApp`, `Webex Teams`, `WirePusher`, `Workflows`, `WPUSH`, \
+`WxPusher`, `XBMC`, `xMatters`, `XMPP`, `YouLMK`, `Zalo`, `Zoho Cliq`, \
+`Zoom`, and `Zulip`.}
 
 Name:           python-%{pypi_name}
-Version:        2.3.0
+Version:        2.4.0
 Release:        1%{?dist}
 Summary:        A simple wrapper to many popular notification services used today
 License:        BSD-2-Clause
@@ -309,6 +312,9 @@ LANG=C.UTF-8 PYTHONPATH=%{buildroot}%{python3_sitelib}:%{_builddir}/%{name}-%{ve
 %{python3_sitelib}/%{pypi_name}/__pycache__/cli*.py?
 
 %changelog
+* Sat Dec  5 2026 Chris Caron <lead2gold@gmail.com> - 2.4.0-1
+- Updated to v2.4.0
+
 * Fri Nov 20 2026 Chris Caron <lead2gold@gmail.com> - 2.3.0-1
 - Updated to v2.3.0
 
