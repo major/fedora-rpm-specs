@@ -1,5 +1,5 @@
 Name:           python-opentelemetry-api
-Version:        1.45.2
+Version:        1.46.1
 Release:        %autorelease
 Summary:        OpenTelemetry Python API
 
@@ -56,7 +56,8 @@ sed -i '/importlib-metadata/s/, < [^"]*//' pyproject.toml
     --ignore=tests/metrics/test_meter_provider.py \
     --ignore=tests/trace/test_globals.py \
     --ignore=tests/trace/test_proxy.py \
-    --ignore=tests/util/test_once.py
+    --ignore=tests/util/test_once.py \
+    --ignore=tests/test_sdk_backcompat.py
 
 %files -n python3-opentelemetry-api -f %{pyproject_files}
 %doc README.rst

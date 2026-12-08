@@ -1,11 +1,12 @@
 Summary:       Curses-like terminal wrapper, with colored strings
 Name:          python-curtsies
 Version:       0.4.3
-Release:       9%{?dist}
+Release:       10%{?dist}
 License:       MIT
 URL:           https://github.com/bpython/curtsies
 Source0:       https://files.pythonhosted.org/packages/source/c/curtsies/curtsies-%{version}.tar.gz
-Patch:         python-curtsies-0.4.3-avoid-crash.patch
+Patch:         0001-Don-t-crash-on-multibyte-characters-split-across-rea.patch
+Patch:         0002-Don-t-crash-on-combining-characters-wider-than-their.patch
 BuildArch:     noarch
 BuildRequires: python3-blessed
 BuildRequires: python3-blessings
@@ -51,13 +52,16 @@ Requires:       python3-cwcwidth
 %doc README.md
 
 %changelog
+* Mon Dec 07 2026 Terje Røsten <terjeros@gmail.com> - 0.4.3-10
+- Improved patch for crash issue (rhbz#2441762)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.3-9
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 
 * Wed Jun 03 2026 Python Maint <python-maint@redhat.com> - 0.4.3-8
 - Rebuilt for Python 3.15
 
-* Sun Apr 26 2026 Terje Rosten <terjeros@gmail.com> - 0.4.3-7
+* Sun Apr 26 2026 Terje Røsten <terjeros@gmail.com> - 0.4.3-7
 - Add patch to fix crash issue (rhbz#2441762)
 
 * Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.3-6
@@ -75,16 +79,16 @@ Requires:       python3-cwcwidth
 * Mon Jun 09 2025 Python Maint <python-maint@redhat.com> - 0.4.3-2
 - Rebuilt for Python 3.14
 
-* Mon Jun 09 2025 Terje Rosten <terjeros@gmail.com> - 0.4.3-1
+* Mon Jun 09 2025 Terje Røsten <terjeros@gmail.com> - 0.4.3-1
 - 0.4.3
 
 * Tue Jun 03 2025 Python Maint <python-maint@redhat.com> - 0.4.2-10
 - Rebuilt for Python 3.14
 
-* Mon Mar 31 2025 Terje Rosten <terjeros@gmail.com> - 0.4.2-9
+* Mon Mar 31 2025 Terje Røsten <terjeros@gmail.com> - 0.4.2-9
 - Add patch to fix Python 3.14 issue
 
-* Sun Mar 09 2025 Terje Rosten <terjeros@gmail.com> - 0.4.2-8
+* Sun Mar 09 2025 Terje Røsten <terjeros@gmail.com> - 0.4.2-8
 - Use pytest over nose
 
 * Sat Jan 18 2025 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.2-7
@@ -102,10 +106,10 @@ Requires:       python3-cwcwidth
 * Mon Jan 22 2024 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.2-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
 
-* Thu Aug 17 2023 Terje Rosten <terje.rosten@ntnu.no> - 0.4.2-2
+* Thu Aug 17 2023 Terje Røsten <terje.rosten@ntnu.no> - 0.4.2-2
 - Rebuild
 
-* Tue Aug 08 2023 Terje Rosten <terje.rosten@ntnu.no> - 0.4.2-1
+* Tue Aug 08 2023 Terje Røsten <terje.rosten@ntnu.no> - 0.4.2-1
 - 0.4.2
 
 * Fri Jul 21 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.1-4
@@ -117,10 +121,10 @@ Requires:       python3-cwcwidth
 * Fri Jan 20 2023 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
 
-* Sun Oct 23 2022 Terje Rosten <terje.rosten@ntnu.no> - 0.4.1-1
+* Sun Oct 23 2022 Terje Røsten <terje.rosten@ntnu.no> - 0.4.1-1
 - 0.4.1
 
-* Fri Sep 02 2022 Terje Rosten <terje.rosten@ntnu.no> - 0.4.0-1
+* Fri Sep 02 2022 Terje Røsten <terje.rosten@ntnu.no> - 0.4.0-1
 - 0.4.0
 
 * Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.3.10-4
@@ -132,7 +136,7 @@ Requires:       python3-cwcwidth
 * Fri Jan 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 0.3.10-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
 
-* Wed Oct 20 2021 Terje Rosten <terje.rosten@ntnu.no> - 0.3.10-1
+* Wed Oct 20 2021 Terje Røsten <terje.rosten@ntnu.no> - 0.3.10-1
 - 0.3.10
 
 * Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.3.5-3
@@ -141,7 +145,7 @@ Requires:       python3-cwcwidth
 * Fri Jun 04 2021 Python Maint <python-maint@redhat.com> - 0.3.5-2
 - Rebuilt for Python 3.10
 
-* Sun Mar 14 2021 Terje Rosten <terje.rosten@ntnu.no> - 0.3.5-1
+* Sun Mar 14 2021 Terje Røsten <terje.rosten@ntnu.no> - 0.3.5-1
 - 0.3.5
 
 * Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.3.4-3
@@ -150,10 +154,10 @@ Requires:       python3-cwcwidth
 * Wed Jul 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 0.3.4-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
 
-* Sat Jul 25 2020 Terje Rosten <terje.rosten@ntnu.no> - 0.3.4-1
+* Sat Jul 25 2020 Terje Røsten <terje.rosten@ntnu.no> - 0.3.4-1
 - 0.3.4
 
-* Sun Jul 12 2020 Terje Rosten <terje.rosten@ntnu.no> - 0.3.3-1
+* Sun Jul 12 2020 Terje Røsten <terje.rosten@ntnu.no> - 0.3.3-1
 - 0.3.3
 
 * Tue May 26 2020 Miro Hrončok <mhroncok@redhat.com> - 0.3.1-3
@@ -162,7 +166,7 @@ Requires:       python3-cwcwidth
 * Thu Jan 30 2020 Fedora Release Engineering <releng@fedoraproject.org> - 0.3.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
 
-* Sun Jan 19 2020 Terje Rosten <terje.rosten@ntnu.no> - 0.3.1-1
+* Sun Jan 19 2020 Terje Røsten <terje.rosten@ntnu.no> - 0.3.1-1
 - 0.3.1
 
 * Thu Oct 03 2019 Miro Hrončok <mhroncok@redhat.com> - 0.3.0-8
@@ -174,7 +178,7 @@ Requires:       python3-cwcwidth
 * Fri Jul 26 2019 Fedora Release Engineering <releng@fedoraproject.org> - 0.3.0-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
 
-* Mon Mar 11 2019 Terje Rosten <terje.rosten@ntnu.no> - 0.3.0-5
+* Mon Mar 11 2019 Terje Røsten <terje.rosten@ntnu.no> - 0.3.0-5
 - Remove legacy
 
 * Sat Feb 02 2019 Fedora Release Engineering <releng@fedoraproject.org> - 0.3.0-4
@@ -186,10 +190,10 @@ Requires:       python3-cwcwidth
 * Tue Jun 19 2018 Miro Hrončok <mhroncok@redhat.com> - 0.3.0-2
 - Rebuilt for Python 3.7
 
-* Sun May 27 2018 Terje Rosten <terje.rosten@ntnu.no> - 0.3.0-1
+* Sun May 27 2018 Terje Røsten <terje.rosten@ntnu.no> - 0.3.0-1
 - 0.3.0
 
-* Tue Feb 13 2018 Terje Rosten <terje.rosten@ntnu.no> - 0.2.12-1
+* Tue Feb 13 2018 Terje Røsten <terje.rosten@ntnu.no> - 0.2.12-1
 - 0.2.12
 
 * Fri Feb 09 2018 Fedora Release Engineering <releng@fedoraproject.org> - 0.2.11-7
@@ -212,13 +216,13 @@ Requires:       python3-cwcwidth
 * Mon Dec 19 2016 Miro Hrončok <mhroncok@redhat.com> - 0.2.11-2
 - Rebuild for Python 3.6
 
-* Tue Oct 25 2016 Terje Rosten <terje.rosten@ntnu.no> - 0.2.11-1
+* Tue Oct 25 2016 Terje Røsten <terje.rosten@ntnu.no> - 0.2.11-1
 - 0.2.11
 
-* Tue Oct 11 2016 Terje Rosten <terje.rosten@ntnu.no> - 0.2.10-1
+* Tue Oct 11 2016 Terje Røsten <terje.rosten@ntnu.no> - 0.2.10-1
 - 0.2.10
 
-* Sun Sep 18 2016 Terje Rosten <terje.rosten@ntnu.no> - 0.2.9-1
+* Sun Sep 18 2016 Terje Røsten <terje.rosten@ntnu.no> - 0.2.9-1
 - 0.2.9
 
 * Tue Jul 19 2016 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.2.6-3
@@ -227,7 +231,7 @@ Requires:       python3-cwcwidth
 * Thu Feb 04 2016 Fedora Release Engineering <releng@fedoraproject.org> - 0.2.6-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
 
-* Sun Jan 17 2016 Terje Rosten <terje.rosten@ntnu.no> - 0.2.6-1
+* Sun Jan 17 2016 Terje Røsten <terje.rosten@ntnu.no> - 0.2.6-1
 - 0.2.6
 
 * Tue Nov 10 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.1.19-3
@@ -236,12 +240,12 @@ Requires:       python3-cwcwidth
 * Thu Jun 18 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.1.19-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
 
-* Thu Mar 26 2015 Terje Rosten <terje.rosten@ntnu.no> - 0.1.19-1
+* Thu Mar 26 2015 Terje Røsten <terje.rosten@ntnu.no> - 0.1.19-1
 - 0.1.19
 - bpython needs < 0.2
 
-* Tue Jan 13 2015 Terje Rosten <terje.rosten@ntnu.no> - 0.2.0-1
+* Tue Jan 13 2015 Terje Røsten <terje.rosten@ntnu.no> - 0.2.0-1
 - 0.2.0
 
-* Wed May 28 2014 Terje Rosten <terje.rosten@ntnu.no> - 0.0.32-1
+* Wed May 28 2014 Terje Røsten <terje.rosten@ntnu.no> - 0.0.32-1
 - initial package

@@ -1,6 +1,6 @@
-%global candidate rc3
+%global candidate rc4
 %if 0%{?rhel}
-%bcond_with toolsonly
+%bcond_without toolsonly
 %else
 %bcond_without toolsonly
 %endif
@@ -10,7 +10,7 @@
 
 Name:     uboot-tools
 Version:  2027.01
-Release:  0.4%{?candidate:.%{candidate}}%{?dist}
+Release:  0.5%{?candidate:.%{candidate}}%{?dist}
 Epoch:    1
 Summary:  U-Boot utilities
 # Automatically converted from old format: GPLv2+ BSD LGPL-2.1+ LGPL-2.0+ - review is highly recommended.
@@ -36,6 +36,8 @@ Patch6:   uefi-enable-SetVariableRT-with-volotile-storage.patch
 Patch7:   uefi-enable-https-boot-by-default.patch
 # Fix some LTO builds
 Patch8:   Makefile-Move-PLATFORM_LIBS-outside-the-the-whole-ar.patch
+# Allow building with openssl 4
+Patch9:   fix-build-on-engine-less-OpenSSL-versions-configurations.patch
 
 # Device improvments
 # USB-PD improvements
@@ -49,9 +51,7 @@ Patch15:  JetsonTX2-Fix-upstream-device-tree-naming.patch
 # Fix AllWinner
 Patch16:  Allwinner-fix-booting-on-a-number-of-devices.patch
 # RPi
-Patch20:  fix-NVMe-on-Raspberry-Pi.patch
 Patch21:  raspberrypi-Add-quirk-for-RPi5-2Gb-rev-1.0.patch
-Patch22:  rpi-copy-chosen-bootloader-partition-and-set-boot_partition.patch
 
 BuildRequires:  bc
 BuildRequires:  bison
@@ -62,13 +62,7 @@ BuildRequires:  gnutls-devel
 BuildRequires:  libuuid-devel
 BuildRequires:  make
 BuildRequires:  ncurses-devel
-%if 0%{?fedora} > 44
-BuildRequires:  openssl3-devel
-BuildRequires:  openssl3-devel-engine
-%else
 BuildRequires:  openssl-devel
-BuildRequires:  openssl-devel-engine
-%endif
 BuildRequires:  perl-interpreter
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -317,6 +311,10 @@ install -p -m 0755 builds/tools/env/fw_printenv %{buildroot}%{_bindir}
 %endif
 
 %changelog
+* Tue Dec 08 2026 Peter Robinson <pbrobinson@fedoraproject.org> - 1:2027.01-0.5.rc4
+- Update to 2027.01 RC4
+- Build with OpenSSL 4
+
 * Tue Nov 24 2026 Peter Robinson <pbrobinson@fedoraproject.org> - 1:2027.01-0.4.rc3
 - Update to U-Boot 2027.01 RC3
 

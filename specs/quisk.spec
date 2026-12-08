@@ -4,7 +4,7 @@ Release:        1%{?dist}
 Summary:        Software Defined Radio (SDR) software
 
 # Automatically converted from old format: GPLv2 and BSD - review is highly recommended.
-License:        GPL-2.0-only AND LicenseRef-Callaway-BSD
+License:        GPL-2.0-or-later AND LicenseRef-Callaway-BSD
 URL:            http://james.ahlstrom.name/quisk/
 #Source0:        https://files.pythonhosted.org/packages/source/q/%%{name}/%%{name}-%%{version}.tar.gz
 Source0:        https://github.com/jimahlstrom/quisk/archive/v%{version}/%{name}-%{version}.tar.gz

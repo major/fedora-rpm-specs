@@ -2,7 +2,7 @@
 %bcond check 0
 %global watcher_name aw-awatcher
 
-%global aw_server_rust_commit 2875df589f02606df1a90be022c8126c36e608a3
+%global aw_server_rust_commit 6f6c64a5be789d9a608049f1e9e99e58d1807bb8
 %global aw_server_rust_short_commit %(c=%{aw_server_rust_commit}; echo ${c:0:7})
 
 Name:           awatcher

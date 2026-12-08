@@ -1,5 +1,5 @@
 Name:           python-deepl
-Version:        2.0.0
+Version:        2.0.1
 Release:        %autorelease
 Summary:        Python library for the DeepL API
 

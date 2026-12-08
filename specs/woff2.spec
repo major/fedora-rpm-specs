@@ -2,7 +2,7 @@
 
 Name:           woff2
 Version:        1.0.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Web Open Font Format 2.0 library
 
 License:        MIT
@@ -11,7 +11,6 @@ Source0:        https://github.com/google/woff2/archive/v%{version}/%{name}-%{ve
 
 # https://github.com/google/woff2/pull/121
 Patch0:         covscan.patch
-Patch1:         include-cstdint.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -80,6 +79,10 @@ cd -
 %{_libdir}/pkgconfig/libwoff2enc.pc
 
 %changelog
+* Mon Dec 07 2026 Parag Nemade <pnemade AT redhat DOT com> - 1.0.3-2
+- Drop include-cstdint.patch, fixed upstream in 1.0.3
+- Rebase covscan.patch for 1.0.3
+
 * Sun Dec 06 2026 Parag Nemade <pnemade AT redhat DOT com> - 1.0.3-1
 - Update to 1.0.3 version (#2587697)
 

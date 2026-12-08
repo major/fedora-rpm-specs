@@ -3,8 +3,8 @@
 %global public_key RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3
 
 Name:           minisign
-Version:        0.12
-Release:        4%{?dist}
+Version:        2.0.0
+Release:        1%{?dist}
 Summary:        A dead simple tool to sign files and verify digital signatures
 License:        ISC
 URL:            https://github.com/jedisct1/minisign
@@ -19,14 +19,24 @@ BuildRequires:  minisign
 %endif
 
 %description
-Minisign is a dead simple tool to sign files and verify signatures.
+Minisign is a tool to sign files and verify signatures. It's designed to be:
+
+* Simple to use
+* Secure (based on modern cryptography)
+* Minimal (focused on doing one thing well)
+* Cross-platform
+
+Minisign uses SLH-DSA signatures, that are expected to remain secure even
+if large quantum computers are built.
+
+Ed25519 keys, with smaller and faster signatures, are also supported.
 
 %prep
 %if %{without bootstrap}
 /usr/bin/minisign -V -m %{SOURCE0} -x %{SOURCE1} -P %{public_key}
 %endif
 
-%autosetup -c
+%autosetup
 
 %build
 %cmake -DCMAKE_STRIP=0 .
@@ -42,6 +52,11 @@ Minisign is a dead simple tool to sign files and verify signatures.
 %doc README.md
 
 %changelog
+* Mon Dec 07 2026 François Kooman <fkooman@tuxed.net> - 2.0.0-1
+- update to 2.0.0
+- remove "-c" flag from autosetup
+- update description
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.12-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

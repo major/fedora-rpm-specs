@@ -1,6 +1,6 @@
 # If the soname gets bumped we need to ship a compat library to be able
 # to bootstrap and rebuild rpm else we end up with chicken and egg problem.
-%global bootstrap 1
+%global bootstrap 0
 
 %if 0%{bootstrap}
 %global compat_soversion 5
@@ -8,7 +8,7 @@
 
 Name:    ima-evm-utils
 Version: 1.7
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: IMA/EVM support utilities
 License: GPL-2.0-or-later
 Url:     https://github.com/linux-integrity/
@@ -144,6 +144,9 @@ install -D %{SOURCE4} $RPM_BUILD_ROOT%{_bindir}/ima-setup
 %{_libdir}/libimaevm.so
 
 %changelog
+* Mon Nov 30 2026 Coiby Xu <coiby.xu@gmail.com> - 1.7-2
+- Disable building compat library
+
 * Mon Oct 26 2026 Packit <hello@packit.dev> - 1.7-1
 - Update to version 1.7
 - Resolves: rhbz#2560955

@@ -1,6 +1,6 @@
 Name:           wimlib
 Version:        1.14.5
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Open source Windows Imaging (WIM) library
 
 # wimlib is dual-licensed (GPL-3.0-or-later/LGPL-3.0-or-later) but is linked to
@@ -12,10 +12,8 @@ Source0:        %{url}/downloads/%{name}-%{version}.tar.gz
 # Disable tests requiring mount privileges
 Patch0:         %{name}-1.14.3-tests.patch
 
-%if 0%{?fedora} <= 42
 BuildRequires:  autoconf
 BuildRequires:  libtool
-%endif
 BuildRequires:  automake
 BuildRequires:  make
 BuildRequires:  gcc
@@ -53,9 +51,7 @@ files in the Windows Imaging Format (WIM files).
 
 %build
 # Ensure build files match the installed Automake version
-%if 0%{?fedora} <= 42
 autoreconf -fiv
-%endif
 %configure \
     --disable-silent-rules \
     --disable-static
@@ -92,6 +88,10 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Mon Dec 07 2026 Richard W.M. Jones <rjones@redhat.com> - 1.14.5-5
+- Run autoreconf unconditionally
+- Rebuild for ntfs-3g 2026.11.30 (SONAME 92)
+
 * Fri Sep 25 2026 Tom Callaway <spot@fedoraproject.org> - 1.14.5-4
 - rebuild for new ntfs-3g (sover 91)
 

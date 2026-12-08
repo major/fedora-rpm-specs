@@ -16,6 +16,8 @@ Source:         %{crates_source}
 Patch:          quinn-proto-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * drop WASM-specific wasm-bindgen-test dev-dependency
+# * do not ask for aws-lc-rs’s prebuilt-nasm feature: it is not packaged because
+#   packaging guidelines specify that we must build everything from source
 Patch:          quinn-proto-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
@@ -61,6 +63,18 @@ This package contains library source intended for building other packages which
 use the "arbitrary" feature of the "%{crate}" crate.
 
 %files       -n %{name}+arbitrary-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+aws-lc-rs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+aws-lc-rs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "aws-lc-rs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+aws-lc-rs-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+bloom-devel
@@ -133,6 +147,18 @@ This package contains library source intended for building other packages which
 use the "rustls" feature of the "%{crate}" crate.
 
 %files       -n %{name}+rustls-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+rustls-aws-lc-rs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+rustls-aws-lc-rs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "rustls-aws-lc-rs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+rustls-aws-lc-rs-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+rustls-log-devel

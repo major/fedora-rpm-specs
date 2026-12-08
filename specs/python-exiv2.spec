@@ -1,7 +1,7 @@
 %global forgeurl https://github.com/jim-easterbrook/python-exiv2
 
 Name:           python-exiv2
-Version:        0.19.0
+Version:        0.19.2
 Release:        %autorelease
 Summary:        Low level Python interface to the Exiv2 C++ library
 

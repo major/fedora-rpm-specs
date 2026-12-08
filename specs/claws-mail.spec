@@ -1,12 +1,4 @@
-%global pluginapi 4.4.0.0
-
-# dillo plugin crashes
-# Gtk-WARNING **: xx:xx:xx.xxx: GtkSocket: only works under X11
-# Gdk-WARNING **: xx:xx:xx.xxx: gdkwindow-x11.c:5653 drawable is not a native X11 window
-# Segmentation fault (core dumped)
-%global with_dillo 0
-# added 20210720
-#Obsoletes: claws-mail-plugins-dillo < 4.0.0-1
+%global pluginapi 4.4.1.0
 
 %global with_python2 0
 %global with_python3 1
@@ -19,14 +11,9 @@
 %global build_manual 1
 %endif
 
-# added 2023-11-20
-%if 0%{?fedora} > 36
-Obsoletes: claws-mail-plugin-gdata < 4.2.0-1
-%endif
-
 Name:           claws-mail
-Version:        4.4.0
-Release:        11%{?dist}
+Version:        4.4.1
+Release:        1%{?dist}
 Summary:        Email client and news reader based on GTK+
 # Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:        GPL-3.0-or-later
@@ -34,13 +21,7 @@ URL:            http://claws-mail.org
 Source0:        https://claws-mail.org/releases/%{name}-%{version}.tar.xz
 
 # rhbz#1179279
-Patch11:        claws-mail-system-crypto-policies.patch
-# vCalendar plugin: build with libical 4 (claws-mail bug 4942), and keep
-# building with libical 3; upstream commits, in order (two reverted
-# attempts in between cancel out)
-Patch12:        https://git.claws-mail.org/?p=claws.git;a=patch;h=1ad8482186cdcd056047aa5f9e2d495e6296a1bb#/claws-mail-vcalendar-libical4.patch
-Patch13:        https://git.claws-mail.org/?p=claws.git;a=patch;h=f754d8d9ae50f2beb1385798c541af623d5c2820#/claws-mail-vcalendar-libical3-compat.patch
-Patch14:        https://git.claws-mail.org/?p=claws.git;a=patch;h=9b6b82879c75ceb52d93eaa137eafe04b258136e#/claws-mail-vcalendar-libical4-version-check.patch
+Patch1:         claws-mail-system-crypto-policies.patch
 
 BuildRequires:  gcc, flex, bison, make
 BuildRequires:  pkgconfig(glib-2.0) >= 2.20
@@ -140,9 +121,6 @@ Requires: %{name}-plugins-bogofilter
 Requires: %{name}-plugins-bsfilter
 %endif
 Requires: %{name}-plugins-clamd
-%if 0%{?with_dillo}
-Requires: %{name}-plugins-dillo
-%endif
 Requires: %{name}-plugins-fancy
 Requires: %{name}-plugins-fetchinfo
 Requires: %{name}-plugins-libravatar
@@ -241,17 +219,6 @@ received from an IMAP, LOCAL or POP account.
 When a message attachment is found to contain a virus it can be
 deleted or saved in a specially designated folder.
 Options can be found in /Configuration/Preferences/Plugins/Clam AntiVirus.
-
-
-%if 0%{?with_dillo}
-%package plugins-dillo
-Summary:        Display HTML emails in Claws Mail
-Requires:       claws-mail(plugin-api)%{?_isa} = %pluginapi
-Requires:       dillo
-
-%description plugins-dillo
-This plugin renders HTML email via the Dillo web browser.
-%endif
 
 
 %package plugins-fancy
@@ -427,25 +394,11 @@ exporting of your meetings or all your calendars.
 
 
 %prep
-%setup -q
-
-%patch 11 -p1 -b.syscrypto
-%patch 12 -p1 -b.libical4
-%patch 13 -p1 -b.libical3
-%patch 14 -p1 -b.libical4check
+%autosetup -p1
 
 # guard for pluginapi
 SOURCEAPI=$(grep -A 1 VERSION_NUMERIC src/common/version.h | tr -d '\n' | perl -ne 's/[\\\s]//g; m/(\d+),(\d+),(\d+),(\d+)/; print("$1.$2.$3.$4");')
 [ "%pluginapi" == "$SOURCEAPI" ] || exit -1
-
-#cat << EOF > README.Fedora
-#Firefox and Claws Mail
-#
-#    Be sure to set the TMPDIR environment variable, so both applications
-#    always use the same directory for temporary files. Else the directory
-#    would vary depending on whether or not Claws Mail is launched as mailer
-#    from within Firefox. [ https://bugzilla.redhat.com/956380 ]
-#EOF
 
 
 %build
@@ -456,11 +409,7 @@ autoreconf -f
 %if 0%{?rhel}
            --disable-bsfilter-plugin \
 %endif
-%if 0%{?with_dillo}
-           --enable-dillo-plugin \
-%else
            --disable-dillo-plugin \
-%endif
            --enable-fancy-plugin \
            --enable-litehtml_viewer-plugin \
 %if 0%{?with_python2}%{?with_python3}
@@ -587,11 +536,6 @@ rm -f %{buildroot}%{_datadir}/icons/hicolor/icon-theme.cache
 %files plugins-clamd
 %{_libdir}/claws-mail/plugins/clamd*
 
-%if 0%{?with_dillo}
-%files plugins-dillo
-%{_libdir}/claws-mail/plugins/dillo*
-%endif
-
 %files plugins-fancy
 %{_libdir}/claws-mail/plugins/fancy*
 %{_libdir}/claws-mail/web_extensions/fancy*
@@ -656,6 +600,10 @@ rm -f %{buildroot}%{_datadir}/icons/hicolor/icon-theme.cache
 
 
 %changelog
+* Mon Dec 07 2026 Michael Schwendt <mschwendt@fedoraproject.org> - 4.4.1-1
+- update to 4.4.1
+- switch to autosetup
+
 * Thu Nov 26 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 4.4.0-11
 - Rebuild for libetpan 2
 

@@ -7,12 +7,20 @@
 
 Name: libabigail
 Version: 3.0
-Release: 3%{?dist}
+Release: 5%{?dist}
 Summary: Set of ABI analysis tools
 
 License: Apache-2.0 WITH LLVM-exception
 URL: https://sourceware.org/libabigail/
 Source0: http://mirrors.kernel.org/sourceware/libabigail/%{tarball_name}.tar.xz
+
+#Patches
+
+Patch1: 0001-default-reporter-Fix-segfault-on-added-deleted-iface.patch
+Patch2: 0002-dwarf-reader-Canonicalize-void-type.patch
+Patch3: 0003-corpus-Record-pointer-to-member-sub-types-as-reachab.patch
+Patch4: 0004-dwarf-reader-Remove-unfortunate-debugging-artifact.patch
+Patch5: 0005-hash-dwarf-reader-reader-writer-Handle-decl-only-enu.patch
 
 BuildRequires: git
 BuildRequires: libbpf-devel
@@ -51,7 +59,7 @@ abidiff, kmidiff, abipkgdiff, abicompat, abidw, and abilint.
 The abidiff command line tool compares the ABI of two
 ELF shared libraries and emits meaningful textual reports about
 changes impacting exported functions, variables and their types.
-Simarly, the kmidiff compares the kernel module interface of two Linux
+Similarly, the kmidiff compares the kernel module interface of two Linux
 kernels.  abipkgdiff compares the ABIs of ELF binaries contained in
 two packages.  abicompat checks if a subsequent version of a shared
 library is still compatible with an application that is linked against
@@ -74,16 +82,17 @@ application binary interfaces of shared libraries in the ELF format.
 
 
 %package doc
-Summary: Man pages, texinfo files and html manuals of libabigail
+Summary: HTML manuals of libabigail
+BuildArch: noarch
 
 %description doc
 This package contains documentation for the libabigail tools in the
-form of man pages, texinfo documentation and API documentation in html
-format.
+form of HTML manuals.
 
 %if 0%{?fedora} || 0%{?epel}
 %package fedora
 Summary: Utility to compare the ABI of Fedora packages
+BuildArch: noarch
 BuildRequires: python3-devel
 BuildRequires: python3-koji
 BuildRequires: python3-rpm
@@ -91,7 +100,7 @@ BuildRequires: python3-pyxdg
 #For x-rpm mimetype definition!
 BuildRequires: mailcap
 BuildRequires: make
-Requires: %{name}%{?_isa} = %{version}-%{release}
+Requires: %{name} = %{version}-%{release}
 Requires: curl
 Requires: koji
 Requires: python3 >= 3.6
@@ -100,14 +109,6 @@ Requires: python3-pyxdg
 Requires: python3-rpm
 #For x-rpm mimetype definition!
 Requires: mailcap
-
-#Patches
-
-Patch1: 0001-default-reporter-Fix-segfault-on-added-deleted-iface.patch
-Patch2: 0002-dwarf-reader-Canonicalize-void-type.patch
-Patch3: 0003-corpus-Record-pointer-to-member-sub-types-as-reachab.patch
-Patch4: 0004-dwarf-reader-Remove-unfortunate-debugging-artifact.patch
-Patch5: 0005-hash-dwarf-reader-reader-writer-Handle-decl-only-enu.patch
 
 %description fedora
 This package contains the fedabipkgdiff command line utility, which
@@ -185,6 +186,13 @@ time make %{?_smp_mflags} check-self-compare || (cat tests/test-suite.log && exi
 %endif
 
 %changelog
+* Sat Nov 28 2026 Michal Kolar <mkolar@redhat.com> - 3.0-5
+- Build the doc and fedora subpackages as noarch
+- Fix typo in description and correct doc subpackage summary
+
+* Fri Nov 27 2026 Michal Kolar <mkolar@redhat.com> - 3.0-4
+- Apply patches on all build targets, not only on Fedora and EPEL
+
 * Tue Nov 10 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 3.0-3
 - Build with inline xxhash on RHEL
 

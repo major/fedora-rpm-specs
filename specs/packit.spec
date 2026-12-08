@@ -52,6 +52,7 @@ check out packit package for the executable.
 
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 

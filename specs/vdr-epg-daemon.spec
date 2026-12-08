@@ -1,5 +1,5 @@
 Name:           vdr-epg-daemon
-Version:        1.4.24
+Version:        1.4.27
 Release:        1%{?dist}
 Summary:        A daemon to download EPG data from internet and manage it in a mysql database
 License:        GPL-1.0-or-later AND GPL-2.0-only AND LicenseRef-Callaway-BSD
@@ -125,6 +125,9 @@ mkdir -p %{buildroot}%{_libdir}/mariadb/plugin
 %{vdr_resdir}/epgd/
 
 %changelog
+* Mon Dec 07 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.27-1
+- Update to 1.4.27
+
 * Sun Nov 29 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.24-1
 - Update to 1.4.24
 

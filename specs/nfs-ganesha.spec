@@ -170,7 +170,7 @@ Requires: openSUSE-release
 %global kmip_ver_short	4f553ecaf
 
 Name:		%{name}
-Version:	15.13
+Version:	15.14
 Release:	1%{?dev:%{dev}}%{?dist}
 Summary:	NFS-Ganesha is a NFS Server running in user space
 License:	LGPL-3.0-or-later
@@ -1003,6 +1003,9 @@ killall -SIGHUP dbus-daemon >/dev/null 2>&1 || :
 %endif
 
 %changelog
+* Fri Dec 4 2026 Kaleb S. KEITHLEY <kkeithle at redhat.com> - 15.14-1
+- NFS-Ganesha 15.14 GA
+
 * Wed Nov 25 2026 Kaleb S. KEITHLEY <kkeithle at redhat.com> - 15.13-1
 - NFS-Ganesha 15.13 GA
 

@@ -265,6 +265,7 @@ Patch600:        pgo.patch
 Patch602:        mozilla-1516803.patch
 Patch603:        firefox-gcc-always-inline.patch
 Patch604:        0001-Bug-2085342-Hash-the-little-endian-ICU-data-in-icu_d.patch
+Patch605:        pgo-simple-programs-2.patch
 
 %if %{?system_nss}
 BuildRequires:  pkgconfig(nspr) >= %{nspr_version}
@@ -547,6 +548,7 @@ patch -p1 -b --suffix .wasi < wasi.patch
 %endif
 %patch -P603 -p1 -b .inline
 %patch -P604 -p1 -b .0001-Bug-2085342-Hash-the-little-endian-ICU-data-in-icu-d
+%patch -P605 -p1 -b .pgo-simple-programs
 
 rm -f .mozconfig
 cp %{SOURCE10} .mozconfig

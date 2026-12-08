@@ -1,11 +1,14 @@
 # NOTE: We do not build documentation due to missing dependencies:
 # - cogent3
 # - dendropy
+# - ete4
+# - phyloframe
+# - scikit-bio
 
 %global giturl  https://github.com/fabilab/iplotx
 
 Name:           python-iplotx
-Version:        1.8.0
+Version:        1.9.0
 Release:        %autorelease
 Summary:        Visualize networks and trees
 
@@ -21,6 +24,7 @@ BuildOption(install): -L iplotx
 # Tests
 BuildRequires:  %{py3_dist biopython}
 BuildRequires:  %{py3_dist igraph}
+BuildRequires:  %{py3_dist matplotlib}
 BuildRequires:  %{py3_dist mypy}
 BuildRequires:  %{py3_dist networkx}
 BuildRequires:  %{py3_dist pytest}

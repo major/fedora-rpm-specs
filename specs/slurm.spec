@@ -53,6 +53,7 @@ Source4:        slurm-128x128.png
 Source5:        slurm-setuser.in
 Source6:        slurm.sysusers
 Source7:        slurmrestd.sysusers
+Source8:        README.Fedora
 
 # Release-style versioning of libslurmfull/libslurm_pmi
 Patch0:         slurm_release_version.patch
@@ -401,9 +402,14 @@ install -p -D -m 0644 %{SOURCE6} %{buildroot}%{_sysusersdir}/%{base_name}.conf
 install -p -D -m 0644 %{SOURCE7} %{buildroot}%{_sysusersdir}/slurmrestd.conf
 
 # tmpfiles.d file for creating /run/slurm dir after reboot
+# `slurmd.service` contains `RuntimeDirectory=slurm`. systemd changes the owner
+# of `/run/slurm` and of every file in it when slurmd starts. SELinux denies
+# that change for a file that slurmctld or slurmdbd created, and slurmd then
+# fails to start. `/run/slurm` belongs to root so that the `slurm` user cannot
+# create files in it.
 install -d -m 0755 %{buildroot}%{_tmpfilesdir}
 cat  >%{buildroot}%{_tmpfilesdir}/%{base_name}.conf <<EOF
-D %{_rundir}/%{base_name} 0755 slurm slurm -
+D %{_rundir}/%{base_name} 0755 root root -
 EOF
 
 # logrotate.d file for /var/log/slurm logging
@@ -422,9 +428,7 @@ EOF
 install -d -m 0755 %{buildroot}%{_rundir}/%{base_name}
 install -d -m 0755 %{buildroot}%{_var}/spool/%{base_name}/ctld
 install -d -m 0755 %{buildroot}%{_var}/spool/%{base_name}/d
-touch %{buildroot}%{_rundir}/%{base_name}/slurmctld.pid
 touch %{buildroot}%{_rundir}/%{base_name}/slurmd.pid
-touch %{buildroot}%{_rundir}/%{base_name}/slurmdbd.pid
 
 # install desktop file for sview GTK+ program
 desktop-file-install \
@@ -458,6 +462,7 @@ done
 install -d -m 0755 %{buildroot}%{_docdir}/%{base_name}/contribs/lua
 install -m 0644 contribs/README %{buildroot}%{_docdir}/%{base_name}/contribs
 install -m 0644 contribs/lua/*.lua %{buildroot}%{_docdir}/%{base_name}/contribs/lua
+install -p -m 0644 %{SOURCE8} %{buildroot}%{_docdir}/%{base_name}
 
 # remove libtool archives
 find %{buildroot} -name \*.a -o -name \*.la | xargs rm -f
@@ -509,7 +514,7 @@ popd
 %doc CONTRIBUTING.md DISCLAIMER META README.md RELEASE_NOTES.md
 %license COPYING LICENSE.OpenSSL
 %dir %{_libdir}/%{base_name}
-%attr(0755,slurm,slurm) %dir %{_rundir}/%{base_name}
+%dir %{_rundir}/%{base_name}
 %dir %{_sysconfdir}/%{base_name}
 %attr(0755,slurm,slurm) %dir %{_var}/log/%{base_name}
 %dir %{_var}/spool/%{base_name}
@@ -660,6 +665,7 @@ popd
 %exclude %{_docdir}/%{base_name}/CONTRIBUTING.md
 %exclude %{_docdir}/%{base_name}/DISCLAIMER
 %exclude %{_docdir}/%{base_name}/META
+%exclude %{_docdir}/%{base_name}/README.Fedora
 %exclude %{_docdir}/%{base_name}/README.md
 %exclude %{_docdir}/%{base_name}/RELEASE_NOTES.md
 
@@ -692,7 +698,6 @@ popd
 %{_mandir}/man8/slurmctld.8*
 %{_sbindir}/slurmctld
 %{_unitdir}/slurmctld.service
-%ghost %{_rundir}/%{base_name}/slurmctld.pid
 
 # ------------
 # Slurm-slurmd
@@ -714,12 +719,12 @@ popd
 # slurmdbd runs as the `slurm` user and cannot read a file that only root can read.
 %attr(0600,slurm,slurm) %config(noreplace) %{_sysconfdir}/%{base_name}/slurmdbd.conf
 %{_libdir}/%{base_name}/accounting_storage_mysql.so
+%{_docdir}/%{base_name}/README.Fedora
 %{_mandir}/man5/slurmdbd.conf.5*
 %{_mandir}/man8/slurmdbd.8*
 %{_sbindir}/slurmdbd
 %{_sysconfdir}/%{base_name}/slurmdbd.conf.example
 %{_unitdir}/slurmdbd.service
-%ghost %{_rundir}/%{base_name}/slurmdbd.pid
 
 # ----------------
 # Slurm-slurmrestd

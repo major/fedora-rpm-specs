@@ -6,7 +6,7 @@
 %global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
 Name:           vdr-live
-Version:        3.5.8
+Version:        3.5.9
 # Release:        0.1.%%{gitdate}git%%{shortcommit0}%%{?dist}
 Release:        1%{?dist}
 Summary:        An interactive web interface with HTML5 live stream support for VDR
@@ -20,7 +20,7 @@ Source1:        %{name}.conf
 BuildRequires:  make
 BuildRequires:  gcc-c++
 BuildRequires:  gettext-devel
-BuildRequires:  vdr-devel >= %{vdr_version}
+BuildRequires:  vdr-devel
 BuildRequires:  tntnet-devel
 BuildRequires:  cxxtools-devel
 BuildRequires:  libjpeg-turbo-devel
@@ -81,6 +81,9 @@ install -Dpm 644 %{SOURCE1} \
 %{vdr_resdir}/plugins/live/
 
 %changelog
+* Mon Dec 07 2026 Martin Gansser <martinkg@fedoraproject.org> - 3.5.9-1
+- Update to 3.5.9-1
+
 * Wed Oct 28 2026 Martin Gansser <martinkg@fedoraproject.org> - 3.5.8-1
 - Update to 3.5.8-1
 

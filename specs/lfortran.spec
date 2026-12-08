@@ -1,6 +1,6 @@
 Version:        0.69.0
 Name:           lfortran
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A modern Fortran compiler
 
 # Main code is BSD-3-Clause
@@ -163,6 +163,9 @@ rmdir %{buildroot}/%{_prefix}/libasr
 %endif
 
 %changelog
+* Mon Dec 07 2026 Elliott Sales de Andrade <quantum.analyst@gmail.com> - 0.69.0-2
+- Rebuild for xeus 6
+
 * Wed Nov 11 2026 Christoph Junghans <junghans@votca.org> - 0.69.0-1
 - Update to version 0.69.0
 - Resolves: rhbz#2569759

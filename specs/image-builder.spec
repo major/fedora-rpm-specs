@@ -1,7 +1,7 @@
 %global min_osbuild_version 183
 %global goipath         github.com/osbuild/image-builder
 
-Version:        90.0.0
+Version:        92.0.0
 
 %gometa
 
@@ -11,7 +11,7 @@ OSTree commits. Uses osbuild under the hood.
 }
 
 Name:           image-builder
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        An image building executable using osbuild
 ExcludeArch:    i686
 
@@ -22,7 +22,6 @@ License:        Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC-BY-SA-4.0 AN
 
 URL:            %{gourl}
 Source0:        https://github.com/osbuild/image-builder/releases/download/v%{version}/image-builder-%{version}.tar.gz
-Patch0:         2849.patch
 
 
 BuildRequires:  %{?go_compiler:compiler(go-compiler)}%{!?go_compiler:golang}
@@ -160,7 +159,7 @@ Provides: bundled(golang(github.com/spf13/cobra)) = 1.10.2
 Provides: bundled(golang(github.com/spf13/pflag)) = 1.0.10
 Provides: bundled(golang(github.com/spiffe/go-spiffe/v2)) = 2.6.0
 Provides: bundled(golang(github.com/stretchr/testify)) = 1.11.1
-Provides: bundled(golang(github.com/supakeen/yamlplus)) = 1.1.0
+Provides: bundled(golang(github.com/supakeen/yamlplus)) = 1.2.1
 Provides: bundled(golang(github.com/ubccr/kerby)) = 412be7b
 Provides: bundled(golang(github.com/ulikunitz/xz)) = 0.5.15
 Provides: bundled(golang(github.com/vbatts/tar-split)) = 0.12.1
@@ -177,7 +176,7 @@ Provides: bundled(golang(go.opentelemetry.io/otel/sdk)) = 1.43.0
 Provides: bundled(golang(go.opentelemetry.io/otel/sdk/metric)) = 1.43.0
 Provides: bundled(golang(go.opentelemetry.io/otel/trace)) = 1.43.0
 Provides: bundled(golang(go.yaml.in/yaml/v2)) = 2.4.3
-Provides: bundled(golang(go.yaml.in/yaml/v3)) = 3.0.4
+Provides: bundled(golang(go.yaml.in/yaml/v3)) = 3.0.6
 Provides: bundled(golang(golang.org/x/crypto)) = 0.49.0
 Provides: bundled(golang(golang.org/x/exp)) = 7d7fa50
 Provides: bundled(golang(golang.org/x/mod)) = 0.33.0
@@ -216,7 +215,6 @@ Requires:   osbuild-depsolve-dnf >= %{min_osbuild_version}
 %forgeautosetup -p1
 %else
 %goprep -k
-%autopatch -p1
 %endif
 
 %build
@@ -274,6 +272,72 @@ cd $PWD/_build/src/%{goipath}
 %ghost %attr(0755, root, root) %dir /var/cache/image-builder
 
 %changelog
+* Mon Dec 07 2026 Packit <hello@packit.dev> - 92.0.0-1
+Changes with 92.0.0
+----------------
+  - Enable installer boot testing for RHEL 10.3 and disable for 10.4 (#2857)
+    - Author: Simon de Vlieger, Reviewers: Achilleas Koutsou, Loris Fauster, Ondřej Budai
+  - Fix resolving local containers through manifest list digests when pulled using digest and deprecate getLocalImageID() (HMS-11607) (#2855)
+    - Author: Achilleas Koutsou, Reviewers: Gianluca Zuccarelli, Simon de Vlieger
+  - Mention --ignore-warnings flag in warning related build failures (RHEL-143848) (#2862)
+    - Author: matej-lohnicky, Reviewers: Anna Vítová, Simon de Vlieger
+  - Repos: Add/update AlmaLinux repository definitions (#2838)
+    - Author: Eduard Abdullin, Reviewers: Simon de Vlieger
+  - cmd/boot-aws: enabling launching multiple EFA-capable instances (#2833)
+    - Author: Loris Fauster, Reviewers: Brian C. Lane
+  - cmd/image-builder: mock container resolution in partitioning test (#2845)
+    - Author: Katarína Sieklová, Reviewers: Simon de Vlieger
+  - defs/bootc: revert XBOOTLDR GUID (#2828)
+    - Author: Simon de Vlieger, Reviewers: Brian C. Lane, Loris Fauster
+  - distro/rhel-8: add release GPG key to OCI images (#2846)
+    - Author: Aditya Nair, Reviewers: Achilleas Koutsou
+  - distro/rhel-{9,10}: add gce-3p image type (#2815)
+    - Author: Ajeeb Basheer, Reviewers: Achilleas Koutsou, Simon de Vlieger
+  - distro: fix Oracle Linux VHD builds missing the vpc export (#2872)
+    - Author: Laurence Rochfort, Reviewers: Simon de Vlieger
+  - doc/bootc: add Anaconda WebUI and legacy GTK installer ISO examples (#2817)
+    - Author: Fernando Fedora, Reviewers: Simon de Vlieger
+  - doc: use "new" name (#2837)
+    - Author: Simon de Vlieger, Reviewers: Loris Fauster
+  - docs: document the `task` subcommand (HMS-11468) (#2839)
+    - Author: Simon de Vlieger, Reviewers: Loris Fauster
+  - eln: allow customizations on installer (#2849)
+    - Author: Simon de Vlieger, Reviewers: Loris Fauster
+  - fedora, eln: consolidate installer package sets (#2859)
+    - Author: Simon de Vlieger, Reviewers: Achilleas Koutsou, Tomáš Hozza
+  - fedora, rhel-9, rhel-10: non-VFAT /boot partitions no XBOOTLDR (package mode) (#2827)
+    - Author: Simon de Vlieger, Reviewers: Loris Fauster
+  - fedora: expand anaconda modules for atomics (HMS-11646) (#2858)
+    - Author: Simon de Vlieger, Reviewers: Achilleas Koutsou
+  - image-builder: use partitioning mode (#2825)
+    - Author: Simon de Vlieger, Reviewers: Achilleas Koutsou, Sanne Raymaekers
+  - manifest/anaconda: write .buildstamp correctly (#2852)
+    - Author: Simon de Vlieger, Reviewers: Loris Fauster, Sanne Raymaekers
+  - many: Fedora 43 EOL (#2856)
+    - Author: Simon de Vlieger, Reviewers: Achilleas Koutsou
+  - many: accept `--bootc-target-ref` (#2840)
+    - Author: Simon de Vlieger, Reviewers: Achilleas Koutsou
+  - many: enable `riscv64` checksums (HMS-11281) (#2834)
+    - Author: Simon de Vlieger, Reviewers: Loris Fauster
+  - many: symlinks (#2868)
+    - Author: Simon de Vlieger, Reviewers: Sanne Raymaekers
+  - many: validate kickstart + customizations overlap (RHEL-182764) (#2826)
+    - Author: Anna Vítová, Reviewers: Achilleas Koutsou, Brian C. Lane
+  - pathpolicy: Document how pathpolicy works (#2831)
+    - Author: Brian C. Lane, Reviewers: Loris Fauster, Sanne Raymaekers
+  - pkg/osbuild: serialize basic auth secrets in curl and librepo (#2860)
+    - Author: Sanne Raymaekers, Reviewers: Simon de Vlieger
+  - progress: report progress to terminal taskbar via OSC 9;4 (#2861)
+    - Author: Ondřej Budai, Reviewers: Achilleas Koutsou, Simon de Vlieger
+  - rhel10: ami-nvidia: use NVIDIA CUDA partner repo & enable on RHEL 10.3 (#2848)
+    - Author: Loris Fauster, Reviewers: Achilleas Koutsou
+  - sysext: allow `IMAGE_*` in extension release (#2874)
+    - Author: Simon de Vlieger, Reviewers: Sanne Raymaekers
+  - test: add fedora 46 (#2870)
+    - Author: Simon de Vlieger, Reviewers: Achilleas Koutsou
+
+— Somewhere on the Internet, 2026-12-07
+
 * Wed Nov 25 2026 Simon de Vlieger <cmdr@supakeen.com> - 90.0.0-2
 - Backport upstream PR 2849 to allow additional ELN installer customizations.
 

@@ -1,17 +1,17 @@
-%global libsepolver 3.11-1
+%global libsepolver 3.12-1
 
 Name:           secilc
-Version:        3.11
-Release:        2%{?dist}
+Version:        3.12
+Release:        1%{?dist}
 Summary:        The SELinux CIL Compiler
 
 License:        BSD-2-Clause
 URL:            https://github.com/SELinuxProject/selinux/wiki
 VCS:            git:https://github.com/SELinuxProject/selinux.git
-Source0:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/secilc-%{version}.tar.gz
-Source1:        https://github.com/SELinuxProject/selinux/releases/download/%{version}/secilc-%{version}.tar.gz.asc
+Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/secilc-%{version}.tar.gz
+Source1:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/secilc-%{version}.tar.gz.asc
 Source2:        https://github.com/bachradsusi.gpg
-# fedora-selinux/selinux: git format-patch -N 3.11 -- secilc
+# fedora-selinux/selinux: git format-patch -N v3.12 -- secilc
 # i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
 # Patch list end
@@ -73,7 +73,4 @@ make %{?_smp_mflags} DESTDIR="%{buildroot}" SBINDIR="%{buildroot}%{_sbindir}" LI
 %license LICENSE
 
 %changelog
-* Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.11-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
 %autochangelog

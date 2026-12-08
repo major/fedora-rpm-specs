@@ -1,6 +1,6 @@
 %global major 9
 %global majorver %{major}.0
-%global vers %{majorver}.4
+%global vers %{majorver}.5
 
 Summary: The graphical toolkit for the Tcl scripting language
 Name: tk
@@ -108,6 +108,10 @@ ln -s %{_bindir}/wish %{_bindir}/wish%{majorver} %{buildroot}%{_usr}/bin/
 %{_mandir}/man3/*
 
 %changelog
+* Mon Dec 07 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 1:9.0.5-1
+- New version
+  Related: rhbz#2591277
+
 * Thu Oct 08 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 1:9.0.4-1
 - New version
   Related: rhbz#2543920

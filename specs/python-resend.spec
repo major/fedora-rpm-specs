@@ -1,5 +1,5 @@
 Name:           python-resend
-Version:        2.56.3
+Version:        2.57.0
 Release:        %autorelease
 Summary:        Resend Python SDK
 

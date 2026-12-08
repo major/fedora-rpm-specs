@@ -3,8 +3,8 @@
 
 Name:		perl-JSON-PP
 Epoch:		1
-Version:	4.18
-Release:	4%{?dist}
+Version:	4.19
+Release:	1%{?dist}
 Summary:	JSON::XS compatible pure-Perl module
 License:	GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:		https://metacpan.org/release/JSON-PP
@@ -87,6 +87,23 @@ make test
 %{_mandir}/man3/JSON::PP::Boolean.3*
 
 %changelog
+* Mon Dec  7 2026 Paul Howarth <paul@city-fan.org> - 1:4.19-1
+- Update to 4.19
+  With the help of AI tools:
+  - incr_parse: Reject NUL bytes instead of stalling (CVE-2026-118864)
+  - incr_parse: Top-level numbers need a trailing delimiter, e.g. whitespace
+  - Fix quadratic time in decode and incr_parse (CVE-2026-118863)
+  - Fix quadratic time when scalar incr_parse returns texts one by one
+  - incr_parse without utf8 no longer decodes valid UTF-8 byte strings
+  - Count tagged values against max_depth when decoding (CVE-2026-118862)
+  - allow_bignum: No huge expansion of BigFloat exponents (CVE-2026-118861)
+  - allow_tags: Encode FREEZE results and escape the class name
+  - allow_nonref(0): Reject top-level true and false
+  - utf8 incr_parse: Reject a wide character chunk before appending it
+  - Bound the memory used to build decode error messages
+  - Fix decoding of "\u0030"
+  - Require a low surrogate right after a high surrogate (GH#101)
+
 * Thu Jul 23 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1:4.18-4
 - Perl 5.44 re-rebuild of bootstrapped packages
 

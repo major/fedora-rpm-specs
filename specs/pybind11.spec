@@ -77,6 +77,7 @@ This package contains the Python 3 files.
 
 
 %build
+%pyproject_verify_license
 # Have to build twice:
 # - CMake: install into system paths
 # - pyproject: install python metadata without the source files

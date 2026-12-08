@@ -1,6 +1,6 @@
 Name: libnl3
 Version: 3.12.0
-Release: 4%{?dist}
+Release: 5%{?dist}
 Summary: Convenience library for kernel netlink sockets
 License: LGPL-2.1-only
 URL: http://www.infradead.org/~tgr/libnl/
@@ -17,6 +17,9 @@ URL: http://www.infradead.org/~tgr/libnl/
 Source0: https://github.com/thom311/libnl/releases/download/%{version_path}/libnl-%{version}.tar.gz
 Source1: https://github.com/thom311/libnl/releases/download/%{version_path}/libnl-doc-%{version}.tar.gz
 
+# include/linux: define __s128 and __u128 in types.h
+# build fix for aarch64 with kernel 7.3+
+Patch0:  https://github.com/thom311/libnl/pull/460.patch
 #Patch1: some.patch
 
 
@@ -154,6 +157,9 @@ popd
 %endif
 
 %changelog
+* Thu Nov 26 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 3.12.0-5
+- Fix build on aarch64 with kernel 7.3+
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.12.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

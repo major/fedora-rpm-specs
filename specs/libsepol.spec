@@ -1,18 +1,19 @@
 Summary: SELinux binary policy manipulation library
 Name: libsepol
-Version: 3.11
-Release: 2%{?dist}
+Version: 3.12
+Release: 1%{?dist}
 License: LGPL-2.1-or-later
-Source0: https://github.com/SELinuxProject/selinux/releases/download/%{version}/libsepol-%{version}.tar.gz
-Source1: https://github.com/SELinuxProject/selinux/releases/download/%{version}/libsepol-%{version}.tar.gz.asc
+Source0: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/libsepol-%{version}.tar.gz
+Source1: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/libsepol-%{version}.tar.gz.asc
 Source2: https://github.com/bachradsusi.gpg
 URL: https://github.com/SELinuxProject/selinux/wiki
 VCS: git:https://github.com/SELinuxProject/selinux.git
 # $ git clone https://github.com/fedora-selinux/selinux.git
 # $ cd selinux
-# $ git format-patch -N libsepol-3.11 -- libsepol
+# $ git format-patch -N libsepol-3.12 -- libsepol
 # $ i=1; for j in 0*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
+Patch0001: 0001-Revert-libsepol-check-all-declaring-blocks-when-enab.patch
 # Patch list end
 BuildRequires: make
 BuildRequires: gcc
@@ -111,7 +112,4 @@ rm -rf ${RPM_BUILD_ROOT}%{_mandir}/ru/man8
 %{_mandir}/man8/chkcon.8*
 
 %changelog
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.11-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
 %autochangelog

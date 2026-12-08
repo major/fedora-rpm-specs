@@ -60,6 +60,9 @@ Summary:        %{summary}
 sed -i 's/^plugins =.*coverage_conditional_plugin.*$/plugins = []/' pyproject.toml
 sed -i '/--cov-fail-under=100/d' pyproject.toml
 sed -i '/fail_under = 100/d' pyproject.toml
+# Downstream-only: remove the upper bound on the version of uv_build
+# We must work with what is packaged; multiple compat versions are not planned.
+%pyproject_patch_dependency uv_build:drop_upper
 
 
 %generate_buildrequires

@@ -1,18 +1,7 @@
 %bcond check 1
 %bcond all_tests 0
 
-%if 0%{?el9}
-# systemd is too old
-%bcond systemd_logind 0
-%else
-%bcond systemd_logind 1
-%endif
-
-%if %{with systemd_logind}
 %global feature_flags feat_acl,feat_os_unix,feat_selinux,feat_systemd_logind,uudoc
-%else
-%global feature_flags feat_acl,feat_os_unix,feat_selinux,uudoc
-%endif
 
 # Peak memory usage is (on x86_64) roughly 4–5 GB in two parallel rustc
 # processes, building the uudoc and coreutils crates. This is OK on the
@@ -22,10 +11,8 @@
 %global _smp_tasksize_proc 8192
 
 Name:           uutils-coreutils
-Version:        0.7.0
-# bump release number to 9 temporarily
-# upgrade path for rust-coreutils-0.7.0-8
-Release:        %autorelease -b 9
+Version:        0.8.0
+Release:        %autorelease
 Summary:        GNU coreutils reimplementation in Rust
 
 SourceLicense:  MIT
@@ -51,47 +38,55 @@ SourceLicense:  MIT
 # Zlib
 License:        %{shrink:
     MIT
-    AND (MIT OR Apache-2.0)
-    AND Unicode-DFS-2016
-    AND Zlib
-    AND (0BSD OR MIT OR Apache-2.0)
     AND Apache-2.0
-    AND (Apache-2.0 OR Apache-2.0 WITH LLVM-exception)
-    AND (Apache-2.0 OR GPL-2.0-only)
-    AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT)
-    AND (BSD-2-Clause OR Apache-2.0 OR MIT)
     AND BSD-3-Clause
     AND CC0-1.0
     AND ISC
+    AND Unicode-DFS-2016
+    AND Unicode-3.0 AND
+    AND Zlib
+    AND (0BSD OR MIT OR Apache-2.0)
+    AND (Apache-2.0 OR Apache-2.0 WITH LLVM-exception)
+    AND (Apache-2.0 OR GPL-2.0-only)
+    AND (Apache-2.0 OR MIT)
+    AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT)
+    AND (BSD-2-Clause OR Apache-2.0 OR MIT)
     AND (MIT OR Zlib OR Apache-2.0) AND
     AND (MIT-0 OR Apache-2.0)
-    AND Unicode-3.0 AND
     AND (Unlicense OR MIT)
 }
 # LICENSE.dependencies contains a full license breakdown
 
 URL:            https://uutils.github.io/coreutils/
 Source:         https://github.com/uutils/coreutils/archive/%{version}/%{name}-%{version}.tar.gz
-# disable benchmarks
+
+# drop benchmark targets and benchmark-specific dependencies (downstream-only)
+Patch:          0001-Drop-benchmark-specific-dependencies.patch
+
 # loosen notify version bound from =8.2.0 to 8.2.0 and drop macos_kqueue feature
 # loosen selinux version bound from =0.6.0 to 0.6.0
-# update clap_mangen to 0.3:
-#   https://github.com/uutils/coreutils/commit/9397a9c09332dd4a701f344be58d0d59782b2d91
 # update zip to 9: https://github.com/uutils/coreutils/commit/33a2889a6
 # allow rstest through 0.29:
 #   https://github.com/uutils/coreutils/commit/99651738f923782e1d398232de077814b6dbefd9
-Patch:          coreutils-fix-metadata.diff
-# bump ctor from 0.6 to 1
-Patch:          coreutils-ctor-1_x.diff
+Patch:          0002-Update-and-relax-dependencies-notify-rstest-selinux-.patch
 
-# leaf package, SIGABRT on compile
+# backport update to ctor v1:
+# v0.8  ->  v0.9: https://github.com/uutils/coreutils/commit/761add4
+# v0.9  -> v0.10: https://github.com/uutils/coreutils/commit/66a7f8b
+# v0.10 -> v0.11: https://github.com/uutils/coreutils/commit/9132884
+# v0.11 -> v0.12: https://github.com/uutils/coreutils/commit/99d3620
+# v0.12 -> v1:    https://github.com/uutils/coreutils/commit/17cb678
+Patch:          0003-Update-ctor-dependency-from-v0.8-to-v1.patch
+
+# backport upstream patch to fix compiling uu_stty on ppc64le:
+# https://github.com/uutils/coreutils/commit/5beb621e8d0618f88e4dd4702f94d3f038f69355
+Patch:          0004-stty-backport-fix-for-build-failure-on-ppc64le.patch
+
 ExcludeArch:    %{ix86}
 
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  rust2rpm-helper
-%if %{with systemd_logind}
 BuildRequires:  systemd-devel
-%endif
 
 %description
 uutils coreutils is a cross-platform reimplementation of the GNU coreutils in
@@ -103,12 +98,9 @@ different behavior might be experienced.
 %autosetup -p1 -n coreutils-%{version}
 %cargo_prep
 
-# borrowed from ruff
+# drop inapplicable platform-specific dependencies
+find -type f -name Cargo.toml -print -execdir rust2rpm-helper strip-foreign -o '{}' '{}' ';'
 
-# Patch out foreign (e.g. Windows-only) dependencies. Follow symbolic links so
-# that we also patch the bundled crates we just finished setting up.
-find -L . -type f -name Cargo.toml -print \
-    -execdir rust2rpm-helper strip-foreign -o '{}' '{}' ';'
 
 %generate_buildrequires
 %cargo_generate_buildrequires -f %{feature_flags}

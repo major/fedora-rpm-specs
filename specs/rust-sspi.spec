@@ -15,7 +15,6 @@ Source:         %{crates_source}
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          sspi-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
-# * default to the ring crypto backend
 # * Update whoami dev-dependency to 2.0; not offered upstream since some of the
 #   other crates in the workspace require slightly less trivial source-code
 #   changes
@@ -83,16 +82,16 @@ use the "__rustls-used" feature of the "%{crate}" crate.
 %files       -n %{name}+__rustls-used-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+dns_resolver-devel
+%package     -n %{name}+aws-lc-rs-devel
 Summary:        %{summary}
 BuildArch:      noarch
 
-%description -n %{name}+dns_resolver-devel %{_description}
+%description -n %{name}+aws-lc-rs-devel %{_description}
 
 This package contains library source intended for building other packages which
-use the "dns_resolver" feature of the "%{crate}" crate.
+use the "aws-lc-rs" feature of the "%{crate}" crate.
 
-%files       -n %{name}+dns_resolver-devel
+%files       -n %{name}+aws-lc-rs-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+network_client-devel

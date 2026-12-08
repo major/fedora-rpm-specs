@@ -29,6 +29,10 @@ Summary:        %{summary}
 %prep
 %autosetup -p1 -n odfdo-%{version}
 
+# Downstream-only: remove the upper bound on the version of uv_build
+# We must work with what is packaged; multiple compat versions are not planned.
+%pyproject_patch_dependency uv_build:drop_upper
+
 
 %generate_buildrequires
 %pyproject_buildrequires

@@ -1,6 +1,6 @@
 
 # Change after running pccs-nodejs-bundler
-%global node_modules_date 20261109
+%global node_modules_date 20261207
 
 %global with_sysusers_scripts 0
 %if 0%{?rhel} == 9
@@ -76,6 +76,7 @@ Source4: pccs-%{version}-%{node_modules_date}-node-modules.tar.xz
 #
 Patch: 0001-service-sanitize-paths-to-all-resources.patch
 Patch: 0002-service-update-sqlite3-to-6.0.0-series-force-newer-d.patch
+Patch: 0003-Update-tar-override-and-re-run-npm-audit-fix.patch
 
 
 %if 0%{?fedora} >= 45 || 0%{?rhel} >= 11

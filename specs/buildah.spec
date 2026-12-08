@@ -170,6 +170,13 @@ cp bin/pipeloop %{buildroot}/%{_bindir}/%{name}-pipeloop
 
 rm %{buildroot}%{_datadir}/%{name}/test/system/tools/build/*
 
+# Exclude vendored repository metadata from the test package.
+rm -f \
+  %{buildroot}%{_datadir}/%{name}/test/system/tools/vendor/github.com/cpuguy83/go-md2man/v2/.gitignore \
+  %{buildroot}%{_datadir}/%{name}/test/system/tools/vendor/github.com/cpuguy83/go-md2man/v2/.golangci.yml \
+  %{buildroot}%{_datadir}/%{name}/test/system/tools/vendor/github.com/russross/blackfriday/v2/.gitignore \
+  %{buildroot}%{_datadir}/%{name}/test/system/tools/vendor/github.com/russross/blackfriday/v2/.travis.yml
+
 #define license tag if not already defined
 %{!?_licensedir:%global license %doc}
 

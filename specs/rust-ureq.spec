@@ -5,7 +5,7 @@
 %global crate ureq
 
 Name:           rust-ureq
-Version:        3.5.2
+Version:        3.6.0
 Release:        %autorelease
 Summary:        Simple, safe HTTP client
 
@@ -15,17 +15,12 @@ Source:         %{crates_source}
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          ureq-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
-# * Drop the rustls/aws-lc-rs feature in the dev-dependency; we don’t have
-#   rust-aws-lc-rs.
 # * Drop the auto_args dev-dependency since we don’t have rust-auto_args; drop
 #   the cureq example that would have required it.
 Patch:          ureq-fix-metadata.diff
 # * Downstream-only: omit tests that require network access (and are not
 #   practical to skip by name, e.g. anonymous doctests).
 Patch10:        0001-Downstream-only-omit-tests-that-require-network-acce.patch
-# * Downstream-only: omit tests that require rustls/aws-lc-rs to compile
-# * We don’t have aws-lc-rs, and patched out the dependency on this feature
-Patch11:        0002-Downstream-only-omit-tests-that-would-require-rustls.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -65,16 +60,16 @@ use the "default" feature of the "%{crate}" crate.
 %files       -n %{name}+default-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+_ring-devel
+%package     -n %{name}+_aws-lc-rs-devel
 Summary:        %{summary}
 BuildArch:      noarch
 
-%description -n %{name}+_ring-devel %{_description}
+%description -n %{name}+_aws-lc-rs-devel %{_description}
 
 This package contains library source intended for building other packages which
-use the "_ring" feature of the "%{crate}" crate.
+use the "_aws-lc-rs" feature of the "%{crate}" crate.
 
-%files       -n %{name}+_ring-devel
+%files       -n %{name}+_aws-lc-rs-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+_rustls-devel

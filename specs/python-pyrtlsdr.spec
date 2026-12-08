@@ -1,6 +1,6 @@
 %global srcname pyrtlsdr
 Name:             python-%{srcname}
-Version:          0.5.1
+Version:          0.5.2
 Release:          1%{?dist}
 Summary:          Python binding for librtlsdr
 # Automatically converted from old format: GPLv3 - review is highly recommended.
@@ -48,6 +48,10 @@ find . -name '*.py' | xargs sed -i '1s|^#!.*|#!%{__python3}|'
 %doc README.md
 
 %changelog
+* Mon Dec 07 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 0.5.2-1
+- New version
+  Resolves: rhbz#2591807
+
 * Mon Oct 19 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 0.5.1-1
 - New version
   Resolves: rhbz#2554517

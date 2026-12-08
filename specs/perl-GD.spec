@@ -1,5 +1,5 @@
 Name:           perl-GD
-Version:        2.91
+Version:        2.92
 Release:        1%{?dist}
 Summary:        Perl interface to the GD graphics library
 License:        GPL-1.0-or-later OR Artistic-2.0
@@ -102,6 +102,15 @@ make test TEST_VERBOSE=1
 %{_mandir}/man3/GD::Simple.3*
 
 %changelog
+* Mon Dec  7 2026 Paul Howarth <paul@city-fan.org> - 2.92-1
+- Update to 2.92
+  - Makefile.PL: Probe all enabled image decoders at configure time in a child
+    process and disable formats whose decoder crashes, e.g. libheif 1.17 on
+    Ubuntu 24.04 (GH#71)
+  - Route libgd error and warning messages through perl's warn() via
+    gdSetErrorMethod, instead of libgd printing to stderr; they can now be
+    caught with $SIG{__WARN__} (GH#22)
+
 * Sun Aug 16 2026 Paul Howarth <paul@city-fan.org> - 2.91-1
 - Update to 2.91
   - Add JXL, UHDR support for new libgd-2.4.0 (from git)

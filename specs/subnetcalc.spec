@@ -1,5 +1,5 @@
 Name:           subnetcalc
-Version:        3.0.0
+Version:        3.0.1
 Release:        %autorelease
 Summary:        IPv4/IPv6 Subnet Calculator
 License:        GPL-3.0-or-later

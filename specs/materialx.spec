@@ -3,8 +3,12 @@
 %bcond          python      1  # Python bindings
 %bcond          viewer      0  # Graphical viewer
 
+%if %{with python}
+%global materialx_python_dir %{python3_sitearch}/MaterialX
+%endif
+
 Name:           materialx
-Version:        1.39.5
+Version:        1.39.6
 Release:        %autorelease
 Summary:        Vendor-neutral specification for 3D material interchange
 
@@ -57,12 +61,10 @@ Patch2:         materialx-fix-install-paths.patch
 # Core toolchain
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
-BuildRequires:  help2man
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig
 
 # Graphics dependencies
-BuildRequires:  OpenImageIO-plugin-osl
 BuildRequires:  openshadinglanguage
 BuildRequires:  pkgconfig(catch2)
 BuildRequires:  pkgconfig(gl)
@@ -77,7 +79,8 @@ BuildRequires:  pkgconfig(xi)
 BuildRequires:  pkgconfig(xt)
 # Optional components
 %if %{with openimageio}
-BuildRequires:  cmake(OpenImageIO) > 3.0
+BuildRequires:  OpenImageIO-plugin-osl
+BuildRequires:  pkgconfig(OpenImageIO)
 %endif
 
 # Viewer needs access to upstream git submodule
@@ -116,9 +119,11 @@ Development files for building applications using MaterialX.
 %if %{with python}
 %package -n python3-%{name}
 Summary:        Python 3 bindings for MaterialX
+BuildRequires:  help2man
 BuildRequires:  python3-devel
 BuildRequires:  pkgconfig(pybind11)
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}-data = %{version}-%{release}
 
 %description -n python3-%{name}
 Python bindings for MaterialX material standard.
@@ -143,16 +148,24 @@ Interactive viewer for MaterialX materials.
 # Remove bundled assets
 find . -type f \( -name '*.tt[cf]' -o -name '*.ot[cf]' -o -name '*.woff*' \) -delete
 
-# Fix installation path for cmake configuration
-sed -i "s|@PACKAGE_CMAKE_INSTALL_PREFIX@/libraries|%{_datadir}/%{name}/libraries/|" \
-        cmake/modules/MaterialXConfig.cmake.in
-sed -i "s|@PACKAGE_CMAKE_INSTALL_PREFIX@/python|%{python3_sitelib}/%{name}/|" \
-        cmake/modules/MaterialXConfig.cmake.in
-sed -i "s|@PACKAGE_CMAKE_INSTALL_PREFIX@/resources|%{_datadir}/%{name}/resources/|" \
-        cmake/modules/MaterialXConfig.cmake.in
+# Export Fedora data paths, including the upstream 1.39.6 stdlib placeholder.
+sed -i \
+    -e 's|@PACKAGE_CMAKE_INSTALL_PREFIX@/@MATERIALX_INSTALL_STDLIB_PATH@|%{_datadir}/%{name}/libraries|' \
+    -e 's|@PACKAGE_CMAKE_INSTALL_PREFIX@/libraries|%{_datadir}/%{name}/libraries|' \
+    -e 's|@PACKAGE_CMAKE_INSTALL_PREFIX@/resources|%{_datadir}/%{name}/resources|' \
+    cmake/modules/MaterialXConfig.cmake.in
 
-# Fix executable
-%py3_shebang_fix .
+%if %{with python}
+# Python bindings are a separate RPM, not a prerequisite for C++ consumers.
+# https://bugzilla.redhat.com/show_bug.cgi?id=2441663
+sed -i \
+    -e 's|@PACKAGE_CMAKE_INSTALL_PREFIX@/python|%{materialx_python_dir}|' \
+    -e 's/set_and_check(MATERIALX_PYTHON_DIR/set(MATERIALX_PYTHON_DIR/' \
+    cmake/modules/MaterialXConfig.cmake.in
+%py3_shebang_fix python/Scripts
+# These are importable modules, not executable scripts.
+sed -i '1{/^#!/d;}' python/MaterialX/{datatype,main}.py
+%endif
 
 #========================================
 # Build Configuration
@@ -165,14 +178,22 @@ sed -i "s|@PACKAGE_CMAKE_INSTALL_PREFIX@/resources|%{_datadir}/%{name}/resources
     -DCMAKE_INSTALL_LIBDIR=%{_libdir} \
     -DMATERIALX_BUILD_SHARED_LIBS=ON \
     -DMATERIALX_BUILD_TESTS=ON \
+%if %{with openimageio}
+    -DMATERIALX_BUILD_OIIO=ON \
+%else
+    -DMATERIALX_BUILD_OIIO=OFF \
+%endif
 %if %{with viewer}
     -DMATERIALX_BUILD_VIEWER=ON \
     -DMATERIALX_BUILD_GRAPH_EDITOR=ON \
 %endif
 %if %{with python}
     -DMATERIALX_BUILD_PYTHON=ON \
-    -DMATERIALX_PYTHON_FOLDER_NAME=%{python3_sitelib}/%{name} \
-    -DPYTHON_EXECUTABLE=%{__python3} \
+    -DMATERIALX_PYTHON_EXECUTABLE=%{__python3} \
+    -DPYBIND11_FINDPYTHON=ON \
+    -DPython_EXECUTABLE=%{__python3} \
+%else
+    -DMATERIALX_BUILD_PYTHON=OFF \
 %endif
 
 %cmake_build
@@ -184,20 +205,43 @@ sed -i "s|@PACKAGE_CMAKE_INSTALL_PREFIX@/resources|%{_datadir}/%{name}/resources
 %install
 %cmake_install
 
+# Upstream left an empty header at the former shader generator location.
+# Preserve compatibility for consumers including the old path.
+old_header=%{buildroot}%{_includedir}/MaterialXGenShader/HwShaderGenerator.h
+test -s %{buildroot}%{_includedir}/MaterialXGenHw/HwShaderGenerator.h
+if [ -f "$old_header" ] && [ ! -s "$old_header" ]; then
+    printf '#pragma once\n#include <MaterialXGenHw/HwShaderGenerator.h>\n' > "$old_header"
+fi
+
 %if %{with python}
-install -dp %{buildroot}%{_bindir}
-rm %{buildroot}%{_prefix}/python/Scripts/README.md
+# Move the complete upstream Python package (including extension modules).
+install -d %{buildroot}%{python3_sitearch} %{buildroot}%{_bindir}
+mv %{buildroot}%{_prefix}/python/MaterialX %{buildroot}%{materialx_python_dir}
+# Preserve the historical Fedora lowercase import name.
+ln -s MaterialX %{buildroot}%{python3_sitearch}/%{name}
+# Share the standard library with the data subpackage instead of duplicating it.
+python_data=%{buildroot}%{materialx_python_dir}/share/%{name}
+system_data=%{buildroot}%{_datadir}/%{name}
+# Only replace the duplicate library tree after verifying identical contents.
+# The system tree may contain additional files.
+while IFS= read -r -d '' file; do
+    cmp "$file" "$system_data/libraries/${file#"$python_data/libraries/"}"
+done < <(find "$python_data/libraries" -type f -print0)
+rm -r "$python_data/libraries"
+ln -s "$(realpath --relative-to="$python_data" "$system_data/libraries")" "$python_data/libraries"
+
 for file in %{buildroot}%{_prefix}/python/Scripts/*.py; do
-          name="${file%.py}"
-          chmod +x "$file"
-          mv "$file" $name
+    # OIIO loader is a sample with additional optional Python dependencies.
+    [ "$(basename "$file")" != oiio_loader.py ] || continue
+    install -pm755 "$file" "%{buildroot}%{_bindir}/$(basename "$file" .py)"
 done
-chmod +x %{buildroot}%{_prefix}/python/MaterialX/*.py
-mv %{buildroot}%{_prefix}/python/Scripts/* %{buildroot}%{_bindir}
-mv %{buildroot}%{_prefix}/python/MaterialX/* %{buildroot}%{python3_sitelib}/%{name}
-rm -rvf %{buildroot}%{_prefix}/python
-rm -rvf %{buildroot}%{python3_sitelib}/%{name}/%{_prefix}
+rm -r %{buildroot}%{_prefix}/python
 %endif
+
+
+# Package the library README only in the standard documentation directory.
+cmp libraries/README.md %{buildroot}%{_datadir}/%{name}/libraries/README.md
+rm %{buildroot}%{_datadir}/%{name}/libraries/README.md
 
 # License documentation
 install -Dpm644 LICENSE -t %{buildroot}%{_licensedir}/%{name}/
@@ -233,16 +277,17 @@ for app in viewer graph-editor; do
 done
 %endif
 
-# Generate and install man pages.
-install -d '%{buildroot}%{_mandir}/man1'
-for cmd in %{buildroot}%{_bindir}/*
-do
-  LD_LIBRARY_PATH='%{buildroot}%{_libdir}' \
-      help2man \
-      --no-info --no-discard-stderr --version-string='%{version}' \
-      --output="%{buildroot}%{_mandir}/man1/$(basename "${cmd}").1" \
-      "${cmd}"
+# Generate manual pages for the Python command-line tools only.
+%if %{with python}
+install -d %{buildroot}%{_mandir}/man1
+for cmd in baketextures creatematerial generateshader genmdl mxdoc mxformat mxspec mxvalidate pybind_docs translateshader writenodegraphs; do
+    LD_LIBRARY_PATH=%{buildroot}%{_libdir} \
+    PYTHONPATH=%{buildroot}%{python3_sitearch} \
+        help2man --no-info --no-discard-stderr --version-string='%{version}' \
+        --output="%{buildroot}%{_mandir}/man1/${cmd}.1" \
+        "%{buildroot}%{_bindir}/${cmd}"
 done
+%endif
 
 #========================================
 # Test
@@ -251,6 +296,23 @@ done
 # Exclude tests that require a display (GLSL) or have OSL rendering issues in mock environment
 %ctest -- -E "Render_GLSL_TestSuite|GenReference_OSL_Reference|Render_OSL_TestSuite"
 
+%if %{with python}
+# Verify the staged extension modules and the public upstream import name.
+LD_LIBRARY_PATH=%{buildroot}%{_libdir} \
+PYTHONPATH=%{buildroot}%{python3_sitearch} \
+    %{__python3} -c 'import MaterialX as mx; assert mx.getVersionString() == "%{version}"; assert mx.createDocument() is not None'
+
+# Verify the shared Python standard library path resolves inside the buildroot.
+test -f %{buildroot}%{materialx_python_dir}/share/%{name}/libraries/stdlib/stdlib_defs.mtlx
+
+# The exported configuration must not require the optional Python directory.
+config=%{buildroot}%{_libdir}/cmake/MaterialX/MaterialXConfig.cmake
+grep -F 'set(MATERIALX_PYTHON_DIR "%{materialx_python_dir}")' "$config"
+if grep -q 'set_and_check(MATERIALX_PYTHON_DIR' "$config"; then
+    exit 1
+fi
+%endif
+
 #========================================
 # File Manifest
 #========================================
@@ -258,46 +320,45 @@ done
 %files
 %license LICENSE licensepack/*
 %doc README.md CHANGELOG.md THIRD-PARTY.md
-%dir %{_datadir}/%{name}
-%if %{with openimageio}
-%{_bindir}/baketextures
-%{_bindir}/comparenodedefs
-%{_bindir}/creatematerial
-%{_bindir}/generateshader
-%{_bindir}/genmdl
-%{_bindir}/mxdoc
-%{_bindir}/mxformat
-%{_bindir}/mxvalidate
-%{_bindir}/oiio_loader
-%{_bindir}/pybind_docs
-%{_bindir}/translateshader
-%{_bindir}/writenodegraphs
-%{_mandir}/man1/baketextures.1.gz
-%{_mandir}/man1/comparenodedefs.1.gz
-%{_mandir}/man1/creatematerial.1.gz
-%{_mandir}/man1/generateshader.1.gz
-%{_mandir}/man1/genmdl.1.gz
-%{_mandir}/man1/mxdoc.1.gz
-%{_mandir}/man1/mxformat.1.gz
-%{_mandir}/man1/mxvalidate.1.gz
-%{_mandir}/man1/oiio_loader.1.gz
-%{_mandir}/man1/pybind_docs.1.gz
-%{_mandir}/man1/translateshader.1.gz
-%{_mandir}/man1/writenodegraphs.1.gz
-%endif
 %{_libdir}/libMaterialX*.so.{1,%{version}}
 
 %files data
+%doc libraries/README.md
 %{_datadir}/%{name}/
 
 %files devel
+%doc README.md
 %{_includedir}/MaterialX*
 %{_libdir}/libMaterialX*.so
 %{_libdir}/cmake/MaterialX/
 
 %if %{with python}
 %files -n python3-%{name}
-%{python3_sitelib}/%{name}
+%doc python/Scripts/oiio_loader.py
+%{materialx_python_dir}/
+%{python3_sitearch}/%{name}
+%{_bindir}/baketextures
+%{_bindir}/creatematerial
+%{_bindir}/generateshader
+%{_bindir}/genmdl
+%{_bindir}/mxdoc
+%{_bindir}/mxformat
+%{_bindir}/mxspec
+%{_bindir}/mxvalidate
+%{_bindir}/pybind_docs
+%{_bindir}/translateshader
+%{_bindir}/writenodegraphs
+%{_mandir}/man1/baketextures.1*
+%{_mandir}/man1/creatematerial.1*
+%{_mandir}/man1/generateshader.1*
+%{_mandir}/man1/genmdl.1*
+%{_mandir}/man1/mxdoc.1*
+%{_mandir}/man1/mxformat.1*
+%{_mandir}/man1/mxspec.1*
+%{_mandir}/man1/mxvalidate.1*
+%{_mandir}/man1/pybind_docs.1*
+%{_mandir}/man1/translateshader.1*
+%{_mandir}/man1/writenodegraphs.1*
 %endif
 
 %if %{with viewer}

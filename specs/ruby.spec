@@ -1050,8 +1050,8 @@ make -C %{_vpath_builddir} -s runruby TESTRUN_SCRIPT="-e \" \
   module Gem; end; \
   require 'rubygems/vendor/optparse/lib/optparse'; \
   puts '%%{rubygems_optparse_version}: %{rubygems_optparse_version}'; \
-  puts %Q[Gem::OptionParser::Version: #{Gem::OptionParser::Version}]; \
-  exit 1 if Gem::OptionParser::Version != '%{rubygems_optparse_version}'; \
+  puts %Q[Gem::OptionParser::VERSION: #{Gem::OptionParser::VERSION}]; \
+  exit 1 if Gem::OptionParser::VERSION != '%{rubygems_optparse_version}'; \
 \""
 
 # SecureRandom.

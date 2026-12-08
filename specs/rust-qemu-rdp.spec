@@ -26,8 +26,39 @@ Org.qemu.Display1 RDP server.}
 
 %package     -n %{crate}
 Summary:        %{summary}
-# FIXME: paste output of %%cargo_license_summary here
-License:        # FIXME
+# (MIT OR Apache-2.0) AND Unicode-3.0
+# (MIT OR Apache-2.0) AND Unicode-DFS-2016
+# Apache-2.0
+# Apache-2.0 OR ISC OR MIT
+# Apache-2.0 OR MIT
+# Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+# BSD-2-Clause OR Apache-2.0 OR MIT
+# BSD-3-Clause
+# BSD-3-Clause OR Apache-2.0
+# ISC
+# ISC AND (Apache-2.0 OR ISC)
+# ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)
+# MIT
+# MIT OR Apache-2.0
+# MPL-2.0
+# Unicode-3.0
+# Unlicense OR MIT
+License:        MIT %{shrink:
+    AND Apache-2.0
+    AND BSD-3-Clause
+    AND ISC
+    AND MPL-2.0
+    AND Unicode-3.0
+    AND Unicode-DFS-2016
+    AND (Apache-2.0 OR ISC)
+    AND (Apache-2.0 OR ISC OR MIT)
+    AND (Apache-2.0 OR ISC OR MIT-0)
+    AND (Apache-2.0 OR MIT)
+    AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT)
+    AND (BSD-2-Clause OR Apache-2.0 OR MIT)
+    AND (BSD-3-Clause OR Apache-2.0)
+    AND (Unlicense OR MIT)
+    }
 # LICENSE.dependencies contains a full license breakdown
 
 %description -n %{crate} %{_description}

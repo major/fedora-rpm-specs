@@ -158,9 +158,17 @@
 %endif
 %if 0%{?rhel} >= 10
 %ifarch x86_64
-%global build_cross 0
+%global build_cross 1
+%else
+%if 0%{?rhel} >= 11
+%ifnarch %{ix86}
+%global build_cross 1
 %else
 %global build_cross 0
+%endif
+%else
+%global build_cross 0
+%endif
 %endif
 %else
 %dnl rhel != 10
@@ -175,7 +183,7 @@
 %endif
 %endif
 %if 0%{?rhel} >= 10
-%global build_sysroot 0
+%global build_sysroot 1
 %else
 %if 0%{?fedora} >= 46
 %global build_sysroot 1
@@ -365,6 +373,7 @@ Patch9: gcc16-Wno-format-security.patch
 Patch10: gcc16-rh1574936.patch
 Patch11: gcc16-d-shared-libphobos.patch
 Patch12: gcc16-pr119006.patch
+Patch13: gcc16-pr129275.patch
 
 Patch50: isl-rh2155127.patch
 
@@ -1011,8 +1020,10 @@ Summary: Cross targeted AArch64 gcc for developer use.  Not intended for product
 Provides: cross-gcc-aarch64 = %{version}-%{release}
 %if %{build_cross}
 Requires: cross-binutils-aarch64 >= 2.41
+%ifnarch aarch64
 BuildRequires: cross-binutils-aarch64 >= 2.41
 BuildRequires: sysroot-aarch64-%{sysroot_dist}-glibc >= 2.39
+%endif
 %endif
 # Don't provide e.g. liblto_plugin.so()(64bit).
 AutoReqProv: no
@@ -1060,8 +1071,10 @@ Summary: Cross targeted PPC64le gcc for developer use.  Not intended for product
 Provides: cross-gcc-ppc64le = %{version}-%{release}
 %if %{build_cross}
 Requires: cross-binutils-ppc64le >= 2.41
+%ifnarch ppc64le
 BuildRequires: cross-binutils-ppc64le >= 2.41
 BuildRequires: sysroot-ppc64le-%{sysroot_dist}-glibc >= 2.39
+%endif
 %endif
 # Don't provide e.g. liblto_plugin.so()(64bit).
 AutoReqProv: no
@@ -1109,8 +1122,10 @@ Summary: Cross targeted S/390 gcc for developer use.  Not intended for productio
 Provides: cross-gcc-s390x = %{version}-%{release}
 %if %{build_cross}
 Requires: cross-binutils-s390x >= 2.41
+%ifnarch s390x
 BuildRequires: cross-binutils-s390x >= 2.41
 BuildRequires: sysroot-s390x-%{sysroot_dist}-glibc >= 2.39
+%endif
 %endif
 # Don't provide e.g. liblto_plugin.so()(64bit).
 AutoReqProv: no
@@ -1158,8 +1173,10 @@ Summary: Cross targeted x86-64 gcc for developer use.  Not intended for producti
 Provides: cross-gcc-x86_64 = %{version}-%{release}
 %if %{build_cross}
 Requires: cross-binutils-x86_64 >= 2.41
+%ifnarch x86_64
 BuildRequires: cross-binutils-x86_64 >= 2.41
 BuildRequires: sysroot-x86_64-%{sysroot_dist}-glibc >= 2.39
+%endif
 %endif
 # Don't provide e.g. liblto_plugin.so()(64bit).
 AutoReqProv: no
@@ -1809,10 +1826,14 @@ for crossarch in %{cross_targets}; do
 %ifarch ppc64le
       continue
 %endif
+%if 0%{?rhel} >= 11
+      CONFIGURE_OPTS_FOR_ARCH="--with-cpu-32=power10 --with-tune-32=power11 --with-cpu-64=power10 --with-tune-64=power11"
+%else
 %if 0%{?rhel} >= 10
       CONFIGURE_OPTS_FOR_ARCH="--with-cpu-32=power9 --with-tune-32=power10 --with-cpu-64=power9 --with-tune-64=power10"
 %else
       CONFIGURE_OPTS_FOR_ARCH="--with-cpu-32=power8 --with-tune-32=power8 --with-cpu-64=power8 --with-tune-64=power8"
+%endif
 %endif
       CONFIGURE_OPTS_FOR_ARCH="$CONFIGURE_OPTS_FOR_ARCH --enable-secureplt --with-long-double-format=ieee --enable-targets=powerpcle-linux"
       ;;
@@ -2145,13 +2166,13 @@ for crossarch in %{cross_targets}; do
   rm -rf %{buildroot}%{_prefix}/$crossarch/lib64/libubsan.so.*
 
   # Move libgomp.spec to where it belongs for %files.
-  mv $crossarch/libgomp/libgomp.spec $CROSS_LIBPATH
+  cp -a $crossarch/libgomp/libgomp.spec $CROSS_LIBPATH
   # Likewise for libitm.spec
   %if %{build_libitm}
-  mv $crossarch/libitm/libitm.spec $CROSS_LIBPATH
+  cp -a $crossarch/libitm/libitm.spec $CROSS_LIBPATH
   %endif
   # Likewise for libsanitizer.spec
-  mv $crossarch/libsanitizer/libsanitizer.spec $CROSS_LIBPATH
+  cp -a $crossarch/libsanitizer/libsanitizer.spec $CROSS_LIBPATH
 
   # Workaround for Fedora/ELN cross-binutils providing *-linux-gnu-{as,ld} etc.
   # programs rather then the RHEL *-redhat-linux-{as,ld} etc.

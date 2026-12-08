@@ -38,6 +38,7 @@ cat pyproject.toml
 
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 

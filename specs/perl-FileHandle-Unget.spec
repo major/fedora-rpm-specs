@@ -1,29 +1,18 @@
 Summary:	A FileHandle that supports ungetting of multiple bytes
 Name:		perl-FileHandle-Unget
-Version:	0.1634
-Release:	24%{?dist}
+Version:	0.1701
+Release:	1%{?dist}
 License:	GPL-2.0-only
 URL:		https://metacpan.org/release/FileHandle-Unget
 Source0:	https://cpan.metacpan.org/modules/by-module/FileHandle/FileHandle-Unget-%{version}.tar.gz
 BuildArch:	noarch
 # Module Build
 BuildRequires:	coreutils
-BuildRequires:	findutils
 BuildRequires:	make
 BuildRequires:	perl-generators
 BuildRequires:	perl-interpreter
-BuildRequires:	perl(base)
-BuildRequires:	perl(Carp)
-BuildRequires:	perl(Cwd)
-BuildRequires:	perl(ExtUtils::MakeMaker)
-BuildRequires:	perl(ExtUtils::Manifest)
-BuildRequires:	perl(Fcntl)
-BuildRequires:	perl(File::Find)
-BuildRequires:	perl(File::Path)
-BuildRequires:	perl(File::Spec)
-BuildRequires:	perl(FindBin)
-BuildRequires:	perl(lib)
-BuildRequires:	perl(warnings)
+BuildRequires:	perl(:VERSION) >= 5.8.1
+BuildRequires:	perl(ExtUtils::MakeMaker) >= 6.76
 # Module Runtime
 BuildRequires:	perl(bytes)
 BuildRequires:	perl(Exporter)
@@ -31,21 +20,19 @@ BuildRequires:	perl(FileHandle)
 BuildRequires:	perl(Scalar::Util) >= 1.14
 BuildRequires:	perl(strict)
 BuildRequires:	perl(Symbol)
-BuildRequires:	perl(vars)
+BuildRequires:	perl(warnings)
 # Test Suite
 BuildRequires:	perl(Config)
 BuildRequires:	perl(Data::Dumper)
-BuildRequires:	perl(File::Slurper)
 BuildRequires:	perl(File::Spec::Functions)
 BuildRequires:	perl(File::Temp)
-BuildRequires:	perl(Test::Compile)
+BuildRequires:	perl(lib)
 BuildRequires:	perl(Test::More)
-BuildRequires:	perl(UNIVERSAL::require)
+BuildRequires:	perl(vars)
 # Optional Tests
 BuildRequires:	perl(Devel::Leak)
-BuildRequires:	perl(Test::Pod)
 # Dependencies
-Provides:	perl(FileHandle::Unget) = %{version}
+# (none)
 
 %description
 FileHandle::Unget is a drop-in replacement for FileHandle that allows more
@@ -57,12 +44,11 @@ string of bytes back on the input.
 %setup -q -n FileHandle-Unget-%{version}
 
 %build
-perl Makefile.PL INSTALLDIRS=vendor
-make %{?_smp_mflags}
+perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
+%{make_build}
 
 %install
-make pure_install DESTDIR=%{buildroot}
-find %{buildroot} -type f -name .packlist -delete
+%{make_install}
 %{_fixperms} -c %{buildroot}
 
 %check
@@ -70,11 +56,36 @@ make test
 
 %files
 %license LICENSE
-%doc CHANGES README TODO
+%doc Changes README.md
 %{perl_vendorlib}/FileHandle/
 %{_mandir}/man3/FileHandle::Unget.3*
 
 %changelog
+* Mon Dec  7 2026 Paul Howarth <paul@city-fan.org> - 0.1701-1
+- Update to 0.1701
+  - Fix minimum perl version
+  - Switch the build from Module::Install to plain ExtUtils::MakeMaker
+  - Report bugs on GitHub Issues instead of RT
+  - Move the POD and Perl::Critic checks to author tests in xt/author, and drop
+    the compile test, so users no longer need Test::Compile to install
+  - Add GitHub Actions CI for Linux (perl 5.8 to latest), macOS and Windows
+  - Require perl 5.8.1, the oldest version modern CPAN tools support
+  - Use a plain version string, which every toolchain can parse
+  - Enable warnings in the module, and silence only the expected "untie
+    attempted" warning instead of turning off all warnings around untie
+  - Declare package variables with "our" instead of "use vars"
+  - Drop the File::Slurper test dependency; the tests now need only core modules
+  - Rename CHANGES to Changes in the standard format, with an author test to
+    keep it that way
+  - Convert the README to Markdown (README.md) and refresh it: current
+    install instructions, GitHub links, and remove a security note that did
+    not apply to this module
+  - Add a release workflow that uploads to CPAN after the maintainer approves
+    it, then creates a GitHub release
+  - Shorten the README's dependency notes, and keep the copyright year only in
+    the README
+- Use %%{make_build} and %%{make_install}
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.1634-24
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

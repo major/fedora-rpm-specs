@@ -2,10 +2,10 @@
 
 Name:           python-xapian-haystack
 Version:        4.0.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A Xapian backend for Haystack
 
-License:        GPL-2.0-only
+License:        GPL-2.0-or-later
 URL:            https://github.com/notanumber/xapian-haystack
 Source0:        %{url}/archive/%{version}/xapian-haystack-%{version}.tar.gz
 BuildArch:      noarch
@@ -42,6 +42,10 @@ Requires:       python3-xapian >= 1.4
 %{python3_sitelib}/xapian_haystack-%{version}.dist-info/
 
 %changelog
+* Thu Dec 07 2026 Michal Konecny <zlopez@fedoraproject.org> - 4.0.0-4
+- Update license to match the upstream
+- Resolves: rhbz#2588562
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.0-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

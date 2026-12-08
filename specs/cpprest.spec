@@ -3,34 +3,27 @@
 %undefine __cmake_in_source_build
 %define major 2
 %define minor 10
+
+# Tag: v2.10.21+cpprest-lts
+%global ver 2.10.21
+%global ltsver cpprest-lts
+# Underscore used in basever, because dash (-) is not allowed.
+%global basever %{ver}+cpprest_lts
+
 Name:           cpprest
-Version:        2.10.19
-Release:        14%{?dist}
+Version:        %{basever}
+Release:        1%{?dist}
 Summary:        C++ REST library
 License:        MIT
 Url:            https://github.com/Microsoft/cpprestsdk
-Source0:        https://github.com/Microsoft/cpprestsdk/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-# Disable outside, failing and sometimes failing tests
-Patch1:         cpprest-2.10.17-disable-outside-and-failing-tests.patch
-# Disable tests with long timeouts
-Patch2:         cpprest-2.10.9-disable-tests-long-timeouts.patch
-# Disable test extract_floating_point, which fails on ppc64le and aarch64
-Patch3:         cpprest-2.10.9-disable-test-extract_floating_point.patch
-# Revert "libcpprestsdk: fix building as a static library (#1344)"
-# https://github.com/microsoft/cpprestsdk/pull/1401
-Patch4:         cpprest-2.10.16-revert_commit_cb7ca74.patch
-# Fix Boost asio errors
-# Patch modified from:
-# https://github.com/microsoft/vcpkg/pull/42678
-# https://raw.githubusercontent.com/microsoft/vcpkg/566f949/ports/cpprestsdk/fix-asio-error.patch
-# Additionally fixed: Release/tests/functional/pplx/pplx_test/pplx_op_test.cpp
-Patch5:         cpprest-2.10.19-fix-boost-asio-errors.patch
+# Url of updated, maintained fork: https://github.com/cpprest-lts/cpprestsdk
+Source0:        https://github.com/cpprest-lts/cpprestsdk/archive/v%{ver}+%{ltsver}.tar.gz#/%{name}-%{ver}+%{ltsver}.tar.gz
 
-BuildRequires:  boost-devel >= 1.55
+BuildRequires:  boost-devel >= 1.66
 # The lowest version in currently supported Fedora was tested under F27: brotli-devel 0.6.0
 BuildRequires:  pkgconfig(libbrotlidec) >= 0.6.0
 BuildRequires:  pkgconfig(libbrotlienc) >= 0.6.0
-BuildRequires:  cmake >= 3.1
+BuildRequires:  cmake >= 3.10
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig(openssl) >= 1.0
 %if 0%{?fedora} >= 40 && 0%{?fedora} < 45
@@ -60,7 +53,7 @@ project aims to help C++ developers connect to and interact with services.
 Development files.
 
 %prep
-%autosetup -n cpprestsdk-%{version} -p1
+%autosetup -n cpprestsdk-%{ver}-%{ltsver} -p1
 # Remove bundled sources of websocketpp
 rm -r Release/libs
 # Remove file ThirdPartyNotices.txt, which is associated to websocketpp
@@ -80,14 +73,8 @@ cd Release
 %cmake_install
 
 %check
-%ifarch ppc64 s390x
-# Do not run tests for ppc64 and s390x, because of many failing, even crashing tests
-# See https://koji.fedoraproject.org/koji/taskinfo?taskID=20183925
-%else
-# Run tests for the other buildArchs like x86_64, ppc64le, aarch64, i686, armv7hl
-cd Release/%{_vpath_builddir}/Binaries
-./test_runner *_test.so ||:
-%endif
+cd Release
+%ctest --verbose -LE network
 
 %ldconfig_scriptlets
 
@@ -105,6 +92,17 @@ cd Release/%{_vpath_builddir}/Binaries
 
 
 %changelog
+* Mon Dec 07 2026 Wolfgang Stöggl <c72578@yahoo.de> - 2.10.21+cpprest_lts
+- Switch to updated, maintained fork:
+  https://github.com/cpprest-lts/cpprestsdk
+
+- Drop patches (fixed upstream):
+  cpprest-2.10.16-revert_commit_cb7ca74.patch
+  cpprest-2.10.17-disable-outside-and-failing-tests.patch
+  cpprest-2.10.19-fix-boost-asio-errors.patch
+  cpprest-2.10.9-disable-test-extract_floating_point.patch
+  cpprest-2.10.9-disable-tests-long-timeouts.patch
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.10.19-14
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

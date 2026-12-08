@@ -3,7 +3,7 @@
 
 Name:               python-scour
 Version:            0.38.2
-Release:            19%{?dist}
+Release:            20%{?dist}
 Summary:            %{sum}
 
 # All files are Apache-2.0 except scour/svg_regex.py
@@ -11,6 +11,8 @@ Summary:            %{sum}
 License:            Apache-2.0 AND BSD-3-Clause
 URL:                https://github.com/scour-project/scour
 Source0:            %{url}/archive/v%{version}/%{modname}-%{version}.tar.gz
+# Fix compatibility with Python 3.16's stricter minidom namespace checks
+Patch:              scour-xmlns-namespace.patch
 
 BuildRequires:      python3-devel
 BuildRequires:      python3-setuptools
@@ -46,7 +48,7 @@ Requires: python3-packaging
 
 
 %prep
-%autosetup -n %{modname}-%{version}
+%autosetup -p1 -n %{modname}-%{version}
 
 # Better safe than sorry
 find . -type f -name '*.py' -exec sed -i /env\ python/d {} ';'
@@ -75,6 +77,9 @@ find . -type f -name '*.py' -exec sed -i /env\ python/d {} ';'
 
 
 %changelog
+* Thu Nov 26 2026 Karolina Surma <ksurma@redhat.com> - 0.38.2-20
+- Fix compatibility with Python 3.16
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.38.2-19
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

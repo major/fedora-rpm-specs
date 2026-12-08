@@ -1,6 +1,6 @@
 Name:           wlr-randr
 Version:        0.5.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        An xrandr clone for wlroots compositors
 
 # Overall project license: MIT
@@ -14,10 +14,10 @@ URL:            https://gitlab.freedesktop.org/emersion/wlr-randr
 Source0:        %{url}/-/releases/v%{version}/downloads/%{name}-%{version}.tar.gz
 Source1:        %{url}/-/releases/v%{version}/downloads/%{name}-%{version}.tar.gz.sig
 # 0FDE7BE0E88F5E48: emersion <contact@emersion.fr>
-Source2:        https://emersion.fr/.well-known/openpgpkey/hu/dj3498u4hyyarh35rkjfnghbjxug6b19#/gpgkey-0FDE7BE0E88F5E48.gpg
+Source2:        https://keys.openpgp.org/vks/v1/by-fingerprint/34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48#/gpgkey-0FDE7BE0E88F5E48.asc
 
 BuildRequires:  gcc
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 BuildRequires:  meson
 BuildRequires:  pkgconfig(scdoc)
 BuildRequires:  pkgconfig(wayland-client)
@@ -27,7 +27,7 @@ BuildRequires:  pkgconfig(wayland-scanner)
 wlr-randr is an xrandr clone for wlroots compositors
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup
 
 %build
@@ -44,6 +44,9 @@ wlr-randr is an xrandr clone for wlroots compositors
 %{_mandir}/man1/wlr-randr.1*
 
 %changelog
+* Wed Nov 04 2026 Jakub Jelen <jjelen@redhat.com> - 0.5.0-5
+- Verify upstream source signatures with openpgpverify
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.5.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

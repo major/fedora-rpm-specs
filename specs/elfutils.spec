@@ -4,7 +4,7 @@
 
 Name: elfutils
 Version: 0.197
-%global baserelease 3
+%global baserelease 4
 Release: %{baserelease}%{?dist}
 URL: http://elfutils.org/
 %global source_url https://sourceware.org/pub/elfutils/%{version}/
@@ -382,8 +382,8 @@ trap 'cat config.log' EXIT
 # URLs pointing to their respective servers.  RHEL and Amazon Linux do
 # not configure a default server.
 %configure CFLAGS="$RPM_OPT_FLAGS" \
-%if "%{?dist_debuginfod_url}"
 	--enable-debuginfod \
+%if "%{?dist_debuginfod_url}"
 	--enable-debuginfod-urls="%{dist_debuginfod_url}" \
 %endif
 %if %{enable_stackprof}
@@ -545,10 +545,8 @@ fi
 %{_mandir}/man1/debuginfod-find.1*
 %{_mandir}/man7/debuginfod*.7*
 %config(noreplace) %{_sysconfdir}/profile.d/*
-%if "%{?dist_debuginfod_url}"
 %config(noreplace) %{_sysconfdir}/debuginfod/*
 %config(noreplace) %{_datadir}/fish/vendor_conf.d/*
-%endif
 
 %files debuginfod-client-devel
 %{_libdir}/pkgconfig/libdebuginfod.pc
@@ -587,6 +585,9 @@ exit 0
 %systemd_postun_with_restart debuginfod.service
 
 %changelog
+* Thu Nov 12 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 0.197-4
+- Use dist_debuginfod_url only for configure --enable-debuginfod-urls=
+
 * Tue Nov  3 2026 Mark Wielaard <mjw@fedoraproject.org> = 0.197-3
 - Update source_url to use https (not ftp)
 - Rename Source to Source0, add Source1 signature and Source2 the

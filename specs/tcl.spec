@@ -1,6 +1,6 @@
 %global xver 9
 %global yver 0
-%global zver 4
+%global zver 5
 
 %global majorver %{xver}.%{yver}
 %global vers %{majorver}.%{zver}
@@ -160,6 +160,10 @@ ln -s %{_bindir}/tclsh %{_bindir}/tclsh%{majorver} %{buildroot}%{_usr}/bin/
 %{_libdir}/pkgconfig/tcl.pc
 
 %changelog
+* Mon Dec 07 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 1:9.0.5-1
+- New version
+  Resolves: rhbz#2591277
+
 * Thu Oct 08 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 1:9.0.4-1
 - New version
   Resolves: rhbz#2543920

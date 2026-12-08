@@ -6,10 +6,13 @@ The KIWI Image System provides an operating system image builder \
 for Linux supported hardware platforms as well as for virtualization \
 and cloud systems like Xen, KVM, VMware, EC2 and more.
 
+# Bootstrap plugin builds
+%bcond bootstrap 0
+
 %bcond check 1
 
 Name:           kiwi
-Version:        11.1.16
+Version:        11.1.30
 Release:        1%{?dist}
 URL:            http://osinside.github.io/kiwi/
 Summary:        Flexible operating system image builder
@@ -30,7 +33,9 @@ Patch1001:      1001-Use-buildah-by-default-for-OCI-image-builds.patch
 ## Use isomd5sum instead of checkmedia by default for tagging ISO files
 ## TODO: Consider getting checkmedia into Fedora?
 Patch1002:      1002-Use-isomd5sum-by-default-for-tagging-ISO-files.patch
-
+## Drop mandatory dependency on OBS source locator plugin
+## TODO: Consider converting the dependency into an extra upstream
+Patch1003:      1003-Drop-mandatory-dependency-on-OBS-source-locator-plug.patch
 
 BuildRequires:  bash-completion
 BuildRequires:  dracut
@@ -54,6 +59,7 @@ BuildRequires:  python3dist(pytest-xdist)
 
 %description %{desc}
 
+%dnl --------------------------------------------------------------------------------
 
 %package systemdeps-core
 Summary:        KIWI - Core host system dependencies
@@ -115,6 +121,11 @@ Obsoletes:      %{name}-tools < %{version}-%{release}
 This metapackage installs the necessary system dependencies
 to run KIWI.
 
+%files systemdeps-core
+# Empty metapackage
+
+%dnl --------------------------------------------------------------------------------
+
 %package systemdeps-boxbuild
 Summary:        KIWI - host requirements for building in a self contained box
 Requires:       %{name}-systemdeps-core = %{version}-%{release}
@@ -129,6 +140,11 @@ Host setup helper to pull in all packages required/useful on
 the build host to build images in a self contained virtual
 machine or container via the kiwi-ng system boxbuild command
 
+%files systemdeps-boxbuild
+# Empty metapackage
+
+%dnl --------------------------------------------------------------------------------
+
 %if 0%{?fedora}
 %package systemdeps-pkgmgr-zypper
 Summary:        KIWI - Zypper package manager support
@@ -140,7 +156,12 @@ Requires:       %{name}-systemdeps-core = %{version}-%{release}
 %description systemdeps-pkgmgr-zypper
 This metapackage exposes support for Zypper as a package
 manager for image builds in KIWI.
+
+%files systemdeps-pkgmgr-zypper
+# Empty metapackage
 %endif
+
+%dnl --------------------------------------------------------------------------------
 
 %ifnarch ppc64 %{ix86}
 %package systemdeps-containers
@@ -160,9 +181,12 @@ Requires:       appx-util
 %description systemdeps-containers
 Host setup helper to pull in all packages required/useful on
 the build host to build container images e.g docker, wsl.
-%endif
 
-%ifnarch ppc64 %{ix86}
+%files systemdeps-containers
+# Empty metapackage
+
+%dnl --------------------------------------------------------------------------------
+
 # buildah isn't available on ppc64 or x86_32
 %package systemdeps-stackbuild
 Summary:        KIWI - host requirements for building based on containers
@@ -177,7 +201,12 @@ Host setup helper to pull in all packages required/useful on
 the build host to store image root trees as containers and
 to build images based on containers via the kiwi-ng system
 stash and kiwi-ng system stackbuild commands
+
+%files systemdeps-stackbuild
+# Empty metapackage
 %endif
+
+%dnl --------------------------------------------------------------------------------
 
 %if 0%{?fedora}
 %package systemdeps-enclaves
@@ -188,7 +217,12 @@ Requires:       eif_build
 %description systemdeps-enclaves
 Host setup helper to pull in all packages required/useful on
 the build host to build secure enclave images (e.g. AWS Nitro).
+
+%files systemdeps-enclaves
+# Empty metapackage
 %endif
+
+%dnl --------------------------------------------------------------------------------
 
 %package systemdeps-iso-media
 Summary:        KIWI - host requirements for live and install iso images
@@ -225,6 +259,11 @@ Requires:       kiwi-systemdeps-bootloaders = %{version}-%{release}
 %description systemdeps-iso-media
 Host setup helper to pull in all packages required/useful on
 the build host to build live and install iso images.
+
+%files systemdeps-iso-media
+# Empty metapackage
+
+%dnl --------------------------------------------------------------------------------
 
 %package systemdeps-bootloaders
 Summary:        KIWI - host requirements for configuring bootloaders
@@ -273,6 +312,11 @@ Requires:       kiwi-systemdeps-core = %{version}-%{release}
 Host setup helper to pull in all packages required/useful on
 the build host for configuring bootloaders on images.
 
+%files systemdeps-bootloaders
+# Empty metapackage
+
+%dnl --------------------------------------------------------------------------------
+
 %package systemdeps-filesystems
 Summary:        KIWI - host requirements for filesystems
 Provides:       kiwi-image:pxe
@@ -306,6 +350,11 @@ Requires:       kiwi-systemdeps-core = %{version}-%{release}
 Host setup helper to pull in all packages required/useful on
 the build host to build filesystem images
 
+%files systemdeps-filesystems
+# Empty metapackage
+
+%dnl --------------------------------------------------------------------------------
+
 %package systemdeps-disk-images
 Summary:        KIWI - host requirements for disk images
 Provides:       kiwi-image:oem
@@ -329,6 +378,11 @@ Requires:       util-linux
 Host setup helper to pull in all packages required/useful on
 the build host to build disk images
 
+%files systemdeps-disk-images
+# Empty metapackage
+
+%dnl --------------------------------------------------------------------------------
+
 %package systemdeps-image-validation
 Summary:        KIWI - host requirements for handling image descriptions better
 %if 0%{?fedora} || 0%{?rhel} >= 8
@@ -346,6 +400,11 @@ Host setup helper to pull in all packages required/useful on
 the build host to handling image descriptions better. This also
 includes reading of image descriptions for different markup
 languages
+
+%files systemdeps-image-validation
+# Empty metapackage
+
+%dnl --------------------------------------------------------------------------------
 
 %package systemdeps
 Summary:        KIWI - Host system dependencies
@@ -372,6 +431,10 @@ Recommends:     kiwi-systemdeps-pkgmgr-zypper = %{version}-%{release}
 Host setup helper to pull in all packages required/useful to
 leverage all functionality in KIWI.
 
+%files systemdeps
+# Empty metapackage
+
+%dnl --------------------------------------------------------------------------------
 
 %package -n python3-%{name}
 Summary:        KIWI - Python 3 implementation
@@ -391,6 +454,11 @@ Provides:       python3-kiwi-stackbuild-plugin = 1.0.14-2
 Obsoletes:      python3-kiwi-stackbuild-plugin < 1.0.14-2
 Conflicts:      python3-kiwi-stackbuild-plugin < 1.0.14-2
 
+%if ! %{with bootstrap}
+# Install the OBS source locator plugin by default
+Requires:       python3-%{name}-source-locator-obs-plugin = %{version}-%{release}
+%endif
+
 BuildArch:      noarch
 %{?python_provide:%python_provide python3-%{name}}
 
@@ -398,6 +466,37 @@ BuildArch:      noarch
 Python 3 library of the KIWI Image System. Provides an operating system
 image builder for Linux supported hardware platforms as well as for
 virtualization and cloud systems like Xen, KVM, VMware, EC2 and more.
+
+%files -n python3-%{name}
+%license LICENSE
+%{_bindir}/kiwi-ng-3*
+%{python3_sitelib}/kiwi*/
+%dir %{_datadir}/kiwi
+%dir %{_datadir}/kiwi/plugins
+%{_datadir}/kiwi/xsl_to_v74/
+%dir %{_sysconfdir}/kiwi
+%dir %{_sysconfdir}/kiwi/plugins
+
+%dnl --------------------------------------------------------------------------------
+
+%if ! %{with bootstrap}
+%package -n python3-%{name}-source-locator-obs-plugin
+Summary:        KIWI - Source locator plugin for the Open Build Service
+Requires:       python%{python3_pkgversion}-kiwi = %{version}-%{release}
+
+BuildArch:      noarch
+
+%description -n python3-%{name}-source-locator-obs-plugin
+Provides the obs:// and obsrepositories:/ URI schemes for the
+repository and image sources of a KIWI image description.
+
+%files -n python3-%{name}-source-locator-obs-plugin
+%{python3_sitelib}/kiwi_source_locator_obs_plugin/
+%{python3_sitelib}/kiwi_source_locator_obs_plugin-*-info/
+%{_datadir}/kiwi/plugins/kiwi-source-locator-obs-plugin.yml.example
+%endif
+
+%dnl --------------------------------------------------------------------------------
 
 %ifarch %{ix86} x86_64
 %package pxeboot
@@ -408,7 +507,13 @@ Requires:       tftp-server
 %description pxeboot
 This package contains the basic PXE directory structure which is
 needed to serve kiwi built images via PXE.
+
+%files pxeboot
+%license LICENSE
+%{_sharedstatedir}/tftpboot/*
 %endif
+
+%dnl --------------------------------------------------------------------------------
 
 %package -n dracut-kiwi-lib
 Summary:        KIWI - Dracut kiwi Library
@@ -440,6 +545,12 @@ BuildArch:      noarch
 This package contains a collection of methods to provide a library
 for tasks done in other kiwi dracut modules
 
+%files -n dracut-kiwi-lib
+%license LICENSE
+%{_prefix}/lib/dracut/modules.d/59kiwi-lib/
+
+%dnl --------------------------------------------------------------------------------
+
 %package -n dracut-kiwi-oem-repart
 Summary:        KIWI - Dracut module for oem(repart) image type
 Requires:       dracut-kiwi-lib = %{version}-%{release}
@@ -449,6 +560,12 @@ BuildArch:      noarch
 This package contains the kiwi-repart dracut module which is
 used to repartition the oem disk image to the current disk
 geometry according to the setup in the kiwi image configuration
+
+%files -n dracut-kiwi-oem-repart
+%license LICENSE
+%{_prefix}/lib/dracut/modules.d/55kiwi-repart/
+
+%dnl --------------------------------------------------------------------------------
 
 %package -n dracut-kiwi-oem-dump
 Summary:        KIWI - Dracut module for oem(install) image type
@@ -464,6 +581,13 @@ It implements a simple installer which allows for user selected
 target disk or unattended installation to target. The source of
 the image to install could be either from media(CD/DVD/USB) or
 from remote.
+
+%files -n dracut-kiwi-oem-dump
+%license LICENSE
+%{_prefix}/lib/dracut/modules.d/55kiwi-dump/
+%{_prefix}/lib/dracut/modules.d/59kiwi-dump-reboot/
+
+%dnl --------------------------------------------------------------------------------
 
 %package -n dracut-kiwi-live
 Summary:        KIWI - Dracut module for iso(live) image type
@@ -482,6 +606,12 @@ BuildArch:      noarch
 This package contains the kiwi-live dracut module which is used
 for booting iso(live) images built with KIWI.
 
+%files -n dracut-kiwi-live
+%license LICENSE
+%{_prefix}/lib/dracut/modules.d/55kiwi-live/
+
+%dnl --------------------------------------------------------------------------------
+
 %package -n dracut-kiwi-overlay
 Summary:        KIWI - Dracut module for vmx(+overlay) image type
 Requires:       dracut-kiwi-lib = %{version}-%{release}
@@ -494,6 +624,12 @@ This package contains the kiwi-overlay dracut module which is used
 for booting vmx images built with KIWI and configured to use an
 overlay root filesystem.
 
+%files -n dracut-kiwi-overlay
+%license LICENSE
+%{_prefix}/lib/dracut/modules.d/55kiwi-overlay/
+
+%dnl --------------------------------------------------------------------------------
+
 %package -n dracut-kiwi-verity
 Summary:        KIWI - Dracut module for disk with embedded verity metadata
 Requires:       dracut-kiwi-lib = %{version}-%{release}
@@ -504,6 +640,12 @@ This package contains the kiwi-verity dracut module which is used
 for booting oem images built with KIWI and configured to use an
 embedded verity metadata block via the embed_verity_metadata
 type attribute.
+
+%files -n dracut-kiwi-verity
+%{_usr}/lib/dracut/modules.d/50kiwi-verity
+%{_bindir}/kiwi-parse-verity
+
+%dnl --------------------------------------------------------------------------------
 
 %package selinux
 Summary:        SELinux module for KIWI
@@ -516,6 +658,29 @@ BuildRequires:  make
 %description selinux
 This package provides the SELinux policy module to ensure kiwi
 runs properly under an environment with SELinux enabled.
+
+%pre selinux
+%selinux_relabel_pre
+
+%post selinux
+%selinux_modules_install %{_datadir}/selinux/packages/kiwi.pp.bz2
+%selinux_relabel_post
+
+%posttrans selinux
+%selinux_relabel_post
+
+%postun selinux
+%selinux_modules_uninstall kiwi
+if [ $1 -eq 0 ]; then
+    %selinux_relabel_post
+fi
+
+%files selinux
+%doc selinux/README.md
+%license LICENSE
+%{_datadir}/selinux/packages/kiwi.pp.bz2
+
+%dnl --------------------------------------------------------------------------------
 
 %package cli
 Summary:        Flexible operating system appliance image builder
@@ -537,6 +702,17 @@ BuildArch:      noarch
 
 %description cli %{desc}
 
+%files cli
+%{_bindir}/kiwi
+%{_bindir}/kiwi-ng
+%{_datadir}/bash-completion/completions/kiwi-ng
+%{_mandir}/man8/kiwi*
+%{_datadir}/kiwi/kiwi.yml.example
+%dir %{_datadir}/kiwi/kiwi.yml.d
+%dir %{_sysconfdir}/kiwi.yml.d
+%config(noreplace) %ghost %{_sysconfdir}/kiwi.yml
+
+%dnl --------------------------------------------------------------------------------
 
 %prep
 %autosetup -p1
@@ -546,12 +722,27 @@ sed -e "s|#!/usr/bin/env python||" -i kiwi/xml_parse.py
 
 
 %generate_buildrequires
+%if ! %{with bootstrap}
+for plugin in plugins/*; do
+pushd $plugin > /dev/null
+%pyproject_buildrequires
+popd > /dev/null
+done
+%endif
 %pyproject_buildrequires
 
 
 %build
 # Required for some parts
 %set_build_flags
+
+%if ! %{with bootstrap}
+for plugin in plugins/*; do
+pushd $plugin > /dev/null
+%pyproject_wheel
+popd > /dev/null
+done
+%endif
 
 %pyproject_wheel
 
@@ -564,6 +755,14 @@ make -C doc man
 %install
 # Required for some parts
 %set_build_flags
+
+%if ! %{with bootstrap}
+for plugin in plugins/*; do
+pushd $plugin > /dev/null
+%pyproject_install
+popd > /dev/null
+done
+%endif
 
 %pyproject_install
 
@@ -578,6 +777,11 @@ install -t %{buildroot}%{_datadir}/selinux/packages -Dpm 0644 selinux/kiwi.pp.bz
 
 # Get rid of unnecessary doc files
 rm -rf %{buildroot}%{_docdir}/packages
+
+%if %{with bootstrap}
+# Drop unneeded plugin files
+rm -f %{buildroot}%{_datadir}/kiwi/plugins/kiwi-source-locator-obs-plugin.yml.example
+%endif
 
 # Create ghost file for kiwi config
 touch %{buildroot}%{_sysconfdir}/kiwi.yml
@@ -597,24 +801,16 @@ done
 %fdupes %{buildroot}%{_sharedstatedir}/tftpboot
 %endif
 
-%pre selinux
-%selinux_relabel_pre
-
-%post selinux
-%selinux_modules_install %{_datadir}/selinux/packages/kiwi.pp.bz2
-%selinux_relabel_post
-
-%posttrans selinux
-%selinux_relabel_post
-
-%postun selinux
-%selinux_modules_uninstall kiwi
-if [ $1 -eq 0 ]; then
-    %selinux_relabel_post
-fi
-
 %if %{with check}
 %check
+%if ! %{with bootstrap}
+for plugin in plugins/*; do
+pushd $plugin > /dev/null
+%pytest %{?fedora:-n auto}
+popd > /dev/null
+done
+%endif
+
 pushd test/unit
 # skipped tests require anymarkup which was retired from Fedora
 # we patch the code of default ISO tagging method, hence skip test_config_sections_* too
@@ -625,103 +821,11 @@ popd
 %endif
 
 
-%files -n python3-%{name}
-%license LICENSE
-%{_bindir}/kiwi-ng-3*
-%{python3_sitelib}/kiwi*/
-%dir %{_datadir}/kiwi
-%{_datadir}/kiwi/xsl_to_v74/
-
-%files selinux
-%doc selinux/README.md
-%license LICENSE
-%{_datadir}/selinux/packages/kiwi.pp.bz2
-
-%files cli
-%{_bindir}/kiwi
-%{_bindir}/kiwi-ng
-%{_datadir}/bash-completion/completions/kiwi-ng
-%{_mandir}/man8/kiwi*
-%{_datadir}/kiwi/kiwi.yml.example
-%dir %{_datadir}/kiwi/kiwi.yml.d
-%dir %{_sysconfdir}/kiwi.yml.d
-%config(noreplace) %ghost %{_sysconfdir}/kiwi.yml
-
-%ifarch %{ix86} x86_64
-%files pxeboot
-%license LICENSE
-%{_sharedstatedir}/tftpboot/*
-%endif
-
-%files -n dracut-kiwi-lib
-%license LICENSE
-%{_prefix}/lib/dracut/modules.d/59kiwi-lib/
-
-%files -n dracut-kiwi-oem-repart
-%license LICENSE
-%{_prefix}/lib/dracut/modules.d/55kiwi-repart/
-
-%files -n dracut-kiwi-oem-dump
-%license LICENSE
-%{_prefix}/lib/dracut/modules.d/55kiwi-dump/
-%{_prefix}/lib/dracut/modules.d/59kiwi-dump-reboot/
-
-%files -n dracut-kiwi-live
-%license LICENSE
-%{_prefix}/lib/dracut/modules.d/55kiwi-live/
-
-%files -n dracut-kiwi-overlay
-%license LICENSE
-%{_prefix}/lib/dracut/modules.d/55kiwi-overlay/
-
-%files -n dracut-kiwi-verity
-%{_usr}/lib/dracut/modules.d/50kiwi-verity
-%{_bindir}/kiwi-parse-verity
-
-%files systemdeps-core
-# Empty metapackage
-
-%files systemdeps-boxbuild
-# Empty metapackage
-
-%if 0%{?fedora}
-%files systemdeps-pkgmgr-zypper
-# Empty metapackage
-%endif
-
-%files systemdeps-bootloaders
-# Empty metapackage
-
-%ifnarch ppc64 %{ix86}
-%files systemdeps-containers
-# Empty metapackage
-
-%files systemdeps-stackbuild
-# Empty metapackage
-%endif
-
-%if 0%{?fedora}
-%files systemdeps-enclaves
-# Empty metapackage
-%endif
-
-%files systemdeps-iso-media
-# Empty metapackage
-
-%files systemdeps-filesystems
-# Empty metapackage
-
-%files systemdeps-disk-images
-# Empty metapackage
-
-%files systemdeps-image-validation
-# Empty metapackage
-
-%files systemdeps
-# Empty metapackage
-
-
 %changelog
+* Mon Dec 07 2026 Neal Gompa <ngompa@fedoraproject.org> - 11.1.30-1
+- Update to 11.1.30
+- Restructure packaging for bootstrapping build with plugins
+
 * Sat Nov 14 2026 Neal Gompa <ngompa@fedoraproject.org> - 11.1.16-1
 - Update to 11.1.16
 

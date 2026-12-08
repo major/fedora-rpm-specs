@@ -52,6 +52,7 @@ Obsoletes:      python3-azure-sdk < 5.0.1
 
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 

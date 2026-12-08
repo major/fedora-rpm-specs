@@ -1,4 +1,4 @@
-%bcond qt5 1
+%bcond qt5 %[!(0%{?rhel} >= 11)]
 %bcond qt6 1
 
 %global appname FutureSQL

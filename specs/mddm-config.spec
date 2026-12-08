@@ -7,7 +7,7 @@
 %bcond kcm 1
 
 Name:           mddm-config
-Version:        0.2.1
+Version:        0.2.2
 Release:        1%{?dist}
 Summary:        Configuration tool for the MDDM display manager
 
@@ -61,12 +61,14 @@ never modified.
 %license LICENSES
 %doc README.md
 %{_bindir}/mddm-config
-%{_libexecdir}/mddm-config-helper
+%{_libexecdir}/mddm-config-service
 %{_datadir}/applications/mddm-config.desktop
 %{_datadir}/mddm-config/
 %{_datadir}/polkit-1/actions/org.moderndesktop.mddm-config.policy
+%{_datadir}/dbus-1/system-services/org.moderndesktop.MddmConfig1.service
+%{_datadir}/dbus-1/system.d/org.moderndesktop.MddmConfig1.conf
 %{_mandir}/man1/mddm-config.1*
-%{_mandir}/man8/mddm-config-helper.8*
+%{_mandir}/man8/mddm-config-service.8*
 
 %dnl --------------------------------------------------------------
 
@@ -137,6 +139,9 @@ helper that runs as root and is authorized through polkit, so
 
 
 %changelog
+* Mon Dec 07 2026 Shawn W Dunn <sfalken@kalpadesktop.org> - 0.2.2-1
+- Update to 0.2.2
+
 * Wed Nov 25 2026 Shawn W Dunn <sfalken@kalpadesktop.org> - 0.2.1-1
 - Initial Packaging
 

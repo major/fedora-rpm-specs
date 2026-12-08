@@ -542,7 +542,6 @@ tomcli set crates/uv/Cargo.toml del dependencies.tracing-durations-export
 # #   https://bugzilla.redhat.com/show_bug.cgi?id=1234567
 # tomcli set Cargo.toml str workspace.dependencies.foocrate.version 0.1.2
 
-%if %{undefined fc45} && %{undefined fc44} && %{undefined el10}
 # secret-service
 #   wanted: 5.0.0
 #   currently packaged: 6.0.0
@@ -557,7 +556,6 @@ cfg="target_os = \"linux\",target_os = \"freebsd\", target_os = \"openbsd\""
 tomcli set crates/uv-keyring/Cargo.toml lists replace \
     "target.'cfg(any(${cfg}))'.dependencies.secret-service.features" \
     rt-tokio-crypto-rust crypto-rust
-%endif
 
 %cargo_prep
 

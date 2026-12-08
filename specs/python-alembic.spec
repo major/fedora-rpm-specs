@@ -77,6 +77,7 @@ sed -i '/"error", category=DeprecationWarning/d' alembic/testing/warnings.py
 
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 mkdir -p bin

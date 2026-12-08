@@ -1,14 +1,14 @@
 %define ruby_inc %(pkg-config --cflags ruby)
-%define libsepolver 3.11-1
+%define libsepolver 3.12-1
 
 Summary: SELinux library and simple utilities
 Name: libselinux
-Version: 3.11
-Release: 5%{?dist}
+Version: 3.12
+Release: 1%{?dist}
 License: LicenseRef-Fedora-Public-Domain
 # https://github.com/SELinuxProject/selinux/wiki/Releases
-Source0: https://github.com/SELinuxProject/selinux/releases/download/%{version}/libselinux-%{version}.tar.gz
-Source1: https://github.com/SELinuxProject/selinux/releases/download/%{version}/libselinux-%{version}.tar.gz.asc
+Source0: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/libselinux-%{version}.tar.gz
+Source1: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/libselinux-%{version}.tar.gz.asc
 Source2: https://github.com/bachradsusi.gpg
 Source3: selinuxconlist.8
 Source4: selinuxdefcon.8
@@ -17,18 +17,14 @@ Url: https://github.com/SELinuxProject/selinux/wiki
 VCS: git:https://github.com/SELinuxProject/selinux.git
 # $ git clone https://github.com/fedora-selinux/selinux.git
 # $ cd selinux
-# $ git format-patch -N 3.11 -- libselinux
+# $ git format-patch -N v3.12 -- libselinux
 # $ i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
 Patch0001: 0001-Use-SHA-2-instead-of-SHA-1.patch
-Patch0002: 0002-libselinux-Replace-PyString_FromString-with-PyUnicod.patch
-Patch0003: 0003-libselinux-restorecon_xattr-reset-dir_xattr_list-on-.patch
-Patch0004: 0004-Add-support-for-UTF-8-in-file-context-specifications.patch
 # Patch list end
 BuildRequires: gcc make
 BuildRequires: ruby-devel ruby libsepol-static >= %{libsepolver} swig pcre2-devel
-BuildRequires: python3 python3-devel python3-setuptools python3-pip python3-build
-BuildRequires: (python3-wheel if python3-setuptools < 71)
+BuildRequires: python3-devel
 BuildRequires: systemd
 BuildRequires: openpgpverify
 Requires: libsepol%{?_isa} >= %{libsepolver} pcre2
@@ -99,6 +95,12 @@ needed for developing SELinux applications.
 %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p 2 -n libselinux-%{version}
 
+
+%generate_buildrequires
+cd src  # this is where the setup.py script is
+%pyproject_buildrequires
+
+
 %build
 export DISABLE_RPM="y"
 export USE_PCRE2="y"
@@ -106,49 +108,28 @@ export USE_PCRE2="y"
 %set_build_flags
 CFLAGS="$CFLAGS -fno-semantic-interposition"
 
-# To support building the Python wrapper against multiple Python runtimes
-# Define a function, for how to perform a "build" of the python wrapper against
-# a specific runtime:
-BuildPythonWrapper() {
-  BinaryName=$1
-
-  # Perform the build from the upstream Makefile:
-  %make_build \
-    PYTHON=$BinaryName \
-    LIBDIR="%{_libdir}" \
-    pywrap
-}
-
 %make_build LIBDIR="%{_libdir}" swigify
 %make_build LIBDIR="%{_libdir}" all
 
-BuildPythonWrapper %{__python3}
+cd src
+%pyproject_wheel
+cd -
 
 %make_build RUBYINC="%{ruby_inc}" SHLIBDIR="%{_libdir}" LIBDIR="%{_libdir}" LIBSEPOLA="%{_libdir}/libsepol.a" rubywrap
 
 %install
-InstallPythonWrapper() {
-  BinaryName=$1
-
-  make \
-    PYTHON=$BinaryName \
-    PIP_NO_BUILD_ISOLATION=0 \
-    DESTDIR="%{buildroot}" LIBDIR="%{_libdir}" \
-    SHLIBDIR="%{_lib}" BINDIR="%{_bindir}" \
-    SBINDIR="%{_sbindir}" \
-    LIBSEPOLA="%{_libdir}/libsepol.a" \
-    install-pywrap
-}
-
 rm -rf %{buildroot}
 mkdir -p %{buildroot}%{_tmpfilesdir}
 mkdir -p %{buildroot}%{_libdir}
 mkdir -p %{buildroot}%{_includedir}
-mkdir -p %{buildroot}%{_sbindir}
 install -d -m 0755 %{buildroot}%{_rundir}/setrans
 echo "d %{_rundir}/setrans 0755 root root" > %{buildroot}%{_tmpfilesdir}/libselinux.conf
 
-InstallPythonWrapper %{__python3}
+%pyproject_install
+%pyproject_save_files selinux
+# this is what the make install-pywrap job is doing, TODO move to setup.py
+ln -sf --relative %{buildroot}%{python3_sitearch}/{selinux/,}_selinux%{python3_ext_suffix}
+install -m 644 src/selinux.py %{buildroot}%{python3_sitearch}/selinux/__init__.py
 
 %make_install LIBDIR="%{_libdir}" SHLIBDIR="%{_libdir}" BINDIR="%{_bindir}" SBINDIR="%{_sbindir}"
 make DESTDIR="%{buildroot}" RUBYINSTALL=%{ruby_vendorarchdir} install-rubywrap
@@ -216,10 +197,10 @@ rm -f %{buildroot}%{_mandir}/man8/togglesebool*
 %files static
 %{_libdir}/libselinux.a
 
-%files -n python3-libselinux
-%{python3_sitearch}/selinux/
-%{python3_sitearch}/selinux-%{version}*
-%{python3_sitearch}/_selinux*
+%files -n python3-libselinux -f %{pyproject_files}
+# manually installed/linked files:
+%pycached %{python3_sitearch}/selinux/__init__.py
+%{python3_sitearch}/_selinux%{python3_ext_suffix}
 
 %files ruby
 %{ruby_vendorarchdir}/selinux.so

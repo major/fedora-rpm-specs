@@ -3,7 +3,7 @@
 Summary: File compression utility
 Name: bzip2
 Version: 1.0.8
-Release: 25%{?dist}
+Release: 26%{?dist}
 License: BSD-4-Clause
 URL: https://sourceware.org/bzip2
 #Source0: http://www.bzip.org/%{version}/%{name}-%{version}.tar.gz
@@ -23,7 +23,7 @@ Patch4: bzip2-CVE-2026-42250.patch
 
 BuildRequires: gcc
 BuildRequires: make
-BuildRequires: gnupg2
+BuildRequires: openpgpverify
 
 %description
 Bzip2 is a freely available, patent-free, high quality data compressor.
@@ -57,7 +57,7 @@ Summary: Libraries for applications using bzip2
 Static libraries for applications using the bzip2 compression format.
 
 %prep
-%{gpgverify} --keyring='%{SOURCE3}' --signature='%{SOURCE2}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE3}' --signature='%{SOURCE2}' --data='%{SOURCE0}'
 %setup -q
 %patch -P0 -p1
 %patch -P1 -p1
@@ -130,6 +130,9 @@ ln -s bzgrep.1 $RPM_BUILD_ROOT%{_mandir}/man1/bzfgrep.1
 %{_libdir}/pkgconfig/bzip2.pc
 
 %changelog
+* Mon Nov 30 2026 Jakub Jelen <jjelen@redhat.com> - 1.0.8-26
+- Verify upstream source signatures with openpgpverify
+
 * Thu Nov 12 2026 Jakub Martisko <jamartis@redhat.com> - 1.0.8-25
 - Fix off by one error in bzip2recover
 Resolves: CVE-2026-42250

@@ -1,10 +1,14 @@
 Name:           python-configobj
 Version:        5.0.9
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        Config file reading, writing, and validation
 License:        BSD-3-Clause
 URL:            http://configobj.readthedocs.org/
 Source0:        https://pypi.python.org/packages/source/c/configobj/configobj-%{version}.tar.gz
+# See
+# * https://github.com/DiffSK/configobj/pull/306
+# * https://github.com/DiffSK/configobj/issues/281
+Patch:          0001-Eliminate-quadratic-backtracking-in-_sectionmarker-r.patch
 BuildArch:      noarch
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-pytest
@@ -43,6 +47,9 @@ export PYTHONPATH=$(pwd)/build/lib
 %doc README.md
 
 %changelog
+* Mon Dec 07 2026 Terje Rosten <terjeros@gmail.com> - 5.0.9-12
+- Add patch to fix CVE-2026-112300 (rhbz#2556201)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 5.0.9-11
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

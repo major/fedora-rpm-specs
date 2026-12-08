@@ -1,7 +1,7 @@
 %global pypi_name pytest-github-actions-annotate-failures
 
 Name:           python-%{pypi_name}
-Version:        0.4.2
+Version:        0.4.3
 Release:        %{autorelease}
 Summary:        Pytest plugin to annotate failed tests in GitHub Actions
 

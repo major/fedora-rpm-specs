@@ -142,6 +142,9 @@ export MINGW64_CXXFLAGS="%{mingw64_cflags} -msse2"
 * Wed Oct 21 2026 Jan Grulich <jgrulich@redhat.com> - 6.12.0-1
 - 6.12.0
 
+* Mon Oct 26 2026 Sandro Mani <manisandro@gmail.com> - 6.11.2-2
+- Backport fix for CVE-2026-101201
+
 * Fri Aug 21 2026 Jan Grulich <jgrulich@redhat.com> - 6.11.2-1
 - 6.11.2
 

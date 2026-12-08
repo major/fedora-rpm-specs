@@ -5,10 +5,10 @@
 # when rebasing check what they are using on
 # https://download.opensuse.org/repositories/openSUSE:/Tools/Fedora_Rawhide/src/
 # update the obsrel to match the upstream release number
-%global obsrel 1.49
+%global obsrel 1.12
 
 Name:           obs-build
-Version:        20260910
+Version:        20261204
 Release:        %{obsrel}.%{autorelease}
 Summary:        A generic package build script
 
@@ -36,6 +36,7 @@ BuildRequires:  perl(Date::Parse)
 BuildRequires:  perl(FindBin)
 BuildRequires:  (perl(YAML::PP) or perl(YAML::XS))
 BuildRequires:  perl(POSIX)
+BuildRequires:  perl(File::Copy)
 Requires:       bash, perl-interpreter, binutils, tar
 Requires:       gzip, bzip2, xz, zstd
 Requires:       python3-websocket-client

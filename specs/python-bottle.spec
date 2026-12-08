@@ -1,8 +1,8 @@
 %global srcname bottle
 
 Name:           python-%{srcname}
-Version:        0.13.4
-Release:        7%{?dist}
+Version:        0.13.5
+Release:        1%{?dist}
 Summary:        Fast and simple WSGI-framework for small web-applications
 
 License:        MIT
@@ -57,6 +57,9 @@ rm %{buildroot}%{_bindir}/bottle %{buildroot}%{_bindir}/bottle.py
 %{python3_sitelib}/*.py
 
 %changelog
+* Mon Dec 07 2026 Federico Pellegrin <fede@evolware.org> - 0.13.5-1
+- Bump to 0.13.5
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.13.4-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

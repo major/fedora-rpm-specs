@@ -107,7 +107,7 @@ use the "rt-tokio" feature of the "%{crate}" crate.
 %cargo_prep
 # The test-with dev-dependency is used only to check for the GITHUB_ACTIONS
 # environment variable. Patch that out so that we can drop the dependency.
-sed -r -i 's@^([[:blank:]]*)(#\[test_with::)@\1//\2@' \
+sed --regexp-extended --in-place 's@^([[:blank:]]*)(#\[test_with::)@\1//\2@' \
     src/blocking/mod.rs src/lib.rs
 
 

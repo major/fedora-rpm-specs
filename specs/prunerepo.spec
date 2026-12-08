@@ -74,6 +74,7 @@ tests/run.sh
 %endif
 
 %build
+%pyproject_verify_license
 %if 0%{?fedora} || 0%{?rhel} >= 11
 %pyproject_wheel
 %else

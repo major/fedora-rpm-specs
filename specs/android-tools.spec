@@ -1,5 +1,5 @@
 Name:          android-tools
-Version:       37.0.0p1
+Version:       37.0.1
 Release:       %autorelease
 Epoch:         1
 Summary:       Android platform tools(adb, fastboot)

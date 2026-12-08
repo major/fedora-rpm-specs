@@ -8,7 +8,7 @@ Summary:        Backup scheduler for the Plasma desktop
 
 # CC0-1.0 is used but only in a couple upstream-related CI files, which we aren't using.
 License:        GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only
-URL:            https://apps.kde.org/%{projectname}/
+URL:            https://invent.kde.org/plasma/kup
 Source0:        http://download.kde.org/%{stable_kf6}/plasma/%{maj_ver_kf6}.%{min_ver_kf6}.%{bug_ver_kf6}/%{projectname}-%{version}.tar.xz
 Source1:        http://download.kde.org/%{stable_kf6}/plasma/%{maj_ver_kf6}.%{min_ver_kf6}.%{bug_ver_kf6}/%{projectname}-%{version}.tar.xz.sig
 

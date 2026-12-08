@@ -14,15 +14,20 @@ Summary:        a C++ <-> Lua API wrapper with advanced features and top notch p
 License:        MIT
 URL:            %{forgeurl}
 Source:         %{forgesource}
+# upstream patches needed for lua-5.5 patch
+Patch0:         309f8dd45b1a73174ff869021e9f83c000d5bdf1.patch
+Patch1:         c1f95a773c6f8f4fde8ca3efe872e7286afe4444.patch
+# patch from https://github.com/ThePhD/sol2/pull/1723 submitted upstream for lua-5.5 support
+Patch2:         1723.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  g++
 BuildRequires:  ninja-build
-BuildRequires: lua-devel >= 5.4
+BuildRequires:  lua-devel >= 5.4
 BuildRequires:  doxygen
 BuildRequires:  python3-sphinx
-BuildRequires: python3-breathe
+BuildRequires:  python3-breathe
 
 
 %description
@@ -45,13 +50,15 @@ BuildArch:  noarch
 
 %prep
 %{forgesetup}
-
+%patch -P 0 -p1
+%patch -P 1 -p1
+%patch -P 2 -p1
 
 %build
 %cmake -G Ninja \
                 -DSOL2_CI=ON \
                 -DSOL2_BUILD_LUA=OFF \
-                -DSOL2_LUA_VERSION=5.4 \
+                -DSOL2_LUA_VERSION=5.5 \
                 -DSOL2_DOCS=ON
 
 %cmake_build

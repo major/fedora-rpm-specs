@@ -1,6 +1,6 @@
 %global forgeurl https://github.com/svarshavchik/%{name}
-%global commit   eeabfc5cb7862ec1c2eeaf9db9cb3ae6e26dd6e7
-%global date     20261106
+%global commit   d22909a48fb437069097d32c9fe2d4c3a45c727f
+%global date     20261205
 %forgemeta
 
 Name:           clean-rpm-gpg-pubkey

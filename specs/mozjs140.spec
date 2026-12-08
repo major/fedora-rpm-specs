@@ -61,6 +61,11 @@ Patch20:        spidermonkey_checks_disable.patch
 # https://phabricator.services.mozilla.com/D330023
 Patch21:        rust-configure.patch
 
+# Accept the riscv64a23 rustc host triple (from Ubuntu, rebased on top of
+# rust-configure.patch)
+# https://launchpad.net/bugs/2176160
+Patch22:        rust-riscv64a23-host.patch
+
 BuildRequires:  cargo
 %if "%{toolchain}" == "clang"
 BuildRequires:  clang

@@ -1,20 +1,15 @@
 # Disable X11 for RHEL 10+
 %bcond x11 %[%{undefined rhel} || 0%{?rhel} < 10]
 
-%global commit ca0118851b2af77d19c59d892a65a65e2db10848
-%global shortcommit %{sub %{commit} 1 7}
-%global commitdate 20261125
-%global snapnumber %{commitdate}.1
-
 Name:           mddm
-Version:        0.21.0^%{snapnumber}.%{shortcommit}
+Version:        0.50.0
 Release:        1%{?dist}
 SourceLicense:  GPL-2.0-or-later and CC-BY-SA-3.0 and CC-BY-4.0 and Apache-2.0 and MIT
 License:        GPL-2.0-or-later
 Summary:        QML based desktop and login manager
 
 URL:            https://forge.moderndesktop.dev/ModernDesktopInitiative/mddm
-Source0:        %{url}/archive/%{commit}.tar.gz#/%{name}-%{shortcommit}.tar.gz
+Source0:        %{url}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 ## upstream patches
 
@@ -59,6 +54,7 @@ BuildRequires:  pkgconfig(xkbcommon)
 # sometimes python-docutils, sometimes python2-docutils, sometimes python3-docutils.
 # use path then for sanity
 BuildRequires:  /usr/bin/rst2man
+BuildRequires:  cmake(PolkitQt6-1)
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Gui)
@@ -215,6 +211,7 @@ mkdir -p %{buildroot}%{_datadir}/sddm/themes
 %config(noreplace) %{_sysconfdir}/sysconfig/mddm
 %{_prefix}/lib/pam.d/mddm*
 %{_datadir}/dbus-1/system.d/org.freedesktop.DisplayManager-mddm.conf
+%{_datadir}/polkit-1/actions/org.moderndesktop.mddm.policy
 %{_bindir}/mddm
 %{_bindir}/mddm-greeter*
 %{_libexecdir}/mddm-helper
@@ -256,6 +253,9 @@ mkdir -p %{buildroot}%{_datadir}/sddm/themes
 
 
 %changelog
+* Mon Dec 07 2026 Neal Gompa <ngompa@fedoraproject.org> - 0.50.0-1
+- Update to 0.50.0 release
+
 * Wed Nov 25 2026 Neal Gompa <ngompa@fedoraproject.org> - 0.21.0^20261125.1.ca01188-1
 - Initial packaging (rhbz#2582260)
 

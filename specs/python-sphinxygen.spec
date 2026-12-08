@@ -1,6 +1,6 @@
 Name:           python-sphinxygen
 Version:        1.0.12
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        A script to read Doxygen XML output and emit ReST for Sphinx
 
 # All files under ISC, though some tests and
@@ -13,6 +13,9 @@ Source:        %{url}/-/archive/v%{version}/sphinxygen-v%{version}.tar.gz
 # Fix tests with doxygen version 1.14
 # https://gitlab.com/drobilla/sphinxygen/-/merge_requests/2
 Patch:          0001-Fix-tests-with-doxygen-1.14.patch
+# Fix use with doxygen version 1.18
+# https://gitlab.com/drobilla/sphinxygen/-/commit/fe0130fb955bdcc718d06252eba07e4d5b94adf8
+Patch:          0002-Fix-use-with-doxygen-1.18.patch
 
 BuildRequires:  sed
 BuildRequires:  python3-devel
@@ -75,6 +78,9 @@ install -Dpm 0644 doc/sphinxygen.1 -t %{buildroot}%{_mandir}/man1/
 %{_mandir}/man1/sphinxygen.1*
  
 %changelog
+* Mon Dec 07 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 1.0.12-5
+- Fix use with doxygen version 1.18
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.12-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

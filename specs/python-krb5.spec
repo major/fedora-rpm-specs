@@ -5,8 +5,6 @@ Summary:        Kerberos API bindings for Python
 License:        MIT
 URL:            https://github.com/jborean93/pykrb5
 Source:         %{pypi_source krb5}
-# Bump version of required cython to v3.2.8
-Patch0:         bump-cython-version.patch
 
 BuildRequires:  gcc
 BuildRequires:  krb5-devel
@@ -36,6 +34,7 @@ BuildRequires:  python3-k5test
 
 %prep
 %autosetup -p 1 -n krb5-%{version}
+%pyproject_patch_dependency cython:drop_upper
 
 
 %generate_buildrequires

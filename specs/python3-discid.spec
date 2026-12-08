@@ -29,6 +29,7 @@ Python-discid implements Python bindings for MusicBrainz libdiscid.
 
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 

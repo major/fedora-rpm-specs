@@ -49,6 +49,7 @@ sed -i 's/--instafail//g' pyproject.toml
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 %if %{with doc}

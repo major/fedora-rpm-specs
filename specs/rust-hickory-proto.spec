@@ -16,6 +16,8 @@ Source:         %{crates_source}
 Patch:          hickory-proto-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * relax prefix-trie dependency to allow versions v0.8..=v0.10
+# * do not ask for aws-lc-rs’s prebuilt-nasm feature: it is not packaged because
+#   packaging guidelines specify that we must build everything from source
 Patch:          hickory-proto-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
@@ -54,6 +56,18 @@ use the "default" feature of the "%{crate}" crate.
 %files       -n %{name}+default-devel
 %ghost %{crate_instdir}/Cargo.toml
 
+%package     -n %{name}+__dnssec-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+__dnssec-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "__dnssec" feature of the "%{crate}" crate.
+
+%files       -n %{name}+__dnssec-devel
+%ghost %{crate_instdir}/Cargo.toml
+
 %package     -n %{name}+access-control-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -64,6 +78,18 @@ This package contains library source intended for building other packages which
 use the "access-control" feature of the "%{crate}" crate.
 
 %files       -n %{name}+access-control-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+dnssec-aws-lc-rs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+dnssec-aws-lc-rs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "dnssec-aws-lc-rs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+dnssec-aws-lc-rs-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+mdns-devel

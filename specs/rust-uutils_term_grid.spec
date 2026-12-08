@@ -5,13 +5,16 @@
 %global crate uutils_term_grid
 
 Name:           rust-uutils_term_grid
-Version:        0.7.0
+Version:        0.8.1
 Release:        %autorelease
 Summary:        Library for formatting strings into a grid layout. Fork of term_grid
 
 License:        MIT
 URL:            https://crates.io/crates/uutils_term_grid
 Source:         %{crates_source}
+# Manually created patch for downstream crate metadata changes
+# * drop unused, benchmark-only codspeed-divan-compat dev-dependency
+Patch:          uutils_term_grid-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

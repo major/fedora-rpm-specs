@@ -4,13 +4,12 @@
 %global _vpath_builddir build
 
 Name:		scap-security-guide
-Version:	0.1.82
+Version:	0.1.83
 Release:	1%{?dist}
 Summary:	Security guidance and baselines in SCAP formats
 License:	BSD-3-Clause
 URL:		https://github.com/ComplianceAsCode/content/
 Source0:	https://github.com/ComplianceAsCode/content/releases/download/v%{version}/scap-security-guide-%{version}.tar.bz2
-Patch0:		15083.patch
 BuildArch:	noarch
 
 BuildRequires:	libxslt
@@ -97,6 +96,9 @@ rm %{buildroot}/%{_docdir}/%{name}/Contributors.md
 %endif
 
 %changelog
+* Mon Dec 07 2026 Matthew Burket <mburket@redhat.com> - 0.1.83-1
+- Update to the latest upstream release 0.1.83
+
 * Wed Sep 02 2026 Matthew Burket - 0.1.82-1
 - Update to the latest upstream release 0.1.82
 

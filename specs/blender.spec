@@ -10,7 +10,6 @@
 %bcond draco      1   # Draco mesh compression support
 %bcond fribidi    1   # Fribidi support
 %bcond harfbuzz   1   # Harfbuzz support
-%bcond jolt       0   # Jolt Physics support
 %bcond ktx        0   # KTX Software support
 %bcond llvm       0   # Enable Blender's optional LLVM integration
 %bcond manifold   1   # Manifold support
@@ -39,6 +38,7 @@
 %ifarch x86_64 aarch64
 %bcond embree 1
 %bcond hidapi 1
+%bcond jolt   0   # Jolt Physics support
 %bcond usd 1
 %else
 %bcond embree 0

@@ -4,7 +4,7 @@
 %global crate siguldry-pkcs11
 
 Name:           rust-siguldry-pkcs11
-Version:        4.0.0
+Version:        4.0.1
 Release:        %autorelease
 Summary:        Minimal PKCS#11 module to sign content using a Siguldry server
 

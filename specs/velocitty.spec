@@ -2,7 +2,7 @@
 %global tag      %{version}
 
 Name:           velocitty
-Version:        1.0.9
+Version:        1.1.1
 Release:        %autorelease
 %forgemeta
 Summary:        Terminal emulator for Linux desktops

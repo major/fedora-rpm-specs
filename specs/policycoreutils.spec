@@ -1,7 +1,7 @@
 %global libauditver     4.0
-%global libsepolver     3.11-1
-%global libsemanagever  3.11-1
-%global libselinuxver   3.11-1
+%global libsepolver     3.12-1
+%global libsemanagever  3.12-1
+%global libselinuxver   3.12-1
 
 %global generatorsdir %{_prefix}/lib/systemd/system-generators
 
@@ -10,12 +10,12 @@
 
 Summary: SELinux policy core utilities
 Name:    policycoreutils
-Version: 3.11
-Release: 2%{?dist}
+Version: 3.12
+Release: 1%{?dist}
 License: GPL-2.0-or-later
 # https://github.com/SELinuxProject/selinux/wiki/Releases
-Source0: https://github.com/SELinuxProject/selinux/releases/download/%{version}/selinux-%{version}.tar.gz
-Source1: https://github.com/SELinuxProject/selinux/releases/download/%{version}/selinux-%{version}.tar.gz.asc
+Source0: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-%{version}.tar.gz
+Source1: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/selinux-%{version}.tar.gz.asc
 Source2: https://github.com/bachradsusi.gpg
 Source3: changelog
 Source4: macros
@@ -38,15 +38,15 @@ Source22: selinux-gui.zip
 # wlc --key <apikey> --url https://translate.fedoraproject.org/api/ download selinux/sandbox --output ./
 Source23: selinux-sandbox.zip
 # https://github.com/fedora-selinux/selinux
-# $ git format-patch -N 3.11 -- policycoreutils python gui sandbox dbus semodule-utils restorecond
+# $ git format-patch -N v3.12 -- policycoreutils python gui sandbox dbus semodule-utils restorecond
 # $ for j in [0-9]*.patch; do printf "Patch%s: %s\n" ${j/-*/} $j; done
 # Patch list start
 Patch0001: 0001-Don-t-be-verbose-if-you-are-not-on-a-tty.patch
 Patch0002: 0002-sepolicy-generate-Handle-more-reserved-port-types.patch
 Patch0003: 0003-sandbox-Use-matchbox-window-manager-instead-of-openb.patch
-Patch0004: 0004-Use-SHA-2-instead-of-SHA-1.patch
-Patch0005: 0005-python-sepolicy-Fix-spec-file-dependencies.patch
-Patch0006: 0006-sepolicy-Fix-detection-of-writeable-locations.patch
+Patch0004: 0004-python-sepolicy-Fix-spec-file-dependencies.patch
+Patch0005: 0005-sepolicy-Fix-detection-of-writeable-locations.patch
+Patch0006: 0006-Use-SHA-2-instead-of-SHA-1.patch
 # Patch list end
 
 # gen_changelog
@@ -73,8 +73,7 @@ Provides: /usr/sbin/semodule
 BuildRequires: gcc make
 BuildRequires: pam-devel libsepol-static >= %{libsepolver} libsemanage-devel >= %{libsemanagever} libselinux-devel >= %{libselinuxver}  libcap-devel audit-libs-devel >=  %{libauditver} gettext
 BuildRequires: dbus-devel glib2-devel
-BuildRequires: python3-devel python3-setuptools python3-pip python3-build
-BuildRequires: (python3-wheel if python3-setuptools < 71)
+BuildRequires: python3-devel
 BuildRequires: systemd
 BuildRequires: git-core
 BuildRequires: openpgpverify
@@ -119,12 +118,19 @@ tar -xvf %{SOURCE14} -C python/sepolicy/
 # unzip %{SOURCE23}
 # cp -r selinux/sandbox/po sandbox
 
+%generate_buildrequires
+cd python/sepolicy
+%pyproject_buildrequires
+
 %build
 %set_build_flags
 export PYTHON=%{__python3}
 
 make -C policycoreutils SBINDIR="%{_sbindir}" LSPP_PRIV=y LIBDIR="%{_libdir}" SEMODULE_PATH="/usr/sbin" LIBSEPOLA="%{_libdir}/libsepol.a" all
-make -C python SBINDIR="%{_sbindir}" LSPP_PRIV=y LIBDIR="%{_libdir}" LIBSEPOLA="%{_libdir}/libsepol.a" all
+make -C python SUBDIRS="audit2allow semanage sepolgen chcat po" SBINDIR="%{_sbindir}" LSPP_PRIV=y LIBDIR="%{_libdir}" LIBSEPOLA="%{_libdir}/libsepol.a" all
+cd python/sepolicy
+%pyproject_wheel
+cd ../..
 make -C gui SBINDIR="%{_sbindir}" LSPP_PRIV=y LIBDIR="%{_libdir}" LIBSEPOLA="%{_libdir}/libsepol.a" all
 make -C sandbox SBINDIR="%{_sbindir}" LSPP_PRIV=y LIBDIR="%{_libdir}" LIBSEPOLA="%{_libdir}/libsepol.a" all
 make -C dbus SBINDIR="%{_sbindir}" LSPP_PRIV=y LIBDIR="%{_libdir}" LIBSEPOLA="%{_libdir}/libsepol.a" all
@@ -141,7 +147,25 @@ mkdir -p %{buildroot}%{_mandir}/man8
 
 %make_install -C policycoreutils LSPP_PRIV=y SBINDIR="%{_sbindir}" LIBDIR="%{_libdir}" SEMODULE_PATH="/usr/sbin" LIBSEPOLA="%{_libdir}/libsepol.a"
 
-%make_install -C python PYTHON=%{__python3} PIP_NO_BUILD_ISOLATION=0 SBINDIR="%{_sbindir}" LIBDIR="%{_libdir}" LIBSEPOLA="%{_libdir}/libsepol.a"
+cd python/sepolicy
+%pyproject_install
+%pyproject_save_files sepolicy
+# gui.py and sepolicy.glade belong to the -gui package, remove them
+# from the generated file list
+sed -i \
+    -e '/gui\.py/d' \
+    -e '/gui\.cpython/d' \
+    -e '/sepolicy\.glade/d' \
+    %{pyproject_files}
+# The wheel contains only Python modules; install the rest the way
+# python/sepolicy/Makefile's install target used to
+install -m 755 -p sepolicy.py %{buildroot}%{_bindir}/sepolicy
+ln -sf sepolicy %{buildroot}%{_bindir}/sepolgen
+install -m 644 -p *.8 %{buildroot}%{_mandir}/man8/
+install -D -m 644 -p sepolicy-bash-completion.sh %{buildroot}%{_datadir}/bash-completion/completions/sepolicy
+cd ../..
+
+%make_install -C python SUBDIRS="audit2allow semanage sepolgen chcat po" PYTHON=%{__python3} SBINDIR="%{_sbindir}" LIBDIR="%{_libdir}" LIBSEPOLA="%{_libdir}/libsepol.a"
 
 %make_install -C gui PYTHON=%{__python3} SBINDIR="%{_sbindir}" LIBDIR="%{_libdir}" LIBSEPOLA="%{_libdir}/libsepol.a"
 
@@ -180,6 +204,7 @@ install -m 755 -p %{SOURCE15} %{buildroot}/%{_libexecdir}/selinux/
 %find_lang selinux-python
 %find_lang selinux-gui
 %find_lang selinux-sandbox
+cat selinux-python.lang >> %{pyproject_files}
 
 # Install changelog to %{_docdir}/%{name}
 install -m 644 -p %{SOURCE3} %{buildroot}/%{_docdir}/%{name}
@@ -253,25 +278,10 @@ BuildArch: noarch
 The python3-policycoreutils package contains the interfaces that can be used
 by python 3 in an SELinux environment.
 
-%files -f selinux-python.lang -n python3-policycoreutils
+%files -f %{pyproject_files} -n python3-policycoreutils
 %{python3_sitelib}/seobject.py*
 %{python3_sitelib}/__pycache__
 %{python3_sitelib}/sepolgen
-%dir %{python3_sitelib}/sepolicy
-%{python3_sitelib}/sepolicy/templates
-%dir %{python3_sitelib}/sepolicy/help
-%{python3_sitelib}/sepolicy/help/*
-%{python3_sitelib}/sepolicy/__init__.py*
-%{python3_sitelib}/sepolicy/booleans.py*
-%{python3_sitelib}/sepolicy/communicate.py*
-%{python3_sitelib}/sepolicy/generate.py*
-%{python3_sitelib}/sepolicy/interface.py*
-%{python3_sitelib}/sepolicy/manpage.py*
-%{python3_sitelib}/sepolicy/network.py*
-%{python3_sitelib}/sepolicy/transition.py*
-%{python3_sitelib}/sepolicy/sedbus.py*
-%{python3_sitelib}/sepolicy*.dist-info/
-%{python3_sitelib}/sepolicy/__pycache__
 
 %package devel
 Summary: SELinux policy core policy devel utilities
@@ -349,7 +359,6 @@ Summary: SELinux configuration GUI
 Requires: policycoreutils-devel = %{version}-%{release}, python3-policycoreutils = %{version}-%{release}
 Requires: policycoreutils-dbus = %{version}-%{release}
 Requires: gtk3, python3-gobject
-BuildRequires: desktop-file-utils
 BuildArch: noarch
 
 %description gui
@@ -372,6 +381,7 @@ system-config-selinux is a utility for managing the SELinux environment
 %{_datadir}/system-config-selinux/__pycache__/system-config-selinux.*
 %{_datadir}/system-config-selinux/*.ui
 %{python3_sitelib}/sepolicy/gui.py*
+%{python3_sitelib}/sepolicy/__pycache__/gui.*.pyc
 %{python3_sitelib}/sepolicy/sepolicy.glade
 %{_datadir}/icons/hicolor/*/apps/sepolicy.png
 %{_datadir}/pixmaps/sepolicy.png
@@ -465,7 +475,4 @@ The policycoreutils-restorecond package contains the restorecond service.
 %systemd_postun_with_restart restorecond.service
 
 %changelog
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org>
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
 %add_changelog %SOURCE3

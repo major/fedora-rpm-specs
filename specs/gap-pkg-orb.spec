@@ -11,7 +11,7 @@
 %global giturl         https://github.com/gap-packages/orb
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        5.1.0
+Version:        5.1.1
 Release:        %autorelease
 Summary:        Methods to enumerate orbits in GAP
 
@@ -94,7 +94,7 @@ SetUserPreference( "AtlasRep", "AtlasRepDataDirectory", "%{_builddir}/atlasrep/"
 EOF
 
 %files
-%doc CHANGES README.md
+%doc CHANGES.md README.md
 %license LICENSE
 %dir %{gap_archdir}/pkg/%{gap_upname}/
 %{gap_archdir}/pkg/%{gap_upname}/*.g

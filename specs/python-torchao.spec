@@ -15,7 +15,6 @@ ExclusiveArch: aarch64 x86_64
 BuildArch: noarch
 BuildRequires: gcc gcc-c++
 BuildRequires: python3-cmake
-BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 BuildRequires: python3-torch
 # For check
