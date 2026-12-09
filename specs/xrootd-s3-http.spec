@@ -2,17 +2,18 @@
 %undefine __cmake_in_source_build
 
 Name:		xrootd-s3-http
-Version:	0.6.9
-Release:	2%{?dist}
+Version:	0.6.10
+Release:	1%{?dist}
 Summary:	S3/HTTP/Globus filesystem plugins for XRootD
 
 License:	Apache-2.0
 URL:		https://github.com/PelicanPlatform/%{name}
 Source0:	%{url}/archive/refs/tags/v%{version}/%{name}-%{version}.tar.gz
-#		Backport from git
-Patch0:		0001-Bump-user-agent.patch
-#		https://github.com/PelicanPlatform/xrootd-s3-http/pull/160
-Patch1:		0001-Make-deadlock-test-setup-xrootd-version-agnostic.patch
+
+#		https://github.com/PelicanPlatform/xrootd-s3-http/pull/163
+Patch0:		0001-Make-socket-in-AccHttpCalloutTest-non-blocking.patch
+#		https://github.com/PelicanPlatform/xrootd-s3-http/pull/167
+Patch1:		0001-Add-subjectAltName-to-test-host-certificates.patch
 
 BuildRequires:	cmake
 BuildRequires:	gcc-c++
@@ -85,6 +86,9 @@ rm %{buildroot}%{_libdir}/libXrdPelicanHttpCore.so
 %license LICENSE
 
 %changelog
+* Thu Nov 26 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 0.6.10-1
+- Update to version 0.6.10
+
 * Sun Nov 22 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 0.6.9-2
 - Rebuilt for xrootd 6 (EPEL 8/9)
 

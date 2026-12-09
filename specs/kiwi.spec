@@ -12,7 +12,7 @@ and cloud systems like Xen, KVM, VMware, EC2 and more.
 %bcond check 1
 
 Name:           kiwi
-Version:        11.1.30
+Version:        11.1.31
 Release:        1%{?dist}
 URL:            http://osinside.github.io/kiwi/
 Summary:        Flexible operating system image builder
@@ -33,9 +33,6 @@ Patch1001:      1001-Use-buildah-by-default-for-OCI-image-builds.patch
 ## Use isomd5sum instead of checkmedia by default for tagging ISO files
 ## TODO: Consider getting checkmedia into Fedora?
 Patch1002:      1002-Use-isomd5sum-by-default-for-tagging-ISO-files.patch
-## Drop mandatory dependency on OBS source locator plugin
-## TODO: Consider converting the dependency into an extra upstream
-Patch1003:      1003-Drop-mandatory-dependency-on-OBS-source-locator-plug.patch
 
 BuildRequires:  bash-completion
 BuildRequires:  dracut
@@ -717,6 +714,10 @@ BuildArch:      noarch
 %prep
 %autosetup -p1
 
+## Drop mandatory dependency on OBS source locator plugin
+## TODO: Consider converting the dependency into an extra upstream
+sed -e '/kiwi-source-locator-obs-plugin = ">=%{version}"/d' -i pyproject.toml
+
 # Drop shebang for kiwi/xml_parse.py, as we don't intend to use it as an independent script
 sed -e "s|#!/usr/bin/env python||" -i kiwi/xml_parse.py
 
@@ -822,6 +823,9 @@ popd
 
 
 %changelog
+* Tue Dec 08 2026 Neal Gompa <ngompa@fedoraproject.org> - 11.1.31-1
+- Update to 11.1.31
+
 * Mon Dec 07 2026 Neal Gompa <ngompa@fedoraproject.org> - 11.1.30-1
 - Update to 11.1.30
 - Restructure packaging for bootstrapping build with plugins

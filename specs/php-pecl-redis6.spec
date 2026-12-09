@@ -35,7 +35,7 @@
 %global ini_name     50-%{pecl_name}.ini
 
 %global upstream_version 6.4.0
-%global upstream_prever  RC2
+%global upstream_prever  RC3
 
 # Github forge
 %global gh_vend          %{pie_vend}
@@ -47,10 +47,12 @@ Name:          %{php_base}-pecl-redis6
 Summary:       PHP extension for interfacing with key-value stores
 License:       PHP-3.01
 Version:       %{upstream_version}%{?upstream_prever:~%{upstream_prever}}
-Release:       2%{?dist}
+Release:       1%{?dist}
 %forgemeta
 URL:           %{forgeurl}
 Source0:       %{forgesource}
+
+Patch0:        upstream.patch
 
 ExcludeArch:   %{ix86}
 
@@ -140,6 +142,7 @@ some doesn't work with an old server version.
 
 %prep
 %forgesetup
+%patch -P0 -p1
 
 # Use system library
 rm -r liblzf
@@ -316,6 +319,9 @@ exit $ret
 
 
 %changelog
+* Tue Dec  8 2026 Remi Collet <remi@remirepo.net> - 6.4.0~RC3-1
+- update to 6.4.0RC3
+
 * Thu Dec  3 2026 Remi Collet <remi@remirepo.net> - 6.4.0~RC2-2
 - enable suport for phpser optional serializer
 

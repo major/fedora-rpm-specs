@@ -1,5 +1,5 @@
 Name:           cmocka
-Version:        2.0.4
+Version:        2.0.5
 Release:        %autorelease
 
 License:        Apache-2.0
@@ -138,6 +138,7 @@ framework.
 
 %files -n libcmocka-devel
 %{_includedir}/cmocka.h
+%{_includedir}/cmocka_assert.h
 %{_includedir}/cmocka_pbc.h
 %{_includedir}/cmocka_version.h
 %{_libdir}/libcmocka.so

@@ -41,7 +41,7 @@ Name:           php-pecl-%{pecl_name}2
 Summary:        MongoDB driver for PHP version 2
 License:        Apache-2.0
 Version:        %{upstream_version}%{?upstream_lower}
-Release:        1%{?dist}
+Release:        2%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
@@ -166,6 +166,9 @@ TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 2.5.10-2
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Fri Dec  4 2026 Remi Collet <remi@remirepo.net> - 2.5.10-1
 - update to 2.5.10
 

@@ -3,15 +3,13 @@
 
 
 Name:           python-vobject
-Version:        0.9.10
+Version:        0.9.12
 Release:        1%{?dist}
 Summary:        %{sum}
 
 License:        Apache-2.0
 URL:            https://py-vobject.github.io/
 Source0:        %{pypi_source %{modname}}
-# Upstream omitted radicale-1587.vcf in MANIFEST.in for 0.9.9 tarball
-Source1:        https://raw.githubusercontent.com/py-vobject/vobject/v%{version}/test_files/radicale-1587.vcf
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
@@ -32,8 +30,10 @@ generating vCard and vCalendar files.
 
 %prep
 %autosetup -n %{modname}-%{version} -p1
-cp -p %{SOURCE1} test_files/
 rm vobject/win32tz.py
+
+# remove not used dependency "tzdata"
+sed -i 's|"tzdata.*\],|],|' setup.py
 
 
 %generate_buildrequires
@@ -62,6 +62,9 @@ rm vobject/win32tz.py
 
 
 %changelog
+* Tue Dec 08 2026 Peter Bieringer <pb@bieringer.de> - 0.9.12-1
+- Update to 0.9.12
+
 * Mon Nov 30 2026 Peter Bieringer <pb@bieringer.de> - 0.9.10-1
 - Update to 0.9.10
 - Remove no longer required patch of setup.cfg

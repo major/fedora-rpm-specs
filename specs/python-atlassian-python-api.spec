@@ -5,7 +5,7 @@
 %bcond tests 1
 %bcond docs 1
 
-Version:        5.0.6
+Version:        5.0.7
 %global forgeurl https://github.com/atlassian-api/%{projname}
 %global tag %version
 %forgemeta
@@ -54,7 +54,7 @@ Summary:        %{summary}
 %forgesetup
 
 %generate_buildrequires
-%pyproject_buildrequires
+%pyproject_buildrequires -x kerberos -x oauth
 
 %build
 %pyproject_wheel
@@ -72,7 +72,9 @@ rm -rf html/.{doctrees,buildinfo}
 %check
 %pyproject_check_import
 %if %{with tests}
-%pytest
+# test_oauth1_request_carries_rsa_sha1_signature - don't test insecure
+# SHA-1 usage that is disabled in Fedora.
+%pytest -k "not test_oauth1_request_carries_rsa_sha1_signature"
 %endif
 
 %files -n python3-%{projname} -f %{pyproject_files}
@@ -82,6 +84,9 @@ rm -rf html/.{doctrees,buildinfo}
 %if %{with docs}
 %doc html
 %endif
+
+%pyproject_extras_subpkg -n python3-%{projname} kerberos
+%pyproject_extras_subpkg -n python3-%{projname} oauth
 
 %changelog
 %autochangelog

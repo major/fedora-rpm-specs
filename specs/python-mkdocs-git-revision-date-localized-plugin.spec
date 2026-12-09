@@ -2,7 +2,7 @@
 %global forgeurl https://github.com/timvink/mkdocs-git-revision-date-localized-plugin
 
 Name:           python-mkdocs-git-revision-date-localized-plugin
-Version:        1.7.4
+Version:        1.8.0
 Release:        %autorelease
 Summary:        Mkdocs plugin to display the last git modification date
 
@@ -76,6 +76,12 @@ git config --global user.name 'Mock build'
   --deselect=tests/test_builds.py::test_material_theme_locale \
   --deselect=tests/test_builds.py::test_material_theme_no_locale \
   --deselect=tests/test_builds.py::test_exclude_pages \
+  --deselect='tests/test_plugin.py::test_site_locale_from_fixtures[mkdocs.yml-en]' \
+  --deselect='tests/test_plugin.py::test_site_locale_from_fixtures[mkdocs_plugin_locale.yml-nl]' \
+  --deselect='tests/test_plugin.py::test_site_locale_from_fixtures[mkdocs_theme_language.yml-de]' \
+  --deselect='tests/test_plugin.py::test_site_locale_from_fixtures[mkdocs_theme_no_locale.yml-en]' \
+  --deselect='tests/test_plugin.py::test_site_locale_from_fixtures[mkdocs_theme_locale_and_language.yml-zh]' \
+  --deselect='tests/test_plugin.py::test_site_locale_from_fixtures[mkdocs_theme_locale_and_language_5char.yml-pt-BR]' \
   %{nil}
 %else
 %pyproject_check_import

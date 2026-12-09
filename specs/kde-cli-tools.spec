@@ -1,6 +1,6 @@
 Name:    kde-cli-tools
 Version: 6.8.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 Summary: Tools based on KDE Frameworks 5 to better interact with the system
 
@@ -110,6 +110,9 @@ ln -s %{_kf6_libexecdir}/kdesu %{buildroot}%{_bindir}/kdesu
 
 
 %changelog
+* Tue Dec 08 2026 Jan Grulich <jgrulich@redhat.com> - 6.8.4-2
+- Rebuild (qt6)
+
 * Tue Dec 01 2026 Steve Cossette <farchord@gmail.com> - 6.8.4-1
 - 6.8.4
 

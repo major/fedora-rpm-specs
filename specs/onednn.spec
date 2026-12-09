@@ -117,8 +117,9 @@ code. Useful for learning how to use oneDNN primitives and the Graph API.
 
 %build
 %ifarch x86_64
-export CFLAGS="$CFLAGS -idirafter %{_prefix}/lib/clang/22/include"
-export CXXFLAGS="$CXXFLAGS -idirafter %{_prefix}/lib/clang/22/include"
+llvm_major=$(set -o pipefail; rpm -q --qf '%%{VERSION}' %{omp_devel} | cut -d. -f1)
+export CFLAGS="$CFLAGS -idirafter %{_prefix}/lib/clang/${llvm_major}/include"
+export CXXFLAGS="$CXXFLAGS -idirafter %{_prefix}/lib/clang/${llvm_major}/include"
 export LDFLAGS="$LDFLAGS -L%{omp_libdir}"
 %endif
 %cmake \

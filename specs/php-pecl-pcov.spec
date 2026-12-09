@@ -19,16 +19,18 @@
 %global gh_vend   krakjoe
 %global gh_proj   pcov
 %global forgeurl  https://github.com/%{gh_vend}/%{gh_proj}
-%global tag       v%{version}
 
 Summary:        Code coverage driver
 Name:           php-pecl-%{pecl_name}
 License:        PHP-3.01
 Version:        1.0.12
-Release:        7%{?dist}
+Release:        8%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
+
+Patch0:         upstream.patch
+Patch1:         134.patch
 
 ExcludeArch:    %{ix86}
 
@@ -52,6 +54,8 @@ A self contained php-code-coverage compatible driver for PHP7.
 
 %prep
 %forgesetup
+%patch -P0 -p1 -b .up
+%patch -P1 -p1 -b .pr
 
 # Sanity check, really often broken
 extver=$(sed -n '/#define PHP_PCOV_VERSION/{s/.* "//;s/".*$//;p}' php_pcov.h)
@@ -125,6 +129,12 @@ TEST_PHP_ARGS="-n -d extension=$PWD/modules/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.0.12-8
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- support PCOV_ENABLED env using upstream patch
+- fix build with PHP 8.6.0 using patch from
+  https://github.com/krakjoe/pcov/pull/134
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.12-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

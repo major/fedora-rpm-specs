@@ -24,7 +24,7 @@ Name:         php-pecl-memcache
 Summary:      Extension to work with the Memcached caching daemon
 License:      PHP-3.01
 Version:      8.6
-Release:      1%{?dist}
+Release:      2%{?dist}
 %forgemeta
 URL:          %{forgeurl}
 Source0:      %{forgesource}
@@ -196,6 +196,9 @@ exit $ret
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 8.6-2
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Fri Nov 27 2026 Remi Collet <remi@remirepo.net> - 8.6-1
 - update to 8.6
 

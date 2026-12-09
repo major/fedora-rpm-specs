@@ -33,7 +33,7 @@ Name:          php-maxminddb
 Summary:       MaxMind DB Reader extension
 License:       Apache-2.0
 Version:       1.15.0
-Release:       1%{?dist}
+Release:       2%{?dist}
 URL:           https://github.com/%{gh_owner}/%{gh_project}
 
 Source0:       %{name}-%{version}.tgz
@@ -234,6 +234,9 @@ exit $ret
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.15.0-2
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Wed Nov 25 2026 Remi Collet <remi@remirepo.net> - 1.15.0-1
 - update to 1.15.0
 

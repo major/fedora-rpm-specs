@@ -70,6 +70,9 @@ to the usage of %{name}.
 %install
 %cmake_install
 
+# Tests not cleaned properly in EPEL
+rm -rf %{buildroot}/usr/tests/auto/
+
 %files
 %license LICENSES/*.txt
 %{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx

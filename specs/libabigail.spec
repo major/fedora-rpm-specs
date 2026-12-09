@@ -5,22 +5,18 @@
 %global tarball_revision 1
 %global tarball_name %{name}-%{version}
 
+%global para_num %{expr: (%{getncpus total} / 3 > 1
+			  ? %{getncpus total} / 3
+			  : 1)}
+
 Name: libabigail
-Version: 3.0
-Release: 5%{?dist}
+Version: 3.1
+Release: 1%{?dist}
 Summary: Set of ABI analysis tools
 
 License: Apache-2.0 WITH LLVM-exception
 URL: https://sourceware.org/libabigail/
 Source0: http://mirrors.kernel.org/sourceware/libabigail/%{tarball_name}.tar.xz
-
-#Patches
-
-Patch1: 0001-default-reporter-Fix-segfault-on-added-deleted-iface.patch
-Patch2: 0002-dwarf-reader-Canonicalize-void-type.patch
-Patch3: 0003-corpus-Record-pointer-to-member-sub-types-as-reachab.patch
-Patch4: 0004-dwarf-reader-Remove-unfortunate-debugging-artifact.patch
-Patch5: 0005-hash-dwarf-reader-reader-writer-Handle-decl-only-enu.patch
 
 BuildRequires: git
 BuildRequires: libbpf-devel
@@ -79,7 +75,6 @@ This package contains a shared library and the associated header files
 that are necessary to develop applications that use the C++ Libabigail
 library.  The library provides facilities to analyze and compare
 application binary interfaces of shared libraries in the ELF format.
-
 
 %package doc
 Summary: HTML manuals of libabigail
@@ -146,8 +141,8 @@ make -C doc/manuals install-man-and-info-doc DESTDIR=%{buildroot}
 %endif
 
 %check
-time make %{?_smp_mflags} check || (cat tests/test-suite.log && exit 2)
-time make %{?_smp_mflags} check-self-compare || (cat tests/test-suite.log && exit 2)
+time make -j%{para_num} check || (cat tests/test-suite.log && exit 2)
+time make -j%{para_num} check-self-compare || (cat tests/test-suite.log && exit 2)
 
 %ldconfig_scriptlets
 
@@ -161,8 +156,8 @@ time make %{?_smp_mflags} check-self-compare || (cat tests/test-suite.log && exi
 %if %{with abidb}
 %{_bindir}/abidb
 %endif
-%{_libdir}/libabigail.so.10
-%{_libdir}/libabigail.so.10.0.0
+%{_libdir}/libabigail.so.11
+%{_libdir}/libabigail.so.11.0.0
 %{_libdir}/libabigail/default.abignore
 %doc README AUTHORS ChangeLog
 %license LICENSE.txt license-change-2020.txt
@@ -186,6 +181,26 @@ time make %{?_smp_mflags} check-self-compare || (cat tests/test-suite.log && exi
 %endif
 
 %changelog
+* Mon Dec 7 2026 Dodji Seketeli <dodji@seketeli.org> - 3.1-1
+- Update to upstream 3.1 tarball
+- Drop the previous patches that are now part of the 3.1 release:
+  - https://sourceware.org/cgit/libabigail/commit/?id=e3dd2aeb4aa4744abcfb47e8c8d052b0413b5712
+    0001-default-reporter-Fix-segfault-on-added-deleted-iface.patch
+  - https://sourceware.org/cgit/libabigail/commit/?id=d5fcf4f0c4a05ad4893f6025fa6fceeb232d411c
+    0002-dwarf-reader-Canonicalize-void-type.patch
+    - https://sourceware.org/cgit/libabigail/commit/?id=f682125258c4a464330840c7687e94ada6a900a0
+    0003-corpus-Record-pointer-to-member-sub-types-as-reachab.patch
+  - https://sourceware.org/cgit/libabigail/commit/?id=cf48c7a3b419363dd6abf552286170b5aef99592
+    0004-dwarf-reader-Remove-unfortunate-debugging-artifact.patch
+  - https://sourceware.org/cgit/libabigail/commit/?id=62042970cb1943299216c4ad54b6253c9dd568a4
+    0005-hash-dwarf-reader-reader-writer-Handle-decl-only-enu.patch
+- Install libabigail.so.11*, no more libabigail.so.10*
+- Limit the parallelism of the build to avoid hitting a
+  "what():  Resource temporarily unavailable"
+  system error at "make check" time.  This is done via defining a new
+  para_num macro used as the number of parallel compilation processes
+  for make check.
+
 * Sat Nov 28 2026 Michal Kolar <mkolar@redhat.com> - 3.0-5
 - Build the doc and fedora subpackages as noarch
 - Fix typo in description and correct doc subpackage summary

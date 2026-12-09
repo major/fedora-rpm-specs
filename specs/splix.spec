@@ -1,7 +1,7 @@
 Summary: Driver for QPDL/SPL2 printers (Samsung and several Xerox printers)
 Name: splix
 Version: 2.0.1
-Release: 8%{?dist}
+Release: 9%{?dist}
 License: GPL-2.0-only
 URL: https://openprinting.github.io/splix/
 Source0: https://github.com/OpenPrinting/%{name}/releases/download/%{version}/%{name}-%{version}.tar.xz
@@ -72,6 +72,9 @@ CXXFLAGS="%{optflags} -fno-strict-aliasing" \
 %{_datadir}/cups/drv/splix
 
 %changelog
+* Tue Dec 08 2026 Zdenek Dohnal <zdohnal@redhat.com> - 2.0.1-9
+- rebuilt for jbigkit-2.2
+
 * Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 2.0.1-8
 - rebuilt for cups 2.4.20
 

@@ -6,7 +6,7 @@
 %global srcname astropy_iers_data
 
 Name: python-%{upname}
-Version: 0.2026.11.23.0.35.53
+Version: 0.2026.12.7.0.34.41
 Release: %autorelease
 Summary: IERS Earth Rotation and Leap Second tables for the astropy core package
 License: BSD-3-Clause
@@ -19,6 +19,9 @@ BuildRequires:  python3-devel
 %if %{with tests}
 # To run integration tests with astropy
 BuildRequires: %{py3_dist astropy}
+BuildRequires: %{py3_dist pytest}
+BuildRequires: %{py3_dist pytest-remotedata}
+BuildRequires: %{py3_dist hypothesis}
 %endif
 
 %global _description %{expand:
@@ -52,9 +55,12 @@ Summary: %{summary}
 %autosetup -n %{srcname}-%{version} -p1
 
 %generate_buildrequires
-%pyproject_buildrequires %{?with_tests: -x test}
+%pyproject_buildrequires 
+#_pyproject_buildrequires _{_with_tests: -x test}
+
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 %install

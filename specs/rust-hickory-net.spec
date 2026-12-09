@@ -15,6 +15,10 @@ URL:            https://crates.io/crates/hickory-net
 Source:         %{crates_source}
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          hickory-net-fix-metadata-auto.diff
+# Manually created patch for downstream crate metadata changes
+# * do not ask for aws-lc-rs’s prebuilt-nasm feature: it is not packaged because
+#   packaging guidelines specify that we must build everything from source
+Patch:          hickory-net-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -52,6 +56,102 @@ use the "default" feature of the "%{crate}" crate.
 %files       -n %{name}+default-devel
 %ghost %{crate_instdir}/Cargo.toml
 
+%package     -n %{name}+__dnssec-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+__dnssec-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "__dnssec" feature of the "%{crate}" crate.
+
+%files       -n %{name}+__dnssec-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+__h3-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+__h3-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "__h3" feature of the "%{crate}" crate.
+
+%files       -n %{name}+__h3-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+__https-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+__https-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "__https" feature of the "%{crate}" crate.
+
+%files       -n %{name}+__https-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+__quic-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+__quic-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "__quic" feature of the "%{crate}" crate.
+
+%files       -n %{name}+__quic-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+__tls-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+__tls-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "__tls" feature of the "%{crate}" crate.
+
+%files       -n %{name}+__tls-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+dnssec-aws-lc-rs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+dnssec-aws-lc-rs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "dnssec-aws-lc-rs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+dnssec-aws-lc-rs-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+h3-aws-lc-rs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+h3-aws-lc-rs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "h3-aws-lc-rs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+h3-aws-lc-rs-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+https-aws-lc-rs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+https-aws-lc-rs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "https-aws-lc-rs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+https-aws-lc-rs-devel
+%ghost %{crate_instdir}/Cargo.toml
+
 %package     -n %{name}+mdns-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -62,6 +162,18 @@ This package contains library source intended for building other packages which
 use the "mdns" feature of the "%{crate}" crate.
 
 %files       -n %{name}+mdns-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+quic-aws-lc-rs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+quic-aws-lc-rs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "quic-aws-lc-rs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+quic-aws-lc-rs-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+serde-devel
@@ -86,6 +198,18 @@ This package contains library source intended for building other packages which
 use the "socket2" feature of the "%{crate}" crate.
 
 %files       -n %{name}+socket2-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+tls-aws-lc-rs-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+tls-aws-lc-rs-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "tls-aws-lc-rs" feature of the "%{crate}" crate.
+
+%files       -n %{name}+tls-aws-lc-rs-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+tokio-devel

@@ -7,7 +7,7 @@ ExcludeArch: %{ix86}
 Name:    plasma-print-manager
 Summary: Printer management for KDE
 Version: 6.8.4
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 License: BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-3.0-only AND (LGPL-2.1-only OR LGPL-3.0-only)
 URL:     https://invent.kde.org/plasma/%{base_name}
@@ -123,6 +123,9 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.plasma.pr
 %{_kf6_qtplugindir}/plasma/applets/org.kde.plasma.printmanager.so
 
 %changelog
+* Tue Dec 08 2026 Jan Grulich <jgrulich@redhat.com> - 6.8.4-3
+- Rebuild (qt6)
+
 * Thu Dec 03 2026 Jan Grulich <jgrulich@redhat.com> - 6.8.4-2
 - Rebuild (CUPS 2.4.20)
 

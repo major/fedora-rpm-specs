@@ -6,7 +6,7 @@
 
 Name:			emacs-common-%{pkg}
 Version:		%{ver}~0.%{snap}
-Release:		8%{?dist}
+Release:		9%{?dist}
 Summary:		W3m interface for Emacsen
 
 # GPLv3+ bookmark-w3m.el
@@ -145,6 +145,10 @@ rm -rf $RPM_BUILD_ROOT%{_xemacs_sitelispdir}/%{pkg}/{ChangeLog,ChangeLog.1,sChan
 %endif
 
 %changelog
+* Tue Dec  8 2026 Akira TAGOH <tagoh@redhat.com> - 1.4.632~0.e3b87d61-9
+- Fix lexical-binding warning
+  Resolves: rhbz#2591265
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.632~0.e3b87d61-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

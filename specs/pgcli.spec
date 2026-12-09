@@ -45,6 +45,7 @@ install --directory '%{buildroot}%{_mandir}/man1'
         %{buildroot}%{_bindir}/pgcli
 
 %check
+%pyproject_verify_license
 %pytest
 
 %files -f %{pyproject_files}

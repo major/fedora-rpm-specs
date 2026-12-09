@@ -1,5 +1,5 @@
 Name:           python-krb5
-Version:        0.9.0
+Version:        0.10.0
 Release:        %autorelease
 Summary:        Kerberos API bindings for Python
 License:        MIT

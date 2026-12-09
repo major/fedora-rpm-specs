@@ -1,7 +1,7 @@
 Name:    kdeplasma-addons
 Summary: Additional Plasmoids for Plasma 6
 Version: 6.8.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 %global source_licenses %{shrink:
     BSD-3-Clause AND
@@ -226,6 +226,9 @@ cd ../../../../
 %{_libdir}/cmake/PlasmaWeather/
 
 %changelog
+* Tue Dec 08 2026 Jan Grulich <jgrulich@redhat.com> - 6.8.4-2
+- Rebuild (qt6)
+
 * Tue Dec 01 2026 Steve Cossette <farchord@gmail.com> - 6.8.4-1
 - 6.8.4
 

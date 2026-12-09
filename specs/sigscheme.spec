@@ -1,5 +1,5 @@
 Name:		sigscheme
-Version:	1.0.1
+Version:	1.0.2
 Release:	%autorelease
 License:	BSD-3-Clause
 URL:		https://github.com/uim/sigscheme

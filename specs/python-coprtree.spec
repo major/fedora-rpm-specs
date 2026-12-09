@@ -36,6 +36,7 @@ Requires:       python3-hawkey
 
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 

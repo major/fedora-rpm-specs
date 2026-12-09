@@ -25,7 +25,7 @@ Name:          php-%{pecl_name}
 Summary:       Zstandard extension
 License:       MIT
 Version:       0.19.1
-Release:       1%{?dist}
+Release:       2%{?dist}
 %forgemeta
 URL:           %{forgeurl}
 Source0:       %{forgesource}
@@ -154,6 +154,9 @@ TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 0.19.1-2
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Thu Nov 26 2026 Remi Collet <remi@remirepo.net> - 0.19.1-1
 - update to 0.19.1 (no change)
 

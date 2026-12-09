@@ -37,6 +37,8 @@ Source1:        https://github.com/latchset/kryoptic/releases/download/v%{versio
 Source2:        https://people.redhat.com/~ssorce/simo_redhat.asc
 %endif
 
+Patch1:         6365ac377e54c07c7fad39ececd19c52336c2b0a.patch
+
 BuildRequires:  cargo-rpm-macros >= 26
 BuildRequires:  openssl-devel
 %if %{with manpages}

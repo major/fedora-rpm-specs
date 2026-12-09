@@ -1,6 +1,6 @@
 # Fedora spec file for php-zmq
 #
-# SPDX-FileCopyrightText:  Copyright 2013-2025 Remi Collet
+# SPDX-FileCopyrightText:  Copyright 2013-2026 Remi Collet
 # SPDX-License-Identifier: CECILL-2.1
 # http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 #
@@ -14,7 +14,7 @@
 Summary:        ZeroMQ messaging
 Name:           php-%{pecl_name}
 Version:        1.1.3
-Release:        38%{?dist}
+Release:        39%{?dist}
 License:        BSD-3-Clause
 URL:            https://pecl.php.net/package/%{pecl_name}
 Source0:        https://pecl.php.net/get/%{pecl_name}-%{version}.tgz
@@ -125,6 +125,11 @@ export TEST_PHP_ARGS="-n -d extension_dir=$PWD/modules -d extension=%{pecl_name}
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.1.3-39
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using patch from
+  https://github.com/zeromq/php-zmq/pull/240 (new commits)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.3-38
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

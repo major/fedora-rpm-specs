@@ -2,13 +2,6 @@
 #global snapshot_full_commit_hash 182a55b942cb43fdbf398ade2d8862d83157ed4e
 %global ppp_version %(pkg-config --modversion pppd 2>/dev/null || echo bad)
 
-%if 0%{?fedora} < 28 && 0%{?rhel} < 8
-%bcond_without libnm_glib
-%else
-# Disable the legacy version by default
-%bcond_with libnm_glib
-%endif
-
 # Requires ppp >= 2.4.9
 %if 0%{?fedora} >= 33
 %bcond_without pppd_auth_notify_support
@@ -25,8 +18,8 @@
 Summary:   NetworkManager VPN plugin for SSTP
 Name:      NetworkManager-sstp
 Epoch:     1
-Version:   1.3.1
-Release:   18%{?snapshot}%{?dist}
+Version:   1.3.3
+Release:   1%{?snapshot}%{?dist}
 License:   GPL-2.0-or-later
 URL:       https://gitlab.gnome.org/GNOME/network-manager-sstp
 
@@ -35,33 +28,24 @@ Source:    https://gitlab.gnome.org/GNOME/network-manager-sstp/-/archive/%{snaps
 %else
 Source:    https://download.gnome.org/sources/%{name}/1.3/%{name}-%{version}.tar.xz
 %endif
-# backport from upstream to fix build against ppp 2.5.0
-Patch0: 0001-Support-to-compile-against-pppd-2.5.0.patch
 
+BuildRequires: gcc
 BuildRequires: make
 %if %{with gtk4}
 BuildRequires: gtk4-devel
-BuildRequires: libnma-gtk4-devel
+BuildRequires: libnma-gtk4-devel >= 1.8.33
 %else
 BuildRequires: gtk3-devel
 %endif
 BuildRequires: dbus-devel
-%if %{with libnm_glib}
-BuildRequires: NetworkManager-glib-devel >= 1.2.0
-BuildRequires: libnm-gtk-devel >= 1.2.0
-%else
-BuildRequires: NetworkManager-libnm-devel >= 1.2.0
-%endif
+BuildRequires: NetworkManager-libnm-devel >= 1.52.2
 BuildRequires: sstp-client-devel
 BuildRequires: glib2-devel
 BuildRequires: pkgconfig
 BuildRequires: ppp-devel >= 2.5.0
-# ppp 2.5.0 patches require autoreconf, drop this when a new version
-# is released and those patches are dropped
-BuildRequires: autoconf automake gettext-devel
-BuildRequires: libtool intltool gettext
+BuildRequires: gettext
 BuildRequires: libsecret-devel
-BuildRequires: libnma-devel >= 1.2.0
+BuildRequires: libnma-devel >= 1.8.0
 BuildRequires: gnutls-devel
 
 Requires: dbus-common
@@ -95,8 +79,6 @@ the SSTP server with NetworkManager (GNOME files).
 %endif
 
 %build
-# for ppp 2.5.0 patches
-autoreconf -if
 %if "%{?snapshot:1}" == "1"
 ./autogen.sh
 %endif
@@ -104,7 +86,7 @@ autoreconf -if
 %configure \
     --disable-static \
     --enable-more-warnings=yes \
-    %{?without_libnm_glib:--without-libnm-glib} \
+    --enable-safe-private-file-access=yes \
     %{?with_pppd_auth_notify_support:--with-pppd-auth-notify-support} \
     %{?with_gtk4:--with-gtk4} \
     --with-pppd-plugin-dir=%{_libdir}/pppd/%{ppp_version}
@@ -134,11 +116,13 @@ rm -f %{buildroot}%{_libdir}/pppd/%{ppp_version}/*.la
 %{_libdir}/NetworkManager/lib*.so*
 %{_datadir}/metainfo/network-manager-sstp.metainfo.xml
 
-%if %with libnm_glib
-%{_sysconfdir}/NetworkManager/VPN/nm-sstp-service.name
-%endif
-
 %changelog
+* Tue Dec 08 2026 Marcin Zajaczkowski <mszpak ATT wp DOTT pl> - 1:1.3.3-1
+- Update to 1.3.3
+- Fix CVE-2026-91838 (BZ #2533689) and CVE-2025-9615
+- Drop upstreamed pppd 2.5.0 patch, autoreconf, and legacy libnm-glib support
+- Enforce safe private file access support in configure
+
 * Mon Nov 02 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 1:1.3.1-18
 - Rebuilt for new ppp
 

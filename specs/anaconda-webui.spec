@@ -1,5 +1,5 @@
 Name:           anaconda-webui
-Version:        92
+Version:        93
 Release:        1%{?dist}
 Summary:        Anaconda installer Web interface
 License:        LGPL-2.1-or-later AND MIT
@@ -43,11 +43,10 @@ Requires: cockpit-networkmanager
 Requires: cockpit-bridge >= %{cockpitver}
 Requires: cockpit-ws >= %{cockpitver}
 Requires: anaconda-core  >= %{anacondacorever}
-# Firefox dependency needs to be specified there as cockpit web-view does not have a hard dependency on Firefox as
-# it can often fall back to a diferent browser. This does not work in the limited installer
-# environment, so we need to make sure Firefox is available. Exclude on RHEL, only Flatpak version will be there.
-%if ! 0%{?rhel}
+# TODO: https://fedoraproject.org/wiki/Changes/Anaconda_WebUI_Opener
+# Browser requirement to be moved to image definitions
 Requires: (slitherer if (%{webui_slitherer_spin_identities}) else firefox)
+%if ! 0%{?rhel}
 Requires: python3-bugzilla
 %endif
 Requires: system-logos
@@ -74,6 +73,7 @@ Provides: bundled(npm(stack-generator)) = 2.0.10
 Provides: bundled(npm(stackframe)) = 1.3.4
 Provides: bundled(npm(stacktrace-gps)) = 3.1.2
 Provides: bundled(npm(stacktrace-js)) = 2.0.2
+Provides: bundled(npm(subscription-manager-cockpit)) = 0.1.0
 Provides: bundled(npm(tabbable)) = 6.5.2
 Provides: bundled(npm(throttle-debounce)) = 5.0.2
 Provides: bundled(npm(tslib)) = 2.9.1
@@ -160,6 +160,17 @@ exit 0
 
 # The changelog is automatically generated and merged
 %changelog
+* Tue Dec 08 2026 Packit <hello@packit.dev> - 93-1
+- packaging: require Firefox on ELN / CentOS
+- storage: show mount point mapping within the storage configuration
+  page (remove wizard step nesting)
+- storage: don't crash on existing mount points outside of usable disks
+  (Resolves: rhbz#2590789)
+- subscription: Embed subscription-manager and show screen when subscription module is
+  running
+- storage: Add native iSCSI configuration
+- storage: limit autopart file systems to ext4 and xfs
+
 * Thu Nov 26 2026 Packit <hello@packit.dev> - 92-1
 - Accept legacy single-word timezones
 - packaging: do not require python-bugzilla for RHEL / ELN

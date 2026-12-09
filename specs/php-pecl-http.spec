@@ -35,13 +35,16 @@ Name:           php-pecl-http
 Summary:        Extended HTTP support
 License:        BSD-2-Clause
 Version:        %{upstream_version}%{?upstream_prever:~%{upstream_prever}}
-Release:        6%{?dist}
+Release:        7%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
 
 # From http://www.php.net/manual/en/http.configuration.php
 Source1:        %{proj_name}.ini
+
+Patch0:         0001-re-add-curl-7.61-specific-code.patch
+Patch1:         156.patch
 
 ExcludeArch:    %{ix86}
 
@@ -112,6 +115,8 @@ These are the files needed to compile programs using HTTP extension.
 
 %prep
 %forgesetup
+%patch -P0 -p1
+%patch -P1 -p1
 
 extver=$(sed -n '/#define PHP_PECL_HTTP_VERSION/{s/.* "//;s/".*$//;p}' php_http.h)
 if test "x${extver}" != "x%{upstream_version}%{?upstream_prever}%{?gh_date:dev}"; then
@@ -207,6 +212,11 @@ TEST_PHP_ARGS="-n $modules -d extension=$PWD/modules/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 4.3.1-7
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using patch from
+  https://github.com/m6w6/ext-http/pull/156
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.3.1-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

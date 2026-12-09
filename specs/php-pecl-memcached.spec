@@ -31,10 +31,13 @@ Summary:      Extension to work with the Memcached caching daemon
 Name:         php-pecl-memcached
 License:      PHP-3.01
 Version:      %{upstream_version}%{?upstream_prever:~%{upstream_lower}}
-Release:      4%{?dist}
+Release:      5%{?dist}
 %forgemeta
 URL:          %{forgeurl}
 Source0:      %{forgesource}
+
+Patch0:       php86.patch
+Patch1:       581.patch
 
 ExcludeArch:   %{ix86}
 
@@ -84,6 +87,8 @@ It also provides a session handler (memcached).
 
 %prep 
 %forgesetup
+%patch -P0 -p1
+%patch -P1 -p1
 
 rm -r fastlz
 
@@ -203,6 +208,11 @@ exit $ret
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 3.4.0-5
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using upstream patch and patch from
+  https://github.com/php-memcached-dev/php-memcached/pull/581
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.4.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

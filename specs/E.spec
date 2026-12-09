@@ -1,7 +1,7 @@
 %global giturl  https://github.com/eprover/eprover
 
 Name:		E
-Version:	3.5.14
+Version:	3.5.15
 Release:	%autorelease
 Summary:	Equational Theorem Prover
 

@@ -2,7 +2,7 @@
 
 Name:           plasma-union
 Version:        6.8.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A Qt style supporting both QtQuick and QtWidgets
 
 License:        BSD-2-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-3.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-3.0-only AND MIT
@@ -85,6 +85,9 @@ developing applications that use %{name}.
 %{_kf6_libdir}/libUnion.so
 
 %changelog
+* Tue Dec 08 2026 Jan Grulich <jgrulich@redhat.com> - 6.8.4-2
+- Rebuild (qt6)
+
 * Tue Dec 01 2026 Steve Cossette <farchord@gmail.com> - 6.8.4-1
 - 6.8.4
 

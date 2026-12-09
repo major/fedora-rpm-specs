@@ -8,7 +8,7 @@ Name:		rubygem-%{gem_name}
 # 3.6.0 and above is for F-39+ only as 3.5.8 and above
 # changes default progress style
 # (For 3.5.8 and 3.5.9, F-38 and below reverted this change)
-Version:	3.7.9
+Version:	3.8.0
 Release:	1%{?dist}
 # SPDX confirmed
 # lib/test/unit/diff.rb is under (BSD-2-Clause OR Ruby) AND Python-2.0.1
@@ -115,6 +115,9 @@ popd
 %{gem_docdir}/
 
 %changelog
+* Tue Dec 08 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.8.0-1
+- 3.8.0
+
 * Wed Nov 25 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.7.9-1
 - 3.7.9
 

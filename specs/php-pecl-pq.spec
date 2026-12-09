@@ -29,7 +29,7 @@ Name:           php-pecl-%{pecl_name}
 Summary:        PostgreSQL client library (libpq) binding
 License:        BSD-2-Clause
 Version:        2.2.3
-Release:        11%{?dist}
+Release:        12%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
@@ -37,6 +37,7 @@ Source0:        %{forgesource}
 Source1:        https://raw.githubusercontent.com/m6w6/ext-pq/refs/heads/master/composer.json
 
 Patch0:         53.patch
+Patch1:         57.patch
 
 ExcludeArch:    %{ix86}
 
@@ -85,6 +86,7 @@ Highlights:
 cp %{SOURCE1} .
 
 %patch -P0 -p1 -b .pr53
+%patch -P1 -p1 -b .pr57
 
 # Sanity check, really often broken
 extver=$(sed -n '/#define PHP_PQ_VERSION/{s/.* "//;s/".*$//;p}' php_pq.h)
@@ -157,7 +159,7 @@ sed -e "/PQ_DSN/s/\"host.*\"/'host=localhost port=$PORT dbname=rpmtest'/" \
 
 : Upstream test suite  for NTS extension
 TEST_PHP_EXECUTABLE=%{__php} \
-TEST_PHP_ARGS="$OPT -d extension=$PWD/../NTS/modules/%{pecl_name}.so" \
+TEST_PHP_ARGS="$OPT -d extension=$PWD/modules/%{pecl_name}.so" \
 REPORT_EXIT_STATUS=1 \
 %{__php} -n run-tests.php -q --show-diff || RET=1
 
@@ -186,6 +188,11 @@ exit $RET
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 2.2.3-12
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- Fix build with PHP 8.6.0 using patch from
+  https://github.com/m6w6/ext-pq/pull/57
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.3-11
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,65 +1,50 @@
 Summary:	Search mailboxes for a particular email
 Name:		grepmail
-Version:	5.3111
-Release:	25%{?dist}
+Version:	5.3300
+Release:	1%{?dist}
 License:	GPL-2.0-only
 URL:		https://metacpan.org/release/grepmail
 Source0:	https://cpan.metacpan.org/authors/id/D/DC/DCOPPIT/grepmail-%{version}.tar.gz
-Patch0:		grepmail-5.3111-Test-Compile.patch
 BuildArch:	noarch
 # Module Build
 BuildRequires:	coreutils
-BuildRequires:	findutils
 BuildRequires:	make
 BuildRequires:	perl-generators
 BuildRequires:	perl-interpreter
-BuildRequires:	perl(base)
-BuildRequires:	perl(Config)
-BuildRequires:	perl(constant)
-BuildRequires:	perl(Cwd)
-BuildRequires:	perl(Encode) >= 2.11
-BuildRequires:	perl(Exporter) >= 5.57
-BuildRequires:	perl(ExtUtils::MakeMaker)
-BuildRequires:	perl(ExtUtils::Manifest)
-BuildRequires:	perl(Fcntl) >= 1.03
-BuildRequires:	perl(File::HomeDir::Unix)
-BuildRequires:	perl(File::Path)
-BuildRequires:	perl(File::Spec) >= 0.8
-BuildRequires:	perl(File::Temp)
-BuildRequires:	perl(FindBin)
-BuildRequires:	perl(lib)
-BuildRequires:	perl(PerlIO::encoding)
-BuildRequires:	perl(PerlIO::utf8_strict)
+BuildRequires:	perl(:VERSION) >= 5.8.1
+BuildRequires:	perl(ExtUtils::MakeMaker) >= 6.76
 # Module Runtime
 BuildRequires:	perl(Carp)
-BuildRequires:	perl(Getopt::Std)
-BuildRequires:	perl(Mail::Mbox::MessageParser) >= 1.4001
-BuildRequires:	perl(strict)
-BuildRequires:	perl(vars)
-BuildRequires:	perl(warnings)
 BuildRequires:	perl(Date::Manip)
 BuildRequires:	perl(Date::Parse)
 BuildRequires:	perl(Digest::MD5)
 BuildRequires:	perl(File::Find)
+BuildRequires:	perl(File::Glob)
+BuildRequires:	perl(Getopt::Std)
+BuildRequires:	perl(Mail::Mbox::MessageParser) >= 1.5300
+BuildRequires:	perl(strict)
 BuildRequires:	perl(Time::Local) >= 1.23
+BuildRequires:	perl(warnings)
 # Test Suite
+BuildRequires:	perl(Config)
+BuildRequires:	perl(Exporter)
 BuildRequires:	perl(ExtUtils::Command)
 BuildRequires:	perl(File::Copy)
+BuildRequires:	perl(File::Spec)
 BuildRequires:	perl(File::Spec::Functions)
+BuildRequires:	perl(File::Temp)
 BuildRequires:	perl(FileHandle)
-BuildRequires:	perl(Test::Compile)
-BuildRequires:	perl(Test::More) >= 0.62
-BuildRequires:	perl(UNIVERSAL::require)
-# Optional Tests
-BuildRequires:	perl(Test::Pod)
-BuildRequires:	perl(Test::Pod::Coverage)
+BuildRequires:	perl(lib)
+BuildRequires:	perl(POSIX)
+BuildRequires:	perl(Test::More)
+BuildRequires:	perl(vars)
 # Dependencies
 Requires:	perl(Date::Manip)
 Requires:	perl(Date::Parse)
 Requires:	perl(Digest::MD5)
 Requires:	perl(File::Find)
-Requires:	perl(Mail::Mbox::MessageParser) >= 1.4001
-Requires:	perl(Time::Local)
+Requires:	perl(File::Glob)
+Requires:	perl(Time::Local) >= 1.23
 
 %description
 Grepmail searches a normal or compressed mailbox for a given regular
@@ -70,16 +55,12 @@ operators.
 %prep
 %setup -q -n %{name}-%{version}
 
-# Workaround for Test::Compile ≥ 2.0.0
-%patch -P 0 -p0
-
 %build
-perl Makefile.PL INSTALLDIRS=vendor --skipdeps
-make %{?_smp_mflags}
+perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
+%{make_build}
 
 %install
-make pure_install DESTDIR=%{buildroot}
-find %{buildroot} -type f -name .packlist -delete
+%{make_install}
 %{_fixperms} -c %{buildroot}
 
 %check
@@ -88,11 +69,78 @@ make test
 
 %files
 %license LICENSE
-%doc CHANGES README TODO
+%doc Changes README.md TODO
 %{_bindir}/grepmail
 %{_mandir}/man1/grepmail.1*
 
 %changelog
+* Tue Dec  8 2026 Paul Howarth <paul@city-fan.org> - 5.3300-1
+- Update to 5.3300
+  - Keep the cache in a directory, with a file for each mailbox:
+    $XDG_CACHE_HOME/grepmail, or ~/.cache/grepmail
+    - -C now names the directory
+    - The cache file of earlier versions, ~/.grepmail-cache, is deleted the
+      first time this version runs
+  - Require Mail::Mbox::MessageParser 1.5300, which keeps its cache in a
+    directory
+  - Warn when the cache can't be set up, instead of silently running without it
+    (-q turns the warning off)
+  - "make testspeed" gives each grepmail its own cache directory with -C; it
+    used to edit a cache file name into each copy of grepmail, which no longer
+    matched the code, so both shared ~/.grepmail-cache, and the "Cache Init"
+    runs didn't start from an empty cache
+
+* Tue Dec  8 2026 Paul Howarth <paul@city-fan.org> - 5.3201-1
+- Update to 5.3201
+  - Fix minimum perl version
+  - Switch the build from Module::Install to plain ExtUtils::MakeMaker; the
+    build no longer asks where to install - use INSTALL_BASE or local::lib
+  - Date::Manip and Digest::MD5 are listed as recommended modules.
+  - Install the grepmail man page again (CPAN RT#127824)
+  - Report bugs on GitHub Issues instead of RT
+  - Move the POD and Perl::Critic checks to author tests in xt/author, and drop
+    the compile test, so users no longer need Test::Compile
+  - Add GitHub Actions CI for Linux (perl 5.8 to latest), macOS and Windows
+  - Require perl 5.8.1, the oldest version modern CPAN tools support, and drop
+    the workarounds for perl 5.6 warning bugs
+  - Use a plain version string, which every toolchain can parse
+  - The tests no longer need File::Slurper
+  - Rename CHANGES to Changes in the standard format, with an author test to
+    keep it that way
+  - Release from CI: pushing a version tag tests, builds and, after approval,
+    uploads to CPAN
+  - Convert the README to Markdown (README.md) and refresh it
+  - With -R, find mailboxes and directories given by name in the mail
+    directories (MAILDIR, ~/mail and so on), as grepmail does without -R,
+    and report names it can't find instead of ignoring them (CPAN RT#151209)
+  - The tests no longer fail because of warnings from the modules grepmail
+    uses, such as Date::Manip's on perl 5.41.4 and later; Date::Manip 6.97,
+    which fixed them, is now the recommended version (CPAN RT#155901)
+  - Fix patterns ending in $ when searching several mailboxes with different
+    line endings (Unix and DOS); the pattern was compiled once, for the first
+    mailbox's line ending, so it missed matches in the others
+  - "make testspeed MMMP_OLD=<lib dir> MMMP_NEW=<lib dir>" compares grepmail
+    using two versions of Mail::Mbox::MessageParser, instead of comparing
+    grepmail with grepmail.old
+  - Add a speed test on a mailbox of small emails, where the time spent per
+    email shows
+  - "make testspeed" alternates the old and new trials, so that changes in
+    the machine's speed during the run affect both alike
+  - Fix date spans: "-d 2000" and "-d 'Feb 2000'" missed the last day of leap
+    years and Feb 29, a day with a daylight saving change was an hour off, and
+    an email dated exactly at the start of a span didn't match it
+  - Dates can be Unix times, as in "-d @1281722966" (SourceForge patch 3044531)
+  - Don't show Date::Manip's "DM5 is deprecated" warning, which it gives on
+    perl 5.8 where its old code is the only kind it can use
+  - "make testspeed" takes minutes instead of about an hour: it uses
+    Benchmark::Timer 0.73's CPU time, trimmed mean and batches of runs, and
+    stops at 2%% error with 95%% confidence
+  - Expand wildcards in a mailbox name that the shell passed through unchanged
+    because nothing in the current directory matched, so
+    "grepmail pattern 2022/*" searches the mailboxes in 2022 in your mail
+    directory (CPAN RT#151209)
+- Use %%{make_build} and %%{make_install}
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 5.3111-25
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

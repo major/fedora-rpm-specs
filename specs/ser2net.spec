@@ -1,4 +1,4 @@
-Version:        4.6.8
+Version:        4.6.10
 
 %global forgeurl https://github.com/cminyard/ser2net
 %forgemeta
@@ -29,9 +29,9 @@ BuildRequires:  systemd-rpm-macros
 %{?sysusers_requires_compat}
 
 %description
-ser2net provides a way for a user to connect from a network connection to a 
-serial port. It provides all the serial port setup, a configuration file to 
-configure the ports, a control login for modifying port parameters, 
+ser2net provides a way for a user to connect from a network connection to a
+serial port. It provides all the serial port setup, a configuration file to
+configure the ports, a control login for modifying port parameters,
 monitoring ports, and controlling ports.
 
 

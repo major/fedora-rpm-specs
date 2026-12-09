@@ -13,7 +13,7 @@
 
 Name:		xrootd
 Epoch:		1
-Version:	6.2.1
+Version:	6.2.2
 Release:	1%{?dist}
 Summary:	Extended ROOT file server
 License:	LGPL-3.0-or-later AND BSD-2-Clause AND BSD-3-Clause AND curl AND MIT AND Zlib AND Apache-2.0 AND MPL-2.0
@@ -27,6 +27,14 @@ Patch0:		0001-Unbundle-tinyxml.patch
 Patch1:		0001-Unbundle-gtest.patch
 #		Make documentation self-contained
 Patch2:		0001-Make-documentation-self-contained.patch
+#		https://github.com/xrootd/xrootd/pull/3069
+Patch3:		0001-XrdCl-Detect-overflow-with-32-bit-time_t.patch
+Patch4:		0002-XrdHttp-Allow-large-content-http-transfers-on-32-bit.patch
+Patch5:		0003-Tests-Skip-tests-if-UNIX-socket-implementation-doesn.patch
+#		https://github.com/xrootd/xrootd/pull/3070
+Patch6:		0001-Docs-Don-t-run-dot-in-batches-when-generating-Doxyge.patch
+#		https://github.com/xrootd/xrootd/pull/3071
+Patch7:		0001-XrdCrypto-Add-missing-spaces-in-log-messages.patch
 
 BuildRequires:	cmake
 BuildRequires:	gcc-c++
@@ -75,8 +83,10 @@ BuildRequires:	python3-sphinx
 #		For tests
 BuildRequires:	attr
 BuildRequires:	curl
+%if %{?fedora}%{!?fedora:0} || %{?rhel}%{!?rhel:0} >= 9
 BuildRequires:	gtest-devel
 BuildRequires:	gmock-devel
+%endif
 BuildRequires:	jq
 BuildRequires:	krb5-server
 BuildRequires:	krb5-workstation
@@ -272,20 +282,24 @@ This package contains the API documentation of the xrootd libraries.
 %setup -q
 
 %patch -P0 -p1
+%if %{?fedora}%{!?fedora:0} || %{?rhel}%{!?rhel:0} >= 9
 %patch -P1 -p1
+%endif
 %patch -P2 -p1
+%patch -P3 -p1
+%patch -P4 -p1
+%patch -P5 -p1
+%patch -P6 -p1
+%patch -P7 -p1
 
 # Delete bundled dependencies
 rm src/XrdXml/tinyxml/tiny*
+%if %{?fedora}%{!?fedora:0} || %{?rhel}%{!?rhel:0} >= 9
 rm -r vendor/googletest
+%endif
 %if %{?fedora}%{!?fedora:0}
 # picojson not in RHEL/EPEL
 rm -r vendor/picojson
-%endif
-
-%if %{?rhel}%{!?rhel:0} == 8
-# These tests require a newer gmock than the one in EPEL 8
-sed '/add_subdirectory(unit)/d' -i tests/CMakeLists.txt
 %endif
 
 %build
@@ -312,6 +326,11 @@ make -C config -f /usr/share/selinux/devel/Makefile
 doxygen Doxyfile
 cp -p docs/images/xrootd-logo.png doxydoc/html
 
+LD_LIBRARY_PATH=${PWD}/%{_vpath_builddir}/lib \
+PYTHONPATH=${PWD}/%{_vpath_builddir}/python/site-packages \
+PYTHONDONTWRITEBYTECODE=1 \
+make -C python/docs html
+
 %install
 %cmake_install
 
@@ -326,11 +345,6 @@ rm -f %{buildroot}%{python3_sitearch}/xrootd-*.*-info/RECORD
     -i %{buildroot}%{python3_sitearch}/xrootd-*.*-info/INSTALLER
 
 rm -f %{buildroot}%{_libdir}/cmake/XRootD/uninstall.cmake
-
-LD_LIBRARY_PATH=%{buildroot}%{_libdir} \
-PYTHONPATH=%{buildroot}%{python3_sitearch} \
-PYTHONDONTWRITEBYTECODE=1 \
-make -C python/docs html
 
 # Service unit files
 mkdir -p %{buildroot}%{_unitdir}
@@ -399,45 +413,13 @@ cp -pr python/docs/build/html %{buildroot}%{_pkgdocdir}/python
 rm %{buildroot}%{_pkgdocdir}/python/.buildinfo
 
 %check
-export HOSTNAME=localhost
-
-# Reduce socket path lengths used during tests
-# rpm 4.20 uses a longer path to the build directory than earlier versions
-# Tests fail with sockets in the build directory with rpm 4.20
-adminpath=$(mktemp -d -p /var/tmp)
-trap "rm -rf ${adminpath}" EXIT
-
-sed "s!all.adminpath .*!all.adminpath ${adminpath}/XRootD!" \
-    -i tests/XRootD/common.cfg
-
-for x in authenticated_cluster badredir cluster TPCTests xcachewithcsi ; do
-    sed "s!all.adminpath .*!all.adminpath ${adminpath}/${x}!" \
-	-i %{_vpath_builddir}/tests/${x}/common.cfg
-done
-
-# The badredir test fails when there is no network - exclude
 # The posix test is broken for 32 bit archs ...
 # https://github.com/xrootd/xrootd/issues/2559
-# XrdCl::tpc-http-bigfiles and XrdCl::tpc-http-timeout broken on 32 bit
-# https://github.com/xrootd/xrootd/issues/2972
-
-touch testfile
-if ( setfattr -n user.testattr -v testvalue testfile ) ; then
-    excluded=\
-XRootD::badredir\|\
 %ifarch %{ix86} %{arm}
-XRootD::posix\|\
-XrdCl::tpc-http-bigfiles\|\
-XrdCl::tpc-http-timeout\|\
+%ctest -- -E "end-to-end.posix.posix"
+%else
+%ctest
 %endif
-XrdCl::FileSystemTest.PlugInTest\|\
-XrdCl::FileTest.PlugInTest
-    %ctest -- -E "${excluded}"
-else
-    echo "Extended file attributes not supported by file system"
-    echo "*** NOT RUNNING TESTS ***"
-fi
-rm testfile
 
 %pre server
 %sysusers_create_compat %{SOURCE1}
@@ -689,6 +671,9 @@ fi
 %doc %{_pkgdocdir}
 
 %changelog
+* Wed Dec 02 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 1:6.2.2-1
+- Update to version 6.2.2
+
 * Sat Oct 31 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 1:6.2.1-1
 - Update to version 6.2.1
 - Drop patches accepted upstream

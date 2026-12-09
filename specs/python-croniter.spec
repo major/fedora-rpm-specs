@@ -55,6 +55,7 @@ find -name \*.py -exec sed -i '/\/usr\/bin\/env python/{d;q}' {} +
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import croniter
 # There is a tox but no tests
 %tox

@@ -15,6 +15,10 @@ Source:         https://github.com/systemd/mkosi/archive/v%{version}/%{name}-%{v
 
 # Keep all patches inside this ifdef to avoid breaking builds from main
 %if %{without obs}
+# https://github.com/systemd/mkosi/pull/4532
+Patch:          0001-Revert-dnf-Only-read-repositories-and-variables-from.patch
+Patch:          0002-dnf-restrict-dnf5-reposdir-varsdir-to-sandbox-tree-a.patch
+Patch:          0003-tests-add-unit-and-integration-tests-for-mkosi-initr.patch
 %endif
 
 BuildArch:      noarch

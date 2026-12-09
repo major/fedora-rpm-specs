@@ -30,10 +30,12 @@ Name:          php-pecl-amqp
 Summary:       Communicate with any AMQP compliant server
 License:       PHP-3.01
 Version:       %{upstream_version}%{?upstream_prever:~%{upstream_lower}}
-Release:       4%{?dist}
+Release:       5%{?dist}
 %forgemeta
 URL:           %{forgeurl}
 Source0:       %{forgesource}
+
+Patch0:        638.patch
 
 ExcludeArch:   %{ix86}
 
@@ -66,6 +68,7 @@ from any queue.
 
 %prep
 %forgesetup
+%patch -P0 -p1
 
 # Upstream often forget to change this
 extver=$(sed -n '/#define PHP_AMQP_VERSION /{s/.* "//;s/".*$//;p}' php_amqp_version.h)
@@ -189,6 +192,11 @@ exit $ret
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 2.2.0-5
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using patch from
+  https://github.com/php-amqp/php-amqp/pull/638
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,17 +1,12 @@
 Name:           jbigkit
-Version:        2.1
-Release:        34%{?dist}
+Version:        2.2
+Release:        1%{?dist}
 Summary:        JBIG1 lossless image compression tools
 
 License:        GPL-2.0-or-later
 URL:            http://www.cl.cam.ac.uk/~mgk25/jbigkit/
 Source0:        http://www.cl.cam.ac.uk/~mgk25/download/jbigkit-%{version}.tar.gz
 Patch0:         jbigkit-2.1-shlib.patch
-Patch1:         jbigkit-2.0-warnings.patch
-# jbigkit: Partial Fedora build flags injection (bug #1548546)
-Patch2:         jbigkit-ldflags.patch
-# patch for coverity issues - backported from upstream
-Patch3:         jbigkit-covscan.patch
 
 # gcc is no longer in buildroot by default
 # gcc needed for libjbig library and several filters - jbigtopbm, pbmtojbig e.g.
@@ -54,7 +49,7 @@ formats.
 
 
 %prep
-%autosetup -n jbigkit-2.1 -S git
+%autosetup -n jbigkit-%{version} -S git
 
 
 %build
@@ -93,11 +88,10 @@ make test
 %{_bindir}/pbmtojbg85
 %{_mandir}/man1/jbgtopbm.1.gz
 %{_mandir}/man1/pbmtojbg.1.gz
-%license COPYING
 
 %files libs
-%{_libdir}/libjbig.so.2.1
-%{_libdir}/libjbig85.so.2.1
+%{_libdir}/libjbig.so.2.2
+%{_libdir}/libjbig85.so.2.2
 %doc ANNOUNCE TODO CHANGES
 %license COPYING
 
@@ -107,6 +101,9 @@ make test
 %{_includedir}/jbig*.h
 
 %changelog
+* Fri Nov 27 2026 Zdenek Dohnal <zdohnal@redhat.com> - 2.2-1
+- 2.2 (fedora#2548928)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.1-34
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

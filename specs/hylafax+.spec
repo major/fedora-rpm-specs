@@ -9,7 +9,7 @@
 Summary:   An enterprise-strength fax server
 Name:      hylafax+
 Version:   7.0.12
-Release:   2%{?dist}
+Release:   3%{?dist}
 # Automatically converted from old format: libtiff and BSD with advertising - review is highly recommended.
 License:   libtiff AND LicenseRef-Callaway-BSD-with-advertising
 URL:       http://hylafax.sourceforge.net
@@ -431,6 +431,9 @@ fi
 %dir %{faxspool}/etc
 
 %changelog
+* Tue Dec 08 2026 Lee Howard <faxguy@howardsilvan.com> - 7.0.12-3
+- Rebuilt for jbigkit 2.2
+
 * Mon Nov 30 2026 Lee Howard <faxguy@howardsilvan.com> - 7.0.12-2
 - add configure patch to remove openssl3 dependency
 

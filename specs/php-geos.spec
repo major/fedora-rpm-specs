@@ -19,7 +19,7 @@
 
 Name:           php-%{pecl_name}
 Version:        1.0.0
-Release:        39%{?dist}
+Release:        40%{?dist}
 
 Summary:        PHP module for GEOS
 
@@ -42,6 +42,8 @@ Patch5:         0006-fix-__toString-with-8.2.patch
 Patch6:         0001-Fix-incompatible-pointer-types.patch
 # https://git.osgeo.org/gitea/geos/php-geos/issues/35
 Patch7:         0001-use-zend_ce_exception-instead-of-zend_exception_get_.patch
+# https://gitea.osgeo.org/geos/php-geos/issues/42
+Patch8:         0001-Fix-for-PHP-8.6.0beta2.patch
 
 ExcludeArch:    %{ix86}
 
@@ -75,6 +77,7 @@ cd %{sources}
 %patch -P5 -p1 -b .php82
 %patch -P6 -p1 -b .pointers
 %patch -P7 -p1 -b .php85
+%patch -P8 -p1 -b .php86
 
 sed -e '/PHP_GEOS_VERSION/s/"0.0"/"%{version}%{?prever}"/' -i php_geos.h
 
@@ -153,6 +156,11 @@ exit $ret
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.0.0-40
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0beta2 using patch from
+  https://github.com/libgeos/php-geos/pull/5
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0-39
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -116,10 +116,10 @@ sed -e 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' \
     -i libtool
 
 # FIXME: parallel building was broken in version 2.8.9
-make
+make all TLSlibs
 
 %install
-%make_install
+%make_install all TLSinstall
 
 # Generate the man pages
 export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
@@ -159,34 +159,34 @@ LD_LIBRARY_PATH=$PWD/.libs PATH=$PWD:$PATH make check
 %files -n libnauty
 %doc changes24-29.txt formats.txt
 %license COPYRIGHT LICENSE-2.0.txt
-%{_libdir}/libnauty-2.9.3.so
-%{_libdir}/libnautyS-2.9.3.so
-%{_libdir}/libnautyW-2.9.3.so
-%{_libdir}/libnautyL-2.9.3.so
-%{_libdir}/libnauty1-2.9.3.so
-%{_libdir}/libnautyS1-2.9.3.so
-%{_libdir}/libnautyW1-2.9.3.so
-%{_libdir}/libnautyL1-2.9.3.so
+%{_libdir}/libnauty{,T}-2.9.3.so
+%{_libdir}/libnauty{,T}S-2.9.3.so
+%{_libdir}/libnauty{,T}W-2.9.3.so
+%{_libdir}/libnauty{,T}L-2.9.3.so
+%{_libdir}/libnauty{,T}1-2.9.3.so
+%{_libdir}/libnauty{,T}S1-2.9.3.so
+%{_libdir}/libnauty{,T}W1-2.9.3.so
+%{_libdir}/libnauty{,T}L1-2.9.3.so
 %if 0%{?__isa_bits} == 64
-%{_libdir}/libnautyQ-2.9.3.so
-%{_libdir}/libnautyQ1-2.9.3.so
+%{_libdir}/libnauty{,T}Q-2.9.3.so
+%{_libdir}/libnauty{,T}Q1-2.9.3.so
 %endif
 
 %files -n libnauty-devel
 %doc schreier.txt
 %{_includedir}/nauty/
 %{_libdir}/pkgconfig/lib%{name}*.pc
-%{_libdir}/libnauty.so
-%{_libdir}/libnautyS.so
-%{_libdir}/libnautyW.so
-%{_libdir}/libnautyL.so
-%{_libdir}/libnauty1.so
-%{_libdir}/libnautyS1.so
-%{_libdir}/libnautyW1.so
-%{_libdir}/libnautyL1.so
+%{_libdir}/libnauty{,T}.so
+%{_libdir}/libnauty{,T}S.so
+%{_libdir}/libnauty{,T}W.so
+%{_libdir}/libnauty{,T}L.so
+%{_libdir}/libnauty{,T}1.so
+%{_libdir}/libnauty{,T}S1.so
+%{_libdir}/libnauty{,T}W1.so
+%{_libdir}/libnauty{,T}L1.so
 %if 0%{?__isa_bits} == 64
-%{_libdir}/libnautyQ.so
-%{_libdir}/libnautyQ1.so
+%{_libdir}/libnauty{,T}Q.so
+%{_libdir}/libnauty{,T}Q1.so
 %endif
 
 %changelog

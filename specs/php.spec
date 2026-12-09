@@ -6,14 +6,14 @@
 # Please preserve changelog entries
 #
 
-# Option to build as php8.5 with same provides
+# Option to build as php8.6 with same provides
 # php-common is the pivot package required by all
 # Only used by RHEL
 %bcond_with         rename
 
 # API/ABI check
-%global apiver      20250925
-%global zendver     20250925
+%global apiver      20261112
+%global zendver     20261112
 %global pdover      20240423
 
 # we don't want -z defs linker flag
@@ -23,7 +23,7 @@
 %global _hardened_build 1
 
 # version used for php embedded library soname
-%global major_version 8.5
+%global major_version 8.6
 
 %global mysql_sock %(mysql_config --socket 2>/dev/null || echo /var/lib/mysql/mysql.sock)
 
@@ -65,8 +65,8 @@
 %bcond_with      modphp
 %bcond_without   lmdb
 
-# liburiparser version 1.0.0 required
-%global liburiparser_minver 1.0.0
+# liburiparser version 1.0.3 required
+%global liburiparser_minver 1.0.3
 %global liburiparser_bunver 1.0.3
 %if 0%{?fedora} || 0%{?rhel} >= 11
 # use system liburiparser when available
@@ -76,7 +76,7 @@
 %bcond_with          liburiparser
 %endif
 
-%global upver        8.5.13
+%global upver        8.6.0
 #global rcver        RC1
 
 Summary: PHP scripting language for creating dynamic web sites
@@ -87,15 +87,14 @@ Name: php
 %endif
 Version: %{upver}%{?rcver:~%{rcver}}
 Release: 1%{?dist}
-# All files licensed under PHP version 3.01, except
-# Zend is licensed under Zend
-# TSRM is licensed under BSD
+# All files licensed under BSD-3-Clause (PHP version 4), except
+# TSRM is licensed under BSD-2-Clause
 # main/snprintf.c, main/spprintf.c and main/rfc1867.c are ASL 1.0
 # ext/date/lib is MIT
 # Zend/zend_sort is NCSA
 # Zend/asm is Boost
 # lexbor is Apache-2.0
-License: PHP-3.01 AND Zend-2.0 AND BSD-2-Clause AND MIT AND Apache-1.0 AND Apache-2.0 AND NCSA AND BSL-1.0
+License: License: BSD-3-Clause AND BSD-2-Clause AND MIT AND Apache-1.0 AND Apache-2.0 AND NCSA AND BSL-1.0
 URL: http://www.php.net/
 
 Source0: https://www.php.net/distributions/php-%{upver}%{?rcver}.tar.xz
@@ -129,7 +128,7 @@ Patch8: php-8.4.0-libdb.patch
 # Use system nikic/php-parser
 Patch41: php-8.5.0-parser.patch
 # use system tzdata
-Patch42: php-8.5.0-systzdata-v24.patch
+Patch42: php-8.6.0-systzdata-v24.patch
 # See http://bugs.php.net/53436
 Patch43: php-8.4.0-phpize.patch
 # Use -lldap_r for OpenLDAP
@@ -249,7 +248,7 @@ running in prefork mode. This module is deprecated.
 %package cli
 Summary: Command-line interface for PHP
 # sapi/cli/ps_title.c is PostgreSQL
-License: PHP-3.01 AND Zend-2.0 AND BSD-2-Clause AND MIT AND Apache-1.0 AND Apache-2.0 AND NCSA AND PostgreSQL
+License:  BSD-3-Clause AND BSD-2-Clause AND MIT AND Apache-1.0 AND Apache-2.0 AND NCSA AND BSL-1.0 AND PostgreSQL
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 Provides: php-cgi = %{version}-%{release}, php-cgi%{?_isa} = %{version}-%{release}
 Provides: php-pcntl, php-pcntl%{?_isa}
@@ -307,10 +306,10 @@ any size, especially busier sites.
 
 %package common
 Summary: Common files for PHP
-# All files licensed under PHP version 3.01, except
+# All files licensed under BSD-3-Clause, except
 # fileinfo is licensed under PHP version 3.0
 # regex, libmagic are licensed under BSD
-License: PHP-3.01 AND BSD-2-Clause
+License: BSD-3-Clause AND BSD-2-Clause
 Requires: tzdata
 # ABI/API check - Arch specific
 Provides: php(api) = %{apiver}-%{__isa_bits}
@@ -401,8 +400,8 @@ need to install this package.
 
 %package ldap
 Summary: A module for PHP applications that use LDAP
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License:  BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 BuildRequires: pkgconfig(libsasl2)
 BuildRequires: openldap-devel
@@ -421,8 +420,8 @@ language.
 
 %package pdo
 Summary: A database access abstraction module for PHP applications
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License:  BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 # ABI/API check - Arch specific
 Provides: php-pdo-abi  = %{pdover}-%{__isa_bits}
@@ -443,8 +442,8 @@ databases.
 
 %package mysqlnd
 Summary: A module for PHP applications that use MySQL databases
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License:  BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 Requires: %{name}-pdo%{?_isa} = %{version}-%{release}
 Provides: php_database
@@ -468,8 +467,8 @@ This package use the MySQL Native Driver
 
 %package pgsql
 Summary: A PostgreSQL database module for PHP
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License:  BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 Requires: %{name}-pdo%{?_isa} = %{version}-%{release}
 Provides: php_database
@@ -493,8 +492,8 @@ php package.
 
 %package process
 Summary: Modules for PHP script using system process interfaces
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License:  BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 Provides: php-posix, php-posix%{?_isa}
 Provides: php-shmop, php-shmop%{?_isa}
@@ -514,9 +513,8 @@ communication.
 
 %package odbc
 Summary: A module for PHP applications that use ODBC databases
-# All files licensed under PHP version 3.01, except
-# pdo_odbc is licensed under PHP version 3.0
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License:  BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 Requires: %{name}-pdo%{?_isa} = %{version}-%{release}
 Provides: php_database
@@ -539,8 +537,8 @@ package.
 
 %package soap
 Summary: A module for PHP applications that use the SOAP protocol
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License:  BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 BuildRequires: pkgconfig(libxml-2.0)
 %if %{with rename}
@@ -556,8 +554,8 @@ support to PHP for using the SOAP web services protocol.
 %if %{with firebird}
 %package pdo-firebird
 Summary: PDO driver for Interbase/Firebird databases
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License:  BSD-3-Clause
 # for fb_config command
 BuildRequires:  firebird-devel
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
@@ -577,8 +575,8 @@ Interbase/Firebird databases.
 
 %package snmp
 Summary: A module for PHP applications that query SNMP-managed devices
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License:  BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 Requires: net-snmp
 BuildRequires: net-snmp-devel
@@ -596,8 +594,8 @@ will need to install this package and the php package.
 
 %package xml
 Summary: A module for PHP applications which use XML
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License:  BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 Provides: php-dom, php-dom%{?_isa}
 Provides: php-domxml, php-domxml%{?_isa}
@@ -621,10 +619,11 @@ and performing XSL transformations on XML documents.
 
 %package mbstring
 Summary: A module for PHP applications which need multi-byte string handling
-# All files licensed under PHP version 3.01, except
+# All files licensed under BSD-3-Clause
 # libmbfl is licensed under LGPLv2
+# onigurama is licensed under BSD
 # ucgendat is licensed under OpenLDAP
-License: PHP-3.01 AND LGPL-2.1-only AND OLDAP-2.8
+License: BSD-3-Clause AND LGPL-2.1-only AND OLDAP-2.8
 BuildRequires: pkgconfig(oniguruma) >= 6.8
 Provides: bundled(libmbfl) = 1.3.2
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
@@ -640,8 +639,8 @@ support for multi-byte string handling to PHP.
 
 %package gd
 Summary: A module for PHP applications for using the gd graphics library
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License: BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 BuildRequires: pkgconfig(gdlib) >= 2.1.1
 %if %{with rename}
@@ -656,9 +655,9 @@ support for using the gd graphics library to PHP.
 
 %package bcmath
 Summary: A module for PHP applications for using the bcmath library
-# All files licensed under PHP version 3.01, except
+# All files licensed under BSD-3-Clause, except
 # libbcmath is licensed under LGPLv2+
-License:  PHP-3.01 AND LGPL-2.1-or-later
+License:  BSD-3-Clause AND LGPL-2.1-or-later
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 %if %{with rename}
 Conflicts:  php-bcmath         < %{major_version}
@@ -672,8 +671,8 @@ support for using the bcmath library to PHP.
 
 %package gmp
 Summary: A module for PHP applications for using the GNU MP library
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License: BSD-3-Clause
 BuildRequires: gmp-devel
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 %if %{with rename}
@@ -688,8 +687,8 @@ using the GNU MP library.
 
 %package dba
 Summary: A database abstraction layer module for PHP applications
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License: BSD-3-Clause
 %if %{with db4}
 BuildRequires: libdb-devel
 %endif
@@ -714,8 +713,8 @@ support for using the DBA database abstraction layer to PHP.
 %if %{with tidy}
 %package tidy
 Summary: Standard PHP module provides tidy library support
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License: BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 BuildRequires: libtidy-devel
 %if %{with rename}
@@ -732,8 +731,8 @@ support for using the tidy library to PHP.
 %if %{with freetds}
 %package pdo-dblib
 Summary: PDO driver for Microsoft SQL Server and Sybase databases
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License: BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 Requires: %{name}-pdo%{?_isa} = %{version}-%{release}
 BuildRequires: freetds-devel
@@ -768,8 +767,8 @@ into applications to provide PHP scripting language support.
 
 %package intl
 Summary: Internationalization extension for PHP applications
-# All files licensed under PHP version 3.01
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License: BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 BuildRequires: pkgconfig(icu-i18n) >= 50.1
 BuildRequires: pkgconfig(icu-io)   >= 50.1
@@ -786,8 +785,8 @@ support for using the ICU library to PHP.
 
 %package enchant
 Summary: Enchant spelling extension for PHP applications
-# All files licensed under PHP version 3.0
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License: BSD-3-Clause
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 BuildRequires: pkgconfig(enchant-2)
 %if %{with rename}
@@ -800,11 +799,36 @@ Provides:   php-enchant%{?_isa} = %{version}-%{release}
 The %{name}-enchant package contains a dynamic shared object that will add
 support for using the enchant library to PHP.
 
+
+%package zip
+Summary: ZIP archive management extension for PHP
+# All files licensed under BSD-3-Clause
+License: BSD-3-Clause
+BuildRequires: pkgconfig(libzip)
+Requires:  %{name}-common%{?_isa} = %{version}-%{release}
+Obsoletes: %{name}-pecl-zip          < 1.23
+Provides:  %{name}-pecl(zip)         = %{version}
+Provides:  %{name}-pecl(zip)%{?_isa} = %{version}
+Provides:  %{name}-pecl-zip          = %{version}
+Provides:  %{name}-pecl-zip%{?_isa}  = %{version}
+%if %{with rename}
+Conflicts: php-zip              < %{major_version}
+Provides:  php-zip              = %{version}-%{release}
+Provides:  php-zip%{?_isa}      = %{version}-%{release}
+Provides:  php-pecl-zip         = %{version}-%{release}
+Provides:  php-pecl-zip%{?_isa} = %{version}-%{release}
+%endif
+
+%description zip
+The %{name}-zip package provides an extension that will add
+support for ZIP archive management to PHP.
+
+
 %if %{with sodium}
 %package sodium
 Summary: Wrapper for the Sodium cryptographic library
-# All files licensed under PHP version 3.0.1
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License: BSD-3-Clause
 BuildRequires:  pkgconfig(libsodium) >= 1.0.9
 
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
@@ -825,8 +849,8 @@ low-level PHP extension for the libsodium cryptographic library.
 
 %package ffi
 Summary: Foreign Function Interface
-# All files licensed under PHP version 3.0.1
-License:  PHP-3.01
+# All files licensed under BSD-3-Clause
+License: BSD-3-Clause
 BuildRequires:  pkgconfig(libffi)
 Requires: %{name}-common%{?_isa} = %{version}-%{release}
 %if %{with rename}
@@ -873,7 +897,6 @@ sed -e 's/php-devel/php%{major_version}-devel/' -i scripts/phpize.in
 
 
 # Prevent %%doc confusion over LICENSE files
-cp Zend/LICENSE ZEND_LICENSE
 cp TSRM/LICENSE TSRM_LICENSE
 cp Zend/asm/LICENSE BOOST_LICENSE
 cp sapi/fpm/LICENSE fpm_LICENSE
@@ -1033,7 +1056,7 @@ ln -sf ../configure
     --with-config-file-path=%{_sysconfdir} \
     --with-config-file-scan-dir=%{_sysconfdir}/php.d \
     --disable-debug \
-    --with-pic \
+    --enable-pic \
     --disable-rpath \
     --without-pear \
     --with-exec-dir=%{_bindir} \
@@ -1124,6 +1147,7 @@ build --enable-pcntl \
       --with-pdo-dblib=shared,%{_prefix} \
 %endif
       --with-sqlite3=shared \
+      --with-zip=shared \
       --without-readline \
       --with-libedit \
       --enable-phar=shared \
@@ -1243,6 +1267,7 @@ build --includedir=%{_includedir}/php-zts \
       --with-pdo-dblib=shared,%{_prefix} \
 %endif
       --with-sqlite3=shared \
+      --with-zip=shared \
       --without-readline \
       --with-libedit \
       --enable-phar=shared \
@@ -1395,6 +1420,7 @@ for mod in pgsql odbc ldap snmp \
     mbstring gd dom xsl soap bcmath dba \
     simplexml bz2 calendar ctype exif ftp gettext gmp iconv \
     tokenizer opcache \
+    zip \
     sqlite3 \
     enchant phar fileinfo intl \
     ffi \
@@ -1545,7 +1571,7 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 %files common -f files.common
 %doc EXTENSIONS NEWS UPGRADING* README.REDIST.BINS *md docs
-%license LICENSE TSRM_LICENSE ZEND_LICENSE BOOST_LICENSE
+%license LICENSE TSRM_LICENSE BOOST_LICENSE
 %license libmagic_LICENSE
 %license timelib_LICENSE
 %license lexbor_LICENSE
@@ -1667,6 +1693,7 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 %endif
 %files enchant -f files.enchant
 %files mysqlnd -f files.mysqlnd
+%files zip -f files.zip
 %if %{with sodium}
 %files sodium -f files.sodium
 %endif
@@ -1675,6 +1702,12 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Fri Nov 27 2026 Remi Collet <remi@remirepo.net> - 8.6.0-1
+- Update to 8.6.0 GA
+- bump ABI/API numbers to 20261112
+- license is now BSD-3-Clause (aka PHP License, version 4)
+- build php-zip
+
 * Thu Nov 19 2026 Remi Collet <remi@remirepo.net> - 8.5.13-1
 - Update to 8.5.13 - http://www.php.net/releases/8_5_13.php
 

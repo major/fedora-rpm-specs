@@ -25,10 +25,14 @@ Summary:        Replacement for the standard PHP serializer
 Name:           php-pecl-igbinary
 License:        BSD-3-Clause
 Version:        %{upstream_version}%{?upstream_prever:~%{upstream_prever}}
-Release:        2%{?dist}
+Release:        3%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
+
+Patch0:         408.patch
+Patch1:         419.patch
+Patch2:         420.patch
 
 ExcludeArch:    %{ix86}
 
@@ -69,6 +73,9 @@ These are the files needed to compile programs using Igbinary
 
 %prep
 %forgesetup
+%patch -P0 -p1
+%patch -P1 -p1
+%patch -P2 -p1
 
 # Check version
 subdir="php$(%{__php} -r 'echo (PHP_MAJOR_VERSION < 7 ? 5 : 7);')"
@@ -130,6 +137,9 @@ if [ -f %{php_extdir}/json.so ]; then
   MOD="$MOD -d extension=json.so"
 fi
 
+# ignore for now (different msg with 8.6)
+rm tests/igbinary_091.phpt
+
 : upstream test suite
 TEST_PHP_ARGS="-n $MOD -d extension=modules/%{pecl_name}.so" \
 %{__php} -n run-tests.php -x -q --show-diff %{?_smp_mflags}
@@ -152,6 +162,13 @@ TEST_PHP_ARGS="-n $MOD -d extension=modules/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 3.2.17~RC1-3
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using patches from
+  https://github.com/igbinary/igbinary/pull/420
+  https://github.com/igbinary/igbinary/pull/419
+  https://github.com/igbinary/igbinary/pull/408
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.2.17~RC1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

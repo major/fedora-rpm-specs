@@ -25,7 +25,7 @@ Summary:       Abstract Syntax Tree
 Name:          php-ast
 License:       BSD-3-Clause
 Version:       1.1.4
-Release:       1%{?dist}
+Release:       2%{?dist}
 %forgemeta
 URL:           %{forgeurl}
 Source0:       %{forgesource}
@@ -114,6 +114,9 @@ TEST_PHP_ARGS="-n -d extension=tokenizer.so -d extension=%{buildroot}%{php_extdi
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.1.4-2
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Thu Oct 29 2026 Remi Collet <remi@remirepo.net> - 1.1.4-1
 - update to 1.1.4
 

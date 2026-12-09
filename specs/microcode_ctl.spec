@@ -1,4 +1,4 @@
-%define intel_ucode_version 20260812
+%define intel_ucode_version 20261110
 
 # We have no debuginfo/debugsources
 %global debug_package %{nil}
@@ -46,6 +46,25 @@ install -m 644 intel-ucode-with-caveats/* "%{buildroot}/usr/lib/firmware/intel-u
 ##%doc /usr/share/doc/microcode_ctl/*
 
 %changelog
+* Tue Dec 08 2026 Denys Vlasenko <dvlasenk@redhat.com> 2:20261110-1
+- Update Intel CPU microcode to microcode-20261110 release
+- New microcode files (in hex):
+  06-dd-01: Darkmont (Clearwater Forest): revision 1000151
+- Microcode files (/platform_mask shown) with revision updates (in hex):
+  06-8f-07/87: Sapphire Rapids: 2b000685 to 2b000690
+  06-8f-08/87: Sapphire Rapids: 2b000685 to 2b000690
+  06-aa-04/e6: Meteor Lake-L: 0028 to 002b
+  06-ad-01/95: Granite Rapids-X: 1000434 to 1000444
+  06-ad-01/20: Granite Rapids-X: a000151 to a000164
+  06-ae-01/97: Granite Rapids-D: 1000309 to 1000310
+  06-af-03/01: Crestmont (Sierra Forest): 30003b2 to 30003c4
+  06-ba-02/e0: Raptor Lake-P: 6134 to 6136
+  06-ba-03/e0: Raptor Lake-P: 6134 to 6136
+  06-cc-02/94: Panther Lake: 011c to 011d
+  06-cc-03/94: Panther Lake: 011c to 011d
+  06-cf-02/87: Emerald Rapids: 210002f4 to 21000300
+  06-d5-01/c0: Wildcat Lake: 000c to 000e
+
 * Thu Aug 27 2026 Denys Vlasenko <dvlasenk@redhat.com> 2:20260812-1
 - Update Intel CPU microcode to microcode-20260812 release
 - Security advisories:

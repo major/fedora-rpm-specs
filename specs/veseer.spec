@@ -3,7 +3,7 @@
 
 # https://github.com/ComplianceAsCode/veseer
 %global goipath         github.com/ComplianceAsCode/veseer
-Version:                0.1.2
+Version:                0.1.3
 
 %gometa -L -f
 
@@ -25,15 +25,6 @@ Source2:        go-vendor-tools.toml
 
 # Supplemental notices from the musl revision pinned by modernc.org/libc.
 Source3:        musl-notices.txt
-
-# Keep lifecycle tests independent of external repository metadata.
-# Submitted upstream: https://github.com/ComplianceAsCode/veseer/pull/209
-Patch0:         0001-tests-use-local-repository-mapping.patch
-
-# Update x/sys to v0.50.0 to fix ppc64le PIE syscall crashes.
-# Submitted upstream: https://github.com/ComplianceAsCode/veseer/pull/209
-# https://github.com/golang/go/issues/82324
-Patch1:         0002-update-x-sys-for-ppc64le-pie.patch
 
 %if 0%{?fedora}
 BuildRequires:  go-vendor-tools

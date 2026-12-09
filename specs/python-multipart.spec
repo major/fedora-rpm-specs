@@ -1,5 +1,5 @@
 Name:           python-multipart
-Version:        1.3.1
+Version:        1.3.2
 Release:        %autorelease
 Summary:        Parser for multipart/form-data
 License:        MIT

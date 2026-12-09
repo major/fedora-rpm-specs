@@ -30,7 +30,7 @@
 Summary: Apache HTTP Server
 Name: httpd
 Version: 2.4.71
-Release: 3%{?dist}
+Release: 4%{?dist}
 URL: https://httpd.apache.org/
 Source0: https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
 Source1: https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2.asc
@@ -102,6 +102,7 @@ Patch28: httpd-2.4.43-logjournal.patch
 Patch29: httpd-2.4.69-r1912477+.patch
 Patch30: httpd-2.4.64-separate-systemd-fns.patch
 Patch31: httpd-2.4.69-r1938247+.patch
+Patch32: httpd-2.4.71-mod_md-state_dir.patch
 
 # Bug fixes
 # https://bugzilla.redhat.com/show_bug.cgi?id=1397243
@@ -509,6 +510,7 @@ install -m 644 -p $RPM_SOURCE_DIR/httpd.tmpfiles \
 
 # Other directories
 mkdir -p $RPM_BUILD_ROOT%{_localstatedir}/lib/httpd \
+         $RPM_BUILD_ROOT%{_localstatedir}/lib/httpd/md \
          $RPM_BUILD_ROOT/run/httpd/htcacheclean
 
 # Substitute in defaults which are usually done (badly) by "make install"
@@ -781,6 +783,7 @@ exit $rv
 %exclude %{_sysconfdir}/httpd/conf.modules.d/00-proxyhtml.conf
 %exclude %{_sysconfdir}/httpd/conf.modules.d/00-lua.conf
 %exclude %{_sysconfdir}/httpd/conf.modules.d/01-ldap.conf
+%exclude %{_sysconfdir}/httpd/conf.modules.d/01-md.conf
 %exclude %{_sysconfdir}/httpd/conf.modules.d/01-session.conf
 %exclude %{_sysconfdir}/httpd/conf.modules.d/10-h2.conf
 %exclude %{_sysconfdir}/httpd/conf.modules.d/10-proxy_h2.conf
@@ -812,6 +815,7 @@ exit $rv
 %exclude %{_libdir}/httpd/modules/mod_lua.so
 %exclude %{_libdir}/httpd/modules/mod_http2.so
 %exclude %{_libdir}/httpd/modules/mod_proxy_http2.so
+%exclude %{_libdir}/httpd/modules/mod_md.so
 
 %dir %{contentdir}/error
 %dir %{contentdir}/error/include
@@ -899,6 +903,7 @@ exit $rv
 %files -n mod_md
 %config(noreplace) %{_sysconfdir}/httpd/conf.modules.d/01-md.conf
 %{_libdir}/httpd/modules/mod_md.so
+%dir %{_localstatedir}/lib/httpd/md
 
 %files devel
 %{_includedir}/httpd
@@ -911,7 +916,7 @@ exit $rv
 %{_rpmconfigdir}/macros.d/macros.httpd
 
 %changelog
-* Tue Dec 01 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.4.71-3
+* Tue Dec 01 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.4.71-4
 - mod_md is now built from the httpd source tree
 
 * Tue Dec 01 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.4.71-2

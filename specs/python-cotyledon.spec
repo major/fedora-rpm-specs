@@ -38,6 +38,8 @@ Cotyledon provides a framework for defining long-running services.
 %prep
 %autosetup -n %{pypi_name}-%{version} -p1
 
+%pyproject_verify_license
+
 %generate_buildrequires
 %pyproject_buildrequires -x test -x doc -x oslo
 

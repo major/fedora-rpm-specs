@@ -13,10 +13,12 @@ Summary:        Provides a wrapper to the ImageMagick library
 Name:           php-pecl-%pecl_name
 License:        PHP-3.01
 Version:        3.8.1
-Release:        4%{?dist}
+Release:        5%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
+
+Patch0:        795.patch
 
 ExcludeArch:    %{ix86}
 
@@ -57,6 +59,7 @@ These are the files needed to compile programs using %{pecl_name} extension.
 
 %prep
 %forgesetup
+%patch -P0 -p1
 
 : bundled font
 rm tests/*.ttf
@@ -133,6 +136,9 @@ rm tests/316_Imagick_getImageKurtosis.phpt
 # change in 7.1.2
 # see https://github.com/Imagick/imagick/issues/737
 rm tests/024-ispixelsimilar.phpt
+# change in 7.1.2-37
+# see https://github.com/Imagick/imagick/issues/810
+rm tests/bug20636.phpt
 
 : upstream test suite for the extension
 TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{pecl_name}.so" \
@@ -158,6 +164,11 @@ TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 3.8.1-5
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using patch from
+  https://github.com/Imagick/imagick/pull/795
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.8.1-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

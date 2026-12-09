@@ -1,6 +1,6 @@
 Summary:        Dynamic Kernel Module Support Framework
 Name:           dkms
-Version:        3.4.5
+Version:        3.5.1
 Release:        %autorelease
 License:        GPL-2.0-or-later
 URL:            https://github.com/dkms-project/%{name}
@@ -24,6 +24,8 @@ Requires:       gzip
 Requires:       kmod
 Requires:       make
 Requires:       patch
+# ps, for --rpm_safe_upgrade:
+Requires:       procps-ng
 Requires:       sed
 Requires:       tar
 Requires:       which
@@ -46,6 +48,13 @@ Recommends:     openssl
 %description
 This package contains the framework for the Dynamic Kernel Module Support (DKMS)
 method for installing module RPMS as originally developed by Dell.
+
+%package rpm-macros
+Summary:        RPM macros for DKMS kernel module packages
+
+%description rpm-macros
+This package contains the RPM macros for the scriptlets of packages shipping
+kernel module sources built through DKMS.
 
 %prep
 %autosetup -p1
@@ -83,6 +92,9 @@ sed -i \
 %{_datadir}/bash-completion/completions/%{name}
 %{_datadir}/zsh/site-functions/_%{name}
 %{_unitdir}/%{name}.service
+
+%files rpm-macros
+%{_rpmmacrodir}/macros.%{name}
 
 %changelog
 %autochangelog

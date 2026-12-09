@@ -24,7 +24,7 @@ Name:           %{php_base}-pecl-apcu
 Summary:        APC User Cache
 License:        PHP-3.01
 Version:        5.1.28
-Release:        4%{?dist}
+Release:        5%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 
@@ -32,6 +32,8 @@ Source0:        %{forgesource}
 Source1:        %{pecl_name}.ini
 Source2:        %{pecl_name}-panel.conf
 Source3:        %{pecl_name}.conf.php
+
+Patch0:         php86.patch
 
 ExcludeArch:    %{ix86}
 
@@ -107,6 +109,7 @@ configuration, available on http://localhost/apcu-panel/
 
 %prep
 %forgesetup
+%patch -P0 -p1
 
 # Sanity check, really often broken
 extver=$(sed -n '/#define PHP_APCU_VERSION/{s/.* "//;s/".*$//;p}' php_apc.h)
@@ -197,6 +200,10 @@ TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 5.1.28-5
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- add upstream patches for PHP 8.6.0
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 5.1.28-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

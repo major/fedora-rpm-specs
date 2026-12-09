@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 
 Name:    plasma-sdk
 Version: 6.8.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Development tools for Plasma 6
 
 License: BSD-2-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.0-only AND LGPL-2.0-or-later
@@ -112,6 +112,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.kde.plasma.lookan
 %{_datadir}/icons/hicolor/scalable/apps/org.kde.iconexplorer.svg
 
 %changelog
+* Tue Dec 08 2026 Jan Grulich <jgrulich@redhat.com> - 6.8.4-2
+- Rebuild (qt6)
+
 * Tue Dec 01 2026 Steve Cossette <farchord@gmail.com> - 6.8.4-1
 - 6.8.4
 

@@ -403,13 +403,12 @@ BuildRequires:  pkgconfig(vpl)
 %endif
 
 Requires:       hicolor-icon-theme
-# Optional HIP denoising backend, loaded at runtime by OIDN.
-%if %{with oidn} && %{with hip}
-Recommends:     (oidn-libs-hip%{?_isa} if rocm-hip%{?_isa})
-%endif
+# OIDN selects its optional HIP backend through its own Supplements.
 %if %{with hip} && %{with hiprt}
 # Cycles' Linux HIPRT availability check loads libamdhip64.so.
-Recommends:     rocm-hip-devel%{?_isa}
+# Blender disables HIPRT if the unversioned library is unavailable.
+# Recommend the development symlink only when the HIP runtime is selected.
+Recommends:     (rocm-hip-devel%{?_isa} if rocm-hip%{?_isa})
 %endif
 Requires:       rsms-inter-fonts
 Requires:       shared-mime-info
@@ -543,6 +542,17 @@ rm -rf %{buildroot}%{_docdir}/%{name}
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/org.%{name}.Blender.metainfo.xml
+
+# Validate startup and embedded Python without a graphical session.
+export BLENDER_SYSTEM_RESOURCES=%{buildroot}%{_datadir}/%{name}/%{blender_api}
+export BLENDER_USER_RESOURCES=$(mktemp -d)
+trap 'rm -rf "$BLENDER_USER_RESOURCES"' EXIT
+
+%{buildroot}%{_bindir}/%{name} --background --factory-startup --version
+%{buildroot}%{_bindir}/%{name} --background --factory-startup \
+    -noaudio \
+    --python-exit-code 1 \
+    --python-expr 'import bpy; print(bpy.app.version_string)'
 
 %files -f %{name}.lang
 %license COPYING doc/license/*-license.txt release/text/copyright.txt

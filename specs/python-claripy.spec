@@ -32,6 +32,7 @@ sed -i 's/, "z3-solver==4.13.0.0"//' pyproject.toml
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 %install

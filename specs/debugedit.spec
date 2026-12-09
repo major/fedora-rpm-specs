@@ -1,6 +1,6 @@
 Name: debugedit
 Version: 5.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Tools and scripts for creating debuginfo and source file distributions, collect build-ids and rewrite source paths in DWARF data for debugging, tracing and profiling.
 License: GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later
 URL: https://sourceware.org/debugedit/
@@ -92,6 +92,9 @@ make check %{?_smp_mflags}
 %{_mandir}/man1/find-debuginfo.1*
 
 %changelog
+* Tue Dec  8 2026 Mark Wielaard <mjw@fedoraproject.org> - 5.4-2
+- Rebuild to use openpgpverify instead of gpgverify
+
 * Thu Oct 29 2026 Mark Wielaard <mjw@fedoraproject.org> - 5.4-1
 - New upstream 5.4 release
 - Remove debugedit-5.3-elflint-test.patch

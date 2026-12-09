@@ -25,6 +25,7 @@
 
 %global use_dnf ((0%{?fedora} && 0%{?fedora} < 46) || (0%{?rhel} && 0%{?rhel} < 11))
 %global create_libdnf_rpm ((0%{?fedora} && 0%{?fedora} < 46) || (0%{?rhel} > 8 && 0%{?rhel} < 11))
+%global use_dnf5 ((0%{?fedora} && 0%{?fedora} >= 46) || (0%{?rhel} && 0%{?rhel} >= 11))
 
 %global python_sitearch %python3_sitearch
 %global python_sitelib %python3_sitelib
@@ -95,7 +96,7 @@
 %global exclude_packages %{exclude_packages}"
 
 Name: subscription-manager
-Version: 1.30.17
+Version: 1.31.0
 Release: 1%{?dist}
 Summary: Tools and libraries for subscription and repository management
 %if 0%{?suse_version}
@@ -219,6 +220,10 @@ Requires: libdnf-plugin-subscription-manager = %{version}
 # The dnf plugin is now part of subscription-manager
 Obsoletes: dnf-plugin-subscription-manager < 1.29.0
 %endif
+%endif
+
+%if %{use_dnf5}
+Requires: libdnf5-plugins-rhsm
 %endif
 
 Obsoletes: %{py_package_prefix}-syspurpose <= %{version}

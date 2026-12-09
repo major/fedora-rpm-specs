@@ -1,13 +1,13 @@
 Name:          perl-Font-TTF
-Version:       1.06
-Release:       29%{?dist}
+Version:       1.07
+Release:       1%{?dist}
 Summary:       Perl library for modifying TTF font files
 # other files:  Artistic 2.0
 ## not in binary packages
 # t/testfont.*: OFL
 License:       Artistic-2.0
 URL:           https://metacpan.org/release/Font-TTF
-Source0:       http://cpan.org/authors/id/B/BH/BHALLISSY/Font-TTF-%{version}.tar.gz
+Source0:       https://cpan.metacpan.org/authors/id/B/BH/BHALLISSY/Font-TTF-%{version}.tar.gz
 BuildArch:     noarch
 # Build
 BuildRequires: make
@@ -16,14 +16,24 @@ BuildRequires: perl-interpreter
 BuildRequires: perl(ExtUtils::MakeMaker) >= 6.76
 BuildRequires: perl(Getopt::Std)
 BuildRequires: perl(strict)
+BuildRequires: perl(warnings)
 # Runtime
 BuildRequires: perl(bytes)
+BuildRequires: perl(Carp)
+BuildRequires: perl(Class::Tiny)
+BuildRequires: perl(Clone)
 BuildRequires: perl(Compress::Zlib)
+BuildRequires: perl(constant)
 BuildRequires: perl(Data::Dumper)
 BuildRequires: perl(Exporter)
 BuildRequires: perl(File::Spec)
+BuildRequires: perl(File::Temp)
 BuildRequires: perl(IO::File)
 BuildRequires: perl(IO::String)
+BuildRequires: perl(List::Util)
+BuildRequires: perl(parent)
+BuildRequires: perl(POSIX)
+BuildRequires: perl(Scalar::Util)
 BuildRequires: perl(Symbol)
 BuildRequires: perl(utf8)
 BuildRequires: perl(vars)
@@ -56,16 +66,15 @@ order to reduce the dependency that this would bring, of the whole package on
 XML::Parser. This way, people without the XML::Parser can still use the rest
 of the package.
 
-
 %prep
 %setup -q -n Font-TTF-%{version}
 
 %build
-perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1
-make %{?_smp_mflags}
+perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
+%{make_build}
 
 %install
-make pure_install DESTDIR=%{buildroot}
+%{make_install}
 %{_fixperms} %{buildroot}/*
 
 %check
@@ -80,7 +89,8 @@ make test
 %{perl_vendorlib}/Font/TTF.pm
 %{perl_vendorlib}/Font/TTF/*
 %exclude %{perl_vendorlib}/Font/TTF/XMLparse.pm
-%{_mandir}/man3/*.3*
+%{_mandir}/man3/Font::TTF*.3*
+%{_mandir}/man3/ttfmod.3*
 %exclude %{_mandir}/man3/Font::TTF::XMLparse.3pm.*
 # We really don't want to use this perl package in a Win32 env
 # or poke in the windows registry to resolve fonts
@@ -96,8 +106,10 @@ make test
 %{perl_vendorlib}/Font/TTF/XMLparse.pm
 %{_mandir}/man3/Font::TTF::XMLparse.3pm.*
 
-
 %changelog
+* Fri Dec 04 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.07-1
+- 1.07 bump (rhbz#2590743)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.06-29
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

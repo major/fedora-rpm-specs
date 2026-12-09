@@ -15,7 +15,7 @@ Name:		php-pecl-oauth
 Summary:	PHP OAuth consumer extension
 License:	BSD-3-Clause
 Version:	2.0.13
-Release:	2%{?dist}
+Release:	3%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
@@ -96,6 +96,8 @@ install -D -m 644 %{ini_name} %{buildroot}%{php_inidir}/%{ini_name}
     --modules | grep '^OAuth$'
 
 %if %{with tests}
+echo all > tests/CONFLICTS
+
 # Ignore know as failing
 rm tests/rsa.phpt
 
@@ -116,6 +118,9 @@ TEST_PHP_ARGS="-n -d extension=posix.so -d extension=%{buildroot}%{php_extdir}/%
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 2.0.13-3
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.13-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

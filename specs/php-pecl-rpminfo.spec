@@ -27,7 +27,7 @@ Name:           %{php_base}-pecl-%{pecl_name}
 Summary:        RPM information
 License:        BSD-3-Clause
 Version:        1.2.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
@@ -132,6 +132,9 @@ TEST_PHP_ARGS="-n -d extension=%{buildroot}/%{php_extdir}/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.2.2-2
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Thu Oct  8 2026 Remi Collet <remi@remirepo.net> - 1.2.2-1
 - update to 1.2.2
 

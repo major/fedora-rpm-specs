@@ -430,6 +430,13 @@ cp -a %{SOURCE4} .
 %cmake_build
 
 %if %{with mingw}
+# NOTE: FindPython looks for the numpy headers with find_path, using numpy.get_include() as a path hint. As it
+# is cross-compiling, it sets CMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY, so it prepends the mingw prefix path to the path hint.
+# This results in a double-prefix hint, and FindPython failing to find NumPy. So manually specify the Python_NumPy_INCLUDE_DIR.
+export MINGW32_CMAKE_ARGS=\
+  -DPython_NumPy_INCLUDE_DIR=$(mingw32-python3 -c "import sys;import numpy;sys.stdout.write(numpy.get_include())")
+export MINGW64_CMAKE_ARGS=\
+  -DPython_NumPy_INCLUDE_DIR=$(mingw64-python3 -c "import sys;import numpy;sys.stdout.write(numpy.get_include())")
 %mingw_cmake \
   -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DBUILD_TESTING=OFF \

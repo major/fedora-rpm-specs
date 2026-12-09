@@ -15,39 +15,36 @@
 # we don't want -z defs linker flag
 %undefine _strict_symbol_defs_build
 
-%global gh_commit  4b6e81fc73b9473123a353c7c71112bf66a420ae
-%global gh_short   %(c=%{gh_commit}; echo ${c:0:7})
-%global gh_owner   nrk
-%global gh_project phpiredis
 
 %global pecl_name  phpiredis
-%global with_zts   0%{!?_without_zts:%{?__ztsphp:1}}
-%if "%{php_version}" < "5.6"
-%global ini_name   %{pecl_name}.ini
-%else
 %global ini_name   40-%{pecl_name}.ini
-%endif
+
+# Github forge
+%global gh_vend    nrk
+%global gh_proj    phpiredis
+%global forgeurl   https://github.com/%{gh_vend}/%{gh_proj}
 
 Name:           php-%{pecl_name}
-Version:        1.0.1
-Release:        25%{?dist}
-
 Summary:        Client extension for Redis
-
 License:        BSD-2-Clause
-URL:            https://github.com/%{gh_owner}/%{gh_project}
-Source0:        https://github.com/%{gh_owner}/%{gh_project}/archive/%{gh_commit}/%{pecl_name}-%{version}-%{gh_short}.tar.gz
+Version:        1.0.1
+Release:        26%{?dist}
+%forgemeta
+URL:            %{forgeurl}
+Source0:        %{forgesource}
 
 # Fix build with hiredis >= 0.14
 # https://github.com/nrk/phpiredis/pull/67
 Patch0:         %{pecl_name}-pr67.patch
+# Fix build with PHP 8.6
+# https://github.com/nrk/phpiredis/pull/69
+Patch1:         %{pecl_name}-pr69.patch
 
 ExcludeArch:    %{ix86}
 
 BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  php-devel
-BuildRequires:  php-pear
 BuildRequires:  hiredis-devel
 %if %{with tests}
 BuildRequires:  redis
@@ -70,11 +67,10 @@ incremental parser / serializer for the RESP protocol.
 
 
 %prep
-%setup -q -c
-mv %{gh_project}-%{gh_commit} NTS
+%forgesetup
 
-cd NTS
 %patch -P0 -p1 -b .pr67
+%patch -P1 -p1 -b .pr69
 
 # Check extension version
 ver=$(sed -n '/define PHP_PHPIREDIS_VERSION/{s/.* "//;s/".*$//;p}' php_phpiredis.h)
@@ -82,7 +78,6 @@ if test "$ver" != "%{version}%{?prever}%{?gh_date:-dev}"; then
    : Error: Upstream VERSION version is ${ver}, expecting %{version}%{?prever}%{?gh_date:-dev}.
    exit 1
 fi
-cd ..
 
 cat  << 'EOF' | tee %{ini_name}
 ; Enable %{pecl_name} extension module
@@ -90,36 +85,20 @@ extension=%{pecl_name}.so
 EOF
 
 
-%if %{with_zts}
-# Duplicate source tree for NTS / ZTS build
-cp -pr NTS ZTS
-%endif
-
 
 %build
-cd NTS
-%{_bindir}/phpize
-%configure --with-php-config=%{_bindir}/php-config
-make %{?_smp_mflags}
+%{__phpize}
+sed -e 's/INSTALL_ROOT/DESTDIR/' -i build/Makefile.global
 
-%if %{with_zts}
-cd ../ZTS
-%{_bindir}/zts-phpize
-%configure --with-php-config=%{_bindir}/zts-php-config
-make %{?_smp_mflags}
-%endif
+%configure --with-php-config=%{__phpconfig}
+%make_build
 
 
 %install
-make -C NTS install INSTALL_ROOT=%{buildroot}
+%make_install
 
 # install configuration
 install -Dpm 644 %{ini_name} %{buildroot}%{php_inidir}/%{ini_name}
-
-%if %{with_zts}
-make -C ZTS install INSTALL_ROOT=%{buildroot}
-install -Dpm 644 %{ini_name} %{buildroot}%{php_ztsinidir}/%{ini_name}
-%endif
 
 
 %check
@@ -128,18 +107,11 @@ install -Dpm 644 %{ini_name} %{buildroot}%{php_ztsinidir}/%{ini_name}
     --define extension=%{buildroot}%{php_extdir}/%{pecl_name}.so \
     --modules | grep '^%{pecl_name}$'
 
-%if %{with_zts}
-: Minimal load test for NTS extension
-%{__ztsphp} --no-php-ini \
-    --define extension=%{buildroot}%{php_ztsextdir}/%{pecl_name}.so \
-    --modules | grep '^%{pecl_name}$'
-%endif
-
 %if %{with tests}
 : Upstream test suite for NTS extension
 pidfile=$PWD/redis.pid
 port=$(%{__php} -r 'echo 9000 + PHP_MAJOR_VERSION*100 + PHP_MINOR_VERSION*10 + PHP_INT_SIZE;')
-sed -e "/REDIS_PORT/s/6379/$port/" -i ?TS/tests/testsuite_configuration.inc
+sed -e "/REDIS_PORT/s/6379/$port/" -i tests/testsuite_configuration.inc
 mkdir -p data
 
 redis-server                   \
@@ -150,23 +122,9 @@ redis-server                   \
     --dir       $PWD/data      \
     --pidfile   $pidfile
 
-cd NTS
 : Upstream test suite for NTS extension
-TEST_PHP_EXECUTABLE=%{__php} \
 TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{pecl_name}.so" \
-NO_INTERACTION=1 \
-REPORT_EXIT_STATUS=1 \
-%{__php} -n run-tests.php --show-diff || ret=1
-
-%if %{with_zts}
-cd ../ZTS
-: Upstream test suite for ZTS extension
-TEST_PHP_EXECUTABLE=%{__ztsphp} \
-TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_ztsextdir}/%{pecl_name}.so" \
-NO_INTERACTION=1 \
-REPORT_EXIT_STATUS=1 \
-%{__ztsphp} -n run-tests.php --show-diff || ret=1
-%endif
+%{__php} -n run-tests.php -q --show-diff || ret=1
 
 : Cleanup
 if [ -s $pidfile ]; then
@@ -179,19 +137,19 @@ exit $ret
 
 
 %files
-%license NTS/LICENSE
-%doc NTS/README.md
+%license LICENSE
+%doc README.md
 
 %config(noreplace) %{php_inidir}/%{ini_name}
 %{php_extdir}/%{pecl_name}.so
 
-%if %{with_zts}
-%config(noreplace) %{php_ztsinidir}/%{ini_name}
-%{php_ztsextdir}/%{pecl_name}.so
-%endif
-
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.0.1-26
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- add fix for PHP 8.6.0 using patch from
+  https://github.com/nrk/phpiredis/pull/69
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.1-25
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

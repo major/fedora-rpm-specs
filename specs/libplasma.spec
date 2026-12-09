@@ -1,6 +1,6 @@
 Name:    libplasma
 Version: 6.8.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Plasma is the foundation of the KDE user interface (v6)
 
 # LicenseRef-QtCommercial is also in the licenses, but is being omitted as it is optional.
@@ -144,6 +144,9 @@ mkdir -p %{buildroot}%{_kf6_qmldir}/org/kde/private
 %files doc
 
 %changelog
+* Tue Dec 08 2026 Jan Grulich <jgrulich@redhat.com> - 6.8.4-2
+- Rebuild (qt6)
+
 * Tue Dec 01 2026 Steve Cossette <farchord@gmail.com> - 6.8.4-1
 - 6.8.4
 

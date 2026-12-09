@@ -6,7 +6,7 @@
 %bcond python %[ 0%{?__isa_bits} != 32 ]
 
 Name:           re2
-%global tag 2025-11-05
+%global tag 2026-12-08
 %global so_version 11
 %global base_version %(echo '%{tag}' | tr -d -)
 # Ensure this matches the version in the metadata / setup.py!

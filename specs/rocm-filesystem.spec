@@ -41,7 +41,7 @@
 
 Name:           rocm-filesystem%{pkg_suffix}
 Version:        %{rocm_version}
-Release:        1%{?dist}
+Release:        %autorelease
 
 Summary:        ROCm directories
 
@@ -49,14 +49,7 @@ Url:            https://fedoraproject.org
 License:        MIT
 
 # the devel subpackage is only headers and cmake infra
-%if 0%{?suse_version}
-# OBS has many complaints like this
-# [   13s] rocm-filesystem.noarch: E: filelist-forbidden-noarch (Badness: 10000) /usr/lib64/rocm
-# Only have x86_64 for suse
-ExclusiveArch:  x86_64
-%else
 BuildArch: noarch
-%endif
 
 %if %{with compat}
 BuildRequires: rocm-filesystem
@@ -225,38 +218,4 @@ mkdir -p %{buildroot}%{pkg_prefix}/%{pkg_libdir}/pkgconfig
 %dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1201/lib/cmake
 
 %changelog
-* Fri Nov 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Fri Oct 9 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Tue Aug 11 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Wed Jun 3 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-7
-- merge compat changes
-
-* Tue Mar 17 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-6
-- Fix lib64 issue
-
-* Fri Mar 13 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-5
-- merge rocm-filesystem7.2 back
-
-* Tue Mar 10 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- merge rocm-filesystem7.2 back
-
-* Tue Feb 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Add --with compat
-
-* Tue Feb 10 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- This is a noarch package
-
-* Wed Feb 4 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Initial package
+%autochangelog

@@ -5,7 +5,7 @@ ExcludeArch: %{ix86}
 Name:    kcm_wacomtablet
 Summary: KDE Control module for Wacom Graphictablets
 Version: 6.7.5
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License: GPL-2.0-or-later
@@ -90,6 +90,9 @@ with profile support to handle different button/pen layouts per profile.
 
 
 %changelog
+* Tue Dec 08 2026 Jan Grulich <jgrulich@redhat.com> - 6.7.5-3
+- Rebuild (qt6)
+
 * Fri Oct 23 2026 Jan Grulich <jgrulich@redhat.com> - 6.7.5-2
 - Rebuild (qt6)
 

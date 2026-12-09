@@ -25,10 +25,13 @@ Summary:        Extended attributes
 Name:           php-pecl-%{pecl_name}
 License:        PHP-3.01
 Version:        1.4.1
-Release:        4%{?dist}
+Release:        5%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
+
+Patch0:         0001-avoid-BORK-from-clean-section.patch
+Patch1:         0002-don-t-run-test-in-parallel.patch
 
 ExcludeArch:    %{ix86}
 
@@ -56,6 +59,8 @@ that support them.
 
 %prep
 %forgesetup
+%patch -P0 -p1
+%patch -P1 -p1
 
 # Sanity check, really often broken
 extver=$(sed -n '/#define PHP_XATTR_VERSION/{s/.* "//;s/".*$//;p}' php_xattr.h)
@@ -89,11 +94,6 @@ sed -e 's/INSTALL_ROOT/DESTDIR/' -i build/Makefile.global
 : Install the config file
 install -D -m 644 %{ini_name} %{buildroot}%{php_inidir}/%{ini_name}
 
-: Install the Documentation
-for i in $(grep 'role="doc"' ../package.xml | sed -e 's/^.*name="//;s/".*$//')
-do install -Dpm 644 $i %{buildroot}%{pecl_docdir}/%{pecl_name}/$i
-done
-
 
 %check
 : Minimal load test for the extension
@@ -120,6 +120,10 @@ REPORT_EXIT_STATUS=1 \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.4.1-5
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix test suite with PHP 8.6.0 using upstream patches
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.1-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

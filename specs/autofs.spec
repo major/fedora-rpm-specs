@@ -14,12 +14,11 @@
 
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
-Version: 5.2.0
-Release: 2%{?dist}
+Version: 5.2.1
+Release: 3%{?dist}
 Epoch: 1
 License: GPL-2.0-or-later
 Source: https://www.kernel.org/pub/linux/daemons/autofs/v5/autofs-%{version}.tar.gz
-Patch1: autofs-5.2.0-fix-map-type-check-when-reading-master-map.patch
 
 %if %{with systemd}
 BuildRequires: systemd-units
@@ -195,6 +194,9 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Wed Dec 09 2026 Ian Kent <ikent@redhat.com> - 1:5.2.1-3
+- Actually update changelog with release notification.
+
 * Wed Nov 11 2026 Ian Kent <ikent@redhat.com> - 1:5.2.0-2
 - fix map type check when reading master map.
 

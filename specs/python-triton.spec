@@ -52,7 +52,7 @@
 
 Name:           python-%{pypi_name}
 Version:        %{pypi_version}
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        A language and compiler for custom Deep Learning operations
 
 License:        MIT AND Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause
@@ -236,8 +236,8 @@ export TRITON_OFFLINE_BUILD=ON
 # empty files
 rm %{buildroot}%{python3_sitearch}/triton/compiler/make_launcher.py
 
-# Remove all the amd headers
-rm -rf %{buildroot}%{python3_sitearch}/triton/backends/amd/include/*
+# Remove only the amd hip headers
+rm -rf %{buildroot}%{python3_sitearch}/triton/backends/amd/include/hip/*
 
 # ERROR   0002: file '/usr/lib64/python3.15/site-packages/triton/plugins/libMLIRDialectPlugin.so.23.0git'
 #  contains an invalid runpath
@@ -256,6 +256,9 @@ cd python
 %{python3_sitearch}/%{pypi_name}*
 
 %changelog
+* Tue Dec 8 2026 Tom Rix <Tom.Rix@amd.com> - 3.7.0-7
+- Remove only the hip headers
+
 * Tue Dec 1 2026 Tom Rix <Tom.Rix@amd.com> - 3.7.0-6
 - Rebuild for ROCm 10.2
 

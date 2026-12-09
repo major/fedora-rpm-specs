@@ -1,5 +1,5 @@
 %global nspr_version 4.41.0
-%global nss_version 3.134.0
+%global nss_version 3.135.0
 # NOTE: To avoid NVR clashes of nspr* packages:
 # - reset %%{nspr_release} to 1, when updating %%{nspr_version}
 # - increment %%{nspr_version}, when updating the NSS part only
@@ -7,7 +7,7 @@
 %global nss_release %baserelease
 # use "%%global nspr_release %%[%%baserelease+n]" to handle offsets when
 # release number between nss and nspr are different.
-%global nspr_release %[%baserelease+0]
+%global nspr_release %[%baserelease+1]
 # only need to update this as we added new
 # algorithms under nss policy control
 %global crypto_policies_version 20240521
@@ -1083,6 +1083,9 @@ fi
 
 
 %changelog
+* Tue Dec  8 2026 Krenželok František <fkrenzel@redhat.com> - 3.135.0-1
+- Update NSS to 3.135.0
+
 * Thu Nov 19 2026 Krenželok František <fkrenzel@redhat.com> - 3.134.0-1
 - Update NSS to 3.134.0
 - remove signtool, jar-ds.sh, jar.h, jarfile.h

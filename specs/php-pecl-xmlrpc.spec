@@ -31,12 +31,13 @@ Summary:        Functions to write XML-RPC servers and clients
 # Library is MIT
 License:        PHP-3.01 AND MIT
 Version:        %{upver}%{?rclower:~%{rclower}}
-Release:        20%{?dist}
+Release:        21%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
 
 Patch0:         %{pecl_name}-tests.patch
+Patch1:         %{pecl_name}-pr7.patch
 
 ExcludeArch:    %{ix86}
 
@@ -73,6 +74,7 @@ this extension.
 %forgesetup
 
 %patch -P0 -p1 -b .up
+%patch -P1 -p1 -b .pr7
 
 # Check version as upstream often forget to update this
 extver=$(sed -n '/#define PHP_XMLRPC_VERSION/{s/.* "//;s/".*$//;p}' php_xmlrpc.h)
@@ -131,6 +133,11 @@ TEST_PHP_ARGS="-n -d extension=xml -d extension=%{buildroot}%{php_extdir}/%{pecl
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.0.0~rc3-21
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using patch from
+  https://github.com/php/pecl-networking-xmlrpc/pull/7
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 1.0.0~rc3-20
 - Rebuilt for libxml-2.5.4
 

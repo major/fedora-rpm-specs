@@ -26,7 +26,7 @@ Name:           fips-provider-next
 %else
 Name:           fips-provider
 %endif
-Version:        1.5.3
+Version:        1.5.5
 Release:        %autorelease
 Summary:        A FIPS provider built from the Kryoptic project
 
@@ -54,9 +54,7 @@ Source3:        https://github.com/openssl/openssl/releases/download/openssl-%{o
 Source4:        fips-hmacify.sh
 
 Patch105:       0001-Remove-bundled-rusqlite-from-fips-feature.patch
-# Allow constant_time_eq versions through 0.6.x
-# https://github.com/latchset/kryoptic/pull/548
-Patch106:       %{url}/pull/548.patch
+Patch107:       6365ac377e54c07c7fad39ececd19c52336c2b0a.patch
 Patch200:       openssl-%{osslver}-kryoptic.patch
 
 BuildRequires:  cargo-rpm-macros >= 26

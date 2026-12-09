@@ -111,6 +111,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_buildrequires -x %{extras}
 
 %build
+%pyproject_verify_license
 # Let hatch-vcs/setuptools_scm determine version outside of SCM
 export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_wheel

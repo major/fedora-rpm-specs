@@ -25,10 +25,13 @@ Summary:       PHP Bindings for libyaml
 Name:          php-pecl-%{pecl_name}
 License:       MIT
 Version:       %{upstream_version}%{?upstream_prever:~%{upstream_prever}}
-Release:       4%{?dist}
+Release:       5%{?dist}
 %forgemeta
 URL:           %{forgeurl}
 Source0:       %{forgesource}
+
+Patch0:        103.patch
+Patch1:        109.patch
 
 ExcludeArch:   %{ix86}
 
@@ -59,6 +62,8 @@ Documentation: https://php.net/yaml
 
 %prep
 %forgesetup
+%patch -P0 -p1
+%patch -P1 -p1
 
 # Check upstream version (often broken)
 extver=$(sed -n '/#define PHP_YAML_VERSION/{s/.* "//;s/".*$//;p}' php_yaml.h)
@@ -143,6 +148,11 @@ TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 2.3.0-5
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- add patch for PHP 8.6.0 from upstream and from
+  https://github.com/php/pecl-file_formats-yaml/pull/109
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.3.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

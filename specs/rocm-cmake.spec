@@ -43,15 +43,12 @@
 %endif
 %global pkg_name rocm-cmake%{pkg_suffix}
 
-# there is no debug package - this is just cmake modules
-%global debug_package %{nil}
-
 Name:     %{pkg_name}
 Version:  %{rocm_version}
 %if %{with preview}
 Release:  0%{?dist}
 %else
-Release:  1%{?dist}
+Release:  %autorelease
 %endif
 Summary:  CMake modules for common build and development tasks for ROCm
 License:  MIT
@@ -100,65 +97,4 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/rocm-cmake/LICENSE
 %{pkg_prefix}/share/rocmcmakebuildtools/
 
 %changelog
-* Fri Nov 27 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Fri Oct 9 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Fri Aug 7 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Thu Mar 5 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Add --with preview
-
-* Thu Feb 12 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Fix changelog
-
-* Sat Jan 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Mon Dec 15 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Add --with compat
-
-* Thu Oct 30 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Sat Sep 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Tue Sep 16 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.0-1
-- Update to 7.0.0
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-5
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-4
-- Simplify file removal
-
-* Sat Aug 16 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-3
-- Use the default cmake rules for installing
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Wed Apr 16 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.0-1
-- Update to 6.4.0
-
-* Sat Jan 18 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Sun Dec 8 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Sat Nov 9 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
-
-
-
+%autochangelog

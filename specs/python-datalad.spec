@@ -114,6 +114,7 @@ sed -i 's/auto_spec/autospec/' datalad/support/tests/test_annexrepo.py
 %pyproject_buildrequires %{?with_tests:-x tests}
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 # build man pages
 %{python3} setup.py build_manpage

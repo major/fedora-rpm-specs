@@ -41,6 +41,7 @@
 %global vc_intrinsics_commit 4fc83e12979096db72c129bd432238d5ca397e4d
 %global emhash_commit 5e131ba09a5290823fe71099d9c35eb5df5345b6
 %global umf_version 1.2.0
+%global ocl_headers_version 2025.07.22
 
 Name:           intel-dpcpp
 Version:        %{dpcpp_major}.%{dpcpp_minor}.%{dpcpp_patch}
@@ -49,12 +50,15 @@ Summary:        Intel oneAPI DPC++/SYCL LLVM-based compiler
 
 # LLVM: Apache-2.0 WITH LLVM-exception; vendored bits: MIT (vc-intrinsics,
 # emhash), Apache-2.0 WITH LLVM-exception (UMF), BSD-1-Clause (UMF's uthash)
-License:        Apache-2.0 WITH LLVM-exception AND MIT AND NCSA AND BSD-1-Clause
+License:        Apache-2.0 WITH LLVM-exception AND MIT AND NCSA AND BSD-1-Clause%{?rhel: AND Apache-2.0}
 URL:            https://github.com/intel/llvm
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/llvm-%{version}.tar.gz
 Source10:       https://github.com/intel/vc-intrinsics/archive/%{vc_intrinsics_commit}/vc-intrinsics-%{vc_intrinsics_commit}.tar.gz
 Source11:       https://github.com/ktprime/emhash/archive/%{emhash_commit}/emhash-%{emhash_commit}.tar.gz
 Source12:       https://github.com/oneapi-src/unified-memory-framework/archive/v%{umf_version}/unified-memory-framework-%{umf_version}.tar.gz
+%if 0%{?rhel}
+Source13:       https://github.com/KhronosGroup/OpenCL-Headers/archive/v%{ocl_headers_version}/OpenCL-Headers-%{ocl_headers_version}.tar.gz
+%endif
 
 Patch1:         sycl-0002-skip-usr-include-in-tests.patch
 Patch4:         llvm-0001-version-symbols-of-shared-libs.patch
@@ -96,6 +100,9 @@ Provides:       bundled(llvm-project) = %{llvm_major}
 Provides:       bundled(vc-intrinsics)
 Provides:       bundled(emhash)
 Provides:       bundled(unified-memory-framework) = %{umf_version}
+%if 0%{?rhel}
+Provides:       bundled(opencl-headers) = %{ocl_headers_version}
+%endif
 
 Requires:       %{name}-filesystem%{?_isa} = %{version}-%{release}
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
@@ -205,6 +212,11 @@ mkdir -p vendor/{vc-intrinsics,emhash,unified-memory-framework}
 tar -xzf %{SOURCE10} -C vendor/vc-intrinsics --strip-components=1
 tar -xzf %{SOURCE11} -C vendor/emhash --strip-components=1
 tar -xzf %{SOURCE12} -C vendor/unified-memory-framework --strip-components=1
+%if 0%{?rhel}
+mkdir -p vendor/opencl-headers
+tar -xzf %{SOURCE13} -C vendor/opencl-headers --strip-components=1
+cp -p vendor/opencl-headers/LICENSE LICENSE.opencl-headers
+%endif
 
 # Keep bundled notices distinct from LLVM's LICENSE.TXT in the RPM license dir.
 cp -p vendor/vc-intrinsics/LICENSE.md LICENSE.vc-intrinsics
@@ -218,7 +230,7 @@ cp -p vendor/unified-memory-framework/licensing/third-party-programs.txt NOTICE.
 export ASMFLAGS="-fcf-protection"
 %endif
 
-%cmake \
+%cmake -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=%{dpcpp_prefix} \
     -DBUILD_SHARED_LIBS=ON \
@@ -247,6 +259,9 @@ export ASMFLAGS="-fcf-protection"
     -DUR_STATIC_LOADER=ON \
     -DUR_USE_EXTERNAL_UMF=OFF \
     -DUMF_BUILD_SHARED_LIBRARY=OFF \
+%if 0%{?rhel}
+    -DOpenCL_INCLUDE_DIR=$PWD/vendor/opencl-headers \
+%endif
     -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
     -DFETCHCONTENT_SOURCE_DIR_VC-INTRINSICS=$PWD/vendor/vc-intrinsics \
     -DFETCHCONTENT_SOURCE_DIR_EMHASH=$PWD/vendor/emhash \
@@ -426,6 +441,9 @@ LIT_FILTER_OUT+='|esimd|invoke_simd|basic_tests/(interop-level-zero-2020|generic
 %files runtime
 %license llvm/LICENSE.TXT
 %license LICENSE.emhash LICENSE.umf NOTICE.umf
+%if 0%{?rhel}
+%license LICENSE.opencl-headers
+%endif
 %{_libdir}/libsycl.so.%{sycl_major}
 %{dpcpp_libdir}/libsycl.so.%{sycl_major}*
 %{dpcpp_libdir}/libsycl-preview.so.%{sycl_major}*

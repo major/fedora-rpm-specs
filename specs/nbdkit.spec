@@ -54,7 +54,7 @@
 %global source_directory 1.49-development
 
 Name:           nbdkit
-Version:        1.49.5
+Version:        1.49.6
 Release:        1%{?dist}
 Summary:        NBD server
 
@@ -1586,6 +1586,9 @@ fi
 
 
 %changelog
+* Tue Dec 08 2026 Richard W.M. Jones <rjones@redhat.com> - 1.49.6-1
+- New upstream development version 1.49.6
+
 * Mon Nov 09 2026 Richard W.M. Jones <rjones@redhat.com> - 1.49.5-1
 - New upstream development version 1.49.5
 

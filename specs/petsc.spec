@@ -1040,7 +1040,8 @@ export LD_LIBRARY_PATH=%{buildroot}$MPI_LIB:${LD_LIBRARY_PATH}
 export MPIEXEC=lib/petsc/bin/petscmpiexec
 #https://github.com/openpmix/openpmix/issues/3717#issuecomment-7141681254
 %if 0%{?fedora} > 45
-make V=0 petsc4pytest PETSC4PY_NP=2 PETSCPYTHONPATH=%{buildroot}$MPI_PYTHON3_SITEARCH
+make V=0 petsc4pytest \
+ PETSC4PY_NP=2 PETSCPYTHONPATH=%{buildroot}$MPI_PYTHON3_SITEARCH TESTFLAGS='-k "not testMetric"'
 %endif
 unset PETSC_ARCH
 unset PETSC_DIR
@@ -1098,7 +1099,8 @@ export PETSC_DIR=./
 export PYTHONPATH=%{buildroot}$MPI_PYTHON3_SITEARCH
 export LD_LIBRARY_PATH=%{buildroot}$MPI_LIB:${LD_LIBRARY_PATH}
 export MPIEXEC=lib/petsc/bin/petscmpiexec
-make V=0 petsc4pytest PETSC4PY_NP=2 PETSCPYTHONPATH=%{buildroot}$MPI_PYTHON3_SITEARCH
+make V=0 petsc4pytest \
+ PETSC4PY_NP=2 PETSCPYTHONPATH=%{buildroot}$MPI_PYTHON3_SITEARCH TESTFLAGS='-k "not testMetric"'
 unset PETSC_ARCH
 unset PETSC_DIR
 %{_mpich_unload}
@@ -1161,6 +1163,8 @@ make print-test test-fail=1 | tr ' ' '\n' | sort
 %else
 make check V=0
 %endif
+unset LD_LIBRARY_PATH
+unset LD_PRELOAD
 popd
 
 %if %{with arch64}
@@ -1184,6 +1188,8 @@ make print-test test-fail=1 | tr ' ' '\n' | sort
 %else
 make check V=0
 %endif
+unset LD_LIBRARY_PATH
+unset LD_PRELOAD
 popd
 %endif
 %endif

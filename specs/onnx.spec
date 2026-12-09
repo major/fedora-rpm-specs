@@ -72,6 +72,7 @@ Requires:   %{name}-libs = %{version}-%{release}
 %pyproject_buildrequires requirements-reference.txt
 
 %build
+%pyproject_verify_license
 export VPATH_BUILDDIR=%{_vpath_builddir}
 %cmake \
     -DONNX_USE_LITE_PROTO=OFF \

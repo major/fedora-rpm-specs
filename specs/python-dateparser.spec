@@ -126,6 +126,7 @@ EOF
 
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 %if %{with doc_pdf}
 PYTHONPATH="${PWD}" %make_build -C docs html SPHINXOPTS='%{?_smp_mflags}'

@@ -4,7 +4,7 @@
 %global bootstrap 0
 
 Name:     erlang-%{realname}3
-Version:  3.28.0
+Version:  3.28.1
 Release:  %autorelease
 Summary:  Tool for working with Erlang projects
 License:  Apache-2.0 and MIT
@@ -36,7 +36,7 @@ BuildRequires:  erlang-cth_readable
 BuildRequires:  erlang-erlware_commons
 BuildRequires:  erlang-eunit_formatters
 BuildRequires:  erlang-getopt
-BuildRequires:  erlang-hex_core
+BuildRequires:  erlang-hex_core >= 0.22.0
 BuildRequires:  erlang-rebar3
 BuildRequires:  erlang-relx
 BuildRequires:  erlang-rpm-macros
@@ -49,6 +49,9 @@ BuildArch: noarch
 Requires:	erlang-cth_readable
 # This one cannot be picked up automatically
 Requires:	erlang-eunit_formatters
+
+# rebar3 3.28.1 needs the registry key lists API of hex_core 0.22.0
+Requires:	erlang-hex_core >= 0.22.0
 
 Requires:	erlang-rpm-macros >= 0.3.6
 

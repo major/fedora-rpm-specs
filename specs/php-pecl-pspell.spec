@@ -25,10 +25,12 @@ Name:         php-pecl-%{pecl_name}
 Summary:      Spell checker extension
 License:      PHP-3.01
 Version:      1.0.1
-Release:      6%{?dist}
+Release:      7%{?dist}
 %forgemeta
 URL:          %{forgeurl}
 Source0:      %{forgesource}
+
+Patch0:       4.patch
 
 ExcludeArch:   %{ix86}
 
@@ -60,6 +62,7 @@ using GNU Aspell library and dictionaries.
 
 %prep 
 %forgesetup
+%patch -P0 -p1 -b .pr4
 
 # Sanity check, really often broken
 extver=$(sed -n '/#define PHP_PSPELL_VERSION/{s/.* "//;s/".*$//;p}' php_pspell.h)
@@ -115,6 +118,11 @@ TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.0.1-7
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using patch from
+  https://github.com/php/pecl-text-pspell/pull/4
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.1-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

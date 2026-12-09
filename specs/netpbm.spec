@@ -1,7 +1,7 @@
 Summary:         A library for handling different graphics file formats
 Name:            netpbm
 Version:         11.14
-Release:         3%{?dist}
+Release:         4%{?dist}
 # See copyright_summary for details
 License:         BSD-3-Clause AND GPL-2.0-only AND LGPL-2.1-or-later AND GPL-3.0-or-later AND IJG AND MIT AND NTP AND PostgreSQL AND LicenseRef-MIT-CRL-Xim AND LicenseRef-Fedora-Public-Domain
 URL: http://netpbm.sourceforge.net/
@@ -128,7 +128,7 @@ make \
 	PNGINC_DIR=%{_usr}/include \
 	TIFFINC_DIR=%{_usr}/include \
 	JPEGLIB_DIR=%{_usr}/%{_lib} \
-	JBIGLIB=%{_usr}/%{_lib}/libjbig.so.2.1 \
+	JBIGLIB=%{_usr}/%{_lib}/libjbig.so.2.2 \
 	PNGLIB_DIR=%{_usr}/%{_lib} \
 	TIFFLIB_DIR=%{_usr}/%{_lib} \
 	LINUXSVGALIB="NONE" \
@@ -230,6 +230,9 @@ popd
 %doc userguide/*
 
 %changelog
+* Tue Dec 08 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 11.14-4
+- Rebuilt with jbigkit-2.2
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 11.14-3
 - Rebuilt for libxml-2.5.4
 

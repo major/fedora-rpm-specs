@@ -3,7 +3,7 @@
 Name:           kf6-%{framework}
 Summary:        A Qt wrapper for Bluez
 Version:        6.33.0
-Release:        1%{?dist}
+Release:        2%{?dist}
  
 License:        CC0-1.0 AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only
 URL:            https://invent.kde.org/frameworks/%{framework}
@@ -83,6 +83,9 @@ Developer Documentation files for %{name} in HTML format
 %exclude %{_qt6_docdir}/*/*.index
 
 %changelog
+* Tue Dec 08 2026 Jan Grulich <jgrulich@redhat.com> - 6.33.0-2
+- Rebuild (qt6)
+
 * Sat Dec 05 2026 Steve Cossette <farchord@gmail.com> - 6.33.0-1
 - 6.33.0
 

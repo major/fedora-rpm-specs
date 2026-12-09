@@ -4,7 +4,7 @@
 # https://gitlab.com/gitlab-org/cli
 %global goipath         gitlab.com/gitlab-org/cli
 %global forgeurl        https://gitlab.com/gitlab-org/cli
-Version:                1.131.0
+Version:                1.135.0
 %global tag             v%{version}
 
 %gometa -L -f
@@ -76,18 +76,38 @@ install -Dpm 0644 %{name}.zsh  %{buildroot}%{zsh_completions_dir}/_%{name}
 export NO_COLOR=1
 git init
 git config --global --add safe.directory $(pwd)
-for test in "Test_printError" "TestAliasDelete" "Test_statusRun" \
-            "Test_statusRun_noHostnameSpecified" "Test_statusRun_noInstance" \
-            "TestNewCmdCompletion" "TestNewCheckUpdateCmd" "Test_deleteRun" \
-            "Test_setRun_project" "Test_setRun_group" "Test_updateRun_project" \
-            "Test_updateRun_group" "TestGetRemoteURL" "Test_isColorEnabled" \
-            "Test_makeColorFunc" "Test_HelperFunctions" "Test_StackRemoveBranch" \
-            "Test_updateMRs" "Test_LocalConfigDir" "Test_LocalConfigFile" \
-            "TestCIGetJSON" "TestCIGet" "TestDetectPlatform" "TestRunWithCustomPath_Validation" \
-; do
-awk -i inplace '/^func.*'"$test"'\(/ { print; print "\tt.Skip(\"disabled failing test\")"; next}1' $(grep -rl $test)
-done
-%gotest ./...
+%global test_skips %{shrink:
+    -s '^Test_printError$'
+    -s '^TestAliasDelete$'
+    -s '^Test_statusRun$'
+    -s '^Test_statusRun_noHostnameSpecified$'
+    -s '^Test_statusRun_noInstance$'
+    -s '^TestNewCmdCompletion$'
+    -s '^TestNewCheckUpdateCmd$'
+    -s '^Test_deleteRun$'
+    -s '^Test_setRun_project$'
+    -s '^Test_setRun_group$'
+    -s '^Test_updateRun_project$'
+    -s '^Test_updateRun_group$'
+    -s '^TestGetRemoteURL$'
+    -s '^Test_isColorEnabled$'
+    -s '^Test_makeColorFunc$'
+    -s '^Test_HelperFunctions$'
+    -s '^Test_StackRemoveBranch$'
+    -s '^Test_updateMRs$'
+    -s '^Test_LocalConfigDir$'
+    -s '^Test_LocalConfigFile$'
+    -s '^TestCIGetJSON$'
+    -s '^TestCIGet$'
+    -s '^TestDetectPlatform$'
+    -s '^TestRunWithCustomPath_Validation$'
+}
+%ifarch s390x
+# TestRun_Answers fails on s390x
+# Fix: https://github.com/charmbracelet/x/pull/1066
+%global s390x_test_skip -s '^TestRun_Answers$'
+%endif
+%gocheck2 -F %{test_skips} %{?s390x_test_skip}
 %endif
 
 %files -f %{go_vendor_license_filelist}

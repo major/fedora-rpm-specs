@@ -18,7 +18,7 @@
 
 Name:		php-libvirt
 Version:	0.5.8
-Release:	7%{?dist}
+Release:	8%{?dist}
 Summary:	PHP language bindings for Libvirt
 
 # libvirt-php is under the same terms as libvirt
@@ -65,6 +65,9 @@ This package contains the documentation for php-libvirt.
 %autosetup -n %{extname}-%{version} -p1
 
 sed -r -i 's/ATTRIBUTE_UNUSED/__attribute__((unused))/' src/libvirt-php.{h,c}
+# For PHP 8.6
+sed -e 's/zval_dtor/zval_ptr_dtor_nogc/' -i src/*.c
+
 
 %build
 %configure \
@@ -108,6 +111,9 @@ rm %{buildroot}%{php_extdir}/%{extname}.la
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 0.5.8-8
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 0.5.8-7
 - Rebuilt for libxml-2.5.4
 

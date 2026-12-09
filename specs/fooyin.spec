@@ -1,5 +1,5 @@
 Name:           fooyin
-Version:        0.15.1
+Version:        0.16.0
 Release:        %autorelease
 Summary:        A customizable music player
 

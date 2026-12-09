@@ -78,6 +78,7 @@ rm setup.py
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 

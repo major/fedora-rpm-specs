@@ -3,7 +3,7 @@
 Name:    kf6-%{framework}
 Summary: Framework for collecting user feedback for apps via telemetry and surveys
 Version: 6.33.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: MIT AND CC0-1.0 AND BSD-3-Clause
 URL:     https://invent.kde.org/frameworks/%{framework}
@@ -130,6 +130,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.kde.kuserfeedback
 
 
 %changelog
+* Tue Dec 08 2026 Jan Grulich <jgrulich@redhat.com> - 6.33.0-2
+- Rebuild (qt6)
+
 * Sat Dec 05 2026 Steve Cossette <farchord@gmail.com> - 6.33.0-1
 - 6.33.0
 

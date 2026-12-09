@@ -20,7 +20,7 @@ Name:           php-pecl-%{pecl_name}
 Summary:        Wrapper for libfuzzy library
 License:        BSD-2-Clause
 Version:        1.1.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
@@ -118,6 +118,9 @@ REPORT_EXIT_STATUS=1 \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.1.1-3
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

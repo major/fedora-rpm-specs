@@ -32,6 +32,8 @@ and allows users to submit karma and comments.
 %autosetup -n fedora-easy-karma -p1
 %py3_shebang_fix fedora-easy-karma.py
 
+%pyproject_verify_license
+
 %generate_buildrequires
 %pyproject_buildrequires
 

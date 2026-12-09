@@ -66,6 +66,7 @@ Provides:           python3-dogpile-core = %{version}-%{release}
 
 
 %check
+%pyproject_verify_license
 %tox
 
 

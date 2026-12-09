@@ -666,6 +666,13 @@ mkdir -p %{buildroot}%{_qtwebengine_dictionaries_dir}
 sed -i -e "s|%{version} \${_Qt6WebEngine|%{lesser_version} \${_Qt6WebEngine|" \
   %{buildroot}%{_qt6_libdir}/cmake/Qt6WebEngine*/Qt6WebEngine*Config.cmake
 
+# Tests not cleaned properly in EPEL
+rm -rf %{buildroot}/usr/tests/
+rm -f %{buildroot}/usr/lib64/qt6/bin/testbrowser
+rm -rf %{buildroot}/usr/lib64/cmake/Qt6WebEngineQuickTestMockDelegatesQml/
+rm -f %{buildroot}/usr/lib64/libQt6WebEngineQuickTestMockDelegatesQml.a
+rm -f %{buildroot}/usr/lib64/libQt6WebEngineQuickTestMockDelegatesQml.prl
+rm -f %{buildroot}/usr/lib64/pkgconfig/Qt6WebEngineQuickTestMockDelegatesQml.pc
 
 %if 0%{?rhel} && 0%{?rhel} < 10
 %filetriggerin -- %{_datadir}/myspell

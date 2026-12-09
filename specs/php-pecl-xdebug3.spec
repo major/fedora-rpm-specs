@@ -18,9 +18,9 @@
 %global pecl_name  xdebug
 
 # version/release
-%global upstream_version 3.5.3
-#global upstream_prever  alpha3
-#global upstream_lower   %%(echo %%{upstream_prever} | tr '[:upper:]' '[:lower:]')
+%global upstream_version 3.6.0
+%global upstream_prever  alpha1
+%global upstream_lower   %(echo %%{upstream_prever} | tr '[:upper:]' '[:lower:]')
 
 # Github forge
 %global gh_vend     %{pecl_name}
@@ -35,7 +35,7 @@ Name:           %{php_base}-pecl-xdebug3
 Summary:        Provides functions for function traces and profiling
 License:        Xdebug-1.03
 Version:        %{upstream_version}%{?upstream_prever:~%{upstream_lower}}
-Release:        2%{?dist}
+Release:        1%{?dist}
 %forgemeta
 URL:            https://xdebug.org/
 Source0:        %{forgesource}
@@ -44,7 +44,7 @@ ExcludeArch:    %{ix86}
 
 BuildRequires:  gcc
 BuildRequires:  make
-BuildRequires: (%{php_base}-devel >= 8.0 with %{php_base}-devel < 8.6)
+BuildRequires: (%{php_base}-devel >= 8.0 with %{php_base}-devel < 8.7)
 BuildRequires:  libtool
 BuildRequires:  %{php_base}-xml
 BuildRequires:  %{php_base}-soap
@@ -179,6 +179,7 @@ rm tests/base/bug02036*.phpt
 rm tests/debugger/bug00998-ipv6.phpt
 # see https://bugs.xdebug.org/view.php?id=2434
 rm tests/debugger/bug02424-*.phpt
+rm tests/debugger/bug02261-002.phpt
 rm tests/debugger/maps/map-minimum-path/minimum-path.phpt
 
 # bug00886 is marked as slow as it uses a lot of disk space
@@ -203,6 +204,9 @@ TEST_PHP_ARGS="-n $modules -d zend_extension=%{buildroot}%{php_extdir}/%{pecl_na
 
 
 %changelog
+* Tue Dec  8 2026 Remi Collet <remi@remirepo.net> - 3.6.0~alpha1-1
+- update to 3.6.0alpha1
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.5.3-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

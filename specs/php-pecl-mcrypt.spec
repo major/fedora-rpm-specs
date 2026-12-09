@@ -26,10 +26,12 @@ Name:         php-pecl-mcrypt
 Summary:      Bindings for the libmcrypt library
 License:      PHP-3.01
 Version:      1.0.9
-Release:      5%{?dist}
+Release:      6%{?dist}
 %forgemeta
 URL:          %{forgeurl}
 Source0:      %{forgesource}
+
+Patch0:       27.patch
 
 ExcludeArch:   %{ix86}
 
@@ -54,6 +56,7 @@ Provides bindings for the unmaintained libmcrypt.
 
 %prep 
 %forgesetup
+%patch -P0 -p1 -b .pr27
 
 # Sanity check, really often broken
 extver=$(sed -n '/#define PHP_MCRYPT_VERSION/{s/.* "//;s/".*$//;p}' php_mcrypt.h)
@@ -106,6 +109,11 @@ make test TESTS='-q --show-diff'
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.0.9-6
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using patch from
+  https://github.com/php/pecl-encryption-mcrypt/pull/27
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.9-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

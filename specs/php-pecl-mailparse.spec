@@ -23,7 +23,7 @@ Name:      php-pecl-%{pecl_name}
 Summary:   PHP PECL package for parsing and working with email messages
 License:   PHP-3.01
 Version:   3.2.2
-Release:   1%{?dist}
+Release:   2%{?dist}
 %forgemeta
 URL:       %{forgeurl}
 Source0:   %{forgesource}
@@ -117,6 +117,9 @@ NO_INTERACTION=1 \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 3.2.2-2
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Thu Dec  3 2026 Remi Collet <remi@remirepo.net> - 3.2.2-1
 - update to 3.2.2
 

@@ -22,7 +22,7 @@ Name:           php-pecl-%{pecl_name}
 Summary:        Kerberos authentification extension
 License:        MIT
 Version:        1.3.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
@@ -132,6 +132,9 @@ install -D -m 644 %{ini_name} %{buildroot}%{php_inidir}/%{ini_name}
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.3.0-2
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Wed Nov 11 2026 Remi Collet <remi@remirepo.net> - 1.3.0-1
 - update to 1.3.0
 - add pie virtual provides

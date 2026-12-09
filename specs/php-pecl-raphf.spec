@@ -21,16 +21,17 @@
 %global gh_vend    m6w6
 %global gh_proj    ext-raphf
 %global forgeurl   https://github.com/%{gh_vend}/%{gh_proj}
-%global tag        v%{version}
 
 Summary:        Resource and persistent handles factory
 Name:           php-pecl-%{pecl_name}
 License:        BSD-2-Clause
 Version:        2.0.2
-Release:        5%{?dist}
+Release:        6%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
+
+Patch0:         13.patch
 
 ExcludeArch:    %{ix86}
 
@@ -66,6 +67,7 @@ These are the files needed to compile programs using %{name}.
 
 %prep
 %forgesetup
+%patch -P0 -p1 -b .pr13
 
 sed -e '/LICENSE/s/role="doc"/role="src"/' -i package.xml
 
@@ -141,6 +143,11 @@ REPORT_EXIT_STATUS=1 \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 2.0.2-6
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using patch from
+  https://github.com/m6w6/ext-raphf/pull/13
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.2-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

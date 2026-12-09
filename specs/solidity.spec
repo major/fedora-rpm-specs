@@ -1,14 +1,14 @@
-%global git_hash 1835d247de183f23e7b0e2bc4a50732af525b77c
+%global git_hash e1c1dafd1e6d72a1381810a75912492fea602ea1
 
 Summary:	Object-oriented, high-level language for implementing smart contracts
 Name:		solidity
-Version:	0.8.39
+Version:	0.9.0
 Release:	%autorelease
 # Not enough deps on x86 and does not work on big-endian arches
 ExcludeArch:	%{ix86} s390x
 URL:		https://soliditylang.org/
 VCS:		git:https://github.com/argotorg/solidity.git
-Source0:	https://github.com/argotorg/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
+Source:		https://github.com/argotorg/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 # libsolutil/picosha2.h licensed under MIT
 SourceLicense:	GPL-3.0-only and MIT
 License:	GPL-3.0-only
@@ -19,12 +19,9 @@ BuildRequires:	cmake >= 3.0
 BuildRequires:	cmake(fmt) >= 10.1.1
 BuildRequires:	cmake(nlohmann_json)
 BuildRequires:	cmake(range-v3)
-BuildRequires:	cmake(z3)
-BuildRequires:	cvc5
+BuildRequires:	cmake(z3) >= 4.8.16
 BuildRequires:	gcc-c++ >= 13.3.0
 BuildRequires:	help2man
-# for /usr/bin/cvc5
-Requires:	cvc5
 
 %description
 Solidity is an object-oriented, high-level language for implementing smart

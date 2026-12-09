@@ -9,7 +9,7 @@
 
 Name:           libuv
 Epoch:          1
-Version:        1.52.1
+Version:        1.53.0
 Release:        %autorelease
 Summary:        Platform layer for node.js
 
@@ -35,6 +35,24 @@ BuildRequires:  openpgpverify
 BuildRequires:  make
 BuildRequires:  python3-sphinx
 
+
+# Revert upstream patch adding a dependency on sphinx_copybutton, which is not
+# currently available in Fedora. The only purpose of this module is to add a
+# button to code blocks in the documentation to enable copying quickly to the
+# clipboard, so removing it doesn't have a significant impact.
+Patch: 0001-Revert-docs-add-copybutton-sphinx-extension-4958.patch
+
+# Backported from upstream patch ae6475b8
+# Fixes test on i386
+Patch: 0002-test-fix-expected-sizes-of-uv_timespec64_t-uv_timeva.patch
+
+# Backported from upstream patch 84318be9
+# Fixes test on s390x
+Patch: 0003-test-make-tcp_reuseport-robust-against-unlucky-hash-.patch
+
+# Backported from upstream patch 9d8bbff7
+# Fixes test on ppc64le
+Patch: 0004-test-use-a-bigger-pipe-buffer-in-pipe_write_cancel_a.patch
 
 %description
 libuv is a new platform layer for Node. Its purpose is to abstract IOCP on

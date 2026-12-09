@@ -22,7 +22,7 @@ Name:         %{php_base}-pecl-rrd
 Summary:      PHP Bindings for rrdtool
 License:      BSD-2-Clause
 Version:      2.0.4
-Release:      1%{?dist}
+Release:      2%{?dist}
 %forgemeta
 URL:          %{forgeurl}
 Source0:      %{forgesource}
@@ -136,6 +136,9 @@ REPORT_EXIT_STATUS=1 \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 2.0.4-2
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Fri Aug 21 2026 Remi Collet <remi@remirepo.net> - 2.0.4-1
 - update to 2.0.4
 - drop patches merged upstream

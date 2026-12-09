@@ -1,6 +1,7 @@
 # Use clang by default.
 %bcond          gcc 0
-%bcond          hip 0 #%%{undefined flatpak}
+# Enable the optional HIP backend for native builds, not Flatpak.
+%bcond          hip %{undefined flatpak}
 #%%global       prerelease beta
 Name:           oidn
 Version:        2.5.1
@@ -133,6 +134,21 @@ done
 rm -rf %{buildroot}%{_docdir}/OpenImageDenoise
 
 %check
+# Keep the main runtime and CPU backend independent of ROCm.
+for lib in \
+    libOpenImageDenoise.so.%{version} \
+    libOpenImageDenoise_core.so.%{version} \
+    libOpenImageDenoise_device_cpu.so.%{version}
+do
+    needed=$(readelf -d "%{buildroot}%{_libdir}/${lib}") || exit 1
+    if echo "$needed" | grep -Ei \
+        'NEEDED.*(libamdhip64|libhsa-runtime|libamd_comgr|libhiprtc|libhiprt)'
+    then
+        echo "ERROR: Unexpected ROCm dependency in ${lib}"
+        exit 1
+    fi
+done
+
 # Run upstream tests on the CPU; builders do not need GPU access.
 OIDN_DEVICE_HIP=0 \
 OIDN_DEVICE_SYCL=0 \

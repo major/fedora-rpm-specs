@@ -25,10 +25,12 @@ Summary:        JSON POST handler
 Name:           php-pecl-json-post
 License:        BSD-2-Clause
 Version:        1.1.0
-Release:        21%{?dist}
+Release:        22%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
+
+Patch0:         6.patch
 
 ExcludeArch:    %{ix86}
 
@@ -59,6 +61,7 @@ This extension does not provide any constants, functions or classes.
 
 %prep
 %forgesetup
+%patch -P0 -p1
 
 # Sanity check, really often broken
 extver=$(sed -n '/#define PHP_JSON_POST_VERSION/{s/.* "//;s/".*$//;p}' php_json_post.h)
@@ -129,6 +132,11 @@ TEST_PHP_ARGS="$OPT -d extension=$PWD/modules/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.1.0-22
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using patch from
+  https://github.com/m6w6/ext-json_post/pull/6
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.0-21
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

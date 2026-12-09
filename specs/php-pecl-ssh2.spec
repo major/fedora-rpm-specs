@@ -13,7 +13,7 @@ Name:           php-pecl-ssh2
 Summary:        Bindings for the libssh2 library
 License:        PHP-3.01
 Version:        1.6.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
@@ -94,6 +94,9 @@ install -Dpm644 %{ini_name} %{buildroot}%{php_inidir}/%{ini_name}
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.6.1-2
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Wed Nov 25 2026 Remi Collet <remi@remirepo.net> - 1.6.1-1
 - update to 1.6.1
 

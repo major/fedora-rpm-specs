@@ -28,6 +28,10 @@ BuildRequires:  scdoc
 # xkb/xkb.go needs it.
 BuildRequires:  pkgconfig(xkbcommon)
 
+# Currently provided by systemd-udev:
+Requires(post): /usr/bin/udevadm
+Requires(postun): /usr/bin/udevadm
+
 %global _description %{expand:
 dotool reads actions from stdin and simulates
 keyboard/mouse input using Linux's uinput module. It works system-wide

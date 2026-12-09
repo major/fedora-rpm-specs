@@ -25,7 +25,7 @@ Name:           php-pecl-%{pecl_name}
 Summary:        Lockless user data cache
 License:        PHP-3.01
 Version:        3.0.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
@@ -138,6 +138,9 @@ TEST_PHP_ARGS="$OPTS -d extension=$PWD/modules/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 3.0.3-2
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Tue Dec  1 2026 Remi Collet <remi@remirepo.net> - 3.0.3-1
 - update to 3.0.3
 

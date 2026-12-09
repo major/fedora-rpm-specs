@@ -48,12 +48,6 @@
 %global skip_install_rpath ON
 %endif
 
-%if 0%{?suse_version}
-%global pkg_name lib%{pkg_library_name}%{pkg_library_version}%{pkg_suffix}
-%else
-%global pkg_name %{NAME}
-%endif
-
 %global toolchain rocm
 # hipcc does not support some clang flags
 %global build_cxxflags %(echo %{optflags} | sed -e 's/-fstack-protector-strong/-Xarch_host -fstack-protector-strong/' -e 's/-fcf-protection/-Xarch_host -fcf-protection/' -e 's/-mtls-dialect=gnu2//')
@@ -85,7 +79,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        %autorelease
 %endif
 Summary:        A high-performance jpeg decode library for AMD’s GPUs
 
@@ -148,19 +142,9 @@ rocJPEG is a high performance JPEG decode SDK for AMD GPUs. Using
 the rocJPEG API, you can access the JPEG decoding features available
 on your GPU.
 
-%if 0%{?suse_version}
-%package -n %{pkg_name}
-Summary:        Shared libraries for %{name}
-
-%description -n %{pkg_name}
-%{summary}
-
-%ldconfig_scriptlets -n %{pkg_name}
-%endif
-
 %package devel
 Summary: The development package for %{name}
-Requires:     %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:     %{name}%{?_isa} = %{version}-%{release}
 Requires:     rocm-filesystem%{pkg_suffix}
 Provides:     rocjpeg%{pkg_suffix}-devel = %{version}-%{release}
 
@@ -231,7 +215,7 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/packages/librocjpeg1-asan/LICENSE
 %ctest
 %endif
 
-%files -n %{pkg_name}
+%files
 %license LICENSE
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}{,.*}
 
@@ -242,101 +226,4 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/packages/librocjpeg1-asan/LICENSE
 %{pkg_prefix}/share/rocjpeg/
 
 %changelog
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sun Oct 11 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Mon Sep 21 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Sun Aug 9 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Sat Jun 6 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-5
-- merge compat changes
-
-* Wed Apr 22 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Generate suse package names
-
-* Mon Apr 13 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Add --with preview
-
-* Thu Feb 19 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Cleanup specfile
-
-* Fri Feb 6 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Tue Jan 13 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.0-4
-- Fix --with check
-
-* Wed Dec 24 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-3
-- Add --with compat
-
-* Sat Nov 22 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Remove dir tags
-
-* Fri Oct 31 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Sat Oct 11 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.2-1
-- Update to 7.0.2
-
-* Fri Sep 26 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-2
-- Rebuild
-
-* Sun Sep 21 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-9
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-8
-- Simplify file removal
-
-* Sat Aug 16 2025 Egbert Eich <eich@suse.com> - 6.4.0-7
-- Fix dependencies on SUSE when 'check' is enabled.
- 
-* Thu Aug 14 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-6
-- change --with test to --with check
-
-* Tue Jul 29 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-5
-- Remove -mtls-dialect cflag
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Sun Jun 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-3
-- Remove suse check on ldconfig
-
-* Wed Apr 23 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-2
-- Fix link on suse
-
-* Sat Apr 19 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Thu Apr 10 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.1-6
-- Reenable ninja
-
-* Tue Feb 11 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.1-5
-- Fix SLE 15.6
-
-* Tue Feb 4 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.1-4
-- Fix TW build
-
-* Mon Jan 20 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.1-3
-- multithread compress
-
-* Wed Jan 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.1-2
-- build requires gcc-c++
-
-* Wed Dec 25 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.1-1
-- Initial package
+%autochangelog

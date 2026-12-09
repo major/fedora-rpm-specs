@@ -81,6 +81,8 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %install
 %cmake_install
 
+# Tests not cleaned properly in EPEL
+rm -rf %{buildroot}/usr/tests/
 
 %files
 %license LICENSES/GPL* LICENSES/LGPL*

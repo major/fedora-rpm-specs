@@ -26,10 +26,12 @@ Summary:        Direct I/O functions
 Name:           php-pecl-%{pecl_name}
 License:        PHP-3.01
 Version:        0.3.0
-Release:        11%{?dist}
+Release:        12%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
+
+Patch0:         0001-fix-dio_stream_close-contract-0-success-1-failure.patch
 
 ExcludeArch:    %{ix86}
 
@@ -62,6 +64,7 @@ more than adequate.
 
 %prep
 %forgesetup
+%patch -P0 -p1
 
 # Sanity check, really often broken
 extver=$(sed -n '/#define PHP_DIO_VERSION/{s/.* "//;s/".*$//;p}' src/php_dio.h)
@@ -116,6 +119,10 @@ TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 0.3.0-12
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using upstream patch
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.3.0-11
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

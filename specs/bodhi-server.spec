@@ -81,6 +81,7 @@ rm -rf %{pypi_name}.egg-info
 
 %pyproject_patch_dependency pyramid:set_upper:3
 %pyproject_patch_dependency pymdown-extensions:drop_upper
+%pyproject_patch_dependency zstandard:set_upper:0.27
 
 %generate_buildrequires
 %pyproject_buildrequires

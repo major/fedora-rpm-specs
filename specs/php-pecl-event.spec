@@ -29,7 +29,7 @@ Name:          php-pecl-%{pecl_name}
 Summary:       Provides interface to libevent library
 License:       PHP-3.01
 Version:       %{upstream_version}%{?upstream_prever:~%{upstream_prever}}%{?upstream_postver:+%{upstream_postver}}
-Release:       1%{?dist}
+Release:       2%{?dist}
 %forgemeta
 URL:           %{forgeurl}
 Source0:       %{forgesource}
@@ -142,6 +142,9 @@ TEST_PHP_ARGS="-n $OPTS -d extension=$PWD/modules/%{pecl_name}.so" \
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 4.0.2-2
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+
 * Tue Dec  1 2026 Remi Collet <remi@remirepo.net> - 4.0.2-1
 - update to 4.0.2
 

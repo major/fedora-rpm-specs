@@ -6,7 +6,7 @@
 %define __perl_provides %{nil}
 
 Name:           moodle
-Version:        5.3.1
+Version:        5.3.2
 Release:       	1%{?dist}
 Summary:        A Course Management System
 
@@ -163,6 +163,9 @@ end
 %{_datadir}/php/php-simplepie/moodle_simplepie.php
 
 %changelog
+* Tue Dec 08 2026 Gwyn Ciesla <gwync@protonmail.com> - 5.3.2-1
+- 5.3.2
+
 * Thu Nov 12 2026 Gwyn Ciesla <gwync@protonmail.com> - 5.3.1-1
 - 5.3.1
 

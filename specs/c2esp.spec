@@ -2,7 +2,7 @@
 
 Name:           c2esp
 Version:        2.7
-Release:        39%{?dist}
+Release:        40%{?dist}
 Summary:        CUPS driver for Kodak AiO printers
 
 License:        GPL-2.0-or-later
@@ -65,6 +65,9 @@ make -C src/ install DESTDIR=%{buildroot}
 %{_datadir}/cups/drv/c2esp
 
 %changelog
+* Tue Dec 08 2026 Zdenek Dohnal <zdohnal@redhat.com> - 2.7-40
+- rebuilt for jbigkit-2.2
+
 * Fri Dec 04 2026 Zdenek Dohnal <zdohnal@redhat.com> - 2.7-39
 - rebuilt with cups-2.4.20
 

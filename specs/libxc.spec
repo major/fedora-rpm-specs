@@ -8,14 +8,15 @@
 
 Name:           libxc
 Summary:        Library of exchange and correlation functionals for density-functional theory
-Version:        7.1.2
-Release:        4%{?dist}
+Version:        7.2.0
+Release:        1%{?dist}
 License:        MPL-2.0
 Source0:        https://gitlab.com/libxc/libxc/-/archive/%{version}/%{name}-%{version}.tar.gz
 URL:            http://libxc.gitlab.io
 
-# Hardcode the system libxc library path in pylibxc instead of autodetecting it
-Patch0:         libxc-7.1.0-pylibxc.patch
+# Hardcode the system libxc library path in pylibxc instead of autodetecting it,
+# and don't install a pylibxc/libxc.so symlink pointing into the build tree
+Patch0:         libxc-7.2.0-pylibxc.patch
 
 BuildRequires:  make
 BuildRequires:  cmake
@@ -78,17 +79,11 @@ sed -i "s|@SOVERSION@|%{soversion}|g;s|@LIBDIR@|%{_libdir}|g" pylibxc/core.py
 %build
 # Disable var tracking assignments for C sources, since it fails anyhow due to the size of the sources
 export CFLAGS="%{optflags} -fno-var-tracking-assignments"
-%cmake -DMAXORDER=4 -DENABLE_FORTRAN=ON -DENABLE_PYTHON=ON -DENABLE_XHOST=OFF
+%cmake -DMAXORDER=4 -DENABLE_FORTRAN=ON -DENABLE_PYTHON=ON -DENABLE_XHOST=OFF -DFORTRAN_MODULE_INSTALL_DIR=%{_fmoddir}
 %cmake_build
 
 %install
 %cmake_install
-# Move modules in the right place
-mkdir -p %{buildroot}%{_fmoddir}
-mv %{buildroot}%{_includedir}/*.mod %{buildroot}%{_fmoddir}
-# Move python library to the right place
-mkdir -p %{buildroot}%{python3_sitearch}
-mv %{buildroot}%{_libdir}/pylibxc %{buildroot}%{python3_sitearch}
 
 # Remove bibtex bibliography placed in an odd location
 rm -f %{buildroot}%{_includedir}/libxc.bib
@@ -123,6 +118,9 @@ sed -i 's|includedir=${prefix}/include/|includedir=%{_libdir}/gfortran/modules|g
 %{python3_sitearch}/pylibxc/
 
 %changelog
+* Tue Dec 08 2026 Susi Lehtola <jussilehtola@fedoraproject.org> - 7.2.0-1
+- Update to 7.2.0.
+
 * Wed Sep 30 2026 Susi Lehtola <jussilehtola@fedoraproject.org> - 7.1.2-4
 - Update upstream URL.
 

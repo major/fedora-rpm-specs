@@ -88,6 +88,9 @@ for prl_file in libQt6*.prl ; do
 done
 popd
 
+# Tests not cleaned properly in EPEL
+rm -rf %{buildroot}/usr/tests/auto/
+
 %files
 %license LICENSES/BSD-3-Clause.txt LICENSES/GFDL*.txt LICENSES/GPL-*.txt
 %{_qt6_archdatadir}/sbom/%{qt_module}-%{qt_version}.spdx

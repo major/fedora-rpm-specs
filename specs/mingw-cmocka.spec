@@ -1,7 +1,7 @@
 %?mingw_package_header
 
 Name:           mingw-cmocka
-Version:        2.0.4
+Version:        2.0.5
 Release:        %autorelease
 Summary:        MinGW Lightweight library to simplify and generalize unit tests for C
 
@@ -124,6 +124,7 @@ test -f %{buildroot}%{mingw32_bindir}/libcmocka.dll && mv %{buildroot}%{mingw32_
 %{mingw64_libdir}/libcmocka.dll.a
 %{mingw64_bindir}/cmocka.dll
 %{mingw64_includedir}/cmocka.h
+%{mingw64_includedir}/cmocka_assert.h
 %{mingw64_includedir}/cmocka_pbc.h
 %{mingw64_includedir}/cmocka_version.h
 %{mingw64_libdir}/pkgconfig/cmocka.pc
@@ -138,6 +139,7 @@ test -f %{buildroot}%{mingw32_bindir}/libcmocka.dll && mv %{buildroot}%{mingw32_
 %{mingw32_libdir}/libcmocka.dll.a
 %{mingw32_bindir}/cmocka.dll
 %{mingw32_includedir}/cmocka.h
+%{mingw32_includedir}/cmocka_assert.h
 %{mingw32_includedir}/cmocka_pbc.h
 %{mingw32_includedir}/cmocka_version.h
 %{mingw32_libdir}/pkgconfig/cmocka.pc

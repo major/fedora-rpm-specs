@@ -72,6 +72,8 @@ Requires: %{name}-devel%{?_isa} = %{version}-%{release}
 %install
 %cmake_install
 
+# Tests not cleaned properly in EPEL
+rm -f %{buildroot}%{_qt6_bindir}/open62541-testserver
 
 %files
 %license LICENSES/*

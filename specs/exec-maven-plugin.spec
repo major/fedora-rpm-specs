@@ -1,5 +1,5 @@
 Name:           exec-maven-plugin
-Version:        3.6.3
+Version:        3.8.0
 Release:        %autorelease
 Summary:        Exec Maven Plugin
 
@@ -35,14 +35,18 @@ A plugin to allow execution of system and Java programs.
 %prep
 %setup -q -n exec-maven-plugin-%{version}
 
+rm -rf src/it-repo/
 find . -name *.jar -delete
 
 %pom_remove_plugin :animal-sniffer-maven-plugin
 
 #Drop test part. sonatype-aerther not available
-%pom_remove_dep :mockito-core
+%pom_remove_dep :junit-jupiter-api
 %pom_remove_dep :maven-plugin-testing-harness
+%pom_remove_dep :mockito-core
+%pom_remove_dep :mockito-junit-jupiter
 %pom_remove_dep :slf4j-simple
+%pom_remove_dep :groovy-jsr223
 
 %pom_remove_plugin :sisu-maven-plugin
 %pom_remove_plugin :maven-dependency-plugin

@@ -1,57 +1,49 @@
 Summary:	A fast and simple mbox folder reader
 Name:		perl-Mail-Mbox-MessageParser
-Version:	1.5111
-Release:	24%{?dist}
+Version:	1.5300
+Release:	1%{?dist}
 License:	GPL-2.0-only
 URL:		https://metacpan.org/release/Mail-Mbox-MessageParser
 Source0:	https://cpan.metacpan.org/modules/by-module/Mail/Mail-Mbox-MessageParser-%{version}.tar.gz
-Source1:	perl-module-version-filter
-Patch0:		Mail-Mbox-MessageParser-1.5111-Test-Compile.patch
 BuildArch:	noarch
 # Module Build
 BuildRequires:	coreutils
-BuildRequires:	findutils
 BuildRequires:	grep, gzip, bzip2, lzip >= 1.3, xz, /usr/bin/diff
 BuildRequires:	make
 BuildRequires:	perl-generators
 BuildRequires:	perl-interpreter
-BuildRequires:	perl(base)
-BuildRequires:	perl(Config)
-BuildRequires:	perl(constant)
-BuildRequires:	perl(Cwd)
-BuildRequires:	perl(Encode) >= 2.11
-BuildRequires:	perl(ExtUtils::MakeMaker)
-BuildRequires:	perl(ExtUtils::Manifest)
-BuildRequires:	perl(Fcntl)
-BuildRequires:	perl(File::Find)
-BuildRequires:	perl(FindBin)
-BuildRequires:	perl(PerlIO::encoding)
-BuildRequires:	perl(PerlIO::utf8_strict)
-BuildRequires:	perl(warnings)
+BuildRequires:	perl(:VERSION) >= 5.8.1
+BuildRequires:	perl(ExtUtils::MakeMaker) >= 6.76
 # Module Runtime
 BuildRequires:	perl(Carp)
+BuildRequires:	perl(Cwd)
+BuildRequires:	perl(Digest::MD5)
+BuildRequires:	perl(File::Path) >= 2.08
 BuildRequires:	perl(File::Spec)
 BuildRequires:	perl(File::Temp)
 BuildRequires:	perl(FileHandle::Unget)
+BuildRequires:	perl(IPC::Cmd)
 BuildRequires:	perl(Storable)
 BuildRequires:	perl(strict)
-BuildRequires:	perl(vars)
+BuildRequires:	perl(UNIVERSAL::isa)
+BuildRequires:	perl(warnings)
 # Test Suite
-BuildRequires:	perl(Exporter) >= 5.57
-BuildRequires:	perl(File::Path) >= 2.08
+BuildRequires:	perl(Exporter)
 BuildRequires:	perl(File::Spec::Functions)
 BuildRequires:	perl(FileHandle)
 BuildRequires:	perl(lib)
-BuildRequires:	perl(Test::Compile)
+BuildRequires:	perl(POSIX)
 BuildRequires:	perl(Test::More)
-BuildRequires:	perl(Text::Diff)
 BuildRequires:	perl(UNIVERSAL::require)
-# Optional Tests
-BuildRequires:	perl(Test::Pod)
-BuildRequires:	perl(Test::Pod::Coverage)
+BuildRequires:	perl(vars)
 # Dependencies
 Requires:	grep, gzip, bzip2, lzip >= 1.3, xz, /usr/bin/diff
+Requires:	perl(Cwd)
+Requires:	perl(Digest::MD5)
+Requires:	perl(File::Path) >= 2.08
+Requires:	perl(IPC::Cmd)
 Requires:	perl(Storable)
+Requires:	perl(UNIVERSAL::isa)
 
 %description
 Mail::Mbox::MessageParser is a feature-poor but very fast mbox parser. It uses
@@ -61,34 +53,12 @@ information, GNU grep, or highly optimized Perl.
 %prep
 %setup -q -n Mail-Mbox-MessageParser-%{version}
 
-# Workaround for Test::Compile ≥ 2.0.0
-%patch -P 0 -p0
-
-# Auto provides aren't clever enough for what Mail::Mbox::MessageParser does
-%if 0%{?__perllib_provides:1}
-%global provfilt /bin/sh -c "%{__perllib_provides} | perl -n -s %{SOURCE1} -lib=%{_builddir}/%{buildsubdir}/lib"
-%global __perllib_provides %{provfilt}
-%else
-%global provfilt /bin/sh -c "%{__perl_provides} | perl -n -s %{SOURCE1} -lib=%{_builddir}/%{buildsubdir}/lib"
-%global __perl_provides %{provfilt}
-%endif
-
 %build
-perl Makefile.PL INSTALLDIRS=vendor \
-	BZIP=/usr/bin/bzip2 \
-	BZIP2=/usr/bin/bzip2 \
-	CAT=/bin/cat \
-	DIFF=/usr/bin/diff \
-	GREP=/bin/grep \
-	GZIP=/bin/gzip \
-	LZIP=/usr/bin/lzip \
-	XZ=/usr/bin/xz
-
-make %{?_smp_mflags}
+perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
+%{make_build}
 
 %install
-make pure_install DESTDIR=%{buildroot}
-find %{buildroot} -type f -name .packlist -delete
+%{make_install}
 %{_fixperms} -c %{buildroot}
 
 %check
@@ -96,7 +66,7 @@ make test
 
 %files
 %license LICENSE
-%doc anonymize_mailbox CHANGES README TODO
+%doc anonymize_mailbox Changes README.md TODO
 %{perl_vendorlib}/Mail/
 %{_mandir}/man3/Mail::Mbox::MessageParser.3*
 %{_mandir}/man3/Mail::Mbox::MessageParser::Cache.3*
@@ -106,6 +76,87 @@ make test
 %{_mandir}/man3/Mail::Mbox::MessageParser::Perl.3*
 
 %changelog
+* Tue Dec  8 2026 Paul Howarth <paul@city-fan.org> - 1.5300-1
+- Update to 1.5300
+  - Fix minimum perl version
+  - Switch the build from Module::Install to plain ExtUtils::MakeMaker
+  - The build no longer asks for program locations: the module finds bzip2,
+    gzip, lzip and xz in the PATH, the first time it needs each one, using the
+    PATH as it was when the module was loaded; to use specific programs, set
+    MMMP_BZIP2, MMMP_GZIP, MMMP_LZIP or MMMP_XZ to their paths
+  - Report bugs on GitHub Issues instead of RT
+  - Move the POD, POD coverage and Perl::Critic checks to author tests in
+    xt/author, and drop the compile test, so users no longer need Test::Compile
+  - Add GitHub Actions CI for Linux (perl 5.8 to latest), macOS and Windows
+  - Require perl 5.8.1, the oldest version modern CPAN tools support
+  - Use plain version strings, which every toolchain can parse
+  - Enable warnings in all modules
+  - The tests no longer need File::Slurper or Text::Diff
+  - Fix emails being merged when a "From " line started near the end of a 20000
+    byte read chunk and continued into the next one. Long From lines, and any
+    From line while reading the first email of a mailbox, were affected
+    (CPAN RT#130862)
+  - A message that says it is multipart but has no parts no longer swallows the
+    emails after it when a later email uses the same boundary (CPAN RT#19817)
+  - Test that reading the test mailboxes gives no warnings; the grep
+    implementation, which gave thousands of warnings during the tests, has
+    been disabled since 1.5002 (CPAN RT#13134)
+  - Fix the Perl implementation slowing down badly on an email with a very long
+    line; it searched the whole line again after every 20000 byte read chunk,
+    so a 64 MB line took 10 seconds instead of a tenth of a second
+  - Parse mailboxes of small emails about 40%% faster; the Perl implementation
+    compiled its search patterns again for every email - it now compiles them
+    once, and it also reads 64 KB at a time instead of 20000 bytes
+  - Rename CHANGES to Changes in the standard format, with an author test to
+    keep it that way
+  - Release from CI: pushing a version tag tests, builds and, after approval,
+    uploads to CPAN
+  - Convert the README to Markdown (README.md) and refresh the install
+    instructions and links
+  - A multipart message without a closing boundary now ends at the next email
+    - Before, the search for the closing boundary read the rest of the mailbox
+      into memory, which stalled on very large mailboxes (perls before 5.20
+      can't search more than 2 GB, so it could loop forever), and a later email
+      with the same boundary took all the emails in between as part of this one
+    - A part can still hold "From " lines, as long as one of the message's
+      boundary lines comes within 1 MB of the first one (set
+      $Mail::Mbox::MessageParser::Config{'max_multipart_lookahead'} to change
+      this)
+  - Fix emails being merged in a mailbox with DOS line endings when a read
+    chunk ended between the "\r" and the "\n" of the line ending before a
+    header's blank line
+  - Ignore a cache made by a different version of the module, so that a fix to
+    the parsing isn't hidden by an old cache
+  - Keep using the cache for a mailbox that grew, and parse only the last
+    cached email and the new data; the last email is parsed again because it
+    may have been only partly written when it was cached, or the new data may
+    continue it, for example with a blank line (before, any change to the
+    mailbox meant parsing it all again)
+  - To detect other changes to a mailbox, check that each cached email ends
+    where the next one starts; if one doesn't, switch to the Perl
+    implementation at that email, which caches it and the emails after it
+  - Keep the cache in a directory, with a file for each mailbox, so that a
+    run reads and writes only the cache of the mailboxes it uses; pass the
+    directory to SETUP_CACHE as "directory" - a program that passes a cache
+    file name ("file_name") gets a warning and no caching
+  - Write a mailbox's cache file as soon as the mailbox has been read to the
+    end, and drop its entry from memory; before, the cache of every mailbox
+    stayed in memory until the program exited, and an interrupted run cached
+    nothing
+  - Write a cache file by writing a temporary file in the cache directory and
+    renaming it into place, so that programs writing the same cache file at the
+    same time can't corrupt it, and a reader never sees a partly written file
+    (the last writer wins)
+  - Remove $Mail::Mbox::MessageParser::UPDATING_CACHE; it was set while any
+    mailbox was being cached, which didn't say which one
+  - A folder reader that stops before the end of its mailbox no longer keeps
+    the other mailboxes from using or updating their caches
+  - Parse multipart emails about 3 times faster; the read buffer kept every
+    email since the last time the search for the next email ran out of data,
+    and for multipart emails it grew to megabytes; each multipart email also
+    compiled the long "From " line pattern into a new pattern
+- Use %%{make_build} and %%{make_install}
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.5111-24
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -2,7 +2,7 @@
 %global giturl      https://github.com/gap-packages/autpgrp
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        1.13.0
+Version:        1.13.1
 Release:        %autorelease
 Summary:        Compute the automorphism group of a p-Group in GAP
 
@@ -17,9 +17,9 @@ BuildOption(install): gap tst
 BuildOption(check): tst/testall.g
 
 BuildRequires:  gap(autodoc)
-BuildRequires:  gap-devel >= 4.7
+BuildRequires:  gap-devel >= 4.12
 
-Requires:       gap-core >= 4.7
+Requires:       gap-core >= 4.12
 
 Provides:       gap(AutPGrp) = %{version}-%{release}
 Provides:       gap(autpgrp) = %{version}-%{release}

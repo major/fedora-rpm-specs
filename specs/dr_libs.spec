@@ -22,12 +22,12 @@ URL:            https://github.com/mackron/dr_libs
 License:        Unlicense OR MIT-0
 
 %global dr_flac_version 0.13.4^%{snapinfo}
-%global dr_mp3_version 0.7.4^%{snapinfo}
 
 Source:        %{url}/archive/%{commit}/dr_libs-%{commit}.tar.gz
 
 BuildSystem:    cmake
 BuildOption(conf): -DDR_LIBS_BUILD_TESTS:BOOL=%{with ctest}
+BuildOption(conf): -DDR_LIBS_NO_MP3:BOOL=ON
 BuildOption(conf): -DDR_LIBS_NO_WAV:BOOL=ON
 
 BuildRequires:  gcc-c++
@@ -58,23 +58,11 @@ Provides:       dr_flac-static = %{dr_flac_version}-%{release}
 FLAC audio decoder.
 
 
-%package -n dr_mp3-devel
-Summary:        MP3 audio decoder
-Version:        %{dr_mp3_version}
-
-BuildArch:      noarch
-
-Provides:       dr_mp3-static = %{dr_mp3_version}-%{release}
-
-%description -n dr_mp3-devel
-MP3 audio decoder. Based off minimp3 (https://github.com/lieff/minimp3).
-
-
 %install
 # There are no install targets in CMakeLists.txt, so %%cmake_install would do
 # nothing. We install manually instead:
 install -D --preserve-timestamps --mode=0644 \
-    --target='%{buildroot}%{_includedir}' dr_flac.h dr_mp3.h
+    --target='%{buildroot}%{_includedir}' dr_flac.h
 
 
 %check -p
@@ -87,7 +75,6 @@ do
       "%{buildroot}%{_includedir}/${header}" >/dev/null
 done <<'EOF'
 %(printf '%s\n' '%{dr_flac_version}' | sed --regexp-extended 's/[~^].*//') dr_flac.h
-%(printf '%s\n' '%{dr_mp3_version}' | sed --regexp-extended 's/[~^].*//') dr_mp3.h
 EOF
 
 
@@ -95,12 +82,6 @@ EOF
 %license LICENSE
 %doc README.md
 %{_includedir}/dr_flac.h
-
-
-%files -n dr_mp3-devel
-%license LICENSE
-%doc README.md
-%{_includedir}/dr_mp3.h
 
 
 %changelog

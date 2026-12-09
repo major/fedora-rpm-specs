@@ -47,6 +47,10 @@
 # no longer build testsuite (takes time and not really being used)
 %bcond testsuite 0
 
+# f44 Haskell was built without -inplace runpath (#2488501)
+# Not needed for F45+ (ld.so.conf.d file was broken with glob)
+%bcond ldsoconf %[0%{?fedora} == 44]
+
 # 9.10 needs llvm 11-15
 # note the llvm backend is unsupported for ppc64le
 %global llvm_major 15
@@ -66,7 +70,7 @@ Version: %{ghc_major}.%{ghc_patchlevel}
 # - release can only be reset if *all* library versions get bumped simultaneously
 #   (sometimes after a major release)
 # - minor release numbers for a branch should be incremented monotonically
-Release: 156%{?dist}
+Release: 157%{?dist}
 Summary: Glasgow Haskell Compiler
 
 License: BSD-3-Clause AND HaskellReport
@@ -76,6 +80,8 @@ Source0: https://downloads.haskell.org/ghc/%{version}/ghc-%{version}-src.tar.xz
 Source1: https://downloads.haskell.org/ghc/%{version}/ghc-%{version}-testsuite.tar.xz
 %endif
 Source2: https://downloads.haskell.org/ghc/%{version}/ghc-%{version}-src.tar.xz.sig
+# referenced on https://www.haskell.org/ghc/download_ghc_9_10_3.html
+Source3: https://keys.openpgp.org/vks/v1/by-fingerprint/88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4#/88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4.asc
 Source5: ghc-pkg.man
 Source6: haddock.man
 Source7: runghc.man
@@ -412,7 +418,7 @@ Installing this package causes %{name}-*-prof packages corresponding to
 
 %prep
 %if %{with perfbuild}
-#%%{gpgverify} --keyring='%%{SOURCE3}' --signature='%%{SOURCE2}' --data='%%{SOURCE0}'
+%{gpgverify} --keyring='%{SOURCE3}' --signature='%{SOURCE2}' --data='%{SOURCE0}'
 %endif
 %setup -q -n ghc-%{version} %{?with_testsuite:-b1}
 ( cd hadrian
@@ -536,8 +542,10 @@ cd _build/bindist/ghc-%{version}-*
 make install
 )
 
+%if %{defined ldsoconf}
 mkdir -p %{buildroot}%{_sysconfdir}/ld.so.conf.d
-echo "%{ghclibplatform}*" > %{buildroot}%{_sysconfdir}/ld.so.conf.d/%{name}.conf
+echo %{buildroot}%{ghclibplatform}* | sed -e 's!%{buildroot}!!' > %{buildroot}%{_sysconfdir}/ld.so.conf.d/%{name}.conf
+%endif
 
 %if %{with haddock}
 # remove short hashes
@@ -587,7 +595,9 @@ echo "%%dir %{ghclibplatform}*" >> %{name}-base.files
 %ghc_merge_filelist integer-gmp base
 %ghc_merge_filelist rts base
 
+%if %{with ldsoconf}
 echo "%{_sysconfdir}/ld.so.conf.d/%{name}.conf" >> %{name}-base.files
+%endif
 
 # add rts libs
 for i in %{buildroot}%{ghclibplatform}*/libHSrts*ghc%{ghc_version}.so; do
@@ -860,6 +870,10 @@ make test
 
 
 %changelog
+* Tue Dec 08 2026 Jens Petersen <petersen@redhat.com> - 9.10.3-157
+- fix ld.so.conf.d file and drop it for F45+ (#2488501)
+- enable gpgverify for upstream tarball
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 9.10.3-156
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

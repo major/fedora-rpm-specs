@@ -78,6 +78,7 @@ rm -rf html/.buildinfo html/.doctrees
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 # Since this project does not use src layout, we must make sure pytest does not

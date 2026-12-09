@@ -2,8 +2,8 @@
 %global sover 3.2
 
 Name:           OpenImageIO
-Version:        3.2.1.1
-Release:        2%{?dist}
+Version:        3.2.3.0
+Release:        1%{?dist}
 Epoch:          1
 Summary:        Library for reading and writing images
 
@@ -206,6 +206,9 @@ cp -a src/doc/*.1 %{buildroot}%{_mandir}/man1
 
 
 %changelog
+* Tue Dec 08 2026 Richard Shaw <hobbes1069@gmail.com> - 1:3.2.3.0-1
+- Update to 3.2.3.0.
+
 * Thu Oct 15 2026 Simone Caronni <negativo17@gmail.com> - 1:3.2.1.1-2
 - Rebuilt for updated dependencies.
 

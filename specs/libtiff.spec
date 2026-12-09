@@ -1,7 +1,7 @@
 Summary:       Library of functions for manipulating TIFF format image files
 Name:          libtiff
 Version:       4.7.2
-Release:       3%{?dist}
+Release:       4%{?dist}
 License:       libtiff
 URL:           http://www.simplesystems.org/libtiff/
 
@@ -168,6 +168,9 @@ fi
 %{_mandir}/man1/*
 
 %changelog
+* Tue Dec 08 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 4.7.2-4
+- Rebuilt with jbigkit-2.2
+
 * Thu Oct 15 2026 Michal Hlavinka <mhlavink@redhat.com> - 4.7.2-3
 - build with lzma compression support (rhbz#2550181)
 

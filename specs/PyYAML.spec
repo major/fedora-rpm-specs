@@ -1,5 +1,5 @@
 Name:           PyYAML
-Version:        6.0.3
+Version:        6.0.4
 Release:        %autorelease
 Summary:        YAML parser and emitter for Python
 

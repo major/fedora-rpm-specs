@@ -146,7 +146,7 @@
 
 ## END_BUNDLED_GEMS_VERSIONS
 
-# Bundled nkf version
+# Bundled nkf library version
 %global bundled_nkf_version 2.1.5
 
 %global tapset_libdir %(echo %{_libdir} | sed 's/64//')*
@@ -649,9 +649,8 @@ Provides:   bundled(rubygem-repl_type_completor) = %{repl_type_completor_version
 Provides:   bundled(rubygem-resolv-replace) = %{resolv_replace_version}
 Provides:   bundled(rubygem-rinda) = %{rinda_version}
 Provides:   bundled(rubygem-syslog) = %{syslog_version}
+# The nkf gem bundles nkf library.
 # https://github.com/nurse/nkf
-# Please note that nkf going to be promoted to bundled gem in Ruby 3.4:
-# https://github.com/ruby/ruby/commit/2e3a7f70ae71650be6ea38a483f66ce17ca5eb1d
 Provides:   bundled(nkf) = %{bundled_nkf_version}
 
 

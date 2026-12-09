@@ -32,10 +32,12 @@ Summary:       API for communicating with MessagePack serialization
 Name:          php-pecl-msgpack
 License:       BSD-3-Clause
 Version:       %{upstream_version}%{?upstream_lower:~%{upstream_lower}}
-Release:       2%{?dist}
+Release:       3%{?dist}
 %forgemeta
 URL:           %{forgeurl}
 Source0:       %{forgesource}
+
+Patch0:        185.patch
 
 ExcludeArch:   %{ix86}
 
@@ -83,6 +85,7 @@ These are the files needed to compile programs using MessagePack serializer.
 
 %prep
 %forgesetup
+%patch -P0 -p1
 
 %if %{with msgpack}
 # use system library
@@ -164,6 +167,11 @@ TEST_PHP_ARGS="-n -d extension=apcu.so -d extension=$PWD/modules/%{pecl_name}.so
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 3.0.1-3
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- fix build with PHP 8.6.0 using patch from
+  https://github.com/msgpack/msgpack-php/pull/185
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -13,10 +13,12 @@ Name:             php-pecl-%{pecl_name}
 Summary:          Pecl package for XML diff and merge
 License:          BSD-2-Clause
 Version:          1.1.6
-Release:          5%{?dist}
+Release:          6%{?dist}
 %forgemeta
 URL:              %{forgeurl}
 Source0:          %{forgesource}
+
+Patch0:         9.patch
 
 ExcludeArch:      %{ix86}
 
@@ -56,6 +58,7 @@ memory can be processed.
 
 %prep
 %forgesetup
+%patch -P0 -p1
 
 # drop bundled library to ensure it is not used
 rm -rf diffmark
@@ -115,6 +118,11 @@ php -n run-tests.php -q --show-diff
 
 
 %changelog
+* Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.1.6-6
+- Rebuild for https://fedoraproject.org/wiki/Changes/php86
+- add patch for PHP 8.6.0 from
+  https://github.com/php/pecl-xml-xmldiff/pull/9
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 1.1.6-5
 - Rebuilt for libxml-2.5.4
 

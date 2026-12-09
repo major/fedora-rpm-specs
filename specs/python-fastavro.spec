@@ -24,6 +24,15 @@ License:        MIT AND Apache-2.0
 URL:            https://github.com/fastavro/fastavro
 Source:         %{pypi_source fastavro}
 
+# test: align deflate stream check with single-shot zlib compression
+# https://github.com/fastavro/fastavro/pull/932
+#
+# Fixes:
+#
+# Test test_deflate_no_trailing_bytes, added in 1.14.0, fails on big-endian
+# s390x architecture: https://github.com/fastavro/fastavro/issues/929
+Patch:          %{url}/pull/932.patch
+
 # Upstream does not test, nor support 32 bit systems
 # Issue: https://github.com/fastavro/fastavro/issues/526
 # Fedora bug: https://bugzilla.redhat.com/show_bug.cgi?id=1943932
@@ -138,12 +147,6 @@ install -D --target='%{buildroot}%{_mandir}/man1' \
 # the root cause, but it doesn’t seem to represent a real problem.
 k="${k-}${k+ and }not test_regular_vs_ordered_dict_map_typeerror"
 k="${k-}${k+ and }not test_regular_vs_ordered_dict_record_typeerror"
-
-%ifarch s390x
-# Test test_deflate_no_trailing_bytes, added in 1.14.0, fails on big-endian
-# s390x architecture: https://github.com/fastavro/fastavro/issues/929
-k="${k-}${k+ and }not test_deflate_no_trailing_bytes"
-%endif
 
 %pytest --import-mode=append -k "${k-}"
 

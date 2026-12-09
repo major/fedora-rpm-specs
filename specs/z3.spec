@@ -13,9 +13,10 @@
 # Tests are off by default because some of the tests require more memory than
 # the koji builders have available.
 %bcond test 0
+%bcond ocaml %{undefined rhel}
 
 Name:           z3
-Version:        5.3.2
+Version:        5.5.0
 Release:        %autorelease
 Summary:        Satisfiability Modulo Theories (SMT) solver
 
@@ -29,20 +30,8 @@ Source:         %{giturl}/archive/%{name}-%{version}.tar.gz
 
 # See https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
-BuildSystem:    cmake
-BuildOption(conf): -G Ninja
-BuildOption(conf): -DCMAKE_INSTALL_INCLUDEDIR=%{_includedir}/z3
-BuildOption(conf): -DZ3_BUILD_DOCUMENTATION:BOOL=ON
-%ifarch %{java_arches}
-BuildOption(conf): -DZ3_BUILD_JAVA_BINDINGS:BOOL=ON
-%endif
-BuildOption(conf): -DZ3_BUILD_OCAML_BINDINGS:BOOL=ON
-BuildOption(conf): -DZ3_BUILD_PYTHON_BINDINGS:BOOL=ON
-BuildOption(conf): -DCMAKE_INSTALL_PYTHON_PKG_DIR=%{python3_sitelib}
-BuildOption(conf): -DZ3_INCLUDE_GIT_HASH:BOOL=OFF
-BuildOption(conf): -DZ3_INCLUDE_GIT_DESCRIBE:BOOL=OFF
-BuildOption(conf): -DZ3_USE_LIB_GMP:BOOL=ON
 
+BuildRequires:  cmake
 BuildRequires:  doxygen
 BuildRequires:  gcc-c++
 BuildRequires:  gmp-devel
@@ -53,10 +42,11 @@ BuildRequires:  java-devel
 BuildRequires:  javapackages-tools
 %endif
 BuildRequires:  make
-BuildRequires:  ninja-build
+%if %{with ocaml}
 BuildRequires:  ocaml
 BuildRequires:  ocaml-findlib
 BuildRequires:  ocaml-zarith-devel
+%endif
 BuildRequires:  python3-devel
 BuildRequires:  %{py3_dist setuptools}
 
@@ -115,6 +105,7 @@ Requires:       javapackages-tools
 Java interface to z3.
 %endif
 
+%if %{with ocaml}
 %package -n ocaml-z3
 Summary:        Ocaml interface to z3
 Requires:       z3-libs%{?_isa} = %{version}-%{release}
@@ -130,6 +121,7 @@ Requires:       ocaml-zarith-devel%{?_isa}
 
 %description -n ocaml-z3-devel
 Files for building ocaml applications that use z3.
+%endif
 
 %package -n python3-z3
 Summary:        Python 3 interface to z3
@@ -156,10 +148,21 @@ sed -i '/HTML_TIMESTAMP/s/YES/NO/' doc/z3api.cfg.in doc/z3code.dox
 # We are Linux, not OS X
 sed -i 's/DYLD_LIBRARY_PATH/LD_LIBRARY_PATH/g' src/api/ml/CMakeLists.txt
 
-%build -p
+%build
 export PYTHON=%{python3}
-
-%build -a
+%cmake \
+  -DCMAKE_INSTALL_INCLUDEDIR=%{_includedir}/z3 \
+  -DZ3_BUILD_DOCUMENTATION:BOOL=ON \
+%ifarch %{java_arches}
+  -DZ3_BUILD_JAVA_BINDINGS:BOOL=ON \
+%endif
+  -DZ3_BUILD_OCAML_BINDINGS:BOOL=%{?with_ocaml:ON}%{!?with_ocaml:OFF} \
+  -DZ3_BUILD_PYTHON_BINDINGS:BOOL=ON \
+  -DCMAKE_INSTALL_PYTHON_PKG_DIR=%{python3_sitelib} \
+  -DZ3_INCLUDE_GIT_HASH:BOOL=OFF \
+  -DZ3_INCLUDE_GIT_DESCRIBE:BOOL=OFF \
+  -DZ3_USE_LIB_GMP:BOOL=ON
+%cmake_build
 # Remove meaningless memory addresses from the pydoc documentation
 # See https://github.com/python/cpython/issues/83572
 sed -ri 's/, handle [0-9a-fA-F]+//' \
@@ -167,7 +170,8 @@ sed -ri 's/, handle [0-9a-fA-F]+//' \
 sed -ri 's/ at 0x[0-9a-fA-F]+//g' \
     %{_vpath_builddir}/doc/api/html/z3.z3core.html
 
-%install -a
+%install
+%cmake_install
 %ifarch %{java_arches}
 # Move the Java interface to its correct location
 mkdir -p %{buildroot}%{_libdir}/z3
@@ -177,10 +181,12 @@ ln -s %{_jnidir}/com.microsoft.z3.jar %{buildroot}%{_libdir}/z3
 mv %{buildroot}%{_libdir}/libz3java.so %{buildroot}%{_libdir}/z3
 %endif
 
+%if %{with ocaml}
 # Fix permissions
 chmod 0755 %{buildroot}%{ocamldir}/stublibs/dllz3ml.so
 %ifarch %{ocaml_native_compiler}
 chmod 0755 %{buildroot}%{ocamldir}/z3/z3ml.cmxs
+%endif
 %endif
 
 # Fix the python symlink
@@ -215,7 +221,7 @@ cd -
 
 %files libs
 %license LICENSE.txt
-%{_libdir}/libz3.so.5.3{,.*}
+%{_libdir}/libz3.so.5.5{,.*}
 
 %files devel
 %{_includedir}/z3/
@@ -233,6 +239,7 @@ cd -
 %{_jnidir}/com.microsoft.z3.jar
 %endif
 
+%if %{with ocaml}
 %files -n ocaml-z3
 %dir %{ocamldir}/z3/
 %{ocamldir}/z3/META
@@ -250,6 +257,7 @@ cd -
 %{ocamldir}/z3/*.cmxa
 %endif
 %{ocamldir}/z3/*.mli
+%endif
 
 %files -n python3-z3
 %{python3_sitelib}/z3/

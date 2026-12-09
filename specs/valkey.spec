@@ -14,7 +14,7 @@
 
 Name:              valkey
 Version:           %{upstream_version}%{?upstream_prever:~%{upstream_prever}}
-Release:           1%{?dist}
+Release:           2%{?dist}
 Summary:           A persistent key-value database
 # valkey: BSD-3-Clause
 # libvalkey: BSD-3-Clause
@@ -36,6 +36,8 @@ Source50:          https://github.com/valkey-io/%{name}-doc/archive/%{doc_versio
 Patch0:            %{name}-conf.patch
 # Workaround to https://github.com/valkey-io/valkey/issues/2678
 Patch1:            %{name}-loadmod.patch
+# https://github.com/valkey-io/valkey/pull/4502 for compatibility with RHEL etc.
+Patch2:            %{name}-tls-groups.patch
 
 BuildRequires:     make
 BuildRequires:     gcc
@@ -196,6 +198,7 @@ Provides:          redis-doc = %{version}-%{release}
 %setup -q -n %{name}-%{upstream_version}%{?upstream_prever:-%{upstream_prever}} -a50
 %patch -P0 -p1 -b .rpm
 %patch -P1 -p1 -b .loadmod
+%patch -P2 -p1
 
 mv deps/lua/COPYRIGHT             COPYRIGHT-lua
 mv deps/jemalloc/COPYING          COPYING-jemalloc
@@ -461,6 +464,9 @@ fi
 
 
 %changelog
+* Mon Dec  7 2026 Petr Khartskhaev <pkhartsk@redhat.com> - 9.2.1-2
+- Add tls-groups option to control TLS named groups
+
 * Thu Nov 26 2026 Remi Collet <remi@remirepo.net> - 9.2.1-1
 - Valkey 9.2.1 - Released Wed 25 November 2026
 

@@ -1,4 +1,4 @@
-Version:        3.0.4
+Version:        3.0.5
 
 %global forgeurl https://github.com/cminyard/gensio
 %forgemeta
@@ -13,11 +13,17 @@ Summary:        General Stream I/O
 License:        GPL-2.0-only AND LGPL-2.1-only AND Apache-2.0
 URL:            %{forgeurl}
 Source0:        %{forgesource}
+# Fix build version in Meson (already upstream)
+Patch0:         https://github.com/cminyard/gensio/commit/66da0223899f9672cf223518aacb6ffad272aca8.patch
+# Also build gtlsshd.service (already upstream)
+Patch1:         https://github.com/cminyard/gensio/commit/222d8a8a2bbcbe98004fc19e83ab0ddcabf8132b.patch
+# Additional upstream meson fixes
+Patch2:         https://github.com/cminyard/gensio/pull/115.patch
 
 BuildRequires:  alsa-lib-devel
 BuildRequires:  avahi-devel
 BuildRequires:  gcc-c++
-BuildRequires:  libtool
+BuildRequires:  meson
 BuildRequires:  OpenIPMI-devel
 BuildRequires:  openssl-devel
 BuildRequires:  pcre2-devel
@@ -125,23 +131,19 @@ The %{name}-python package contains Python bindings for %{name}.
 
 
 %build
-autoreconf -f -i
 # Go bindings are available from https://github.com/cminyard/go, not building them here
-%configure \
-  --enable-static=no \
-  --with-go=no \
-  --with-pythoninstall=%{python3_sitearch} \
-  --with-uucp-locking=%{_rundir}/lock/lockdev
-# Fix linker bloat
-sed -i -e 's! -shared ! -Wl,--as-needed\0!g' libtool
-
-%make_build
+# Portaudio adds nothing but more dependencies on Linux, ALSA is used by default
+%meson \
+  -Dgo=disabled \
+  -Dportaudio=disabled \
+  -Dpython-install-dir=%{python3_sitearch} \
+  -Duucp-locking=%{_rundir}/lock/lockdev
+%meson_build
 
 
 %install
-%make_install
-find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
-install -Dpm 0644 tools/gtlsshd.service %{buildroot}/%{_unitdir}/gtlsshd.service
+%meson_install
+install -Dpm 0644 %{_vpath_builddir}/tools/gtlsshd.service %{buildroot}/%{_unitdir}/gtlsshd.service
 
 
 %post
@@ -169,6 +171,7 @@ install -Dpm 0644 tools/gtlsshd.service %{buildroot}/%{_unitdir}/gtlsshd.service
 %{_bindir}/gtlssync
 %{_sbindir}/gtlsshd
 %{_mandir}/man1/%{name}t.1.gz
+%{_mandir}/man1/gagwpe.1.gz
 %{_mandir}/man1/gmdns.1.gz
 %{_mandir}/man1/greflector.1.gz
 %{_mandir}/man1/gsh.1.gz
@@ -204,6 +207,7 @@ install -Dpm 0644 tools/gtlsshd.service %{buildroot}/%{_unitdir}/gtlsshd.service
 %{_libexecdir}/%{name}/%{version}/lib%{name}_file.so
 %{_libexecdir}/%{name}/%{version}/lib%{name}_fsk.so
 %{_libexecdir}/%{name}/%{version}/lib%{name}_hdlc.so
+%{_libexecdir}/%{name}/%{version}/lib%{name}_iosplit.so
 %{_libexecdir}/%{name}/%{version}/lib%{name}_keepopen.so
 %{_libexecdir}/%{name}/%{version}/lib%{name}_kiss.so
 %{_libexecdir}/%{name}/%{version}/lib%{name}_msgdelim.so

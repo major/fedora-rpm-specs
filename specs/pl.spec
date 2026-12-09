@@ -5,7 +5,7 @@
 %global swipl_arch %{_target_cpu}-linux
 
 Name:           pl
-Version:        11.0.1
+Version:        11.0.2
 Release:        %autorelease
 Summary:        ISO/Edinburgh-style Prolog interpreter
 
@@ -462,9 +462,11 @@ export DISABLE_PKGS="jpl"
 %build -p
 # Help latex2html find the bibliographies
 for d in $(find . -name gen); do
-  target=$(dirname $d)
-  mkdir -p %{_vpath_builddir}/$target
-  cp -p $d/*.bbl %{_vpath_builddir}/$target
+  if compgen -G "$d/*.bbl" > /dev/null; then
+    target=$(dirname $d)
+    mkdir -p %{_vpath_builddir}/$target
+    cp -p $d/*.bbl %{_vpath_builddir}/$target
+  fi
 done
 
 %build -a

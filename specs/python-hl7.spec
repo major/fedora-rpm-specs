@@ -1,5 +1,5 @@
 Name:           python-hl7
-Version:        0.4.5
+Version:        0.6.0
 Release:        %autorelease
 Summary:        Python library parsing HL7 v2.x messages
 
@@ -8,9 +8,8 @@ URL:            https://github.com/johnpaulett/python-hl7
 Source0:        %{pypi_source hl7}
 # Use intersphinx references from Fedora python documentation subpackage
 Patch:          docs-intersphinx.patch
-# Remove build status logo that is no longer available in the repository
-# https://github.com/johnpaulett/python-hl7/pull/87
-Patch:          remove-build-status-logo.patch
+# Remove build status icon
+Patch:          remove-build-status-logo.patch 
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
