@@ -63,6 +63,7 @@ install -m 0644 -D -t $RPM_BUILD_ROOT/%{_mandir}/man1/ %{pypi_name}.1
 
 
 %check
+%pyproject_verify_license
 %pytest -r fEs
 %pyproject_check_import
 

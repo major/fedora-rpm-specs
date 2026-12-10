@@ -74,6 +74,7 @@ rm -f docs/_build/html/.buildinfo
 %pyproject_save_files -l zope
 
 %check
+%pyproject_verify_license
 %py3_check_import zope.interface
 %if %{with tests}
 # We have to run tests installed together with the package

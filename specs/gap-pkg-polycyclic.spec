@@ -12,7 +12,7 @@
 %global giturl         https://github.com/gap-packages/polycyclic
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        2.18
+Version:        2.19
 Release:        %autorelease
 Summary:        Algorithms on polycylic groups for GAP
 
@@ -88,6 +88,14 @@ for fil in gap/basic/colcom.gi; do
   touch -r $fil $fil.utf8
   mv -f $fil.utf8 $fil
 done
+
+%check -p
+# TODO: Remove this when we start installing XML files to the doc dir
+cp -p doc/*.xml %{buildroot}%{gap_libdir}/pkg/%{gap_upname}/doc
+
+%check -a
+# TODO: Remove this when we start installing XML files to the doc dir
+rm %{buildroot}%{gap_libdir}/pkg/%{gap_upname}/doc/*.xml
 
 %files
 %doc CHANGES.md README.md

@@ -25,6 +25,7 @@ file for configuration.
 %pyproject_buildrequires -r -x tox_to_nox
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 %install

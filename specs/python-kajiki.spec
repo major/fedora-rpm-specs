@@ -53,6 +53,7 @@ speed! Don't delay! Pick up your copy of Kajiki today!
 %pyproject_save_files kajiki
 
 %check
+%pyproject_verify_license
 %pytest
 
 %files -n python3-kajiki -f %{pyproject_files}

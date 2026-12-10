@@ -5,34 +5,38 @@
 %bcond_without check
 
 %define majorver 3
-%define realver 3540100
-%define docver 3540100
-%define rpmver 3.54.1
+%define realver 3550000
+%define docver 3550000
+%define rpmver 3.55.0
 %define year 2026
 
 Summary: Library that implements an embeddable SQL database engine
 Name: sqlite
 Version: %{rpmver}
-Release: 2%{?dist}
+Release: 1%{?dist}
 License: blessing
 URL: http://www.sqlite.org/
 
 Source0: http://www.sqlite.org/%{year}/sqlite-src-%{realver}.zip
 Source1: http://www.sqlite.org/%{year}/sqlite-doc-%{docver}.zip
 # Support a system-wide lemon template
-Patch1: sqlite-3.6.23-lemon-system-template.patch
-Patch2: sqlite-3.49.0-fix-lemon-missing-cflags.patch
-Patch3: sqlite-3.53.3-fix-fts3corrupt4-test.patch
-Patch4: sqlite-3.54.1-fix-ppc64le-waliter-test.patch
-# https://sqlite.org/src/info/d684ccc9ec4e41d8 and https://sqlite.org/src/info/f2be7c2a98f2dc65
-Patch5: sqlite-3.54.1-CVE-2026-119586.patch
+Patch: sqlite-3.6.23-lemon-system-template.patch
+Patch: sqlite-3.49.0-fix-lemon-missing-cflags.patch
+# Fix linemacros https://sqlite.org/forum/forumpost/12726e5ba52fe17b
+Patch: sqlite-3.54.1-fts5-fix-line-macros.patch
+Patch: sqlite-3.54.1-libtclsqlite3-fix-line-macros.patch
+Patch: sqlite-3.54.1-mkshellc-fix-line-macros.patch
+Patch: sqlite-3.54.1-mksqlite3c-fix-line-macros.patch
+# https://sqlite.org/src/info/41174434aefe51a3
+Patch: sqlite-3.55.0-fix-pcacheleak-test.patch
+# https://sqlite.org/src/info/b56129e7f9a4b6
+Patch: sqlite-3.55.0-fix-regexp-tcl.patch
 
 BuildRequires: make
 BuildRequires: gcc gcc-c++
 BuildRequires: ncurses-devel readline-devel glibc-devel
 BuildRequires: /usr/bin/tclsh
 BuildRequires: zlib-ng-compat-devel
-BuildRequires: chrpath
 BuildRequires: libasan libubsan
 %if %{with tcl}
 BuildRequires: tcl-devel
@@ -82,7 +86,7 @@ SQLite is built with some non-default settings:
 It is also important to note that shell has some extensions as its dependencies,
 so some extensions are enabled by default in SQLite shell, but not in the system
 libraries. Only the aforementioned extensions are available in the libraries:
-FTS3, FTS4, FTS5, R*Tree
+FTS3, FTS4, FTS5, R*Tree, Geopoly
 
 
 %package devel
@@ -145,6 +149,7 @@ Current list of modification from normal SQLite shell (in sqlite package):
 %package tools
 Summary: %{name} tools
 Group: Development/Tools
+Requires: %{name}-libs = %{version}-%{release}
 
 %description tools
 %{name} related tools. Contains sqldiff and sqlite3_rsync.
@@ -173,19 +178,14 @@ This package contains the analysis program for %{name}.
 %endif
 
 %prep
-%setup -q -a1 -n %{name}-src-%{realver}
-%patch -P 1 -p1
-%patch -P 2 -p1
-%patch -P 3 -p1
-%patch -P 4 -p1
-%patch -P 5 -p1
+%autosetup -a1 -n %{name}-src-%{realver} -p1
 
 # The atof test is failing on the i686 architecture, when binary configured with
 # --enable-rtree option. Failing part is text->real conversion and
 # text->real->text conversion in lower significant values after decimal point in a number.
 # func4 tests fail for i686 on float<->int conversions.
 # func7 test 230 expects a value to be 2.0 and gets 1.9999999999999998
-%ifarch == i686
+%ifarch %{ix86}
 rm test/atof1.test
 rm test/func4.test
 rm test/func7.test
@@ -195,61 +195,76 @@ rm test/func7.test
 rm -f %{name}-doc-%{docver}/sqlite.css~ || :
 
 %build
+# TODO: profile for SQLITE_ENABLE_STMT_SCANSTATUS and see whether
+#       we should enable this in release builds.
+# TODO: fix line drift and tsrc.
+%global _configure ../configure
+mkdir %{_vpath_builddir}-debug
+pushd %{_vpath_builddir}-debug
 # First build executable for debug subpackage
-# following CFLAGS are not possible to set via the configure script
-export CFLAGS="$RPM_OPT_FLAGS $RPM_LD_FLAGS \
-               -DSQLITE_ENABLE_COLUMN_METADATA=1 \
+%configure --disable-tcl \
+           --enable-rtree \
+           --enable-fts3 \
+           --enable-fts4 \
+           --enable-fts5 \
+           --enable-column-metadata \
+           --enable-dbpage \
+           --enable-dbstat \
+           --enable-geopoly \
+           --enable-session \
+           --enable-carray \
+           --enable-threadsafe \
+           --enable-load-extension \
+           --soname=legacy \
+           --disable-static \
+           --disable-rpath \
+           --enable-debug \
+           CFLAGS="$CFLAGS $LDFLAGS \
                -DSQLITE_DISABLE_DIRSYNC=1 \
                -DSQLITE_SECURE_DELETE=1 \
-               -DSQLITE_ENABLE_UNLOCK_NOTIFY=1 -DSQLITE_ENABLE_DBSTAT_VTAB=1 \
+               -DSQLITE_ENABLE_UNLOCK_NOTIFY=1 \
                -DSQLITE_ENABLE_FTS3_PARENTHESIS=1 \
                -DSQLITE_ENABLE_STMT_SCANSTATUS \
-               -DSQLITE_ENABLE_DBPAGE_VTAB \
-               -DSQLITE_ENABLE_SESSION \
-               -DSQLITE_ENABLE_PREUPDATE_HOOK \
-               -DSQLITE_ENABLE_CARRAY \
-               -Wall -fno-strict-aliasing"
+               -DSQLITE_ENABLE_PREUPDATE_HOOK" \
+           BUILD_CFLAGS="$CFLAGS"
 
-%configure %{!?with_tcl:--disable-tcl} \
-           --enable-rtree \
-           --enable-fts3 \
-           --enable-fts4 \
-           --enable-fts5 \
-           --enable-threadsafe \
-           --enable-load-extension \
-           --soname=legacy \
-           --disable-static
-
-%make_build
-
-mv sqlite3 sqlite3-debug
-
-make clean
+# NOTE: this debug copy of sqlite3 statically links a different libsqlite.
+%make_build AMALGAMATION_GEN_FLAGS=--linemacros=1 sqlite3
+popd
 
 # Now rebuild rest of the packages normally
-export CFLAGS="$RPM_OPT_FLAGS $RPM_LD_FLAGS \
-               -DSQLITE_ENABLE_COLUMN_METADATA=1 \
-               -DSQLITE_DISABLE_DIRSYNC=1 \
-               -DSQLITE_SECURE_DELETE=1 \
-               -DSQLITE_ENABLE_UNLOCK_NOTIFY=1 -DSQLITE_ENABLE_DBSTAT_VTAB=1 \
-               -DSQLITE_ENABLE_FTS3_PARENTHESIS=1 \
-               -DSQLITE_ENABLE_DBPAGE_VTAB \
-               -DSQLITE_ENABLE_SESSION \
-               -DSQLITE_ENABLE_PREUPDATE_HOOK \
-               -DSQLITE_ENABLE_CARRAY \
-               -Wall -fno-strict-aliasing"
+%global _configure ./configure
+
+%if %{with tcl}
+export TCLLIBDIR="%{tcl_sitearch}/sqlite%{rpmver}"
+%endif
 
 %configure %{!?with_tcl:--disable-tcl} \
+           --dynlink-tools \
            --enable-rtree \
            --enable-fts3 \
            --enable-fts4 \
            --enable-fts5 \
+           --enable-column-metadata \
+           --enable-dbpage \
+           --enable-dbstat \
+           --enable-geopoly \
+           --enable-session \
+           --enable-carray \
            --enable-threadsafe \
            --enable-load-extension \
            --soname=legacy \
-           --disable-static
+           --disable-static \
+           --disable-rpath \
+           CFLAGS="$CFLAGS $LDFLAGS \
+               -DSQLITE_DISABLE_DIRSYNC=1 \
+               -DSQLITE_SECURE_DELETE=1 \
+               -DSQLITE_ENABLE_UNLOCK_NOTIFY=1 \
+               -DSQLITE_ENABLE_FTS3_PARENTHESIS=1 \
+               -DSQLITE_ENABLE_PREUPDATE_HOOK" \
+           BUILD_CFLAGS="$CFLAGS" \
 
-%make_build
+%make_build AMALGAMATION_GEN_FLAGS=--linemacros=1
 
 # Build sqlite3_analyzer
 # depends on tcl
@@ -259,63 +274,42 @@ export CFLAGS="$RPM_OPT_FLAGS $RPM_LD_FLAGS \
 
 # Build tools
 %if %{with tools}
-%make_build sqldiff
-%make_build sqlite3_rsync
+%make_build sqldiff sqlite3_rsync
 %endif
 
 %install
-mkdir -p ${RPM_BUILD_ROOT}%{tcl_sitearch}
-%make_install
+%make_install \
+%if %{with tools}
+              install-diff \
+              install-rsync
+%endif
 
-install -D -m0644 sqlite3.1 $RPM_BUILD_ROOT/%{_mandir}/man1/sqlite3.1
-install -D -m0755 lemon $RPM_BUILD_ROOT/%{_bindir}/lemon
-install -D -m0644 tool/lempar.c $RPM_BUILD_ROOT/%{_datadir}/lemon/lempar.c
-install -D -m0755 sqlite3-debug $RPM_BUILD_ROOT/%{_bindir}/sqlite3-debug
+install -D -m0755 lemon %{buildroot}%{_bindir}/lemon
+install -D -m0644 tool/lempar.c %{buildroot}%{_datadir}/lemon/lempar.c
+install -D -m0755 %{_vpath_builddir}-debug/sqlite3 %{buildroot}%{_bindir}/sqlite3-debug
 
 %if %{with tcl}
-# fix up permissions to enable dep extraction
-install -d $RPM_BUILD_ROOT%{tcl_sitearch}
-mv $RPM_BUILD_ROOT%{_datadir}/tcl%{tcl_version}/sqlite* $RPM_BUILD_ROOT%{tcl_sitearch}/
-chmod 0755 ${RPM_BUILD_ROOT}/%{tcl_sitearch}/sqlite*/*.so
 # Install sqlite3_analyzer
-install -D -m0755 sqlite3_analyzer $RPM_BUILD_ROOT/%{_bindir}/sqlite3_analyzer
+install -D -m0755 sqlite3_analyzer %{buildroot}%{_bindir}/sqlite3_analyzer
 %endif
 
-# Install tools
-%if %{with tools}
-install -D -m0755 sqldiff $RPM_BUILD_ROOT/%{_bindir}/sqldiff
-install -D -m0755 sqlite3_rsync $RPM_BUILD_ROOT/%{_bindir}/sqlite3_rsync
+%if %{without static}
+rm -f %{buildroot}%{_libdir}/*.{la,a}
 %endif
-
-%if ! %{with static}
-rm -f $RPM_BUILD_ROOT/%{_libdir}/*.{la,a}
-%endif
-
-# This is needed since rpath removal using sed won't work for tcl library for some reason
-chrpath --delete $RPM_BUILD_ROOT/%{tcl_sitearch}/sqlite*/*.so
-chrpath --delete $RPM_BUILD_ROOT/%{_libdir}/*.so.%{version}
-
-chrpath --delete $RPM_BUILD_ROOT/%{_bindir}/sqlite3
-chrpath --delete $RPM_BUILD_ROOT/%{_bindir}/sqlite3-debug
-chrpath --delete $RPM_BUILD_ROOT/%{_bindir}/sqldiff
-chrpath --delete $RPM_BUILD_ROOT/%{_bindir}/sqlite3_rsync
-chrpath --delete $RPM_BUILD_ROOT/%{_bindir}/sqlite3_analyzer
 
 %if %{with check}
 %check
 # XXX shell tests are broken due to loading system libsqlite3, work around...
-export LD_LIBRARY_PATH=`pwd`/.libs
+export LD_LIBRARY_PATH=`pwd`
 export MALLOC_CHECK_=3
 
-make test || (echo "Tests failed, printing full log..." && cat testrunner.log && exit 1)
+%make_build test || (echo "Tests failed, printing full log..." && cat testrunner.log && exit 1)
 %endif
 # ends %%{with check} if
 
-%ldconfig_scriptlets libs
-
 %files
 %{_bindir}/sqlite3
-%{_mandir}/man?/*
+%{_mandir}/man1/sqlite3.1*
 
 %files libs
 %license LICENSE.md
@@ -346,23 +340,36 @@ make test || (echo "Tests failed, printing full log..." && cat testrunner.log &&
 %files tcl
 %{tcl_sitearch}/sqlite*
 
+%files analyzer
+%{_bindir}/sqlite3_analyzer
+%endif
+
 %if %{with tools}
 %files tools
 %{_bindir}/sqldiff
 %{_bindir}/sqlite3_rsync
 %endif
 
-%files analyzer
-%{_bindir}/sqlite3_analyzer
-%endif
-
 %changelog
+* Mon Dec 07 2026 Petr Khartskhaev <pkhartsk@redhat.com> - 3.55.0-1
+- Update to version 3.55.0
+- Resolves: rhbz#2592477
+
 * Wed Nov 18 2026 Petr Khartskhaev <pkhartsk@redhat.com> - 3.54.1-2
 - Fix CVE-2026-119586
 
 * Fri Oct 16 2026 Packit <hello@packit.dev> - 3.54.1-1
 - Update to version 3.54.1
 - Resolves: rhbz#2548711
+
+* Sun Sep 20 2026 Zephyr Lykos <fedora@mochaa.ws> - 3.53.4-2
+- enable geopoly extension
+- enable line macros to aid debugging
+- convert to autosetup
+- fix all rpath issues in build system
+- install sqldiff and sqlite_rsync through makefile
+- convert all RPM_BUILD_ROOT to buildroot
+- fix tools not installed when bcond without tcl
 
 * Tue Jul 28 2026 Petr Khartskhaev <pkhartsk@redhat.com> - 3.53.4-1
 - Update to version 3.53.4

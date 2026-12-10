@@ -1,5 +1,5 @@
 Name:    ksmtp
-Version: 26.11.90
+Version: 26.12.0
 Release: 1%{?dist}
 Summary: KDE SMTP libraries
 
@@ -76,6 +76,9 @@ find ./po -type f -name libksmtp5.po -execdir mv {} libksmtp6.po \;
 
 
 %changelog
+* Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
+- 26.12.0
+
 * Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
 - 26.11.90
 

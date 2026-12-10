@@ -135,6 +135,7 @@ desktop-file-install \
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import -e '*.iqshell_*' -e '*.khal_calendar' -e '*.wlan'
 # Tests can sometimes randomly fail. Rebuilding the package again usually solves
 # the issue. See https://github.com/qtile/qtile/issues/4573

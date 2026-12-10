@@ -105,6 +105,7 @@ tomcli set pyproject.toml lists delitem --type regex --no-first \
 
 
 %check
+%pyproject_verify_license
 %{pyproject_check_import %{shrink:
     %{?!with_cron:--exclude pydantic_extra_types.cron}
     %{?!with_pendulum:--exclude pydantic_extra_types.pendulum_dt}

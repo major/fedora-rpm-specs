@@ -5,7 +5,7 @@
 %global crate crypto-bigint
 
 Name:           rust-crypto-bigint
-Version:        0.7.11
+Version:        0.7.12
 Release:        %autorelease
 Summary:        Pure Rust bigint implementation for use in cryptographic applications
 
@@ -40,6 +40,7 @@ use the "%{crate}" crate.
 %files          devel
 %license %{crate_instdir}/LICENSE-APACHE
 %license %{crate_instdir}/LICENSE-MIT
+%doc %{crate_instdir}/AGENTS.md
 %doc %{crate_instdir}/CHANGELOG.md
 %doc %{crate_instdir}/README.md
 %doc %{crate_instdir}/SECURITY.md

@@ -89,6 +89,7 @@ rm -rf html/.{doctrees,buildinfo}
 
 %if %{with tests}
 %check
+%pyproject_verify_license
 %{pytest} -ra
 %endif
 

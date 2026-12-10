@@ -56,6 +56,7 @@ popd
 %pyproject_save_files -l pycparser
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 export %{py3_test_envvars}
 %if %{with tests}

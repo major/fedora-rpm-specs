@@ -42,6 +42,7 @@ Conflicts:      python3-pytest-vcr
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 # Skip failing tests, need network access
 k="${k-}${k+ and }not (test_block_network_with_allowed_hosts[block_marker])"

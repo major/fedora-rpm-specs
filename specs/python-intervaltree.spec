@@ -41,6 +41,7 @@ Requires:       python3-sortedcontainers
 %pyproject_save_files -l intervaltree
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 %files -n python3-%{srcname} -f %{pyproject_files}

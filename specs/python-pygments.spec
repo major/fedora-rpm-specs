@@ -84,6 +84,7 @@ chmod -x %{buildroot}%{_mandir}/man1/*.1
 
 %if %{with tests}
 %check
+%pyproject_verify_license
 %pytest %{?rhel:--ignore tests/contrast/test_contrasts.py}
 %endif
 

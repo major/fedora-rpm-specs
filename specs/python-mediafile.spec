@@ -40,6 +40,7 @@ Python 3 version.
 %pyproject_wheel
 
 %check
+%pyproject_verify_license
 
 %install
 %pyproject_install

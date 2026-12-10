@@ -41,6 +41,7 @@ sed -i '1{\@^#!/usr/bin/env python@d}' mathics_pygments/generate/build_pygments_
 %pyproject_save_files mathics_pygments
 
 %check
+%pyproject_verify_license
 %pytest
 
 %files -n python3-mathics-pygments -f %{pyproject_files}

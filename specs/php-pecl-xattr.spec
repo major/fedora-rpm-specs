@@ -3,7 +3,7 @@
 #
 # remirepo spec file for php-pecl-xattr
 #
-# SPDX-FileCopyrightText:  Copyright 2013-2025 Remi Collet
+# SPDX-FileCopyrightText:  Copyright 2013-2026 Remi Collet
 # SPDX-License-Identifier: CECILL-2.1
 # http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 #
@@ -24,14 +24,11 @@
 Summary:        Extended attributes
 Name:           php-pecl-%{pecl_name}
 License:        PHP-3.01
-Version:        1.4.1
-Release:        5%{?dist}
+Version:        1.4.2
+Release:        1%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
-
-Patch0:         0001-avoid-BORK-from-clean-section.patch
-Patch1:         0002-don-t-run-test-in-parallel.patch
 
 ExcludeArch:    %{ix86}
 
@@ -59,8 +56,6 @@ that support them.
 
 %prep
 %forgesetup
-%patch -P0 -p1
-%patch -P1 -p1
 
 # Sanity check, really often broken
 extver=$(sed -n '/#define PHP_XATTR_VERSION/{s/.* "//;s/".*$//;p}' php_xattr.h)
@@ -120,6 +115,9 @@ REPORT_EXIT_STATUS=1 \
 
 
 %changelog
+* Wed Dec  9 2026 Remi Collet <remi@remirepo.net> - 1.4.2-1
+- update to 1.4.2 (no change)
+
 * Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 1.4.1-5
 - Rebuild for https://fedoraproject.org/wiki/Changes/php86
 - fix test suite with PHP 8.6.0 using upstream patches

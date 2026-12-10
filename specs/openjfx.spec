@@ -1,11 +1,11 @@
 %global forgeurl https://github.com/openjdk/jfx25u
 %global openjfxdir %{_jvmdir}/%{name}
-%global rtdir jfx25u-25.0.2-3
+%global rtdir jfx25u-25.0.6-1
 
 Name:           openjfx
 Epoch:          3
-Version:        25.0.2.3
-Release:        3%{?dist}
+Version:        25.0.6.1
+Release:        1%{?dist}
 Summary:        Rich client application platform for Java
 %forgemeta
 
@@ -169,6 +169,9 @@ cp -a modules/javafx.graphics/mvn-lib{decora,javafx_font,javafx_font_freetype,ja
 %doc README.md
 
 %changelog
+* Wed Dec 09 2026 Nicolas De Amicis <deamicis@bluewin.ch> - 3:25.0.6.1-1
+- Bump to 25.0.6-1 and fix CVE-2026-91385, CVE-2026-91477 and CVE-2026-91402
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3:25.0.2.3-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

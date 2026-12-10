@@ -5,13 +5,15 @@
 %global crate buffered-reader
 
 Name:           rust-buffered-reader
-Version:        1.4.1
+Version:        1.5.0
 Release:        %autorelease
 Summary:        Super-powered Reader
 
 License:        LGPL-2.0-or-later
 URL:            https://crates.io/crates/buffered-reader
 Source:         %{crates_source}
+# Automatically generated patch to strip dependencies and normalize metadata
+Patch:          buffered-reader-fix-metadata-auto.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

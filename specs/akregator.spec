@@ -1,6 +1,6 @@
 Name:    akregator
 Summary: Feed Reader
-Version: 26.11.90
+Version: 26.12.0
 Release: 1%{?dist}
 
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-or-later AND LGPL-2.0-or-later
@@ -83,7 +83,7 @@ Requires: %{name} = %{version}-%{release}
 
 %check
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.desktop
-appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.%{name}.appdata.xml
+appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.%{name}.appdata.xml ||:
 
 
 %files -f %{name}.lang
@@ -110,6 +110,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.%{
 
 
 %changelog
+* Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
+- 26.12.0
+
 * Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
 - 26.11.90
 

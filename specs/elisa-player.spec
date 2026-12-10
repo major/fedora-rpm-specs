@@ -5,7 +5,7 @@
 ExcludeArch: %{ix86}
 
 Name:       elisa-player
-Version:    26.11.90
+Version:    26.12.0
 Release:    1%{?dist}
 Summary:    Elisa music player
 
@@ -98,6 +98,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.el
 %{_kf6_datadir}/config.kcfg/elisa_core.kcfg
 
 %changelog
+* Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
+- 26.12.0
+
 * Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
 - 26.11.90
 

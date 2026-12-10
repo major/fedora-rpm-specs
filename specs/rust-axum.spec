@@ -13,10 +13,15 @@ License:        MIT
 URL:            https://crates.io/crates/axum
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
+# * bump tokio-tungstenite from v0.29 to v0.30:
+#   https://github.com/tokio-rs/axum/commit/dcfd5e3
 # * remove documentation-specific feature
 Patch:          axum-fix-metadata.diff
 # * skip doctest with unresolved axum_extra dependency
 Patch10:        0001-skip-doctest-with-unresolved-axum_extra-dependency.patch
+# * backport fix for test failure with Rust 1.100:
+#   https://github.com/tokio-rs/axum/commit/46d4f02
+Patch:          0001-backport-fix-for-test-failure-with-Rust-1.100.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 

@@ -2,7 +2,7 @@
 %global giturl      https://github.com/gap-packages/recog
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        1.5.1
+Version:        1.6.0
 Release:        %autorelease
 Summary:        Group recognition methods
 
@@ -17,20 +17,20 @@ BuildArch:      noarch
 BuildSystem:    gap
 BuildOption(install): contrib examples gap tst
 
-BuildRequires:  gap(atlasrep) >= 2.1.0
-BuildRequires:  gap(autodoc) >= 2019.07.03
+BuildRequires:  gap(atlasrep) >= 2.1.11
+BuildRequires:  gap(autodoc) >= 2026.03.17
 BuildRequires:  gap(factint) >= 1.6.3
-BuildRequires:  gap(forms) >= 1.2.11
-BuildRequires:  gap(genss) >= 1.6.8
-BuildRequires:  gap(orb) >= 4.9.0
-BuildRequires:  gap-devel >= 4.13
+BuildRequires:  gap(forms) >= 1.3.0
+BuildRequires:  gap(genss) >= 1.6.9
+BuildRequires:  gap(orb) >= 5.1.0
+BuildRequires:  gap-devel >= 4.16
 
-Requires:       gap(atlasrep) >= 2.1.0
+Requires:       gap(atlasrep) >= 2.1.11
 Requires:       gap(factint) >= 1.6.3
-Requires:       gap(forms) >= 1.2.11
-Requires:       gap(genss) >= 1.6.8
-Requires:       gap(orb) >= 4.9.0
-Requires:       gap-core >= 4.13
+Requires:       gap(forms) >= 1.3.0
+Requires:       gap(genss) >= 1.6.9
+Requires:       gap(orb) >= 5.1.0
+Requires:       gap-core >= 4.16
 
 Provides:       gap(recog) = %{version}-%{release}
 
@@ -68,7 +68,7 @@ gap -l '%{buildroot}%{gap_libdir};' tst/testall.g
 cp -a tst/working/veryslow %{buildroot}%{gap_libdir}/pkg/%{gap_upname}/tst/working
 
 %files
-%doc CHANGES NOTES README.md TODO
+%doc CHANGES.md NOTES README.md TODO
 %license COPYRIGHT LICENSE
 %dir %{gap_libdir}/pkg/%{gap_upname}/
 %{gap_libdir}/pkg/%{gap_upname}/*.g

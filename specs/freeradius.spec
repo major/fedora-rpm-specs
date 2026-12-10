@@ -1,6 +1,6 @@
 Summary: High-performance and highly configurable free RADIUS server
 Name: freeradius
-Version: 3.2.10
+Version: 3.2.11
 Release: 1%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.0-or-later
 URL: http://www.freeradius.org/
@@ -31,7 +31,6 @@ Patch7: freeradius-ease-openssl-version-check.patch
 Patch8: freeradius-configure-c99.patch
 Patch9: freeradius-openssl-no-engine.patch
 Patch10: freeradius-no-sqlippool-tool.patch
-Patch11: freeradius-openssl4.patch
 
 %global docdir %{?_pkgdocdir}%{!?_pkgdocdir:%{_docdir}/%{name}-%{version}}
 
@@ -229,7 +228,6 @@ This plugin provides Kafka producer support for the FreeRADIUS server project.
 %patch -P8 -p1
 %patch -P9 -p1
 %patch -P10 -p1
-%patch -P11 -p1
 
 %build
 # Force compile/link options, extra security for network facing daemon
@@ -330,16 +328,16 @@ rm -rf $RPM_BUILD_ROOT/etc/raddb/mods-config/sql/ippool-dhcp/oracle
 rm -rf $RPM_BUILD_ROOT/etc/raddb/mods-config/sql/main/oracle
 rm -r $RPM_BUILD_ROOT/etc/raddb/mods-config/sql/moonshot-targeted-ids
 
-rm $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/mods-available/unbound
-rm $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/mods-config/unbound/default.conf
-rm $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/mods-available/couchbase
-rm $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/mods-available/abfab*
-rm $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/mods-available/moonshot-targeted-ids
-rm $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/policy.d/abfab*
-rm $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/policy.d/moonshot-targeted-ids
-rm $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/sites-available/abfab*
+rm -f $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/mods-available/unbound
+rm -f $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/mods-config/unbound/default.conf
+rm -f $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/mods-available/couchbase
+rm -f $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/mods-available/abfab*
+rm -f $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/mods-available/moonshot-targeted-ids
+rm -f $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/policy.d/abfab*
+rm -f $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/policy.d/moonshot-targeted-ids
+rm -f $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/sites-available/abfab*
 
-rm $RPM_BUILD_ROOT/%{_libdir}/freeradius/rlm_test.so
+rm -f $RPM_BUILD_ROOT/%{_libdir}/freeradius/rlm_test.so
 
 # remove unsupported config files
 rm -f $RPM_BUILD_ROOT/%{_sysconfdir}/raddb/experimental.conf
@@ -470,7 +468,6 @@ fi
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/sites-available/control-socket
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/sites-available/decoupled-accounting
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/sites-available/robust-proxy-accounting
-%attr(640,root,radiusd) %config(noreplace) /etc/raddb/sites-available/soh
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/sites-available/coa
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/sites-available/coa-relay
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/sites-available/example
@@ -493,6 +490,7 @@ fi
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/sites-available/challenge
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/sites-available/google-ldap-auth
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/sites-available/tls-cache
+%attr(640,root,radiusd) %config(noreplace) /etc/raddb/sites-available/reverse-coa
 
 # sites-enabled
 # symlink: /etc/raddb/sites-enabled/xxx -> ../sites-available/xxx
@@ -553,7 +551,6 @@ fi
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/mods-available/replicate
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/mods-available/smbpasswd
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/mods-available/smsotp
-%attr(640,root,radiusd) %config(noreplace) /etc/raddb/mods-available/soh
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/mods-available/sometimes
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/mods-available/sql
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/mods-available/sql_map
@@ -596,7 +593,6 @@ fi
 %config(missingok) /etc/raddb/mods-enabled/radutmp
 %config(missingok) /etc/raddb/mods-enabled/realm
 %config(missingok) /etc/raddb/mods-enabled/replicate
-%config(missingok) /etc/raddb/mods-enabled/soh
 %config(missingok) /etc/raddb/mods-enabled/sradutmp
 %config(missingok) /etc/raddb/mods-enabled/totp
 %config(missingok) /etc/raddb/mods-enabled/unix
@@ -682,7 +678,6 @@ fi
 %{_libdir}/freeradius/rlm_radutmp.so
 %{_libdir}/freeradius/rlm_realm.so
 %{_libdir}/freeradius/rlm_replicate.so
-%{_libdir}/freeradius/rlm_soh.so
 %{_libdir}/freeradius/rlm_sometimes.so
 %{_libdir}/freeradius/rlm_sql.so
 %{_libdir}/freeradius/rlm_sqlcounter.so
@@ -698,6 +693,8 @@ fi
 %{_libdir}/freeradius/rlm_dpsk.so
 %{_libdir}/freeradius/rlm_eap_teap.so
 %{_libdir}/freeradius/rlm_proxy_rate_limit.so
+%{_libdir}/freeradius/rlm_cache_sqlite.so
+%{_libdir}/freeradius/rlm_eap_psk.so
 
 # main man pages
 %doc %{_mandir}/man5/clients.conf.5.gz
@@ -934,6 +931,9 @@ fi
 %attr(640,root,radiusd) %config(noreplace) /etc/raddb/mods-config/kafka/messages-json.conf
 
 %changelog
+* Wed Dec 09 2026 Antonio Torres <antorres@redhat.com> - 3.2.11-1
+- Rebase to upstream release 3.2.11
+
 * Wed Sep 02 2026 Antonio Torres <antorres@redhat.com> - 3.2.10-1
 - Rebase to upstream release 3.2.10
 

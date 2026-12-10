@@ -3,7 +3,7 @@
 ExcludeArch: %{ix86}
 
 Name:          kjournald
-Version:       26.11.90
+Version:       26.12.0
 Release:       1%{?dist}
 Summary:       Framework for interacting with systemd-journald
 
@@ -75,6 +75,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.kj
 %{_kf6_libdir}/libkjournald.so.%{version}
 
 %changelog
+* Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
+- 26.12.0
+
 * Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
 - 26.11.90
 

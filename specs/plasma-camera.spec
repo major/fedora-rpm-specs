@@ -1,5 +1,5 @@
 Name:          plasma-camera
-Version:       26.11.90
+Version:       26.12.0
 Release:       1%{?dist}
 License:       BSD-3-Clause AND GPL-2.0-or-later AND CC0-1.0 AND GPL-3.0-or-later
 Summary:       Camera application for Plasma Mobile
@@ -67,6 +67,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.appdata.xml
 %{_kf6_datadir}/config.kcfg/plasma-camera.kcfg
 
 %changelog
+* Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
+- 26.12.0
+
 * Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
 - 26.11.90
 

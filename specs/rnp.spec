@@ -34,14 +34,14 @@
 Name:          rnp
 Summary:       OpenPGP (RFC4880) tools
 Version:       0.18.1
-Release:       6%{?dist}
+Release:       7%{?dist}
 # See rnp-files-by-license.txt and upstream LICENSE* files
 License:       BSD-2-Clause AND Apache-2.0 AND MIT
 
 URL:           https://github.com/rnpgp/rnp
 Source0:       %{url}/releases/download/v%{version}/rnp-v%{version}.tar.gz
-Source1:       %{url}/releases/download/v%{version}/rnp-v%{version}.tar.gz.asc
-# See https://www.rnpgp.org/openpgp_keys/
+Source1:       %{url}/releases/download/v%{version}/rnp-v%{version}.tar.gz.pq.asc
+# See https://www.rnpgp.org/openpgp-keys/
 Source2:       %{name}-keyring.gpg
 # Use --with licensecheck to generate
 Source3:       %{name}-files-by-license.txt
@@ -71,7 +71,7 @@ BuildRequires:  cmake(json-c) >= 0.11
 BuildRequires:  cmake(GTest)
 %endif
 BuildRequires:  python3
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 BuildRequires:  rubygem-asciidoctor
 %if %{with licensecheck}
 BuildRequires:  licensecheck
@@ -111,7 +111,7 @@ for %{libname}.
 
 %prep
 %setup -q -n %{name}-v%{version}
-%{?gpgverify:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
+%{?openpgpverify:%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 
 %patch -P0 -p1
 
@@ -208,6 +208,11 @@ FILTER="s2k_iteration_tuning|test_key_add_userid|test_ffi_security_profile|Encry
 
 
 %changelog
+* Wed Dec  9 2026 Remi Collet <remi@remirepo.net> - 0.18.1-7
+- refresh upstream key and signature as previous key was expired
+  see https://github.com/rnpgp/rnp/issues/2576 and rhbz#2572240
+- switch to openpgpverify
+
 * Thu Aug 13 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.18.1-6
 - rebuild for botan3 version 3.12
 

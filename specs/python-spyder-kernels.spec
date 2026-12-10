@@ -74,6 +74,7 @@ Summary:        %{summary}
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest -k "not test_get_value_with_polars and not test_polars_dataframe"
 

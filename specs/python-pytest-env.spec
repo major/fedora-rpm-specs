@@ -1,5 +1,5 @@
 Name:           python-pytest-env
-Version:        1.9.0
+Version:        1.9.1
 Release:        %autorelease
 Summary:        Set environment variables for pytest sessions
 

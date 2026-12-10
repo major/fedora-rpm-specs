@@ -37,6 +37,7 @@ Implements JWK, JWS, JWE specifications using python-cryptography
 
 
 %check
+%pyproject_verify_license
 %{__python3} -bb -m pytest jwcrypto/test*.py
 
 

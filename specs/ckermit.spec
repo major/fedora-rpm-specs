@@ -1,4 +1,8 @@
-# Disable tests on el8 and el9 because they lack python packages (pyftpdlib)
+# Disable tests on el8 and el9 because they lack python packages (pyftpdlib).
+# EPEL 10 does have them (python3-pyftpdlib in EPEL, python3-pytest* in CRB
+# and EPEL), so the suite runs there too.  The IKSD login tests depend on a
+# PAM policy existing (/etc/pam.d/kermit -> fallback /etc/pam.d/other); the
+# pam package carrying it lands in the epel10 buildroot via util-linux.
 %if 0%{?rhel} == 8 || 0%{?rhel} == 9
 %bcond_with tests
 %else
@@ -7,7 +11,7 @@
 
 Summary:       The quintessential all-purpose communications program
 Name:          ckermit
-Version:       11.1.520
+Version:       11.1.522
 Release:       1%{?dist}
 # Most of the package is under a three-clause BSD license, but the file
 # ckuat2.h appears to be covered by three licenses:
@@ -22,16 +26,31 @@ Source3:       cku-%{name}.modem.generic.ini
 Source4:       cku-%{name}.locale.ini
 Source5:       cku-%{name}.phone
 Source6:       README.fedora
+# Interpose __syslog_chkieee128 in the test harness's fakeshadow shim,
+# without which the syslog tests fail on ppc64le (glibc renames the
+# fortified syslog calls there).  Upstream: OpenKermit/ckermit#71
+Patch1:        %{name}-fakeshadow-ppc64le-syslog.patch
 URL:           https://www.openkermit.org/
 BuildRequires: gcc
 BuildRequires: pam-devel
 BuildRequires: pkgconfig
+%if 0%{?rhel} == 8
+# RHEL 8 only has OpenSSL 1.1.1; the upstream linux+ssl target supports
+# it (its `openssl version` probe maps OpenSSL 1.x to -DOPENSSL_100).
+BuildRequires: openssl-devel >= 1.1.1
+%else
 BuildRequires: openssl-devel >= 3.0.0
+%endif
 BuildRequires: gmp-devel >= 3.1.1
 BuildRequires: ncurses-devel
+BuildRequires: zlib-devel
 BuildRequires: lockdev-devel >= 1.0.1-8
 BuildRequires: make
 BuildRequires: libxcrypt-devel
+# The openssl CLI is needed at build time by the linux+ssl make target,
+# which probes `openssl version` to pick -DOPENSSL_100 / -DOPENSSL_300
+# (and not only by the test suite).
+BuildRequires: openssl
 %if %{with tests}
 BuildRequires: check-devel
 BuildRequires: python3-pytest
@@ -54,17 +73,13 @@ communication tasks.
 
 %prep
 %setup -q
+%patch -P1 -p1
 cp %{SOURCE6} .
 
 %build
-%make_build linux \
+%make_build linux+ssl \
         KFLAGS="-O0 $RPM_OPT_FLAGS -Wall -D_DEFAULT_SOURCE -Dsdata=s_data -DHAVE_OPENPTY" \
         LNKFLAGS="%{?optflags} %{?__global_ldflags}" \
-        LIBS="-llockdev" \
-        K4LIB= \
-        K4INC= \
-        K5LIB=-lutil \
-        K5INC=-I%{_includedir}/et \
         SSLLIB= \
         SSLINC= \
 ;
@@ -84,8 +99,8 @@ make check
 # The suite locates the "wermit" binary and "tests/" by path relative
 # to tests/conftest.py.
 #
-# SSL/TLS tests are automatically skipped since we're not building
-# with SSL support.
+# Now that we build with the linux+ssl target, the SSL/TLS tests run
+# too; they need the openssl CLI (BR'd above) to generate their PKI.
 pytest-3 -n auto
 %endif
 
@@ -99,6 +114,23 @@ pytest-3 -n auto
 %{_mandir}/man1/kermit.1*
 
 %changelog
+* Wed Dec 09 2026 Martin Jackson <mhjacks@swbell.net> - 11.1.522-1
+- Build with SSL/TLS support (linux+ssl make target)
+- Add BuildRequires: zlib-devel for -lz (linux+ssl links zlib)
+- Add BuildRequires: openssl: the linux+ssl make target probes
+  `openssl version` at build time to select -DOPENSSL_100/-DOPENSSL_300,
+  and the SSL/TLS test suite uses it too
+- Drop -llockdev which should now be automatically detected
+- Drop the K4LIB/K4INC/K5LIB/K5INC make variables: only the kerberos
+  make targets consume them, not linux+ssl (the linux target now
+  auto-detects -lutil and -llockdev itself)
+- Allow EPEL 8 builds against RHEL 8's OpenSSL 1.1.1 (relax the
+  openssl-devel version there; upstream's linux+ssl supports OpenSSL 1.x)
+- Add ckermit-fakeshadow-ppc64le-syslog.patch so the test suite can run
+  on ppc64le: glibc redirects fortified syslog calls there to
+  __syslog_chkieee128, which the fakeshadow LD_PRELOAD shim did not
+  interpose, so the syslog tests failed (upstream PR OpenKermit/ckermit#71)
+
 * Sun Nov 22 2026 Martin Jackson <mhjacks@swbell.net> - 11.1.520-1
 - Update to 11.1.520
 

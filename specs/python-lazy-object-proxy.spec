@@ -39,6 +39,7 @@ sed -Ei '/\b(objproxies|hunter)\b/d' tox.ini
 %pyproject_install
 
 %check
+%pyproject_verify_license
 %tox
 
 # Note that there is no %%files section for the unversioned python module if we are building for several python runtimes

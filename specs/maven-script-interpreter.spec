@@ -1,29 +1,32 @@
 %bcond_with     groovy
 Name:           maven-script-interpreter
-Version:        1.3
-Release:        16%{?dist}
+Version:        1.10
+Release:        1%{?dist}
 Summary:        Maven Script Interpreter
-# Automatically converted from old format: ASL 2.0 - review is highly recommended.
 License:        Apache-2.0
 URL:            https://maven.apache.org/shared/maven-script-interpreter/
 Source0:        https://dlcdn.apache.org/maven/shared/%{name}-%{version}-source-release.zip
 
+Patch0:         0001-Adapt-build-to-Fedora-maven-repos.patch
 
 BuildArch:      noarch
 ExclusiveArch:  %{java_arches} noarch
 
+%if 0%{?rhel} && 0%{?rhel} <= 10
+BuildRequires:  maven-local-openjdk21
+%else
 BuildRequires:  maven-local-openjdk25
-BuildRequires:  mvn(junit:junit)
-BuildRequires:  mvn(org.apache.ant:ant)
-BuildRequires:  mvn(org.apache.maven:maven-plugin-api)
-BuildRequires:  mvn(org.apache.maven.shared:maven-shared-components:pom:)
-BuildRequires:  mvn(org.apache.maven.shared:maven-shared-utils)
-BuildRequires:  mvn(org.beanshell:bsh)
-%if %{with groovy}
-BuildRequires:  mvn(org.codehaus.groovy:groovy)
 %endif
-BuildRequires:  mvn(org.codehaus.plexus:plexus-component-annotations)
-BuildRequires:  mvn(org.codehaus.plexus:plexus-component-metadata)
+BuildRequires:  mvn(commons-io:commons-io)
+BuildRequires:  mvn(org.apache-extras.beanshell:bsh)
+BuildRequires:  mvn(org.apache.maven.shared:maven-shared-components:pom:)
+%if %{with groovy}
+BuildRequires:  mvn(org.apache.groovy:groovy)
+%endif
+BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-api)
+BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-params)
+BuildRequires:  mvn(org.slf4j:slf4j-api)
+BuildRequires:  mvn(org.slf4j:slf4j-simple)
 
 
 %description
@@ -39,7 +42,7 @@ API documentation for %{name}.
 
 
 %prep
-%setup -q
+%autosetup -p1 -C
 
 %if %{without groovy}
 %pom_remove_dep :groovy
@@ -48,8 +51,6 @@ rm src/test/java/org/apache/maven/shared/scriptinterpreter/GroovyScriptInterpret
 rm src/test/java/org/apache/maven/shared/scriptinterpreter/ScriptRunnerTest.java
 sed -i /GroovyScriptInterpreter/d src/main/java/org/apache/maven/shared/scriptinterpreter/ScriptRunner.java
 %endif
-
-%pom_xpath_set "pom:project/pom:properties/pom:javaVersion" "8" pom.xml
 
 %build
 %mvn_build
@@ -65,6 +66,9 @@ sed -i /GroovyScriptInterpreter/d src/main/java/org/apache/maven/shared/scriptin
 
 
 %changelog
+* Tue Dec 08 2026 Filipe Rosset <rosset.filipe@gmail.com> - 1.10-1
+- Update to 1.10 rhbz#2459427
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.3-16
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

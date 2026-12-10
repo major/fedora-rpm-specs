@@ -8,6 +8,11 @@ License:        GPL-3.0-or-later OR BSD-3-Clause
 URL:            https://github.com/martin-cs/symfpu
 VCS:            git:%{url}.git
 Source:         %{url}/archive/%{name}-%{version}-dual-license.tar.gz
+# Patches from the cvc5 team
+Patch:          0001-fix-conversions-for-experimental-formats.patch
+Patch:          0002-fix-unpacked-exponent-width-for-small-formats.patch
+Patch:          0003-define-cvc5-patch-level.patch
+Patch:          0004-fix-convert-float-to-sbv-precondition.patch
 
 # See https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
@@ -34,7 +39,7 @@ This package contains header files and library links for developing
 applications that use %{name}.
 
 %prep
-%autosetup -n %{name}-%{name}-%{version}-dual-license
+%autosetup -n %{name}-%{name}-%{version}-dual-license -p1
 
 # The build expects to be done in a directory named symfpu
 ln -s %{name}-%{name}-%{version}-dual-license ../symfpu

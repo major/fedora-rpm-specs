@@ -41,6 +41,7 @@ Requires:       python3-test
 
 
 %check
+%pyproject_verify_license
 %{py3_test_envvars} %{python3} -m pytest -v
 
 

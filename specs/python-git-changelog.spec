@@ -1,21 +1,12 @@
 %bcond check 1
 
 Name:           python-git-changelog
-Version:        2.12.0
+Version:        2.13.0
 Release:        %autorelease
 Summary:        Automatic Changelog generator using Jinja2 templates
 License:        ISC
 URL:            https://github.com/pawamoy/git-changelog
 Source:         %{url}/archive/%{version}/git-changelog-%{version}.tar.gz
-
-# tests: Fix remote URL (/ instead of :)
-# https://github.com/pawamoy/git-changelog/commit/ba7609d33e01066e40b1e8f9c55e950e0bdb7c76
-#
-# Fixes:
-#
-# bug: Python 3.16.0a2: `test_removing_credentials_from_remotes` fails
-# https://github.com/pawamoy/git-changelog/issues/148
-Patch:          %{url}/commit/ba7609d33e01066e40b1e8f9c55e950e0bdb7c76.patch
 
 BuildArch:      noarch
 
@@ -80,6 +71,7 @@ ignore="${ignore-} --ignore=tests/test_api.py"
 %doc CHANGELOG.md
 %doc README.md
 %{_bindir}/git-changelog
+%{_mandir}/man1/git-changelog.*
 
 %changelog
 %autochangelog

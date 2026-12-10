@@ -48,6 +48,7 @@ sed -i "/coherent.licensed/d" pyproject.toml
 %pyproject_save_files %{pypi_name}
 
 %check
+%pyproject_verify_license
 # Skipped test needs jaraco.itertools
 %pytest -k "not test_joinpath_constant_time"
 

@@ -16,6 +16,12 @@ Patch:          rbspy-fix-metadata-auto.diff
 
 ExcludeArch:    %{ix86}
 
+# Manually created patch for downstream crate metadata changes
+# * Allow rstest through 0.29:
+#   https://github.com/rbspy/rbspy/commit/c41aa994c5964c486a6c8669d11ea56f8a7f6dcd,
+#   https://github.com/rbspy/rbspy/pull/416
+Patch:          rbspy-fix-metadata.diff
+
 BuildRequires:  cargo-rpm-macros >= 24
 %if %{with check}
 BuildRequires:  ruby

@@ -46,6 +46,8 @@ Obsoletes: python2-autowrap < 0:%{version}-%{release}
 ##Remove bundled files
 rm -rf %{name}-release-%{version}/autowrap/data_files/boost
 
+%pyproject_verify_license
+
 %generate_buildrequires
 %pyproject_buildrequires -x test
 

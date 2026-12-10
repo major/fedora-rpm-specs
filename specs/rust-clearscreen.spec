@@ -17,6 +17,14 @@ Patch:          clearscreen-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * Do not expose the windows-console feature
 Patch:          clearscreen-fix-metadata.diff
+# * fix(unix): keep the receiver enabled in cooked mode (#58)
+# * VtCooked cleared CREAD and never set it back, which turns off the receiver
+#   on a real serial line. On a pty the kernel forces CREAD back on, and the
+#   tcsetattr patch carried by RHEL and CentOS Stream glibc reads the settings
+#   back and reports that difference as EINVAL.
+# * https://github.com/watchexec/clearscreen/commit/d12a33da71de6e1142dc16af0bf5fbe97cac7825
+# * Fixes: https://github.com/watchexec/clearscreen/issues/55
+Patch10:        https://github.com/watchexec/clearscreen/commit/d12a33da71de6e1142dc16af0bf5fbe97cac7825.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 

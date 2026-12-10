@@ -68,6 +68,7 @@ install -pDm0644 docs/texinfo/oldmemo.xml \
  %{buildroot}%{_datadir}/help/en/python-oldmemo/oldmemo.xml
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 

@@ -44,6 +44,7 @@ Summary:        %{summary}
 %pyproject_save_files -l docutils-stubs
 
 %check
+%pyproject_verify_license
 %pyproject_check_import docutils-stubs
 
 %files -n python3-types-docutils -f %{pyproject_files}

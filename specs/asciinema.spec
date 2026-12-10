@@ -49,8 +49,8 @@ Source:         https://github.com/asciinema/asciinema/archive/v%{version}/ascii
 # Update avt dependency from 0.17 to 0.18.0
 Patch:          update-avt-from-0.17-to-0.18.0.patch
 
-# Update tokio-tungstenite dependency from 0.28 to 0.29
-Patch:          update-tokio-tungstenite-from-0.28-to-0.29.patch
+# Update tokio-tungstenite dependency from 0.28 to 0.30
+Patch:          update-tokio-tungstenite-from-0.28-to-0.30.patch
 
 # Update clap_mangen dependency from 0.2 to 0.3
 # https://github.com/asciinema/asciinema/pull/753

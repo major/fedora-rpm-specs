@@ -69,6 +69,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION="%{version}"
 %pyproject_save_files -l pylsp
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 k="${k:-}${k:+ and }not test_missing_message"

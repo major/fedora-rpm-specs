@@ -1,7 +1,7 @@
 %global modname mwparserfromhell
 
 Name:           python-mwparserfromhell
-Version:        0.7.2
+Version:        0.7.3
 Release:        %autorelease
 Summary:        A Python parser for MediaWiki wikicode
 
@@ -55,6 +55,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest
 

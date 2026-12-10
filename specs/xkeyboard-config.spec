@@ -54,6 +54,8 @@ Development files for %{name}.
 
 %prep
 %autosetup -S git -n %{name}-%{name}-%{version}
+# tests take a bit longer when run serially on some arches
+sed -i -e '/timeout:/s/60/180/' meson.build
 
 %build
 %meson -Dcompat-rules=true -Dxorg-rules-symlinks=true

@@ -96,6 +96,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 
 
 %check
+%pyproject_verify_license
 # only works with the package actually installed
 k="${k-}${k+ and }not test_tox_version"
 k="${k-}${k+ and }not test_uv_version"

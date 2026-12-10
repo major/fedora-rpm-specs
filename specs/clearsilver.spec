@@ -1,6 +1,6 @@
 Name:           clearsilver
 Version:        0.10.5
-Release:        84%{?dist}
+Release:        85%{?dist}
 Summary:        Fast and powerful HTML templating system
 # Technically, the license is "Neotonic ClearSilver", but it is a copy of 
 # ASL 1.1 with the trademarks as the only difference.
@@ -17,6 +17,8 @@ Patch5:         clearsilver-0.10.5-gcc5.patch
 Patch6:         clearsilver-configure-c99.patch
 Patch7:         pointers.patch
 Patch8:         overflow.patch
+# Use TypedData API needed for ruby 4.1
+Patch9:         clearsilver-ruby-4.1-TypedData.patch
 BuildRequires:  gcc
 BuildRequires:  zlib-devel
 BuildRequires:  httpd-devel
@@ -118,6 +120,9 @@ popd
 
 
 %changelog
+* Wed Dec 09 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 0.10.5-85
+- Use TypedData API needed for ruby4.1
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 0.10.5-84
 - Perl 5.44 rebuild
 

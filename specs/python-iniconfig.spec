@@ -57,6 +57,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %if %{with tests}
 %pytest -v

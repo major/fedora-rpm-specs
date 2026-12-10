@@ -2,7 +2,7 @@
 %global giturl      https://github.com/gap-packages/sophus
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        1.27
+Version:        1.28
 Release:        %autorelease
 Summary:        Computing in nilpotent Lie algebras
 
@@ -18,10 +18,10 @@ BuildOption(check): tst/testall.g
 
 BuildRequires:  gap(autodoc) >= 2016.01.21
 BuildRequires:  gap(autpgrp) >= 1.2
-BuildRequires:  gap-devel >= 4.8
+BuildRequires:  gap-devel >= 4.12
 
 Requires:       gap(autpgrp) >= 1.2
-Requires:       gap-core >= 4.8
+Requires:       gap-core >= 4.12
 
 Provides:       gap(Sophus) = %{version}-%{release}
 Provides:       gap(sophus) = %{version}-%{release}

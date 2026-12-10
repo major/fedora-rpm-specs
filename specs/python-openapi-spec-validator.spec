@@ -56,6 +56,7 @@ sed -r -i '/^--cov[-=]/d' pyproject.toml
 
 
 %check
+%pyproject_verify_license
 %pytest -m 'not network'
 %if %{with jsonschema_rs}
 OPENAPI_SPEC_VALIDATOR_SCHEMA_VALIDATOR_BACKEND=jsonschema-rs \

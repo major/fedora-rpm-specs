@@ -1,7 +1,7 @@
 Name:          lxqt-qtplugin
 Summary:       Qt plugin framework for LXQt Desktop Suite
 Version:       2.5.0
-Release:       1%{?dist}
+Release:       2%{?dist}
 License:       LGPL-2.1-only
 URL:           https://lxqt-project.org/
 Source0:       https://github.com/lxqt/lxqt-qtplugin/archive/%{version}/lxqt-qtplugin-%{version}.tar.gz
@@ -42,6 +42,9 @@ BuildRequires: pkgconfig(libexif)
 %{_libdir}/qt6/plugins/platformthemes/libqtlxqt.so
 
 %changelog
+* Wed Dec 09 2026 Jan Grulich <jgrulich@redhat.com> - 2.5.0-2
+- Rebuild (qt6)
+
 * Sun Nov 15 2026 Shawn W Dunn <sfalken@kalpadesktop.org> - 2.5.0-1
 - Update to 2.5.0
 

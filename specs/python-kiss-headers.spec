@@ -49,6 +49,7 @@ sed -i '/"--cov=kiss_headers --doctest-modules --cov-report=term-missing -rxXs"/
 %pyproject_save_files kiss_headers
 
 %check
+%pyproject_verify_license
 # Do not run tests that access external network
 %pytest -k 'not encode_decode and not httpbin and not parse_response'
 

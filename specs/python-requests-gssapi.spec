@@ -46,6 +46,7 @@ Requires:       python3-requests
 %pyproject_save_files %{s_name}
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest
 

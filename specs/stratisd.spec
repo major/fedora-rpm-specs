@@ -4,7 +4,7 @@
 %global dracutdir %(pkg-config --variable=dracutdir dracut)
 
 Name:           stratisd
-Version:        3.9.4
+Version:        3.9.5
 Release:        %autorelease
 Summary:        Daemon that manages block devices to create filesystems
 
@@ -38,10 +38,6 @@ BuildRequires:  dracut
 
 Requires:       xfsprogs
 Requires:       device-mapper-persistent-data
-Requires:       systemd-libs
-Requires:       dbus-libs
-Requires:       cryptsetup-libs
-Requires:       libblkid
 Requires:       cryptsetup
 
 # stratisd does not require clevis; it can be used in restricted environments

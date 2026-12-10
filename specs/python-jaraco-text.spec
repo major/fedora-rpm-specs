@@ -69,6 +69,7 @@ install -pm 0644 jaraco/text/Lorem\ ipsum.txt \
 %pyproject_save_files jaraco
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %if %{with tests}
 %pytest

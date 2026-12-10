@@ -42,6 +42,7 @@ Summary:        %{summary}
 %pyproject_save_files -l gsw
 
 %check
+%pyproject_verify_license
 %pytest
 
 %files -n python3-gsw -f %{pyproject_files}

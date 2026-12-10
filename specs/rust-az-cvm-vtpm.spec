@@ -15,6 +15,8 @@ Summary:        Package with shared code for Azure Confidential VMs
 License:        MIT
 URL:            https://crates.io/crates/az-cvm-vtpm
 Source:         %{crates_source}
+# Manually created patch for downstream crate metadata changes
+Patch:          az-cvm-vtpm-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

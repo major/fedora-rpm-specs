@@ -46,6 +46,7 @@ sed -i "s/\['python', 'yajl', 'yajl2', 'yajl2_cffi', 'yajl2_c']/\['python', 'yaj
 %pyproject_save_files -l %{srcname}
 
 %check
+%pyproject_verify_license
 %pyproject_check_import -e "ijson.backends.yajl*"
 %pytest
 

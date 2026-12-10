@@ -5,7 +5,7 @@
 %global crate platforms
 
 Name:           rust-platforms
-Version:        4.4.0
+Version:        4.4.1
 Release:        %autorelease
 Summary:        Rust platform registry with information about valid Rust platforms
 

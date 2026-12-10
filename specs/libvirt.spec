@@ -297,7 +297,7 @@
 Summary: Library providing a simple virtualization API
 Name: libvirt
 Version: 12.10.0
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND OFL-1.1
 URL: https://libvirt.org/
 
@@ -2746,6 +2746,9 @@ exit 0
 
 
 %changelog
+* Wed Dec  9 2026 Daniel P. Berrangé <berrange@redhat.com> - 12.10.0-4
+- Rebuild for wireshark
+
 * Thu Dec  3 2026 Daniel P. Berrangé <berrange@redhat.com> - 12.10.0-3
 - Fix dnsmasq hosts file permissions
 

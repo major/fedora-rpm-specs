@@ -51,6 +51,7 @@ export MAXMINDDB_USE_SYSTEM_LIBMAXMINDDB=1
 %pyproject_save_files %{pypi_name}
 
 %check
+%pyproject_verify_license
 %pytest
 
 %files doc

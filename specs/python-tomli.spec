@@ -65,6 +65,7 @@ export TOMLI_USE_MYPYC=1
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest
 

@@ -5,7 +5,7 @@
 %global crate icu_collator
 
 Name:           rust-icu_collator
-Version:        2.4.0
+Version:        2.4.1
 Release:        %autorelease
 Summary:        API for comparing strings according to language-dependent conventions
 

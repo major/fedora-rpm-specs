@@ -64,6 +64,7 @@ currently only supports the older 2003 specification.
 %pyproject_save_files %{srcname}
 
 %check
+%pyproject_verify_license
 %if %{without hypothesis}
 %pytest --ignore=tests/test_idna_properties.py
 %else

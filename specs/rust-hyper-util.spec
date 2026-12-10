@@ -5,7 +5,7 @@
 %global crate hyper-util
 
 Name:           rust-hyper-util
-Version:        0.1.21
+Version:        0.1.22
 Release:        %autorelease
 Summary:        Hyper utilities
 

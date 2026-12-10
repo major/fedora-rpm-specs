@@ -69,12 +69,16 @@ Requires: rocm-filesystem
 
 # Make directories users of rocm-rpm-modules will install to
 %global modules_gpu_list gfx8 gfx9 gfx10 gfx11 gfx12 gfx906 gfx908 gfx90a gfx942 gfx950 gfx1031 gfx1036 gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 gfx1200 gfx1201
-for gpu in %{modules_gpu_list}
-do
+for gpu in %{modules_gpu_list}; do
     mkdir -p %{buildroot}%{pkg_prefix}/%{pkg_libdir}/rocm/$gpu/lib/cmake
     mkdir -p %{buildroot}%{pkg_prefix}/%{pkg_libdir}/rocm/$gpu/bin
     mkdir -p %{buildroot}%{pkg_prefix}/%{pkg_libdir}/rocm/$gpu/include
 done
+for gpu in %{modules_gpu_list}; do
+    for dir in "" /bin /include /lib /lib/cmake; do
+        echo "%%dir %{pkg_prefix}/%{pkg_libdir}/rocm/$gpu$dir"
+    done
+done > gpu.files
 mkdir -p %{buildroot}%{pkg_prefix}/%{pkg_libdir}/rocm/lib/cmake
 mkdir -p %{buildroot}%{pkg_prefix}/%{pkg_libdir}/rocm/bin
 mkdir -p %{buildroot}%{pkg_prefix}/%{pkg_libdir}/rocm/include
@@ -89,7 +93,7 @@ mkdir -p %{buildroot}%{pkg_prefix}/%{pkg_libdir}/cmake
 mkdir -p %{buildroot}%{pkg_prefix}/%{pkg_libdir}/pkgconfig
 %endif
 
-%files
+%files -f gpu.files
 %if %{with compat}
 %dir %{pkg_prefix}/
 %dir %{pkg_prefix}/bin
@@ -106,116 +110,6 @@ mkdir -p %{buildroot}%{pkg_prefix}/%{pkg_libdir}/pkgconfig
 %dir %{pkg_prefix}/%{pkg_libdir}/rocm/bin
 %dir %{pkg_prefix}/%{pkg_libdir}/rocm/include
 %dir %{pkg_prefix}/%{pkg_libdir}/rocm/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx8
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx8/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx8/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx8/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx8/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx9
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx9/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx9/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx9/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx9/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx10
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx10/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx10/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx10/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx10/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx11
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx11/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx11/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx11/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx11/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx12
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx12/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx12/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx12/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx12/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx906
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx906/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx906/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx906/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx906/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx908
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx908/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx908/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx908/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx908/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx90a
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx90a/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx90a/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx90a/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx90a/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx942
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx942/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx942/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx942/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx942/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx950
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx950/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx950/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx950/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx950/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1031
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1031/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1031/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1031/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1031/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1036
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1036/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1036/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1036/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1036/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1100
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1100/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1100/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1100/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1100/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1101
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1101/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1101/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1101/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1101/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1102
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1102/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1102/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1102/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1102/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1103
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1103/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1103/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1103/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1103/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1150
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1150/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1150/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1150/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1150/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1151
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1151/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1151/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1151/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1151/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1152
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1152/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1152/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1152/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1152/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1153
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1153/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1153/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1153/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1153/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1200
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1200/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1200/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1200/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1200/lib/cmake
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1201
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1201/bin
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1201/include
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1201/lib
-%dir %{pkg_prefix}/%{pkg_libdir}/rocm/gfx1201/lib/cmake
 
 %changelog
 %autochangelog

@@ -69,6 +69,7 @@ ln -s stestr-3 %{buildroot}/%{_bindir}/stestr-%{python3_version}
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import -e stestr.tests.*
 %pytest -k "not test_empty_with_pretty_out"
 

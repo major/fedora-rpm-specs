@@ -40,6 +40,7 @@ A client library for accessing the Forgejo API
 %pyproject_save_files %pypi_name -L
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 %files -n python3-%{pypi_name} -f %{pyproject_files}

@@ -61,6 +61,7 @@ tomcli set pyproject.toml lists str "tool.hatch.build.targets.wheel.packages" %{
 %pyproject_save_files -l %{modname}
 
 %check
+%pyproject_verify_license
 %if %{with tests}
 %pytest
 %else

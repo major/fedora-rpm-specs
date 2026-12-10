@@ -73,6 +73,7 @@ done
 
 
 %check
+%pyproject_verify_license
 export PIP_INDEX_URL=http://host.invalid./
 export PIP_NO_DEPS=yes
 %pytest -Wdefault -rs --run-optional %{!?with_jupyter:no_}jupyter

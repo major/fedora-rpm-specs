@@ -78,6 +78,7 @@ Summary:        %{summary}
 %pyproject_save_files -l %{srcname}
 
 %check
+%pyproject_verify_license
 # Run import tests to verify the package can be imported
 %pyproject_check_import %{srcname} -e openai.helpers -e openai.helpers.*
 

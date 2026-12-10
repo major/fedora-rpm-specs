@@ -18,7 +18,7 @@
 
 # https://github.com/gohugoio/hugo
 %global goipath         github.com/gohugoio/hugo
-Version:                0.171.1
+Version:                0.172.0
 
 %gometa -L -f
 

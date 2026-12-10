@@ -1,12 +1,12 @@
 Summary: A text file browser similar to more, but better
 Name: less
 Version: 710
-Release: 2%{?dist}
+Release: 3%{?dist}
 # less dual license GPL-3.0-only OR BSD-2-Clause
 # lesspipe GPL-2.0-or-later
 License: (GPL-3.0-only OR BSD-2-Clause) AND GPL-2.0-or-later
 Source0: https://www.greenwoodsoftware.com/less/%{name}-%{version}.tar.gz
-%global lesspipe_version 2.28
+%global lesspipe_version 2.30
 Source1: https://github.com/wofr06/lesspipe/archive/refs/tags/v%{lesspipe_version}.tar.gz#/lesspipe-%{lesspipe_version}.tar.gz
 Source2: less.sh
 Source3: less.csh
@@ -17,7 +17,6 @@ Patch8: less-458-lessecho-usage.patch
 Patch9: less-458-less-filters-man.patch
 Patch11: less-458-old-bot-in-help.patch
 Patch13: less-436-help.patch
-Patch14: lesspipe-gpg-fix.patch
 URL: https://www.greenwoodsoftware.com/less/
 BuildRequires: ncurses-devel
 BuildRequires: autoconf automake libtool
@@ -64,7 +63,6 @@ mv lesspipe-%{lesspipe_version} lesspipe-src
 %patch -P 9 -p1 -b .less-filters-man
 %patch -P 11 -p1 -b .old-bot
 %patch -P 13 -p1 -b .help
-%patch -P 14 -p1 -b .gpg-fix
 
 # get consistent result localy and on builders
 sed -i -e 's|"#!/usr/bin/env $selected_shell"|"#!$shellcmd"|' -e '/ZSH_/d' lesspipe-src/configure
@@ -114,6 +112,9 @@ popd
 %{_bindir}/archive_color
 
 %changelog
+* Wed Dec 09 2026 Michal Hlavinka <mhlavink@redhat.com> - 710-3
+- update lesspipe to 2.30
+
 * Mon Nov 02 2026 Michal Hlavinka <mhlavink@redhat.com> - 710-2
 - fix parsing gpg files "GPG symmetrically encrypted data" (rhbz#2562986)
 

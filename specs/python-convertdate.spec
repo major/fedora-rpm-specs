@@ -33,6 +33,7 @@ Julian, Mayan and Persian.
 %autosetup -n %{pypi_name}-%{version}
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 %install

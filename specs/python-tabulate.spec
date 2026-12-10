@@ -80,6 +80,7 @@ install -t '%{buildroot}%{_mandir}/man1' -D -m 0644 -p '%{SOURCE1}'
 
 
 %check
+%pyproject_verify_license
 export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_check_import
 

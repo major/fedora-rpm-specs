@@ -3,8 +3,8 @@
 ExcludeArch: %{ix86}
 
 Name:    calendarsupport
-Version: 26.11.90
-Release: 3%{?dist}
+Version: 26.12.0
+Release: 1%{?dist}
 Summary: KDE PIM library for calendar and event handling
 
 License: BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-or-later AND (GPL-2.0-only OR GPL-3.0-only)
@@ -85,6 +85,9 @@ Developer Documentation files for %{name} for use with KDevelop or QtCreator.
 %files doc
 
 %changelog
+* Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
+- 26.12.0
+
 * Sun Nov 29 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-3
 - Undid obsoletes (It hasn't been released yet)
 

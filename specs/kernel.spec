@@ -167,13 +167,13 @@ Summary: The Linux kernel
 %define specrpmversion 7.4.0
 %define specversion 7.4.0
 %define patchversion 7.4
-%define pkgrelease 0.rc6.261208g36727e33dc6a.47
+%define pkgrelease 0.rc6.261209gb83b037f934e.48
 %define kversion 7
-%define tarfile_release 7.4-rc6-3-g36727e33dc6a
+%define tarfile_release 7.4-rc6-19-gb83b037f934e
 # This is needed to do merge window version magic
 %define patchlevel 4
 # The Release tag, including the configurable %%{?dist} tag
-%define specrelease 0.rc6.261208g36727e33dc6a.47%{?buildid}%{?dist}
+%define specrelease 0.rc6.261209gb83b037f934e.48%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 7.4.0
 
@@ -4613,9 +4613,12 @@ fi\
 #
 #
 %changelog
-* Tue Dec 08 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.36727e33dc6a.47]
+* Wed Dec 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b83b037f934e.48]
 - Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
 - sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+
+* Wed Dec 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b83b037f934e.47]
+- Linux v7.4.0-0.rc6.b83b037f934e
 
 * Tue Dec 08 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.36727e33dc6a.46]
 - Linux v7.4.0-0.rc6.36727e33dc6a

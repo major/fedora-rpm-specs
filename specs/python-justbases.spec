@@ -37,6 +37,7 @@ Python numbers.
 %pyproject_save_files -l justbases
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 %files -n python3-%{srcname} -f %{pyproject_files}

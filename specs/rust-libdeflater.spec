@@ -5,7 +5,7 @@
 %global crate libdeflater
 
 Name:           rust-libdeflater
-Version:        1.26.1
+Version:        1.27.0
 Release:        %autorelease
 Summary:        Bindings to libdeflate for DEFLATE
 

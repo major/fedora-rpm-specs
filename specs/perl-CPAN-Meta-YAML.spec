@@ -13,8 +13,8 @@
 %endif
 
 Name:		perl-CPAN-Meta-YAML
-Version:	0.020
-Release:	528%{?dist}
+Version:	0.021
+Release:	1%{?dist}
 Summary:	Read and write a subset of YAML for CPAN Meta files
 License:	GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:		https://metacpan.org/release/CPAN-Meta-YAML
@@ -35,7 +35,6 @@ BuildRequires:	perl(Scalar::Util)
 BuildRequires:	perl(strict)
 BuildRequires:	perl(warnings)
 # Tests:
-BuildRequires:	perl(base)
 # CPAN::Meta requires CPAN::Meta::YAML
 %if 0%{!?perl_bootstrap:1}
 BuildRequires:	perl(CPAN::Meta) >= 2.120900
@@ -69,6 +68,11 @@ This module implements a subset of the YAML specification for use in reading
 and writing CPAN metadata files like META.yml and MYMETA.yml. It should not be
 used for any other general YAML parsing or generation task.
 
+This module is currently derived from YAML::Tiny by Adam Kennedy. If there are
+bugs in how it parses a particular META.yml file, please file a bug report in
+the YAML::Tiny bug-tracker:
+http://rt.cpan.org/NoAuth/ReportBug.html?Queue=YAML-Tiny
+
 %prep
 %setup -q -n CPAN-Meta-YAML-%{version}
 
@@ -93,6 +97,11 @@ make test TEST_FILES="xt/*/*.t"
 %{_mandir}/man3/CPAN::Meta::YAML.3*
 
 %changelog
+* Wed Dec  9 2026 Paul Howarth <paul@city-fan.org> - 0.021-1
+- Update to 0.21
+  - Generated from ETHER/YAML-Tiny-1.77.tar.gz
+  - Fix a problematic regex (CVE-2026-147192)
+
 * Thu Jul 23 2026 Jitka Plesnikova <jplesnik@redhat.com> - 0.020-528
 - Perl 5.44 re-rebuild of bootstrapped packages
 

@@ -57,6 +57,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION="%{version}"
 %pyproject_save_files %{srcname}
 
 %check
+%pyproject_verify_license
 # test_console expects /usr/bin/pipdeptree to exists
 # test_custom_interpreter doesn't work
 %pytest -vvv -k "not test_console and not test_custom_interpreter"

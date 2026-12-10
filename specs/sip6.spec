@@ -43,6 +43,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_save_files -l sipbuild
 
 %check
+%pyproject_verify_license
 %pytest
 
 

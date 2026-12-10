@@ -7,7 +7,7 @@
 #
 %global wp_content %{_datadir}/wordpress/wp-content
 
-%global upstream_version 7.1.5
+%global upstream_version 7.2
 #global upstream_prever  RC5
 #global upstream_lower   rc5
 
@@ -32,7 +32,7 @@ Source5:    wordpress-minify.php
 
 # Patch out copyrighted text of Hello, Dolly
 # (and replace it with Free Software Song)
-Patch0: wordpress-6.8-hello.patch
+Patch0: wordpress-7.2-hello.patch
 # Adjust tinymce's media plugin not to use its SWF plugin. This changes
 # 'p.getParam("flash_video_player_url",u.convertUrl(u.url+"/moxieplayer.swf"))'
 # to 'false'
@@ -94,9 +94,9 @@ Requires: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
 # grep "SIMPLEPIE_VERSION'" wordpress/wp-includes/class-simplepie.php
 Provides: bundled(php-simplepie) = 1.9.0
 # grep ' VERSION '  wordpress/wp-includes/ID3/getid3.php
-Provides: bundled(php-getid3) = 1.9.25
+Provides: bundled(php-getid3) = 1.9.28
 # grep ' VERSION ' wordpress/wp-includes/PHPMailer/PHPMailer.php
-Provides: bundled(php-phpmailer)  = 7.1.1
+Provides: bundled(php-phpmailer)  = 7.2.0
 Provides: wordpress-mu = %{version}-%{release}
 Obsoletes: wordpress-mu < 2.9.3
 
@@ -245,6 +245,9 @@ end
 
 
 %changelog
+* Wed Dec  9 2026 Remi Collet <remi@remirepo.net> -7.2-1
+- WordPress 7.2 “Vince”
+
 * Thu Nov 19 2026 Remi Collet <remi@remirepo.net> -7.1.5-1
 - WordPress 7.1.5 Security Release
 

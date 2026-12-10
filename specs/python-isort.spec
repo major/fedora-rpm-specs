@@ -35,6 +35,7 @@ Python %{python3_pkgversion} version.
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 %install

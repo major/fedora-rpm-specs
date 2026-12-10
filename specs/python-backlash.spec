@@ -54,6 +54,7 @@ ln -sfv /usr/share/fonts/open-sans/OpenSans-Regular.ttf %{buildroot}/%{python3_s
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 

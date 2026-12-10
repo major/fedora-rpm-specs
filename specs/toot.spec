@@ -45,6 +45,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION='%{version}'
 %pyproject_save_files %{modname}
 
 %check
+%pyproject_verify_license
 %pytest -k "not test_console" --ignore=tests/tui/test_rich_text.py
 
 %files -n %{modname} -f %{pyproject_files}

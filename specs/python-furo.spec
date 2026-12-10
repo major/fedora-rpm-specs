@@ -106,6 +106,11 @@ nodeenv --node=system --prebuilt --clean-src $PWD/.nodeenv
 %{py3_test_envvars} sphinx-build -b html docs html
 rm -rf html/{.buildinfo,.doctrees}
 
+# to avoid every consumer getting rpmlint errors like:
+#   python3-pytest.noarch: E: zero-length /usr/share/doc/python3-pytest/html/en/_static/scripts/furo-extensions.js
+ext="%{buildroot}%{python3_sitelib}/furo/theme/furo/static/scripts/furo-extensions.js"
+test -f "$ext" && ! test -s "$ext" && echo "/* intentionally empty */" > "$ext"
+
 %check
 # The tests require web access.  If any tests show up that can be run without a
 # network, do this:

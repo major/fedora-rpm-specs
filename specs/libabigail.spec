@@ -11,7 +11,7 @@
 
 Name: libabigail
 Version: 3.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Set of ABI analysis tools
 
 License: Apache-2.0 WITH LLVM-exception
@@ -22,6 +22,7 @@ BuildRequires: git
 BuildRequires: libbpf-devel
 BuildRequires: binutils-devel
 BuildRequires: gcc-c++
+BuildRequires: libatomic
 BuildRequires: libtool
 # Use elfutils-devel >= 0.197 because it does have thread-safety
 # enabled.
@@ -181,6 +182,10 @@ time make -j%{para_num} check-self-compare || (cat tests/test-suite.log && exit 
 %endif
 
 %changelog
+* Wed Dec 9 2026 Dodji Seketeli <dodji@seketeli.org> - 3.1-2
+- Add BuildRequires: libatomic
+  This is for Fedora versions <= 43 and EPEL 9/10.
+
 * Mon Dec 7 2026 Dodji Seketeli <dodji@seketeli.org> - 3.1-1
 - Update to upstream 3.1 tarball
 - Drop the previous patches that are now part of the 3.1 release:

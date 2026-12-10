@@ -22,6 +22,7 @@ Name: selinux-policy
 Version: 45.28
 Release: 1%{?dist}
 License: GPL-2.0-or-later
+VCS: git:https://github.com/fedora-selinux/selinux-policy.git
 Source: %{giturl}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
 Source1: Makefile.devel
 Source2: selinux-policy.conf

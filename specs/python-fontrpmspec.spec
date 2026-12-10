@@ -50,6 +50,7 @@ This package contains the end-user executables for %{srcname}.
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 

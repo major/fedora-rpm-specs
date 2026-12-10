@@ -40,6 +40,7 @@ sed -i -e 's/==[0-9.]*//g' pyproject.toml
 %pyproject_save_files pytest_tldr
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %tox
 

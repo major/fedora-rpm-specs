@@ -5,16 +5,13 @@
 %global crate purl
 
 Name:           rust-purl
-Version:        0.1.6
+Version:        0.2.0
 Release:        %autorelease
 Summary:        Package URL implementation with customizable package types
 
 License:        MIT
 URL:            https://crates.io/crates/purl
 Source:         %{crates_source}
-# * Fix missing LICENSE file in published crate:
-#   https://github.com/phylum-dev/purl/pull/33
-Source10:       https://github.com/phylum-dev/purl/raw/refs/tags/v%{version}/LICENSE
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -84,18 +81,6 @@ use the "serde" feature of the "%{crate}" crate.
 %files       -n %{name}+serde-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+smartstring-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+smartstring-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "smartstring" feature of the "%{crate}" crate.
-
-%files       -n %{name}+smartstring-devel
-%ghost %{crate_instdir}/Cargo.toml
-
 %package     -n %{name}+unicase-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -110,7 +95,6 @@ use the "unicase" feature of the "%{crate}" crate.
 
 %prep
 %autosetup -n %{crate}-%{version} -p1
-cp -p '%{SOURCE10}' .
 %cargo_prep
 
 %generate_buildrequires

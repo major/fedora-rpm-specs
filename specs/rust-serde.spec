@@ -6,7 +6,7 @@
 %global crate serde
 
 Name:           rust-serde
-Version:        1.0.229
+Version:        1.0.230
 Release:        %autorelease
 Summary:        Generic serialization/deserialization framework
 

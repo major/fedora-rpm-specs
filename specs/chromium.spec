@@ -280,8 +280,8 @@
 %endif
 
 Name:	chromium
-Version: 158.0.8127.107
-Release: 2%{?dist}
+Version: 159.0.8154.58
+Release: 1%{?dist}
 Summary: A WebKit (Blink) powered web browser that Google doesn't want you to use
 Url: http://www.chromium.org/Home
 License: BSD-3-Clause AND LGPL-2.1-or-later AND Apache-2.0 AND IJG AND MIT AND GPL-2.0-or-later AND ISC AND OpenSSL AND (MPL-1.1 OR GPL-2.0-only OR LGPL-2.0-only)
@@ -321,6 +321,9 @@ Patch25: chromium-153-ftbfs-pipewire-api.patch
 # fix FTBFS with TypeScript Go
 Patch26: chromium-typescript-vendor.patch
 
+# Fix FTBFS with gtk4
+Patch27: chromium-FTBFS-gtk4.patch
+
 # disable enterprise_companion_integration_tests due to Unresolved dependencies
 Patch31: chromium-145-disable-enterprise_companion_integration_tests.patch
 
@@ -341,6 +344,9 @@ Patch93: chromium-csss_style_sheet.patch
 
 # revert the patch to fix the build error: "ld.lld: error: undefined symbol: __sanitizer_set_death_callback"
 Patch94: chromium-148-v8-sanitize-build-error.patch
+
+# Fix ERROR Unresolved dependencies
+Patch95: chromium-zstd-header-deps.patch
 
 # FTBFS - error: cannot find attribute `sanitize` in this scope
 #    --> ../../third_party/crabbyavif/src/src/capi/io.rs:210:41
@@ -387,7 +393,10 @@ Patch311: chromium-123-fstack-protector-strong.patch
 # llvm <= 22
 # clang++: error: unknown argument: '-fno-lifetime-dse'
 # unknown warning option -Wno-nontrivial-memcall
-Patch316: chromium-153-clang++-unknown-argument.patch
+Patch316: chromium-llvm-22-unknown-argument.patch
+# llvm <= 23.1
+# error: invalid value 'typefunchashpointersplit' in '-falloc-token-mode=typefunchashpointersplit'
+Patch317: chromium-llvm-23.1-unknown-argument.patch
 
 Patch318: memory-allocator-dcheck-assert-fix.patch
 
@@ -465,7 +474,6 @@ Patch396: skia-vsx-instructions.patch
 Patch397: 0001-Implement-support-for-ppc64-on-Linux.patch
 Patch398: 0001-Implement-support-for-PPC64-on-Linux.patch
 Patch399: 0001-Force-baseline-POWER8-AltiVec-VSX-CPU-features-when-.patch
-Patch400: 0002-Add-pregenerated-config-for-libaom-on-ppc64.patch
 Patch401: fix-rustc.patch
 Patch402: fix-rust-linking.patch
 Patch403: fix-breakpad-compile.patch
@@ -1077,6 +1085,7 @@ Qt6 UI for chromium.
 %endif
 %patch -P25 -p1 -b .ftbfs-pipewire-api
 %patch -P26 -p1 -b .typescript-vendor
+%patch -P27 -p1 -b .ftbfs-gtk4
 %patch -P31 -p1 -b .disable-enterprise_companion_integration_tests
 
 %if ! %{bundlebrotli}
@@ -1096,6 +1105,7 @@ Qt6 UI for chromium.
 %patch -P92 -p1 -b .nodejs-checkversion
 %patch -P93 -p1 -b .ftbfs-csss_style_sheet
 %patch -P94 -p1 -R -b .v8-sanitize-build-error
+%patch -P95 -p1 -b .zstd-header-deps
 %patch -P96 -p1 -b .crabbyavif-ftbfs-old-rust
 
 %if ! %{bundleffmpegfree}
@@ -1115,14 +1125,14 @@ Qt6 UI for chromium.
 %patch -P150 -p1 -b .qt6
 
 %patch -P300 -p1 -b .swiftshader-missing-include
+%patch -P310 -p1 -b .rust-FTBFS-suppress-warnings
+%patch -P311 -p1 -b .fstack-protector-strong
 
 # llvm version <= 22 on f44/el9/epel10.3
 %if 0%{?fedora} == 44 || 0%{?rhel} == 9 || (0%{?rhel} == 10 && 0%{?rhel_minor_version} < 4)
-%patch -P316 -p1 -b .clang++-unknown-argument
+%patch -P316 -p1 -b .llwm-21-unknown-argument
 %endif
-
-%patch -P310 -p1 -b .rust-FTBFS-suppress-warnings
-%patch -P311 -p1 -b .fstack-protector-strong
+%patch -P317 -p1 -b .llvm-23.1-unknown-argument
 
 %if 0%{?rhel} && 0%{?rhel} < 10
 %patch -P354 -p1 -b .split-threshold-for-reg-with-hint
@@ -1179,7 +1189,6 @@ Qt6 UI for chromium.
 %patch -P397 -p1 -b .0001-Implement-support-for-ppc64-on-Linux
 %patch -P398 -p1 -b .0001-Implement-support-for-PPC64-on-Linux
 %patch -P399 -p1 -b .0001-Force-baseline-POWER8-AltiVec-VSX-CPU-features-when-
-%patch -P400 -p1 -b .0002-Add-pregenerated-config-for-libaom-on-ppc64
 %patch -P401 -p1 -b .fix-rustc
 %patch -P402 -p1 -b .fix-rust-linking
 %patch -P403 -p1 -b .fix-breakpad-compile
@@ -1269,6 +1278,21 @@ ln -sf %{_includedir}/simdutf.h third_party/simdutf/simdutf.h
 if ! grep -q '^check_includes_strict' build/config/BUILDCONFIG.gn ; then
   sed -i '1i # Disable gn strict include checking (default since gn 5262954)\ncheck_includes_strict = false\n' build/config/BUILDCONFIG.gn
 fi
+
+# Regenerate ppc64le rtcd headers for libaom
+%ifarch ppc64le
+CFG="third_party/libaom/source/config/linux/ppc64/config"
+SRC="third_party/libaom/source/libaom"
+
+perl "$SRC/cmake/rtcd.pl" --arch=ppc64 --sym=av1_rtcd \
+  --config="$CFG/aom_config.h" "$SRC/av1/common/av1_rtcd_defs.pl" > "$CFG/av1_rtcd.h"
+
+perl "$SRC/cmake/rtcd.pl" --arch=ppc64 --sym=aom_dsp_rtcd \
+  --config="$CFG/aom_config.h" "$SRC/aom_dsp/aom_dsp_rtcd_defs.pl" > "$CFG/aom_dsp_rtcd.h"
+
+perl "$SRC/cmake/rtcd.pl" --arch=ppc64 --sym=aom_scale_rtcd \
+  --config="$CFG/aom_config.h" "$SRC/aom_scale/aom_scale_rtcd.pl" > "$CFG/aom_scale_rtcd.h"
+%endif
 
 # Unpack official Rust 1.100.0 source (pre-vendored with .cargo/config.toml included)
 tar xf %{SOURCE20} -C %{_builddir}
@@ -1457,7 +1481,7 @@ pushd third_party/rust-toolchain/crubit/lib/third_party/crubit
 export RUSTC="%{_builddir}/rust-sysroot/bin/rustc"
 RUSTC_BOOTSTRAP=1 \
 RUSTFLAGS="-Clink-args=-Wl,-z,origin -Clink-args=-Wl,-rpath,\$ORIGIN/../lib" \
-${STAGE0_CARGO} build --offline --locked --release -p cc_bindings_from_rs --bin cc_bindings_from_rs
+${STAGE0_CARGO} build -j %{numjobs} --offline --locked --release -p cc_bindings_from_rs --bin cc_bindings_from_rs
 
 mkdir -p "${CHROMIUM_ROOT}/third_party/rust-toolchain/crubit/bin"
 cp -a target/release/cc_bindings_from_rs "${CHROMIUM_ROOT}/third_party/rust-toolchain/crubit/bin/"
@@ -1870,11 +1894,9 @@ pushd %{chromebuilddir}
 %if %{build_chrome_management_service}
 	cp -a chrome_management_service %{buildroot}%{chromium_path}/chrome-management-service
 %endif
-	%ifarch x86_64 aarch64 ppc64le
-		cp -a libvk_swiftshader.so %{buildroot}%{chromium_path}
-		cp -a libvulkan.so.1 %{buildroot}%{chromium_path}
-		cp -a vk_swiftshader_icd.json %{buildroot}%{chromium_path}
-	%endif
+	cp -a libvk_swiftshader.so %{buildroot}%{chromium_path}
+	cp -a libvulkan.so.1 %{buildroot}%{chromium_path}
+	cp -a vk_swiftshader_icd.json %{buildroot}%{chromium_path}
 	cp -a chrome %{buildroot}%{chromium_path}/chromium-browser
 	cp -a chrome_sandbox %{buildroot}%{chromium_path}/chrome-sandbox
 	cp -a chrome_crashpad_handler %{buildroot}%{chromium_path}/chrome_crashpad_handler
@@ -2087,6 +2109,282 @@ fi
 %endif
 
 %changelog
+* Wed Dec 09 2026 Than Ngo <than@redhat.com> - 159.0.8154.58-1
+- Update to 159.0.8154.58, fix 273 CVEs
+  * CVE-2026-147852: Improper input validation in FileSystem
+  * CVE-2026-147853: Incorrect authorization in Paint
+  * CVE-2026-147854: Improper input validation in Navigation
+  * CVE-2026-147855: Use after free in Ozone
+  * CVE-2026-147856: Uninitialized resource in GPU
+  * CVE-2026-147857: Use after free in WebMCP
+  * CVE-2026-147858: Incorrect provision of specified functionality in WebRTC
+  * CVE-2026-147859: Missing authorization in Core
+  * CVE-2026-147860: Incorrect authorization in Mobile
+  * CVE-2026-147861: Incorrect authorization in Network
+  * CVE-2026-147862: Use after free in Compositing
+  * CVE-2026-147863: Incorrect type conversion or cast in Skia
+  * CVE-2026-147864: Uninitialized resource in ANGLE
+  * CVE-2026-147865: Improper control of a resource through its lifetime in Skia
+  * CVE-2026-147866: Incorrect authorization in Passwords
+  * CVE-2026-147867: Incorrect authorization in DevTools
+  * CVE-2026-147868: Use after free in PDFium
+  * CVE-2026-147869: Incorrect authorization in Network
+  * CVE-2026-147870: Use after free in Images
+  * CVE-2026-147871: Incorrect authorization in Paint
+  * CVE-2026-147872: Incorrect authorization in DevTools
+  * CVE-2026-147873: Uninitialized resource in WebXR
+  * CVE-2026-147874: Uninitialized resource in GPU
+  * CVE-2026-147875: Use after free in WebView
+  * CVE-2026-147876: Information leak in Autofill
+  * CVE-2026-147877: Use after free in Media
+  * CVE-2026-147878: Uninitialized resource in ANGLE
+  * CVE-2026-147879: Buffer overflow in DevTools
+  * CVE-2026-147880: Use after free in Cast
+  * CVE-2026-147881: Buffer overflow in GPU
+  * CVE-2026-147882: Uninitialized resource in ANGLE
+  * CVE-2026-147883: Incorrect reference resolution in DevTools
+  * CVE-2026-147884: Out of bounds read in ANGLE
+  * CVE-2026-147885: Incorrect authorization in Core
+  * CVE-2026-147886: Missing authorization in Headless
+  * CVE-2026-147887: Incorrect reference resolution in DevTools
+  * CVE-2026-147888: Race condition in V8
+  * CVE-2026-147889: Incorrect authorization in Bindings
+  * CVE-2026-147890: Use after free in USB
+  * CVE-2026-147891: Use after free in Device
+  * CVE-2026-147892: Information leak in ProtocolHandling
+  * CVE-2026-147893: Incorrect authorization in DevTools
+  * CVE-2026-147894: Uninitialized resource in ANGLE
+  * CVE-2026-147895: Use after free in Loader
+  * CVE-2026-147896: Use after free in Media
+  * CVE-2026-147897: Use after free in Google Lens
+  * CVE-2026-147898: Incorrect authorization in Payments
+  * CVE-2026-147899: Incorrect authorization in Glic
+  * CVE-2026-147900: Incorrect authorization in Paint
+  * CVE-2026-147901: Privilege elevation in Sandbox
+  * CVE-2026-147902: Concurrent execution using shared resource with improper synchronization in V8
+  * CVE-2026-147903: Use of released resource in Skia
+  * CVE-2026-147904: Information leak in HTML
+  * CVE-2026-147905: Use after free in Views
+  * CVE-2026-147906: Missing authorization in Chromoting
+  * CVE-2026-147907: Uninitialized resource in ANGLE
+  * CVE-2026-147908: Information leak in Autofill
+  * CVE-2026-147909: Use after free in Google Lens
+  * CVE-2026-147910: Out of bounds write in GPU
+  * CVE-2026-147911: Use after free in DNS
+  * CVE-2026-147912: Out of bounds read in Fonts
+  * CVE-2026-147913: Use after free in ANGLE
+  * CVE-2026-147914: Privilege elevation in Core
+  * CVE-2026-147915: Uninitialized resource in ANGLE
+  * CVE-2026-147916: Out of bounds read in ANGLE
+  * CVE-2026-147917: Confused deputy in Network
+  * CVE-2026-147918: UI misrepresentation in Browser
+  * CVE-2026-147919: Improper input validation in Save to Drive
+  * CVE-2026-147920: Use after free in Device
+  * CVE-2026-147921: Use after free in Autofill
+  * CVE-2026-147922: Use of uninitialized variable in ANGLE
+  * CVE-2026-147923: Missing authorization in Passwords
+  * CVE-2026-147924: Information leak in MediaRecording
+  * CVE-2026-147925: Race condition in Views
+  * CVE-2026-147926: Race condition in Canvas
+  * CVE-2026-147927: Buffer overflow in CrashReporting
+  * CVE-2026-147928: Information leak in Viz
+  * CVE-2026-147929: Improper neutralization of special elements in output used by a downstream component in Printing
+  * CVE-2026-147930: Missing authorization in ReaderMode
+  * CVE-2026-147931: Buffer overflow in Fonts
+  * CVE-2026-147932: Missing authorization in WebView
+  * CVE-2026-147933: Buffer overflow in ANGLE
+  * CVE-2026-147934: Information leak in Prefetch
+  * CVE-2026-147935: Race condition in Autofill
+  * CVE-2026-147936: Uninitialized resource in Audio
+  * CVE-2026-147937: Use after free in WebAudio
+  * CVE-2026-147938: Memory corruption in Media
+  * CVE-2026-147939: Use after free in Chromoting
+  * CVE-2026-147940: Incorrect authorization in CustomElements
+  * CVE-2026-147941: Out of bounds write in ANGLE
+  * CVE-2026-147942: Privilege elevation in Workers
+  * CVE-2026-147943: Observable discrepancy in Autofill
+  * CVE-2026-147944: Incorrect authorization in Interstitials
+  * CVE-2026-147945: Incorrect reference resolution in ANGLE
+  * CVE-2026-147946: UI misrepresentation in Payments
+  * CVE-2026-147947: Origin validation error in Offline
+  * CVE-2026-147948: Observable discrepancy in Privacy
+  * CVE-2026-147949: Incorrect authorization in WebView
+  * CVE-2026-147950: Use after free in Extensions
+  * CVE-2026-147951: Improper state validation in Interstitials
+  * CVE-2026-147952: Improper state validation in V8
+  * CVE-2026-147953: Missing authorization in ChromeDriver
+  * CVE-2026-147954: Use after free in Proxy
+  * CVE-2026-147955: Out of bounds write in Tint
+  * CVE-2026-147956: Use after free in Core
+  * CVE-2026-147957: Incorrect authorization in Modularization
+  * CVE-2026-147958: Incorrect authorization in Interstitials
+  * CVE-2026-147959: Protection mechanism failure in ReaderMode
+  * CVE-2026-147960: Use after free in Blink
+  * CVE-2026-147961: Incorrect authorization in Autofill
+  * CVE-2026-147962: Use after free in FileSystem
+  * CVE-2026-147963: Use after free in Desktop
+  * CVE-2026-147964: Use after free in PDFium
+  * CVE-2026-147965: Out of bounds write in Tint
+  * CVE-2026-147966: Use after free in DOM
+  * CVE-2026-147967: Use after free in Bindings
+  * CVE-2026-147968: Incorrect authorization in DevTools
+  * CVE-2026-147969: Incorrect authorization in Autofill
+  * CVE-2026-147970: Buffer overflow in ShapeDetection
+  * CVE-2026-147971: Uninitialized resource in Skia
+  * CVE-2026-147972: Type confusion in Extensions
+  * CVE-2026-147973: Privilege elevation in OptimizationGuide
+  * CVE-2026-147974: UI misrepresentation in Browser
+  * CVE-2026-147975: Type confusion in Extensions
+  * CVE-2026-147976: Uninitialized resource in Internals
+  * CVE-2026-147977: Missing authorization in SplitView
+  * CVE-2026-147978: Race condition in Extensions
+  * CVE-2026-147979: Improper state validation in Canvas
+  * CVE-2026-147980: Incorrect authorization in Media
+  * CVE-2026-147981: Missing authorization in Actor
+  * CVE-2026-147982: Use after free in Browser
+  * CVE-2026-147983: Information leak in Animation
+  * CVE-2026-147984: Out of bounds read in CSS
+  * CVE-2026-147985: Out of bounds read in Instrumentation
+  * CVE-2026-147986: Information leak in Paint
+  * CVE-2026-147987: Memory corruption in ANGLE
+  * CVE-2026-147988: Security issue in Desktop
+  * CVE-2026-147989: Use of uninitialized variable in Dawn
+  * CVE-2026-147990: Missing authorization in Enterprise
+  * CVE-2026-147991: Improper input validation in Sync
+  * CVE-2026-147992: Uninitialized resource in Skia
+  * CVE-2026-147993: Missing authorization in Web Authentication (Passkeys & Security Keys)
+  * CVE-2026-147994: Incorrect authorization in Modularization
+  * CVE-2026-147995: Use after free in PDFium
+  * CVE-2026-147996: Out of bounds write in GPU
+  * CVE-2026-147997: Improper state validation in WebRTC
+  * CVE-2026-147998: Use after free in Mobile
+  * CVE-2026-147999: Uninitialized resource in Skia
+  * CVE-2026-148000: Expired pointer dereference in DOM
+  * CVE-2026-148001: Improper state validation in V8
+  * CVE-2026-148002: Use after free in Network
+  * CVE-2026-148003: Improper input validation in WebAppInstalls
+  * CVE-2026-148004: Missing authorization in GuestView
+  * CVE-2026-148005: Use after free in Paint
+  * CVE-2026-148006: Out of bounds read in Instrumentation
+  * CVE-2026-148007: Uninitialized resource in GPU
+  * CVE-2026-148008: Information leak in Media
+  * CVE-2026-148009: Incorrect authorization in Paint
+  * CVE-2026-148010: UI misrepresentation in SVG
+  * CVE-2026-148011: Incorrect authorization in Interstitials
+  * CVE-2026-148012: Use after free in Compositing
+  * CVE-2026-148013: Incorrect authorization in Bindings
+  * CVE-2026-148014: Incorrect authorization in Autofill
+  * CVE-2026-148015: Race condition in WebAppInstalls
+  * CVE-2026-148016: Uninitialized resource in Skia
+  * CVE-2026-148017: Use after free in Chromecast
+  * CVE-2026-148018: Privilege elevation in FreezeDriedTabs
+  * CVE-2026-148019: Missing authorization in Autofill
+  * CVE-2026-148020: Incorrect authorization in Autofill
+  * CVE-2026-148021: Incorrect authorization in Autofill
+  * CVE-2026-148022: Improper input validation in Cookies
+  * CVE-2026-148023: Buffer overflow in WebGL
+  * CVE-2026-148024: Security issue in CacheStorage
+  * CVE-2026-148025: Confused deputy in Proxy
+  * CVE-2026-148026: Incorrect authorization in Cache
+  * CVE-2026-148027: Buffer overflow in PDFium
+  * CVE-2026-148028: Incorrect reference resolution in Metrics
+  * CVE-2026-148029: Use after free in Printing
+  * CVE-2026-148030: Missing authorization in Offline
+  * CVE-2026-148031: Buffer overflow in GPU
+  * CVE-2026-148032: Information leak in Autofill
+  * CVE-2026-148033: Type confusion in V8
+  * CVE-2026-148034: Use after free in Input
+  * CVE-2026-148035: UI misrepresentation in PageInfo
+  * CVE-2026-148036: Use after free in Payments
+  * CVE-2026-148037: Use after free in ANGLE
+  * CVE-2026-148038: Out of bounds read in Skia
+  * CVE-2026-148039: Buffer overflow in V8
+  * CVE-2026-148040: Improper input validation in DOM
+  * CVE-2026-148041: Incorrect authorization in API
+  * CVE-2026-148042: Incorrect authorization in Extensions
+  * CVE-2026-148043: Inappropriate implementation in Browser
+  * CVE-2026-148044: Use after free in Safebrowsing
+  * CVE-2026-148045: Buffer overflow in Dawn
+  * CVE-2026-148046: Confused deputy in Media
+  * CVE-2026-148047: Use after free in Media
+  * CVE-2026-148048: Use after free in WebRTC
+  * CVE-2026-148049: Use after free in Google Lens
+  * CVE-2026-148050: Missing authorization in Updater
+  * CVE-2026-148051: Use after free in DOM
+  * CVE-2026-148052: Use after free in MediaStream
+  * CVE-2026-148053: Incomplete cleanup in Network
+  * CVE-2026-148054: Use after free in Video
+  * CVE-2026-148055: Improper output encoding in Navigation
+  * CVE-2026-148056: Confused deputy in Session
+  * CVE-2026-148057: Information leak in Payments
+  * CVE-2026-148058: Use after free in Network
+  * CVE-2026-148059: Type confusion in V8
+  * CVE-2026-148060: Type confusion in V8
+  * CVE-2026-148061: Improper authorization in Workers
+  * CVE-2026-148062: Missing authorization in Extensions
+  * CVE-2026-148063: Observable discrepancy in Animation
+  * CVE-2026-148064: Privilege elevation in Mobile
+  * CVE-2026-148065: Use after free in PictureInPicture
+  * CVE-2026-148066: Buffer overflow in ANGLE
+  * CVE-2026-148067: Out of bounds read in V8
+  * CVE-2026-148068: Use after free in Extensions
+  * CVE-2026-148069: Improper input validation in Network
+  * CVE-2026-148070: Missing authorization in Frames
+  * CVE-2026-148071: Incorrect authorization in Chromecast
+  * CVE-2026-148072: Incorrect authorization in FileSystem
+  * CVE-2026-148073: Missing authorization in API
+  * CVE-2026-148074: Observable discrepancy in MediaRecording
+  * CVE-2026-148075: Incorrect authorization in Extensions
+  * CVE-2026-148076: Out of bounds read in Skia
+  * CVE-2026-148077: Out of bounds write in ANGLE
+  * CVE-2026-148078: Out of bounds read in Compositing
+  * CVE-2026-148079: Use after free in Notifications
+  * CVE-2026-148080: Use after free in DOM
+  * CVE-2026-148081: Incorrect authorization in Paint
+  * CVE-2026-148082: UI misrepresentation in Browser
+  * CVE-2026-148083: Use after free in Core
+  * CVE-2026-148084: Integer overflow in Partition
+  * CVE-2026-148085: Use after free in V8
+  * CVE-2026-148086: Use after free in UI
+  * CVE-2026-148087: Incorrect authorization in Browser
+  * CVE-2026-148088: Improper output encoding in WebUI
+  * CVE-2026-148089: Use after free in CSS
+  * CVE-2026-148090: Missing authorization in Canvas
+  * CVE-2026-148091: Use after free in Proxy
+  * CVE-2026-148092: Missing authorization in Popover
+  * CVE-2026-148093: Out of bounds write in ANGLE
+  * CVE-2026-148094: Incorrect authorization in AddressesAndMore
+  * CVE-2026-148095: Security issue in Build
+  * CVE-2026-148096: Uninitialized resource in GPU
+  * CVE-2026-148097: Race condition in Canvas
+  * CVE-2026-148098: Privilege elevation in Chromoting
+  * CVE-2026-148099: Information leak in Editing
+  * CVE-2026-148100: Buffer overflow in CrashReporting
+  * CVE-2026-148101: Confused deputy in FedCM
+  * CVE-2026-148102: Improper input validation in Extensions
+  * CVE-2026-148103: Missing authorization in Core
+  * CVE-2026-148104: Incorrect authorization in Core
+  * CVE-2026-148105: Use after free in WebGL
+  * CVE-2026-148106: Buffer overflow in ANGLE
+  * CVE-2026-148107: Use after free in DOM
+  * CVE-2026-148108: Uninitialized resource in GPU
+  * CVE-2026-148109: Inappropriate implementation in Navigation
+  * CVE-2026-148110: Improper input validation in ContentSecurityPolicy
+  * CVE-2026-148111: UI misrepresentation in Payments
+  * CVE-2026-148112: Uninitialized resource in ANGLE
+  * CVE-2026-148114: Use after free in Contextual Tasks
+  * CVE-2026-148115: Buffer overflow in Turbolev
+  * CVE-2026-148116: Uninitialized resource in ANGLE
+  * CVE-2026-148117: Use after free in Ruby
+  * CVE-2026-148118: UI misrepresentation in Browser
+  * CVE-2026-148119: Missing authorization in Chromecast
+  * CVE-2026-148120: Uninitialized resource in ANGLE
+  * CVE-2026-148121: Use after free in Permissions
+  * CVE-2026-148122: Incorrect authorization in UI
+  * CVE-2026-148123: Improper certificate validation in HTTP2
+  * CVE-2026-148124: Use after free in WebRTC
+  * CVE-2026-148125: Race condition in V8
+
 * Thu Dec 03 2026 Jan Grulich <jgrulich@redhat.com> - 158.0.8127.107-2
 - Rebuild (CUPS 2.4.20)
 

@@ -6,8 +6,8 @@
 %endif
 
 Name:           perl-YAML-Tiny
-Version:        1.76
-Release:        5%{?dist}
+Version:        1.77
+Release:        1%{?dist}
 Summary:        Read/Write YAML files with as little code as possible
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/YAML-Tiny
@@ -29,7 +29,6 @@ BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 # Test Suite
-BuildRequires:  perl(base)
 BuildRequires:  perl(File::Basename)
 BuildRequires:  perl(File::Find)
 BuildRequires:  perl(File::Spec) >= 0.80
@@ -80,6 +79,10 @@ make test
 %{_mandir}/man3/YAML::Tiny.3*
 
 %changelog
+* Tue Dec  8 2026 Paul Howarth <paul@city-fan.org> - 1.77-1
+- Update to 1.77 (rhbz#2594173)
+  - Fix a problematic regex (CVE-2026-147192)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.76-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

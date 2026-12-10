@@ -50,6 +50,7 @@ Python versions.
 %pyproject_save_files importlib_metadata
 
 %check
+%pyproject_verify_license
 # Ignored file uses pytest_perf not available in Fedora
 # test_find_local tries to install setuptools from PyPI
 %pytest --ignore exercises.py -k "not test_find_local"

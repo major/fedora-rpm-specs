@@ -16,7 +16,7 @@ than all other static analysis frameworks for Python.}
 %global typeshed_commit     4bb9d8351d0795fbc7dee3da069013a48641689d
 
 Name:           python-jedi
-Version:        0.20.1
+Version:        0.20.2
 Release:        %autorelease
 Summary:        An auto completion tool for Python that can be used for text editors
 
@@ -77,10 +77,7 @@ cp -p jedi/third_party/typeshed/LICENSE LICENSE-typeshed.txt
 %check
 %if %{with tests}
 # %%pytest manipulates the sys.path
-%pytest -k "\
-    not test_venv_and_pths and \
-    not test_find_system_environments and \
-    not test_import"
+%pytest -k "not test_venv_and_pths"
 %else
 %pyproject_check_import
 %endif

@@ -148,6 +148,7 @@ find %{buildroot}%{python3_sitelib} \
 
 
 %check
+%pyproject_verify_license
 %if %{with tests}
 %global __pytest %{buildroot}%{_bindir}/pytest
 # optional_tests deps contain pytest-xdist, so we can use it to run tests faster

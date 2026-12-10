@@ -56,6 +56,7 @@ This package contains the image build tools for %{srcname}.
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 

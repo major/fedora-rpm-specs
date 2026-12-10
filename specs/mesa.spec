@@ -79,7 +79,7 @@
 
 Name:           mesa
 Summary:        Mesa graphics libraries
-Version:        26.3.1
+Version:        26.3.2
 Release:        %autorelease
 License:        MIT AND BSD-3-Clause AND SGI-B-2.0
 URL:            https://mesa3d.org
@@ -141,8 +141,9 @@ BuildRequires:  pkgconfig(libdisplay-info)
 BuildRequires:  pkgconfig(wayland-protocols) >= 1.49
 %endif
 
-# Fix Freedreno compilation with GCC 11 (CentOS 9)
-Patch0:         0001-tu-autotune-use-unique_ptr-rp_histories_t-to-fix-GCC.patch
+# meson: check TLSDESC support with a shared library
+# https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45593
+Patch0:         0001-meson-check-TLSDESC-support-with-a-shared-library.patch
 
 BuildRequires:  meson
 BuildRequires:  gcc

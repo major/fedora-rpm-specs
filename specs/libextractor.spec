@@ -2,7 +2,7 @@
 %global gtkver      3
 
 Name:           libextractor
-Version:        1.20
+Version:        1.21
 Release:        %autorelease
 Summary:        Simple library for keyword extraction
 

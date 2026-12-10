@@ -23,6 +23,8 @@ Source10:       LICENSE-MIT
 # * Update validator to 0.21; not offered upstream for MSRV reasons
 # * Adjust license to “Apache-2.0 AND MIT”:
 #   https://github.com/CycloneDX/cyclonedx-rust-cargo/pull/897
+# * Update purl to 0.2.0:
+#   https://github.com/CycloneDX/cyclonedx-rust-cargo/pull/907
 Patch:          cargo-cyclonedx-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

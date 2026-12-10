@@ -18,6 +18,8 @@ BuildRequires: pkgconfig(zlib)
 BuildRequires: python3-devel
 BuildRequires: make
 
+Patch: 0001-fix-build-on-i686.patch
+
 %description
 %{name} is a base library for writing document import filters. It has
 interfaces for text documents, vector graphics, spreadsheets and

@@ -6,7 +6,7 @@
 %global crate combine
 
 Name:           rust-combine
-Version:        4.6.9
+Version:        4.6.10
 Release:        %autorelease
 Summary:        Fast parser combinators on arbitrary streams with zero-copy support
 

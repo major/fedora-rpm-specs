@@ -4,7 +4,7 @@ Library providing C disciplining algorithm used with oscillatord to discipling
 oscillators using the minipod algorithm developed by Matthias Lorentz.}
 
 Name:           disciplining-minipod
-Version:        3.10.5
+Version:        3.10.6
 Release:        %autorelease
 Summary:        Disciplining algorithm for Atomic Reference Time Card
 
@@ -41,7 +41,7 @@ sed -i 's/^install.*-static.*$//' src/CMakeLists.txt
 %build
 # TODO: Please submit an issue to upstream (rhbz#2380544)
 export CMAKE_POLICY_VERSION_MINIMUM=3.5
-%cmake
+%cmake -DPACKAGE_VERSION=%{version}
 %cmake_build
 
 %install
@@ -76,6 +76,10 @@ done
 %{_libdir}/pkgconfig/%{libname}.pc
 
 %changelog
+* Wed Dec 09 2026 Oleg Obleukhov <leoleovich@fedoraproject.org> - 3.10.6-1
+- Update to 3.10.6
+- Take the version from the vX.Y.Z tag (leoleovich)
+
 * Fri Nov 13 2026 Oleg Obleukhov <leoleovich@fedoraproject.org> - 3.10.5-1
 - Update to 3.10.5
 

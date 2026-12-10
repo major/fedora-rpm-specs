@@ -70,8 +70,8 @@
 %{!?_vpath_builddir:%global _vpath_builddir %{_target_platform}}
 
 %global major_version 4
-%global minor_version 4
-%global patch_version 3
+%global minor_version 5
+%global patch_version 0
 
 # For handling bump release by rpmdev-bumpspec and mass rebuild
 %global baserelease 1
@@ -121,9 +121,6 @@ Source6:        %{name}.req
 %if 0%{?name_suffix:1}
 Patch1:         %{name}-rename.patch
 %endif
-
-# FindPython: Add support for Python 3.16
-Patch2:         https://gitlab.kitware.com/cmake/cmake/-/merge_requests/12738.patch
 
 BuildRequires:  coreutils
 BuildRequires:  findutils
@@ -631,6 +628,9 @@ popd
 
 
 %changelog
+* Sun Nov 15 2026 Marcin Juszkiewicz <mjuszkiewicz@redhat.com> - 4.5.0-1
+- Update to 4.5.0
+
 * Wed Nov 11 2026 Cristian Le <fedora@lecris.me> - 4.4.3-1
 - Update to 4.4.3 (rhbz#2452239)
 

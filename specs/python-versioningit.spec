@@ -107,6 +107,7 @@ install -p -m 0644 -Dt %{buildroot}%{_mandir}/man1/ %{SOURCE1}
 
 
 %check
+%pyproject_verify_license
 %if %{with tests}
 # Editable mode doesn’t work when operating on the system site-packages
 k="${k-}${k+ and }not test_editable_mode"

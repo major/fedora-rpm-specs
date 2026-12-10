@@ -1,9 +1,5 @@
-%if 0%{?fedora} >= 41
 %ifarch %{ix86}
-%bcond_with     php
-%else
-%bcond_without  php
-%endif
+%bcond_without  php # disable until compatibile with php-8.6
 %else
 %bcond_without  php
 %endif

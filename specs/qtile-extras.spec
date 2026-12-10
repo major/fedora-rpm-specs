@@ -120,6 +120,7 @@ rm -rf %{buildroot}%{python3_sitelib}/test
 
 
 %check
+%pyproject_verify_license
 # Avoid `OSError: [Errno 24] Too Many Open Files` error
 ulimit -n 10240
 

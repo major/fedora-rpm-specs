@@ -140,6 +140,7 @@ rm -rf %{buildroot}%{python3_sitelib}/po
 %find_lang %{name}
 
 %check
+%pyproject_verify_license
 desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 appstream-util validate-relax --nonet %{buildroot}/%{_metainfodir}/%{name}.appdata.xml
 #%%py3_check_import variety_lib.variety_build_settings

@@ -49,6 +49,7 @@ Summary:        %{summary}
 
 %if %{with check}
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest -k "not test_performance"
 %endif

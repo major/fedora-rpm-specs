@@ -77,6 +77,7 @@ tomcli set pyproject.toml lists delitem \
 
 
 %check
+%pyproject_verify_license
 %if %{with tests}
 # These would require python-pytest-examples, not packaged
 ignore="${ignore-} --ignore=tests/test_docs.py"

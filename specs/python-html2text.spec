@@ -66,6 +66,7 @@ popd
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %{__python3} -m pytest
 %pytest %{_builddir}

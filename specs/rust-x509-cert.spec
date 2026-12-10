@@ -14,8 +14,9 @@ URL:            https://crates.io/crates/x509-cert
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * drop unused sct feature / tls_codec dependency
-# * bump rstest dev-dependency from 0.18 to 0.26:
-#   https://github.com/RustCrypto/formats/pull/1988
+# * bump rstest dev-dependency from 0.18 to 0.26,
+#   https://github.com/RustCrypto/formats/pull/1988, and allow through 0.29,
+#   https://github.com/RustCrypto/formats/pull/2567
 # * allow hex-literal 1.0:
 #   https://github.com/RustCrypto/formats/commit/53d2e3b34c38920d09c266896688ee006edd3571
 Patch:          x509-cert-fix-metadata.diff

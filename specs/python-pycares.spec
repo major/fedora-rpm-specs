@@ -87,6 +87,7 @@ rm -rf %{buildroot}%{_pkgdocdir}/html/.buildinfo
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 # no tests to run with pytest: Disabling.

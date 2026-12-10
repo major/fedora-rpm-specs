@@ -24,6 +24,7 @@ Patch1: papi-nostatic.patch
 Patch2: papi-avail-path-fix.patch
 Patch3: papi-revert-event-depr.patch
 Patch4: papi-revert-arm-test.patch
+Patch5: papi-pcp72.patch
 BuildRequires: make
 BuildRequires: autoconf
 BuildRequires: doxygen
@@ -99,6 +100,7 @@ the PAPI user-space libraries and interfaces.
 %patch 2 -p1 -b papi-avail-path-fix.patch
 %patch 3 -p1 -b revert-event-depr.patch
 %patch 4 -p1 -b revert-arm-test.patch
+%patch 5 -p1 -b pcp.patch
 
 %build
 

@@ -5,7 +5,7 @@
 
 Name:		shim
 Version:	16.1
-Release:	9%{?dist}
+Release:	10%{?dist}
 Summary:	First-stage UEFI bootloader
 License:	BSD-3-Clause
 URL:		https://github.com/rhboot/shim/
@@ -119,7 +119,10 @@ if [[ ! -e "/run/ostree-booted" ]]; then
 fi
 
 %changelog
-* Thu Sep 17 2026 Josue Hernandez <josherna@redhat.com> - 16.1.9
+* Tue Nov 24 2026 Luca Boccassi <luca.boccassi@gmail.com> - 16.1-10
+- Add alternative dependency on systemd-boot-signed-$arch
+
+* Thu Sep 17 2026 Josue Hernandez <josherna@redhat.com> - 16.1-9
 - Fix /usr/lib/efi permissions and add directory installs
 
 * Tue Sep 15 2026 Josue Hernandez <josherna@redhat.com> - 16.1-8

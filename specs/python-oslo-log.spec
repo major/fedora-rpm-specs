@@ -130,6 +130,7 @@ mv %{buildroot}%{python3_sitelib}/oslo_log/locale %{buildroot}%{_datadir}/locale
 
 
 %check
+%pyproject_verify_license
 # skipping tests using eventlet as it's not available for python 3.13 and this functionality
 # in oslo.log is unused in the client packages used in Fedora
 # More genrally oslo.log is deprecating use of eventlet.

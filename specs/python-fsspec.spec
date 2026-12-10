@@ -89,6 +89,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_save_files -l %{srcname}
 
 %check
+%pyproject_verify_license
 # fuse tests fail on koji builders due to missing kernel modules
 # test_async_cat_file_ranges uses the network; https://github.com/fsspec/filesystem_spec/pull/1734/files#r1893434370
 # test_gist.py and test_github.py tests require network

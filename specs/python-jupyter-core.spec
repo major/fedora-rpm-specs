@@ -77,6 +77,7 @@ mkdir %{buildroot}%{_sysconfdir}/jupyter/nbconfig/tree.d
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %if %{with tests}
 # deselected tests unset PATH env variables and can only run when installed

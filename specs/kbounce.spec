@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 
 Name:    kbounce
 Summary: Ball bouncing game
-Version: 26.11.90
+Version: 26.12.0
 Release: 1%{?dist}
 
 # Automatically converted from old format: LGPLv2+ and GFDL - review is highly recommended.
@@ -94,6 +94,9 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 %{_kf6_datadir}/config.kcfg/kbounce.kcfg
 
 %changelog
+* Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
+- 26.12.0
+
 * Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
 - 26.11.90
 

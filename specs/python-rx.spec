@@ -68,6 +68,7 @@ sed -i s/0.0.0/%{version}/g pyproject.toml
 
 %if %{with tests}
 %check
+%pyproject_verify_license
 %pytest --verbose
 %endif
 

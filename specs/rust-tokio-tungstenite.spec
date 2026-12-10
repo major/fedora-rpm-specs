@@ -5,7 +5,7 @@
 %global crate tokio-tungstenite
 
 Name:           rust-tokio-tungstenite
-Version:        0.29.0
+Version:        0.30.0
 Release:        %autorelease
 Summary:        Tokio binding for Tungstenite
 

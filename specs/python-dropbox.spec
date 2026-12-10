@@ -34,6 +34,7 @@ A Python library for Dropbox's HTTP-based Core and Datastore APIs.
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 %install

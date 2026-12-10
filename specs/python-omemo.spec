@@ -56,6 +56,7 @@ are offline.
 
 
 %check
+%pyproject_verify_license
 # Checking import of all submodules requires newer version of prettytable
 # https://bugzilla.redhat.com/show_bug.cgi?id=2435941
 %pyproject_check_import -t

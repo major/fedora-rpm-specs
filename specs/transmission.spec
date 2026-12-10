@@ -1,5 +1,5 @@
 Name:           transmission
-Version:        4.1.4
+Version:        4.1.5
 Release:        1%{?dist}
 Summary:        A lightweight GTK+ BitTorrent client
 # See COPYING. This licensing situation is... special.
@@ -189,6 +189,9 @@ install -m0644 -D transmission.sysusers.conf %{buildroot}%{_sysusersdir}/transmi
 %doc %{_mandir}/man1/transmission-qt.*
 
 %changelog
+* Wed Dec 09 2026 Gwyn Ciesla <gwync@protonmail.com> - 4.1.5-1
+- 4.1.5
+
 * Fri Oct 23 2026 Gwyn Ciesla <gwync@protonmail.com> - 4.1.4-1
 - 4.1.4
 

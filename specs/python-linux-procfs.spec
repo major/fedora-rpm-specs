@@ -5,7 +5,7 @@
 
 Name: python-linux-procfs
 Version: 0.7.4
-Release: 5%{?dist}
+Release: 6%{?dist}
 License: GPL-2.0-only
 Summary: Linux /proc abstraction classes
 Source: https://cdn.kernel.org/pub/software/libs/python/%{name}/%{name}-%{version}.tar.xz
@@ -16,7 +16,6 @@ BuildRequires: pyproject-rpm-macros
 
 # Patches
 Patch: python-linux-procfs-Update-pyproject.toml-license-fo.patch
-Patch: python-linux-procfs-Add-setup.py-for-older-distribut.patch
 
 %global _description\
 Abstractions to extract information from the Linux kernel /proc files.
@@ -31,11 +30,14 @@ Summary: %summary
 
 %prep
 %autosetup -p1
+# Delete setup.py so pyproject.toml build doesn't use it
+rm -f setup.py
 
 %generate_buildrequires
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 %install
@@ -51,6 +53,13 @@ Summary: %summary
 %license COPYING
 
 %changelog
+* Wed Dec 09 2026 John Kacur <jkacur@redhat.com> - 0.7.4-6
+- Remove setup.py in %%prep so the pyproject.toml build doesn't use it
+- Remove unused pyproject.toml from dist-git (the tarball's copy is used)
+- Drop the setup.py patch, Fedora builds with pyproject.toml only
+- Verify the License tag against upstream metadata with %%pyproject_verify_license
+  (PR#3, Karolina Surma)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.7.4-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

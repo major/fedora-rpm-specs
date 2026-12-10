@@ -1,6 +1,6 @@
 Name:          libfm-qt
 Version:       2.5.0
-Release:       3%{?dist}
+Release:       4%{?dist}
 Summary:       Companion library for PCManFM
 License:       GPL-2.0-or-later
 URL:           https://lxqt-project.org
@@ -70,6 +70,9 @@ developing applications that use libfm-qt.
 %{_datadir}/mime/packages/libfm-qt6-mimetypes.xml
 
 %changelog
+* Wed Dec 09 2026 Jan Grulich <jgrulich@redhat.com> - 2.5.0-4
+- Rebuild (qt6)
+
 * Thu Nov 12 2026 Shawn W Dunn <sfalken@kalpadesktop.org> - 2.5.0-3
 - Revise BuildRequires
 

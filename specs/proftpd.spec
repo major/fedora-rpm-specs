@@ -17,7 +17,7 @@
 %undefine _strict_symbol_defs_build
 
 #global prever rc4
-%global baserelease 1
+%global baserelease 2
 %global mod_procfs_version 0.3
 %global mod_proxy_version 0.9.7
 %global mod_vroot_version 0.9.12
@@ -50,6 +50,9 @@ Patch10:		https://github.com/proftpd/proftpd/commit/d1fd858b.patch
 Patch11:		https://github.com/proftpd/proftpd/commit/44088468.patch
 Patch12:		https://github.com/Castaglia/proftpd-mod_proxy/commit/d16026d5.patch
 Patch13:		https://github.com/proftpd/proftpd/commit/18535936.patch
+Patch14:		https://github.com/proftpd/proftpd/commit/2ca5bc17.patch
+Patch15:		https://github.com/proftpd/proftpd/commit/69dda271.patch
+Patch16:		https://github.com/proftpd/proftpd/commit/f39d3d71.patch
 
 BuildRequires:		coreutils
 BuildRequires:		gcc
@@ -246,6 +249,18 @@ cd -
 # Address Auth API error mishandling/mismatch allowing for inadvertent authentication bypass
 # https://github.com/proftpd/proftpd/issues/2497
 %patch -P13 -p1 -b .gh2497
+
+# Make sure we automatically reject/fail any FTP command that uses illegal characters such as underscores
+# https://github.com/proftpd/proftpd/pull/2530 (CVE-2026-145554)
+%patch -P14 -p1 -b .gh2530
+
+# FTP clients that issued continuous HOST commands could avoid any TimeoutLogin timer by doing so
+# https://github.com/proftpd/proftpd/pull/2532 (CVE-2026-145555)
+%patch -P15 -p1 -b .gh2532
+
+# Make sure that more session state is properly cleaned up/reset when an authentication attempt fails
+# https://github.com/proftpd/proftpd/pull/2535 (CVE-2026-145552)
+%patch -P16 -p1 -b .gh2535
 
 # Tweak logrotate script for systemd compatibility (#802178)
 sed -i -e '/killall/s/test.*/systemctl try-reload-or-restart proftpd.service/' \
@@ -486,6 +501,14 @@ fi
 %{_mandir}/man1/ftpwho.1*
 
 %changelog
+* Wed Dec  9 2026 Paul Howarth <paul@city-fan.org> - 1.3.9f-2
+- Make sure we automatically reject/fail any FTP command that uses illegal
+  characters such as underscores (GH#2530, CVE-2026-145554)
+- FTP clients that issued continuous HOST commands could avoid any TimeoutLogin
+  timer by doing so (GH#2532, CVE-2026-145555)
+- Make sure that more session state is properly cleaned up/reset when an
+  authentication attempt fails (GH#2535, CVE-2026-145552)
+
 * Mon Nov 23 2026 Paul Howarth <paul@city-fan.org> - 1.3.9f-1
 - Update to 1.3.9f
   - Fix mod_sftp regression with handling of OpenSSH-specific private key
@@ -503,6 +526,9 @@ fi
     terminated during a file transfer (GH#2360)
   - Stack overflow possible with bundled glob(3) brace expansion implementation
     (GH#2473)
+  - It is possible, in some circumstances, for password-less logins to be
+    rejected by other modules, and mod_auth was not properly watching for such
+    rejections (GH#2442, CVE-2026-143862)
 
 * Sun Nov 22 2026 Paul Howarth <paul@city-fan.org> - 1.3.9e-5
 - ProFTPD modules used OpenSSL 4.x custom providers that collide with defaults,

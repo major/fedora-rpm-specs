@@ -12,6 +12,10 @@ Summary:        CycloneDX Software Bill of Materials Library
 License:        Apache-2.0
 URL:            https://crates.io/crates/cyclonedx-bom
 Source:         %{crates_source}
+# Manually created patch for downstream crate metadata changes
+# * Update purl to 0.2.0:
+#   https://github.com/CycloneDX/cyclonedx-rust-cargo/pull/907
+Patch:          cyclonedx-bom-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

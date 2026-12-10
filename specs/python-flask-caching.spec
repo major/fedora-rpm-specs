@@ -69,6 +69,7 @@ rm -rf html/.{doctrees,buildinfo}
 %pyproject_save_files flask_caching
 
 %check
+%pyproject_verify_license
 %pytest --deselect tests/test_backend_cache.py::TestRedisCache::test_generic_inc_dec --deselect tests/test_memoize.py::test_memoize_hashes
 
 %files -n python3-%{srcname} -f %{pyproject_files}

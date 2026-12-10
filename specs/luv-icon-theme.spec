@@ -4,12 +4,12 @@ Name: luv-icon-theme
 Summary: Flat, but complex, icon theme
 License: CC-BY-SA-4.0
 
-%global git_date    20261011
-%global git_commit  93ca2256a9908088ba26cc28caa8352952be3054
+%global git_date    20261202
+%global git_commit  257ba3ec7a9fc93711a59b1e0c7caa0eb3bf9a1b
 %global git_commit_short  %(c="%{git_commit}"; echo ${c:0:7})
 
 # Version number taken from 'debian/changelog' file
-Version: 0.9.0^%{git_date}.git%{git_commit_short}
+Version: 0.9.7^%{git_date}.git%{git_commit_short}
 Release: 1%{?dist}
 
 URL: https://github.com/Nitrux/%{name}
@@ -98,6 +98,9 @@ gtk-update-icon-cache --force %{_datadir}/icons/Luv &>/dev/null || :
 
 
 %changelog
+* Wed Dec 09 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.9.7^20261202.git257ba3e-1
+- Update to v0.9.7
+
 * Sun Oct 11 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.9.0^20261011.git93ca225-1
 - Update to v0.9.0
 

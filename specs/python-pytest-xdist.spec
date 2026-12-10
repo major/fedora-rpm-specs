@@ -49,6 +49,7 @@ sed -i 's/\r$//' README.rst
 %pyproject_save_files -l xdist
 
 %check
+%pyproject_verify_license
 %tox
 
 

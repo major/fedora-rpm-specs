@@ -62,6 +62,7 @@ sed -i '/"requests/s/,<[0-9.]\+//' pyproject.toml
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import pulp_glue.common.context
 %pytest -m "not live"
 

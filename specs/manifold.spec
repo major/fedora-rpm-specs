@@ -1,10 +1,9 @@
 %bcond  python 1
-%bcond  export 1
-%global soversion 3
+%global soversion 4
 %global forgeurl https://github.com/elalish/manifold
 %global pypiname manifold3d
 
-Version:        3.5.5
+Version:        4.0.0
 %forgemeta
 Name:           manifold
 Release:        %autorelease
@@ -22,22 +21,19 @@ Source:         %{forgesource}
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  openvdb-devel >= 11
-%if %{with export}
-BuildRequires:  pkgconfig(assimp)
-%endif
 BuildRequires:  pkgconfig(gtest)
 BuildRequires:  pkgconfig(tbb)
-BuildRequires:  polyclipping2-devel
 %if %{with python}
 BuildRequires:  chrpath
 BuildRequires:  python3-devel
-## Tests
+BuildRequires:  pyproject-rpm-macros
+BuildRequires:  robin-map-static
+# Tests
 BuildRequires:  %{py3_dist pytest}
 BuildRequires:  %{py3_dist trimesh}
 %endif
 # Documentation
 BuildRequires:  doxygen
-# Remove rpath
 
 # Only 64 bit architectures
 ExcludeArch:    %{ix86}
@@ -67,7 +63,6 @@ Summary:        Python bindings for %{name}
 # is licensed MIT.
 License:        Apache-2.0 AND BSD-3-Clause AND MIT AND Zlib
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-Requires:       robin-map-static
 Provides:       bundled(libnanobind)
 
 %description -n python3-%{pypiname}
@@ -75,24 +70,34 @@ Python interface for %{name} geometry library
 %endif
 
 %package doc
-Summary:      Documentation for %{name}
+Summary:        Documentation for %{name}
+BuildArch:      noarch
+
 %description doc
 Docbook documentation for %{name}.
 
 %prep
 %forgeautosetup
 
+%if %{with python}
 # Nanobind can only be built statically from sources shipped in its Python
 # package; see https://github.com/wjakob/nanobind/issues/1042.
 sed -i -e "s|NB_STATIC|NB_STATIC NOSTRIP|" \
     -e "s|\${Python_SITEARCH}|%{python3_sitearch}|" \
     bindings/python/CMakeLists.txt
+%endif
 
 # Switch Doxygen to DocBook output
 sed -i "s|GENERATE_HTML          = YES|GENERATE_HTML          = NO|" \
    Doxyfile
 sed -i "s|GENERATE_DOCBOOK       = NO|GENERATE_DOCBOOK       = YES|" \
    Doxyfile
+
+# Remove references to unavailable documentation assets.
+sed -i \
+    -e 's|^PROJECT_LOGO[[:space:]]*=.*|PROJECT_LOGO =|' \
+    -e 's|^PROJECT_ICON[[:space:]]*=.*|PROJECT_ICON =|' \
+    Doxyfile
 
 %if %{with python}
 %generate_buildrequires
@@ -105,17 +110,24 @@ sed -i "s|GENERATE_DOCBOOK       = NO|GENERATE_DOCBOOK       = YES|" \
   -DCMAKE_SKIP_BUILD_RPATH=ON \
   -DCMAKE_SKIP_INSTALL_RPATH=ON \
   -DMANIFOLD_CBIND=ON \
-  -DMANIFOLD_CROSS_SECTION=ON \
   -DMANIFOLD_DOWNLOADS=OFF \
-  -DMANIFOLD_EXPORT=%{?with_export:ON}%{!?with_export:OFF} \
   -DMANIFOLD_OPTIMIZED=ON \
   -DMANIFOLD_PAR=ON \
-  -DMANIFOLD_PYBIND=%{?with_python:ON}%{!?with_python:OFF} \
+  -DMANIFOLD_PYBIND=%{with python} \
   -DMANIFOLD_STRICT=OFF
 %cmake_build
 doxygen
 
 %if %{with python}
+# Use system dependencies and prohibit network downloads.
+export CMAKE_ARGS="\
+    -DMANIFOLD_DOWNLOADS=OFF \
+    -DMANIFOLD_USE_BUILTIN_TBB=OFF \
+    -DMANIFOLD_USE_BUILTIN_NANOBIND=OFF \
+    -DMANIFOLD_PAR=ON \
+    -DMANIFOLD_PYBIND=ON \
+    -DMANIFOLD_TEST=OFF \
+    -DCMAKE_INSTALL_DO_STRIP=OFF"
 %pyproject_wheel
 %endif
 
@@ -127,7 +139,7 @@ find docs/docbook/ -type f -exec install -pDm0644 "{}" \
 
 %if %{with python}
 %pyproject_install
-%pyproject_save_files -L manifold3d
+%pyproject_save_files -L %{pypiname}
 # TODO: Can we prevent this rpath rather than removing it after the fact?
 chrpath --delete %{buildroot}%{python3_sitearch}/manifold3d*.so
 %endif
@@ -156,7 +168,7 @@ LD_LIBRARY_PATH=%{buildroot}%{_libdir} %{pytest}
 %{_libdir}/cmake/%{name}/
 
 %if %{with python}
-%files -n python3-manifold3d -f %{pyproject_files}
+%files -n python3-%{pypiname} -f %{pyproject_files}
 %license LICENSE
 # bindings/python/README.md is only for developers, not library users
 %doc README.md

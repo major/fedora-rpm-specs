@@ -76,8 +76,8 @@
 %bcond_with          liburiparser
 %endif
 
-%global upver        8.6.0
-#global rcver        RC1
+%global upver        8.6.1
+%global rcver        RC1
 
 Summary: PHP scripting language for creating dynamic web sites
 %if %{with rename}
@@ -380,6 +380,9 @@ Requires: libxml2-devel%{?_isa}
 Requires: openssl-devel%{?_isa} >= 1.0.2
 Requires: pcre2-devel%{?_isa}
 Requires: zlib-devel%{?_isa}
+%if %{with liburiparser}
+Requires: uriparser-devel%{?_isa} >= %{liburiparser_minver}
+%endif
 %if %{with zts}
 Provides: php-zts-devel = %{version}-%{release}
 Provides: php-zts-devel%{?_isa} = %{version}-%{release}
@@ -1702,6 +1705,10 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Wed Dec  9 2026 Remi Collet <remi@remirepo.net> - 8.6.1~RC1-1
+- Update to 8.6.1RC1
+- php-devel requires uriparser-devel as in "php-config --libs" output
+
 * Fri Nov 27 2026 Remi Collet <remi@remirepo.net> - 8.6.0-1
 - Update to 8.6.0 GA
 - bump ABI/API numbers to 20261112

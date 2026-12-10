@@ -107,6 +107,7 @@ rm -rf doc/build/html/.buildinfo
 
 
 %check
+%pyproject_verify_license
 %tox -e %{default_toxenv} -- -- --exclude-regex '(.*test_keystoneauth_betamax_fixture)'
 
 

@@ -26,6 +26,12 @@ Patch52: maxima-ecl_ldflags.patch
 # https://gitlab.archlinux.org/archlinux/packaging/packages/maxima/-/raw/main/maxima-sbcl-gmp.patch
 Patch54: maxima-sbcl-gmp.patch
 
+## upstream patches
+# draw: run the vtk and vtk6 renderers with python3, not python
+# https://sourceforge.net/p/maxima/bugs/5199/
+# https://sourceforge.net/p/maxima/code/ci/37942d0f7b8fc645361fe4cc1400b407798ac244/
+Patch100: maxima-5.50.0-draw-vtk-python3.patch
+
 # See https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:	%{ix86}
 

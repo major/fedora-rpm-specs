@@ -46,6 +46,7 @@ sed -i '1{\@^#!/usr/bin/env python@d}' xvfbwrapper.py
 %pyproject_save_files -l %{pypi_name}
 
 %check
+%pyproject_verify_license
 export DISPLAY=:0.0
 %pytest
 

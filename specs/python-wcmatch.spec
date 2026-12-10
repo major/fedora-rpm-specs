@@ -55,6 +55,7 @@ globmatch which functions like fnmatch, but for paths.
 %pyproject_save_files -l %{pypi_name}
 
 %check
+%pyproject_verify_license
 %pytest -vv
 
 %files -n python3-%{pypi_name} -f %{pyproject_files}

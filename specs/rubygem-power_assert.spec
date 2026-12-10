@@ -2,7 +2,7 @@
 
 # Note: 1.1.7 -> 1.2.0: just the upstream URL changed
 Name:		rubygem-%{gem_name}
-Version:	3.1.0
+Version:	3.1.1
 Release:	1%{?dist}
 
 Summary:	Power Assert for Ruby
@@ -88,6 +88,9 @@ popd
 %doc	%{gem_docdir}
 
 %changelog
+* Wed Dec 09 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.1.1-1
+- 3.1.1
+
 * Sun Aug 16 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.1.0-1
 - 3.1.0
 

@@ -4,7 +4,7 @@
 
 Name:    libcamera
 Version: 0.8.0
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: A library to support complex camera ISPs
 # see .reuse/dep5 and COPYING for details
 License: LGPL-2.1-or-later
@@ -36,8 +36,10 @@ BuildRequires: libevent-devel
 BuildRequires: libjpeg-turbo-devel
 BuildRequires: libtiff-devel
 BuildRequires: libyaml-devel
+%if 0%{?fedora}
 BuildRequires: libyuv-devel
 BuildRequires: lttng-ust-devel
+%endif
 BuildRequires: pkgconfig(Qt6Core)
 BuildRequires: pkgconfig(Qt6Gui)
 BuildRequires: pkgconfig(Qt6OpenGL)
@@ -135,6 +137,12 @@ export CXXFLAGS="%{optflags} -Wno-deprecated-declarations"
     -Dtest=true \
     -Ddocumentation=disabled \
     -Drpi-awb-nn=disabled \
+%if 0%{?rhel}
+    -Dtracing=disabled \
+    -Dpipelines='ipu3','simple','uvcvideo' \
+    -Dlibdw=disabled \
+    -Dsoftisp-gpu=disabled \
+%endif
     %{nil}
 %meson_build
 
@@ -202,6 +210,11 @@ install -D -m 644 %SOURCE3 %{buildroot}/%{_udevrulesdir}/
 %{python3_sitearch}/*
 
 %changelog
+%autochangelog
+
+* Wed Dec 9 2026 Kate Hsuan <hpa@redhat.com> - 0.8.0-4
+- Add RHEL-specific settings
+
 * Thu Nov 19 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 0.8.0-3
 - Disable RPi5 support on RHEL
 

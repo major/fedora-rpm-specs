@@ -1,5 +1,5 @@
 Name:		rteval
-Version:	3.13
+Version:	3.14
 Release:	1%{?dist}
 Summary:	Utility to evaluate system suitability for RT Linux
 
@@ -110,6 +110,9 @@ rm -f %{buildroot}%{_bindir}/rteval-mcp-server
 %endif
 
 %changelog
+* Wed Dec 09 2026 John Kacur <jkacur@redhat.com> - 3.14-1
+- Rebase to rteval-3.14
+
 * Wed Aug 26 2026 John Kacur <jkacur@redhat.com> - 3.13-1
 - Upgrade to rteval-3.13
 - Add rteval-mcp subpackage (Fedora only)

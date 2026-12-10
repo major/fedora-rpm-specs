@@ -1,5 +1,5 @@
 Name:           oscillatord
-Version:        3.10.5
+Version:        3.10.6
 Release:        %autorelease
 Summary:        Daemon for disciplining an oscillator
 
@@ -42,7 +42,7 @@ To communicate with GNSS receiver's serial it uses ubloxcfg
 sed -e 's/-O0//g' -i CMakeLists.txt
 
 %build
-%cmake -DBUILD_UTILS=1
+%cmake -DBUILD_UTILS=1 -DPACKAGE_VERSION=%{version}
 %cmake_build
 
 %install
@@ -65,6 +65,11 @@ sed -e 's/-O0//g' -i CMakeLists.txt
 %exclude %{_unitdir}/%{name}@.service
 
 %changelog
+* Wed Dec 09 2026 Oleg Obleukhov <leoleovich@fedoraproject.org> - 3.10.6-1
+- Update to 3.10.6
+- sa5x: no holdover after a restart or while calibrating (leoleovich)
+- Take the version from the vX.Y.Z tag (leoleovich)
+
 * Fri Nov 13 2026 Oleg Obleukhov <leoleovich@fedoraproject.org> - 3.10.5-1
 - Update to 3.10.5
 

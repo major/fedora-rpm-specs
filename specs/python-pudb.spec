@@ -46,6 +46,7 @@ sed -i '1{\@^#! /usr/bin/env python@d}' pudb/debugger.py
 %pyproject_save_files %{srcname}
 
 %check
+%pyproject_verify_license
 %pytest
 
 %files -n python3-%{srcname} -f %{pyproject_files}

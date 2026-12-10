@@ -1,7 +1,7 @@
 Name:          lxqt-panel
 Summary:       Main panel bar for LXQt desktop suite
 Version:       2.5.1
-Release:       1%{?dist}
+Release:       2%{?dist}
 License:       LGPL-2.1-or-later
 URL:           https://lxqt-project.org/
 Source0:       https://github.com/lxqt/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
@@ -105,6 +105,9 @@ desktop-file-validate %{buildroot}%{_sysconfdir}/xdg/autostart/%{name}.desktop
 
 
 %changelog
+* Wed Dec 09 2026 Jan Grulich <jgrulich@redhat.com> - 2.5.1-2
+- Rebuild (qt6)
+
 * Sat Nov 14 2026 Shawn W Dunn <sfalken@kalpadesktop.org> - 2.5.1-1
 - Update to 2.5.1
 

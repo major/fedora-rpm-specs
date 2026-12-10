@@ -27,8 +27,9 @@ Summary:        The Units library
 # - Some of the build-system files in ThirdParty/cmake/ have their own license
 #   headers; currently, these are all also BSD-3-Clause, and in any case these
 #   do not contribute to the licenses of the binary RPMs.
-License:        BSD-3-Clause
-SourceLicense:  %{license} AND MIT AND Zlib
+%global upstream_license BSD-3-Clause
+License:        %{upstream_license}
+SourceLicense:  %{upstream_license} AND MIT AND Zlib
 # While the python3-nanobind package is not a header-only library, it functions
 # rather like one, in that it ships C++ sources that are compiled into
 # extensions that use it. Furthermore, it brings in an indirect dependency on
@@ -36,7 +37,7 @@ SourceLicense:  %{license} AND MIT AND Zlib
 #   - python3-nanobind is BSD-3-Clause
 #   - robin-map-static is MIT
 # Therefore, these licenses also apply to the python3-unit-llnl subpackage.
-%global python_license %{license} AND MIT
+%global python_license %{upstream_license} AND MIT
 URL:            https://github.com/LLNL/units
 Source0:        %{url}/archive/v%{version}/units-%{version}.tar.gz
 # Man page hand-written for Fedora in groff_man(7) format based on --help
@@ -170,6 +171,7 @@ install -D --preserve-timestamps --mode=0644 \
 %check
 %ctest --verbose
 
+%pyproject_verify_license %{upstream_license}
 export LD_LIBRARY_PATH='%{buildroot}%{_libdir}'
 %pyproject_check_import
 %pytest -rs --verbose test/python

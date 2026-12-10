@@ -1,6 +1,6 @@
 Name: esorex
 Version: 3.13.11
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Recipe Execution Tool of the European Southern Observatory
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
@@ -42,6 +42,9 @@ make DESTDIR=%{buildroot} install
 %{_datadir}/bash-completion/completions/esorex
 
 %changelog
+* Wed Dec 09 2026 Federico Pellegrin <fede@evolware.org> - 3.13.11-2
+- Rebuild for new cpl
+
 * Mon Aug 31 2026 Federico Pellegrin <fede@evolware.org> - 3.13.11-1
 - New upstream version (3.13.11)
 

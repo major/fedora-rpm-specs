@@ -2,7 +2,7 @@
 
 Summary: Graphical user interface for Maxima
 Name:    wxMaxima
-Version: 26.10.0
+Version: 26.12.0
 Release: %autorelease
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
@@ -75,7 +75,11 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{app_id}.desktop
 %{_datadir}/icons/hicolor/*/*/*
 %{_datadir}/applications/%{app_id}.desktop
 %{_metainfodir}/%{app_id}.appdata.xml
-%{_datadir}/bash-completion/completions/wxmaxima
+%{bash_completions_dir}/wxmaxima
+%{bash_completions_dir}/wxmxdiff
+%{zsh_completions_dir}/_wxmaxima
+%{fish_completions_dir}/wxmaxima.fish
+%{fish_completions_dir}/wxmxdiff.fish
 %{_datadir}/mime/packages/x-wxmathml.xml
 %{_datadir}/mime/packages/x-wxmaxima-batch.xml
 %{_docdir}/wxmaxima/

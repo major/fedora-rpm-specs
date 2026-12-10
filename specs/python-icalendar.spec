@@ -67,6 +67,7 @@ popd
 
 
 %check
+%pyproject_verify_license
 pushd %{py3dir}
 %{__python3} -m pytest src/icalendar/tests -k 'not test_timezone_names_are_known[tzp_1-posixrules]'
 popd

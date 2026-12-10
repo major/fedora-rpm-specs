@@ -45,6 +45,7 @@ sed -i '/^build\.hooks\.python-sbom/d' pyproject.toml
 %pyproject_save_files pyproject_api
 
 %check
+%pyproject_verify_license
 # test_reused_process_non_serializable_exit depends on exact CPython exception
 # handling for non-serializable SystemExit codes (a Path/bytes exit code). On
 # Python 3.15.2 the reused backend stops writing the response file for such a

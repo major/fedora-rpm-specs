@@ -15,7 +15,9 @@ Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * Omit the wycheproof test, which requires files from the workspace
 # * Allow older rstest 0.26–0.27 for now:
-#   https://bugzilla.redhat.com/show_bug.cgi?id=2529211
+#   https://bugzilla.redhat.com/show_bug.cgi?id=2529211; allow newer rstest
+#   0.29, downstream-only because we expect dependabot to propose the update
+#   upstream.
 Patch:          rsa-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

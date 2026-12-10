@@ -2,7 +2,7 @@
 %global giturl      https://github.com/gap-packages/polymaking
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        0.8.9
+Version:        0.9.0
 Release:        %autorelease
 Summary:        GAP interface to polymake
 

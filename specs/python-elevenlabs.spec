@@ -1,5 +1,5 @@
 Name:           python-elevenlabs
-Version:        2.81.0
+Version:        2.82.0
 Release:        %autorelease
 Summary:        The official Python SDK for ElevenLabs
 

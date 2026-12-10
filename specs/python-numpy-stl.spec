@@ -57,6 +57,7 @@ rm -rf html/.{doctrees,buildinfo}
 %pyproject_save_files --assert-license stl
 
 %check
+%pyproject_verify_license
 %pytest -v
 
 

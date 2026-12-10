@@ -1,6 +1,6 @@
-%global commit f126a26ef94d5c4620d0e7d06e2390bc621d846a
-%global access 20261119
-%global position 2637
+%global commit 610cd7ac2575d0c876e6698d2914e8601436bd51
+%global access 20261209
+%global position 2670
 # Upstream uses the number of commits in the git history as the version number.
 # See gn --version, which outputs something like “1874 (2b683eff)”. The commit
 # position and short commit hash in this string come from “git describe HEAD

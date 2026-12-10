@@ -40,6 +40,7 @@ rm -rf src/%{pypi_name}.egg-info
 
 
 %check
+%pyproject_verify_license
 %pytest --verbose
 
 

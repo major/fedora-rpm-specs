@@ -1,5 +1,5 @@
 Name:    libgravatar
-Version: 26.11.90
+Version: 26.12.0
 Release: 1%{?dist}
 Summary: Gravatar support library
 
@@ -62,6 +62,9 @@ Developer Documentation files for %{name} for use with KDevelop or QtCreator.
 %files doc
 
 %changelog
+* Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
+- 26.12.0
+
 * Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
 - 26.11.90
 

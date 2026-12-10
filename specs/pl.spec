@@ -33,6 +33,8 @@ Patch5:         swipl-11.0.1-null-ptr-deref.patch
 # The video tests that stream video over the network are doomed to fail on koji
 # builders, where no network is available.  Disable them.
 Patch6:         swipl-11.0.1-disable-video-tests.patch
+# Fix two issues on big endian architectures
+Patch7:         swipl-11.0.2-endian.patch
 
 # See https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}

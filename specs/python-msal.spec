@@ -51,6 +51,10 @@ Obsoletes:      python3-msal+broker < 1.33.0-1
 %prep
 %autosetup -n microsoft-authentication-library-for-python-%{version}
 
+# Typically the breaking changes with cryptography is removing insecure
+# things, and packages don't do a good job updating their pins.
+%pyproject_patch_dependency cryptography:drop_upper
+
 # - We can’t generate BR’s from a requirements file with “-e .” in it.
 # - We don’t need or want to run benchmarks (tests/test_benchmark.py), so don’t
 #   generate benchmarking dependencies.

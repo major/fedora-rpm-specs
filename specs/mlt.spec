@@ -285,6 +285,9 @@ test "$(pkg-config --modversion mlt++-7)" = "%{version}"
 - Update to version 7.42.0
 - Resolves: rhbz#2545536
 
+* Wed Sep 23 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 7.40.0-3
+- Rebuilt for libxml-2.15.4
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 7.40.0-6
 - Rebuilt for libxml-2.5.4
 

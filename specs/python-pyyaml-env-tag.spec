@@ -39,6 +39,7 @@ A custom YAML tag for referencing environment variables in YAML files.
 
 
 %check
+%pyproject_verify_license
 PYTHONPATH=$PWD %{python3} tests/test_yaml_env_tag.py
 
 

@@ -65,6 +65,7 @@ tomcli set pyproject.toml lists str "tool.hatch.build.targets.wheel.packages" %{
 %pyproject_save_files %{modname}
 
 %check
+%pyproject_verify_license
 %if %{with tests}
 %pytest -k "not context.repo_context"
 %else

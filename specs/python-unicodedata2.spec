@@ -51,6 +51,7 @@ is data from Unicode 13.0.0.
 %pyproject_save_files -l %{pypi_name}
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 # These tests read version-matched data files that upstream expects to be

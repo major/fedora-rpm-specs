@@ -39,6 +39,7 @@ sed -i "/attrs\[tests-mypy\]/d" pyproject.toml
 %pyproject_buildrequires %{?with_tests:-g tests}
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 %install

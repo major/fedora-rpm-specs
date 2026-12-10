@@ -2,7 +2,7 @@
 %global giturl      https://github.com/gap-packages/xgap
 
 Name:           %{gap_pkgname}
-Version:        4.33
+Version:        4.34
 Release:        %autorelease
 Summary:        GUI for GAP
 
@@ -19,8 +19,6 @@ Source1:        %{name}.desktop
 Source2:        XGap
 # This patch quiets a compiler warning.
 Patch:          %{name}-warning.patch
-# Fix FTBFS due to an incompatible pointer type
-Patch:          %{name}-incompatible-pointer.patch
 # Adapt to a change in the gap binary location in gap 4.15.0
 Patch:          %{name}-gap-path.patch
 
@@ -31,14 +29,14 @@ BuildOption(install): bin examples htm lib tst
 BuildOption(check): tst/testall.g
 
 BuildRequires:  desktop-file-utils
-BuildRequires:  gap-devel >= 4.7
+BuildRequires:  gap-devel >= 4.11
 BuildRequires:  gap-pkg-smallgrp-doc
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  pkgconfig(xaw7)
 BuildRequires:  tth
 
-Requires:       gap%{?_isa} >= 4.7
+Requires:       gap%{?_isa} >= 4.11
 
 Provides:       gap-pkg-%{gap_pkgname} = %{version}-%{release}
 
@@ -87,7 +85,7 @@ rm -f ../%{name} ../smallgrp ../../{doc,etc}
 %install -a
 mkdir -p %{buildroot}%{_bindir}
 mv %{buildroot}%{gap_archdir}/pkg/%{name}/bin/xgap.sh %{buildroot}%{_bindir}/xgap
-rm %{buildroot}%{gap_archdir}/pkg/%{name}/bin/*/{Makefile,config*,*.o}
+rm %{buildroot}%{gap_archdir}/pkg/%{name}/bin/*/*.o
 
 # Install the desktop file
 mkdir -p %{buildroot}%{_datadir}/applications
@@ -108,7 +106,8 @@ mv %{buildroot}%{gap_archdir}/pkg/%{name}/tst/xgap_test.g.orig \
    %{buildroot}%{gap_archdir}/pkg/%{name}/tst/xgap_test.g
 
 %files
-%doc CHANGES README
+%doc CHANGES.md README
+%license LICENSE
 %{_bindir}/%{name}
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/X11/app-defaults/XGap

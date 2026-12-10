@@ -223,6 +223,7 @@ sed -i '/^filterwarnings = \[/,/^\]/d' pyproject.toml
 
 
 %check
+%pyproject_verify_license
 # Ignored tests require copier which is not packaged yet
 %pytest --ignore tests/test_tpl.py
 

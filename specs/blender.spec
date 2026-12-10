@@ -76,7 +76,7 @@
 
 Name:           blender
 Epoch:          1
-Version:        5.3.0
+Version:        5.3.1
 Release:        %autorelease
 
 Summary:        3D modeling, animation, rendering and post-production
@@ -101,10 +101,6 @@ Source1:        %{name}-macros-source
 
 # Adapt Cycles logging to the system HIPRT API
 Patch1:         %{name}-hiprt-log-level-upstream.patch
-
-# Fix build failure with oneTBB, which requires const comparator arguments
-# (upstream commit af82c3ca2d0f, landed after the 5.3.0 release).
-Patch2:         %{name}-onetbb-const-comparator-upstream.patch
 
 # versions.cmake pins the libraries used for Blender's official precompiled
 # dependency bundle. Those pins are tested versions, not general minimums for
@@ -277,7 +273,7 @@ BuildRequires:  cmake(draco)
 BuildRequires:  draco-static
 %endif
 %if %{with embree}
-BuildRequires:  embree-devel >= 4.0.0
+BuildRequires:  cmake(embree) >= 4.0.0
 %endif
 %if %{with manifold}
 BuildRequires:  pkgconfig(manifold)
@@ -303,7 +299,7 @@ BuildRequires:  pkgconfig(oslcomp) >= 1.13.4
 BuildRequires:  cmake(OpenImageDenoise) >= 2.5.1
 %endif
 %if %{with opgl}
-BuildRequires:  openpgl-devel
+BuildRequires:  cmake(openpgl)
 %endif
 BuildRequires:  pkgconfig(fftw3)
 BuildRequires:  pkgconfig(ftgl)
@@ -316,7 +312,7 @@ BuildRequires:  pkgconfig(xi)
 BuildRequires:  pkgconfig(xrender)
 BuildRequires:  pkgconfig(ode)
 %if %{with usd}
-BuildRequires:  usd-devel
+BuildRequires:  cmake(pxr)
 %endif
 BuildRequires:  pkgconfig(xproto)
 

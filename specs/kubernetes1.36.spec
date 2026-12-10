@@ -4,11 +4,11 @@
 # **** release metadata ****
 # populated by envsubst in newrelease
 %global k8s_name                kubernetes1.36
-%global k8s_ver                 1.36.7
+%global k8s_ver                 1.36.8
 # major:minor version substring
 %global k8s_minver              1.36
 %global k8s_nextver             1.37
-%global k8s_tag                 v1.36.7
+%global k8s_tag                 v1.36.8
 # golang 'built with' version
 %global golangver               1.26.11
 
@@ -52,6 +52,10 @@ Source114:      10-kubeadm.conf
 # Source115:      kubernetes.conf
 # Source116:      % {service_name}.sysusers
 Source117:      kubelet.env
+
+# x/sys v0.49.0 ppc64x PIE crash, fixed in x/sys v0.50.0; drop once vendored x/sys >= 0.50.0
+# https://github.com/golang/go/issues/82324
+Patch0:         x-sys-ppc64x-r12.patch
 
 ##############################################
 # main package components - installs kubelet and necessary
@@ -166,6 +170,7 @@ kubelet.
 %prep
 %goprep -p1
 tar -xf %{S:1}
+%patch -P0 -p1
 
 %generate_buildrequires
 %go_vendor_license_buildrequires -c %{S:2}

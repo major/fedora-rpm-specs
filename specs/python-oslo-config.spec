@@ -116,6 +116,7 @@ rm -rf doc/build/html/.{doctrees,buildinfo}
 
 
 %check
+%pyproject_verify_license
 %if %{with tests}
 # Re-enable when updated in a coordinated manner.
 %tox -e %{default_toxenv}

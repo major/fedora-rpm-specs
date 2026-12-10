@@ -80,6 +80,7 @@ rm -rf html/{.doctrees,.buildinfo,conf.py,_sources}
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 

@@ -35,8 +35,6 @@ Source1:        mingw_TryRunResults.cmake
 Patch0:         eigen3_docs.patch
 # Fix lib install dir
 Patch1:         eigen3_libinstalldir.patch
-# Fix build error with doxygen >= 1.14
-Patch2:         eigen3-doxygen.patch
 
 BuildRequires:  %{blaslib}-devel
 BuildRequires:  fftw-devel

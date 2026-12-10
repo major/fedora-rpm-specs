@@ -44,6 +44,7 @@ Summary:        %{summary}
 
 
 %check
+%pyproject_verify_license
 %{python3} -m unittest
 
 

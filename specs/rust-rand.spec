@@ -5,7 +5,7 @@
 %global crate rand
 
 Name:           rust-rand
-Version:        0.10.4
+Version:        0.10.5
 Release:        %autorelease
 Summary:        Random number generators and other randomness functionality
 

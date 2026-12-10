@@ -2,7 +2,7 @@
 %global giturl      https://github.com/gap-packages/FinInG
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        1.5.6
+Version:        1.5.7
 Release:        %autorelease
 Summary:        Finite incidence geometry
 
@@ -20,11 +20,10 @@ BuildRequires:  gap(autodoc) >= 2022.07.10
 BuildRequires:  gap(cvec) >= 2.7.6
 BuildRequires:  gap(design)
 BuildRequires:  gap(forms) >= 1.2.5
-BuildRequires:  gap(gapdoc) >= 1.6.3
 BuildRequires:  gap(genss) >= 1.6.6
 BuildRequires:  gap(grape) >= 4.8.2
 BuildRequires:  gap(orb) >= 4.8.3
-BuildRequires:  gap-devel >= 4.10
+BuildRequires:  gap-devel >= 4.13
 BuildRequires:  tex(makecell.sty)
 
 Requires:       gap(cvec) >= 2.7.6
@@ -32,7 +31,7 @@ Requires:       gap(forms) >= 1.2.5
 Requires:       gap(genss) >= 1.6.6
 Requires:       gap(grape) >= 4.8.2
 Requires:       gap(orb) >= 4.8.3
-Requires:       gap-core >= 4.10
+Requires:       gap-core >= 4.13
 
 Recommends:     gap(design)
 Recommends:     graphviz

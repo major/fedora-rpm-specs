@@ -61,6 +61,7 @@ desktop-file-install \
   %{buildroot}%{_datadir}/applications/*
 
 %check
+%pyproject_verify_license
 
 %files -f %{pyproject_files}
 %doc AUTHORS.txt

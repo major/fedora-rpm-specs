@@ -30,6 +30,7 @@ One Git library to Rule!
 
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 

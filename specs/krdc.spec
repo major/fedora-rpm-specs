@@ -4,14 +4,13 @@ ExcludeArch: %{ix86}
 
 Name:    krdc
 Summary: Remote desktop client
-Version: 26.11.90
-Release: 1%{?dist}
+Version: 26.12.0
+Release: 2%{?dist}
 
 # Automatically converted from old format: GPLv2+ and GFDL - review is highly recommended.
 License: GPL-2.0-or-later AND LicenseRef-Callaway-GFDL
 URL:     https://invent.kde.org/network/krdc
 Source0: https://download.kde.org/%{stable_kf6}/release-service/%{version}/src/%{name}-%{version}.tar.xz
-
 
 BuildRequires: desktop-file-utils
 BuildRequires: libappstream-glib
@@ -127,6 +126,17 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 
 
 %changelog
+* Thu Dec 10 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-2
+- Removed unneeded patches
+
+* Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
+- 26.12.0
+
+* Sun Nov 29 2026 Than Ngo <than@redhat.com> - 26.08.3-2
+- Fix rhbz#2442266, Add/Edit Bookmarks options disappeared from Bookmarks menubar
+- Fix rhbz#2562588, regression: Cyrillic text copied from Windows becomes Unicode
+  escape sequences on Wayland
+
 * Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 26.11.90-1
 - 26.11.90
 

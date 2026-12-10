@@ -54,6 +54,7 @@ Summary:        %{summary}
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %if %{without network_tests}
 # All of these require network access.

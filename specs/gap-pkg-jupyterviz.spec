@@ -1,34 +1,30 @@
 %global gap_pkgname jupyterviz
-%global giturl      https://github.com/nathancarter/jupyterviz
+%global giturl      https://github.com/gap-packages/jupyterviz
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        1.5.6
+Version:        1.5.7
 Release:        %autorelease
 Summary:        Jupyter notebook visualization tools for GAP
 
 License:        GPL-2.0-or-later
-URL:            https://nathancarter.github.io/jupyterviz/
+URL:            https://gap-packages.github.io/jupyterviz/
 VCS:            git:%{giturl}.git
 Source:         %{giturl}/releases/download/v%{version}/%{gap_upname}-%{version}.tar.gz
-# Update the python scripts for python 3
-# https://github.com/nathancarter/jupyterviz/pull/21
-Patch:          %{name}-python3.patch
 
 BuildArch:      noarch
 BuildSystem:    gap
 BuildOption(install): *.ipynb examples lib tst
 BuildOption(check): tst/testall.g
 
-BuildRequires:  gap(autodoc)
-BuildRequires:  gap(gapdoc) >= 1.3
+BuildRequires:  gap(autodoc) >= 2019.05.20
 BuildRequires:  gap(json) >= 2.0.0
-BuildRequires:  gap(jupyterkernel)
-BuildRequires:  gap-devel >= 4.9
+BuildRequires:  gap(jupyterkernel) >= 1.0
+BuildRequires:  gap-devel >= 4.10
 BuildRequires:  python3-devel
 
 Requires:       gap(json) >= 2.0.0
-Requires:       gap(jupyterkernel)
-Requires:       gap-core >= 4.9
+Requires:       gap(jupyterkernel) >= 1.0
+Requires:       gap-core >= 4.10
 Requires:       xdg-utils
 
 Provides:       gap(JupyterViz) = %{version}-%{release}
@@ -54,13 +50,13 @@ Requires:       gap-online-help
 This package contains documentation for gap-pkg-%{gap_pkgname}.
 
 %prep
-%autosetup -p0 -n %{gap_upname}-%{version}
+%autosetup -n %{gap_upname}-%{version}
 
 %build -p
 python3 extract_examples.py
 
 %files
-%doc CHANGES README.md
+%doc CHANGES.md README.md
 %dir %{gap_libdir}/pkg/%{gap_upname}/
 %{gap_libdir}/pkg/%{gap_upname}/*.g
 %{gap_libdir}/pkg/%{gap_upname}/lib/

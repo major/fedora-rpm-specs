@@ -47,6 +47,7 @@ Summary:        %{summary}
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import -e referencing.tests*
 %pytest referencing/tests
 

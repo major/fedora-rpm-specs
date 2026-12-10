@@ -135,8 +135,9 @@ install -Dpm 0644 tox.fish %{buildroot}%{fish_completions_dir}/tox.fish
 install -Dpm 0644 tox.zsh  %{buildroot}%{zsh_completions_dir}/_tox
 
 
-%if %{with tests}
 %check
+%pyproject_verify_license
+%if %{with tests}
 # A macro that returns a version of the installed Python package, as an RPM v-string, defaults to v"0"
 %define pyversion() v"%(%{python3} -c 'import importlib.metadata as im; print(im.version("%{1}"))' 2>/dev/null || echo 0)"
 

@@ -2,7 +2,7 @@
 
 Name:           qgis
 Version:        4.4.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        A user friendly Open Source Geographic Information System
 
 # http://issues.qgis.org/issues/3789
@@ -19,6 +19,9 @@ Source3:        %{name}-server-README.fedora
 
 # Fix QGIS Server prefix calculation
 Patch0:         %{name}-serverprefix.patch
+# Fix build with PyQt >= 6.12.0 caused by duplicated QMap<int,int> definition
+# https://github.com/qgis/QGIS/pull/68119
+Patch1:         qgis-fix-build-failure-with-pyqt-6.12.patch
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
@@ -322,6 +325,9 @@ rm -f %{buildroot}%{_prefix}/lib/liboauth2authmethod_static.a
 
 
 %changelog
+* Wed Dec 09 2026 Jan Grulich <jgrulich@redhat.com> - 4.4.0-3
+- Rebuild (qt6)
+
 * Fri Dec 04 2026 Sandro Mani <manisandro@gmail.com> - 4.4.0-2
 - Rebuild (geos)
 

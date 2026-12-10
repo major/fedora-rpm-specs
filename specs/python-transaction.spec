@@ -47,6 +47,7 @@ Requires:       python3-zope-interface
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest
 

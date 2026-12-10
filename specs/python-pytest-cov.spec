@@ -55,6 +55,7 @@ Summary: %{summary}
 
 %if %{with tests}
 %check
+%pyproject_verify_license
 k="$(awk 'NR>1 {pre=" and " } { printf "%snot %s", pre, $0 }' <<EOF
 test_append_coverage_subprocess
 test_celery

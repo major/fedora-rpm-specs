@@ -78,6 +78,7 @@ cp -a manpages/*.5 %{buildroot}/%{_mandir}/man5
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 # Run tests using CMake

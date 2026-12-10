@@ -50,6 +50,7 @@ the output (stdout, stderr) and any file modifications.
 
 
 %check
+%pyproject_verify_license
 %pytest -v
 
 

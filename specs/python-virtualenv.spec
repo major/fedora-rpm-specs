@@ -107,6 +107,7 @@ sed -i 's/filelock>=3.24.2/filelock>=3.12.2/' pyproject.toml
 %pyproject_save_files -l virtualenv
 
 %check
+%pyproject_verify_license
 %pyproject_check_import -e '*activate_this' -e '*windows*'
 %if %{with tests}
 # Skip tests which requires internet or some extra dependencies

@@ -1,7 +1,7 @@
 %global pypi_name zeroconf
 
 Name:           python-%{pypi_name}
-Version:        0.152.0
+Version:        0.154.1
 Release:        %autorelease
 Summary:        Pure Python Multicast DNS Service Discovery Library
 
@@ -43,6 +43,7 @@ sed -i 's/"-O3", "-g0"//' build_ext.py
 
 
 %build
+%pyproject_verify_license
 # Explicitly choose to compile the Cython extensions
 export REQUIRE_CYTHON=1
 %pyproject_wheel

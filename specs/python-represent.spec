@@ -41,6 +41,7 @@ Python3 package which creates __repr__ automatically or declaratively.
 
 
 %check
+%pyproject_verify_license
 %pytest
 
 

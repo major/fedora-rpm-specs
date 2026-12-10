@@ -5,7 +5,7 @@
 %bcond mingw_utils %[ 0%{?fedora} < 45 && 0%{?rhel} < 11 ]
 
 Name:          libdeflate
-Version:       1.26
+Version:       1.27
 Release:       %autorelease
 Summary:       Fast implementation of DEFLATE, gzip, and zlib
 
@@ -134,7 +134,19 @@ cmake_opts="\
 %endif
 
 %check
+%ifarch s390x
+# Unexpected return codes from inflate() on s390x with DFLTCC
+# https://github.com/zlib-ng/zlib-ng/issues/2578
+#
+# Test failure on s390x z15 with DFLTCC when using zlib-ng-compat
+# https://github.com/ebiggers/libdeflate/issues/506
+#
+# We are at least adequately satisied that this does not reflect a problem with
+# libdeflate.
+%ctest --exclude-regex 'test_invalid_streams'
+%else
 %ctest
+%endif
 
 %files
 %doc NEWS.md README.md

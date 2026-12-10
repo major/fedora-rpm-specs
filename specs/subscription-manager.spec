@@ -97,7 +97,7 @@
 
 Name: subscription-manager
 Version: 1.31.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Tools and libraries for subscription and repository management
 %if 0%{?suse_version}
 Group:   Productivity/Networking/System
@@ -441,6 +441,10 @@ find %{buildroot} -name \*.py* -exec touch -r %{SOURCE0} '{}' \;
     ln -s %{_sbindir}/service %{buildroot}/%{_sbindir}/rcrhsmcertd
 %endif
 
+# Ensure the Python shebangs have the default options
+# https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/#_shebangs
+%py3_shebang_fix %{buildroot}%{_sbindir}/*
+
 # base/cli tools use the gettext domain 'rhsm', while the
 # gnome-help tools use domain 'subscription-manager'
 %files -f rhsm.lang
@@ -742,6 +746,9 @@ rm -f /var/lib/rhsm/cache/rhsm_icon.json
 rm -f /var/lib/rhsm/cache/content_access_mode.json
 
 %changelog
+* Wed Dec 09 2026 Miro Hrončok <miro@hroncok.cz> - 1.31.0-2
+- Ensure the Python shebangs have the default options (-sP)
+
 * Tue Dec 01 2026 Packit <hello@packit.dev> - 1.30.17-1
 - Update to version 1.30.17
 - Resolves: rhbz#2491311

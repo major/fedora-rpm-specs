@@ -46,6 +46,7 @@ Summary:        %{summary}
 %pyproject_save_files -l markdown_callouts
 
 %check
+%pyproject_verify_license
 %if %{with tests}
 %pytest
 %else

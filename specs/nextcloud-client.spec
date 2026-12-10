@@ -4,7 +4,7 @@
 %endif
 
 Name:           nextcloud-client
-Version:        35.0.3
+Version:        35.0.5
 Release:        %autorelease
 Summary:        The Nextcloud Client
 
@@ -13,6 +13,8 @@ License:        LGPL-2.1-or-later and GPL-2.0-only
 Url:            https://nextcloud.com/install/#install-clients
 Source0:        https://github.com/nextcloud/desktop/archive/v%{version}/desktop-%{version}.tar.gz
 Source1:        com.nextcloud.desktopclient.nextcloud.metainfo.xml
+
+Patch0:         nextcloud-client-missing-qfileinfo-include.patch
 
 ExclusiveArch:  %{qt6_qtwebengine_arches}
 
@@ -149,7 +151,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 The nextcloud desktop client dolphin extension.
 
 %prep
-%setup -n desktop-%{version}
+%autosetup -p1 -n desktop-%{version}
 
 # change compiler flag
 sed -i 's/-fPIE/-fPIC/g' src/gui/CMakeLists.txt

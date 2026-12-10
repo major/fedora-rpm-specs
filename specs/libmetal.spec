@@ -1,5 +1,5 @@
 Name:		libmetal
-Version:	2026.04.0
+Version:	2026.10.1
 Release:	%autorelease
 Summary:	An abstraction layer across user-space Linux, baremetal, and RTOS environments 
 License:	BSD-3-Clause OR Apache-2.0 OR GPL-2.0-only

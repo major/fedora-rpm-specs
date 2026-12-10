@@ -5,7 +5,7 @@
 %global crate serde_json
 
 Name:           rust-serde_json
-Version:        1.0.154
+Version:        1.0.157
 Release:        %autorelease
 Summary:        JSON serialization file format
 

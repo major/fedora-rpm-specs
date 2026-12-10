@@ -5,15 +5,13 @@
 %global crate dialoguer
 
 Name:           rust-dialoguer
-Version:        0.12.0
+Version:        0.12.1
 Release:        %autorelease
 Summary:        Command line prompting library
 
 License:        MIT
 URL:            https://crates.io/crates/dialoguer
 Source:         %{crates_source}
-# * Convert examples/fuzzy_select.rs from CRLF to LF line terminators
-Patch10:        https://github.com/console-rs/dialoguer/pull/357.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -33,7 +31,7 @@ use the "%{crate}" crate.
 
 %files          devel
 %license %{crate_instdir}/LICENSE
-%doc %{crate_instdir}/CHANGELOG.md
+%doc %{crate_instdir}/CHANGELOG-OLD.md
 %doc %{crate_instdir}/README.md
 %{crate_instdir}/
 

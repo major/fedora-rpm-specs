@@ -67,7 +67,7 @@
 
 
 Name:		erlang
-Version:	27.3.4.20
+Version:	27.3.4.21
 Release:	1%{?dist}
 Summary:	General-purpose programming language and runtime environment
 
@@ -1773,6 +1773,9 @@ ERL_TOP=${ERL_TOP} make TARGET=${TARGET} release_tests
 
 
 %changelog
+* Wed Dec  9 2026 Peter Lemenkov <lemenkov@gmail.com> - 27.3.4.21-1
+- Ver. 27.3.4.21
+
 * Wed Nov 25 2026 Peter Lemenkov <lemenkov@gmail.com> - 27.3.4.20-1
 - Ver. 27.3.4.20
 

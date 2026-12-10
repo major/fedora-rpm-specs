@@ -37,10 +37,11 @@ Summary:        %{summary}
 %pyproject_install
 %pyproject_save_files more_itertools
 
-%if %{with tests}
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
+%if %{with tests}
 %tox
 %endif
 

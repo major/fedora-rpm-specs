@@ -11,7 +11,7 @@
 
 Summary: Roles and playbooks to deploy FreeIPA servers, replicas and clients
 Name: ansible-freeipa
-Version: 1.17.0
+Version: 1.18.0
 Release: 0%{?dist}
 URL: https://github.com/freeipa/ansible-freeipa
 License: GPL-3.0-or-later
@@ -159,6 +159,14 @@ cp %{buildroot}/%{ansible_collections_dir}/%{collection_namespace}/%{collection_
 %{ansible_collections_dir}/%{collection_namespace}/%{collection_name}
 
 %changelog
+* Wed Dec  9 2026 Thomas Woerner <twoerner@redhat.com> - 1.18.0-1
+- Update to version 1.18.0
+  https://github.com/freeipa/ansible-freeipa/releases/tag/v1.18.0
+  - New ipaservice query state
+  - New ipahost query state
+  - New ipahostgroup query state
+  - Support for ansible-core 2.22
+
 * Thu Jul 23 2026 Thomas Woerner <twoerner@redhat.com> - 1.17.0-1
 - Update to version 1.17.0
   https://github.com/freeipa/ansible-freeipa/releases/tag/v1.17.0

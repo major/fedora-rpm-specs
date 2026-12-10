@@ -115,6 +115,7 @@ mv %{buildroot}%{python3_sitelib}/oslo_i18n/locale %{buildroot}%{_datadir}/local
 %find_lang oslo_i18n --all-name
 
 %check
+%pyproject_verify_license
 %tox -e %{default_toxenv}
 
 %files -n python3-%{pkg_name}

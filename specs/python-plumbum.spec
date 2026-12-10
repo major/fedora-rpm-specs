@@ -55,6 +55,7 @@ Summary:        Shell combinators library
 %pyproject_save_files -l plumbum
 
 %check
+%pyproject_verify_license
 %pytest
 
 %files -n python3-%{pypi_name} -f %{pyproject_files}

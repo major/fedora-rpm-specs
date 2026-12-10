@@ -13,8 +13,13 @@ License:        MIT
 URL:            https://crates.io/crates/rawzip
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * update rstest to 0.26
+# * Update several dev-dependencies across SemVer boundaries,
+#   https://github.com/nickbabcock/rawzip/pull/222: update rstest to 0.26, and
+#   allow through 0.29; update jiff to 1.0, requiring a source-code patch;
+#   update zstd to 0.14
 Patch:          rawzip-fix-metadata.diff
+# * Source-code patch for jiff 1.0
+Patch10:        rawzip-0.4.4-jiff1.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 

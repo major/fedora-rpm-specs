@@ -58,6 +58,7 @@ PYTHONPATH=%{buildroot}%{python3_sitelib} sphinx-build -b html docs html
 rm -rf html/.{buildinfo,doctrees}
 
 %check
+%pyproject_verify_license
 # tests/webservice_test.py requires mocket not available in Fedora
 PYTHONPATH=%{buildroot}%{python3_sitelib} %{__python3} -m unittest tests/database_test.py tests/models_test.py
 

@@ -5,7 +5,7 @@
 %global crate tungstenite
 
 Name:           rust-tungstenite
-Version:        0.29.0
+Version:        0.30.0
 Release:        %autorelease
 Summary:        Lightweight stream-based WebSocket implementation
 

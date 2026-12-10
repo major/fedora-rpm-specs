@@ -5,22 +5,13 @@
 %global crate openpgp-card
 
 Name:           rust-openpgp-card
-Version:        0.7.3
+Version:        0.7.4
 Release:        %autorelease
 Summary:        Client implementation for the OpenPGP card specification
 
 License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/openpgp-card
 Source:         %{crates_source}
-# * https://codeberg.org/openpgp-card/openpgp-card/pulls/132
-Source2:        https://codeberg.org/openpgp-card/openpgp-card/raw/tag/openpgp-card/v0.7.3/LICENSES/Apache-2.0.txt
-# * https://codeberg.org/openpgp-card/openpgp-card/pulls/132
-Source3:        https://codeberg.org/openpgp-card/openpgp-card/raw/tag/openpgp-card/v0.7.3/LICENSES/MIT.txt
-# Manually created patch for downstream crate metadata changes
-# * drop obsolete hex-slice dependency:
-#   https://codeberg.org/openpgp-card/openpgp-card/pulls/133
-Patch:          openpgp-card-fix-metadata.diff
-Patch:          0001-refactor-openpgp-card-drop-hex-slice-dependency.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -39,8 +30,9 @@ This package contains library source intended for building other packages which
 use the "%{crate}" crate.
 
 %files          devel
-%license %{crate_instdir}/LICENSE-APACHE
-%license %{crate_instdir}/LICENSE-MIT
+%license %{crate_instdir}/LICENSES/Apache-2.0.txt
+%license %{crate_instdir}/LICENSES/CC0-1.0.txt
+%license %{crate_instdir}/LICENSES/MIT.txt
 %doc %{crate_instdir}/README.md
 %{crate_instdir}/
 
@@ -59,8 +51,6 @@ use the "default" feature of the "%{crate}" crate.
 %prep
 %autosetup -n %{crate}-%{version} -p1
 %cargo_prep
-cp -pav %{S:2} LICENSE-APACHE
-cp -pav %{S:3} LICENSE-MIT
 
 %generate_buildrequires
 %cargo_generate_buildrequires

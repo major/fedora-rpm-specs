@@ -115,6 +115,7 @@ rm -r doc/build/html/.{doctrees,buildinfo}
 # The tests are not being loaded here, the testenvs environment
 # never seems to run ... confused.
 %check
+%pyproject_verify_license
 %tox -e %{default_toxenv}
 
 

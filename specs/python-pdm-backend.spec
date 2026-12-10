@@ -60,6 +60,7 @@ find ./ -name "*.py" | xargs \
 
 
 %check
+%pyproject_verify_license
 git config --global user.name "John Doe"
 git config --global user.email "john@doe.com"
 %pytest

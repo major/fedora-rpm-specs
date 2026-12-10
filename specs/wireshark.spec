@@ -9,7 +9,7 @@
 Summary:	Network traffic analyzer
 Name:		wireshark
 Version:	5.0.0
-Release:	1%{?dist}
+Release:	2%{?dist}
 Epoch:		1
 License:	BSD-1-Clause AND BSD-2-Clause AND BSD-3-Clause AND MIT AND GPL-2.0-or-later AND LGPL-2.0-or-later AND Zlib AND ISC AND (BSD-3-Clause OR GPL-2.0-only) AND (GPL-2.0-or-later AND Zlib)
 Url:			https://www.wireshark.org/
@@ -138,6 +138,7 @@ and plugins.
 
 %build
 %cmake -G "Unix Makefiles" \
+  -DCMAKE_INSTALL_LIBDIR=%{_libdir} \
   -DDISABLE_WERROR=ON \
   -DBUILD_wireshark=ON \
 %if %{with_lua}
@@ -311,6 +312,9 @@ fi
 %endif
 
 %changelog
+* Wed Dec 09 2026 Michal Ruprich <mruprich@redhat.com> - 1:5.0.0-2
+- rebuilt
+
 * Thu Dec 03 2026 Michal Ruprich <mruprich@redhat.com> - 1:5.0.0-1
 - New version 5.0.0
 

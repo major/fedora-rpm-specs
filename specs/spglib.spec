@@ -102,6 +102,7 @@ tomcli set pyproject.toml arrays replace "build-system.requires" "numpy.*" "nump
 
 
 %check
+%pyproject_verify_license
 %ctest
 %if %{with python}
 # Need to set LD_LIBRARY_PATH manually for this test

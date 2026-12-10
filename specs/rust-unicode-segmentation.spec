@@ -5,7 +5,7 @@
 %global crate unicode-segmentation
 
 Name:           rust-unicode-segmentation
-Version:        1.13.3
+Version:        1.14.0
 Release:        %autorelease
 Summary:        Grapheme Cluster, Word and Sentence boundaries
 

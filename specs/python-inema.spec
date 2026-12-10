@@ -43,6 +43,7 @@ Summary:        %{summary}
 
 
 %build
+%pyproject_verify_license
 sed -i '1,1s@^#!.*$@@' inema/frank.py inema/inema.py
 %pyproject_wheel
 
