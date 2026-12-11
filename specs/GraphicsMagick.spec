@@ -20,7 +20,7 @@
 
 Name: GraphicsMagick
 Version: 1.3.45
-Release: 11%{?dist}
+Release: 12%{?dist}
 Summary: An ImageMagick fork, offering faster image generation and better quality
 Url: http://www.graphicsmagick.org/
 License: MIT
@@ -322,6 +322,9 @@ exit 1
 
 
 %changelog
+* Thu Dec 10 2026 Neal Gompa <ngompa@fedoraproject.org> - 1.3.45-12
+- Rebuild for jbigkit 2.2
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 1.3.45-11
 - Rebuilt for libxml-2.5.4
 

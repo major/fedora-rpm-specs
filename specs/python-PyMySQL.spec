@@ -47,6 +47,7 @@ and Jython.
 
 
 %check
+%pyproject_verify_license
 # Tests cannot be launch on koji, they require a mysqldb running.
 %pyproject_check_import
 

@@ -1,6 +1,6 @@
 Summary:	Modules for parsing and creating MIME entities in Perl
 Name:		perl-MIME-tools
-Version:	5.523
+Version:	5.524
 Release:	1%{?dist}
 License:	GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:		https://metacpan.org/release/MIME-tools
@@ -34,20 +34,21 @@ BuildRequires:	perl(Mail::Header)	>= 1.06
 BuildRequires:	perl(Mail::Internet)	>= 1.28
 BuildRequires:	perl(MIME::Base64)	>= 3.03
 BuildRequires:	perl(MIME::QuotedPrint)
+BuildRequires:	perl(strict)
 BuildRequires:	perl(version)
+BuildRequires:	perl(warnings)
 # ================ Test Suite ========================
 BuildRequires:	perl(Cwd)
 BuildRequires:	perl(Digest::MD5)
 BuildRequires:	perl(Exporter)
+BuildRequires:	perl(File::Find)
 BuildRequires:	perl(IO::Socket::INET)
 BuildRequires:	perl(lib)
-BuildRequires:	perl(strict)
 BuildRequires:	perl(Test::Deep)
 BuildRequires:	perl(Test::More)
 BuildRequires:	perl(Test::Pod)
 BuildRequires:	perl(Test::Pod::Coverage)
 BuildRequires:	perl(Time::HiRes)
-BuildRequires:	perl(warnings)
 # ================ Dependencies ======================
 Requires:	gzip
 Requires:	perl(Convert::BinHex)
@@ -140,6 +141,17 @@ TEST_POD_COVERAGE=0 make test
 %{_mandir}/man3/MIME::Words.3*
 
 %changelog
+* Thu Dec 10 2026 Paul Howarth <paul@city-fan.org> - 5.524-1
+- Update to 5.524
+  - Add "use strict;" and "use warnings;" to all Perl modules
+  - Strip CR as well as LF when unfolding parameter fields
+  - Ignore benign duplicate parameter values; these are values that are
+    duplicated, but which each decode to exactly the same value
+  - Do not use "defined-or" operator // to support older Perl versions that
+    lack it
+  - Ignore duplicates of headers that should be unique, but that have identical
+    values
+
 * Mon Nov 23 2026 Paul Howarth <paul@city-fan.org> - 5.523-1
 - Update to 5.523
   - Fix quadratic-time-complexity operation in MIME parameter parsing that

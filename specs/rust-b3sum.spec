@@ -15,8 +15,6 @@ Source:         %{crates_source}
 # * Remove CC0-1.0 option (not allowed for code in Fedora) from license
 #   expression (but note that LICENSE still includes CC0-1.0 text); see
 #   https://docs.fedoraproject.org/en-US/legal/spdx/#_spdx_license_expressions_in_fedora_license_data
-# * Allow older duct dev-dependency 0.13 (vs. 1.0) until it can be updated,
-#   https://bugzilla.redhat.com/show_bug.cgi?id=2364936
 Patch:          b3sum-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

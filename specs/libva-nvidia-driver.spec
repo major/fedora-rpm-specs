@@ -1,7 +1,7 @@
 %global upstream_name nvidia-vaapi-driver
 
 Name:           libva-nvidia-driver
-Version:        0.0.18
+Version:        0.0.19
 Release:        %autorelease
 Summary:        A VA-API implemention using NVIDIA's NVDEC
 License:        MIT

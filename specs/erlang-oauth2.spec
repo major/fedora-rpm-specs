@@ -1,11 +1,11 @@
 %global srcname oauth2
 
 Name:       erlang-%{srcname}
-Version:    1.0.14
+Version:    1.0.15
 Release:    %autorelease
 BuildArch:  noarch
 License:    MIT
-Summary:    An Oauth2 implementation for Erlang
+Summary:    An Erlang OAuth 2.0 implementation
 URL:        https://github.com/kivra/%{srcname}
 VCS:        git:%{url}.git
 Source:     %{url}/archive/v%{version}/%{srcname}-%{version}.tar.gz
@@ -14,8 +14,7 @@ BuildRequires: erlang-proper
 BuildSystem:   rebar3
 
 %description
-This library is designed to simplify the implementation of the server side of
-OAuth2.
+%{summary}.
 
 %files
 %license LICENSE

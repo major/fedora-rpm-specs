@@ -56,6 +56,7 @@ BuildArch: noarch
 %pyproject_buildrequires -x docs
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 pushd docs
 sphinx-build -b texinfo . texinfo

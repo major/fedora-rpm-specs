@@ -56,6 +56,7 @@ Recommends:     python3-%{pkgname}+crypto
 
 
 %check
+%pyproject_verify_license
 %pytest -k 'not (test_ec_to_jwk_with_invalid_curve or test_get_jwt_set_sslcontext_default or test_ec_curve_validation_rejects_p192_for_es256 or test_ec_curve_validation_with_pem_key)'
 
 

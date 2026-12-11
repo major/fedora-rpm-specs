@@ -39,6 +39,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION='%{version}'
 
 
 %build
+%pyproject_verify_license
 export SETUPTOOLS_SCM_PRETEND_VERSION='%{version}'
 %pyproject_wheel
 

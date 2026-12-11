@@ -174,6 +174,7 @@ install -dm 0755 %{buildroot}%{_sharedstatedir}/openstack-client
 
 
 %check
+%pyproject_verify_license
 export PYTHON=%{__python3}
 %tox -e %{default_toxenv} -- -- --exclude-regex 'openstackclient.tests.unit.common.test_module.TestModuleList.*'
 

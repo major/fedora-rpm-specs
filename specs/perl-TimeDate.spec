@@ -6,13 +6,15 @@
 %endif
 
 Name:           perl-TimeDate
-Version:        2.35
+Version:        2.36
 Epoch:          1
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        A Perl module for time and date manipulation
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/TimeDate
 Source0:        https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-%{version}.tar.gz
+# https://github.com/cpan-authors/TimeDate/issues/146
+Patch0:         TimeDate-2.36-fix_timezone.patch
 BuildArch:      noarch
 BuildRequires:  coreutils
 BuildRequires:  make
@@ -31,6 +33,7 @@ BuildRequires:  perl(Time::Local)
 BuildRequires:  perl(utf8)
 # Tests:
 BuildRequires:  perl(File::Spec)
+BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(Test::More)
 %if %{with perl_TimeDate_enables_optional_test}
 # Optional tests:
@@ -55,6 +58,7 @@ with "%{_libexecdir}/%{name}/test".
 
 %prep
 %setup -q -n TimeDate-%{version}
+%patch -P 0 -p1
 %if %{without perl_TimeDate_enables_optional_test}
     rm t/pod-valid.t
     perl -i -ne 'print $_ unless m{\At/pod-valid\.t\b}' MANIFEST
@@ -112,6 +116,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Thu Dec 10 2026 Michal Josef Špaček <mspacek@redhat.com> - 1:2.36-1
+- 2.36 bump
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1:2.35-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

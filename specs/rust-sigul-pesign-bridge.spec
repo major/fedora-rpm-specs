@@ -7,7 +7,7 @@
 %global crate sigul-pesign-bridge
 
 Name:           rust-sigul-pesign-bridge
-Version:        0.10.1
+Version:        0.11.0
 Release:        %autorelease
 Summary:        Bridge pesign-client requests to a Sigul signing server
 
@@ -16,8 +16,6 @@ URL:            https://crates.io/crates/sigul-pesign-bridge
 Source:         %{crates_source}
 
 ExcludeArch:    %{ix86}
-# Manually created patch for downstream crate metadata changes
-Patch:          sigul-pesign-bridge-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 26
 BuildRequires:  systemd-rpm-macros

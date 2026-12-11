@@ -102,6 +102,9 @@ Source1:        %{name}-macros-source
 # Adapt Cycles logging to the system HIPRT API
 Patch1:         %{name}-hiprt-log-level-upstream.patch
 
+# Compatibility with Manifold 4.0.0, which removed MeshGL::tolerance.
+Patch2:         %{name}-manifold-4.0-compat.patch
+
 # versions.cmake pins the libraries used for Blender's official precompiled
 # dependency bundle. Those pins are tested versions, not general minimums for
 # system libraries. Version constraints below are limited to requirements that

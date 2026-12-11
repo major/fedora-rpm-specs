@@ -13,7 +13,7 @@
 %global vncserver_version 0.9.11-7
 
 Name:           gnome-remote-desktop
-Version:        51.0
+Version:        51.1
 Release:        %autorelease
 Summary:        GNOME Remote Desktop screen share service
 
@@ -22,8 +22,6 @@ URL:            https://gitlab.gnome.org/GNOME/gnome-remote-desktop
 Source0:        https://download.gnome.org/sources/%{name}/%{gnome_major_version}/%{name}-%{gnome_tarball_version}.tar.xz
 
 %gnome_check_version
-
-Patch0:         CVE-2026-96541.patch
 
 # Adds encryption support (requires patched LibVNCServer)
 Patch1:         gnutls-anontls.patch

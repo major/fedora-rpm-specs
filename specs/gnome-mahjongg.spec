@@ -1,5 +1,5 @@
 Name:           gnome-mahjongg
-Version:        51.1
+Version:        51.2
 Release:        %autorelease
 Summary:        GNOME Mahjongg game
 

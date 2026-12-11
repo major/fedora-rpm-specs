@@ -4,7 +4,7 @@
 # https://github.com/FiloSottile/age
 %global goipath         filippo.io/age
 %global forgeurl        https://github.com/FiloSottile/age
-Version:                1.3.2
+Version:                1.4.0
 
 %gometa -L -f
 

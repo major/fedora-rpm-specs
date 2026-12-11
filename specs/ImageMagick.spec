@@ -13,8 +13,8 @@
 
 Name:           ImageMagick
 Epoch:          1
-Version:        7.1.2.36
-Release:        1%{?dist}
+Version:        7.1.2.37
+Release:        2%{?dist}
 Summary:        An X application for displaying and manipulating images
 
 %global VER %(foo=%{version}; echo ${foo:0:5})
@@ -388,14 +388,14 @@ rm PerlMagick/demo/Generic.ttf
 
 %files
 %doc NOTICE AUTHORS.txt
-%license LICENSE
+%license LICENSE.md
 %{_bindir}/[a-z]*
 %{_mandir}/man[145]/[a-z]*
 %{_mandir}/man1/%{name}.*
 
 %files libs -f libs-modules.list
 %doc NOTICE AUTHORS.txt
-%license LICENSE
+%license LICENSE.md
 %{_libdir}/libMagickCore-7.Q16HDRI.so.%{libsover}{,.*}
 %{_libdir}/libMagickWand-7.Q16HDRI.so.%{libsover}{,.*}
 %{_datadir}/%{name}-7
@@ -423,7 +423,7 @@ rm PerlMagick/demo/Generic.ttf
 
 %files djvu
 %doc NOTICE AUTHORS.txt
-%license LICENSE
+%license LICENSE.md
 %{_libdir}/%{name}-%{VER}/modules-Q16HDRI/coders/djvu.*
 
 %files dot
@@ -432,7 +432,7 @@ rm PerlMagick/demo/Generic.ttf
 %if %{with libheif}
 %files heic
 %doc NOTICE AUTHORS.txt
-%license LICENSE
+%license LICENSE.md
 %{_libdir}/%{name}-%{VER}/modules-Q16HDRI/coders/heic.*
 %endif
 
@@ -461,6 +461,13 @@ rm PerlMagick/demo/Generic.ttf
 %endif
 
 %changelog
+* Thu Dec 10 2026 Neal Gompa <ngompa@fedoraproject.org> - 1:7.1.2.37-2
+- Rebuild for jbigkit 2.2
+
+* Sun Dec 06 2026 Packit <hello@packit.dev> - 1:7.1.2.37-1
+- Update to version 7.1.2.37
+- Resolves: rhbz#2591792
+
 * Tue Nov 17 2026 Luya Tshimbalanga <luya@fedoraproject.org> - 1:7.1.2.36-1
 - Update to version 7.1.2.36
 - Resolves: rhbz#2573739

@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name: gtk-doc
-Version: 1.37.0
+Version: 1.37.1
 Release: %autorelease
 Summary: API documentation generation tool for GTK+ and GNOME
 

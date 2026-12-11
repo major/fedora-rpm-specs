@@ -1,8 +1,8 @@
 %global ghostty_minisign_key RWQlAjJC23149WL2sEpT/l0QKy7hMIFhYdQOFy0Z7z7PbneUgvlsnYcV
 
 Name:           libghostty-vt
-Version:        1.0.2
-Release:        2%{?dist}
+Version:        1.1.0
+Release:        1%{?dist}
 Summary:        Portable, high-performance C library for terminal emulation
 
 License:        MIT AND (Apache-2.0 OR BSD-3-Clause) AND (Apache-2.0 OR MIT) AND (MIT AND Unicode-3.0)
@@ -17,14 +17,12 @@ Source3:        https://release.files.ghostty.org/%{name}/%{version}/%{name}-%{v
 # Proposed upstream (500 ~ 999)
 
 # Downstream only patches (1000+)
-## Conditionalize the static link library target on static lib existence
-Patch1000:      %{name}-cmake-conditionalize-static-lib.diff
 
 ExclusiveArch:  %{zig_arches}
 
 BuildRequires:  cmake
 BuildRequires:  minisign
-BuildRequires:  (zig >= 0.17 with zig < 0.18)
+BuildRequires:  (zig >= 0.17 with zig < 0.18~)
 BuildRequires:  zig-rpm-macros
 
 # Bundled code at runtime per libghostty-vt-third-party.json
@@ -115,6 +113,9 @@ rm %{buildroot}%{_libdir}/pkgconfig/%{name}-static.pc
 
 
 %changelog
+* Thu Dec 10 2026 Neal Gompa <ngompa@fedoraproject.org> - 1.1.0-1
+- Update to 1.1.0
+
 * Wed Dec 09 2026 Neal Gompa <ngompa@fedoraproject.org> - 1.0.2-2
 - Add cmake build dependency for generated cmake Provides
 

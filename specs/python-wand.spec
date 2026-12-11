@@ -51,6 +51,7 @@ install -m644 docs/texinfo/wand.xml %{buildroot}%{_datadir}/help/en/python-wand
 cp -p -r docs/texinfo/wand-figures %{buildroot}%{_datadir}/help/en/python-wand/
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest
 

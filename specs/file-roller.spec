@@ -1,5 +1,5 @@
 Name:           file-roller
-Version:        44.7
+Version:        44.8
 Release:        %autorelease
 Summary:        Tool for viewing and creating archives
 

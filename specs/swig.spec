@@ -68,7 +68,7 @@
 Summary: Connects C/C++/Objective C to some high-level programming languages
 Name:    swig
 Version: 4.5.1
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPL-3.0-or-later AND BSD-3-Clause
 URL:     https://www.swig.org/
 Source0: http://downloads.sourceforge.net/project/swig/swig/swig-%{version}/swig-%{version}.tar.gz
@@ -79,6 +79,8 @@ Source2: description-ccache.h2m
 Source3: ccache-swig.sh
 Source4: ccache-swig.csh
 %endif
+# Backported fixes for PHP 8.6 (in upstream after 4.5.1)
+Patch0:  swig-php86-fix.patch
 
 BuildRequires: coreutils
 BuildRequires: findutils
@@ -397,6 +399,9 @@ _EOF
 %endif
 
 %changelog
+* Thu Dec 10 2026 Jitka Plesnikova <jplesnik@redhat.com> - 4.5.1-4
+- Fix compilation with PHP 8.6.0
+
 * Wed Dec 02 2026 Benjamin A. Beasley <code@musicinmybrain.net> - 4.5.1-3
 - Run tests in parallel
 

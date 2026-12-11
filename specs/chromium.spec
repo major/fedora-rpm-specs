@@ -1085,7 +1085,9 @@ Qt6 UI for chromium.
 %endif
 %patch -P25 -p1 -b .ftbfs-pipewire-api
 %patch -P26 -p1 -b .typescript-vendor
+%if 0%{?gtk_version} == 4
 %patch -P27 -p1 -b .ftbfs-gtk4
+%endif
 %patch -P31 -p1 -b .disable-enterprise_companion_integration_tests
 
 %if ! %{bundlebrotli}

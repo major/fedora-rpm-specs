@@ -1,11 +1,11 @@
 %bcond_without check
 
 %global upstream_name psqlodbc
-%global upstream_tag  REL-18_00_0006
+%global upstream_tag REL-18_00_0009
 
 Name: postgresql-odbc
 Summary: PostgreSQL ODBC driver
-Version: 18.00.0006
+Version: 18.00.0009
 Release: 1%{?dist}
 License: LGPL-2.0-or-later
 URL: https://odbc.postgresql.org/
@@ -15,13 +15,12 @@ Source3: 10-postgresql.ini
 
 Patch0: postgresql-odbc-09.06.0200-revert-money-fix.patch
 Patch1: postgresql-odbc-09.05.0400-revert-money-testsuite-fix.patch
-Patch2: postgresql-odbc-endianity-test-fix.patch
 
 BuildRequires: make
 BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: libtool
-BuildRequires:  gcc
+BuildRequires: gcc
 BuildRequires: unixODBC-devel
 BuildRequires: pkgconfig(libpq)
 
@@ -59,13 +58,17 @@ EOF
 %global testsuitedir %{_libdir}/%{name}
 install -d -m 755 $RPM_BUILD_ROOT/%{testsuitedir}
 cp -R test $RPM_BUILD_ROOT/%{testsuitedir}
+# 'cp -R' copies VCS housekeeping files along with the testsuite;
+# nothing in the testsuite reads them at run time, so drop them
+rm -f $RPM_BUILD_ROOT/%{testsuitedir}/test/.gitignore \
+      $RPM_BUILD_ROOT/%{testsuitedir}/test/src/.gitignore
 sed -i 's~^drvr=.*~drvr=%{_libdir}/odbc/psqlodbc~' $RPM_BUILD_ROOT/%{testsuitedir}/test/odbcini-gen.sh
 
 # Provide the old library name "psqlodbc.so" as a symlink,
 # and remove the rather useless .la files
 pushd ${RPM_BUILD_ROOT}%{_libdir}/odbc
-	ln -s psqlodbcw.so psqlodbc.so
-	rm psqlodbcw.la psqlodbca.la
+  ln -s psqlodbcw.so psqlodbc.so
+  rm psqlodbcw.la psqlodbca.la
 popd
 
 # ODBC driver registration drop-in snippet
@@ -82,11 +85,11 @@ rm -rf test/expected/wchar-char_2.out
 rm -rf test/expected/wchar-char_3.out
 
 cd test && make installcheck %{_smp_mflags} || {
-	echo "=== trying to find all regression.diffs files in build directory ==="
-	find -name regression.diffs | while read line; do
-		cat "$line"
-	done
-	false
+  echo "=== trying to find all regression.diffs files in build directory ==="
+  find -name regression.diffs | while read line; do
+    cat "$line"
+  done
+  false
 }
 %endif
 
@@ -96,7 +99,13 @@ cd test && make installcheck %{_smp_mflags} || {
 Summary: Testsuite files for psqlodbc
 Requires: postgresql-test
 Requires: %{name} = %{version}-%{release}
-# Those are requires to successful testsuite run
+# The testsuite compiles and runs its test programs at run time
+# ('make installcheck'). That is why this subpackage intentionally
+# ships the test sources ('*.c', '*.h') and requires the build tools
+# and 'unixODBC-devel' (needed for linking with -lodbc). rpmlint
+# reports this combination as devel-file-in-non-devel-package and
+# devel-dependency; both are false positives for a testsuite
+# subpackage like this one.
 Requires: gcc make unixODBC-devel
 
 
@@ -110,28 +119,19 @@ the PostgreSQL unixODBC driver.
 %{_libdir}/odbc/psqlodbc.so
 %{_libdir}/odbc/psqlodbca.so
 %{_libdir}/odbc/psqlodbcw.so
-%doc license.txt readme.txt docs/* README.rpmdist
+%license license.txt
+%doc readme.txt docs/* README.rpmdist
 %dir %{_prefix}/lib/odbc
 %dir %{_prefix}/lib/odbc/odbcinst.d
 %{_prefix}/lib/odbc/odbcinst.d/10-postgresql.ini
 
 
 %files tests
-%doc license.txt
+%license license.txt
 %dir %{testsuitedir}
 %defattr(-,postgres,postgres)
 %{testsuitedir}/test
 
 
 %changelog
-* Tue Nov 17 2026 Michal Schorm <mschorm@redhat.com> - 18.00.0006-1
-- Update to 18.00.0006
-- Security fixes: 12 CVEs (CVE-2026-109448, CVE-2026-120057 through CVE-2026-120067)
-- Source URL changed from ftp.postgresql.org to GitHub archive
-- Added BuildRequires: autoconf, automake, libtool (GitHub tarballs lack pre-generated autotools files)
-- Dropped '-fcommon' and '-std=gnu17' compiler flags — no longer needed
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 16.00.0000-10
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
 %autochangelog

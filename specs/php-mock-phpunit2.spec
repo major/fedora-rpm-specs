@@ -15,7 +15,7 @@
 
 Name:           php-mock-phpunit%{major}
 Summary:        Mock built-in PHP functions with PHPUnit.
-Version:        2.16.0
+Version:        2.17.0
 Release:        1%{?dist}
 
 License:        WTFPL
@@ -78,10 +78,10 @@ cat << 'AUTOLOAD' | tee rpm.php
 require_once '%{_datadir}/php/Fedora/Autoloader/autoload.php';
 
 \Fedora\Autoloader\Autoload::addPsr4('phpmock\\phpunit\\', __DIR__);
-\Fedora\Autoloader\Dependencies::required(array(
-    __DIR__ . '/compatibility.php',
+\Fedora\Autoloader\Dependencies::required([
     '%{_datadir}/php/phpmock2/autoload.php',
-));
+    __DIR__ . '/compatibility.php',
+]);
 AUTOLOAD
 
 
@@ -93,7 +93,6 @@ AUTOLOAD
 mkdir -p             %{buildroot}%{_datadir}/php/
 mkdir -p             %{buildroot}%{_datadir}/php/phpmock%{major}
 cp -pr classes       %{buildroot}%{_datadir}/php/phpmock%{major}/phpunit
-cp -pr compatibility %{buildroot}%{_datadir}/php/phpmock%{major}/phpunit/compatibility
 cp -p  autoload.php  %{buildroot}%{_datadir}/php/phpmock%{major}/phpunit/compatibility.php
 cp -p  rpm.php       %{buildroot}%{_datadir}/php/phpmock%{major}/phpunit/autoload.php
 
@@ -166,7 +165,7 @@ if [ -x %{_bindir}/phpunit13 ]; then
 for cmd in php php84 php85 php86; do
   if which $cmd; then
     $cmd %{_bindir}/phpunit13 \
-       --filter '^((?!(testPreserveArgumentDefaultValue|testExpects)).)*$' \
+       --filter '^((?!(testPreserveArgumentDefaultValue)).)*$' \
        || ret=1
   fi
 done
@@ -185,6 +184,9 @@ exit $ret
 
 
 %changelog
+* Thu Dec 10 2026 Remi Collet <remi@remirepo.net> - 2.17.0-1
+- update to 2.17.0
+
 * Fri Oct  2 2026 Remi Collet <remi@remirepo.net> - 2.16.0-1
 - update to 2.16.0
 

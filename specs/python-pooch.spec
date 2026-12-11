@@ -57,6 +57,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 
 
 %check
+%pyproject_verify_license
 %pytest -v -rs %{!?with_network:-m 'not network'}
 
 

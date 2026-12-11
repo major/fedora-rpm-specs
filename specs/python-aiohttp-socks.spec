@@ -28,6 +28,7 @@ BuildRequires:  python3-setuptools
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 %install

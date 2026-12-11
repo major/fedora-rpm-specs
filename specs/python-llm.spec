@@ -70,6 +70,7 @@ install -D -m0644 docs/_build/man/llm.1 %{buildroot}%{_mandir}/man1/llm.1
 %endif
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %if %{with tests}
 export ISOLATED_CI_ENV=1

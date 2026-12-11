@@ -1,6 +1,6 @@
 Name:           gthumb
 Epoch:          1
-Version:        4.0.2
+Version:        4.0.3
 Release:        %autorelease
 Summary:        Image viewer, editor, organizer
 

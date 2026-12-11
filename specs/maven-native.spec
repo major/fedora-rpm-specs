@@ -1,123 +1,82 @@
-%global namedreltag  -alpha-11
-%global namedversion %{version}%{?namedreltag}
-%global dotreltag    %(echo %{namedreltag} | tr - .)
-
 Name:          maven-native
-Version:       1.0
-Release:       0.25%{dotreltag}%{?dist}
-Summary:       Compile c and c++ source under Maven
-# Automatically converted from old format: ASL 2.0 and MIT - review is highly recommended.
+Version:       1.2.2
+Release:       1%{?dist}
+Summary:       Compile C and C++ source under Maven
 License:       Apache-2.0 AND LicenseRef-Callaway-MIT
-Url:           https://github.com/mojohaus/maven-native/
-Source0:       https://repo1.maven.org/maven2/org/codehaus/mojo/natives/%{name}/%{namedversion}/%{name}-%{namedversion}-source-release.zip
-Source1:       plexus_components-bcc.xml
-Source2:       plexus_components-generic-c.xml
-Source3:       plexus_components-manager.xml
-Source4:       plexus_components-msvc.xml
+URL:           https://github.com/mojohaus/maven-native/
+Source0:       https://repo1.maven.org/maven2/org/codehaus/mojo/natives/%{name}/%{version}/%{name}-%{version}.zip
 
 BuildRequires: maven-local-openjdk25
 BuildRequires: mojo-parent
-BuildRequires: mvn(aopalliance:aopalliance)
-BuildRequires: mvn(bcel:bcel)
-BuildRequires: mvn(junit:junit)
-BuildRequires: mvn(net.sf.cglib:cglib)
+BuildRequires: mvn(javax.inject:javax.inject)
+BuildRequires: mvn(org.apache.bcel:bcel)
 BuildRequires: mvn(org.apache.maven:maven-artifact)
+BuildRequires: mvn(org.apache.maven:maven-core)
 BuildRequires: mvn(org.apache.maven:maven-model)
 BuildRequires: mvn(org.apache.maven:maven-plugin-api)
-BuildRequires: mvn(org.apache.maven:maven-compat)
-BuildRequires: mvn(org.apache.maven:maven-core)
-BuildRequires: mvn(org.apache.maven.plugins:maven-enforcer-plugin)
+BuildRequires: mvn(org.apache.maven.plugin-tools:maven-plugin-annotations)
 BuildRequires: mvn(org.apache.maven.plugins:maven-plugin-plugin)
-BuildRequires: mvn(org.apache.maven.plugin-testing:maven-plugin-testing-harness)
 BuildRequires: mvn(org.codehaus.plexus:plexus-archiver)
-BuildRequires: mvn(org.codehaus.plexus:plexus-container-default)
 BuildRequires: mvn(org.codehaus.plexus:plexus-utils)
+BuildRequires: mvn(org.eclipse.sisu:sisu-maven-plugin)
+BuildRequires: mvn(org.slf4j:slf4j-api)
 
 BuildArch:     noarch
 ExclusiveArch:  %{java_arches} noarch
 
 %description
-Maven Native - compile C and C++ source under Maven
-with compilers such as GCC, MSVC, GCJ etc ...
+Maven Native compiles C and C++ sources under Maven with native compilers.
 
 %package components
 Summary:       Maven Native Components
 
 %description components
-%{summary}.
+Native compiler and linker components for Maven Native.
 
 %package -n native-maven-plugin
 Summary:       Native Maven Plugin
 
 %description -n native-maven-plugin
-%{summary}.
+Maven plugin for building native sources.
 
 %package javadoc
 Summary:       Javadoc for %{name}
 
 %description javadoc
-This package contains javadoc for %{name}.
+API documentation for %{name}.
 
 %prep
-%setup -q -n %{name}-%{namedversion}
+%setup -q -n %{name}-%{version}
 
-for d in LICENSE ; do
-  iconv -f iso8859-1 -t utf-8 $d.txt > $d.txt.conv && mv -f $d.txt.conv $d.txt
-  sed -i 's/\r//' $d.txt
-done
+# Do not build the test-only reactor module.
+%pom_disable_module maven-native-test
 
-# use jvm apis
-%pom_remove_dep backport-util-concurrent:backport-util-concurrent
-%pom_remove_dep backport-util-concurrent:backport-util-concurrent maven-native-api
-sed -i "s|edu.emory.mathcs.backport.java.util.concurrent|java.util.concurrent|" \
- maven-native-api/src/main/java/org/codehaus/mojo/natives/compiler/AbstractCompiler.java
-
-sed -i 's|<artifactId>maven-project|<artifactId>maven-compat|' pom.xml
+# The upstream sortpom plugin is not needed for Fedora builds.
 %pom_remove_plugin com.github.ekryd.sortpom:sortpom-maven-plugin
-%pom_remove_plugin org.codehaus.plexus:plexus-component-metadata maven-native-components
-%pom_remove_plugin org.codehaus.plexus:plexus-component-metadata native-maven-plugin
-%pom_add_dep org.apache.maven:maven-compat native-maven-plugin
-%pom_add_dep org.apache.maven:maven-core native-maven-plugin
 
-# missing test deps
-%pom_add_dep aopalliance:aopalliance::test native-maven-plugin
-%pom_add_dep net.sf.cglib:cglib::test native-maven-plugin
+# Do not activate the integration-test profile (run-its).
+# Keep the Sisu index generation needed by the production modules.
 
 %mvn_package ":%{name}" %{name}
 %mvn_package ":%{name}-api" %{name}
 %mvn_package ":%{name}-components" components
 %mvn_package ":%{name}-bcc" components
 %mvn_package ":%{name}-generic-c" components
+%mvn_package ":%{name}-gnucobol" components
 %mvn_package ":%{name}-javah" components
 %mvn_package ":%{name}-manager" components
 %mvn_package ":%{name}-msvc" components
 %mvn_package ":%{name}-mingw" components
 %mvn_package ":native-maven-plugin" native-maven-plugin
 
-mkdir -p ./maven-native-components/maven-native-{bcc,generic-c,manager,msvc}/src/main/resources/META-INF/plexus/
-for CMP in bcc generic-c manager msvc
-do
-	cp -a %{_sourcedir}/plexus_components-$CMP.xml ./maven-native-components/maven-native-$CMP/src/main/resources/META-INF/plexus/components.xml
-done
-
 %build
-
-#  junit.framework.AssertionFailedError: Failed to create plexus container.
-# native-maven-plugin with maven3 test failures:
-# Caused by: java.lang.ClassNotFoundException: org.apache.maven.artifact.repository.Authentication
-#  java.lang.VerifyError: (class: org/apache/maven/project/MavenProject, 
-# method: getSnapshotArtifactRepository signature: ()Lorg/apache/maven/artifact/repository/ArtifactRepository;)
-# Incompatible argument to function
-# force org.codehaus.plexus plexus-container-default 1.5.5 apis
-# test skipped cause: [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.15:test (default-test) on project native-maven-plugin: Execution default-test of goal org.apache.maven.plugins:maven-surefire-plugin:2.15:test failed: There was an error in the forked process
-# [ERROR] java.lang.NoClassDefFoundError: org/sonatype/aether/RepositorySystemSession
-%mvn_build -f -s --xmvn-javadoc -- -Dmaven.test.failure.ignore=true
+# -f skips test execution; -s skips test compilation in XMvn.
+%mvn_build -f -s --xmvn-javadoc
 
 %install
 %mvn_install
 
 %files -f .mfiles-%{name}
-%dir %{_javadir}/%{name}
 %license LICENSE.txt
 
 %files components -f .mfiles-components
@@ -130,6 +89,11 @@ done
 %license LICENSE.txt
 
 %changelog
+* Wed Dec 09 2026 Nicolas De Amicis <deamicis@bluewin.ch> - 1.2.2-1
+- Update to 1.2.2
+- Use upstream Sisu component indexing
+- Disable tests during the Fedora build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0-0.25.alpha.11
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 
@@ -145,7 +109,7 @@ done
 * Fri Jan 17 2025 Fedora Release Engineering <releng@fedoraproject.org> - 1.0-0.21.alpha.11
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
 
-* Mon Sep 02 2024 Miroslav Suchý <msuchy@redhat.com> - 1.0-0.20.alpha.11
+* Mon Sep 02 2024 Miroslav SuchÃ½ <msuchy@redhat.com> - 1.0-0.20.alpha.11
 - convert license to SPDX
 
 * Thu Jul 18 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.0-0.19.alpha.11
@@ -262,4 +226,3 @@ done
 
 * Mon Oct 08 2012 gil cattaneo <puntogil@libero.it> 1.0-0.1.alpha.7
 - initial rpm
-

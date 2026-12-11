@@ -50,6 +50,7 @@ tomcli set pyproject.toml lists delitem project.optional-dependencies.testing 'c
 
 
 %check
+%pyproject_verify_license
 %if %{with tests}
 # Some of the upstream tests are really picky about the number of warnings
 # emitted.  This can cause failures for us in rawhide with the latest versions

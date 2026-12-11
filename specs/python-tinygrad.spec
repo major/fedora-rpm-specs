@@ -63,6 +63,7 @@ Examples for tinygrad
 
 
 %check
+%pyproject_verify_license
 %py3_check_import %{pypi_name}
 # Run CPU tests that do not need dependencies not in Fedora
 # Modified from

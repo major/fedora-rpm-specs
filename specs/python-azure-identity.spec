@@ -5,7 +5,7 @@
 %global         srcname       azure_identity
 
 Name:           python-%{pypi_name}
-Version:        1.25.3
+Version:        1.27.1
 Release:        %autorelease
 Summary:        Microsoft Azure Identity Library for Python
 License:        MIT

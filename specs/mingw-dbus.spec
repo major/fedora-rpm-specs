@@ -1,7 +1,7 @@
 %{?mingw_package_header}
 
 Name:           mingw-dbus
-Version:        1.16.4
+Version:        1.16.6
 Release:        1%{?dist}
 Summary:        MinGW Windows port of D-Bus
 
@@ -156,6 +156,9 @@ rm -rf %{buildroot}%{mingw64_datadir}/xml
 
 
 %changelog
+* Thu Dec 10 2026 Sandro Mani <manisandro@gmail.com> - 1.16.6-1
+- Update to 1.16.6
+
 * Sat Nov 14 2026 Sandro Mani <manisandro@gmail.com> - 1.16.4-1
 - Update to 1.16.4
 

@@ -14,7 +14,8 @@ URL:            https://crates.io/crates/base64
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * Drop unused, benchmark-only dev-dependency on criterion
-# * Update rstest to 0.13, rstest_reuse to 0.7
+# * Update rstest_reuse to 0.7 and allow rstest through 0.29:
+#   https://github.com/marshallpierce/rust-base64/pull/327
 # * Drop the clap and strum dev-dependencies and the example that would require
 #   them in order to avoid depending on additional compat packages.
 Patch:          base64-fix-metadata.diff

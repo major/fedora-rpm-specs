@@ -68,6 +68,7 @@ install -pDm0644 docs/texinfo/twomemo.xml \
  %{buildroot}%{_datadir}/help/en/python-twomemo/twomemo.xml
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 

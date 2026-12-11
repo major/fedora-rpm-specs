@@ -3,7 +3,7 @@
 %global public_key RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3
 
 Name:           minisign
-Version:        2.0.0
+Version:        2.0.1
 Release:        1%{?dist}
 Summary:        A dead simple tool to sign files and verify digital signatures
 License:        ISC
@@ -52,6 +52,9 @@ Ed25519 keys, with smaller and faster signatures, are also supported.
 %doc README.md
 
 %changelog
+* Thu Dec 10 2026 François Kooman <fkooman@tuxed.net> - 2.0.1-1
+- update to 2.0.1
+
 * Mon Dec 07 2026 François Kooman <fkooman@tuxed.net> - 2.0.0-1
 - update to 2.0.0
 - remove "-c" flag from autosetup

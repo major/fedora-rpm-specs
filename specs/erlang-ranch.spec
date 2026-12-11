@@ -1,7 +1,7 @@
 %global realname ranch
 
 Name:		erlang-%{realname}
-Version:	2.4.0
+Version:	2.5.0
 Release:	%autorelease
 BuildArch:	noarch
 Summary:	Socket acceptor pool for TCP protocols
@@ -10,6 +10,7 @@ URL:		https://github.com/ninenines/%{realname}
 VCS:		git:%{url}.git
 Source:		%{url}/archive/%{version}/%{realname}-%{version}.tar.gz
 Patch:		erlang-ranch-0001-Fix-testing-with-rebar.patch
+Patch:		erlang-ranch-0002-Don-t-depend-on-map-key-order-in-misc_listen_error.patch
 BuildRequires:	erlang-ct_helper
 BuildSystem:	rebar3
 

@@ -7,6 +7,7 @@ Release: %autorelease
 License: GPL-2.0-only
 URL: http://humdi.net/vnstat/
 Source0: http://humdi.net/vnstat/vnstat-%{version}.tar.gz
+Source1: vnstat.sysusers
 Patch0: vnstat.service.patch
 Requires(post): systemd
 Requires(preun): systemd
@@ -14,9 +15,12 @@ Requires(postun): systemd
 BuildRequires: make
 BuildRequires: gcc
 BuildRequires: gd-devel
-BuildRequires: systemd
+BuildRequires: systemd-rpm-macros
 BuildRequires: sqlite-devel
 BuildRequires: check-devel
+%if 0%{?rhel} && 0%{?rhel} <= 10
+%{?sysusers_requires_compat}
+%endif
 
 %description
 vnStat is a console-based network traffic monitor that keeps a log of daily
@@ -38,11 +42,6 @@ be outputted either to a file or to standard output.
 %setup -q
 %patch -P0 -p1
 
-# Create a sysusers.d config file
-cat >vnstat.sysusers.conf <<EOF
-u vnstat - 'vnStat user' %{_localstatedir}/lib/%{name} -
-EOF
-
 %build
 %{configure}
 %{__make} %{?_smp_mflags} CFLAGS="$RPM_OPT_FLAGS" all
@@ -58,11 +57,18 @@ EOF
 %{__rm} -rf examples/launchd
 %{__rm} -rf examples/upstart
 
-install -m0644 -D vnstat.sysusers.conf %{buildroot}%{_sysusersdir}/vnstat.conf
-
+%{__install} -p -m 644 -D %{SOURCE1} $RPM_BUILD_ROOT%{_sysusersdir}/%{name}.conf
 
 %check
 %{__make} check
+
+# rpm in RHEL 10 and older does not create the vnstat user from the sysusers.d
+# file before it unpacks the package. Without this scriptlet /var/lib/vnstat is
+# installed with the owner root.
+%if 0%{?rhel} && 0%{?rhel} <= 10
+%pre
+%sysusers_create_compat %{SOURCE1}
+%endif
 
 %post
 %systemd_post vnstat.service

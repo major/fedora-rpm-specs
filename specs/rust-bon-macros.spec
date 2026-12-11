@@ -5,7 +5,7 @@
 %global crate bon-macros
 
 Name:           rust-bon-macros
-Version:        3.9.3
+Version:        3.10.3
 Release:        %autorelease
 Summary:        Compile-time-checked builder generator
 

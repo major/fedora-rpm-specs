@@ -1,12 +1,12 @@
 %global appid org.gajim.Gajim
 
 Name:     gajim
-Version:  2.7.0
+Version:  2.8.0
 Release:  1%{?dist}
 Summary:  Jabber client written in PyGTK
 License:  GPL-3.0-only AND MIT
 URL:      https://gajim.org/
-Source0:  https://gajim.org/downloads/2.7/gajim-%{version}.tar.gz
+Source0:  https://gajim.org/downloads/2.8/gajim-%{version}.tar.gz
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
@@ -15,18 +15,20 @@ BuildRequires:  gettext
 BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
 # Tests
-BuildRequires:  libadwaita >= 1.7.0
+BuildRequires:  libadwaita >= 1.8.0
 BuildRequires:  gtksourceview5
 BuildRequires:  gobject-introspection
+BuildRequires:  glycin-gtk4-libs >= 2.0.0
 
 ## Hard requirements
 Requires:    python3-gobject >= 3.53
 Requires:    cairo >= 1.16
 Requires:    gtk4 >= 4.17.5
+Requires:    glycin-gtk4-libs >= 2.0.0
 Requires:    glib2 >= 2.80
 Requires:    gtksourceview5
 Requires:    pango >= 1.50
-Requires:    libadwaita >= 1.7.0
+Requires:    libadwaita >= 1.8.0
 Requires:    gstreamer1
 Requires:    gstreamer1-plugins-base
 Requires:    sqlite-libs >= 3.35
@@ -101,6 +103,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/%{appid}.
 %{_datadir}/icons/hicolor/scalable/apps/%{appid}-symbolic.svg
 
 %changelog
+* Thu Dec 10 2026 Michael Kuhn <suraia@fedoraproject.org> - 2.8.0-1
+- Update to 2.8.0 (rhbz#2592720)
+
 * Fri Nov 06 2026 Michael Kuhn <suraia@fedoraproject.org> - 2.7.0-1
 - Update to 2.7.0
 

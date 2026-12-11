@@ -1,7 +1,7 @@
 %global test_data_version 24201531715945ba7d49af6dfcb8e07b6b9b6b7f
 
 Name:           libE57Format
-Version:        3.4.1
+Version:        3.5.0
 Release:        %autorelease
 Summary:        Library for reading & writing the E57 file format
 

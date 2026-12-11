@@ -54,6 +54,7 @@ Python 3 version.
 %pyproject_save_files %{modname}
 
 %check
+%pyproject_verify_license
 cd /
 PYTHONPATH="%{buildroot}%{python3_sitearch}" \
   %{python3} -m unittest discover -v \

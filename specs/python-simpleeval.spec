@@ -47,6 +47,7 @@ eval() or other unsafe or needlessly complex linguistics.
 
 
 %check
+%pyproject_verify_license
 # don't use -Werror here to workaround https://bugzilla.redhat.com/show_bug.cgi?id=2578803
 %{__python3} -m unittest
 

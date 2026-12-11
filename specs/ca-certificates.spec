@@ -35,10 +35,10 @@ Name: ca-certificates
 # to have increasing version numbers. However, the new scheme will work, 
 # because all future versions will start with 2013 or larger.)
 
-Version: 2026.2.92_v9.0.319
+Version: 2026.2.94_v10.0.405
 # for Rawhide, please always use release >= 2
 # for Fedora release branches, please use release < 2 (1.0, 1.1, ...)
-Release: 2%{?dist}
+Release: 1%{?dist}
 License: MIT AND GPL-2.0-or-later
 
 URL: https://fedoraproject.org/wiki/CA-Certificates
@@ -64,8 +64,6 @@ Source18: README.src
 Source19: README.etcssl
 
 Patch0: remove-aaa-certificate-services.patch
-Patch1: remove-emsign-ecc-root-ca-g3.patch
-Patch2: remove-emsign-root-cs-ca-g3.patch
 
 BuildArch: noarch
 
@@ -102,9 +100,8 @@ mkdir %{name}/certs/legacy-default
 mkdir %{name}/certs/legacy-disable
 mkdir %{name}/java
 cp %{SOURCE0} %{name}/certs/certdata.txt
+
 %patch -P 0 -p0 -d %{name}/certs
-%patch -P 1 -p0 -d %{name}/certs
-%patch -P 2 -p0 -d %{name}/certs
 
 %build
 pushd %{name}/certs
@@ -454,7 +451,21 @@ fi
 %ghost %{catrustdir}/extracted/edk2/cacerts.bin
 
 %changelog
-*Wed Oct 22 2026 Krenželok František <fkrenzel@redhat.com> - 2026.2.92_v9.0.319-2
+*Thu Dec 10 2026 Krenželok František <fkrenzel@redhat.com> - 2026.2.94_v10.0.405-1
+- Update to CKBI 2.94_v10.0.405 from NSS 3.135
+  Removing:
+  - Buypass Class 2 Root CA
+  - Buypass Class 3 Root CA
+  
+  Code Signing Removing:
+  - emSign Root CA - G2
+  - emSign ECC Root CA - G3
+  - emSign Root CA - C2
+  - emSign ECC Root CA - C3
+  - emSign Root CS CA - G2
+  - emSign Root CS CA - G3
+
+*Thu Oct 22 2026 Krenželok František <fkrenzel@redhat.com> - 2026.2.92_v9.0.319-2
 - Removing: emSign Root CS CA - G3 from Microsoft Code Signing certificates
 
 *Wed Oct 21 2026 Krenželok František <fkrenzel@redhat.com> - 2026.2.92_v9.0.319-1

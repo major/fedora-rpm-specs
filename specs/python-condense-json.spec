@@ -25,6 +25,7 @@ Summary:        %{summary}
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 %install

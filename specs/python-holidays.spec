@@ -59,6 +59,7 @@ cat pyproject.toml
 %pyproject_save_files -l holidays
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 %if %{fedora} <= 42

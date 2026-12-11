@@ -11,16 +11,34 @@
 # so we have no choice but to omit debuginfo entirely (-g0).
 %global debug_package %{nil}
 
+# Use the system copy of Bliss? We need the exact same version that is
+# vendored, and it must be compiled without GMP support. Currently, the version
+# matches (which is likely to be difficult to ensure in the long term) but the
+# package is built with GMP suppport, so we must use the bundled copy. See:
+# https://git.skewed.de/count0/graph-tool/-/work_items/860#note_6034
+%bcond system_bliss 0
+
+# Use the system copy of nauty/Traces? We need nautyTL, i.e., from
+# https://pallini.di.uniroma1.it/Guide.html, 16. Installing nauty and Traces:
+#   nautyL: WORDSIZE = 64, unlimited MAXN
+# where nautyTL is the version compiled with thread-local storage enabled. See:
+# https://git.skewed.de/count0/graph-tool/-/work_items/860#note_6034
+%bcond system_nauty 1
+
 Name:           python-graph-tool
-Version:        3.10
+Version:        4.2
 Release:        %autorelease
 Summary:        Efficient network analysis tool written in Python
 
 # The entire source is LGPL-3.0-or-later, except:
+#   - Apache-2.0:
+#       src/bundled/nauty/, only if the system_nauty bcond is disabled
 #   - BSL-1.0:
-#       src/boost-workaround/
+#       src/bundled/boost-workaround/
 #       src/graph/graphml.cpp
 #       src/graph/read_graphviz_new.cpp
+#   - LGPL-3.0-only:
+#       src/bundled/bliss/, only if the system_bliss bcond is disabled
 #   - LGPL-3.0-or-later AND BSL-1.0:
 #       src/graph/fast_vector_property_map.hh
 #       src/graph/graph_filtered.hh
@@ -35,14 +53,15 @@ Summary:        Efficient network analysis tool written in Python
 #     good license audit – but it is a sprawling package, and the preceding
 #     expression is slightly better than the one it currently carries)
 #   - pcg-cpp is: MIT OR Apache-2.0
-License:        %{shrink:
-                LGPL-3.0-or-later AND
-                BSL-1.0 AND
-                BSD-3-Clause AND
-                GPL-3.0-or-later AND
-                MIT AND
-                (MIT OR Apache-2.0)
-                }
+License:        LGPL-3.0-or-later %{shrink:
+    %{?!with_system_nauty:AND Apache-2.0}
+    AND BSL-1.0
+    AND BSD-3-Clause
+    %{?!with_system_bliss:AND LGPL-3.0-only}
+    AND GPL-3.0-or-later
+    AND MIT
+    AND (MIT OR Apache-2.0)
+    }
 # Additionally, the following are under other licenses but do not contribute to
 # the licenses of the binary RPMs:
 #   - FSFAP-no-warranty-disclaimer:
@@ -50,6 +69,7 @@ License:        %{shrink:
 #       m4/ax_boost_context.m4
 #       m4/ax_boost_coroutine.m4
 #       m4/ax_boost_iostreams.m4
+#       m4/ax_boost_json.m4
 #       m4/ax_boost_regex.m4
 #       m4/ax_boost_thread.m4
 #       m4/ax_cxx_compile_stdcxx.m4
@@ -84,20 +104,28 @@ License:        %{shrink:
 #       m4/ax_python_devel.m4
 #   - X11 AND LicenseRef-Fedora-Public-Domain: build-aux/install-sh
 SourceLicense:  %{shrink:
-    %{license} AND
-    FSFAP-no-warranty-disclaimer AND
-    FSFUL AND
-    FSFULLR AND
-    FSFULLRWD AND
-    GPL-2.0-or-later WITH Autoconf-exception-generic AND
-    GPL-2.0-or-later WITH Autoconf-exception-macro AND
-    GPL-2.0-or-later WITH Libtool-exception AND
-    GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND
-    GPL-3.0-or-later WITH Autoconf-exception-macro AND
-    X11
+    %{license}
+    %{?with_system_nauty:AND Apache-2.0}
+    AND FSFAP-no-warranty-disclaimer
+    AND FSFUL
+    AND FSFULLR
+    AND FSFULLRWD
+    AND GPL-2.0-or-later WITH Autoconf-exception-generic
+    AND GPL-2.0-or-later WITH Autoconf-exception-macro
+    AND GPL-2.0-or-later WITH Libtool-exception
+    AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0
+    AND GPL-3.0-or-later WITH Autoconf-exception-macro
+    %{?with_system_bliss:AND LGPL-3.0-only}
+    AND X11
     }
 URL:            https://graph-tool.skewed.de/
 Source:         https://downloads.skewed.de/graph-tool/graph-tool-%{version}.tar.bz2
+
+# [build] Don’t include data and don’t require headers for bundled deps. when
+# using system ones
+# https://git.skewed.de/count0/graph-tool/-/merge_requests/82
+# Rebased on release-4.2.
+Patch:          graph-tool-4.2-system-headers-data.patch
 
 # Note that upstream sets the optimization flag -O3. Per
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/#_compiler_flags,
@@ -143,7 +171,9 @@ documentation.}
 %package -n python3-graph-tool
 Summary:        %{summary}
 
-BuildRequires:  python3-devel
+%if %{with system_bliss}
+BuildRequires:  bliss-devel
+%endif
 BuildRequires:  boost-devel
 BuildRequires:  boost-python3-devel
 BuildRequires:  CGAL-devel
@@ -151,26 +181,48 @@ BuildRequires:  CGAL-devel
 # subpackage for tracking, per Fedora guidelines
 BuildRequires:  CGAL-static
 BuildRequires:  pkgconfig(cairomm-1.16)
-BuildRequires:  expat-devel
+BuildRequires:  pkgconfig(expat)
 BuildRequires:  gcc-c++
 BuildRequires:  gmp-devel
 BuildRequires:  gtk3-devel
+BuildRequires:  pkgconfig(liblzma)
+%if %{with system_nauty}
+BuildRequires:  libnauty-devel
+%endif
+BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  python3-devel
 BuildRequires:  %{py3_dist scipy}
 BuildRequires:  %{py3_dist numpy}
 BuildRequires:  %{py3_dist pycairo}
 BuildRequires:  python3-cairo-devel
 BuildRequires:  %{py3_dist matplotlib}
-# BR -static package of header-only libraries for tracking per guidelines
-BuildRequires:  pcg-cpp-devel
 BuildRequires:  pcg-cpp-static
 # “enables the parallel algorithms of CGAL”
 BuildRequires:  pkgconfig(tbb)
+BuildRequires:  pkgconfig(tbbmalloc)
+
+BuildRequires:  python3-gobject
+Requires:       python3-gobject
 
 Recommends:     %{py3_dist pycairo}
 Recommends:     %{py3_dist matplotlib}
 
 Provides:       graph-tool%{?_isa} = %{version}-%{release}
+
+%if %{without system_bliss}
+# From Makefile.am:
+#   Vendored copy of bliss 0.77 (https://users.aalto.fi/~tjunttil/bliss/),
+#   unmodified, linked into libgraph_tool_structure
+Provides:       bundled(bliss) = 0.77
+%endif
+
+%if %{without system_nauty}
+# From Makefile.am:
+#   Vendored subset of nauty and Traces 2.9.3
+#   (https://pallini.di.uniroma1.it/), compiled as C with thread-local storage
+#   (see src/bundled/nauty/README.txt), linked into libgraph_tool_structure
+Provides:       bundled(nauty) = 2.9.3
+%endif
 
 %description -n python3-graph-tool %_description
 
@@ -204,17 +256,31 @@ Provides:       graph-tool-devel%{?_isa} = %{version}-%{release}
 # unnecessarily discarding the original mtimes on unmodified files.
 find 'src' -type f -name '*.py' \
     -exec gawk '/^#!/ { print FILENAME }; { nextfile }' '{}' '+' |
-  xargs -r sed -r -i '1{/^#!/d}'
+  xargs --no-run-if-empty --verbose sed --regexp-extended --in-place \
+      '1{/^#!/d}'
 
 # Unbundle pcg-cpp. To avoid having to patch the Makefiles, we use symbolic
 # links from the original locations. Note that these are followed when the
 # extension API headers are installed, so we need to re-create them afterwards.
-rm -vf src/pcg-cpp/include/*
-ln -sv \
+rm --verbose src/bundled/pcg-cpp/include/*
+ln --symbolic --verbose \
     '%{_includedir}/pcg_extras.hpp' \
     '%{_includedir}/pcg_random.hpp' \
     '%{_includedir}/pcg_uint128.hpp' \
-    'src/pcg-cpp/include/'
+    'src/bundled/pcg-cpp/include/'
+
+%if %{with system_bliss}
+rm --recursive --verbose src/bundled/bliss
+sed --regexp-extended --in-place \
+    '/^[[:blank:]]*src\/bundled\/bliss\/[^[:blank:]]+([[:blank:]]+\\)/d' \
+    Makefile.am
+%endif
+%if %{with system_nauty}
+rm --recursive --verbose src/bundled/nauty
+sed --regexp-extended --in-place \
+    '/^[[:blank:]]*src\/bundled\/nauty\/[^[:blank:]]+([[:blank:]]+\\)/d' \
+    Makefile.am
+%endif
 
 # Remove assets for HTML documentation to prove that they are not installed. We
 # are most particularly concerned with fonts (in WOFF2 format). To avoid having
@@ -242,6 +308,8 @@ export CXXFLAGS="$(
 %configure \
     --with-python-module-path=%{python3_sitearch} \
     --with-boost-libdir=%{_libdir} \
+    %{?with_system_bliss:--with-system-bliss} \
+    %{?with_system_nauty:--with-system-nauty=nautyTL} \
     --enable-tbb=yes \
     --enable-debug
 
@@ -266,32 +334,52 @@ echo rpm > %{graph_tool_distinfo}/INSTALLER
 %make_install
 
 # Remove installed doc sources
-rm -r %{buildroot}/%{_datadir}/doc/graph-tool
-
-# Remove static objects
-find %{buildroot} -name '*.la' -print -delete
+rm --recursive %{buildroot}/%{_datadir}/doc/graph-tool
 
 # Restore symbolic links that were followed in “wheelification”
-ln -svf \
+ln --symbolic --verbose --force \
     '%{_includedir}/pcg_extras.hpp' \
     '%{_includedir}/pcg_random.hpp' \
     '%{_includedir}/pcg_uint128.hpp' \
     '%{buildroot}%{python3_sitearch}/graph_tool/include/pcg-cpp/'
 
 # Install Python metadata
-cp -a %{graph_tool_distinfo} %{buildroot}%{python3_sitearch}
+cp --archive %{graph_tool_distinfo} %{buildroot}%{python3_sitearch}
+
+
+%check
+# https://graph-tool.skewed.de/static/docs/stable/modules.html
+%{py3_check_import %{shrink:
+    graph_tool
+    graph_tool.centrality
+    graph_tool.clustering
+    graph_tool.collection
+    graph_tool.correlations
+    graph_tool.dynamics
+    graph_tool.draw
+    graph_tool.flow
+    graph_tool.generation
+    graph_tool.inference
+    graph_tool.search
+    graph_tool.spectral
+    graph_tool.stats
+    graph_tool.structure
+    graph_tool.util
+    }}
 
 
 %files -n python3-graph-tool
-%license COPYING src/boost-workaround/LICENSE_1_0.txt
+%license COPYING src/bundled/boost-workaround/LICENSE_1_0.txt
 %doc README.md ChangeLog AUTHORS
 %{python3_sitearch}/graph_tool/
 %{python3_sitearch}/%{graph_tool_distinfo}/
 %exclude %{python3_sitearch}/graph_tool/include/
+%exclude %{python3_sitearch}/graph_tool/inference/src/
 
 
 %files -n python3-graph-tool-devel
 %{python3_sitearch}/graph_tool/include/
+%{python3_sitearch}/graph_tool/inference/src/
 %{_libdir}/pkgconfig/graph-tool-py%{python3_version}.pc
 %{_libdir}/pkgconfig/graph-tool-py.pc
 

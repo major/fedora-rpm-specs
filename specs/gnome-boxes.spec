@@ -35,7 +35,7 @@ ExcludeArch: %{ix86}
 %global __requires_exclude ^(%%(find %{buildroot}%{_libdir}/gnome-boxes/ -name '*.so' | xargs -n1 basename | sort -u | paste -s -d '|' -))
 
 Name:		gnome-boxes
-Version:	50.0
+Version:	50.2
 Release:	%autorelease
 Summary:	A simple GNOME 3 application to access remote or virtual systems
 

@@ -1,5 +1,5 @@
 Name:		pepc
-Version:	2.0.8
+Version:	2.0.9
 Release:	%autorelease
 Summary:	Power, Energy, and Performance Configurator
 
@@ -63,6 +63,9 @@ EOF
 %pyproject_buildrequires
 
 %build
+%if %{defined pyproject_verify_license}
+%pyproject_verify_license
+%endif
 %pyproject_wheel
 
 %install
@@ -71,11 +74,10 @@ EOF
 
 %check
 # skip heavy tests for non-x86_64 archs
-%pytest \
+%pytest -v \
 %ifnarch x86_64 %{ix86}
-  -k 'test_cpuinfo_get' \
+  -k 'test_cpuinfo_get'
 %endif
-  -v
 
 %files
 %license LICENSE.md

@@ -54,6 +54,7 @@ popd
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest
 

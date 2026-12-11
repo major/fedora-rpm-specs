@@ -4,7 +4,7 @@
 
 Name:           kwi
 Version:        0.2.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Modern and fast terminal for KDE Plasma and other desktops
 
 SourceLicense:  (LGPL-2.1-only OR LGPL-3.0-only) AND (GPL-2.0-only OR GPL-3.0-only) AND BSD-2-Clause AND CC-BY-SA-4.0 AND CC0-1.0
@@ -60,6 +60,25 @@ BuildRequires:  qt6qml(org.kde.desktop)
 BuildRequires:  qt6qml(org.kde.kitemmodels)
 Requires:       qt6qml(org.kde.desktop)
 Requires:       qt6qml(org.kde.kitemmodels)
+
+# Scanned the source code for these
+Requires:       qt6qml(org.kde.ki18n)
+Requires:       qt6qml(org.kde.kirigami.actioncollection)
+Requires:       qt6qml(org.kde.kirigamiaddons.settings)
+Requires:       qt6qml(org.kde.kirigami)
+Requires:       qt6qml(org.kde.kirigami.delegates)
+Requires:       qt6qml(org.kde.kirigami.dialogs)
+Requires:       qt6qml(org.kde.kirigami.forms)
+Requires:       qt6qml(org.kde.notification)
+Requires:       qt6qml(org.kde.union.impl)
+Requires:       qt6qml(Qt.labs.platform)
+Requires:       qt6qml(QtQml.Models)
+Requires:       qt6qml(QtQuick)
+Requires:       qt6qml(QtQuick.Controls)
+Requires:       qt6qml(QtQuick.Dialogs)
+Requires:       qt6qml(QtQuick.Layouts)
+Requires:       qt6qml(QtQuick.Templates)
+Requires:       qt6qml(QtQuick.Window)
 
 BuildRequires:  cmake(ghostty-vt) >= 1.0.2
 
@@ -132,5 +151,8 @@ rm %{buildroot}%{_libdir}/lib%{name}-terminal.so
 
 
 %changelog
+* Fri Dec 11 2026 Steve Cossette <farchord@gmail.com> - 0.2.0-2
+- Added qml runtime requirements
+
 * Wed Dec 09 2026 Neal Gompa <ngompa@fedoraproject.org> - 0.2.0-1
 - Initial package (rhbz#2595475)

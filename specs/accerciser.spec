@@ -1,5 +1,5 @@
 Name:           accerciser
-Version:        3.48.0
+Version:        3.50.0
 Release:        %autorelease
 Summary:        Interactive Python accessibility explorer for the GNOME desktop
 License:        BSD-3-Clause AND CC0-1.0

@@ -1,15 +1,10 @@
-%global commit 020a4c2b7612863600428e0e9f2491b923e54ac2
-%global gittag 1.5
-%global shortcommit %(c=%{commit0}; echo ${c:0:7})
-
+Summary:         Software library for binary I/O classes in C++
 Name:            libbinio
-Version:         %{gittag}
+Version:         1.5
 Release:         12%{?dist}
-Summary:         A software library for binary I/O classes in C++
-URL:             http://adplug.github.io/libbinio
-Source0:         https://github.com/adplug/%{name}/releases/download/%{name}-%{version}/%{name}-%{version}.tar.bz2
-Patch0:          libbinio-1.4-includes.patch
 License:         LGPL-2.1-or-later AND GFDL-1.1-or-later
+URL:             https://adplug.github.io/libbinio/
+Source0:         https://github.com/adplug/%{name}/releases/download/%{name}-%{version}/%{name}-%{version}.tar.bz2
 BuildRequires:   gcc-c++
 BuildRequires:   make
 
@@ -17,18 +12,19 @@ BuildRequires:   make
 This binary I/O stream class library presents a platform-independent
 way to access binary data streams in C++. The library is hardware
 independent in the form that it transparently converts between the
-different forms of machine-internal binary data representation.
-It further employs no special I/O protocol and can be used on
-arbitrary binary data sources.
+different forms of machine-internal binary data representation. It
+further employs no special I/O protocol and can be used on arbitrary
+binary data sources.
 
 %package devel
 Summary:         Development files for libbinio
-Requires:        %{name}%{?_isa} = %{version}-%{release}
+Requires:        %{name}%{?_isa} = %{version}-%{release}, pkgconfig
 BuildRequires:   texinfo
 
 %description devel
-This package contains development files for the libbinio binary
-data stream class for C++.
+The libbinio-devel package contains libraries and header files for
+developing applications that use the binary I/O stream class library
+in C++.
 
 %prep
 %autosetup -p1
@@ -39,24 +35,26 @@ data stream class for C++.
 
 %install
 %make_install
-# Remove libtool archive remnants
-rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
-# Remove doc "dir"
-rm -rf $RPM_BUILD_ROOT%{_infodir}/dir
+
+# Don't install any libtool .la files
+rm -f $RPM_BUILD_ROOT%{_libdir}/%{name}.la
+
+# Remove externally managed info index
+rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 
 %ldconfig_scriptlets
 
 %files
+%doc AUTHORS NEWS README
 %license COPYING
-%{_libdir}/libbinio.so.1{,.*}
-%doc AUTHORS README NEWS TODO
+%{_libdir}/%{name}.so.1*
 
 %files devel
-%dir %{_includedir}/%{name}
-%{_libdir}/libbinio.so
-%{_libdir}/pkgconfig/libbinio.pc
+%{_libdir}/%{name}.so
+%{_libdir}/pkgconfig/%{name}.pc
+%dir %{_includedir}/%{name}/
 %{_includedir}/%{name}/*.h
-%{_infodir}/libbinio.info*
+%{_infodir}/%{name}.info*
 
 %changelog
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.5-12

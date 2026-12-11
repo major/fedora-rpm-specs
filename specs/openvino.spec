@@ -3,20 +3,22 @@
 #
 # Please submit issues or comments https://github.com/openvinotoolkit/openvino/issues
 
-%global so_ver 2641
+%global so_ver 2651
 
 # GCC LTO fails to link the NPU compiler against its bundled LLVM/MLIR static libraries
 %global _lto_cflags %{nil}
 
-%global onednn_commit 1289c3b65dd6a119a5ed12a816517d9c3a21d81b
+%global onednn_commit 12bc410b707814ea1e9082094cb2e930c9e6c319
 %global mlas_commit d1bc25ec4660cddd87804fcf03b2411b5dfb2e94
-%global onednn_gpu_commit a3d459721b72c3a9d2685b46c03dafee7af0f25c
+%global onednn_gpu_commit ea401d0eac9f4b7abb2fc52a38eb59bc17fe6067
 %global l0_npu_ext_commit b11dc98b48f9f0dbb8c3b44f73b42f295a32097f
-%global npu_compiler_commit 37a2ec119255903a3a6066dbe02c91b563dfc44c
+%global ternocl_commit 43ce83e1cdec77ecf83bf5680b1d4393d1b1e7e6
+# NPU Compiler 8.5.0 public sources for OpenVINO 2026.5.1
+%global npu_compiler_commit 2504676f126743605ce9551f23d108775e32e262
 %global npu_llvm_commit 980c1ca33aad7bda278934cbb1e03268b92cf64e
 %global npu_llvm_shortcommit %{sub %{npu_llvm_commit} 1 7}
-%global npu_costmodel_commit 6b89f4285cf17c9bcc763e5b320c996612cf7a87
-%global npu_elf_commit edbd3b0dbb6f51f4f6c18aba3b26d4c20b1a5964
+%global npu_costmodel_commit 13b2a659a49522738c2b5ca7ab77abe485f73b16
+%global npu_elf_commit 5f0cf383811c2481fac8799b31bbe88d83e1562d
 
 %global desc %{expand:OpenVINO is an open-source toolkit for optimizing and deploying deep learning
 models from cloud to edge. It accelerates deep learning inference across
@@ -24,7 +26,7 @@ various use cases, such as generative AI, video, audio, and language with
 models from popular frameworks like PyTorch, TensorFlow, ONNX, and more.}
 
 Name:           openvino
-Version:        2026.4.1
+Version:        2026.5.1
 Release:        %autorelease
 Summary:        Toolkit for optimizing and deploying AI inference
 
@@ -34,6 +36,7 @@ Summary:        Toolkit for optimizing and deploying AI inference
 # src/plugins/intel_cpu/src/hash_builder.hpp : BSL-1.0
 # src/core/reference/include/openvino/reference/interpolate_pil.hpp : HPND
 # oneDNN: BSL-1.0, BSD-3-Clause, (GPL-2.0-only OR BSD-3-Clause), MIT
+# TernOCL: BSD-3-Clause
 # level-zero-npu-extensions: MIT
 # npu-compiler-llvm: Apache-2.0 WITH LLVM-exception OR NCSA
 License:        Apache-2.0 AND MIT AND BSL-1.0 AND HPND AND BSD-3-Clause AND (GPL-2.0-only OR BSD-3-Clause) AND (Apache-2.0 WITH LLVM-exception OR NCSA)
@@ -48,6 +51,7 @@ Source5:        https://github.com/openvinotoolkit/npu_compiler/archive/%{npu_co
 Source6:        https://github.com/intel-staging/npu-compiler-llvm/archive/%{npu_llvm_commit}/npu-compiler-llvm-%{npu_llvm_shortcommit}.tar.gz
 Source7:        https://github.com/intel/npu-nn-cost-model/archive/%{npu_costmodel_commit}/npu-nn-cost-model-%{sub %{npu_costmodel_commit} 1 7}.tar.gz
 Source8:        https://github.com/openvinotoolkit/npu_compiler_elf/archive/%{npu_elf_commit}/npu_compiler_elf-%{sub %{npu_elf_commit} 1 7}.tar.gz
+Source9:        https://github.com/libxsmm/TernOCL/archive/%{ternocl_commit}/TernOCL-%{sub %{ternocl_commit} 1 7}.tar.gz
 
 Patch0:         protobuf_version.patch
 Patch1:         xbyak-gflags-system-modules.patch
@@ -69,7 +73,7 @@ Patch9:         npu-compiler-no-werror.patch
 
 ExclusiveArch:  x86_64
 
-BuildRequires:  cmake
+BuildRequires:  cmake >= 3.26
 BuildRequires:  flatbuffers-compiler
 BuildRequires:  flatbuffers-devel
 BuildRequires:  gcc
@@ -77,17 +81,17 @@ BuildRequires:  gcc-c++
 BuildRequires:  gflags-devel
 BuildRequires:  git-core
 BuildRequires:  glibc-devel
-BuildRequires:  nlohmann-json-devel
+BuildRequires:  nlohmann-json-devel >= 3.9.0
 BuildRequires:  oneapi-level-zero-devel
-BuildRequires:  onnx-devel
+BuildRequires:  onnx-devel >= 1.21.0
 BuildRequires:  opencl-headers
 BuildRequires:  pkgconfig(OpenCL)
-BuildRequires:  protobuf-devel
+BuildRequires:  protobuf-devel >= 5.26.0
 BuildRequires:  pugixml-devel
-BuildRequires:  pybind11-devel
-BuildRequires:  python3-devel
+BuildRequires:  pybind11-devel >= 3.0.1
+BuildRequires:  python3-devel >= 3.11
 BuildRequires:  python3-numpy
-BuildRequires:  python3-setuptools
+BuildRequires:  python3-setuptools >= 77
 BuildRequires:  python3-wheel
 BuildRequires:  snappy-devel
 BuildRequires:  tbb-devel
@@ -167,6 +171,7 @@ This package provides the Intel CPU plugin for OpenVINO.
 Summary:        Intel GPU plugin for OpenVINO
 # Forked version of oneapi-src/oneDNN used by the GPU plugin
 Provides:       bundled(onednn-gpu)
+Provides:       bundled(ternocl)
 
 %description -n lib%{name}-intel-gpu-plugin
 %{desc}
@@ -285,6 +290,8 @@ Requires:       cmake
 Requires:       gcc-c++
 Requires:       gcc
 Requires:       glibc-devel
+Requires:       gflags-devel
+Requires:       nlohmann-json-devel
 Requires:       make
 Requires:       pkgconf-pkg-config
 Suggests:       opencv-devel >= 3.0
@@ -319,6 +326,8 @@ tar -xf %{SOURCE2} -C src/plugins/intel_cpu/thirdparty/mlas --strip-components=1
 
 # Intel GPU plugin thirdparty deps
 tar -xf %{SOURCE3} -C src/plugins/intel_gpu/thirdparty/onednn_gpu --strip-components=1
+tar -xf %{SOURCE9} -C src/plugins/intel_gpu/thirdparty/TernOCL --strip-components=1
+cp -p src/plugins/intel_gpu/thirdparty/TernOCL/LICENSE.md LICENSE.TernOCL
 
 # Intel NPU plugin thirdparty deps
 tar -xf %{SOURCE4} -C src/plugins/intel_npu/thirdparty/level-zero-ext --strip-components=1
@@ -367,6 +376,7 @@ sed -i '/openvino-telemetry/d' src/bindings/python/requirements.txt
       -DENABLE_OV_TF_FRONTEND=ON \
       -DENABLE_OV_TF_LITE_FRONTEND=ON \
       -DENABLE_OV_JAX_FRONTEND=OFF \
+      -DENABLE_OV_GGUF_FRONTEND=ON \
       -DENABLE_INTEL_NPU=ON \
       %dnl This does not turn OFF the compiler, but
       %dnl this flag turns OFF the compiler download during build
@@ -427,7 +437,7 @@ rm -vf %{buildroot}%{python3_sitearch}/%{name}/preprocess/torchvision/requiremen
 
 rm -rf %{buildroot}%{_prefix}/cid %{buildroot}%{_prefix}/cip
 
-for lib in compiler compiler_loader mlir_runtime level_zero_wrapper vm_runtime; do
+for lib in compiler compiler_loader vm_runtime; do
     mv %{buildroot}%{_libdir}/lib%{name}_intel_npu_${lib}.so %{buildroot}%{_libdir}/%{name}-%{version}/
 done
 for lib in compiler compiler_loader; do
@@ -486,6 +496,7 @@ LD_LIBRARY_PATH=%{buildroot}%{_libdir} PYTHONPATH=%{buildroot}%{python3_sitearch
 %{_libdir}/%{name}-%{version}/lib%{name}_intel_cpu_plugin.so
 
 %files -n lib%{name}-intel-gpu-plugin
+%license LICENSE.TernOCL
 %{_libdir}/%{name}-%{version}/lib%{name}_intel_gpu_plugin.so
 %{_libdir}/%{name}-%{version}/cache.json
 
@@ -497,8 +508,6 @@ LD_LIBRARY_PATH=%{buildroot}%{_libdir} PYTHONPATH=%{buildroot}%{python3_sitearch
 %license LICENSE.npu_compiler LICENSE.npu-compiler-llvm LICENSE.npu-nn-cost-model LICENSE.npu_compiler_elf
 %{_libdir}/%{name}-%{version}/lib%{name}_intel_npu_compiler.so
 %{_libdir}/%{name}-%{version}/lib%{name}_intel_npu_compiler_loader.so
-%{_libdir}/%{name}-%{version}/lib%{name}_intel_npu_level_zero_wrapper.so
-%{_libdir}/%{name}-%{version}/lib%{name}_intel_npu_mlir_runtime.so
 %{_libdir}/%{name}-%{version}/lib%{name}_intel_npu_vm_runtime.so
 %{_libdir}/lib%{name}_intel_npu_compiler.so
 %{_libdir}/lib%{name}_intel_npu_compiler_loader.so

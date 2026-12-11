@@ -1,5 +1,5 @@
 Name:           glib2
-Version:        2.90.1
+Version:        2.91.0
 Release:        %autorelease
 Summary:        A library of handy utility functions
 

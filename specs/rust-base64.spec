@@ -14,6 +14,8 @@ URL:            https://crates.io/crates/base64
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * Drop unused, benchmark-only dev-dependency on criterion
+# * Allow rstest through 0.29:
+#   https://github.com/marshallpierce/rust-base64/pull/327
 Patch:          base64-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

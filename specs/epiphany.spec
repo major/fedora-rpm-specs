@@ -6,7 +6,7 @@
 
 Name:           epiphany
 Epoch:          1
-Version:        51.2
+Version:        51.3
 Release:        %autorelease
 Summary:        Web browser for GNOME
 

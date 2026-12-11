@@ -51,6 +51,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 
 
 %check
+%pyproject_verify_license
 # Test fails with pytest >= 7.4 (F40+)
 %if %{fedora} >= 40
 k="${k-}${k+ and }not test_annotation_pytest_error"

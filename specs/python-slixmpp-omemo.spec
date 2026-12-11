@@ -59,6 +59,7 @@ mkdir -p %{buildroot}%{_datadir}/help/en/python-slixmpp-omemo
 install -m644 docs/_build/texinfo/slixmpp-omemo.xml %{buildroot}%{_datadir}/help/en/python-slixmpp-omemo
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest
 

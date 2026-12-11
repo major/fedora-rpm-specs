@@ -1,5 +1,5 @@
 Name:           perl-Business-ISBN-Data
-Version:        20261205.001
+Version:        20261209.001
 Release:        1%{?dist}
 Summary:        The data pack for Business::ISBN
 License:        Artistic-2.0
@@ -56,6 +56,9 @@ make test
 %{_mandir}/man3/Business::ISBN::Data.3*
 
 %changelog
+* Thu Dec 10 2026 Paul Howarth <paul@city-fan.org> - 20261209.001-1
+- 20261209.001 bump (rhbz#2596083)
+
 * Wed Dec  9 2026 Paul Howarth <paul@city-fan.org> - 20261205.001-1
 - 20261205.001 bump (rhbz#2594164)
 

@@ -98,6 +98,7 @@ rm -rf html/{.buildinfo,.doctrees}
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %{py_test_envvars} py.test-%{python3_version} -v
 

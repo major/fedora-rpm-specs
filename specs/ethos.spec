@@ -2,7 +2,7 @@
 %bcond ctest 1
 
 Name:           ethos
-Version:        0.2.5
+Version:        0.3.0
 Release:        %autorelease
 Summary:        Flexible and efficient proof checker for SMT solvers
 

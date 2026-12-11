@@ -1,5 +1,5 @@
 Name:		geary
-Version:	46.0
+Version:	51.0
 Release:	%autorelease
 Summary:	A lightweight email program designed around conversations
 # Geary is under LGPL-2.1-or-later.
@@ -32,7 +32,7 @@ BuildRequires:	pkgconfig(appstream-glib) >= 0.7.10
 BuildRequires:	pkgconfig(cairo)
 BuildRequires:	pkgconfig(enchant-2) >= 2.1
 BuildRequires:	pkgconfig(folks) >= 0.15.12-12
-BuildRequires:	pkgconfig(gck-1)
+BuildRequires:	pkgconfig(gck-2)
 BuildRequires:	pkgconfig(gcr-3) >= 3.10.1
 BuildRequires:	pkgconfig(gdk-3.0) >= 3.24.24
 BuildRequires:	pkgconfig(gee-0.8) >= 0.8.5
@@ -46,7 +46,7 @@ BuildRequires:	pkgconfig(iso-codes)
 BuildRequires:	pkgconfig(javascriptcoregtk-4.1)
 BuildRequires:	pkgconfig(json-glib-1.0) >= 1.0
 BuildRequires:	pkgconfig(libhandy-1) >= 1.2.1
-BuildRequires:	pkgconfig(libpeas-1.0)
+BuildRequires:	pkgconfig(libpeas-2)
 BuildRequires:	pkgconfig(libsecret-1) >= 0.11
 BuildRequires:	pkgconfig(libsoup-3.0)
 BuildRequires:	pkgconfig(libunwind) >= 1.1
@@ -104,7 +104,7 @@ popd
 %{_datadir}/geary
 %{_datadir}/applications/org.gnome.Geary.desktop
 %{_datadir}/applications/geary-autostart.desktop
-%{_metainfodir}/org.gnome.Geary.appdata.xml
+%{_metainfodir}/org.gnome.Geary.metainfo.xml
 %{_datadir}/dbus-1/services/org.gnome.Geary.service
 %{_datadir}/glib-2.0/schemas/org.gnome.Geary.gschema.xml
 %{_datadir}/icons/hicolor/*/apps/org.gnome.Geary*

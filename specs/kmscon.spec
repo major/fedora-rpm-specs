@@ -50,6 +50,8 @@ mod-pango.so
 %package freetype
 Summary: This adds freetype support to kmscon
 Requires: %{name}%{?_isa} = %{version}-%{release}
+# Prefer to install the default monospace font for kmscon to use
+Recommends: default-fonts-core-mono
 
 %description freetype
 This package provide the freetype plugin to kmscon

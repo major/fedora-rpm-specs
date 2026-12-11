@@ -32,6 +32,7 @@ BuildRequires: python%{python3_pkgversion}-setuptools
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 
 %install

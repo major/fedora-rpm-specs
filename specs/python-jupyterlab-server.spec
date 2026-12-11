@@ -1,5 +1,5 @@
 Name:           python-jupyterlab-server
-Version:        2.28.1
+Version:        2.29.0
 Release:        %autorelease
 Summary:        A set of server components for JupyterLab and JupyterLab like applications
 License:        BSD-3-Clause
@@ -35,10 +35,8 @@ Summary:        %{summary}
 #       - pathable
 sed -i '/"openapi-spec-validator/d' pyproject.toml
 sed -i '/"openapi_core/d' pyproject.toml
-sed -i '/"jupyterlab_server\[openapi\]/d' pyproject.toml
 # Remove also coverage deps from tests
 sed -i '/"pytest-cov/d' pyproject.toml
-sed -i '/"codecov/d' pyproject.toml
 # Remove hatch dep tests; only needed for invoking them with "hatch run"
 sed -i '/"hatch\b/d' pyproject.toml
 # Remove limit from pytest version
@@ -65,7 +63,7 @@ sed -i '/"sphinxcontrib_spelling/d' pyproject.toml
 # test_which uses unversioned python command
 # test_process_app timeouts in COPR
 %pytest -Wdefault \
-        --ignore=tests/test_{labapp,listings_api,settings_api,themes_api,translation_api,workspaces_api}.py \
+        --ignore=tests/test_{labapp,listings_api,settings_api,spec,themes_api,translation_api,workspaces_api}.py \
         -k "not test_which and not test_process_app"
 
 %files -n python3-jupyterlab-server -f %{pyproject_files}

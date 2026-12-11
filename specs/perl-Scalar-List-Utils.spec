@@ -1,7 +1,7 @@
 Name:           perl-Scalar-List-Utils
 Epoch:          5
-Version:        1.70
-Release:        527%{?dist}
+Version:        1.71
+Release:        1%{?dist}
 Summary:        A selection of general-utility scalar and list subroutines
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Scalar-List-Utils
@@ -109,6 +109,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Wed Dec 09 2026 Jitka Plesnikova <jplesnik@redhat.com> - 5:1.71-1
+- 1.71 bump (rhbz#2591215)
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 5:1.70-527
 - Increase release to favour standalone package
 

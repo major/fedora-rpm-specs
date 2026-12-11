@@ -33,9 +33,22 @@ Source:         %{crates_source}
 #   license.
 Source10:       https://github.com/astral-sh/async_http_range_reader/raw/deca957f19041364b13c6a8dd477fe204f11fe8d/test-data/andes-1.8.3-pyhd8ed1ab_0.conda
 # Manually created patch for downstream crate metadata changes
-# * Update astral_async_zip dev-dependency to 0.0.24:
-#   https://github.com/astral-sh/async_http_range_reader/pull/29
+# * Update various dev-dependencies across SemVer boundaries:
+#   https://github.com/astral-sh/async_http_range_reader/pull/30. This includes
+#   astral_async_zip 0.0.24, axum 0.8 (with an accompanying source-code patch),
+#   tower-http 0.7 (but we still allow 0.6 for now,
+#   https://bugzilla.redhat.com/show_bug.cgi?id=2466848), and rstest 0.29 (but
+#   we still allow 0.26 for now). The same PR includes a fix for
+#   test::async_range_reader_zip::case_{1,2} with recent tokio, which is a
+#   separate source-code patch.
 Patch:          astral_async_http_range_reader-fix-metadata.diff
+# * Source-code patch from
+#   https://github.com/astral-sh/async_http_range_reader/pull/30 for axum 0.8
+Patch10:        async_http_range_reader-0.12.0-axum-0.8.patch
+# * Source-code patch from
+#   https://github.com/astral-sh/async_http_range_reader/pull/30 for recent
+#   tokio
+Patch11:        async_http_range_reader-0.12.0-tokio.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 

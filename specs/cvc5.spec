@@ -12,7 +12,7 @@
 %global giturl  https://github.com/cvc5/cvc5
 
 Name:           cvc5
-Version:        1.4.2
+Version:        1.5.0
 Release:        %autorelease
 Summary:        Automatic theorem prover for SMT problems
 
@@ -24,8 +24,6 @@ URL:            https://cvc5.github.io/
 VCS:            git:%{giturl}.git
 Source0:        %{giturl}/archive/%{name}-%{version}.tar.gz
 Source1:        https://github.com/cvc5/cvc5_pythonic_api/archive/%{pcommit}/%{pcommit}.zip
-# Do not override Fedora flags
-Patch:          %{name}-flags.patch
 # Skip tests that require huge amounts of memory
 # Patch courtesy of Scott Talbert
 Patch:          %{name}-skip-himem-tests.patch
@@ -51,6 +49,7 @@ BuildOption(conf): -DUSE_KISSAT:BOOL=ON
 BuildOption(conf): -DUSE_MPFR:BOOL=ON
 BuildOption(conf): -DUSE_NORMALIZ:BOOL=ON
 BuildOption(conf): -DUSE_POLY:BOOL=ON
+BuildOption(conf): -DUSE_PYTHON_VENV:BOOL=OFF
 
 BuildRequires:  cadical-devel
 BuildRequires:  chrpath

@@ -21,7 +21,7 @@
 
 Name:    dbus
 Epoch:   1
-Version: 1.16.4
+Version: 1.16.6
 Release: %autorelease
 Summary: D-BUS message bus
 

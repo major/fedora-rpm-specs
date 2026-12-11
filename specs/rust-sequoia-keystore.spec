@@ -5,7 +5,7 @@
 %global crate sequoia-keystore
 
 Name:           rust-sequoia-keystore
-Version:        0.7.2
+Version:        0.7.3
 Release:        %autorelease
 Summary:        Sequoia's private key store server
 
@@ -15,7 +15,7 @@ Source:         %{crates_source}
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          sequoia-keystore-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
-# * drop unused OpenPGP card and TPM backend support (missing dependencies)
+# * drop TPM backend support (unused, missing dependencies)
 # * swap sequoia-openpgp backend for tests to crypto-openssl
 Patch:          sequoia-keystore-fix-metadata.diff
 
@@ -52,6 +52,18 @@ use the "default" feature of the "%{crate}" crate.
 %files       -n %{name}+default-devel
 %ghost %{crate_instdir}/Cargo.toml
 
+%package     -n %{name}+cryptoki-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+cryptoki-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "cryptoki" feature of the "%{crate}" crate.
+
+%files       -n %{name}+cryptoki-devel
+%ghost %{crate_instdir}/Cargo.toml
+
 %package     -n %{name}+gpg-agent-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -62,6 +74,18 @@ This package contains library source intended for building other packages which
 use the "gpg-agent" feature of the "%{crate}" crate.
 
 %files       -n %{name}+gpg-agent-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+openpgp-card-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+openpgp-card-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "openpgp-card" feature of the "%{crate}" crate.
+
+%files       -n %{name}+openpgp-card-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+softkeys-devel

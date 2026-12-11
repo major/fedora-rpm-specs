@@ -88,6 +88,7 @@ sed -i '\@autobahn/xbr/test/profile@d' MANIFEST.in
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 # Disable in case local builder support NVX
 export AUTOBAHN_USE_NVX=false
 export PYUBJSON_NO_EXTENSION=1

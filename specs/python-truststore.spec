@@ -67,6 +67,7 @@ Summary:        %{summary}
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 # asyncio tests have deprecation warning
 #pytest -m "not internet" --no-flaky-report 

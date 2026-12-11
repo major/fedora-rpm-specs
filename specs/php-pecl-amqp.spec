@@ -7,14 +7,19 @@
 # Please, preserve the changelog entries
 #
 
-%bcond_with         tests
+# Upstream test suite
+%bcond_without           tests
 
+# Full test suite using a rabbitmq server
+%bcond_with              server
+
+%global from_pecl        0
 %global pie_vend         php-amqp
 %global pie_proj         php-amqp
 %global pecl_name        amqp
 %global ini_name         40-%{pecl_name}.ini
 
-%global upstream_version 2.2.0
+%global upstream_version 2.3.0
 #global upstream_prever  RC1
 #global upstream_lower   rc1
 
@@ -30,12 +35,14 @@ Name:          php-pecl-amqp
 Summary:       Communicate with any AMQP compliant server
 License:       PHP-3.01
 Version:       %{upstream_version}%{?upstream_prever:~%{upstream_lower}}
-Release:       5%{?dist}
+Release:       1%{?dist}
 %forgemeta
 URL:           %{forgeurl}
+%if %{from_pecl}
+Source0:       https://pecl.php.net/get/%{pecl_name}-%{upstream_version}%{?upstream_prever}.tgz
+%else
 Source0:       %{forgesource}
-
-Patch0:        638.patch
+%endif
 
 ExcludeArch:   %{ix86}
 
@@ -43,7 +50,7 @@ BuildRequires: make
 BuildRequires: gcc
 BuildRequires: php-devel >= 7.4
 BuildRequires: pkgconfig(librabbitmq) >= 0.8.0
-%if %{with tests}
+%if %{with server}
 BuildRequires: rabbitmq-server
 BuildRequires: hostname
 %endif
@@ -51,12 +58,15 @@ BuildRequires: hostname
 Requires:      php(zend-abi) = %{php_zend_api}
 Requires:      php(api) = %{php_core_api}
 
+# Extension
 Provides:      php-%{pecl_name}                 = %{version}
 Provides:      php-%{pecl_name}%{?_isa}         = %{version}
+# PECL
 Provides:      php-pecl(%{pecl_name})           = %{version}
 Provides:      php-pecl(%{pecl_name})%{?_isa}   = %{version}
-Provides:      php-pecl(%{pecl_name})%{?_isa}   = %{version}
+# PIE
 Provides:      php-pie(%{pie_vend}/%{pie_proj}) = %{version}
+Provides:      php-%{pie_vend}-%{pie_proj}      = %{version}
 
 
 %description
@@ -67,13 +77,16 @@ from any queue.
 
 
 %prep
+%if %{from_pecl}
+%setup -q -n %{pecl_name}-%{upstream_version}%{?upstream_prever}
+%else
 %forgesetup
-%patch -P0 -p1
+%endif
 
 # Upstream often forget to change this
 extver=$(sed -n '/#define PHP_AMQP_VERSION /{s/.* "//;s/".*$//;p}' php_amqp_version.h)
 if test "x${extver}" != "x%{upstream_version}%{?upstream_prever}"; then
-   : Error: Upstream extension version is ${extver}, expecting %{upstream_version}%{?upstream_prever}.
+   : Error: Upstream extension version is ${extver}, expecting %{upstream_version}%{?upstream_prever}
    exit 1
 fi
 
@@ -125,7 +138,8 @@ extension = %{pecl_name}.so
 ;amqp.cert = ''
 ;amqp.key = ''
 ;amqp.verify = 1
-;amqp.sasl_method = 'AMQP_SASL_METHOD_PLAIN'
+;amqp.default_ca = 0
+;amqp.sasl_method = 0
 ;amqp.serialization_depth = 128
 ;amqp.deserialization_depth = 128
 EOF
@@ -155,6 +169,10 @@ install -Dpm 644 %{ini_name} %{buildroot}%{php_inidir}/%{ini_name}
     -m | grep '^%{pecl_name}$'
 
 %if %{with tests}
+# online
+rm tests/amqpconnection_construct_with_connect_timeout.phpt
+
+%if %{with server}
 mkdir log run base
 : Launch the RabbitMQ service
 export LANG=C.UTF-8
@@ -164,17 +182,20 @@ export RABBITMQ_MNESIA_BASE=$PWD/base
 export PHP_AMQP_HOST=localhost
 /usr/lib/rabbitmq/bin/rabbitmq-server &>log/output &
 /usr/lib/rabbitmq/bin/rabbitmqctl wait $RABBITMQ_PID_FILE
+%endif
 
 ret=0
 : Run the upstream test Suite for the extension
 TEST_PHP_ARGS="-n -d extension=$PWD/modules/%{pecl_name}.so" \
 %{__php} -n run-tests.php -q --show-diff || ret=1
 
+%if %{with server}
 : Cleanup
 if [ -s $RABBITMQ_PID_FILE ]; then
    kill $(cat $RABBITMQ_PID_FILE)
 fi
 rm -rf log run base
+%endif
 
 exit $ret
 %endif
@@ -192,6 +213,12 @@ exit $ret
 
 
 %changelog
+* Thu Dec 10 2026 Remi Collet <remi@remirepo.net> - 2.3.0-1
+- update to 2.3.0
+- drop patch merged upstream
+- enable test suite
+- add option --with server to run full test suite
+
 * Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 2.2.0-5
 - Rebuild for https://fedoraproject.org/wiki/Changes/php86
 - fix build with PHP 8.6.0 using patch from

@@ -42,6 +42,7 @@ own version of the same files.
 %pyproject_install
 
 %check
+%pyproject_verify_license
 PYTHONPATH=%{buildroot}%{python3_sitelib} %pytest -v tests
 
 %files -n python3-%{pypi_name}

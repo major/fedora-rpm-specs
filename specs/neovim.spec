@@ -18,10 +18,14 @@
 %endif
 
 %global luv_min_ver 1.43.0
+%global unibilium_min_ver 2.0
+%global utf8proc_min_ver 2.10
+%global uv_min_ver 1.50.0
+%global vterm_min_ver 0.3.3
+
 %if %{with system_treesitter}
 %global tree_sitter_min_ver 0.26.7
 %endif
-%global vterm_min_ver 0.3.3
 
 %global luv_include_dir %{_includedir}/luv
 %if %{with luajit}
@@ -33,7 +37,7 @@
 %endif
 
 Name:           neovim
-Version:        0.12.7
+Version:        0.13.0
 Release:        %autorelease
 
 License:        Apache-2.0 AND Vim AND MIT
@@ -78,12 +82,12 @@ BuildRequires:  jemalloc-devel
 %endif
 BuildRequires:  msgpack-devel >= 3.1.0
 BuildRequires:  pkgconfig(termkey)
-BuildRequires:  pkgconfig(libuv) >= 1.50.0
+BuildRequires:  pkgconfig(libuv) >= %{uv_min_ver}
 BuildRequires:  pkgconfig(vterm) >= %{vterm_min_ver}
 # need the build with the fix for the resize buffer issue
 Requires:       libvterm >= %{vterm_min_ver}
-BuildRequires:  pkgconfig(unibilium)
-BuildRequires:  pkgconfig(libutf8proc) >= 2.10.0
+BuildRequires:  pkgconfig(unibilium) >= %{unibilium_min_ver}
+BuildRequires:  pkgconfig(libutf8proc) >= %{utf8proc_min_ver}
 %if %{with system_treesitter}
 BuildRequires:  pkgconfig(tree-sitter) >= %{tree_sitter_min_ver}
 # tree-sitter didn't do an soname bump. enforce the min version
@@ -146,6 +150,7 @@ ln -sfr ../%{name}-%{version}-vendor .deps/build/downloads
        -DENABLE_JEMALLOC=%{?with_jemalloc:ON}%{!?with_jemalloc:OFF} \
        -DLIBLUV_INCLUDE_DIR:PATH=%{luv_include_dir} \
        -DENABLE_TRANSLATIONS=ON
+# TODO: -DENABLE_WASMTIME=ON
 %cmake_build
 
 %install
@@ -155,7 +160,7 @@ install -p -m 644 %{SOURCE1} %{buildroot}%{_datadir}/nvim/sysinit.vim
 install -p -m 644 %{SOURCE2} %{buildroot}%{_datadir}/nvim/template.spec
 
 desktop-file-install --dir=%{buildroot}%{_datadir}/applications \
-    runtime/nvim.desktop
+    runtime/org.neovim.nvim.desktop
 install -d -m0755 %{buildroot}%{_datadir}/pixmaps
 install -m0644 runtime/nvim.png %{buildroot}%{_datadir}/pixmaps/nvim.png
 
@@ -183,7 +188,7 @@ NVIM_LOG_FILE=/dev/null %{_bindir}/nvim -u NONE -es -c ":helptags %{_datadir}/nv
 %{_libdir}/nvim/parser/*.so
 
 %{_mandir}/man1/nvim.1*
-%{_datadir}/applications/nvim.desktop
+%{_datadir}/applications/org.neovim.nvim.desktop
 %{_datadir}/pixmaps/nvim.png
 %{_datadir}/icons/hicolor/128x128/apps/nvim.png
 
@@ -197,7 +202,6 @@ NVIM_LOG_FILE=/dev/null %{_bindir}/nvim -u NONE -es -c ":helptags %{_datadir}/nv
 %{_datadir}/nvim/runtime/neovim.ico
 
 %dir %{_datadir}/nvim/runtime/autoload
-%{_datadir}/nvim/runtime/autoload/README.txt
 %{_datadir}/nvim/runtime/autoload/*.vim
 
 %dir %{_datadir}/nvim/runtime/autoload/cargo
@@ -253,6 +257,12 @@ NVIM_LOG_FILE=/dev/null %{_bindir}/nvim -u NONE -es -c ":helptags %{_datadir}/nv
 %dir %{_datadir}/nvim/runtime/lua/nvim
 %{_datadir}/nvim/runtime/lua/nvim/*.lua
 
+%dir %{_datadir}/nvim/runtime/lua/nvim/dir
+%{_datadir}/nvim/runtime/lua/nvim/dir/*.lua
+
+%dir %{_datadir}/nvim/runtime/lua/nvim/zip
+%{_datadir}/nvim/runtime/lua/nvim/zip/*.lua
+
 %dir %{_datadir}/nvim/runtime/lua/uv
 %{_datadir}/nvim/runtime/lua/uv/_meta.lua
 
@@ -270,8 +280,14 @@ NVIM_LOG_FILE=/dev/null %{_bindir}/nvim -u NONE -es -c ":helptags %{_datadir}/nv
 %dir %{_datadir}/nvim/runtime/lua/vim/_meta
 %{_datadir}/nvim/runtime/lua/vim/_meta/*.lua
 
+%dir %{_datadir}/nvim/runtime/lua/vim/async
+%{_datadir}/nvim/runtime/lua/vim/async/*.lua
+
 %dir %{_datadir}/nvim/runtime/lua/vim/deprecated
 %{_datadir}/nvim/runtime/lua/vim/deprecated/health.lua
+
+%dir %{_datadir}/nvim/runtime/lua/vim/diagnostic
+%{_datadir}/nvim/runtime/lua/vim/diagnostic/*.lua
 
 %dir %{_datadir}/nvim/runtime/lua/vim/filetype
 %{_datadir}/nvim/runtime/lua/vim/filetype/*.lua
@@ -287,6 +303,9 @@ NVIM_LOG_FILE=/dev/null %{_bindir}/nvim -u NONE -es -c ":helptags %{_datadir}/nv
 
 %dir %{_datadir}/nvim/runtime/lua/vim/lsp/_meta
 %{_datadir}/nvim/runtime/lua/vim/lsp/_meta/*.lua
+
+%dir %{_datadir}/nvim/runtime/lua/vim/pos
+%{_datadir}/nvim/runtime/lua/vim/pos/*.lua
 
 %dir %{_datadir}/nvim/runtime/lua/vim/net
 %{_datadir}/nvim/runtime/lua/vim/net/*.lua
@@ -304,6 +323,11 @@ NVIM_LOG_FILE=/dev/null %{_bindir}/nvim -u NONE -es -c ":helptags %{_datadir}/nv
 %{_datadir}/nvim/runtime/lua/vim/treesitter/_meta/*.lua
 
 %dir %{_datadir}/nvim/runtime/lua/vim/ui
+%{_datadir}/nvim/runtime/lua/vim/ui/*.lua
+
+%dir %{_datadir}/nvim/runtime/lua/vim/ui/img
+%{_datadir}/nvim/runtime/lua/vim/ui/img/*.lua
+
 %dir %{_datadir}/nvim/runtime/lua/vim/ui/clipboard
 %{_datadir}/nvim/runtime/lua/vim/ui/clipboard/*.lua
 
@@ -318,6 +342,15 @@ NVIM_LOG_FILE=/dev/null %{_bindir}/nvim -u NONE -es -c ":helptags %{_datadir}/nv
 %dir %{_datadir}/nvim/runtime/pack/dist/opt/justify
 %dir %{_datadir}/nvim/runtime/pack/dist/opt/justify/plugin
 %{_datadir}/nvim/runtime/pack/dist/opt/justify/plugin/*.vim
+
+%dir %{_datadir}/nvim/runtime/pack/dist/opt/matchit
+%dir %{_datadir}/nvim/runtime/pack/dist/opt/matchit/autoload
+%{_datadir}/nvim/runtime/pack/dist/opt/matchit/autoload/*.vim
+%dir %{_datadir}/nvim/runtime/pack/dist/opt/matchit/doc
+%{_datadir}/nvim/runtime/pack/dist/opt/matchit/doc/matchit.txt
+%{_datadir}/nvim/runtime/pack/dist/opt/matchit/doc/tags
+%dir %{_datadir}/nvim/runtime/pack/dist/opt/matchit/plugin
+%{_datadir}/nvim/runtime/pack/dist/opt/matchit/plugin/*.vim
 
 %dir %{_datadir}/nvim/runtime/pack/dist/opt/netrw
 %{_datadir}/nvim/runtime/pack/dist/opt/netrw/LICENSE.txt
@@ -356,20 +389,22 @@ NVIM_LOG_FILE=/dev/null %{_bindir}/nvim -u NONE -es -c ":helptags %{_datadir}/nv
 %dir %{_datadir}/nvim/runtime/pack/dist/opt/nvim.tohtml/plugin
 %{_datadir}/nvim/runtime/pack/dist/opt/nvim.tohtml/plugin/*.lua
 
+%dir %{_datadir}/nvim/runtime/pack/dist/opt/old-zip
+%dir %{_datadir}/nvim/runtime/pack/dist/opt/old-zip/autoload
+%{_datadir}/nvim/runtime/pack/dist/opt/old-zip/autoload/*.vim
+
+%dir %{_datadir}/nvim/runtime/pack/dist/opt/old-zip/doc
+%{_datadir}/nvim/runtime/pack/dist/opt/old-zip/doc/*.txt
+%{_datadir}/nvim/runtime/pack/dist/opt/old-zip/doc/tags
+
+%dir %{_datadir}/nvim/runtime/pack/dist/opt/old-zip/plugin
+%{_datadir}/nvim/runtime/pack/dist/opt/old-zip/plugin/*.vim
+
 %dir %{_datadir}/nvim/runtime/pack/dist/opt/nvim.undotree
 %dir %{_datadir}/nvim/runtime/pack/dist/opt/nvim.undotree/lua
 %{_datadir}/nvim/runtime/pack/dist/opt/nvim.undotree/lua/*.lua
 %dir %{_datadir}/nvim/runtime/pack/dist/opt/nvim.undotree/plugin
 %{_datadir}/nvim/runtime/pack/dist/opt/nvim.undotree/plugin/*.lua
-
-%dir %{_datadir}/nvim/runtime/pack/dist/opt/matchit
-%dir %{_datadir}/nvim/runtime/pack/dist/opt/matchit/autoload
-%{_datadir}/nvim/runtime/pack/dist/opt/matchit/autoload/*.vim
-%dir %{_datadir}/nvim/runtime/pack/dist/opt/matchit/doc
-%{_datadir}/nvim/runtime/pack/dist/opt/matchit/doc/matchit.txt
-%{_datadir}/nvim/runtime/pack/dist/opt/matchit/doc/tags
-%dir %{_datadir}/nvim/runtime/pack/dist/opt/matchit/plugin
-%{_datadir}/nvim/runtime/pack/dist/opt/matchit/plugin/*.vim
 
 %dir %{_datadir}/nvim/runtime/pack/dist/opt/swapmouse
 %dir %{_datadir}/nvim/runtime/pack/dist/opt/swapmouse/plugin
@@ -387,6 +422,9 @@ NVIM_LOG_FILE=/dev/null %{_bindir}/nvim -u NONE -es -c ":helptags %{_datadir}/nv
 
 %dir %{_datadir}/nvim/runtime/queries/c
 %{_datadir}/nvim/runtime/queries/c/*.scm
+
+%dir %{_datadir}/nvim/runtime/queries/diff
+%{_datadir}/nvim/runtime/queries/diff/*.scm
 
 %dir %{_datadir}/nvim/runtime/queries/lua/
 %{_datadir}/nvim/runtime/queries/lua/folds.scm
@@ -413,6 +451,7 @@ NVIM_LOG_FILE=/dev/null %{_bindir}/nvim -u NONE -es -c ":helptags %{_datadir}/nv
 %{_datadir}/nvim/runtime/scripts/*.vim
 %{_datadir}/nvim/runtime/scripts/less.bat
 %{_datadir}/nvim/runtime/scripts/less.sh
+%{_datadir}/nvim/runtime/scripts/remote_ssh.sh
 
 %dir %{_datadir}/nvim/runtime/spell
 %{_datadir}/nvim/runtime/spell/cleanadd.vim
@@ -436,19 +475,15 @@ NVIM_LOG_FILE=/dev/null %{_bindir}/nvim -u NONE -es -c ":helptags %{_datadir}/nv
 
 %dir %{_datadir}/nvim/runtime/tutor
 %{_datadir}/nvim/runtime/tutor/*.tutor
-%{_datadir}/nvim/runtime/tutor/*.tutor.json
 
 %dir %{_datadir}/nvim/runtime/tutor/en
 %{_datadir}/nvim/runtime/tutor/en/*.tutor
-%{_datadir}/nvim/runtime/tutor/en/*.tutor.json
 
 %dir %{_datadir}/nvim/runtime/tutor/ja
 %{_datadir}/nvim/runtime/tutor/ja/*.tutor
-%{_datadir}/nvim/runtime/tutor/ja/*.tutor.json
 
 %dir %{_datadir}/nvim/runtime/tutor/zh
 %{_datadir}/nvim/runtime/tutor/zh/*.tutor
-%{_datadir}/nvim/runtime/tutor/zh/*.tutor.json
 
 %changelog
 %autochangelog

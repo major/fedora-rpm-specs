@@ -35,6 +35,7 @@ sed -i -e 's/license = "MIT"/license = { text = "MIT" }/' pyproject.toml
 %pyproject_save_files -L sphinx_markdown_builder
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest
 

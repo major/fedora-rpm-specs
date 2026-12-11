@@ -127,6 +127,7 @@ git config --global user.name "Your Name"
 
 
 %check
+%pyproject_verify_license
 %if 0%{with tests} || 0%{with io_tests}
 %if %{with io_tests}
 # Requires Maxwell H5 (HDF5) compression library, which needs to be

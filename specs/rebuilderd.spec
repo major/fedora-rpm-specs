@@ -110,13 +110,13 @@ show the worker, queue and package status.
 make docs
 
 %install
-mkdir -p %buildroot/%{_bindir}
-cp target/rpm/rebuilderd-worker %buildroot/%{_bindir}
-cp target/rpm/rebuilderd %buildroot/%{_bindir}
-cp target/rpm/rebuildctl %buildroot/%{_bindir}
+mkdir -p %{buildroot}/%{_bindir}
+cp target/rpm/rebuilderd-worker %{buildroot}/%{_bindir}
+cp target/rpm/rebuilderd %{buildroot}/%{_bindir}
+cp target/rpm/rebuildctl %{buildroot}/%{_bindir}
 
 # worker rebuild helper scripts
-install -Dm 755 -t %buildroot/%{_libexecdir}/rebuilderd worker/rebuilder-fedora.sh
+install -Dm 755 -t %{buildroot}/%{_libexecdir}/rebuilderd worker/rebuilder-fedora.sh
 
 # systemd units
 install -p -D -m 0644 contrib/systemd/rebuilderd.service %{buildroot}/%{_unitdir}/rebuilderd.service
@@ -157,29 +157,26 @@ install -Dpm 0644 _rebuildctl -t %{buildroot}/%{zsh_completions_dir}
 
 %if %{with check}
 %check
+# limit parallelism to avoid hitting resource limits (open files)
+export RUST_TEST_THREADS=1
 %cargo_test
 %endif
 
 %post
-%systemd_post rebuilderd.service
-%systemd_post rebuilderd-sync@.service
-%systemd_post rebuilderd-sync@.timer
+%systemd_post rebuilderd.service rebuilderd-sync@.service rebuilderd-sync@.timer
 
 %post worker
 %systemd_post rebuilderd-worker@.service
 
 %preun
-%systemd_preun rebuilderd.service
-%systemd_preun rebuilderd-sync@.service
-%systemd_preun rebuilderd-sync@.timer
+%systemd_preun rebuilderd.service rebuilderd-sync@.service rebuilderd-sync@.timer
 
 %preun worker
 %systemd_preun rebuilderd-worker@.service
 
 %postun
 %systemd_postun_with_restart rebuilderd.service
-%systemd_postun rebuilderd-sync@.service
-%systemd_postun rebuilderd-sync@.timer
+%systemd_postun rebuilderd-sync@.service rebuilderd-sync@.timer
 
 %postun worker
 %systemd_postun rebuilderd-worker@.service

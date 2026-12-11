@@ -1,6 +1,6 @@
 Name:              dropbear
-Version:           2026.94
-Release:           2%{?dist}
+Version:           2026.95
+Release:           1%{?dist}
 Summary:           Lightweight SSH server and client
 License:           MIT
 URL:               https://matt.ucc.asn.au/dropbear/dropbear.html
@@ -82,6 +82,9 @@ systemctl try-restart dropbear.service >/dev/null 2>&1 || :
 %{_mandir}/man8/*.8*
 
 %changelog
+* Thu Dec 10 2026 Federico Pellegrin <fede@evolware.org> - 2026.95-1
+- Update to 2026.95 (rhbz#2595517)
+
 * Sat Oct 31 2026 Jakub Jelen <jjelen@redhat.com> - 2026.94-2
 - Verify upstream source signatures with openpgpverify
 

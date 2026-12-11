@@ -1,6 +1,6 @@
 Summary: Graphical system installer
 Name:    anaconda
-Version: 46.8
+Version: 46.11
 Release: 1%{?dist}
 ExcludeArch: %{ix86}
 License: GPL-2.0-or-later
@@ -71,7 +71,8 @@ BuildRequires: s390utils-devel
 BuildRequires: gdk-pixbuf2-devel
 BuildRequires: libxml2
 
-Requires: (anaconda-gui = %{version}-%{release} if (fedora-release-identity-server or fedora-release-identity-basic or fedora-release-identity-iot) else anaconda-webui)
+Requires: (anaconda-webui or anaconda-gui)
+Suggests: (anaconda-gui = %{version}-%{release} if (fedora-release-identity-server or fedora-release-identity-basic or fedora-release-identity-iot) else anaconda-webui)
 Requires: anaconda-tui = %{version}-%{release}
 
 %description
@@ -225,6 +226,8 @@ Requires: kexec-tools
 Requires: tmux
 # install time crash handling
 Requires: gdb
+# Query the installer RPM database for diagnostic logs.
+Requires: rpm
 # support for installation from image and live & live image installations
 Requires: rsync
 # An addon that allows enabling kdump at install time
@@ -255,6 +258,8 @@ Summary: Installation image specific dependencies
 # This package must have no weak dependencies.
 # Pull in most stuff with the -env- metapackage
 Requires: anaconda-install-env-deps = %{version}-%{release}
+# Collect installer system logs and show them on TTY4.
+Requires: rsyslog
 # Require storage things that are only recommended in -env-
 %ifarch x86_64
 Requires: fcoe-utils >= %{fcoeutilsver}
@@ -435,9 +440,12 @@ rm -rf \
 
 %files install-img-deps
 %{_unitdir}/anaconda-shell@.service
+%{_prefix}/lib/NetworkManager/conf.d/91-anaconda-autoconnect-slaves.conf
+%{_unitdir}/rsyslog.service.d/50-anaconda.conf
 %{_prefix}/lib/systemd/logind.conf.d/*
 %{_prefix}/lib/systemd/user/pipewire.service.d/*
 %{_prefix}/lib/systemd/user/pipewire.socket.d/*
+%{_datadir}/anaconda/rsyslog.conf
 
 # Allow the lang file to be empty here too
 %define _empty_manifest_terminate_build 0
@@ -446,6 +454,7 @@ rm -rf \
 %license COPYING
 %{_unitdir}/*
 %exclude %{_unitdir}/anaconda-shell@.service
+%exclude %{_unitdir}/rsyslog.service.d
 %{_prefix}/lib/systemd/system-generators/*
 %config %{_sysconfdir}/ssh/sshd_config.anaconda
 %{_bindir}/instperf
@@ -461,6 +470,7 @@ rm -rf \
 %exclude %{_datadir}/anaconda/ui
 %exclude %{_datadir}/anaconda/window-manager
 %exclude %{_datadir}/anaconda/anaconda-gtk.css
+%exclude %{_datadir}/anaconda/rsyslog.conf
 %dir %{_datadir}/anaconda/post-scripts
 %exclude %{_prefix}/libexec/anaconda/dd_*
 %{python3_sitearch}/pyanaconda
@@ -532,6 +542,14 @@ rm -rf \
 %{_prefix}/libexec/anaconda/dd_*
 
 %changelog
+* Thu Dec 10 2026 Packit <hello@packit.dev> - 46.11-1
+- Don't fail when RPM is missing in the installer image (kkoukiou)
+
+* Wed Dec 09 2026 Packit <hello@packit.dev> - 46.10-1
+- Ship rsyslog configuration for installer images (adamkankovsky)
+- Document Fedora Web UI browser selection (adamkankovsky)
+- Remove legacy Web UI browser selection from Fedora profiles (adamkankovsky)
+
 * Wed Nov 25 2026 Packit <hello@packit.dev> - 46.8-1
 - Report invalid url kickstart sources as kickstart errors (kkoukiou)
 - Run Subscription module on Fedora ELN (mkolman)

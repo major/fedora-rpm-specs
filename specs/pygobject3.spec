@@ -1,10 +1,10 @@
 %define glib2_version                  2.80.0
 %define gobject_introspection_version  1.81.0
 %define pycairo_version                1.16.0
-%define python3_version                3.8
+%define python3_version                3.9
 
 Name:           pygobject3
-Version:        3.58.1
+Version:        3.59.0
 Release:        %autorelease -b6
 Summary:        Python bindings for GObject Introspection
 

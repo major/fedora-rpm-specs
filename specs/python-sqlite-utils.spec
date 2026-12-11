@@ -51,6 +51,7 @@ Summary:        %{summary}
 %pyproject_save_files -l sqlite_utils
 
 %check
+%pyproject_verify_license
 %pytest
 
 %files -n python3-sqlite-utils -f %{pyproject_files}

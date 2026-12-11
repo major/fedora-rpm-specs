@@ -145,6 +145,11 @@ Source0:    README
 %obsolete wireless-tools 1:29-28
 %obsolete wireless-tools-devel 1:29-28
 
+# Remove in F48
+# Retired in F44+; the old client can conflict with supported third-party clients.
+%obsolete_ticket https://bugzilla.redhat.com/show_bug.cgi?id=2347514
+%obsolete protonvpn-cli 2.2.12-11
+
 # Remove in F43
 # Retired during F41, prevents upgrade to F41 because it requires libfmt.so.10
 %obsolete_ticket https://src.fedoraproject.org/rpms/rstudio/c/67a9644580937f93325961293246e49d79c648c2?branch=rawhide
@@ -1282,7 +1287,6 @@ Source0:    README
 %obsolete paraview-meshio 5.3.5-10
 %obsolete pgzero 1.2.1-22
 %obsolete platformio 6.1.19-2
-%obsolete protonvpn-cli 2.2.12-10
 %obsolete pyp2rpm 3.3.10-16
 %obsolete python-nipy-doc 1:0.6.1-6
 %obsolete python3-Naked 0.1.31-33

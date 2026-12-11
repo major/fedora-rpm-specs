@@ -147,7 +147,6 @@ Summary: The Linux kernel
 
 # kernel package name (should only be used to define %{name})
 %global package_name kernel
-%global gemini 0
 # Include Fedora files
 %global include_fedora 1
 # Include RHEL files
@@ -167,13 +166,13 @@ Summary: The Linux kernel
 %define specrpmversion 7.4.0
 %define specversion 7.4.0
 %define patchversion 7.4
-%define pkgrelease 0.rc6.261209gb83b037f934e.48
+%define pkgrelease 0.rc6.261210g07aa4b02beee.49
 %define kversion 7
-%define tarfile_release 7.4-rc6-19-gb83b037f934e
+%define tarfile_release 7.4-rc6-40-g07aa4b02beee
 # This is needed to do merge window version magic
 %define patchlevel 4
 # The Release tag, including the configurable %%{?dist} tag
-%define specrelease 0.rc6.261209gb83b037f934e.48%{?buildid}%{?dist}
+%define specrelease 0.rc6.261210g07aa4b02beee.49%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 7.4.0
 
@@ -1191,10 +1190,6 @@ options that can be passed to Linux kernel modules at load time.
 Summary: Header files for the Linux kernel for use by glibc
 Obsoletes: glibc-kernheaders < 3.0-46
 Provides: glibc-kernheaders = 3.0-46
-%if 0%{?gemini}
-Provides: %{name}-headers = %{specversion}-%{release}
-Obsoletes: kernel-headers < %{specversion}
-%endif
 %description headers
 Kernel-headers includes the C header files that specify the interface
 between the Linux kernel and userspace libraries and programs.  The
@@ -1206,10 +1201,6 @@ glibc package.
 %if %{with_cross_headers}
 %package cross-headers
 Summary: Header files for the Linux kernel for use by cross-glibc
-%if 0%{?gemini}
-Provides: %{name}-cross-headers = %{specversion}-%{release}
-Obsoletes: kernel-cross-headers < %{specversion}
-%endif
 %description cross-headers
 Kernel-cross-headers includes the C header files that specify the interface
 between the Linux kernel and userspace libraries and programs.  The
@@ -1227,9 +1218,6 @@ It provides the kernel source files common to all builds.
 
 %if %{with_perf}
 %package -n perf
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Performance monitoring for the Linux kernel
 Requires: bzip2
 %description -n perf
@@ -1237,9 +1225,6 @@ This package contains the perf tool, which enables performance monitoring
 of the Linux kernel.
 
 %package -n perf-debuginfo
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Debug information for package perf
 Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
@@ -1253,9 +1238,6 @@ This package provides debug information for the perf package.
 %{expand:%%global _find_debuginfo_opts %{?_find_debuginfo_opts} -p '.*%%{_bindir}/perf(\.debug)?|.*%%{_libexecdir}/perf-core/.*|.*%%{_libdir}/libperf-jvmti.so(\.debug)?|XXX' -o perf-debuginfo.list}
 
 %package -n python3-perf
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Python bindings for apps which will manipulate perf events
 %description -n python3-perf
 The python3-perf package contains a module that permits applications
@@ -1263,9 +1245,6 @@ written in the Python programming language to use the interface
 to manipulate perf events.
 
 %package -n python3-perf-debuginfo
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Debug information for package perf python bindings
 Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
@@ -1352,9 +1331,6 @@ shipped as part of the kernel tools including ynl.
 %endif
 
 %package -n rtla
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Real-Time Linux Analysis tools
 Requires: libtraceevent
 Requires: libtracefs
@@ -1370,9 +1346,6 @@ about the properties and root causes of unexpected results.
 
 %if %{with_debuginfo}
 %package -n rtla-debuginfo
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Debug information for package rtla
 Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
@@ -1387,9 +1360,6 @@ This package provides debug information for the rtla package.
 %endif
 
 %package -n rv
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: RV: Runtime Verification
 %description -n rv
 Runtime Verification (RV) is a lightweight (yet rigorous) method that
@@ -1401,9 +1371,6 @@ to analyze the logical and timing behavior of Linux.
 
 %if %{with_debuginfo}
 %package -n rv-debuginfo
-%if 0%{?gemini}
-Epoch: %{gemini}
-%endif
 Summary: Debug information for package rv
 Requires: %{name}-debuginfo-common-%{_target_cpu} = %{specrpmversion}-%{release}
 AutoReqProv: no
@@ -4613,9 +4580,20 @@ fi\
 #
 #
 %changelog
-* Wed Dec 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b83b037f934e.48]
+* Thu Dec 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.07aa4b02beee.49]
 - Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
 - sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+
+* Thu Dec 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.07aa4b02beee.48]
+- redhat/configs: simplify CONFIG_QCOM_SOC selection (Eric Chanudet)
+- redhat/configs: automotive: make NLS_ASCII built-in (Jared Kangas)
+- redhat/configs: Always enable CONFIG_BPF_KPROBE_OVERRIDE (Viktor Malik)
+- redhat/configs: Enable CONFIG_FUNCTION_ERROR_INJECTION (Viktor Malik)
+- move CONFIG_SWIOTLB_DYNAMIC to common (Paolo Bonzini)
+- unify CONFIG_CPU_IDLE definitions (Paolo Bonzini)
+- redhat/configs: enable CONFIG_ANON_VMA_NAME for debug builds (Daniel P. Berrangé)
+- redhat: remove gemini versioning (Charles Haithcock)
+- Linux v7.4.0-0.rc6.07aa4b02beee
 
 * Wed Dec 09 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b83b037f934e.47]
 - Linux v7.4.0-0.rc6.b83b037f934e

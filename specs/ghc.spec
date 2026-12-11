@@ -542,7 +542,7 @@ cd _build/bindist/ghc-%{version}-*
 make install
 )
 
-%if %{defined ldsoconf}
+%if %{with ldsoconf}
 mkdir -p %{buildroot}%{_sysconfdir}/ld.so.conf.d
 echo %{buildroot}%{ghclibplatform}* | sed -e 's!%{buildroot}!!' > %{buildroot}%{_sysconfdir}/ld.so.conf.d/%{name}.conf
 %endif

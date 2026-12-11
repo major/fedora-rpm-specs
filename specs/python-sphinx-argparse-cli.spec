@@ -59,6 +59,7 @@ chmod 644 src/sphinx_argparse_cli/version.py
 %pyproject_save_files %{importname}
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %tox -- -- --verbose
 

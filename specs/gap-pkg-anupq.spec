@@ -7,7 +7,7 @@
 %global _fortify_level 2
 
 Name:           gap-pkg-%{gap_pkgname}
-Version:        3.3.3
+Version:        3.4.0
 Release:        %autorelease
 Summary:        ANU p-Quotient for GAP
 
@@ -89,7 +89,7 @@ pdflatex -interaction=nonstopmode guide
 cd -
 
 %files
-%doc CHANGES README.md README.standalone standalone-doc/guide.pdf
+%doc CHANGES.md README.md README.standalone standalone-doc/guide.pdf
 %license LICENSE
 %dir %{gap_archdir}/pkg/%{gap_upname}/
 %{gap_archdir}/pkg/%{gap_upname}/*.g

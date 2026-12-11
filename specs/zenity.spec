@@ -1,11 +1,13 @@
 Name:          zenity
-Version:       4.2.2
+Version:       4.4~beta
 Release:       %autorelease
 Summary:       Display dialog boxes from shell scripts
 
+%gnome_check_version
+
 License:       LGPL-2.1-or-later
 URL:           https://wiki.gnome.org/Projects/Zenity
-Source:        https://download.gnome.org/sources/%{name}/%{gnome_major_minor_version}/%{name}-%{version}.tar.xz
+Source:        https://download.gnome.org/sources/%{name}/%{gnome_major_minor_version}/%{name}-%{gnome_tarball_version}.tar.xz
 
 BuildRequires: pkgconfig(libadwaita-1) >= 1.2
 BuildRequires: /usr/bin/help2man
@@ -27,7 +29,7 @@ shell scripts. It is similar to gdialog, but is intended to be saner. It comes
 from the same family as dialog, Xdialog, and cdialog.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n %{name}-%{gnome_tarball_version}
 
 
 %build

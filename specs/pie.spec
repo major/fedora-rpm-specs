@@ -11,7 +11,7 @@
 %global gh_owner         php
 %global gh_project       pie
 
-%global upstream_version 1.6.2
+%global upstream_version 1.6.4
 #global upstream_prever  rc.5
 
 %global bashcompdir      %(pkg-config --variable=completionsdir bash-completion 2>/dev/null)
@@ -134,6 +134,12 @@ done
 
 
 %changelog
+* Thu Dec 10 2026 Remi Collet <remi@remirepo.net> - 1.6.4-1
+- update to 1.6.4
+
+* Thu Dec 10 2026 Remi Collet <remi@remirepo.net> - 1.6.3-1
+- update to 1.6.3
+
 * Wed Dec  9 2026 Remi Collet <remi@remirepo.net> - 1.6.2-1
 - update to 1.6.2
 

@@ -12,6 +12,8 @@ Source:    https://weechat.org/files/src/%{name}-%{version}.tar.xz
 Source1:   https://weechat.org/files/src/%{name}-%{version}.tar.xz.asc
 Source2:   https://keys.openpgp.org/vks/v1/by-fingerprint/A9AB5AB778FA5C3522FD0378F82F4B16DEC408F8
 
+Patch:     https://github.com/weechat/weechat/commit/deeda0fe3e7e4ff6dcbc0f5ac979845576bd6c67.patch
+
 BuildRequires: asciidoctor
 BuildRequires: ca-certificates
 BuildRequires: cjson-devel

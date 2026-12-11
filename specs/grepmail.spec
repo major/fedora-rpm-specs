@@ -1,6 +1,6 @@
 Summary:	Search mailboxes for a particular email
 Name:		grepmail
-Version:	5.3300
+Version:	5.3500
 Release:	1%{?dist}
 License:	GPL-2.0-only
 URL:		https://metacpan.org/release/grepmail
@@ -18,33 +18,53 @@ BuildRequires:	perl(Carp)
 BuildRequires:	perl(Date::Manip)
 BuildRequires:	perl(Date::Parse)
 BuildRequires:	perl(Digest::MD5)
+BuildRequires:	perl(Encode)
 BuildRequires:	perl(File::Find)
 BuildRequires:	perl(File::Glob)
+BuildRequires:	perl(File::Spec)
+BuildRequires:	perl(File::Temp)
+BuildRequires:	perl(FileHandle)
 BuildRequires:	perl(Getopt::Std)
+BuildRequires:	perl(HTML::Entities)
+BuildRequires:	perl(HTML::Parser) >= 3.84
+BuildRequires:	perl(I18N::Langinfo)
 BuildRequires:	perl(Mail::Mbox::MessageParser) >= 1.5300
+BuildRequires:	perl(MIME::Base64)
+BuildRequires:	perl(MIME::QuotedPrint)
+BuildRequires:	perl(POSIX)
 BuildRequires:	perl(strict)
+BuildRequires:	perl(Text::ParseWords)
 BuildRequires:	perl(Time::Local) >= 1.23
+BuildRequires:	perl(Unicode::Normalize)
 BuildRequires:	perl(warnings)
 # Test Suite
 BuildRequires:	perl(Config)
 BuildRequires:	perl(Exporter)
 BuildRequires:	perl(ExtUtils::Command)
 BuildRequires:	perl(File::Copy)
-BuildRequires:	perl(File::Spec)
+BuildRequires:	perl(File::Path)
 BuildRequires:	perl(File::Spec::Functions)
-BuildRequires:	perl(File::Temp)
-BuildRequires:	perl(FileHandle)
 BuildRequires:	perl(lib)
-BuildRequires:	perl(POSIX)
 BuildRequires:	perl(Test::More)
 BuildRequires:	perl(vars)
+# Optional Tests
+BuildRequires:	perl(Archive::Tar)
 # Dependencies
 Requires:	perl(Date::Manip)
 Requires:	perl(Date::Parse)
 Requires:	perl(Digest::MD5)
+Requires:	perl(Encode)
 Requires:	perl(File::Find)
 Requires:	perl(File::Glob)
+Requires:	perl(File::Spec)
+Requires:	perl(File::Temp)
+Requires:	perl(I18N::Langinfo)
+Requires:	perl(MIME::Base64)
+Requires:	perl(MIME::QuotedPrint)
+Requires:	perl(POSIX)
+Requires:	perl(Text::ParseWords)
 Requires:	perl(Time::Local) >= 1.23
+Requires:	perl(Unicode::Normalize)
 
 %description
 Grepmail searches a normal or compressed mailbox for a given regular
@@ -74,6 +94,96 @@ make test
 %{_mandir}/man1/grepmail.1*
 
 %changelog
+* Thu Dec 10 2026 Paul Howarth <paul@city-fan.org> - 5.3500-1
+- Update to 5.3500
+  - grepmail now searches what people read: with 5.3400 and this release, all
+    the planned "search what people read" changes are done (transfer encodings,
+    character sets, HTML, Unicode normalization and RFC 2231 names); compared
+    with 5.3300, make testspeed on 10 MB mailboxes takes 12%% to 48%% longer
+    when parsing with Perl (70 to 93 ms for a mailbox with large attachments,
+    115 to 171 ms for one of small emails, 231 to 258 ms compressed) and 57%%
+    to 79%% longer when reading from the cache (most of the extra time is spent
+    decoding base64 and quoted-printable text parts)
+  - CHANGE IN DEFAULT BEHAVIOR: search the text people read
+    - This fixes a long-standing bug, since grepmail should always have
+      searched decoded text: the encoded words of the header and the base64 and
+      quoted-printable encodings of the text parts are decoded before searching
+    - A word split by a quoted-printable soft line break is now found, and so
+      is text in a base64 body
+    - Emails are still printed as they are stored
+    - The new -U flag searches emails as they are stored, for the encoded text
+      itself
+  - CHANGE IN DEFAULT BEHAVIOR: decoded text is converted from its character
+    set, so a pattern with non-ASCII characters matches whatever character set
+    an email uses: "café" finds ISO-8859-1, UTF-8 and Windows-1252 emails alike,
+    and -i works for non-ASCII letters
+    - Text in encoded words, in text parts and in 8-bit headers is converted
+    - Text without a character set is read as UTF-8 if it is valid UTF-8, and
+      otherwise as Windows-1252
+    - Patterns are read as UTF-8, or else in the locale's character set
+    - -U still searches the bytes as they are stored
+  - CHANGE IN DEFAULT BEHAVIOR: HTML parts are searched as the text a browser
+    shows, without tags, comments, scripts and styles, and with entities
+    decoded and white space collapsed
+    - "R&D" now finds "R&amp;D", and a phrase broken up by tags or line breaks
+      is found
+    - grepmail now requires HTML::Parser
+  - CHANGE IN DEFAULT BEHAVIOR: the decoded text and the pattern are put into
+    Unicode normalization form C, so an accented letter matches whether it is
+    written as one character or as a letter and a combining accent
+  - Search Maildir folders: a directory with "cur" and "new" subdirectories is
+    searched as one mailbox, with or without -R
+    - Messages are searched in delivery order, and printed as an mbox, with a
+      "From " line, ">From " quoting, and Status: and X-Status: headers from the
+      Maildir flags
+    - With -R, Maildir++ subfolders are searched too, and the files inside a
+      Maildir are no longer reported as "not a mailbox"
+  - New -o flag: print the matching emails of each mailbox in the order of
+    their Date: headers
+    - Matches are kept in a temporary file until the mailbox is done, so it
+      works for mbox files, Maildirs, compressed files and standard input
+      without holding the emails in memory
+  - Search tar archives (also compressed) of mbox files and Maildirs
+    - Each is extracted into a temporary directory, which is deleted afterwards,
+      also on errors and Ctrl-C
+    - Entries that would land outside it are skipped, and names the local file
+      system can't hold are changed
+  - -i, -w, -S and -M can be used with -E; -i and -w apply to each /.../ in the
+    expression, and -S and -M hide the signature and non-text attachments from
+    it
+  - -Y with -b is an error, since -Y searches headers; -Y with -v, which
+    already worked, is now tested
+  - Fix the error for -e with -f, which said "-e can not be used with -E"
+  - Fix a crash on Ctrl-C when the signal was ignored before grepmail started,
+    as in a background job of a non-interactive shell
+  - -j also looks at the X-Status: header, where mbox readers keep the
+    answered (A), flagged (F) and deleted (D) flags
+  - Rewrite anonymize_mailbox, for attaching a mailbox to a bug report; it now
+    anonymizes every header field except the ones grepmail searches by (Date,
+    Status and the like), keeps the dates of "From " lines and Received:
+    fields, replaces message IDs consistently so -u still works, and keeps MIME
+    attachments intact: boundaries and part headers stay, base64 and
+    quoted-printable stay validly encoded, and each part is anonymized by its
+    own type (it reads compressed mailboxes and standard input too)
+  - -D prints the versions of Perl and the modules grepmail uses, the
+    compression programs it found and their versions, and the cache and
+    temporary directories; -D -V prints them along with the version
+  - -E expressions are compiled once instead of for every email, which makes -E
+    about twice as fast, as fast as a plain search
+    - An expression that doesn't compile is now reported, instead of matching
+      nothing
+    - $H, $B and $E are short for $email_header, $email_body and $email, and the
+      new -A flag loads modules for the expression, like perl's -M
+  - New -N flag: print only the newest N matching emails of all the mailboxes
+    searched, in date order
+  - Flags in the GREPMAIL_OPTIONS environment variable are used before the ones
+    on the command line
+  - Attachment names in RFC 2231 form (filename*=UTF-8''...) and encoded words
+    in the headers of MIME parts are decoded before searching
+  - -u compares emails without a Message-ID by their From, Date, Subject, To
+    and Cc fields instead of the whole header, so copies that differ in fields
+    like X-Mozilla-Status count as duplicates
+
 * Tue Dec  8 2026 Paul Howarth <paul@city-fan.org> - 5.3300-1
 - Update to 5.3300
   - Keep the cache in a directory, with a file for each mailbox:

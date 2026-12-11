@@ -7,7 +7,7 @@
 
 Name:          gnome-music
 Summary:       Music player and management application for GNOME
-Version:       50.0
+Version:       51.0
 Release:       %autorelease
 
 # The sources are under the GPLv2+ license, except for:
@@ -22,11 +22,13 @@ Source0:       https://download.gnome.org/sources/%{name}/%{gnome_major_version}
 
 BuildArch:     noarch
 BuildRequires: /usr/bin/appstream-util
+BuildRequires: /usr/bin/blueprint-compiler
 BuildRequires: desktop-file-utils
 BuildRequires: gettext
 BuildRequires: itstool
 BuildRequires: meson
 BuildRequires: pkgconfig(gio-2.0)
+BuildRequires: pkgconfig(glycin-gtk4-2)
 BuildRequires: pkgconfig(gobject-introspection-1.0) >= %{gobject_introspection_version}
 BuildRequires: pkgconfig(grilo-0.3) >= %{grilo_version}
 BuildRequires: pkgconfig(grilo-plugins-0.3)
@@ -39,7 +41,6 @@ BuildRequires: pkgconfig(pygobject-3.0) >= %{pygobject_version}
 BuildRequires: pkgconfig(tracker-sparql-3.0) >= %{tracker_sparql_version}
 BuildRequires: python3-devel
 
-Requires:      gdk-pixbuf2
 Requires:      gobject-introspection >= %{gobject_introspection_version}
 Requires:      grilo >= %{grilo_version}
 Requires:      grilo-plugins

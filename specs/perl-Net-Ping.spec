@@ -1,10 +1,10 @@
-%global base_version 2.77
+%global base_version 2.78
 # Perform optional tests
 %bcond_without perl_Net_Ping_enables_optional_test
 
 Name:           perl-Net-Ping
-Version:        2.77
-Release:        527%{?dist}
+Version:        2.78
+Release:        1%{?dist}
 Summary:        Check a remote host for reachability
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Net-Ping/
@@ -120,6 +120,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Thu Dec 10 2026 Michal Josef Špaček <mspacek@redhat.com> - 2.78-1
+- 2.78 bump
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.77-527
 - Increase release to favour standalone package
 

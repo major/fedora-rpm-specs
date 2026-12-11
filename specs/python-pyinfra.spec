@@ -49,6 +49,7 @@ Summary:        %{summary}
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 # Unit tests require pyinfra-testing which is not packaged in Fedora
 

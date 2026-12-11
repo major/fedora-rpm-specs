@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        197
+Version:        198
 %global         osbuild_initrd_version 0.2
 
 %forgemeta
@@ -489,6 +489,37 @@ fi
 %endif
 
 %changelog
+* Thu Dec 10 2026 Packit <hello@packit.dev> - 198-1
+Changes with 198
+----------------
+  - CI: Bump RHEL runners to 9.10 and 10.4, bump GA (HMS-11642) (#2619)
+    - Author: Tomáš Koscielniak, Reviewers: Achilleas Koutsou, Anna Vítová
+  - CI: Update osbuild-ci container images (#2610)
+    - Author: Anna Vítová, Reviewers: Brian C. Lane, Tomáš Koscielniak
+  - Update osbuild-ci container images in test.yml (#2609)
+    - Author: Anna Vítová, Reviewers: Brian C. Lane, Tomáš Koscielniak
+  - Update snapshots to 20261202 (#2622)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou, Anna Vítová
+  - Update snapshots to 20261206 (#2625)
+    - Author: SchutzBot, Reviewers: Anna Vítová, Simon de Vlieger
+  - ci: build fedora 45 and 46 RPMs (#2618)
+    - Author: Simon de Vlieger, Reviewers: Achilleas Koutsou, Sanne Raymaekers
+  - runners: rhel 11.0 (#2626)
+    - Author: Simon de Vlieger, Reviewers: Achilleas Koutsou, Loris Fauster
+  - stages/concat: implementation (#2611)
+    - Author: Simon de Vlieger, Reviewers: Brian C. Lane, Loris Fauster
+  - stages/kernel-modules.copy: introduce (#2613)
+    - Author: Simon de Vlieger, Reviewers: Brian C. Lane, Loris Fauster
+  - stages/oscap.autotailor: use the fs tree datastream (#2623)
+    - Author: Gianluca Zuccarelli, Reviewers: Achilleas Koutsou, Simon de Vlieger
+  - stages/oscap.autotailor: use the fs tree datastream (RHEL-321299, RHEL-321110) (#2621)
+    - Author: Gianluca Zuccarelli, Reviewers: Achilleas Koutsou, Sanne Raymaekers
+  - stages/zstd: allow setting compression level (#2612)
+    - Author: Simon de Vlieger, Reviewers: Brian C. Lane, Loris Fauster
+
+— Somewhere on the Internet, 2026-12-10
+- Resolves: rhbz#2236048
+
 * Wed Dec 02 2026 Packit <hello@packit.dev> - 197-1
 Changes with 197
 ----------------

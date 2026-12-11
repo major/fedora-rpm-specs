@@ -76,6 +76,7 @@ ln -s /usr/share/javascript/jquery/latest/jquery.min.js _build/html/_static/jque
 %pyproject_save_files -l %{pypi_name}
 
 %check
+%pyproject_verify_license
 %pytest -v tests
 # Checking import of twisted related code will fail because by testing imports of
 # asyncio code, txaio gets configured for asyncio and fails to start with twisted.

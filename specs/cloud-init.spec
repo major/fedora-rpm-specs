@@ -5,7 +5,7 @@
 %endif
 
 Name:           cloud-init
-Version:        26.2
+Version:        26.2.1
 Release:        %autorelease
 Summary:        Cloud instance init scripts
 License:        Apache-2.0 OR GPL-3.0-only

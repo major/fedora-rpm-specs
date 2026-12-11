@@ -81,6 +81,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION="%{version}"
 %pyproject_buildrequires
 
 %build
+%pyproject_verify_license
 export CXXFLAGS="${CXXFLAGS:-%{optflags}}"
 
 # we have the necessary prerequisites, so enable optional modules

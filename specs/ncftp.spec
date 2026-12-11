@@ -3,11 +3,12 @@
 Summary: Improved console FTP client
 Name: ncftp
 Version: 3.3.0
-Release: 4%{?dist}
+Release: 5%{?dist}
 Epoch: 2
 License: ClArtistic AND NTP
 URL: http://www.ncftp.com/ncftp/
-Source: https://www.ncftp.com/public_ftp/ncftp/ncftp-%{version}-src.tar.gz
+Source0: https://www.ncftp.com/public_ftp/ncftp/ncftp-%{version}-src.tar.gz
+Patch0: 2573514.patch
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: ncurses-devel
@@ -21,6 +22,7 @@ anonymous logins, and more.
 %prep
 %setup -q
 
+%patch -P 0 -p0
 
 %build
 %configure --enable-signals --enable-ipv6
@@ -54,6 +56,9 @@ make install DESTDIR=%{buildroot}
 
 
 %changelog
+* Wed Dec 09 2026 Gwyn Ciesla <gwync@protonmail.com> - 2:3.3.0-5
+- Patch for tab-completion bug, 2573514.
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2:3.3.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -16,6 +16,8 @@ Source:         %{crates_source}
 Patch:          comfy-table-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * drop unused, benchmark-only criterion dev-dependency
+# * allow rstest through 0.29:
+#   https://github.com/Nukesor/comfy-table/commit/dfbe1406b3cbf6d8d803496dd379c10a738113e0
 Patch:          comfy-table-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

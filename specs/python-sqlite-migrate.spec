@@ -32,6 +32,7 @@ Summary:        %{summary}
 %pyproject_save_files sqlite_migrate
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest
 

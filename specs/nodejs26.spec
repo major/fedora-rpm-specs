@@ -1,6 +1,6 @@
 Name:           nodejs26
 Epoch:          1
-Version:        26.12.1
+Version:        26.15.0
 Release:        %{autorelease}
 
 Summary:        JavaScript runtime
@@ -24,47 +24,47 @@ URL:            https://nodejs.org
 # expect anything between the markers to be overwritten on any update.
 
 # BEGIN automatic-version-macros  # DO NOT REMOVE THIS LINE!
-# Version from node-v26.12.1/src/node_version.h
+# Version from node-v26.15.0/src/node_version.h
 %global node_soversion 147
 
-# Version from node-v26.12.1/deps/ada/ada.h
+# Version from node-v26.15.0/deps/ada/ada.h
 %nodejs_define_version ada 4.0.0
-# Version from node-v26.12.1/deps/brotli/c/common/version.h
-%nodejs_define_version brotli 1.2.0
-# Version from node-v26.12.1/deps/cares/include/ares_version.h
+# Version from node-v26.15.0/deps/brotli/c/common/version.h
+%nodejs_define_version brotli 1.2.1
+# Version from node-v26.15.0/deps/cares/include/ares_version.h
 %nodejs_define_version c_ares 1.34.9
-# Version from node-v26.12.1/deps/histogram/include/hdr/hdr_histogram_version.h
+# Version from node-v26.15.0/deps/histogram/include/hdr/hdr_histogram_version.h
 %nodejs_define_version histogram 0.12.0
-# Version from node-v26.12.1/tools/icu/current_ver.dep
+# Version from node-v26.15.0/tools/icu/current_ver.dep
 %nodejs_define_version icu 78.3 -p
-# Version from node-v26.12.1/deps/uv/include/uv/version.h
+# Version from node-v26.15.0/deps/uv/include/uv/version.h
 %nodejs_define_version libuv 1.52.1
-# Version from node-v26.12.1/deps/llhttp/include/llhttp.h
-%nodejs_define_version llhttp 9.4.3
-# Version from node-v26.12.1/deps/merve/merve.h
+# Version from node-v26.15.0/deps/llhttp/include/llhttp.h
+%nodejs_define_version llhttp 9.5.0
+# Version from node-v26.15.0/deps/merve/merve.h
 %nodejs_define_version merve 1.2.2
-# Version from node-v26.12.1/deps/nghttp2/lib/includes/nghttp2/nghttp2ver.h
-%nodejs_define_version nghttp2 1.70.0
-# Version from node-v26.12.1/deps/ngtcp2/nghttp3/lib/includes/nghttp3/version.h
-%nodejs_define_version nghttp3 1.18.0
-# Version from node-v26.12.1/deps/ngtcp2/ngtcp2/lib/includes/ngtcp2/version.h
-%nodejs_define_version ngtcp2 1.25.0
-# Version from node-v26.12.1/deps/minimatch/package.json
+# Version from node-v26.15.0/deps/nghttp2/lib/includes/nghttp2/nghttp2ver.h
+%nodejs_define_version nghttp2 1.71.0
+# Version from node-v26.15.0/deps/ngtcp2/nghttp3/lib/includes/nghttp3/version.h
+%nodejs_define_version nghttp3 1.19.0
+# Version from node-v26.15.0/deps/ngtcp2/ngtcp2/lib/includes/ngtcp2/version.h
+%nodejs_define_version ngtcp2 1.26.0
+# Version from node-v26.15.0/deps/minimatch/package.json
 %nodejs_define_version nodejs-minimatch 10.2.6
-# Version from node-v26.12.1/lib/punycode.js
+# Version from node-v26.15.0/lib/punycode.js
 %nodejs_define_version nodejs-punycode 2.1.0
-# Version from node-v26.12.1/deps/undici/src/package.json
-%nodejs_define_version nodejs-undici 8.12.2
-# Version from node-v26.12.1/deps/npm/package.json
-%nodejs_define_version npm 2:11.20.0-%{nodejs_subpackage_release}
-# Version from node-v26.12.1/deps/sqlite/sqlite3.h
-%nodejs_define_version sqlite 3.54.0
-# Version from node-v26.12.1/deps/uvwasi/include/uvwasi.h
+# Version from node-v26.15.0/deps/undici/src/package.json
+%nodejs_define_version nodejs-undici 8.14.1
+# Version from node-v26.15.0/deps/npm/package.json
+%nodejs_define_version npm 2:11.21.3-%{nodejs_subpackage_release}
+# Version from node-v26.15.0/deps/sqlite/sqlite3.h
+%nodejs_define_version sqlite 3.54.1
+# Version from node-v26.15.0/deps/uvwasi/include/uvwasi.h
 %nodejs_define_version uvwasi 0.0.23
-# Version from node-v26.12.1/deps/v8/include/v8-version.h
+# Version from node-v26.15.0/deps/v8/include/v8-version.h
 %nodejs_define_version v8 3:14.6.202.34-%{nodejs_subpackage_release} -p
-# Version from node-v26.12.1/deps/zlib/zlib.h
-%nodejs_define_version zlib 1.3.2.1-motley
+# Version from node-v26.15.0/deps/zlib/zlib.h
+%nodejs_define_version zlib 1.4
 # END automatic-version-macros  # DO NOT REMOVE THIS LINE!
 
 # === Conditional build – global options
@@ -190,9 +190,6 @@ Source101:      nodejs.srpm.macros
 
 Patch001:       0001-Remove-unused-OpenSSL-config.patch
 Patch002:       0002-Disable-FIPS-options.patch
-# https://github.com/nodejs/node/issues/66894
-Patch003: 	0001-fix-build-with-shared-brotli.patch
-Patch004:	0001-Update-brace-expansion-to-5.0.12.patch
 
 # RISC-V only patches
 Patch101:       0101-riscv-Replace-JAL-with-AUIPC-JALR-in-lazy-compile-ju.patch

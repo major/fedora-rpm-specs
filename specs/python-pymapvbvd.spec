@@ -1,5 +1,5 @@
 Name:           python-pymapvbvd
-Version:        0.7.1
+Version:        0.7.2
 Release:        %autorelease
 Summary:        Python twix file reader
 

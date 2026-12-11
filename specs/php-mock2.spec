@@ -6,22 +6,22 @@
 #
 # Please, preserve the changelog entries
 #
-%global gh_commit    b59734f19765296bb0311942850d02288a224890
-%global gh_short     %(c=%{gh_commit}; echo ${c:0:7})
-%global gh_date      2026-02-06
 %global gh_owner     php-mock
 %global gh_project   php-mock
+%global forgeurl     https://github.com/%{gh_owner}/%{gh_project}
+%global tag          %{version}
 %global with_tests   0%{!?_without_tests:1}
 %global major        2
 
 Name:           php-mock%{major}
-Version:        2.7.0
-Release:        2%{?dist}
+Version:        2.7.1
+Release:        1%{?dist}
 Summary:        PHP-Mock can mock built-in PHP functions
 
 License:        WTFPL
-URL:            https://github.com/%{gh_owner}/%{gh_project}
-Source0:        https://github.com/%{gh_owner}/%{gh_project}/archive/%{gh_commit}/%{gh_project}-%{version}-%{gh_short}.tar.gz
+%forgemeta
+URL:            %{forgeurl}
+Source0:        %{forgesource}
 
 BuildArch:      noarch
 # 7.4 because of phpunit9
@@ -71,7 +71,7 @@ Autoloader: %{_datadir}/php/phpmock%{major}/autoload.php
 
 
 %prep
-%setup -q -n %{gh_project}-%{gh_commit}
+%forgesetup
 
 : Prepare the layout
 mv tests/autoload.php testload.php
@@ -228,6 +228,9 @@ exit $ret
 
 
 %changelog
+* Thu Dec 10 2026 Remi Collet <remi@remirepo.net> - 2.7.1-1
+- update to 2.7.1
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.7.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

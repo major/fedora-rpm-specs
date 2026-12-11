@@ -105,7 +105,7 @@
 # Comment out go_prerelease and go_patch as needed
 %global go_api 1.27
 #global go_prerelease rc2
-%global go_patch 4
+%global go_patch 5
 
 %global go_version %{go_api}%{?go_patch:.%{go_patch}}%{?go_prerelease:~%{go_prerelease}}
 %global go_source %{go_api}%{?go_patch:.%{go_patch}}%{?go_prerelease}
@@ -140,8 +140,8 @@ Provides: bundled(golang(github.com/ianlancetaylor/demangle)) = 0.0.0.2025041719
 Provides: bundled(golang(golang.org/x/arch)) = 0.27.1.0.20260521044007.9c1a596a2c97
 Provides: bundled(golang(golang.org/x/build)) = 0.0.0.20260522210304.d55d0041b921
 Provides: bundled(golang(golang.org/x/crypto)) = 0.52.1.0.20260526024921.9beb694f9766
-Provides: bundled(golang(golang.org/x/mod)) = 0.36.1.0.20260813213634.8569e2639ca1
-Provides: bundled(golang(golang.org/x/net)) = 0.55.1.0.20260731170536.c1d18010be90
+Provides: bundled(golang(golang.org/x/mod)) = 0.36.1.0.20261204171627.32bf2f0c693c
+Provides: bundled(golang(golang.org/x/net)) = 0.55.1.0.20261201025511.4a8894ccf416
 Provides: bundled(golang(golang.org/x/sync)) = 0.20.0
 Provides: bundled(golang(golang.org/x/sys)) = 0.45.0
 Provides: bundled(golang(golang.org/x/telemetry)) = 0.0.0.20260519152614.eab6ae52b5e2

@@ -17,6 +17,8 @@ Source:         %{crates_source}
 # * Remove features figment2 and garde with unpackaged dependencies
 # * Remove benchmark-only dependency codspeed-divan-compat
 # * Remove unpackaged test dependency serde-transcode
+# * Allow rstest through 0.29:
+#   https://github.com/bourumir-wyngs/serde-saphyr/commit/cc458cd8f028340d323a8d281c3a3b46460c1687
 Patch:          serde-saphyr-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

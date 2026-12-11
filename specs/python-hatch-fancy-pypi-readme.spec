@@ -45,6 +45,7 @@ sed -i 's/ \"pytest-icdiff\", \"coverage\[toml\]\", //g' pyproject.toml
 %pyproject_save_files hatch_fancy_pypi_readme
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 # test_end_to_end need network access
 %pytest -v -k "not test_end_to_end"
