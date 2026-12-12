@@ -5,7 +5,7 @@
 %global crate archive-trait
 
 Name:           rust-archive-trait
-Version:        0.0.18
+Version:        0.0.21
 Release:        %autorelease
 Summary:        Format-neutral, asynchronous archive construction and extraction
 

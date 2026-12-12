@@ -1,12 +1,6 @@
 %bcond autoreconf 1
-# Release signature uses cryptographically weak SHA1 digest
-# https://pari.math.u-bordeaux.fr/cgi-bin/bugreport.cgi?bug=2712
-#
-# We cannot switch to openpgpverify until upstream uses a strong signature:
-# https://docs.fedoraproject.org/en-US/packaging-guidelines/#_exceptions
-%bcond openpgpverify 0
 
-%global upver 0.0.14pl1
+%global upver 0.0.15
 
 Name:           gp2c
 Version:        %{gsub %{upver} pl .}
@@ -31,9 +25,38 @@ SourceLicense:  %{license} AND FSFUL AND FSFULLR AND X11
 URL:            https://pari.math.u-bordeaux.fr/
 VCS:            git:https://pari.math.u-bordeaux.fr/git/gp2c.git
 Source0:        %{url}pub/pari/GP2C/gp2c-%{upver}.tar.gz
+# For 0.0.15, the signature originally uploaded still used the
+# cryptographically weak SHA1 digest. We reported this in
+# https://pari.math.u-bordeaux.fr/cgi-bin/bugreport.cgi?bug=2712, and we use an
+# updated signature that Bill Allombert attached to the bug report instead.
+%global sigfn gp2c-%{upver}.tar.gz.asc
 Source1:        %{url}pub/pari/GP2C/gp2c-%{upver}.tar.gz.asc
-# Public key 0x4522e387, Bill Allombert <Bill.Allombert@math.u-bordeaux.fr>
-Source2:        gpgkey-42028EA404A2E9D80AC453148F0E7C2B4522E387.gpg
+# Public key attached by Bill Allombert to a discussion of signing in
+# https://pari.math.u-bordeaux.fr/cgi-bin/bugreport.cgi?bug=2712.
+# Also available from popular keyservers, e.g.:
+#
+# $ sq inspect gp2c-0.0.15.tar.gz.asc
+# gp2c-0.0.15.tar.gz.asc: Detached signature.
+#
+#    Alleged signer: signer's cert not found
+#                    42028EA404A2E9D80AC453148F0E7C2B4522E387
+#                    (signature subkey)
+#              Note: Signatures have NOT been verified!
+# $ sq network keyserver search --output=signing-key.asc \
+#       42028EA404A2E9D80AC453148F0E7C2B4522E387
+#
+# Found 1 certificate related to the query:
+#
+#  - 42028EA404A2E9D80AC453148F0E7C2B4522E387
+#    - Bill Allombert <Bill.Allombert@math.u-bordeaux.fr> (UNAUTHENTICATED)
+#    - created 2012-11-21 23:28:22 UTC
+#    - found via: hkps://keys.openpgp.org, hkps://keyserver.ubuntu.com,
+#      hkps://sks.pod01.fleetstreetops.com
+#
+# …but we stick with the one uploaded to the bug tracker since we consider it
+# to have a stronger chain of trust.
+%global pgpbug https://pari.math.u-bordeaux.fr/cgi-bin/bugreport.cgi
+Source2:        %{pgpbug}?att=2;bug=2712;filename=signing-key.asc;msg=15#/signing-key.asc
 
 # See https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
@@ -50,13 +73,13 @@ BuildRequires:  automake
 BuildRequires:  pari-gp
 BuildRequires:  pari-devel
 
-BuildRequires:  tex(latex)
+BuildRequires:  texlive-cmextra
+BuildRequires:  texlive-ec
+BuildRequires:  texlive-latex
+BuildRequires:  texlive-metafont
+BuildRequires:  texlive-mfware
 
-%if %{with openpgpverify}
 BuildRequires:  openpgpverify
-%else
-BuildRequires:  gpgverify
-%endif
 
 Requires:       gcc
 Requires:       pari-devel%{?_isa}
@@ -76,11 +99,7 @@ This package contains documentation for GP2C.
 
 
 %prep
-%if %{with openpgpverify}
 %{openpgpverify} \
-%else
-%{gpgverify} \
-%endif
     --data=%{SOURCE0} --signature=%{SOURCE1} --keyring=%{SOURCE2}
 %autosetup -n gp2c-%{upver}
 

@@ -1,5 +1,5 @@
 # Set the version and release here
-%global condor_version 25.14.1
+%global condor_version 26.1.0
 %global condor_release 1
 
 # set uw_build to 0 for downstream (Fedora or EPEL)
@@ -30,7 +30,7 @@ Release: %{condor_release}%{?dist}
 Summary: HTCondor: High Throughput Computing
 License: Apache-2.0
 URL: https://htcondor.org/
-Source0: %{name}-%{condor_version}.tar.gz
+Source0: https://github.com/htcondor/htcondor/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1: %{name}.sysusers.conf
 %if %uw_build
 Source2: htcondor.pp
@@ -59,6 +59,8 @@ BuildRequires: krb5-devel
 %if ! 0%{?amzn} && "%{os_release_id}" != "sles"
 BuildRequires: libvirt-devel
 %endif
+BuildRequires: libselinux-devel
+BuildRequires: libxcrypt-devel
 BuildRequires: bind-utils
 BuildRequires: libX11-devel
 %if ! ( 0%{?rhel} >= 10 ) && "%{os_release_id}" != "sles"
@@ -245,8 +247,7 @@ Requires: rsync
 
 %if %uw_build
 # Require tested Pelican packages
-Requires: (pelican >= 7.26.0 or pelican-debug >= 7.26.0)
-Requires: pelican-osdf-compat >= 7.26.0
+Requires: (pelican >= 26.0.0 or pelican-debug >= 26.0.0)
 %endif
 
 %if ! 0%{?amzn} && "%{os_release_id}" != "sles"
@@ -255,7 +256,12 @@ Requires: pelican-osdf-compat >= 7.26.0
 # Unfortunately, Apptainer is lagging behind on openSUSE 15
 Requires: apptainer >= 1.4.5
 %else
+%if 0%{?suse_version} == 1600
+# Unfortunately, Apptainer is lagging behind on openSUSE 16
 Requires: apptainer >= 1.5.3
+%else
+Requires: apptainer >= 1.5.5
+%endif
 %endif
 %endif
 
@@ -897,6 +903,7 @@ rm -rf %{buildroot}
 %_libexecdir/condor/common-cloud-attributes-aws.sh
 %_libexecdir/condor/onedrive_plugin.py
 %_libexecdir/condor/curl_plugin
+%_libexecdir/condor/pelican_plugin
 %_libexecdir/condor/condor_shared_port
 %_libexecdir/condor/condor_defrag
 %_libexecdir/condor/interactive.sub
@@ -923,10 +930,12 @@ rm -rf %{buildroot}
 %_libexecdir/condor/adstash/ad_sources/schedd_job_epoch_history.py
 %_libexecdir/condor/adstash/ad_sources/schedd_transfer_epoch_history.py
 %_libexecdir/condor/adstash/interfaces/__init__.py
+%_libexecdir/condor/adstash/interfaces/search_engine.py
 %_libexecdir/condor/adstash/interfaces/elasticsearch.py
 %_libexecdir/condor/adstash/interfaces/opensearch.py
 %_libexecdir/condor/adstash/interfaces/generic.py
 %_libexecdir/condor/adstash/interfaces/json_file.py
+%_libexecdir/condor/adstash/interfaces/ndjson_file.py
 %_libexecdir/condor/adstash/interfaces/registry.py
 %_libexecdir/condor/adstash/mapping/__init__.py
 %_libexecdir/condor/adstash/mapping/common.py
@@ -1360,6 +1369,22 @@ fi
 # configuration
 
 %changelog
+* Fri Dec 11 2026 Tim Theisen <tim@cs.wisc.edu> - 26.1.0-1
+- Update to latest upstream 26.1.0
+- Add htcondor cluster tool to profile jobs and identify problems
+- condor_gpu_discovery identifies integrated GPUs that share host memory
+- The DAGMan Node Status file can be written in JSON format
+- Can now limit job's usage of compressed swap (zswap) on newer platforms
+- Initial implementation of the common files feature, where immutable files
+  may only be transferred once when jobs run on the same execution point
+- New DAGMan TOLERANCE which gives fine control over what is a failure
+- Administrators can now require units on memory and disk requests
+- Can now maintain a job index to speed up common condor history queries
+- Client tools fail over quickly in High Availability installations
+- Checkpointed jobs do not consider claim work-life when restarting
+- Fix issue where the condor_defrag daemon might not be able to drain EPs
+- Fix enforcement of execute duration for scheduler(DAGMan) and local jobs
+
 * Fri Oct 16 2026 Tim Theisen <tim@cs.wisc.edu> - 25.14.1-1
 - HTCondor no longer accepts multiple queue statements in a submit file
 - The credmon can now obtain and renew OAuth2 access tokens from Pelican

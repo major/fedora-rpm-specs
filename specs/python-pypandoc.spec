@@ -51,6 +51,7 @@ Recommends:     texlive-collection-fontsrecommended
 %pyproject_save_files -L pypandoc
 
 %check
+%pyproject_verify_license
 # Disable test that requires network
 sed -i -r 's/test_basic_conversion_from_http_url/_disabled_\0/' tests/test_pypandoc.py
 

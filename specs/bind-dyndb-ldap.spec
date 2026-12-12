@@ -1,11 +1,13 @@
 %define bind_version 9.20.31
+# Minimal version of freeipa able to configure bind 9.20
+%define freeipa_version 4.13.7
 
 # There's no 389-ds for i686
 ExcludeArch:    i686
 
 Name:           bind-dyndb-ldap
 Version:        13.0.1
-Release:        1%{?dist}
+Release:        %autorelease
 Summary:        LDAP back-end plug-in for BIND
 
 Group:          System Environment/Libraries
@@ -15,12 +17,13 @@ Source0:        https://codeberg.org/freeipa/bind-dyndb-ldap/archive/%{version}.
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
-BuildRequires:  bind-devel >= %{bind_version}, bind-lite-devel >= %{bind_version}
+BuildRequires:  bind-devel >= %{bind_version}
 BuildRequires:  krb5-devel
 BuildRequires:  openldap-devel
 BuildRequires:  libuuid-devel
 BuildRequires:  make, gcc
 Requires:       bind >= %{bind_version}
+Conflicts:      freeipa < %{freeipa_version}
 
 
 %description
@@ -44,6 +47,14 @@ mkdir -m 770 -p %{buildroot}/%{_localstatedir}/named/dyndb-ldap
 
 %clean
 rm -rf %{buildroot}
+
+
+%post
+IPA_LOGGING_CONF="/etc/named/ipa-logging-ext.conf"
+if [ $1 -gt 1 ] && grep -q '^\s*category delegation-only' "$IPA_LOGGING_CONF" 2>/dev/null; then
+# bind 9.20 won't start with this present, comment it out.
+  sed -i.rpmsave -e 's/^\s*category delegation-only\s.*/# & # rpm: not supported in 9.20/' "$IPA_LOGGING_CONF"
+fi
 
 
 %files

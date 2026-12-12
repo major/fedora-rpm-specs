@@ -6,8 +6,8 @@
 %endif
 
 Name:           perl-PPI
-Version:        1.291
-Release:        2%{?dist}
+Version:        1.292
+Release:        1%{?dist}
 Summary:        Parse, Analyze and Manipulate Perl
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/PPI
@@ -101,6 +101,11 @@ make test
 %{_mandir}/man3/PPI*.3*
 
 %changelog
+* Fri Dec 11 2026 Paul Howarth <paul@city-fan.org> - 1.292-1
+- Update to 1.292
+  - Apply feature changes from use and no statements to code later on the same
+    line (GH#460)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.291-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

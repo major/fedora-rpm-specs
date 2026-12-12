@@ -79,14 +79,10 @@ BuildRequires:  astyle-devel
 # plugins/clang
 BuildRequires:  cmake(Clang)
 BuildRequires:  cmake(LLVM)
-# plugins/clazy
-BuildRequires:  clazy
 # plugins/cppcheck
 BuildRequires:  cppcheck
 # plugins/gdb (not yet ported to Qt6)
 #BuildRequires:  cmake(OktetaGui)
-# plugins/heaptrack
-BuildRequires:  heaptrack
 # plugins/meson
 BuildRequires:  meson
 # plugins/patchreview
@@ -97,6 +93,14 @@ BuildRequires:  cmake(Qt6Help)
 %if %{with svn}
 # plugins/subversion
 BuildRequires:  subversion-devel
+%endif
+
+# Clazy and Heaptrack not in epel10 yet
+%if 0%{?fedora}
+# plugins/clazy
+BuildRequires:  clazy
+# plugins/heaptrack
+BuildRequires:  heaptrack
 %endif
 
 Requires: %{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}

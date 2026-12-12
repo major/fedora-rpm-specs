@@ -43,6 +43,7 @@ sed -i 's/^\(requires-python *= *">=[^"]*\),<3\.15"/\1"/' pyproject.toml
 %endif
 
 %build
+%pyproject_verify_license
 %pyproject_wheel
 cd doc
 # Not using _smp_flags as sphinx barfs with it from time to time

@@ -3,7 +3,7 @@
 
 Name:           perl-File-ShareDir
 Version:        1.118
-Release:        17%{?dist}
+Release:        18%{?dist}
 Summary:        Locate per-dist and per-module shared files
 # other files:              GPL+ or Artistic
 ## not in binary packages
@@ -17,6 +17,7 @@ BuildRequires:  make
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
 BuildRequires:  perl(Carp)
+BuildRequires:  perl(Config)
 BuildRequires:  perl(Exporter)
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
 BuildRequires:  perl(File::ShareDir::Install)
@@ -53,6 +54,9 @@ Recommends:     perl(Params::Util) >= 1.07
 
 %{?perl_default_filter}
 %global __requires_exclude %{?__requires_exclude}|perl\\(Class::Inspector\\)$
+# Filter modules bundled for tests
+%global __provides_exclude_from %{?__provides_exclude_from:%__provides_exclude_from|}^%{_libexecdir}
+%global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\(ShareDir::TestClass\\)
 
 %description
 The intent of File::ShareDir is to provide a companion to Class::Inspector
@@ -60,8 +64,22 @@ and File::HomeDir, modules that take a process that is well-known by
 advanced Perl developers but gets a little tricky, and make it more
 available to the larger Perl community.
 
+%package tests
+Summary:        Tests for %{name}
+Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       perl-Test-Harness
+
+%description tests
+Tests from %{name}. Execute them
+with "%{_libexecdir}/%{name}/test".
+
 %prep
 %setup -q -n File-ShareDir-%{version}
+# Help generators to recognize Perl scripts
+for F in t/*.t; do
+    perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!.*perl\b}{$Config{startperl}}' "$F"
+    chmod +x "$F"
+done
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
@@ -75,16 +93,38 @@ chmod 644 share/subdir/sample.txt
 rm -rf %{buildroot}/blib/lib/auto/share/dist/File-ShareDir/
 rm -rf %{buildroot}/blib/lib/auto/share/module/File-ShareDir/test_file.txt
 
+# Install tests
+mkdir -p %{buildroot}%{_libexecdir}/%{name}
+cp -a t %{buildroot}%{_libexecdir}/%{name}
+cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
+#!/bin/bash
+set -e
+DIR=$(mktemp -d)
+pushd "$DIR"
+cp -a %{_libexecdir}/%{name}/* ./
+prove -I . -j "$(getconf _NPROCESSORS_ONLN)"
+popd
+rm -rf "$DIR"
+EOF
+chmod +x %{buildroot}%{_libexecdir}/%{name}/test
+
 %check
 make test AUTOMATED_TESTING=1
 
 %files
 %license LICENSE
 %doc Changes README.md
-%{perl_vendorlib}/*
-%{_mandir}/man3/*
+%{perl_vendorlib}/auto/share
+%{perl_vendorlib}/File
+%{_mandir}/man3/File::ShareDir*
+
+%files tests
+%{_libexecdir}/%{name}
 
 %changelog
+* Fri Dec 11 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.118-18
+- Package tests
+
 * Fri Oct 09 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 1.118-17
 - Disable optional deps on RHEL
 

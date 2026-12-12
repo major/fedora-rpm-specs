@@ -12,7 +12,7 @@
 %global skill_list fedora-compose-triage fedora-ftbfs-search fedora-packaging fedora-twif-wordpress-export meeting-secretary packit-pull-from-upstream-onboarding
 
 Name:           agent-skills
-Version:        0.2.0
+Version:        0.2.1
 Release:        %autorelease
 Summary:        Metapackage installing all Fedora AI/ML SIG Agent Skills
 

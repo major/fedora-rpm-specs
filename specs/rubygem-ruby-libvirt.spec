@@ -4,10 +4,13 @@
 Summary: Ruby bindings for LIBVIRT
 Name: rubygem-%{gem_name}
 Version: 0.8.4
-Release: 8%{?dist}
+Release: 9%{?dist}
 License: LGPL-2.1-or-later
 URL: http://libvirt.org/ruby/
 Source0: http://rubygems.org/gems/%{gem_name}-%{version}.gem
+# Fix Ruby 4.1 compatibility broken due to removal of deprecated Data API.
+# https://gitlab.com/libvirt/libvirt-ruby/-/merge_requests/53
+Patch0: rubygem-ruby-libvirt-0.8.4-Migrate-to-TypedData-API-for-Ruby-4.1-compatibility.patch
 Requires: libvirt-daemon-kvm
 BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
@@ -32,6 +35,8 @@ Documentation for %{name}
 
 %prep
 %setup -q -n %{gem_name}-%{version}
+
+%patch 0 -p1
 
 %build
 export CONFIGURE_ARGS="--with-cflags='%{build_cflags} -fPIC'"
@@ -78,6 +83,9 @@ popd
 %{gem_instdir}/tests
 
 %changelog
+* Thu Dec 10 2026 Vít Ondruch <vondruch@redhat.com> - 0.8.4-9
+- Fix Ruby 4.1 compatibility.
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.8.4-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -6,7 +6,7 @@
 %global crate netlink-proto
 
 Name:           rust-netlink-proto
-Version:        0.13.0
+Version:        0.14.1
 Release:        %autorelease
 Summary:        Async netlink protocol
 

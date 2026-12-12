@@ -14,7 +14,7 @@ License:        MIT
 #   Increment Y and reset Z when new macros or features are added
 #   Increment Z when this is a bugfix or a cosmetic change
 # Dropping support for EOL Fedoras is *not* considered a breaking change
-Version:        1.24.1
+Version:        1.24.2
 Release:        1%{?dist}
 
 # Macro files
@@ -184,6 +184,9 @@ export HOSTNAME="rpmbuild"  # to speedup tox in network-less mock, see rhbz#1856
 
 
 %changelog
+* Wed Dec 02 2026 Miro Hrončok <miro@hroncok.cz> - 1.24.2-1
+- %%pyproject_patch_dependency: When packaging isn't available, don't error
+
 * Mon Nov 30 2026 Miro Hrončok <miro@hroncok.cz> - 1.24.1-1
 - Memoize the NVRA used in file paths to avoid subpackages with custom VR overriding it
 - When subpackages defined custom Version and/or Release value, the paths could change mid-specfile

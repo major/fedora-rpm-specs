@@ -2,9 +2,9 @@
 # There's no concept of debuginfo for SGX enclaves
 %global debug_package %{nil}
 
-%global linux_sgx_version 2.30
-%global sgx_sdk_version 2.30
-%global dcap_version 1.27
+%global linux_sgx_version 2.31
+%global sgx_sdk_version 2.31
+%global dcap_version 1.28
 
 # If setting any of these to 0, modify repack.sh to strip
 # the binary from the prebuilt_dcap tarball to prevent src.rpm

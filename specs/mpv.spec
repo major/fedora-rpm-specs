@@ -2,7 +2,7 @@
 %bcond x11 %[%{undefined rhel} || 0%{?rhel} < 10]
 
 Name:           mpv
-Version:        0.41.0
+Version:        0.42.0
 Release:        %autorelease
 
 # overall license is GPL-2.0-or-later and LGPL-2.1-or-later
@@ -37,14 +37,8 @@ Summary:        Movie player playing most video formats and DVDs
 URL:            https://%{name}.io/
 Source0:        https://github.com/%{name}-player/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-# Switch to runtime loading of libvsscript with VapourSynth R74+
-# https://github.com/mpv-player/mpv/commit/75b2ccfeb1ce4ed5a40ac9860fa74f3d1265e13f
-Patch1:         mpv-vapoursynth-r74.patch
-# Fix build with VapourSynth < R74
-# https://github.com/mpv-player/mpv/commit/44a9b03f244f24e0ea443370cf2cfae0da5767f9
-Patch2:         mpv-vapoursynth-rtld-global.patch
 # Load versioned libvsscript.so
-Patch3:         mpv-vapoursynth-soname.patch
+Patch:          mpv-vapoursynth-soname.patch
 
 BuildRequires:  desktop-file-utils
 BuildRequires:  gcc
@@ -85,7 +79,7 @@ BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  pkgconfig(libdisplay-info)
 BuildRequires:  pkgconfig(libjpeg)
 BuildRequires:  pkgconfig(libpipewire-0.3) >= 0.3.57
-BuildRequires:  pkgconfig(libplacebo) >= 6.338.2
+BuildRequires:  pkgconfig(libplacebo) >= 7.387.0
 BuildRequires:  pkgconfig(libpulse)
 BuildRequires:  pkgconfig(libswresample) >= 4.12.100
 BuildRequires:  pkgconfig(libswscale) >= 7.5.100

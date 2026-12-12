@@ -4,8 +4,8 @@
 %define major 2
 %define minor 10
 
-# Tag: v2.10.21+cpprest-lts
-%global ver 2.10.21
+# Tag: v2.10.22+cpprest-lts
+%global ver 2.10.22
 %global ltsver cpprest-lts
 # Underscore used in basever, because dash (-) is not allowed.
 %global basever %{ver}+cpprest_lts
@@ -92,6 +92,9 @@ cd Release
 
 
 %changelog
+* Fri Dec 11 2026 Wolfgang Stöggl <c72578@yahoo.de> - 2.10.22+cpprest_lts
+- New LTS version
+
 * Mon Dec 07 2026 Wolfgang Stöggl <c72578@yahoo.de> - 2.10.21+cpprest_lts
 - Switch to updated, maintained fork:
   https://github.com/cpprest-lts/cpprestsdk

@@ -5,7 +5,7 @@
 %global crate picky-test-data
 
 Name:           rust-picky-test-data
-Version:        0.1.2
+Version:        0.1.3
 Release:        %autorelease
 Summary:        Test data for the picky crates
 

@@ -1,5 +1,5 @@
 Name:           pipx
-Version:        1.19.4
+Version:        1.21.0
 Release:        %autorelease
 Summary:        Install and run Python applications in isolated environments
 

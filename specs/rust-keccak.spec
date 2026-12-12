@@ -5,7 +5,7 @@
 %global crate keccak
 
 Name:           rust-keccak
-Version:        0.2.2
+Version:        0.2.3
 Release:        %autorelease
 Summary:        Pure Rust implementation of the Keccak sponge function
 

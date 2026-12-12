@@ -55,7 +55,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        %autorelease
 %endif
 Summary:        Convert CUDA to HIP
 
@@ -128,68 +128,4 @@ rm -f %{buildroot}%{pkg_prefix}/libexec/hipify/hipify-perl
 %{pkg_prefix}/libexec/hipify/
 
 %changelog
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sun Oct 11 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Mon Sep 21 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Sun Aug 9 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Tue Jul 28 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Add --with preview
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Sat Jun 6 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- merge compat changes
-
-* Sun Jan 25 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Fri Jan 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Mon Dec 22 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Add --with compat
-
-* Fri Oct 31 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Fri Sep 19 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Thu Aug 28 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-5
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-4
-- Simplify file removal
-
-* Thu Jul 24 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Fri Jun 13 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-2
-- Fix hipify-clang rpath
-
-* Thu May 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.1-1
-- Update to 6.4.1
-
-* Fri Apr 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Fri Apr 4 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-4
-- Use rocm clang
-
-* Fri Jan 17 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Tue Dec 17 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- Build with system clang
-
-* Tue Dec 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
+%autochangelog

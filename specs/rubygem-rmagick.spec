@@ -9,7 +9,7 @@ Requires:		(ImageMagick%{?_isa} >= %2 with ImageMagick%{?_isa} < %3)\
 
 Name:		rubygem-%{gem_name}
 Version:	7.3.1
-Release:	1%{?dist}
+Release:	2%{?dist}
 
 Summary:	Ruby binding to ImageMagick
 # SPDX confirmed
@@ -19,6 +19,12 @@ Source0:	https://rubygems.org/gems/%{gem_name}-%{version}.gem
 # %%{SOURCE2} %%{version}
 Source1:	rubygem-%{gem_name}-%{version}-full.tar.gz
 Source2:	rmagick-create-full-tarball.sh
+# https://github.com/rmagick/rmagick/pull/2129
+# Support ImageMagick 7.1.2-37
+Patch0:	rubygem-rmagick-pr2129-support-IM-7_1_2_37.patch
+# https://github.com/rmagick/rmagick/pull/2131
+# Fix Ractor related testsuite on ruby4.1
+Patch1:	rubygem-rmagick-pr2131-ruby41-ractor-change.patch
 
 BuildRequires:	gcc-c++
 BuildRequires:	rubygems-devel 
@@ -61,6 +67,8 @@ Documentation for %{name}.
 
 %prep
 %setup -q -T -n %{gem_name}-%{version} -b 1
+%patch -P0 -p1
+%patch -P1 -p1
 gem spec %{SOURCE0} -l --ruby > %{gem_name}.gemspec
 
 # permission
@@ -144,6 +152,10 @@ done
 %doc	%{gem_instdir}/examples/
 
 %changelog
+* Fri Dec 11 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 7.3.1-2
+- Backport upstream fix to support ImageMagick 7.1.2-37
+- Backport upstream fix for ruby4.1 Ractor change for testsuite
+
 * Mon Nov 23 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 7.3.1-1
 - 7.3.1
 

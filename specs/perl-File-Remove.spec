@@ -1,59 +1,93 @@
 Name:		perl-File-Remove
 Version:	1.61
-Release:	12%{?dist}
+Release:	13%{?dist}
 Summary:	Convenience module for removing files and directories
 License:	GPL-1.0-or-later OR Artistic-1.0-Perl
-
 URL:		https://metacpan.org/release/File-Remove
 Source0:	https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/File-Remove-%{version}.tar.gz
+BuildArch:	noarch
 
-BuildRequires:	%{__perl}
-BuildRequires:	%{__make}
-
+BuildRequires:	coreutils
+BuildRequires:	make
 BuildRequires:	perl-generators
-BuildRequires:	perl(blib)
+BuildRequires:	perl-interpreter
+BuildRequires:	perl(Config)
+BuildRequires:	perl(ExtUtils::MakeMaker)
+BuildRequires:	perl(strict)
+BuildRequires:	perl(warnings)
+# Run-time
 BuildRequires:	perl(constant)
 BuildRequires:	perl(Cwd) >= 3.29
-BuildRequires:	perl(ExtUtils::MakeMaker)
-BuildRequires:	perl(File::Copy)
 BuildRequires:	perl(File::Glob)
 BuildRequires:	perl(File::Path)
 BuildRequires:	perl(File::Spec) >= 3.29
+BuildRequires:	perl(vars)
+# Tests
+BuildRequires:	perl(blib)
+BuildRequires:	perl(File::Copy)
 BuildRequires:	perl(File::Spec::Functions)
-BuildRequires:	perl(File::Temp)
 BuildRequires:	perl(IO::Handle)
 BuildRequires:	perl(IPC::Open3)
-BuildRequires:	perl(strict)
-BuildRequires:	perl(Test::More) >= 0.42
-BuildRequires:	perl(vars)
-BuildRequires:	perl(warnings)
-
-BuildArch:	noarch
+BuildRequires:	perl(Test::More) >= 0.96
 
 %description
 %{summary}
 
+%package tests
+Summary:        Tests for %{name}
+Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       perl-Test-Harness
+
+%description tests
+Tests from %{name}. Execute them
+with "%{_libexecdir}/%{name}/test".
+
 %prep
 %setup -q -n File-Remove-%{version}
+# Help generators to recognize Perl scripts
+for F in t/*.t; do
+    perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!.*perl\b}{$Config{startperl}}' "$F"
+    chmod +x "$F"
+done
 
 %build
-%{__perl} Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
+perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
 %{make_build}
 
 %install
-%{make_install} DESTDIR="$RPM_BUILD_ROOT"
-%{_fixperms} "$RPM_BUILD_ROOT"/*
+%{make_install}
+%{_fixperms} %{buildroot}/*
+# Install tests
+mkdir -p %{buildroot}%{_libexecdir}/%{name}
+cp -a t %{buildroot}%{_libexecdir}/%{name}
+cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
+#!/bin/bash
+set -e
+DIR=$(mktemp -d)
+pushd "$DIR"
+cp -a %{_libexecdir}/%{name}/* ./
+prove -I . -j "$(getconf _NPROCESSORS_ONLN)"
+popd
+rm -rf "$DIR"
+EOF
+chmod +x %{buildroot}%{_libexecdir}/%{name}/test
 
 %check
-%{__make} test
+make test
 
 %files
 %doc Changes README
 %license LICENSE
 %{perl_vendorlib}/File
-%{_mandir}/man3/*
+%{_mandir}/man3/File::Remove*
+
+%files tests
+%{_libexecdir}/%{name}
 
 %changelog
+* Fri Dec 11 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.61-13
+- Package tests
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.61-12
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

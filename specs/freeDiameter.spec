@@ -1,10 +1,11 @@
 Name:           freeDiameter
-Version:        2.0.0
+Version:        2.0.1
 Release:        %autorelease
 Summary:        A Diameter protocol open implementation
 License:        BSD-3-Clause
 URL:            https://github.com/freeDiameter/freeDiameter
 Source0:        https://github.com/%{name}/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
+ExcludeArch:    %{ix86}
 BuildRequires:  bison
 BuildRequires:  cmake
 BuildRequires:  flex
@@ -26,8 +27,9 @@ Summary:        Library for freeDiameter package
 Requires:       %{name} = %{version}-%{release}
 
 %description devel
-The %{name}-devel package contains the shared library
-for %{name} package.
+The %{name}-devel package contains the header files, unversioned shared
+libraries and CMake configuration files for building applications against
+%{name}.
 
 %prep
 %autosetup
@@ -35,7 +37,7 @@ for %{name} package.
 rm -f doc/single_host/test_app1.conf doc/single_host/test_app2.conf
 
 %build
-%cmake -DCMAKE_INSTALL_PREFIX=%{_prefix} -DCMAKE_BUILD_TYPE=None . -Wno-dev
+%cmake -DCMAKE_BUILD_TYPE=None . -Wno-dev
 %cmake_build
 
 # testcnx requires a running peer, testsctp requires SCTP kernel support;
@@ -63,6 +65,7 @@ rm -f doc/single_host/test_app1.conf doc/single_host/test_app2.conf
 %files devel
 %{_includedir}/%{name}/
 %{_libdir}/%{name}/
+%{_libdir}/cmake/%{name}/
 %{_libdir}/libfdcore.so
 %{_libdir}/libfdproto.so
 

@@ -8,7 +8,7 @@ provides advanced optimisations, which may or may not break your CSS.
 
 
 Name:           nodejs-%{npm_name}
-Version:        8.0.2
+Version:        10.0.0
 Release:        %autorelease
 Summary:        Advanced optimisations for cssnano; may or may not break your CSS!
 

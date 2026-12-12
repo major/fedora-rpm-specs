@@ -54,8 +54,8 @@ Patch4:        %{name}-cocoalib.patch
 # https://xcas.univ-grenoble-alpes.fr/forum/viewtopic.php?f=3&t=2724
 Patch5:        %{name}-fix_graphe_file.patch
 
-# Adapt to pari 2.15.0
-Patch6:        %{name}-pari2.15.patch
+# Adapt to pari 2.19
+Patch6:        %{name}-pari2.19.patch
 
 # https://xcas.univ-grenoble-alpes.fr/forum/viewtopic.php?f=3&t=2895
 Patch7:        %{name}-undefine_GLIBCXX_ASSERTIONS.patch

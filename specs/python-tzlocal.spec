@@ -47,6 +47,7 @@ Summary:        %{summary}
 
 
 %check
+%pyproject_verify_license
 %pytest
 
 

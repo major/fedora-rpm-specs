@@ -11,7 +11,7 @@
 
 Summary:       The quintessential all-purpose communications program
 Name:          ckermit
-Version:       11.1.522
+Version:       11.1.524
 Release:       1%{?dist}
 # Most of the package is under a three-clause BSD license, but the file
 # ckuat2.h appears to be covered by three licenses:
@@ -26,10 +26,15 @@ Source3:       cku-%{name}.modem.generic.ini
 Source4:       cku-%{name}.locale.ini
 Source5:       cku-%{name}.phone
 Source6:       README.fedora
-# Interpose __syslog_chkieee128 in the test harness's fakeshadow shim,
-# without which the syslog tests fail on ppc64le (glibc renames the
-# fortified syslog calls there).  Upstream: OpenKermit/ckermit#71
-Patch1:        %{name}-fakeshadow-ppc64le-syslog.patch
+# ckermit 11.1.523's new test_client_groups_reach_mlkem1024_server
+# expects a client with no GROUPS setting (i.e. the SSL library's
+# default group list) to fail against a server that accepts only
+# SecP384r1MLKEM1024.  Fedora's DEFAULT crypto policy adds that group
+# to the OpenSSL system default groups (the opensslcnf backend that
+# /etc/pki/tls/openssl.cnf includes), so in Fedora buildroots the
+# default client negotiates it and the test fails.  Make the test's
+# negative phase deterministic (GROUPS X25519) rather than assuming
+# the default list's contents.  Upstream report to follow.
 URL:           https://www.openkermit.org/
 BuildRequires: gcc
 BuildRequires: pam-devel
@@ -73,7 +78,6 @@ communication tasks.
 
 %prep
 %setup -q
-%patch -P1 -p1
 cp %{SOURCE6} .
 
 %build
@@ -114,6 +118,23 @@ pytest-3 -n auto
 %{_mandir}/man1/kermit.1*
 
 %changelog
+* Fri Dec 11 2026 Martin Jackson <mhjacks@swbell.net> - 11.1.524-1
+- Release 11.1.524
+- Drop ckermit-tests-mlkem-default-groups.patch, now upstreamed
+
+* Fri Dec 11 2026 Martin Jackson <mhjacks@swbell.net> - 11.1.523-1
+- Release 11.1.523
+- Drop now upstreamed ppc64le patch
+- Add ckermit-tests-mlkem-default-groups.patch: 11.1.523's new
+  test_client_groups_reach_mlkem1024_server expects a client without
+  a GROUPS setting (SSL library default group list) to fail against a
+  server accepting only SecP384r1MLKEM1024, but Fedora's DEFAULT
+  crypto policy adds that group to the OpenSSL system default groups,
+  so the default client negotiates it and the test fails in the
+  Fedora buildroot; restrict the test's negative phase to GROUPS
+  X25519, which is a deterministic negative control under any default
+  configuration
+
 * Wed Dec 09 2026 Martin Jackson <mhjacks@swbell.net> - 11.1.522-1
 - Build with SSL/TLS support (linux+ssl make target)
 - Add BuildRequires: zlib-devel for -lz (linux+ssl links zlib)

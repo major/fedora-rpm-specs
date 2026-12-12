@@ -13,7 +13,7 @@
 %endif
 
 Name:		perl-CPAN-Meta-YAML
-Version:	0.021
+Version:	0.022
 Release:	1%{?dist}
 Summary:	Read and write a subset of YAML for CPAN Meta files
 License:	GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -97,6 +97,11 @@ make test TEST_FILES="xt/*/*.t"
 %{_mandir}/man3/CPAN::Meta::YAML.3*
 
 %changelog
+* Fri Dec 11 2026 Paul Howarth <paul@city-fan.org> - 0.022-1
+- Update to 0.22
+  - Generated from ETHER/YAML-Tiny-1.78.tar.gz
+  - Fix more problematic regexes (CVE-2026-147836, CVE-2026-147837)
+
 * Wed Dec  9 2026 Paul Howarth <paul@city-fan.org> - 0.021-1
 - Update to 0.21
   - Generated from ETHER/YAML-Tiny-1.77.tar.gz

@@ -1,5 +1,5 @@
 Name:           pari
-Version:        2.17.4
+Version:        2.19.1
 Release:        %autorelease
 Summary:        Number Theory-oriented Computer Algebra System
 
@@ -10,18 +10,17 @@ URL:            https://pari.math.u-bordeaux.fr/
 VCS:            git:https://pari.math.u-bordeaux.fr/git/pari.git
 Source0:        https://pari.math.u-bordeaux.fr/pub/pari/unix/%{name}-%{version}.tar.gz
 Source1:        https://pari.math.u-bordeaux.fr/pub/pari/unix/%{name}-%{version}.tar.gz.asc
-# Public key 0x4522e387, Bill Allombert <Bill.Allombert@math.u-bordeaux.fr>
-Source2:        gpgkey-42028EA404A2E9D80AC453148F0E7C2B4522E387.gpg
+Source2:        https://pari.math.u-bordeaux.fr/cgi-bin/bugreport.cgi?att=2;bug=2712;filename=signing-key.asc;msg=15#/signing-key.asc
 Source3:        fr.u-bordeaux.math.pari.desktop
 Source4:        pari-gp.xpm
 Source5:        pari.abignore
 Source6:        fr.u-bordeaux.math.pari.metainfo.xml
 # Use xdg-open rather than xdvi to display DVI files (#530565)
-Patch:          pari-2.17.0-xdgopen.patch
+Patch:          pari-2.19.0-xdgopen.patch
 # Fix compiler warnings
 # http://pari.math.u-bordeaux.fr/cgi-bin/bugreport.cgi?bug=1316
 Patch:          pari-2.9.0-missing-field-init.patch
-Patch:          pari-2.17.0-declaration-not-prototype.patch
+Patch:          pari-2.19.0-declaration-not-prototype.patch
 
 BuildRequires:  coreutils
 BuildRequires:  desktop-file-utils
@@ -29,9 +28,9 @@ BuildRequires:  findutils
 BuildRequires:  fltk-devel
 BuildRequires:  gcc-c++
 BuildRequires:  gmp-devel
-BuildRequires:  gpgverify
 BuildRequires:  libappstream-glib
 BuildRequires:  make
+BuildRequires:  openpgpverify
 BuildRequires:  perl-generators
 BuildRequires:  pkgconfig(readline)
 BuildRequires:  sed
@@ -84,7 +83,7 @@ number-theoretic functions.
 
 %prep
 # Verify the source file
-%{gpgverify} --data=%{SOURCE0} --signature=%{SOURCE1} --keyring=%{SOURCE2}
+%{openpgpverify} --data=%{SOURCE0} --signature=%{SOURCE1} --keyring=%{SOURCE2}
 
 %autosetup -p0
 
@@ -153,11 +152,11 @@ sed -e 's|%{build_cxxflags}|%{extension_cxxflags}|' \
 make test-all
 
 %files
-%license COPYING
+%license COPYING LICENSE
 %doc AUTHORS CHANGES* COMPAT NEW README
 %doc pari.abignore
 %{_libdir}/libpari-gmp-tls.so.%{version}
-%{_libdir}/libpari-gmp-tls.so.9
+%{_libdir}/libpari-gmp-tls.so.10
 %{_libdir}/pari/
 
 %files gp

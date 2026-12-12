@@ -3,7 +3,7 @@
 # NOTE: To avoid NVR clashes of nspr* packages:
 # - reset %%{nspr_release} to 1, when updating %%{nspr_version}
 # - increment %%{nspr_version}, when updating the NSS part only
-%global baserelease 1
+%global baserelease 2
 %global nss_release %baserelease
 # use "%%global nspr_release %%[%%baserelease+n]" to handle offsets when
 # release number between nss and nspr are different.
@@ -142,6 +142,15 @@ Patch70:          nss-3.125-drbg-reseed-after-fork.patch
 # saving the Finished record, which causes subsequent server records to be
 # rejected as malformed by the client (upstream test infrastructure bug).
 Patch71:          nss-3.127-disable-dtls13-clientcert-test.patch
+
+# Revert ssl_ExtractSPKIFromDER() to its pre-3.134 CERT_DecodeDERCertificate()
+# based implementation. The mozpkix-based replacement (mozbz#2083934) enforces
+# BackCert::Init()'s full unknown-critical-extension check while merely
+# extracting the peer certificate's subjectPublicKeyInfo, which rejects any
+# TLS-ALPN-01 (RFC 8737) challenge certificate before the application's own
+# certificate-authentication callback ever runs, since that extension is
+# required to be marked critical and mozpkix doesn't recognize it.
+Patch72:          nss-3.134-revert-ssl-extract-spki-mozpkix.patch
 
 Patch100:         nspr-config-pc.patch
 Patch101:         nspr-gcc-atomics.patch
@@ -1083,6 +1092,15 @@ fi
 
 
 %changelog
+* Thu Dec 10 2026 Krenželok František <fkrenzel@redhat.com> - 3.135.0-2
+- Revert ssl_ExtractSPKIFromDER() to its pre-3.134 implementation; the
+  mozpkix-based version added in 3.134 rejects TLS-ALPN-01 (RFC 8737)
+  certificates with SEC_ERROR_UNKNOWN_CRITICAL_EXTENSION before the
+  application's cert-auth callback runs
+- Skip the ssl_gtest added alongside that change
+  (UnknownCriticalExtensionInServerCert), which asserted the now-reverted
+  behavior and failed %%check
+
 * Tue Dec  8 2026 Krenželok František <fkrenzel@redhat.com> - 3.135.0-1
 - Update NSS to 3.135.0
 

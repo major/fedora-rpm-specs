@@ -1,4 +1,10 @@
+# EPEL10 does not have packages needed for tests
+%if 0%{?rhel} && 0%{?rhel} == 10
+%global tests 0
+%else
 %global tests 1
+%endif
+
 
 Name:           dolphin
 Summary:        KDE File Manager

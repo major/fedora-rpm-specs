@@ -1,8 +1,8 @@
 %global forgeurl https://github.com/RoaringBitmap/CRoaring
-Version:        5.5.5
+Version:        5.6.1
 %forgemeta
 
-%global sover 31
+%global sover 32
 
 Name:           croaring
 Release:        %autorelease

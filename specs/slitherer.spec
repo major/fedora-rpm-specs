@@ -7,18 +7,12 @@
 
 Name:           slitherer
 Version:        0~git%{commitdate}.%{shortcommit}
-Release:        4%{?dist}
+Release:        6%{?dist}
 Summary:        Simple QtWebView based runner for web applications
 
 License:        MPL-2.0 and BSD-3-Clause
 URL:            https://gitlab.com/VelocityLimitless/Projects/slitherer
 Source:         %{url}/-/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
-
-# Temporary patch to force xcb platform
-# Works around https://bugzilla.redhat.com/show_bug.cgi?id=2483236
-# Shouldn't really be upstreamed unless we can't find any better way
-# to fix the bug
-Patch:          0001-Force-xcb-platform-to-work-around-RHBZ-2483236.patch
 
 BuildRequires:  cmake
 BuildRequires:  ninja-build
@@ -30,8 +24,8 @@ BuildRequires:  cmake(Qt6Qml) >= %{qt_minver}
 BuildRequires:  cmake(Qt6Quick) >= %{qt_minver}
 BuildRequires:  cmake(Qt6WebView) >= %{qt_minver}
 
-# Ensure that QtWebEngine has the fix for QTBUG-142823
-Requires:      qt6-qtwebengine%{?_isa} >= 6.10.1-5
+# Ensure that QtWebEngine has the fix for QTBUG-142823 and QTBUG-147154
+Requires:      qt6-qtwebengine%{?_isa} >= 6.140.0-2
 
 %{?qt6_qtwebengine_arches:ExclusiveArch: %{qt6_qtwebengine_arches}}
 
@@ -74,7 +68,13 @@ Provides:       %{name}-anaconda-webui-opener%{?_isa} = %{version}-%{release}
 # Anaconda launcher executables
 ln -sr %{buildroot}%{_bindir}/%{name} %{buildroot}%{_bindir}/%{name}-anaconda
 cat > %{buildroot}%{_bindir}/anaconda-webui-opener <<'ANACONDA_EOF'
-#!/bin/sh
+#!/bin/bash
+
+
+if [ "$EUID" -eq 0 ]; then
+    # Disable the sandbox when running as root. See https://crbug.com/638180
+    export QTWEBENGINE_DISABLE_SANDBOX="1"
+fi
 
 export SLITHERER_DESKTOP_ID="liveinst"
 export SLITHERER_WINDOW_ICON_NAME="org.fedoraproject.AnacondaInstaller"
@@ -95,6 +95,12 @@ chmod +x %{buildroot}%{_bindir}/anaconda-webui-opener
 
 
 %changelog
+* Fri Dec 11 2026 Neal Gompa <ngompa@fedoraproject.org> - 0~git20261117.3ff2c1b-6
+- Fix the anaconda-webui-opener script to avoid crashing when running as root
+
+* Fri Dec 11 2026 Neal Gompa <ngompa@fedoraproject.org> - 0~git20261117.3ff2c1b-5
+- Depend on qt6-qtwebengine >= 6.140.0-2 (rhbz#2483236)
+
 * Tue Nov 24 2026 Neal Gompa <ngompa@fedoraproject.org> - 0~git20261117.3ff2c1b-4
 - Fix the anaconda-webui-opener script to correctly export argv variable
 

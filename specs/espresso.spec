@@ -1,6 +1,6 @@
 Name:           espresso
-Version:        5.0.1
-Release:        6%{?dist}
+Version:        5.0.2
+Release:        1%{?dist}
 Summary:        Extensible Simulation Package for Research on Soft matter
 # segfault on s390x: https://github.com/espressomd/espresso/issues/3753
 # segfault on armv7hl: https://src.fedoraproject.org/rpms/espresso/pull-request/4
@@ -8,8 +8,8 @@ ExcludeArch:    s390x i686 armv7hl
 
 License:        GPL-3.0-or-later
 URL:            https://espressomd.org
-Source0:        https://github.com/espressomd/espresso/archive/%{version}.tar.gz#/espresso-%{version}.tar.gz
-Source1:        https://i10git.cs.fau.de/walberla/walberla/-/archive/3247aa73.tar.gz#/waberla-3247aa73.tar.gz
+Source0:        https://github.com/jngrad/espresso/archive/%{version}.tar.gz#/espresso-%{version}.tar.gz
+Source1:        https://github.com/lssfau/walberla/archive/3247aa73.tar.gz#/waberla-3247aa73.tar.gz
 
 BuildRequires:  gcc-c++
 BuildRequires:  cmake >= 4.0.0
@@ -102,7 +102,7 @@ This package contains %{name} compiled against MPICH2.
 # ESPResSo patches would go here:
 # patch 0 -p1
 %setup -q -T -D -a 1
-sed -ri "s|GIT_REPOSITORY +https://i10git.cs.fau.de/walberla/walberla.git|URL $(realpath walberla-*/)|" CMakeLists.txt
+sed -ri "s|GIT_REPOSITORY +https://github.com/lssfau/walberla.git|URL $(realpath walberla-*/)|" CMakeLists.txt
 
 %build
 %global defopts \\\
@@ -180,6 +180,9 @@ done
 %{python3_sitearch}/mpich/%{name}md/
 
 %changelog
+* Fri Dec 11 2026 Jean-Noël Grad <jgrad@icp.uni-stuttgart.de> - 5.0.2-1
+- Version bump to v5.0.2
+
 * Tue Oct 27 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 5.0.1-6
 - Rebuilt for mpich-5.0.2
 

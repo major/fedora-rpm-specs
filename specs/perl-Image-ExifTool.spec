@@ -1,7 +1,7 @@
 Name:		perl-Image-ExifTool
 # Look for stable version at https://metacpan.org/pod/Image::ExifTool (not at the project website)
-Version:	13.66
-Release:	1%{?dist}
+Version:	13.68
+Release:	2%{?dist}
 License:	GPL-1.0-or-later OR Artistic-1.0-Perl
 Summary:	Utility for reading and writing image meta info
 URL:		http://www.sno.phy.queensu.ca/%7Ephil/exiftool/
@@ -23,7 +23,7 @@ BuildRequires:  perl(warnings)
 
 # Run-time:
 BuildRequires:  perl(Archive::Zip)
-BuildRequires:  perl(Compress::Raw::Lzma)
+%{!?el8:BuildRequires:  perl(Compress::Raw::Lzma)}
 BuildRequires:  perl(Compress::Zlib)
 BuildRequires:  perl(Cwd)
 BuildRequires:  perl(Digest::MD5)
@@ -33,16 +33,16 @@ BuildRequires:  perl(Exporter)
 BuildRequires:  perl(File::Basename)
 BuildRequires:  perl(File::Glob)
 BuildRequires:  perl(FileHandle)
-BuildRequires:  perl(IO::Compress::Brotli)
+%{?fedora:BuildRequires:  perl(IO::Compress::Brotli)}
 BuildRequires:  perl(IO::Compress::RawDeflate)
 BuildRequires:  perl(IO::File)
 BuildRequires:  perl(IO::Handle)
 BuildRequires:  perl(IO::String)
-BuildRequires:  perl(IO::Uncompress::Brotli)
+%{?fedora:BuildRequires:  perl(IO::Uncompress::Brotli)}
 BuildRequires:  perl(IO::Uncompress::Bunzip2)
 BuildRequires:  perl(IO::Uncompress::RawInflate)
 BuildRequires:  perl(POSIX)
-BuildRequires:  perl(POSIX::strptime)
+%{?fedora:BuildRequires:  perl(POSIX::strptime)}
 BuildRequires:  perl(Term::ReadKey)
 BuildRequires:  perl(Time::HiRes)
 BuildRequires:  perl(Time::Local)
@@ -50,6 +50,20 @@ BuildRequires:  perl(Time::Piece)
 BuildRequires:  perl(Unicode::GCString)
 Requires:       perl(FileHandle)
 Recommends:     perl(Archive::Zip)
+Recommends:     perl(Compress::Raw::Lzma)
+Recommends:     perl(Compress::Zlib)
+Recommends:     perl(Digest::MD5)
+Recommends:     perl(Digest::SHA)
+Recommends:     perl(File::StatX))
+Recommends:     perl(IO::Compress::Brotli)
+Recommends:     perl(IO::Compress::Bzip2)
+Recommends:     perl(IO::Compress::RawDeflate)
+Recommends:     perl(IO::Uncompress::Brotli)
+Recommends:     perl(IO::Uncompress::RawInflate)
+Recommends:     perl(POSIX::strptime)
+Recommends:     perl(Time::HiRes)
+Recommends:     perl(Time:Piece)
+Recommends:     perl(Unicode::LineBreak)
 
 %description
 ExifTool is a Perl module with an included command-line application for
@@ -90,6 +104,13 @@ make test
 %{_mandir}/man3/Image::ExifTool*.3pm*
 
 %changelog
+* Fri Dec 11 2026 Xavier Bachelot <xavier@bachelot.org> - 13.68-2
+- Don't BR: optional deps unavailable on EL
+- Add Recommends: for optional deps
+
+* Fri Dec 11 2026 Xavier Bachelot <xavier@bachelot.org> - 13.68-1
+- Update to 13.68 (RHBZ#2596740)
+
 * Mon Dec 07 2026 Xavier Bachelot <xavier@bachelot.org> - 13.66-1
 - Update to 13.66 (RHBZ#2590486)
 

@@ -9,7 +9,7 @@
 Name: libcupsfilters
 Epoch: 1
 Version: 2.2.1^%{commitdate}.%{shortcommit}
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Library for developing printing filters
 # the CUPS exception text is the same as LLVM exception, so using that name with
 # agreement from legal team
@@ -19,6 +19,7 @@ URL: https://github.com/OpenPrinting/libcupsfilters
 Source0: %{URL}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
 
 Patch001: 0001-pdftopdf-restore-print-scaling-auto-auto-fit-autopri.patch
+Patch002: 0001-cfFilterPWGToRaster-Write-full-raster-lines.patch
 
 
 # for generating configure and Makefile scripts in autogen.h
@@ -204,6 +205,10 @@ rm -f %{buildroot}%{_pkgdocdir}/{LICENSE,COPYING,NOTICE}
 
 
 %changelog
+* Fri Dec 11 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.2.1^20261125.c13d9e8-3
+- write full raster lines in cfFilterPWGToRaster() - CUPS 2.4.21
+  rejects partial-line raster writes
+
 * Mon Nov 30 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.2.1^20261125.c13d9e8-2
 - rebuilt for cups 2.4.20
 

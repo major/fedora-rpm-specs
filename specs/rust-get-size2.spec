@@ -8,7 +8,7 @@
 %global crate get-size2
 
 Name:           rust-get-size2
-Version:        0.12.0
+Version:        0.12.1
 Release:        %autorelease
 Summary:        Determine the size in bytes an object occupies inside RAM
 
@@ -203,6 +203,18 @@ This package contains library source intended for building other packages which
 use the "ordermap" feature of the "%{crate}" crate.
 
 %files       -n %{name}+ordermap-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+parking-lot-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+parking-lot-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "parking-lot" feature of the "%{crate}" crate.
+
+%files       -n %{name}+parking-lot-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+parking_lot-devel

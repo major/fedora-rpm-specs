@@ -1,9 +1,9 @@
 
-%global commit 0e67244861402a51b071414d7cb231a052b1ce03
+%global commit 67b3fc338a3ce0ebce5d249cbc437e8b36ffdeaa
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           spirv-llvm-translator22
-Version:        22.1.6
+Version:        22.1.8
 Release:        %autorelease
 Summary:        LLVM 22 to SPIRV Translator
 
@@ -76,7 +76,6 @@ This package contains the standalone llvm to spirv tool.
 %{_bindir}/llvm-spirv
 
 %files devel
-%dir %{_includedir}/LLVMSPIRVLib/
 %{_includedir}/LLVMSPIRVLib/
 %{_libdir}/libLLVMSPIRVLib.so
 %{_libdir}/pkgconfig/LLVMSPIRVLib.pc

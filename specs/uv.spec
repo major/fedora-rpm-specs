@@ -5,7 +5,7 @@
 %bcond other_python_versions %{undefined epel}
 
 Name:           uv
-Version:        0.13.13
+Version:        0.13.14
 # The uv package has a permanent exception to the Updates Policy in Fedora, so
 # it can be updated in stable releases across SemVer boundaries (subject to
 # good judgement and actual compatibility of any reverse dependencies). See
@@ -722,11 +722,15 @@ skip="${skip-} --skip user_agent_version::test_user_agent_has_version"
 #   }
 # There are probably more of these.
 skip="${skip-} --skip base_client::tests::test_redirect_303_changes_post_to_get"
-skip="${skip-} --skip base_client::tests::test_redirect_no_referer_if_disabled"
-skip="${skip-} --skip base_client::tests::test_redirect_preserves_authorization_header_on_same_origin"
-skip="${skip-} --skip base_client::tests::test_redirect_preserves_fragment"
-skip="${skip-} --skip base_client::tests::test_redirect_removes_authorization_header_on_cross_origin"
 skip="${skip-} --skip base_client::tests::test_redirect_removes_sensitive_headers_on_scheme_change"
+for status in 'moved_permanently' 'found' 'see other' 'temporary_redirect' \
+    'permanent_redirect'
+do
+    skip="${skip-} --skip base_client::tests::test_redirect_no_referer_if_disabled::${status}"
+    skip="${skip-} --skip base_client::tests::test_redirect_preserves_authorization_header_on_same_origin::${status}"
+    skip="${skip-} --skip base_client::tests::test_redirect_preserves_fragment::${status}"
+    skip="${skip-} --skip base_client::tests::test_redirect_removes_authorization_header_on_cross_origin::${status}"
+done
 skip="${skip-} --skip retry::tests::retried_status_codes"
 skip="${skip-} --skip retry::tests::retry_logs_redact_signed_urls"
 skip="${skip-} --skip retry::tests::unclassified_request_errors_respect_method"

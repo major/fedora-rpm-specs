@@ -14,7 +14,7 @@
 Summary: CUPS printing system
 Name: cups
 Epoch: 1
-Version: 2.4.20
+Version: 2.4.21
 Release: 1%{?dist}
 # backend/failover.c - BSD-3-Clause
 # cups/md5* - Zlib
@@ -78,6 +78,7 @@ Patch100: cups-lspp.patch
 %endif
 
 #### UPSTREAM PATCHES (starts with 1000) ####
+Patch1000: 0001-scheduler-Fix-logical-expression-in-job-priority.patch
 
 
 ##### Patches removed because IMHO they aren't no longer needed
@@ -795,6 +796,9 @@ rm -f %{cups_serverbin}/backend/smb
 %{_mandir}/man7/ippeveps.7.gz
 
 %changelog
+* Fri Dec 11 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.4.21-1
+- 2.4.21 (fedora#2593209)
+
 * Fri Nov 27 2026 Zdenek Dohnal <zdohnal@redhat.com> - 1:2.4.20-1
 - 2.4.20 (fedora#2545947)
 

@@ -1,5 +1,5 @@
-%global git_date 20260812
-%global git_commit 359ab169da6a0d4d0fa09fed562bb0d56f470030
+%global git_date 20261211
+%global git_commit b109f59e6d99a881542cd20c1058769c99eca82a
 %{?git_commit:%global git_commit_hash %(c=%{git_commit}; echo ${c:0:7})}
 
 %global _python_bytecompile_extra 0
@@ -31,15 +31,16 @@ BuildRequires: bind
 BuildRequires: python3-devel >= 3.12
 BuildRequires: python3-pytest
 BuildRequires: make
-BuildRequires: sequoia-policy-config
+BuildRequires: sequoia-policy-config >= 0.8.2
 BuildRequires: systemd-rpm-macros
 
 Conflicts: openssl-libs < 1:3.5.0-1
 Conflicts: nss < 3.105
 Conflicts: libreswan < 3.28
-Conflicts: openssh < 10.4p1
+Conflicts: openssh < 10.6
 Conflicts: gnutls < 3.8.10
 Conflicts: libssh < 0.12
+Conflicts: rpm-sequoia < 1.10
 
 # Most users want this, the split is mostly for Fedora CoreOS
 Recommends: crypto-policies-scripts
@@ -65,10 +66,7 @@ defined in simple policy definition files.
 %autopatch -p1
 
 %build
-%make_build \
-  SEQUOIA_POLICY_CONFIG_CHECK_LOOSE=sequoia-policy-config-check \
-  SEQUOIA_POLICY_CONFIG_CHECK_STRICT=
-# remove these when Fedora sequoia-policy-config-check starts understanding PQC
+%make_build
 
 %install
 mkdir -p -m 755 %{buildroot}%{_datarootdir}/crypto-policies/
@@ -110,10 +108,7 @@ done
 %py_byte_compile %{__python3} %{buildroot}%{_datadir}/crypto-policies/python
 
 %check
-make test %{?_smp_mflags} SKIP_LINTING=1 \
-  SEQUOIA_POLICY_CONFIG_CHECK_LOOSE=sequoia-policy-config-check \
-  SEQUOIA_POLICY_CONFIG_CHECK_STRICT=
-# remove these when Fedora sequoia-policy-config-check starts understanding PQC
+make test %{?_smp_mflags} SKIP_LINTING=1
 
 # Migrate away from removed policies; each rule can be dropped 3 releases later
 %pretrans -p <lua>
@@ -272,6 +267,7 @@ exit 0
 %{_datarootdir}/crypto-policies/FUTURE
 %{_datarootdir}/crypto-policies/FIPS
 %{_datarootdir}/crypto-policies/EMPTY
+%{_datarootdir}/crypto-policies/CNSA-1.0
 %{_datarootdir}/crypto-policies/back-ends
 %{_datarootdir}/crypto-policies/default-config
 %{_datarootdir}/crypto-policies/default-fips-config
@@ -290,6 +286,16 @@ exit 0
 %{_datarootdir}/crypto-policies/python
 
 %changelog
+* Fri Dec 11 2026 Alexander Sosedkin <asosedkin@redhat.com> - 20261211-1.gitb109f59
+- CNSA-1.0: add
+- openssh: drop @openssh.com off ssh-mldsa44-ed25519
+- openssh: add ssh-mldsa44-ed25519-cert
+- sequoia: drop ignore-invalid workaround
+- fips-setup-helper: preserve existing FIPS-based policies
+- openssh: enable MLDSA for LEGACY/FUTURE/DEFAULT
+- LEGACY/DEFAULT/FUTURE: enable and prioritize MLDSA44-ED25519
+- FUTURE: drop non-hybrid P-256
+
 * Wed Aug 12 2026 Alexander Sosedkin <asosedkin@redhat.com> - 20260812-1.git359ab16
 - FIPS:OSPP: reenable non-TLS CBC
 

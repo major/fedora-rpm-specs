@@ -5,7 +5,7 @@
 %global crate tar-codec
 
 Name:           rust-tar-codec
-Version:        0.0.18
+Version:        0.0.21
 Release:        %autorelease
 Summary:        Tar-codec is a small, fast, constrained tar encoder and decoder for Rust
 

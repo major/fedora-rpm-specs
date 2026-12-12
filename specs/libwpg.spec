@@ -1,7 +1,7 @@
 %global apiversion 0.3
 
 Name:           libwpg
-Version:        0.3.4
+Version:        0.3.5
 Release:        %autorelease
 Summary:        A library for import of WordPerfect Graphics images
 

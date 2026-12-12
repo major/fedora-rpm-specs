@@ -5,7 +5,7 @@
 Name: rubygem-%{gem_name}
 Epoch: 1
 Version: 8.1.3.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: A support libraries and Ruby core extensions extracted from the Rails framework
 License: MIT
 URL: https://rubyonrails.org
@@ -27,6 +27,9 @@ Patch4: rubygem-activesupport-pr57832-json2_20-allow-comments.patch
 # Fix compatibility with json 3.0
 # https://github.com/rails/rails/pull/58601
 Patch5: rubygem-activesupport-pr58601-json3-compat.patch
+# Permit Psych::Omap when loading a dumped OrderedHash in tests
+# https://github.com/rails/rails/pull/60266/
+Patch6: rubygem-activesupport-pr60266-permit-psych-omap.patch
 
 # Runtime dependency, lot of build failures in other packages.
 # https://fedoraproject.org/wiki/Changes/AllowRemovalOfTzdata
@@ -77,6 +80,7 @@ Documentation for %{name}.
 %patch 3 -p1
 %patch 4 -p2
 %patch 5 -p2
+%patch 6 -p2
 
 # lib/active_support/testing/method_call_assertions.rb
 # always needs minitest/mock
@@ -137,6 +141,9 @@ kill -INT $(cat $VALKEY_DIR/valkey.pid)
 %doc %{gem_instdir}/README.rdoc
 
 %changelog
+* Fri Dec 11 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 1:8.1.3.1-3
+- Backport upstream fix to permit Psych::Omap for psych 5.5.2
+
 * Fri Sep 11 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 1:8.1.3.1-2
 - Backport upstream fix for compatibility with json 2.20 / 3.0
 

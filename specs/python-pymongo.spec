@@ -4,7 +4,7 @@
 %global giturl  https://github.com/mongodb/mongo-python-driver
 
 Name:           python-pymongo
-Version:        4.20.2
+Version:        4.20.3
 Release:        1%{?dist}
 
 License:        Apache-2.0
@@ -205,6 +205,9 @@ rm doc/_build/html/.buildinfo
 
 
 %changelog
+* Fri Dec 11 2026 Gwyn Ciesla <gwync@protonmail.com> - 4.20.3-1
+- 4.20.3
+
 * Sun Nov 29 2026 Gwyn Ciesla <gwync@protonmail.com> - 4.20.2-1
 - 4.20.2
 

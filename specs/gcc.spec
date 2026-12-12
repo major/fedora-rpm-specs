@@ -1,10 +1,10 @@
-%global DATE 20261204
-%global gitrev b7e1b7cdaffdc8c57e3b889e76ab4f70bcd4baea
+%global DATE 20261211
+%global gitrev fbab2f56df60fa86cbb274e54cc198f1313fd89f
 %global gcc_version 16.2.1
 %global gcc_major 16
 # Note, gcc_release must be integer, if you want to add suffixes to
 # %%{release}, append them after %%{gcc_release} on Release: line.
-%global gcc_release 5
+%global gcc_release 6
 %global nvptx_tools_gitrev 212da2e781ed0f9423824e85eb04819958513f7a
 %global newlib_cygwin_gitrev d35cc82b5ec15bb8a5fe0fe11e183d1887992e99
 %global _unpackaged_files_terminate_build 0
@@ -375,6 +375,7 @@ Patch11: gcc16-d-shared-libphobos.patch
 Patch12: gcc16-pr119006.patch
 Patch13: gcc16-pr129275.patch
 Patch14: gcc16-pr129316.patch
+Patch15: gcc16-pr129365.patch
 
 Patch50: isl-rh2155127.patch
 
@@ -5129,6 +5130,27 @@ end
 %endif
 
 %changelog
+* Fri Dec 11 2026 Jakub Jelinek <jakub@redhat.com> 16.2.1-6
+- update from releases/gcc-16 branch
+  - PRs ada/129397, c/128335, c/128760, c/128789, c++/126870, c++/128425,
+	c++/128850, fortran/129272, fortran/129351, libstdc++/128487,
+	libstdc++/128817, libstdc++/129201, libstdc++/129332,
+	middle-end/116815, middle-end/129249, rtl-optimization/128885,
+	target/124053, target/124328, target/126597, target/128039,
+	target/128284, target/128913, target/128995, target/129054,
+	target/129436, testsuite/124872, tree-optimization/128013,
+	tree-optimization/128147, tree-optimization/128269,
+	tree-optimization/128406, tree-optimization/128424,
+	tree-optimization/128580, tree-optimization/128588,
+	tree-optimization/128641, tree-optimization/128919,
+	tree-optimization/129248
+- allow r30 clobbering in inline asm for -mcpu=power10 -fPIC
+  (PR target/129275)
+- fix indirect tail calls with -mcpu=power10 -fPIC -fno-plt
+  (PR target/129316)
+- fix prefixed detection for SF/SImode unspec moves with -mcpu=power10
+  (PR target/129365)
+
 * Fri Dec  4 2026 Jakub Jelinek <jakub@redhat.com> 16.2.1-5
 - update from releases/gcc-16 branch
   - PRs ada/128457, ada/128510, ada/128693, ada/128723, ada/129058,

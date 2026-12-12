@@ -15,7 +15,7 @@ integrates with the Poetry CLI to trigger the versioning in commands like
 poetry build.}
 
 Name:           python-poetry-dynamic-versioning
-Version:        1.10.0
+Version:        1.10.2
 Release:        %{autorelease}
 Summary:        Plugin for Poetry to enable dynamic versioning based on VCS tags
 

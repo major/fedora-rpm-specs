@@ -1,7 +1,7 @@
 %global pypi_name git_dumper
 
 Name:           git-dumper
-Version:        1.0.9
+Version:        1.0.10
 Release:        %autorelease
 Summary:        A tool to dump a git repository from a website
 

@@ -3,12 +3,17 @@
 Name:    kdenlive
 Summary: Non-linear video editor
 Version: 26.12.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: (GPL-2.0-only or GPL-3.0-only) and GPL-2.0-or-later and GPL-3.0-or-later and LGPL-3.0-only and BSD-3-Clause and CC0-1.0
 URL:     http://www.kdenlive.org
 
 Source0: https://download.kde.org/%{stable_kf6}/release-service/%{version}/src/%{name}-%{version}.tar.xz
+
+# Upstream Patches
+# Fix startup crash with global menu enabled
+# https://invent.kde.org/multimedia/kdenlive/-/commit/556515edf3fabf57e7d4c292228454f8749b161d
+Patch0:  556515edf3fabf57e7d4c292228454f8749b161d.patch
 
 BuildRequires: gcc-c++
 BuildRequires: cmake
@@ -135,6 +140,9 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 
 
 %changelog
+* Fri Dec 11 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-2
+- Fix startup crash with global menu enabled
+
 * Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
 - 26.12.0
 

@@ -8,7 +8,7 @@
 
 Name:    syslog-ng
 Version: %{syslog_ng_ver}
-Release: 4%{?dist}
+Release: 5%{?dist}
 Summary: Next-generation syslog server
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
@@ -654,6 +654,9 @@ fi
 
 
 %changelog
+* Thu Nov 05 2026 Neil Hanlon <neil@shrug.pw> - 4.12.0-5
+- Rebuild for grpc 1.75.1
+
 * Fri Sep 25 2026 Benjamin A. Beasley <code@musicinmybrain.net> - 4.12.0-4
 - Rebuilt for abseil-cpp 20260817.0
 

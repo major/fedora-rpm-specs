@@ -1,7 +1,7 @@
 Summary: Driver for QPDL/SPL2 printers (Samsung and several Xerox printers)
 Name: splix
 Version: 2.0.1
-Release: 9%{?dist}
+Release: 10%{?dist}
 License: GPL-2.0-only
 URL: https://openprinting.github.io/splix/
 Source0: https://github.com/OpenPrinting/%{name}/releases/download/%{version}/%{name}-%{version}.tar.xz
@@ -12,6 +12,9 @@ Patch0: splix-deviceID.patch
 # rules.mk misses LDFLAGS
 Patch1: splix-ldflags.patch
 Patch2: splix-use-pkg-conf.patch
+# CUPS 2.4.21 cupsRasterReadPixels() rejects partial line reads
+# https://github.com/OpenPrinting/cups/issues/1857
+Patch3: splix-cups-2.4.21-raster-full-line-reads.patch
 
 
 # postscriptdriver tags
@@ -52,6 +55,7 @@ popd
 %patch -P 0 -p1 -b .deviceID
 %patch -P 1 -p1 -b .ldflags
 %patch -P 2 -p1 -b .pkg-conf
+%patch -P 3 -p1 -b .cups-2.4.21
 
 %build
 %set_build_flags
@@ -72,6 +76,10 @@ CXXFLAGS="%{optflags} -fno-strict-aliasing" \
 %{_datadir}/cups/drv/splix
 
 %changelog
+* Fri Dec 11 2026 Zdenek Dohnal <zdohnal@redhat.com> - 2.0.1-10
+- read full raster lines, because cupsRasterReadPixels() rejects
+  partial line reads since CUPS 2.4.21
+
 * Tue Dec 08 2026 Zdenek Dohnal <zdohnal@redhat.com> - 2.0.1-9
 - rebuilt for jbigkit-2.2
 

@@ -6,7 +6,7 @@
 
 Name: rubygem-%{gem_name}
 Version: 0.5.7
-Release: 6%{?dist}
+Release: 7%{?dist}
 Summary: A simple, fast Mysql library for Ruby, binding to libmysql
 License: MIT
 URL: https://github.com/brianmario/mysql2
@@ -17,6 +17,11 @@ Source1: %{gem_name}-%{version}-tests.tar.gz
 # Adapt tests to SSL-enforcing mariadb-connector-c (DEFAULT_SSL_VERIFY_SERVER_CERT=ON)
 # Upstream: https://github.com/brianmario/mysql2/pull/1432
 Patch0: rubygem-mysql2-0.5.7-ssl-error-messages.patch
+# Treat empty string same as NULL in Client#database. MariaDB >= 12.0.1
+# reports an empty schema name at login when no database is selected (MDEV-36405).
+# https://github.com/brianmario/mysql2/pull/1465
+# https://github.com/brianmario/mysql2/commit/d8b57db9d47b38ec558e243da280abc0c983a6db
+Patch1: rubygem-mysql2-0.5.7-database-empty-string.patch
 
 # Required in lib/mysql2.rb
 Requires: rubygem(bigdecimal)
@@ -59,6 +64,7 @@ Documentation for %{name}
 %setup -q -n %{gem_name}-%{version} -b 1
 
 %patch -P0 -p1 -d %{_builddir}
+%patch -P1 -p1
 
 %build
 gem build ../%{gem_name}-%{version}.gemspec
@@ -194,6 +200,9 @@ kill "$(cat "${MYSQL_TEST_PID_FILE}")"
 
 
 %changelog
+* Fri Dec 11 2026 Jason Montleon <jason@montleon.com> - 0.5.7-7
+- Backport upstream fix for Client#database returning "" with MariaDB >= 12
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.5.7-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

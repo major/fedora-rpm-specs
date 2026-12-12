@@ -5,7 +5,7 @@
 %global crate hybrid-array
 
 Name:           rust-hybrid-array
-Version:        0.4.15
+Version:        0.4.16
 Release:        %autorelease
 Summary:        Hybrid typenum-based and const generic array types
 

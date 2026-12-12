@@ -48,6 +48,7 @@ Recommends: %{py3_dist scikit-image} >= 0.23
 
 %if %{with check}
 %check
+%pyproject_verify_license
 %pytest --pyargs -p no:cacheprovider -W ignore::numpy.exceptions.ComplexWarning -k "not test_centroids_nan_withmask" photutils
 %endif 
 

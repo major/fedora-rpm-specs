@@ -3,7 +3,7 @@
 
 Name:           nginx-mod-headers-more
 Version:        0.42
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        This module allows adding, setting, or clearing specified input/output headers
 
 License:        BSD-2-Clause
@@ -47,6 +47,9 @@ popd
 
 
 %changelog
+* Sat Dec 12 2026 Felix Kaechele <felix@kaechele.ca> - 0.42-3
+- Rebuild for 1.30.9
+
 * Thu Nov 26 2026 Felix Kaechele <felix@kaechele.ca> - 0.42-2
 - Rebuild for 1.30.8
 

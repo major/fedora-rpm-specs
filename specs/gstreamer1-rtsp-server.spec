@@ -1,7 +1,7 @@
 %global         majorminor      1.0
 
 Name:           gstreamer1-rtsp-server
-Version:        1.28.9
+Version:        1.28.10
 Release:        1%{?dist}
 Summary:        GStreamer RTSP server library
 
@@ -83,6 +83,9 @@ chrpath --delete %{buildroot}%{_libdir}/libgstrtspserver-%{majorminor}.so*
 %endif
 
 %changelog
+* Fri Dec 11 2026 Gwyn Ciesla <gwync@protonmail.com> - 1.28.10-1
+- 1.28.10
+
 * Fri Nov 06 2026 Gwyn Ciesla <gwync@protonmail.com> - 1.28.9-1
 - 1.28.9
 

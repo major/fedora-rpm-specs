@@ -23,7 +23,6 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 
 BuildRequires:  python3-devel
-BuildRequires:  python3-setuptools
 BuildRequires:  python3-pypandoc
 BuildRequires:  python3-pytest
 BuildRequires:  python3-numpy
@@ -48,7 +47,6 @@ behind a common interface.}
 %package -n     python3-deap
 Requires:       python3-numpy
 Summary:        %{summary}
-%{?python_provide:%python_provide python3-deap}
 
 %description -n python3-deap %_description
 
@@ -70,8 +68,11 @@ sed -i 's/\["git", "rev-parse", "HEAD"\]/["echo", "deap-%{version}-%{release}"]/
 sed -i -r "s|'matplotlib.sphinxext.only_directives',||" doc/conf.py
 %endif
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %build
-%py3_build
+%pyproject_wheel
 
 # generate html docs
 %if %{with docs}
@@ -86,9 +87,12 @@ rm -rf build/html/.{doctrees,buildinfo}
 %global _docdir_fmt %{name}
 
 %install
-%py3_install
+%pyproject_install
+%pyproject_save_files -l deap
 
 %check
+%pyproject_check_import
+
 OPTIONS=(
   # Fails with: AssertionError: CMA algorithm did not converged properly.
   --deselect=tests/test_algorithms.py::test_cma
@@ -97,11 +101,8 @@ OPTIONS=(
 %pytest tests/
 PYTHONPATH=%{buildroot}%{python3_sitearch} pytest -v "${OPTIONS[@]}"
 
-%files -n python3-deap
-%license LICENSE.txt
+%files -n python3-deap -f %{pyproject_files}
 %doc README.md
-%{python3_sitearch}/deap
-%{python3_sitearch}/deap-*.egg-info
 
 %if %{with docs}
 %files -n python-deap-doc

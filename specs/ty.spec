@@ -8,7 +8,7 @@
 %bcond check 1
 
 Name:           ty
-Version:        1.3.0
+Version:        1.4.0
 # The ty package has a permanent exception to the Updates Policy in Fedora,
 # so it can be updated in stable releases across SemVer boundaries (subject to
 # good judgement and actual compatibility of any reverse dependencies). See
@@ -19,9 +19,9 @@ Summary:        Extremely fast Python type checker and language server
 
 # Regarding bundling ruff, see the comments at the beginning of the spec file.
 %global ruff_git https://github.com/astral-sh/ruff
-%global ruff_rev 56e6969d5eb893c8056deea953274a6464874eda
-%global ruff_baseversion 0.17.6
-%global ruff_snapdate 20261207
+%global ruff_rev 9d55a798c9d4befec504ca24840ae571cca393d8
+%global ruff_baseversion 0.17.7
+%global ruff_snapdate 20261210
 
 # Get this from ruff/crates/ty_vendored/vendor/typeshed/source_commit.txt.
 %global typeshed_rev b58c757d72b22ec66223429669a91a86fd18ec7d
@@ -310,7 +310,8 @@ rm --recursive --verbose ruff/crates/ruff_benchmark
 rm --recursive --verbose ruff/crates/ruff_dev
 # library crate for exposing Ruff as a WebAssembly module. Powers the
 # [Ruff Playground](https://play.ruff.rs/).
-rm --recursive --verbose ruff/crates/ruff_wasm ruff/crates/ty_wasm
+rm --recursive --verbose \
+    ruff/crates/ruff_wasm ruff/crates/toml_wasm ruff/crates/ty_wasm
 
 # Verify we have the correct snapshot hash for typeshed
 typeshed_rev_file='ruff/crates/ty_vendored/vendor/typeshed/source_commit.txt'

@@ -1,24 +1,13 @@
 %global daemon_name intel_lpmd
 
-%global commit 40d18a6cc22c37addc3e636bc9c5cf1ab5d5fbda
-%global commitdate 20260608
-%global shortcommit %{sub %{commit} 1 7}
-
 Name:		intel-lpmd
-Version:	0.1.0^git%{commitdate}.%{shortcommit}
+Version:	0.1.1
 Release:	%autorelease
 Summary:	Intel Low Power Mode Daemon
 
 License:	GPL-2.0-or-later
 URL:		https://github.com/intel/intel-lpmd
-%dnl Source:		%{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Source:		%{url}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
-
-# Proposed upstream
-## Arrow Lake H support: https://github.com/intel/intel-lpmd/pull/121
-Patch0101:	0101-config-arrowlake-h-enabling.patch
-## Wildcat Lake support: https://github.com/intel/intel-lpmd/pull/124
-Patch0102:	0102-config-enable-Wildcat-Lake-in-LPMD.patch
+Source:		%{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 ExclusiveArch:	%{x86_64}
 
@@ -74,10 +63,12 @@ install -D -p -m 644 src/%{daemon_name}_dbus_interface.xml %{buildroot}/%{_datad
 %license COPYING
 %doc README.md
 %{_bindir}/%{daemon_name}_control
+%{_bindir}/%{daemon_name}_focus_helper
 %{_sbindir}/%{daemon_name}
 %dir %{_sysconfdir}/%{daemon_name}
 %config(noreplace) %{_sysconfdir}/%{daemon_name}/%{daemon_name}_config.xml
 %config(noreplace) %{_sysconfdir}/%{daemon_name}/%{daemon_name}_config_*.xml
+%config(noreplace) %{_sysconfdir}/%{daemon_name}/process_cpuset*.xml
 %{_datadir}/dbus-1/interfaces/org.freedesktop.%{daemon_name}.xml
 %{_datadir}/dbus-1/system.d/org.freedesktop.%{daemon_name}.conf
 %{_datadir}/dbus-1/system-services/org.freedesktop.%{daemon_name}.service

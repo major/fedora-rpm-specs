@@ -26,7 +26,7 @@
 
 Name:           lxdm
 Version:        %{main_version}%{?git_version:^%{?git_version}}
-Release:        18%{?dist}
+Release:        19%{?dist}
 Summary:        Lightweight X11 Display Manager
 
 # src/*.c	GPL-3.0-or-later
@@ -80,7 +80,7 @@ BuildRequires:  automake
 BuildRequires:  libtool
 %endif
 Requires:       pam
-Requires:       /sbin/shutdown
+Requires:       /usr/bin/shutdown
 Requires:       desktop-backgrounds-compat
 Requires:		%{_bindir}/ssh-agent
 # Loading jpegxl format img requires the below
@@ -248,6 +248,9 @@ exit 0
 
 
 %changelog
+* Fri Dec 11 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 0.5.3^20220831git2d4ba970-19
+- Update path to shutdown binary
+
 * Mon Nov 16 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 0.5.3^20220831git2d4ba970-18
 - Support automake 1.20
 

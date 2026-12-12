@@ -6,7 +6,7 @@
 %global giturl  https://github.com/libsemigroups/libsemigroups
 
 Name:           libsemigroups
-Version:        3.6.3
+Version:        3.6.4
 Release:        %autorelease
 Summary:        C++ library for semigroups and monoids
 

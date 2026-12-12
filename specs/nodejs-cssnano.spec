@@ -7,7 +7,7 @@ compact CSS appropriately.
 
 
 Name:           nodejs-%{npm_name}
-Version:        8.0.2
+Version:        10.1.1
 Release:        %autorelease
 Summary:        A modular minifier, built on top of the PostCSS ecosystem
 

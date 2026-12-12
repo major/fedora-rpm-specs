@@ -27,7 +27,7 @@ Linux kernels that provide EFI stub support.
 
 Name:		rEFInd
 Version:	0.14.2
-Release:	7%{?dist}
+Release:	8%{?dist}
 Summary:	User friendly EFI boot manager
 License:	GPL-3.0-or-later
 
@@ -45,6 +45,8 @@ Patch2:		fix-aarch64-efi-build.patch
 Patch3:		fix-target-option.patch
 # Update LodePNG to a version not vulnerable to CVE-2026-112020
 Patch4:		update-lodepng.patch
+# Fixes SetMem on gnu-efi-3.0.18+
+Patch5:   fix-gnu-efi-3.0.18.patch
 
 ExclusiveArch:  %{efi}
 # rEFInd doesn't work on 32-bit arm
@@ -175,6 +177,9 @@ echo "no need to install this update in the ESP."                       >> READM
 
 
 %changelog
+* Thu Nov 12 2026 Dave Vasilevsky <dave@vasilevsky.ca> - 0.14.2-8
+- Fix showtools and jpeg parsing
+
 * Wed Oct 21 2026 Jan200101 <sentrycraft123@gmail.com> - 0.14.2-7
 - Update LodePNG to version 20261006
 

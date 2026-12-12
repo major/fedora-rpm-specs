@@ -1,7 +1,7 @@
 # Upstream has not made a new release since 2010
 %global srcname clisp
-%global commit  bc6573d7fcb55bccd5c3120dba68276938fccbe0
-%global date    20260519
+%global commit  1087e2548d5be34fbb567e6922d94ad55ea8305a
+%global date    20261206
 %global forgeurl https://gitlab.com/gnu-clisp/clisp
 
 # There is a plus on the end for unreleased versions, not for released versions
@@ -32,16 +32,12 @@ License:	%{shrink:
 		  AND MIT
 		  AND X11
 		}
-Release:	10%{?dist}
+Release:	11%{?dist}
 URL:		http://www.clisp.org/
 VCS:		git:%{forgeurl}.git
 Source0:	%{forgesource}
 # Upstream dropped this file from the distribution
 Source1:	https://gitlab.com/sam-s/clhs/-/raw/master/clhs.el
-# Updated translations
-Source2:	https://translationproject.org/latest/clisp/sv.po
-Source3:	https://translationproject.org/latest/clisp/de.po
-Source4:	https://translationproject.org/latest/clisp/fr.po
 # https://sourceforge.net/p/clisp/patches/32/
 Patch0:		%{name}-format.patch
 # The combination of register and volatile is nonsensical
@@ -58,8 +54,6 @@ Patch4:		%{name}-iconv-close.patch
 # Fix a memory leak in encoding.d
 # https://gitlab.com/gnu-clisp/clisp/-/merge_requests/11
 Patch5:		%{name}-encoding-leak.patch
-# Fix undefined behavior in SORT
-Patch6:		%{name}-undefined-behavior-sort.patch
 # Fix undefined behavior in interpret_bytecode_
 Patch7:		%{name}-undefined-behavior-eval.patch
 # Fix undefined behavior in pr_array
@@ -113,7 +107,7 @@ Requires:	emacs-filesystem
 Requires:	vim-filesystem
 
 # clisp contains a copy of gnulib, which has been granted a bundling exception:
-# https://fedoraproject.org/wiki/Packaging:No_Bundled_Libraries#Packages_granted_exceptions
+# https://forge.fedoraproject.org/packaging/guidelines/issues/174
 Provides:	bundled(gnulib)
 
 %description
@@ -156,7 +150,6 @@ Files necessary for linking CLISP programs.
 
 %conf
 cp -p %{SOURCE1} emacs
-cp -p %{SOURCE2} %{SOURCE3} %{SOURCE4} src/po
 
 # We only link against libraries in system directories, so we need -L dir in
 # place of -Wl,-rpath -Wl,dir
@@ -385,6 +378,7 @@ make -C build base-mod-check
 %{_bindir}/clisp-link
 %{_mandir}/man1/clisp-link.1*
 %{_libdir}/%{instdir}/asdf/Makefile
+%{_libdir}/%{instdir}/asdf/*.h
 %{_libdir}/%{instdir}/asdf/*.lisp
 %{_libdir}/%{instdir}/asdf/*.sh
 %{_libdir}/%{instdir}/base/*.a
@@ -475,6 +469,10 @@ make -C build base-mod-check
 
 
 %changelog
+* Fri Dec 11 2026 Jerry James <loganjerry@gmail.com> - 2.49.95-11
+- Rebuild for pari 2.19.1
+- Update to latest git snapshot for bug fixes
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.49.95-10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

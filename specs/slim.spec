@@ -7,7 +7,7 @@
 
 Name:           slim
 Version:        1.4.0
-Release:        18%{?dist}
+Release:        19%{?dist}
 Summary:        Simple Login Manager
 License:        GPL-2.0-or-later
 #changed from GPLv2+ per BZ: 2173236, comment 11 and https://fedoraproject.org/wiki/Changes/SPDX_Licenses_Phase_2
@@ -47,7 +47,7 @@ BuildRequires:  cmake
 BuildRequires:  ImageMagick
 BuildRequires:  f%{bgver}-backgrounds-base
 
-Requires:       scrot xterm /sbin/shutdown
+Requires:       scrot xterm /usr/bin/shutdown
 Requires:       %{_sysconfdir}/pam.d
 # we use 'include' in the pam file, so
 Requires:       pam >= 0.80
@@ -138,6 +138,9 @@ mkdir -p %{buildroot}/%{_libdir}/
 
 
 %changelog
+* Fri Dec 11 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 1.4.0-19
+- Update path to shutdown binary
+
 * Fri Sep 18 2026 Adam Williamson <adamwill@fedoraproject.org> - 1.4.0-18
 - Add conflict with kmsconvt
 

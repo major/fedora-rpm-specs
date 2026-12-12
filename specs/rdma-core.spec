@@ -1,5 +1,5 @@
 Name: rdma-core
-Version: 65.0
+Version: 66.0
 Release: %autorelease
 Summary: RDMA core userspace libraries and daemons
 
@@ -10,11 +10,14 @@ Summary: RDMA core userspace libraries and daemons
 License: GPL-2.0-only OR BSD-2-Clause AND BSD-3-Clause
 Url: https://github.com/linux-rdma/rdma-core
 Source: https://github.com/linux-rdma/rdma-core/releases/download/v%{version}/%{name}-%{version}.tar.gz
+# Patch section.
+# If you ever need to change the ranges for patch numbers, do that in the %prep section as well
+# Unconditional patches 1-5000
 Patch0001: 0001-Revert-dracut-do-not-install-dracut-module-in-non-ho.patch
-# https://github.com/linux-rdma/rdma-core/pull/1803
-Patch0002: fix-comp-cntr-uint64.patch
-Patch9998: 9998-kernel-boot-Do-not-perform-device-rename-on-OPA-devi.patch
-Patch9999: 9999-udev-keep-NAME_KERNEL-as-default-interface-naming-co.patch
+# Fedora-only patches 9800-9899
+Patch9800: 9800-kernel-boot-Do-not-perform-device-rename-on-OPA-devi.patch
+# RHEL-only patches 9900-9999
+Patch9900: 9900-udev-keep-NAME_KERNEL-as-default-interface-naming-co.patch
 # Do not build static libs by default.
 %define with_static %{?_with_static: 1} %{?!_with_static: 0}
 
@@ -168,6 +171,8 @@ compatibility reasons.
 %package -n libibverbs
 Summary: A library and drivers for direct userspace use of RDMA hardware
 Requires: %{name}-common = %{version}-%{release}
+Provides: libbnxt_re = %{version}-%{release}
+Obsoletes: libbnxt_re < %{version}-%{release}
 Provides: libcxgb4 = %{version}-%{release}
 Obsoletes: libcxgb4 < %{version}-%{release}
 Provides: libefa = %{version}-%{release}
@@ -201,6 +206,7 @@ fast path operations.
 
 Device-specific plug-in ibverbs userspace drivers are included:
 
+- libbnxt_re: Broadcom NetXtreme-E RoCE device
 - libcxgb4: Chelsio T4 iWARP HCA
 - libefa: Amazon Elastic Fabric Adapter
 - libhfi1: Intel Omni-Path HFI
@@ -306,14 +312,14 @@ easy, object-oriented access to IB verbs.
 %endif
 
 %prep
-%setup -q
-%patch 0001 -p1
-%patch 0002 -p1
+# do not apply patches automatically at the setup stage
+%autosetup -N
+%autopatch -p1 -m 1 -M 5000
 %if 0%{?fedora}
-%patch 9998 -p1
+%autopatch -p1 -m 9800 -M 9899
 %endif
 %if 0%{?rhel}
-%patch 9999 -p1
+%autopatch -p1 -m 9900 -M 9999
 %endif
 
 %build
@@ -452,6 +458,7 @@ fi
 %config(noreplace) %{_sysconfdir}/modprobe.d/truescale.conf
 %{_unitdir}/rdma-hw.target
 %{_unitdir}/rdma-load-modules@.service
+%{_unitdir}/rdma-load-modules@.service.d
 %dir %{dracutlibdir}
 %dir %{dracutlibdir}/modules.d
 %dir %{dracutlibdir}/modules.d/50rdma
@@ -491,17 +498,20 @@ fi
 %endif
 %{_libdir}/lib*.so
 %{_libdir}/pkgconfig/*.pc
+%{_mandir}/man3/bnxt_re_dv*
 %{_mandir}/man3/efadv*
 %{_mandir}/man3/hnsdv*
 %{_mandir}/man3/ibv_*
 %{_mandir}/man3/ionic_dv*
 %{_mandir}/man3/rdma*
+%{_mandir}/man3/sa_key_*
 %{_mandir}/man3/umad*
 %{_mandir}/man3/*_to_ibv_rate.*
 %{_mandir}/man7/rdma_cm.*
 %{_mandir}/man3/manadv*
 %{_mandir}/man3/mlx5dv*
 %{_mandir}/man3/mlx4dv*
+%{_mandir}/man7/bnxt_re_dv*
 %{_mandir}/man7/efadv*
 %{_mandir}/man7/hnsdv*
 %{_mandir}/man7/ionicdv*
@@ -623,6 +633,7 @@ fi
 %files -n libibverbs
 %dir %{_sysconfdir}/libibverbs.d
 %dir %{_libdir}/libibverbs
+%{_libdir}/libbnxt_re.so.*
 %{_libdir}/libefa.so.*
 %{_libdir}/libhns.so.*
 %{_libdir}/libibverbs*.so.*

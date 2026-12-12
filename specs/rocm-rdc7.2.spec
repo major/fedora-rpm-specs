@@ -55,7 +55,7 @@
 
 Name:           rocm-rdc%{pkg_suffix}
 Version:        %{rocm_version}
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        ROCm Data Center Tool
 
 URL:            https://github.com/ROCm/%{upstreamname}
@@ -180,6 +180,9 @@ chmod a+x %{buildroot}%{pkg_prefix}/libexec/rdc/authentication/*.sh
 
 
 %changelog
+* Thu Nov 05 2026 Neil Hanlon <neil@shrug.pw> - 7.2.1-4
+- Rebuild for grpc 1.75.1
+
 * Fri Sep 25 2026 Benjamin A. Beasley <code@musicinmybrain.net> - 7.2.1-3
 - Rebuilt for abseil-cpp 20260817.0
 

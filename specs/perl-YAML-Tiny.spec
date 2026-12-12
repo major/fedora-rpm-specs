@@ -6,7 +6,7 @@
 %endif
 
 Name:           perl-YAML-Tiny
-Version:        1.77
+Version:        1.78
 Release:        1%{?dist}
 Summary:        Read/Write YAML files with as little code as possible
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -79,6 +79,10 @@ make test
 %{_mandir}/man3/YAML::Tiny.3*
 
 %changelog
+* Fri Dec 11 2026 Paul Howarth <paul@city-fan.org> - 1.78-1
+- Update to 1.78
+  - Fix more problematic regexes (CVE-2026-147836, CVE-2026-147837)
+
 * Tue Dec  8 2026 Paul Howarth <paul@city-fan.org> - 1.77-1
 - Update to 1.77 (rhbz#2594173)
   - Fix a problematic regex (CVE-2026-147192)

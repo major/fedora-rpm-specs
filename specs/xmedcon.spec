@@ -1,5 +1,5 @@
 Name:           xmedcon
-Version:        0.25.3
+Version:        0.26.2
 Release:        %autorelease
 Summary:        A medical image conversion utility and library
 
@@ -13,7 +13,7 @@ Summary:        A medical image conversion utility and library
 # spdx verified
 License:        GPL-2.0-or-later and LGPL-2.1-or-later AND LicenseRef-Fedora-Public-Domain
 URL:            http://xmedcon.sourceforge.net/
-Source0:        http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.bz2
+Source0:        http://downloads.sourceforge.net/%{name}/%{name}-%{version}-gtk3.tar.bz2
 Source1:        %{name}.desktop
 Patch0:         xmedcon-configure.patch
 
@@ -61,18 +61,24 @@ rm -rvf ./libs/tpc/
 # Removed the directories, so we stop Makefile from looking for them too
 sed -ibackup  -e 's/nifti// ' -e 's/tpc//' libs/Makefile.am
 
+# Modern libtpcimgio merged ecat7.h into libtpcimgio.h; provide a shim so
+# source/m-ecat72.c's #include "ecat7.h" still resolves
+echo '#include <libtpcimgio.h>' > source/ecat7.h
+# libtpcimgio.h includes tpcclibConfig.h which libtpcimgio-devel does not ship
+touch source/tpcclibConfig.h
+
+# Upstream installs a flat icon to @datadir@/icons; we ship the hicolor one
+sed -i 's|^icons_DATA = .*|icons_DATA =|' icons/Makefile.am
+
 # Hardcoded to lib, so I need to correct it everywhere
 # easier with sed rather than a patch
 sed -i \
        -e  "s|tpc_prefix/lib|tpc_prefix/%{_lib}|" \
        -e  "s|nifti_prefix/lib|nifti_prefix/%{_lib}|" configure.ac
 
-# usr/etc eh?
-sed -i 's|$(prefix)||' etc/Makefile.am
-
 %build
 autoreconf --install
-%configure --disable-static --disable-rpath --with-nifti-prefix=%{_prefix} --with-tpc-prefix=%{_prefix} --enable-shared --includedir=%{_includedir}/xmedcon
+%configure --disable-static --disable-rpath --with-nifti-prefix=%{_prefix} --with-tpc-prefix=%{_prefix} --enable-shared --includedir=%{_includedir}/xmedcon CPPFLAGS="-I$PWD/source"
 
 # Remove rpath
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
@@ -80,7 +86,7 @@ sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 
 # the shell script can get the value from the system insteasd of hard coding it
 # so we'll only have the one common script for all arches
-sed -i 's|@libdir@|$(rpm -E %{_libdir})|' xmedcon-config.in
+sed -i 's|@libdir@|$(rpm -E %{_libdir})|' scripts/xmedcon-config.in
 
 %make_build
 
@@ -97,7 +103,7 @@ mv -v $RPM_BUILD_ROOT/%{_includedir}/*.h $RPM_BUILD_ROOT/%{_includedir}/%{name}/
 # sed -i "s|m-depend\.h|m-depend-%{_arch}\.h|" $RPM_BUILD_ROOT/%{_includedir}/%{name}/m-defs.h
 
 install -d $RPM_BUILD_ROOT/%{_datadir}/icons/hicolor/48x48/apps/
-install -m 0644 -p etc/%{name}.png -t $RPM_BUILD_ROOT/%{_datadir}/icons/hicolor/48x48/apps/
+install -m 0644 -p icons/%{name}.png -t $RPM_BUILD_ROOT/%{_datadir}/icons/hicolor/48x48/apps/
 
 desktop-file-install                                    \
 --dir=${RPM_BUILD_ROOT}%{_datadir}/applications         \

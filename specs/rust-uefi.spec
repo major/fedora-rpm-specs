@@ -9,7 +9,7 @@
 %global unsupported_arches ppc64le s390x
 
 Name:           rust-uefi
-Version:        0.41.0
+Version:        0.42.0
 Release:        %autorelease
 Summary:        Safe, convenient, and performant abstractions for UEFI
 
@@ -90,6 +90,18 @@ This package contains library source intended for building other packages which
 use the "jiff02" feature of the "%{crate}" crate.
 
 %files       -n %{name}+jiff02-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+jiff10-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+jiff10-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "jiff10" feature of the "%{crate}" crate.
+
+%files       -n %{name}+jiff10-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+log-debugcon-devel

@@ -166,13 +166,13 @@ Summary: The Linux kernel
 %define specrpmversion 7.4.0
 %define specversion 7.4.0
 %define patchversion 7.4
-%define pkgrelease 0.rc6.261210g07aa4b02beee.49
+%define pkgrelease 0.rc6.261211gb3b75d4f18c4.50
 %define kversion 7
-%define tarfile_release 7.4-rc6-40-g07aa4b02beee
+%define tarfile_release 7.4-rc6-237-gb3b75d4f18c4
 # This is needed to do merge window version magic
 %define patchlevel 4
 # The Release tag, including the configurable %%{?dist} tag
-%define specrelease 0.rc6.261210g07aa4b02beee.49%{?buildid}%{?dist}
+%define specrelease 0.rc6.261211gb3b75d4f18c4.50%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 7.4.0
 
@@ -4580,9 +4580,18 @@ fi\
 #
 #
 %changelog
-* Thu Dec 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.07aa4b02beee.49]
+* Fri Dec 11 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.4.0-0.rc6.261211gb3b75d4f18c4.50]
+- Fedora config updates for 7.4 (Justin M. Forbes)
+
+* Fri Dec 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b3b75d4f18c4.50]
 - Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
 - sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+
+* Fri Dec 11 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.b3b75d4f18c4.49]
+- redhat: def_variants.yaml.rhel: pin modules-partner kmods (Jan Stancek)
+- redhat/configs: automotive: enable Toradex i.MX8MP RTCs (Jared Kangas)
+- redhat/configs: disable dm-era and dm-switch in RHEL (Benjamin Marzinski)
+- Linux v7.4.0-0.rc6.b3b75d4f18c4
 
 * Thu Dec 10 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc6.07aa4b02beee.48]
 - redhat/configs: simplify CONFIG_QCOM_SOC selection (Eric Chanudet)

@@ -1,4 +1,4 @@
-%define rdnn        org.kde.drawy
+%define rdnn          org.kde.drawy
 
 # libdrawyconfig has no SOVERSION upstream, and none of the drawy libraries are
 # meant to be linked against by other packages (no CMake config or pkgconfig
@@ -8,7 +8,7 @@
 %global privatelibdir %{_libdir}/%{name}
 
 Name:           drawy
-Version:        1.0.2
+Version:        1.1.0
 Release:        %autorelease
 Summary:        Your handy, infinite, brainstorming tool
 # primary license: GPL-3.0-or-later
@@ -28,6 +28,10 @@ Source:         %{url}/-/archive/v%{version}/drawy-v%{version}.tar.gz
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
 
+# Drawy version fix for about menu and .so files
+# https://invent.kde.org/graphics/drawy/-/merge_requests/558
+Patch0: drawy_version.patch
+
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  extra-cmake-modules
@@ -46,6 +50,7 @@ BuildRequires:  cmake(KF6IconThemes)
 BuildRequires:  cmake(KF6SyntaxHighlighting)
 BuildRequires:  cmake(KF6WidgetsAddons)
 BuildRequires:  cmake(KF6XmlGui)
+BuildRequires:  cmake(KF6Sonnet)
 BuildRequires:  pkgconfig(libzstd)
 # for the update-mime-database probed by ECM's FindSharedMimeInfo
 BuildRequires:  shared-mime-info

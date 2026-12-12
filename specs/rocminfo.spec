@@ -53,7 +53,7 @@ Version:    %{rocm_version}
 %if %{with preview}
 Release:    0%{?dist}
 %else
-Release:    1%{?dist}
+Release:    %autorelease
 %endif
 
 Summary:    ROCm system info utility
@@ -84,12 +84,7 @@ ROCm system info utility
 %prep
 %autosetup -p1 -n %{upstreamname}
 
-%if 0%{?fedora} || 0%{?rhel}
 %{__python3} %{_rpmconfigdir}/redhat/pathfix.py -i %{__python3} rocm_agent_enumerator
-%else
-# suse
-sed -i -e 's@/usr/bin/env python3@/usr/bin/python3@' rocm_agent_enumerator
-%endif
 
 %build
 %cmake \
@@ -118,66 +113,4 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/*/*/License.txt
 %{pkg_prefix}/bin/rocminfo
 
 %changelog
-* Fri Nov 27 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Fri Oct 9 2026 Tom Rix <Tom.Rix@amd.com> - 10.1-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.0-1
-- Update to 10.0
-
-* Fri Aug 7 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Tue Jun 2 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- merge compat changes
-
-* Thu Mar 5 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Add --with preview
-
-* Thu Feb 12 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Update license
-
-* Mon Jan 26 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Thu Jan 1 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.0-3
-- Fix OpenSUSE
-
-* Tue Dec 16 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Add --with compat
-
-* Thu Oct 30 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Thu Sep 18 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-- Fix python path on SUSE
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-3
-- Add Fedora copyright
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Sat Apr 19 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Sat Jan 18 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Sat Dec 7 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3.0
-
-* Sat Nov 9 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
-
-
-
+%autochangelog

@@ -21,16 +21,18 @@
 # using the upstream “release” tarball with pre-generated C source and header
 # files included.
 
-# This package is a dependency of libgit2 which in turn is one of rpmautospec.
-# When upgrading to a version with a new soname, this package needs to provide
-# both in order to bootstrap itself and libgit2. Set %%bootstrap and
-# %%previous_so_version for this (and unset and rebuild later).
+# This package is a dependency of libgit2 (currently: libgit2_1.9) which in
+# turn is one of python-rpmautospec. When upgrading to a version with a new
+# soname, this package needs to provide both in order to bootstrap itself and
+# at least the versioned libgit2 package that is a dependency for
+# python-rpmautospec. Set %%bootstrap and %%previous_so_version for this (and
+# unset and rebuild later).
 %bcond bootstrap 0
 
 Name:           llhttp
-Version:        9.4.4
-%global so_version 9.4
-%global previous_so_version 9.3
+Version:        9.5.0
+%global so_version 9.5
+%global previous_so_version 9.4
 Release:        %autorelease
 Summary:        Port of http_parser to llparse
 

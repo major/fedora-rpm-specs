@@ -2,7 +2,7 @@
 
 Name:           hash-o-matic
 Version:        1.0.1
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        KDE file checksum utility
 License:        LGPL-2.0-or-later AND LGPL-2.1-or-later AND CC0-1.0 AND BSD-2-Clause
 URL:            https://apps.kde.org/hashomatic/
@@ -72,6 +72,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/%{app_id}.
 
 
 %changelog
+* Fri Dec 11 2026 Jan Grulich <jgrulich@redhat.com> - 1.0.1-10
+- Rebuild (libkleo)
+
 * Mon Dec 07 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 1.0.1-9
 - Rebuilt (libkleo)
 

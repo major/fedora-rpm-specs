@@ -1,7 +1,7 @@
 %global         majorminor      1.0
 
 Name:           gstreamer1-doc
-Version:        1.28.9
+Version:        1.28.10
 Release:        1%{?dist}
 BuildArch:      noarch
 Summary:        GStreamer documentation
@@ -42,6 +42,9 @@ mv $RPM_BUILD_ROOT%{_datadir}/gtk-doc/html/GStreamer-%{majorminor}/GStreamer.dev
 %{_datadir}/gtk-doc/html/GStreamer-%{majorminor}/
 
 %changelog
+* Fri Dec 11 2026 Gwyn Ciesla <gwync@protonmail.com> - 1.28.10-1
+- 1.28.10
+
 * Fri Nov 06 2026 Gwyn Ciesla <gwync@protonmail.com> - 1.28.9-1
 - 1.28.9
 

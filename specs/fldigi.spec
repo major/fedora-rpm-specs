@@ -3,7 +3,7 @@
 
 Name:           fldigi
 Version:        4.2.13
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Digital modem program for Linux
 
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-3.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND GPL-2.0-only AND BSL-1.0 AND MIT-0 AND LGPL-3.0-only AND GPL-1.0-only AND Apache-2.0
@@ -15,6 +15,8 @@ Source0:        https://www.w1hkj.org/alpha/%{name}/%{name}-%{version}.tar.gz
 Source0:        https://www.w1hkj.org/files/%{name}/%{name}-%{version}.tar.gz
 %endif
 Source100:      fldigi.appdata.xml
+
+Patch0:         fldigi-combo.patch
 
 ExcludeArch:    i686
 
@@ -115,6 +117,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/appdata/*.appdata.
 
 
 %changelog
+* Fri Dec 11 2026 Richard Shaw <hobbes1069@gmail.com> - 4.2.13-2
+- Add patch to deal with assert crash in combo.cxx.
+
 * Fri Jul 31 2026 Richard Shaw <hobbes1069@gmail.com> - 4.2.13-1
 - Update to 4.2.13.
 

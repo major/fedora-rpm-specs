@@ -8,7 +8,7 @@
 Name:           perl-BSD-Resource
 Version:        1.291.100
 %global module_version 1.2911
-Release:        33%{?dist}
+Release:        34%{?dist}
 Summary:        BSD process resource limit and priority functions
 # No matter what the pm and xs headers say, this is stated in the POD and,
 # according to upstream changelog for 1.2905, is correct.
@@ -19,9 +19,9 @@ Source0:        https://cpan.metacpan.org/authors/id/J/JH/JHI/BSD-Resource-%{mod
 BuildRequires:  findutils
 BuildRequires:  gcc
 BuildRequires:  make
-BuildRequires:  perl-interpreter
 BuildRequires:  perl-devel
 BuildRequires:  perl-generators
+BuildRequires:  perl-interpreter
 BuildRequires:  perl(Config)
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
 BuildRequires:  perl(File::Basename)
@@ -45,8 +45,24 @@ BuildRequires:  perl(Test::Pod::Coverage)
 A module providing an interface for testing and setting process limits
 and priorities.
 
+%package tests
+Summary:        Tests for %{name}
+BuildArch:      noarch
+Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       perl-Test-Harness
+
+%description tests
+Tests from %{name}. Execute them
+with "%{_libexecdir}/%{name}/test".
+
 %prep
 %setup -q -n BSD-Resource-%{module_version} 
+
+# Help generators to recognize Perl scripts
+for F in t/*.t; do
+    perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!.*perl\b}{$Config{startperl}}' "$F"
+    chmod +x "$F"
+done
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor OPTIMIZE="%{optflags}" NO_PACKLIST=1
@@ -57,6 +73,16 @@ make pure_install DESTDIR=%{buildroot}
 find %{buildroot} -type f -name '*.bs' -a -size 0 -delete
 %{_fixperms} %{buildroot}/*
 
+# Install tests
+mkdir -p %{buildroot}%{_libexecdir}/%{name}
+cp -a t %{buildroot}%{_libexecdir}/%{name}
+rm %{buildroot}%{_libexecdir}/%{name}/t/pod*
+cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
+#!/bin/sh
+cd %{_libexecdir}/%{name} && exec prove -I . -j "$(getconf _NPROCESSORS_ONLN)"
+EOF
+chmod +x %{buildroot}%{_libexecdir}/%{name}/test
+
 %check
 make test
 
@@ -64,9 +90,15 @@ make test
 %doc ChangeLog README
 %{perl_vendorarch}/BSD/
 %{perl_vendorarch}/auto/BSD/
-%{_mandir}/man3/*
+%{_mandir}/man3/BSD::Resource*
+
+%files tests
+%{_libexecdir}/%{name}
 
 %changelog
+* Fri Dec 11 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.291.100-34
+- Package tests
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.291.100-33
 - Perl 5.44 rebuild
 

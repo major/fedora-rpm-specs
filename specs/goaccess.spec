@@ -2,7 +2,7 @@
 %bcond_without zlib
 
 Name:           goaccess
-Version:        1.12
+Version:        1.13.1
 Release:        %autorelease
 Summary:        Real-time web log analyzer and interactive viewer
 # Main code and khash.h are MIT

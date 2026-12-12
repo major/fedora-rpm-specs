@@ -3,7 +3,7 @@
 
 Name:           nginx-mod-vts
 Version:        0.2.7
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Nginx virtual host traffic status module
 
 License:        BSD-2-Clause
@@ -44,6 +44,9 @@ popd
 
 
 %changelog
+* Sat Dec 12 2026 Felix Kaechele <felix@kaechele.ca> - 0.2.7-6
+- Rebuild for 1.30.9
+
 * Thu Nov 26 2026 Felix Kaechele <felix@kaechele.ca> - 0.2.7-5
 - Rebuild for 1.30.8
 

@@ -2,7 +2,7 @@
 
 Name:           nginx-mod-naxsi
 Version:        1.6
-Release:        25%{?dist}
+Release:        26%{?dist}
 Summary:        nginx web application firewall module
 # Automatically converted from old format: GPLv3 - review is highly recommended.
 License:        GPL-3.0-only
@@ -51,6 +51,9 @@ install -m0755 naxsi_rules/naxsi_core.rules %{buildroot}%{_datadir}/nginx/naxsi/
 
 
 %changelog
+* Sat Dec 12 2026 Felix Kaechele <felix@kaechele.ca> - 1.6-26
+- Rebuild for 1.30.9
+
 * Thu Nov 26 2026 Felix Kaechele <felix@kaechele.ca> - 1.6-25
 - Rebuild for 1.30.8
 

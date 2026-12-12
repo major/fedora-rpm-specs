@@ -5,7 +5,7 @@
 %global crate cliclack
 
 Name:           rust-cliclack
-Version:        0.5.7
+Version:        0.5.8
 Release:        %autorelease
 Summary:        Beautiful, minimal, opinionated CLI prompts inspired by the Clack NPM package
 
@@ -45,6 +45,18 @@ This package contains library source intended for building other packages which
 use the "default" feature of the "%{crate}" crate.
 
 %files       -n %{name}+default-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+unicode-linebreak-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+unicode-linebreak-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "unicode-linebreak" feature of the "%{crate}" crate.
+
+%files       -n %{name}+unicode-linebreak-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep

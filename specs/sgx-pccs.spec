@@ -1,6 +1,6 @@
 
 # Change after running pccs-nodejs-bundler
-%global node_modules_date 20261207
+%global node_modules_date 20261211
 
 %global with_sysusers_scripts 0
 %if 0%{?rhel} == 9
@@ -9,7 +9,7 @@
 
 
 Name: sgx-pccs
-Version: 1.27
+Version: 1.28
 Release: %autorelease
 # The PCCS service was previously bundled in linux-sgx RPMs,
 # whose versioning follows the SGX versions.
@@ -49,7 +49,7 @@ License: %{shrink:
   MIT AND
 
   %dnl node_modules
-  Unlicense AND
+  PSF-2.0
 
   %dnl node_modules
   WTFPL
@@ -75,9 +75,7 @@ Source4: pccs-%{version}-%{node_modules_date}-node-modules.tar.xz
 # Maintained in https://github.com/berrange/confidential-computing.tee.dcap.pccs/tree/dist-git-<version>
 #
 Patch: 0001-service-sanitize-paths-to-all-resources.patch
-Patch: 0002-service-update-sqlite3-to-6.0.0-series-force-newer-d.patch
-Patch: 0003-Update-tar-override-and-re-run-npm-audit-fix.patch
-
+Patch: 0002-Update-sqlite3-mysql2-tar-glob-minimatch-NPM-modules.patch
 
 %if 0%{?fedora} >= 45 || 0%{?rhel} >= 11
 Requires: nodejs26

@@ -44,30 +44,15 @@
 %global pkg_suffix %{nil}
 %endif
 
-%if 0%{?suse_version}
-# 15.6
-# rocm-runtime.x86_64: E: shlib-policy-name-error (Badness: 10000) libhsa-runtime64-1
-# Your package contains a single shared library but is not named after its SONAME.
-%global pkg_name libhsa-runtime64-1%{pkg_suffix}
-# [  130s] libhsa-runtime64-1-static.x86_64: E: lto-no-text-in-archive (Badness: 10000) /usr/lib64/libhsakmt.a
-# [  130s] This archive does not contain a non-empty .text section.  The archive was not
-# [  130s] created with -ffat-lto-objects option.
-#
-# Disable building static on SUSE
-%bcond_with static
-%else
-%global pkg_name rocm-runtime%{pkg_suffix}
 %bcond_without static
-%endif
-
 %bcond_without kfdtest
 
-Name:       %{pkg_name}
+Name:       rocm-runtime%{pkg_suffix}
 Version:    %{rocm_version}
 %if %{with preview}
-Release:        0%{?dist}
+Release:    0%{?dist}
 %else
-Release:        1%{?dist}
+Release:    %autorelease
 %endif
 Summary:    ROCm Runtime Library
 
@@ -96,24 +81,11 @@ BuildRequires:  rocm-compilersupport%{pkg_suffix}-macros
 BuildRequires:  rocm-filesystem%{pkg_suffix}
 BuildRequires:  rocm-device-libs%{pkg_suffix}
 BuildRequires:  libzstd-devel
-
-%if 0%{?suse_version}
-BuildRequires:  libelf-devel
-BuildRequires:  libnuma-devel
-BuildRequires:  zlib-devel
-%if %{suse_version} > 1500
-BuildRequires:  xxd
-%else
-BuildRequires:  vim
-%endif
-%else
 BuildRequires:  elfutils-libelf-devel
 BuildRequires:  numactl-devel
 BuildRequires:  vim-common
-%endif
 
 Requires:   rocm-filesystem%{pkg_suffix}
-Provides:   rocm-runtime%{pkg_suffix} = %{version}-%{release}
 
 %description
 The ROCm Runtime Library is a thin, user-mode API that exposes the necessary
@@ -183,12 +155,7 @@ export PATH=%{rocmllvm_bindir}:$PATH
 %cmake_build
 
 %if %{with kfdtest}
-%if 0%{?suse_version}
-cd ..
-export LIBHSAKMT_PATH=$(pwd)/build/libhsakmt/archive
-%else
 export LIBHSAKMT_PATH=$(pwd)/%__cmake_builddir/libhsakmt/archive
-%endif
 cd libhsakmt/tests/kfdtest
 %cmake \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -248,119 +215,4 @@ rm -f %{buildroot}%{pkg_prefix}/%{pkg_libdir}/pkgconfig/libhsakmt.pc
 %endif
 
 %changelog
-* Fri Nov 27 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Fri Oct 9 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Fri Aug 7 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Tue Jun 2 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.1-3
-- merge compat changes
-
-* Thu Apr 30 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.1-2
-- Add requires for kfdtest
-
-* Tue Mar 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.1-1
-- Update to 7.2.1
-
-* Thu Mar 5 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Add --with preview
-
-* Thu Feb 12 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Update license
-
-* Mon Jan 26 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.1-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Thu Jan 1 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.1-5
-- Add --with static
-- Disable packaging libhsakmt.a on SUSE
-
-* Tue Dec 16 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-4
-- Enable --with compat
-
-* Fri Dec 12 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-3
-- Enable hsakmt
-
-* Mon Dec 8 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-2
-- Fix misreported gfx1151 memory size
-
-* Wed Nov 26 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-1
-- Update to 7.1.1
-
-* Thu Oct 30 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Fri Oct 10 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-2
-- Update to 7.0.2
-
-* Thu Sep 18 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-- Remove compat gcc
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-5
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-4
-- Simplify file removal
-
-* Fri Aug 22 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-3
-- export the hsakmt headers
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Tue Jul 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.2-1
-- Update to 6.4.2
-
-* Thu May 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.1-1
-- Update to 6.4.1
-
-* Wed Apr 16 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.0-1
-- Update to 6.4.0
-
-* Thu Mar 13 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-5
-- Build kfdtest for SUSE
-
-* Thu Mar 13 2025 Christian Goll <cgoll@suse.com> - 6.3.2-4
-- Explicit require zlib-devel for SLE 15.6
-
-* Tue Mar 04 2025 Benjamin A. Beasley <code@musicinmybrain.net> - 6.3.2-3
-- Fix the upgrade path for hsakmt-devel
-
-* Sun Feb 9 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-2
-- Fix SLE 15.6
-
-* Sun Feb 2 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-1
-- Update to 6.3.2
-
-* Sat Jan 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.1-3
-- gcc 15 include cstdint
-
-* Thu Jan 9 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.1-2
-- Use compat gcc
-
-* Sun Dec 22 2024 Tom Rix <Tom.Rix@amc.com> - 6.3.1-1
-- Update to 6.3.1
-
-* Fri Dec 20 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- Link kfdtest with static llvm libs
-
-* Sat Dec 7 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Sun Nov 3 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
-
+%autochangelog

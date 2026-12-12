@@ -28,7 +28,7 @@
 %define baseversion 9.2
 # get bug url from /etc/os-release
 %define bugurl %(source /etc/os-release; echo ${BUG_REPORT_URL})
-%define patchlevel 1302
+%define patchlevel 1514
 %define vimdir vim92
 
 %if %{with desktop_file}
@@ -40,7 +40,7 @@ Summary: The VIM editor
 URL:     https://www.vim.org/
 Name: vim
 Version: %{baseversion}.%{patchlevel}
-Release: 3%{?dist}
+Release: 1%{?dist}
 Epoch: 2
 # swift.vim contains Apache 2.0 with runtime library exception:
 # which is taken as Apache-2.0 WITH Swift-exception - reported to legal as https://gitlab.com/fedora/legal/fedora-license-data/-/issues/188
@@ -1068,6 +1068,9 @@ install -p -m644 %{SOURCE11} %{buildroot}/%{_datadir}/fish/vendor_conf.d/vim-def
 
 
 %changelog
+* Fri Dec 11 2026 Zdenek Dohnal <zdohnal@redhat.com> - 2:9.2.1514-1
+- patchlevel 1514
+
 * Mon Nov 23 2026 Zdenek Dohnal <zdohnal@redhat.com> - 2:9.2.1302-3
 - fix vi->vim alias on systems which have /usr/sbin earlier in PATH (fedora#2577396)
 - fix errors reported by rpmlint

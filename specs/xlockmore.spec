@@ -14,8 +14,10 @@ BuildRequires: motif-devel gtk2-devel
 BuildRequires: libXau-devel
 Patch0: xlockmore-ignore-void.patch
 %if 0%{?rhel}
-Requires: gnome-icon-theme
+%global lock_icon system-lock-screen
+Requires: adwaita-icon-theme
 %else
+%global lock_icon gnome-lockscreen
 Requires: gnome-icon-theme-legacy
 %endif
 
@@ -87,7 +89,7 @@ cat >> %{buildroot}%{_datadir}/applications/%{name}.desktop << EOF
 Name=Xlock
 Comment=Screen Saver
 Encoding=UTF-8
-Icon=gnome-lockscreen
+Icon=%{lock_icon}
 Exec=xlock
 Terminal=false
 Type=Application

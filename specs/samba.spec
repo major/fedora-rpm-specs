@@ -140,7 +140,7 @@
 %bcond varlink 0
 %endif
 
-%global samba_version 4.25.2
+%global samba_version 4.25.3
 
 # The release field is extended:
 # <pkgrel>[.<extraver>][.<snapinfo>]%%{?dist}[.<minorbump>]
@@ -756,7 +756,7 @@ Samba VFS module for Ceph distributed storage system integration.
 %endif
 
 %if %{with vfs_ceph_rgw}
-%package vfs-ceph-rgw
+%package vfs-cephrgw
 Summary: Samba VFS module for exporting Ceph-RGW buckets
 Requires: %{name} = %{samba_depver}
 Requires: %{name}-client-libs = %{samba_depver}
@@ -765,8 +765,10 @@ Requires: libldb = %{samba_depver}
 Requires: libwbclient = %{samba_depver}
 
 Provides: bundled(libreplace) = %{samba_depver}
+Provides: samba-vfs-ceph-rgw = %{samba_depver}
+Obsoletes: samba-vfs-ceph-rgw < %{samba_depver}
 
-%description vfs-ceph-rgw
+%description vfs-cephrgw
 Samba VFS module for exporting Ceph-RGW buckets.
 #endif with vfs_ceph_rgw
 %endif
@@ -1577,6 +1579,7 @@ install -d -m 0755 %{buildroot}%{_tmpfilesdir}
 echo "d /run/samba  755 root root" > %{buildroot}%{_tmpfilesdir}/samba.conf
 %if %{with clustering}
 echo "d /run/ctdb 755 root root" > %{buildroot}%{_tmpfilesdir}/ctdb.conf
+echo "d /run/samba/ctdb 755 root root" >> %{buildroot}%{_tmpfilesdir}/ctdb.conf
 %endif
 
 install -d -m 0755 %{buildroot}%{_sysusersdir}
@@ -2578,7 +2581,7 @@ fi
 
 ### VFS-CEPH-RGW
 %if %{with vfs_ceph_rgw}
-%files vfs-ceph-rgw
+%files vfs-cephrgw
 %{_libdir}/samba/vfs/ceph_rgw.so
 %{_mandir}/man8/vfs_ceph_rgw.8*
 %endif
@@ -4099,6 +4102,7 @@ fi
 %dir %{_localstatedir}/lib/ctdb/persistent
 %dir %{_localstatedir}/lib/ctdb/state
 %dir %{_localstatedir}/lib/ctdb/volatile
+%dir %{_localstatedir}/lib/samba/lock/ctdb
 
 %{_mandir}/man1/ctdb.1.gz
 %{_mandir}/man1/ctdb_diagnostics.1.gz
@@ -4114,6 +4118,7 @@ fi
 %{_mandir}/man7/ctdb-statistics.7.gz
 
 %ghost %dir /run/ctdb
+%ghost %dir /run/samba/ctdb
 
 %{_tmpfilesdir}/ctdb.conf
 

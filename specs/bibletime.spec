@@ -6,6 +6,8 @@ License:        GPL-2.0-only
 URL:            https://www.bibletime.info/
 Source0:        https://github.com/%{name}/%{name}/releases/download/v%{version}/%{name}-%{version}.tar.xz
 Patch:          bibletime-c++20-spaceship.patch
+# Downstream patch to fix the build against Qt 6.12
+Patch:          bibletime-qt6.12-qlist-append.patch
 
 # These lack qtwebengine/qtwebkit
 ExclusiveArch:  %{qt6_qtwebengine_arches}

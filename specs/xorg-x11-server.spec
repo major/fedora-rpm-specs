@@ -128,7 +128,6 @@ Common files shared among all X servers.
 %package        Xorg
 Summary:        Xorg X server
 Requires:       libEGL
-Requires:       system-setup-keyboard
 Requires:       xorg-x11-drv-libinput
 Requires:       xorg-x11-server-common >= %{version}-%{release}
 Provides:       Xorg = %{version}-%{release}

@@ -29,7 +29,7 @@
 #global shortcommit %(c=%{gitcommit}; echo ${c:0:5})
 
 Name:           gstreamer1-plugins-bad-free
-Version:        1.28.9
+Version:        1.28.10
 Release:        1%{?dist}
 Summary:        GStreamer streaming media framework "bad" plugins
 
@@ -930,6 +930,9 @@ EOF
 
 
 %changelog
+* Fri Dec 11 2026 Gwyn Ciesla <gwync@protonmail.com> - 1.28.10-1
+- 1.28.10
+
 * Fri Nov 06 2026 Gwyn Ciesla <gwync@protonmail.com> - 1.28.9-1
 - 1.28.9
 

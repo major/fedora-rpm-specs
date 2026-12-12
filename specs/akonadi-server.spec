@@ -64,6 +64,10 @@ BuildRequires:  cmake(KAccounts6)
 BuildRequires:  systemd
 BuildRequires:  systemd-rpm-macros
 
+%if 0%{?rhel} && 0%{?rhel} == 10
+BuildRequires:  python3-wheel
+%endif
+
 %if ! 0%{?flatpak}
 BuildRequires: mariadb-server
 %endif

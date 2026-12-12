@@ -1,7 +1,7 @@
 %bcond check 1
 
 Name:           ruff
-Version:        0.17.6
+Version:        0.17.7
 # The ruff package has a permanent exception to the Updates Policy in Fedora,
 # so it can be updated in stable releases across SemVer boundaries (subject to
 # good judgement and actual compatibility of any reverse dependencies). See
@@ -13,11 +13,11 @@ Release:        %autorelease
 Summary:        Extremely fast Python linter and code formatter
 
 # Get this from ruff/crates/ty_vendored/vendor/typeshed/source_commit.txt.
-%global typeshed_rev 2e4d4dcf657f82305709bbe3e86bca4d27d4dd46
+%global typeshed_rev b58c757d72b22ec66223429669a91a86fd18ec7d
 # The typeshed project as a whole has never been versioned.
 %global typeshed_baseversion 0
 # Inspect https://github.com/python/typeshed/commit/%%{typeshed_rev}.
-%global typeshed_snapdate 20261030
+%global typeshed_snapdate 20261130
 
 # The license of the ruff project is MIT, except:
 #

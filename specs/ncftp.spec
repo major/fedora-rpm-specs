@@ -3,7 +3,7 @@
 Summary: Improved console FTP client
 Name: ncftp
 Version: 3.3.0
-Release: 5%{?dist}
+Release: 6%{?dist}
 Epoch: 2
 License: ClArtistic AND NTP
 URL: http://www.ncftp.com/ncftp/
@@ -56,6 +56,9 @@ make install DESTDIR=%{buildroot}
 
 
 %changelog
+* Fri Dec 11 2026 Gwyn Ciesla <gwync@protonmail.com> - 2:3.3.0-6
+- Patch correction
+
 * Wed Dec 09 2026 Gwyn Ciesla <gwync@protonmail.com> - 2:3.3.0-5
 - Patch for tab-completion bug, 2573514.
 

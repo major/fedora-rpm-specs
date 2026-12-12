@@ -4,13 +4,19 @@
 
 Name:          mingw-%{pkgname}
 Version:       3.5.30
-Release:       2%{?dist}
+Release:       3%{?dist}
 Summary:       MinGW Windows %{pkgname} library
 
 BuildArch:     noarch
 License:       GPL-2.0-or-later
 URL:           http://djvu.sourceforge.net/
 Source0:       http://downloads.sourceforge.net/djvu/%{pkgname}-%{version}.tar.gz
+# Backport fix for CVE-2026-146832 and CVE-2026-145799
+# https://sourceforge.net/p/djvu/djvulibre-git/ci/5099075399386c6878e29cc925003ca9c963d4ad/
+Patch:         CVE-2026-146832_CVE-2026-145799.patch
+# Backport fix for CVE-2026-145798
+# https://sourceforge.net/p/djvu/djvulibre-git/ci/68d71aaf9e07091cb7b7443b2dab91891e4d99b9/
+Patch:         CVE-2026-145798.patch
 
 BuildRequires: automake autoconf libtool make
 
@@ -104,6 +110,9 @@ rm -rf %{buildroot}%{mingw64_datadir}
 %{mingw64_bindir}/*.exe
 
 %changelog
+* Fri Dec 11 2026 Sandro Mani <manisandro@gmail.com> - 3.5.30-3
+- Backport fixes for CVE-2026-146832, CVE-2026-145798, CVE-2026-145799
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.5.30-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

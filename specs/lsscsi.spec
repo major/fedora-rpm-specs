@@ -1,7 +1,7 @@
 Summary:        List SCSI devices (or hosts) and associated information
 Name:           lsscsi
 Version:        0.33
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        GPL-2.0-or-later AND BSD-2-Clause
 # official git repository: https://github.com/doug-gilbert/lsscsi
 URL:            https://github.com/doug-gilbert/lsscsi
@@ -13,6 +13,13 @@ Patch0: 0001-Fix-version-to-say-release-and-bump-version-to-0.33.patch
 # https://github.com/doug-gilbert/lsscsi/pull/19
 # lsscsi: fix off-by-one in --sysfsroot sg_strscpy
 Patch1: 0002-lsscsi-fix-off-by-one-in-sysfsroot-sg_strscpy.patch
+# https://redhat.atlassian.net/browse/RHEL-297835
+# lsscsi: fix uninitialized buffer printed in -lll/-L output
+Patch2: RHEL-297835-lsscsi-fix-uninitialized-buffer-printed-in-lll-L-out.patch
+# https://redhat.atlassian.net/browse/RHEL-302685
+# lsscsi: fix two static-analysis findings
+Patch3: RHEL-302685-lsscsi-fix-two-static-analysis-findings.patch
+
 
 BuildRequires:  gcc
 BuildRequires:  make
@@ -24,7 +31,7 @@ BuildRequires:  libtool
 Uses information provided by the sysfs pseudo file system in Linux kernel
 2.6 series to list SCSI devices or all SCSI hosts. Includes a "classic"
 option to mimic the output of "cat /proc/scsi/scsi" that has been widely
-used prior to the lk 2.6 series.
+used prior to the Linux kernel 2.6 series.
 
 Author:
 --------
@@ -56,6 +63,10 @@ autoreconf -vfi
 
 
 %changelog
+* Fri Dec 11 2026 Paul Evans <pevans@redhat.com> - 0.33-2
+- lsscsi: fix uninitialized buffer printed in -lll/-L output (RHEL-297835)
+- lsscsi: fix two static-analysis findings (RHEL-302685)
+
 * Tue Sep 29 2026 Paul Evans <pevans@redhat.com> - 0.33-1
 - update to version 0.33 (rhbz#2535924)
 - Fix --version to say 'release' and bump version to 0.33 (gh#doug-gilbert/lsscsi#17)

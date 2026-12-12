@@ -13,7 +13,12 @@ BuildRequires:  boost-devel
 
 BuildRequires:  cmake(Qt6Widgets)
 
+# Use gpgme2 for epel10
+%if 0%{?rhel} && 0%{?rhel} == 10
+BuildRequires:  gpgme2pp-devel
+%else
 BuildRequires:  gpgmepp-devel >= 1.7.1
+%endif
 BuildRequires:  cmake(QGpgmeQt6)
 # workaround gpgmepp-devel missing Requires: libassuan-devel for now
 BuildRequires:  libassuan-devel

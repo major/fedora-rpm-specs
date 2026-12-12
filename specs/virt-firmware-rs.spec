@@ -18,7 +18,7 @@ BuildRequires:  rust-std-static-x86_64-unknown-uefi
 %endif
 
 Name:           virt-firmware-rs
-Version:        26.11
+Version:        26.12
 Release:        %autorelease
 Summary:        Tools for EFI and virtual machine firmware
 
@@ -98,6 +98,7 @@ install -v -m 755 target/rpm/check-sb-signature %{buildroot}%{_bindir}
 install -v -m 755 target/rpm/mini-bootcfg %{buildroot}%{_bindir}
 install -v -m 755 target/rpm/virt-fw-vars-setup %{buildroot}%{_bindir}
 install -v -m 755 target/rpm/uefi-boot-menu %{buildroot}%{_bindir}/uefi-boot-menu-rs
+install -v -m 755 target/rpm/dump-ecit %{buildroot}%{_bindir}
 install -v -m 755 target/rpm/igvm-inspect %{buildroot}%{_bindir}
 install -v -m 755 target/rpm/igvm-wrap %{buildroot}%{_bindir}
 install -v -m 755 target/rpm/igvm-update %{buildroot}%{_bindir}
@@ -150,6 +151,7 @@ mv %{buildroot}%{_mandir}/man1/uefi-boot-menu.1 \
 %{_bindir}/igvm-inspect
 %{_bindir}/igvm-wrap
 %{_bindir}/igvm-update
+%{_bindir}/dump-ecit
 %{_mandir}/man1/*
 /etc/bash_completion.d/virt-firmware-rs.bash
 

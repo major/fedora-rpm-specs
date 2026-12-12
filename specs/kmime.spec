@@ -1,6 +1,6 @@
 Name:    kmime
 Version: 26.04.3
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: The KMime Library
 
 License: BSD-3-Clause AND CC0-1.0 AND LGPL-2.0-only AND LGPL-2.0-or-later
@@ -54,6 +54,7 @@ Developer Documentation files for %{name} for use with KDevelop or QtCreator.
 # Deleting some optional/inconsequential files so this package co-installs with
 # kf6-kmime
 rm -f %{buildroot}%{_kf6_datadir}/locale/ug/LC_MESSAGES/libkmime6_qt.qm
+rm -f %{buildroot}%{_kf6_datadir}/locale/sr*/LC_MESSAGES/libkmime6_qt.qm
 rm -f %{buildroot}%{_kf6_datadir}/qlogging-categories6/kmime.categories
 
 %find_lang libkmime6 --with-qt
@@ -70,6 +71,9 @@ rm -f %{buildroot}%{_kf6_datadir}/qlogging-categories6/kmime.categories
 %files doc
 
 %changelog
+* Fri Dec 11 2026 Jan Grulich <jgrulich@redhat.com> - 26.04.3-4
+- Drop Serbian translations conflicting with kf6-kmime
+
 * Sat Aug 01 2026 Steve Cossette <farchord@gmail.com> - 26.04.3-3
 - Fix for co-installability with kf6-kmime
 

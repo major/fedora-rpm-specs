@@ -5,7 +5,7 @@
 %global crate siphasher
 
 Name:           rust-siphasher
-Version:        1.0.4
+Version:        1.0.5
 Release:        %autorelease
 Summary:        SipHash-2-4 and SipHash-1-3 keyed hash functions in pure Rust
 
