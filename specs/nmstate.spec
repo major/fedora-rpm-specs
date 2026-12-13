@@ -2,7 +2,7 @@
 %define libname libnmstate
 
 Name:           nmstate
-Version:        2.2.62
+Version:        2.2.64
 Release:        %autorelease
 Summary:        Declarative network manager API
 License:        Apache-2.0 AND LGPL-2.1-or-later
@@ -11,8 +11,9 @@ Source0:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.g
 Source1:        %{url}/releases/download/v%{version}/%{srcname}-%{version}.tar.gz.asc
 Source2:        https://nmstate.io/nmstate.gpg
 Source3:        %{url}/releases/download/v%{version}/%{srcname}-vendor-%{version}.tar.xz
-# Remove this patch once Fedora shipps rust-toml 1.0.3+
-Patch0:         0001-Change-dependent-toml-version-from-1.0.3-to-1.0.patch
+# Fedora ships genetlink 0.3.1 and nl-wireguard 0.3.1 with netlink-proto 0.14.
+Patch0:         0001-Use-genetlink-0.3.1.patch
+Patch1:         0002-Allow-uuid-1.29.patch
 # Force nmstate-libs upgrade along with nmstate rpm when installed
 # https://issues.redhat.com/browse/RHEL-52890
 Requires:       (nmstate-libs%{?_isa} = %{version}-%{release} if nmstate-libs)
@@ -30,15 +31,17 @@ BuildRequires:  (crate(time/std) >= 0.3 with crate(time/std) < 0.4)
 BuildRequires:  (crate(time/formatting) >= 0.3 with crate(time/formatting) < 0.4)
 BuildRequires:  (crate(time/parsing) >= 0.3 with crate(time/parsing) < 0.4)
 BuildRequires:  (crate(env_logger/default) >= 0.11 with crate(env_logger/default) < 0.12)
+BuildRequires:  (crate(genetlink/default) >= 0.3.1 with crate(genetlink/default) < 0.4)
 BuildRequires:  (crate(libc/default) >= 0.2 with crate(libc/default) < 0.3)
 BuildRequires:  (crate(log/default) >= 0.4 with crate(log/default) < 0.5)
 BuildRequires:  (crate(nispor/default) >= 2.0.3 with crate(nispor/default) < 3.0)
 BuildRequires:  (crate(serde/default) >= 1.0 with crate(serde/default) < 2.0)
 BuildRequires:  (crate(serde/derive) >= 1.0 with crate(serde/derive) < 2.0)
 BuildRequires:  (crate(serde_json/default) >= 1.0 with crate(serde_json/default) < 2.0)
+BuildRequires:  (crate(serde_json/preserve_order) >= 1.0 with crate(serde_json/preserve_order) < 2.0)
 BuildRequires:  (crate(serde_yaml/default) >= 0.9 with crate(serde_yaml/default) < 1.0)
-BuildRequires:  (crate(uuid/v4) >= 1.1 with crate(uuid/v4) < 2.0)
-BuildRequires:  (crate(uuid/v5) >= 1.1 with crate(uuid/v5) < 2.0)
+BuildRequires:  (crate(uuid/v4) >= 1.29 with crate(uuid/v4) < 2.0)
+BuildRequires:  (crate(uuid/v5) >= 1.29 with crate(uuid/v5) < 2.0)
 BuildRequires:  (crate(zbus/default) >= 5.1 with crate(zbus/default) < 6.0)
 BuildRequires:  (crate(zvariant/default) >= 5.1 with crate(zvariant/default) < 6.0)
 BuildRequires:  (crate(nix/default) >= 0.31 with crate(nix/default) < 0.32)
@@ -146,7 +149,8 @@ BuildArch:      noarch
 License:        Apache-2.0
 # https://bugzilla.redhat.com/show_bug.cgi?id=2161128
 Requires:  (crate(nispor/default) >= 2.0.3 with crate(nispor/default) < 3.0)
-Requires:  (crate(nix/default) >= 0.30 with crate(nix/default) < 0.31)
+Requires:  (crate(nix/default) >= 0.31 with crate(nix/default) < 0.32)
+Requires:  (crate(genetlink/default) >= 0.3.1 with crate(genetlink/default) < 0.4)
 Requires:  (crate(zbus/default) >= 5.1 with crate(zbus/default) < 6.0)
 
 %description -n rust-%{name}+query_apply-devel
@@ -166,7 +170,7 @@ which use "%{name}" crate with gen_revert feature.
 %prep
 %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 
-%autosetup -n %{name}-%{version_no_tilde} -p1 %{?rhel:-a3}
+%autosetup -n %{name}-%{version_no_tilde} %{!?rhel:-p1}
 
 pushd rust
 %if 0%{?rhel}

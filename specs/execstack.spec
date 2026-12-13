@@ -14,6 +14,7 @@ Patch0:  Add-PL_ARCH-for-AArch64.patch
 Patch1: execstack-configure-c99.patch
 
 Patch10:    0001-Add-minimal-support-for-RISC-V-64-bit-riscv64.patch
+Patch20:    0001-Add-minimal-support-for-LoongArch64.patch
 
 BuildRequires: gcc
 BuildRequires: gcc-c++

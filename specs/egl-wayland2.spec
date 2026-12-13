@@ -1,5 +1,5 @@
 Name:           egl-wayland2
-Version:        1.0.2
+Version:        1.0.3
 Release:        %autorelease
 Summary:        Dma-buf-based Wayland external platform library
 # src/wayland/dma-buf.h is GPL 2, rest is Apache 2.0
@@ -17,7 +17,7 @@ BuildRequires:  pkgconfig(gbm) >= 21.2.0
 BuildRequires:  pkgconfig(libdrm)
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-egl-backend) >= 3
-BuildRequires:  pkgconfig(wayland-protocols) >= 1.38
+BuildRequires:  pkgconfig(wayland-protocols) >= 1.49
 BuildRequires:  pkgconfig(wayland-scanner)
 BuildRequires:  pkgconfig(wayland-server)
 

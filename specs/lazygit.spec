@@ -23,6 +23,8 @@ Source2:        go-vendor-tools.toml
 
 BuildRequires:  go-vendor-tools
 BuildRequires:  git-core
+# Shouldn't be needed after 0.68.0 as deduced at https://github.com/jesseduffield/lazygit/issues/6340
+BuildRequires:  procps-ng
 
 Requires:       git-core
 

@@ -2,7 +2,6 @@
 %bcond cbor2 1
 %bcond msgpack 1
 %bcond msgspec 1
-%bcond orjson 1
 
 #global commit xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 #global snapdate YYYYMMDD
@@ -56,6 +55,10 @@ BuildArch:      noarch
 # Removed for Fedora 42; we can drop the Obsoletes after Fedora 44.
 Obsoletes:      python-cattrs-doc < 24.1.2^20241004gitae80674-6
 
+# The orjson extra was removed due to orjson's serious security vulns.
+# Obsoletes can be dropped in Fedora 49.
+Obsoletes:      python3-cattrs+orjson < 26.1.0-6
+
 %description -n python3-cattrs %_description
 
 
@@ -75,9 +78,6 @@ Obsoletes:      python-cattrs-doc < 24.1.2^20241004gitae80674-6
 %endif
 %if %{with msgpack}
 %pyproject_extras_subpkg --name python3-cattrs --noarch msgpack
-%endif
-%if %{with orjson}
-%pyproject_extras_subpkg --name python3-cattrs --noarch orjson
 %endif
 
 
@@ -99,7 +99,6 @@ rm --recursive --verbose docs/_static/fonts/
 export SETUPTOOLS_SCM_PRETEND_VERSION='%{srcversion}'
 %{pyproject_buildrequires %{shrink:
     --extras ujson
-    %{?with_orjson:--extras orjson}
     %{?with_msgpack:--extras msgpack}
     --extras pyyaml
     --extras tomlkit
@@ -140,7 +139,7 @@ k="${k-}${k+ and }not test_msgspec_native_enums"
 ignore="${ignore-} --ignore=tests/preconf/test_msgspec_cpython.py"
 %endif
 
-%if %{without orjson}
+# We do not package the orjson extra.
 k="${k-}${k+ and }not test_literal_dicts_orjson"
 k="${k-}${k+ and }not test_orjson"
 k="${k-}${k+ and }not test_orjson_converter"
@@ -148,7 +147,6 @@ k="${k-}${k+ and }not test_orjson_converter_unstruct_collection_overrides"
 k="${k-}${k+ and }not test_orjson_efficient_enum"
 k="${k-}${k+ and }not test_orjson_native_enums"
 k="${k-}${k+ and }not test_orjson_unions"
-%endif
 
 %pytest --ignore-glob='bench/*' ${ignore-} -k "${k-}" --numprocesses=auto
 

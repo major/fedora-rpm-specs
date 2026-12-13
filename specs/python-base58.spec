@@ -4,7 +4,7 @@ Base58 and Base58Check implementation compatible with what is used by the
 bitcoin network.}
 
 Name:          python-%{pypi_name}
-Version:       2.1.1
+Version:       2.2.0
 Release:       %autorelease
 BuildArch:     noarch
 Summary:       Base58 and Base58Check implementation

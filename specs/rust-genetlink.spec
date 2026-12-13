@@ -5,7 +5,7 @@
 %global crate genetlink
 
 Name:           rust-genetlink
-Version:        0.3.0
+Version:        0.3.1
 Release:        %autorelease
 Summary:        Communicate with generic netlink
 

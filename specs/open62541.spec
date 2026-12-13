@@ -1,12 +1,15 @@
 %bcond_without docs
 
 Name:     open62541
-Version:  1.5.10
-Release:  2%{?dist}
+Version:  1.5.11
+Release:  1%{?dist}
 Summary:  OPC UA implementation
 License:  MPL-2.0
 URL:      http://open62541.org
 Source0:  https://github.com/open62541/open62541/archive/v%{version}/%{name}-%{version}.tar.gz
+# Fix pkg-config when building shared libs from upstream:
+# https://github.com/open62541/open62541/commit/47e704dcecf2505da263b02ebaaaf1d91ec6aae0
+Patch0:   0001-Fix_pkgconfig_sharedlibs.patch
 
 BuildRequires: cmake
 BuildRequires: gcc
@@ -114,6 +117,12 @@ cd -
 %endif
 
 %changelog
+* Sat Dec 12 2026 Peter Robinson <pbrobinson@fedoraproject.org> - 1.5.11-1
+- Update to 1.5.11
+
+* Sun Dec 06 2026 Federico Pellegrin <fede@evolware.org> - 1.5.10-3
+- Fix pkgconfig content for public libraries (patch from upstream)
+
 * Fri Dec 04 2026 Federico Pellegrin <fede@evolware.org> - 1.5.10-2
 - Fix flag for OpenSSL encryption enabling as per upstream changes
 

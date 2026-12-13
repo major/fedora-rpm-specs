@@ -8,7 +8,7 @@ Summary: Image browser and viewer
 Name: geeqie
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License: GPL-2.0-or-later
-Version: 3.3
+Version: 3.6
 Release: %autorelease
 URL: https://www.geeqie.org
 
@@ -120,7 +120,12 @@ done
 
 export CXXFLAGS="$CXXFLAGS -Wno-deprecated-declarations -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-parameter"
 
-%meson %{!?with_thumbnailer: -Dvideothumbnailer=disabled}
+CONFIGURE_OPTS=(
+    %{!?with_thumbnailer: -Dvideothumbnailer=disabled}
+    -Dhelp_pdf=disabled
+)
+
+%meson "${CONFIGURE_OPTS[@]}"
 %meson_build
 
 

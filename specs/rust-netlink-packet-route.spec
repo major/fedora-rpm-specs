@@ -6,7 +6,7 @@
 %global crate netlink-packet-route
 
 Name:           rust-netlink-packet-route
-Version:        0.33.0
+Version:        0.34.0
 Release:        %autorelease
 Summary:        Netlink packet types
 

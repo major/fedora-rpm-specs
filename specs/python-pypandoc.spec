@@ -7,6 +7,9 @@ License:        MIT
 URL:            https://github.com/bebraw/pypandoc
 Source:         https://github.com/JessicaTegner/pypandoc/archive/v%{version_no_tilde}/%{name}-%{version_no_tilde}.tar.gz
 
+# Python 3.16 removed os.PathLike support from urllib.parse.urlparse
+Patch1:         python-pypandoc-python316-urlparse.patch
+
 BuildArch:      noarch
 
 # for tests

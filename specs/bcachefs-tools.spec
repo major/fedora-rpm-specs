@@ -13,7 +13,7 @@
 
 Name:           bcachefs-tools
 Version:        1.39.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Userspace tools for bcachefs
 
 # --- rust ---
@@ -48,7 +48,7 @@ Patch1002:      bcachefs-tools-no-prebuilt-dkms.patch
 BuildRequires:  findutils
 BuildRequires:  gcc
 BuildRequires:  git-core
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 BuildRequires:  make
 BuildRequires:  libaio-devel
 BuildRequires:  libattr-devel
@@ -164,7 +164,7 @@ fi
 
 %prep
 # Verify the integrity of the sources
-zstdcat '%{SOURCE0}' | %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data=-
+zstdcat '%{SOURCE0}' | %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data=-
 # Prep sources
 %autosetup -S git_am
 %if ! %{with rust_vendorized}
@@ -205,6 +205,9 @@ rm -rf %{buildroot}%{_usrsrc}
 
 
 %changelog
+* Fri Oct 30 2026 Jakub Jelen <jjelen@redhat.com> - 1.39.3-2
+- Verify upstream source signatures with openpgpverify
+
 * Sun Aug 30 2026 Neal Gompa <ngompa@fedoraproject.org> - 1.39.3-1
 - Update to version 1.39.3
 - Resolves: rhbz#2496903

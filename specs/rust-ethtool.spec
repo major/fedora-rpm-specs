@@ -6,7 +6,7 @@
 %global crate ethtool
 
 Name:           rust-ethtool
-Version:        0.3.0
+Version:        0.4.0
 Release:        %autorelease
 Summary:        Linux Ethtool Communication Library
 
@@ -34,6 +34,7 @@ use the "%{crate}" crate.
 %license %{crate_instdir}/LICENSE-MIT
 %doc %{crate_instdir}/CHANGELOG
 %doc %{crate_instdir}/README.md
+%doc %{crate_instdir}/TODO.md
 %{crate_instdir}/
 
 %package     -n %{name}+default-devel

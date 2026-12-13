@@ -4,7 +4,7 @@
 %global crate dolby_vision
 
 Name:           rust-dolby_vision
-Version:        3.3.2
+Version:        3.4.0
 Release:        %autorelease
 Summary:        Dolby Vision metadata parsing and writing
 
@@ -14,11 +14,7 @@ Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * drop unused, benchmark-only criterion dev-dependency
 # * explicitly mark library as a "cdylib" type to fix spec generation
-# * allow roxmltree 0.21:
-#   https://github.com/quietvoid/dovi_tool/commit/5e5c99a8fac353ac5becbd555c1a81909a5c4e20
 Patch:          dolby_vision-fix-metadata.diff
-# * bump to a8e639d snapshot to fix build with bitvec_helpers 4.0.0
-Patch10:        dolby_vision-a8e639d.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 BuildRequires:  cargo-c
@@ -34,8 +30,9 @@ Summary:        %{summary}
 # MIT
 # MIT OR Apache-2.0
 # Unlicense OR MIT
+# Zlib
 # Zlib OR Apache-2.0 OR MIT
-License:        MIT AND (Apache-2.0 OR MIT) AND (Unlicense OR MIT) AND (Zlib OR Apache-2.0 OR MIT)
+License:        MIT AND (Apache-2.0 OR MIT) AND (Unlicense OR MIT) AND Zlib AND (Zlib OR Apache-2.0 OR MIT)
 # LICENSE.dependencies contains a full license breakdown
 
 %description -n libdovi %{_description}
@@ -112,18 +109,6 @@ This package contains library source intended for building other packages which
 use the "libc" feature of the "%{crate}" crate.
 
 %files       -n %{name}+libc-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+roxmltree-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+roxmltree-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "roxmltree" feature of the "%{crate}" crate.
-
-%files       -n %{name}+roxmltree-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+serde-devel

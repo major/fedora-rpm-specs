@@ -1,6 +1,6 @@
 Name: valgrind
-Version: 3.28.0
-Release: 2%{?dist}
+Version: 3.28.1
+Release: 1%{?dist}
 Epoch: 1
 Summary: Dynamic analysis tools to detect memory or thread bugs and profile
 
@@ -299,6 +299,7 @@ export LDFLAGS
   %{only_arch} \
   GDB=%{_bindir}/gdb \
   --with-gdbscripts-dir=%{_datadir}/gdb/auto-load \
+  --with-gdbinit-dir=%{_sysconfdir}/gdbinit.d \
   --enable-lto
 
 %make_build
@@ -432,6 +433,7 @@ echo ===============END TESTING===============
 %{_libexecdir}/valgrind/*.xml
 %{_datadir}/gdb/auto-load/valgrind-monitor.py
 %{_datadir}/gdb/auto-load/valgrind-monitor-def.py
+%{_sysconfdir}/gdbinit.d/valgrind-vgdb.py
 
 %files devel
 %dir %{_includedir}/valgrind
@@ -463,6 +465,10 @@ echo ===============END TESTING===============
 %endif
 
 %changelog
+* Sat Dec 12 2026 Mark Wielaard <mjw@fedoraproject.org> - 3.28.1-1
+- Valgrind 3.28.1 final
+- Add gdbinit.d/valgrind-vgdb.py (GDB target valgrind)
+
 * Sat Oct 31 2026 Mark Wielaard <mjw@fedoraproject.org> - 3.28.0-2
 - Use openpgpverify
 - Remove Software Collection (scl) support

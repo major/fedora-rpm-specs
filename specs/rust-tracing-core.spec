@@ -5,7 +5,7 @@
 %global crate tracing-core
 
 Name:           rust-tracing-core
-Version:        0.1.36
+Version:        0.1.37
 Release:        %autorelease
 Summary:        Core primitives for application-level tracing
 

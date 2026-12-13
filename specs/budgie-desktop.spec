@@ -8,7 +8,7 @@
 
 Name:           budgie-desktop
 Version:        10.10.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A feature-rich, modern desktop designed to keep out the way of the user
 
 # GPL-2.0-or-later:
@@ -116,6 +116,9 @@ Conflicts:      %{name} < 10.6.4-2
 Conflicts:      %{name}-devel < 10.6.4-2
 
 Obsoletes:      budgie-screensaver < 5.1.0-9
+
+Provides:       desktop-notification-daemon = %{version}-%{release}
+Provides:       PolicyKit-authentication-agent = %{version}-%{release}
 
 %description
 A feature-rich, modern desktop designed to keep out the way of the user.
@@ -243,6 +246,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_datadir}/gtk-doc/html/%{name}/*
 
 %changelog
+* Sat Dec 12 2026 Neal Gompa <ngompa@fedoraproject.org> - 10.10.4-2
+- Add Provides for notification-daemon and policykit-agent
+
 * Sun Nov 01 2026 Joshua Strobl <joshua@buddiesofbudgie.org> - 10.10.4-1
 - Update to 10.10.4 release
 

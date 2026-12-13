@@ -1,10 +1,10 @@
 # header-only library
 %global debug_package %{nil}
 
-%global apiversion 3.0
+%global apiversion 4.0
 
 Name: mdds
-Version: 3.2.1
+Version: 4.0.0
 Release: %autorelease
 Summary: A collection of multi-dimensional data structures and indexing algorithms
 

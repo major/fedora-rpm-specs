@@ -43,6 +43,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}%{?pre_release_tag:b1}
 %pyproject_save_files -l %{pypi_name}
 
 %check
+%pyproject_verify_license
 # FIXME return as soon as we package py-evm
 %pytest
 

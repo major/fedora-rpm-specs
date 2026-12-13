@@ -52,6 +52,7 @@ rm -rf docs/_build/html/{.buildinfo,_sources}
 %pyproject_save_files %pypi_name
 
 %check
+%pyproject_verify_license
 dbus-test-runner --task=/usr/bin/pytest --parameter=-v
 
 %files -n python3-%{pypi_name} -f %pyproject_files

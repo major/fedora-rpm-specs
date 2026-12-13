@@ -5,7 +5,7 @@
 %global crate socket2
 
 Name:           rust-socket2
-Version:        0.6.5
+Version:        0.6.7
 Release:        %autorelease
 Summary:        Utilities for handling networking sockets
 

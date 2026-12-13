@@ -2,16 +2,13 @@
 %bcond_with check
 
 Name:           nispor
-Version:        2.0.3
+Version:        2.0.4
 Release:        %autorelease
 Summary:        Unified interface for Linux network state querying
 License:        Apache-2.0
 URL:            https://github.com/nispor/nispor
 Source:         https://github.com/nispor/nispor/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        https://github.com/nispor/nispor/releases/download/v%{version}/nispor-vendor-%{version}.tar.xz
-# We need to remove wireguard support before
-# https://bugzilla.redhat.com/show_bug.cgi?id=2467908 landed into Fedora
-Patch1:         0001-Remove-wireguard-feature.patch
 BuildRequires:  make
 BuildRequires:  pkg-config
 BuildRequires:  systemd-devel
@@ -23,19 +20,20 @@ BuildRequires:  rust-packaging
 BuildRequires:  (crate(clap/cargo) >= 4.2.0 with crate(clap/cargo) < 5.0)
 BuildRequires:  (crate(clap/default) >= 4.2.0 with crate(clap/default) < 5.0)
 BuildRequires:  (crate(env_logger/default) >= 0.11 with crate(env_logger/default) < 0.12)
-BuildRequires:  (crate(ethtool/default) >= 0.3.0 with crate(ethtool/default) < 0.4)
+BuildRequires:  (crate(ethtool/default) >= 0.4 with crate(ethtool/default) < 0.5)
 BuildRequires:  (crate(futures/default) >= 0.3 with crate(futures/default) < 0.4)
 BuildRequires:  (crate(libc/default) >= 0.2.155 with crate(libc/default) < 0.3)
 BuildRequires:  (crate(log/default) >= 0.4 with crate(log/default) < 0.5)
-BuildRequires:  (crate(mptcp-pm/default) >= 0.2.0 with crate(mptcp-pm/default) < 0.3)
-BuildRequires:  (crate(rtnetlink/default) >= 0.23.0 with crate(rtnetlink/default) < 0.24)
+BuildRequires:  (crate(mptcp-pm/default) >= 0.2.1 with crate(mptcp-pm/default) < 0.3)
+BuildRequires:  (crate(rtnetlink/default) >= 0.24.0 with crate(rtnetlink/default) < 0.25)
 BuildRequires:  (crate(serde/default) >= 1.0 with crate(serde/default) < 2.0)
 BuildRequires:  (crate(serde/derive) >= 1.0 with crate(serde/derive) < 2.0)
 BuildRequires:  (crate(serde_json/default) >= 1.0 with crate(serde_json/default) < 2.0)
 BuildRequires:  (crate(serde_yaml/default) >= 0.9 with crate(serde_yaml/default) < 0.10)
 BuildRequires:  (crate(tokio/macros) >= 1.19 with crate(tokio/macros) < 2.0)
 BuildRequires:  (crate(tokio/rt) >= 1.19 with crate(tokio/rt) < 2.0)
-BuildRequires:  (crate(wl-nl80211/default) >= 0.7 with crate(wl-nl80211/default) < 0.8)
+BuildRequires:  (crate(wl-nl80211/default) >= 0.9.0 with crate(wl-nl80211/default) < 0.10)
+BuildRequires:  (crate(nl-wireguard/default) >= 0.3.1 with crate(nl-wireguard/default) < 0.4)
 BuildRequires:  (crate(pretty_assertions/default) >= 1.2 with crate(pretty_assertions/default) < 2)
 %endif
 
@@ -63,7 +61,7 @@ which use "%{name}" crate with default feature.
 %endif
 
 %prep
-%autosetup -n %{name}-%{version_no_tilde} -p1 %{?rhel:-a1}
+%autosetup -n %{name}-%{version_no_tilde}
 
 %if 0%{?rhel}
 %cargo_prep -v vendor

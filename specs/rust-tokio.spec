@@ -5,7 +5,7 @@
 %global crate tokio
 
 Name:           rust-tokio
-Version:        1.54.1
+Version:        1.54.2
 Release:        %autorelease
 Summary:        Event-driven, non-blocking I/O platform
 

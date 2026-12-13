@@ -1,6 +1,6 @@
 Name:           cow
 Version:        0.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Compositor on Wayland - A stacking window manager
 
 License:        ISC
@@ -84,6 +84,9 @@ export CFLAGS="%{build_cflags} -Wno-error=format-security"
 %{_mandir}/man1/moocow.1.gz
 
 %changelog
+* Sat Dec 12 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 0.4-2
+- Rebuilt for lowdown-3.2.1
+
 * Thu Oct 29 2026 Martin Cermak <mcermak@redhat.com> - 0.4-1
 - Release: 0.4
 

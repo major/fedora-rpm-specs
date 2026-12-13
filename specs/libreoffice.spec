@@ -7,7 +7,7 @@
 # Should contain .alphaX / .betaX, if this is pre-release (actually
 # pre-RC) version. The pre-release string is part of tarball file names,
 # so we need a way to define it easily at one place.
-%global libo_prerelease .alpha1
+%global libo_prerelease .beta1
 # Should contain any suffix of release tarball name, e.g., -buildfix1.
 %global libo_buildfix %{nil}
 %global libo_python python3
@@ -141,6 +141,7 @@ BuildRequires: findutils
 BuildRequires: flex
 BuildRequires: gcc-c++
 BuildRequires: gettext
+BuildRequires: git-core
 BuildRequires: gnupg2
 BuildRequires: openpgpverify
 BuildRequires: gperf
@@ -232,7 +233,7 @@ BuildRequires: pkgconfig(libxml-2.0)
 BuildRequires: pkgconfig(libxslt)
 BuildRequires: pkgconfig(libzmf-0.0)
 BuildRequires: pkgconfig(md4c)
-BuildRequires: pkgconfig(mdds-3.0)
+BuildRequires: pkgconfig(mdds-4.0)
 BuildRequires: pkgconfig(mythes)
 BuildRequires: pkgconfig(neon)
 BuildRequires: pkgconfig(nss)
@@ -278,11 +279,14 @@ BuildRequires: kf6-kio-devel
 BuildRequires: kf6-kwindowsystem-devel
 %endif
 
-%if 0%{?fedora} > 43 || 0%{?rhel} > 10
+%if 0%{?fedora} >= 46
+BuildRequires: pkgconfig(liborcus-0.22)
+%elif 0%{?fedora} || 0%{?rhel} > 10
 BuildRequires: pkgconfig(liborcus-0.21)
 %else
 BuildRequires: pkgconfig(liborcus-0.20)
 %endif
+
 
 %ifarch %{java_arches}
 # java stuff
@@ -320,9 +324,9 @@ Requires: %{name}-emailmerge%{?_isa} = %{epoch}:%{version}-%{release}
 Patch1: 0001-disble-tip-of-the-day-dialog-by-default.patch
 # rhbz#1736810 disable opencl by default again
 Patch2: 0001-Resolves-rhbz-1432468-disable-opencl-by-default.patch
-# Skip failing test which needs pdfium
-# https://gerrit.libreoffice.org/c/core/+/215009
-Patch3: lo-27.2-skip_test_pdfium.patch
+# Exclude broken test without pdfium
+# patch proposed upstream
+Patch3: no_pdfium-sd-tests.patch
 # not upstreamed
 # fix FTB in ppc64le from sharkcz
 # https://lists.freedesktop.org/archives/libreoffice/2023-August/090870.html
@@ -1245,13 +1249,6 @@ sed -i -e 's/defined X86_64/0/' sc/qa/unit/functions_array.cxx
 rm -f vcl/qa/cppunit/graphicfilter/data/tiff/fail/CVE-2017-9936-1.tiff
 
 ## Failing on multiple arches
-
-# fails testInsertSignatureLineExternal
-# assertion failed
-# - Expression: xComponent.is()
-# - loading failed: file:///tmp/lu696uvm.tmp
-# Started to fail in 25.8.0.0
-sed -i -e /CppunitTest_sd_tiledrendering2/d sd/Module_sd.mk
 
 # fails testTdf129810
 # equality assertion failed

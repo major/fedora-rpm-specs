@@ -49,7 +49,8 @@ EOF
 
 cat >updatedb.conf <<EOF
 # https://bugzilla.redhat.com/show_bug.cgi?id=2033216
-PRUNEFS = "9p afs autofs binfmt_misc ceph cgroup cgroup2 cifs coda configfs curlftpfs debugfs devfs devpts devtmpfs ecryptfs ftpfs fuse.ceph fuse.cryfs fuse.encfs fuse.glusterfs fuse.gvfsd-fuse fuse.mfs fuse.rclone fuse.rozofs fuse.sshfs fusec fusesmb gfs gfs2 gpfs hugetlbfs iso9660 lustre lustre_lite mfs mqueue ncpfs nfs nfs4 ocfs ocfs2 proc pstore ramfs pstorefs rootfs rpc_pipefs securityfs smbfs sysfs tmpfs tracefs udev udf usbfs"
+# https://bugzilla.redhat.com/show_bug.cgi?id=2481050
+PRUNEFS = "9p afs autofs binfmt_misc ceph cgroup cgroup2 cifs coda configfs curlftpfs debugfs devfs devpts devtmpfs ecryptfs ftpfs fuse.ceph fuse.cryfs fuse.encfs fuse.glusterfs fuse.gvfsd-fuse fuse.mfs fuse.rclone fuse.rozofs fuse.sshfs fusec fusesmb gfs gfs2 gpfs hugetlbfs iso9660 lustre lustre_lite mfs mqueue ncpfs nfs nfs4 ocfs ocfs2 proc pstore ramfs pstorefs rootfs rpc_pipefs securityfs smbfs sysfs tmpfs tracefs udev udf usbfs virtiofs"
 # https://bugzilla.redhat.com/show_bug.cgi?id=2097889
 PRUNEPATHS = "/tmp /media /dev /sys /proc /run /var/cache /var/spool"
 EOF
@@ -72,7 +73,12 @@ install -p -D -m 0644 -t %{buildroot}%{_sysconfdir}/ updatedb.conf
 
 %post
 %systemd_post plocate-updatedb.service plocate-updatedb.timer
-%tmpfiles_create %{_tmpfilesdir}/plocate.conf
+
+# Skip if /var is not accessible. E.g. it might be read-only when
+# running on an ostree system, rhbz#2578251.
+if touch -a /var/lib/ 2>/dev/null; then
+    %tmpfiles_create %{_tmpfilesdir}/plocate.conf
+fi
 
 if [ $1 == 1 ] && [ -d /run/systemd ]; then
      touch %{plocate_start_now} || :

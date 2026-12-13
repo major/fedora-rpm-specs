@@ -6,7 +6,7 @@
 %global crate rtnetlink
 
 Name:           rust-rtnetlink
-Version:        0.23.0
+Version:        0.24.0
 Release:        %autorelease
 Summary:        Manipulate linux networking resources via netlink
 

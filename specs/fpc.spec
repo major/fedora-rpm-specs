@@ -9,8 +9,8 @@ URL:            http://www.freepascal.org/
 
 %global version_code 3.2.4
 
-%global beta 1
-%global version_suffix rc2
+%global beta 0
+%global version_suffix %{nil}
 
 %if ! 0%{?beta}
 Version:        %{version_code}
@@ -332,8 +332,15 @@ Summary: Free Pascal Compiler - x86_64 cross-compiler
 Requires: %{name}%{?_isa} = %{version}-%{release}
 Recommends: %{name}-units-x86_64-linux%{?_isa} = %{version}-%{release}
 
+%ifarch %{ix86}
+%global amd64_binutilsprefix i686-linux-gnu-
+Requires: binutils-i686-linux-gnu
+BuildRequires: binutils-i686-linux-gnu
+%else
+%global amd64_binutilsprefix x86_64-linux-gnu-
 Requires: binutils-x86_64-linux-gnu
 BuildRequires: binutils-x86_64-linux-gnu
+%endif
 
 %description cross-x86_64
 This package provides a cross-compiler for building Free Pascal applications
@@ -517,23 +524,23 @@ pushd fpcsrc-cross
 	build_units   '%{aarch64_arch}' '%{aarch64_opts}' 'aarch64-linux-gnu-' '%{aarch64_ppcross}' linux
 %endif
 %if 0%{?cross_i386}
-	build_fpcross '%{i386_arch}' '%{i386_opts}' 'x86_64-linux-gnu-'
-	build_units   '%{i386_arch}' '%{i386_opts}' 'x86_64-linux-gnu-' '%{i386_ppcross}' linux
+	build_fpcross '%{i386_arch}' '%{i386_opts}' '%{amd64_binutilsprefix}'
+	build_units   '%{i386_arch}' '%{i386_opts}' '%{amd64_binutilsprefix}' '%{i386_ppcross}' linux
 %endif
 %if 0%{?cross_ppc64le}
 	build_fpcross '%{ppc64le_arch}' '%{ppc64le_opts}' 'powerpc64le-linux-gnu-'
 	build_units   '%{ppc64le_arch}' '%{ppc64le_opts}' 'powerpc64le-linux-gnu-' '%{ppc64le_ppcross}' linux
 %endif
 %if 0%{?cross_x86_64}
-	build_fpcross '%{x86_64_arch}' '%{x86_64_opts}' 'x86_64-linux-gnu-'
-	build_units   '%{x86_64_arch}' '%{x86_64_opts}' 'x86_64-linux-gnu-' '%{x86_64_ppcross}' linux
+	build_fpcross '%{x86_64_arch}' '%{x86_64_opts}' '%{amd64_binutilsprefix}'
+	build_units   '%{x86_64_arch}' '%{x86_64_opts}' '%{amd64_binutilsprefix}' '%{x86_64_ppcross}' linux
 %endif
 
 %if 0%{?cross_win32}
-	build_units '%{i386_arch}' '%{i386_opts}' 'x86_64-linux-gnu-' '%{i386_ppcross}' win32
+	build_units '%{i386_arch}' '%{i386_opts}' '%{amd64_binutilsprefix}' '%{i386_ppcross}' win32
 %endif
 %if 0%{?cross_win64}
-	build_units '%{x86_64_arch}' '%{x86_64_opts}' 'x86_64-linux-gnu-' '%{x86_64_ppcross}' win64
+	build_units '%{x86_64_arch}' '%{x86_64_opts}' '%{amd64_binutilsprefix}' '%{x86_64_ppcross}' win64
 %endif
 
 popd
@@ -818,6 +825,9 @@ rm -rf %{buildroot}/usr/lib/%{name}/lexyacc
 
 
 %changelog
+* Sat Dec 12 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 3.2.4-1
+- Update to v3.2.4
+
 * Mon Aug 31 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 3.2.4~rc2-1
 - Update to v3.2.4~rc2
 

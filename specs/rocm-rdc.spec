@@ -63,7 +63,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        2%{?dist}
 %endif
 Summary:        ROCm Data Center Tool
 
@@ -91,7 +91,7 @@ BuildRequires:  grpc-devel
 BuildRequires:  libcap-devel
 BuildRequires:  libdrm-devel
 BuildRequires:  python3dist(cppheaderparser)
-BuildRequires:  protobuf-devel < 4
+BuildRequires:  protobuf-devel
 BuildRequires:  rocm-comgr%{pkg_suffix}-devel
 BuildRequires:  rocm-compilersupport%{pkg_suffix}-macros
 BuildRequires:  rocm-filesystem%{pkg_suffix}
@@ -127,7 +127,7 @@ The headers of libraries for %{name}.
 # Use the system gRPC
 sed -i -e 's@${GRPC_DESIRED_VERSION}@@' CMakeLists.txt
 # Use the system Protobuf
-sed -i -e 's@protobuf HINTS ${GRPC_ROOT} CONFIG@Protobuf@' CMakeLists.txt
+sed -i -e 's@protobuf HINTS ${GRPC_ROOT} CONFIG@Protobuf CONFIG@' CMakeLists.txt
 # Location of call_op_set is a little different on Fedora
 sed -i -e 's@grpcpp/impl/call_op_set.h@grpcpp/impl/codegen/call_op_set.h@' server/src/rdc_api_service.cc
 
@@ -188,6 +188,12 @@ chmod a+x %{buildroot}%{pkg_prefix}/libexec/rdc/authentication/*.sh
 %{pkg_prefix}/%{pkg_libdir}/cmake/rdc/
 
 %changelog
+* Fri Dec 11 2026 Neil Hanlon <neil@shrug.pw> - 10.2.0-2
+- Rebuild for grpc 1.75.1
+- Drop protobuf-devel < 4 pin (conflicts with grpc-devel's pkgconfig(upb) requirement)
+- Fix protobuf CMake CONFIG sed to keep CONFIG mode (was stripping it, causing a
+  partial target set when grpc's own CONFIG-mode pull runs)
+
 * Sun Nov 29 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
 - Update to 10.2
 

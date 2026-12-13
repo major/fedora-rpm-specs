@@ -1,5 +1,5 @@
 Name:           crystal-rpm-macros
-Version:        0.2.0
+Version:        0.3.0
 Release:        %autorelease
 Summary:        RPM macros and dependency generators for Crystal packaging
 
@@ -11,16 +11,25 @@ BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-pyyaml
 BuildRequires:  python3dist(pytest)
+Requires:       crystal-srpm-macros = %{version}-%{release}
 Requires:       rpm-build
 Requires:       python3-pyyaml
 
-Provides:       crystal-srpm-macros = %{version}-%{release}
 Provides:       shards-link = %{version}-%{release}
 
 %description
 This package provides RPM macros, file attribute dependency generators,
 and the shards-link workspace linker for building and packaging Crystal
 applications and shards in Fedora.
+
+%package -n crystal-srpm-macros
+Summary:        SRPM macros for Crystal packaging
+BuildArch:      noarch
+
+%description -n crystal-srpm-macros
+Minimal RPM macro definitions required when building Crystal source RPMs,
+including supported target architectures. Designed for minimal build root
+inclusion with zero additional runtime dependencies.
 
 %prep
 %autosetup -n %{name} -p1
@@ -29,6 +38,7 @@ applications and shards in Fedora.
 # No compilation needed
 
 %install
+install -D -p -m 0644 macros.crystal-srpm %{buildroot}%{_rpmmacrodir}/macros.crystal-srpm
 install -D -p -m 0644 macros.crystal %{buildroot}%{_rpmmacrodir}/macros.crystal
 install -D -p -m 0644 crystalshard.attr %{buildroot}%{_rpmconfigdir}/fileattrs/crystalshard.attr
 install -D -p -m 0755 crystalshard.prov %{buildroot}%{_rpmconfigdir}/crystalshard.prov
@@ -40,6 +50,10 @@ install -d -m 0755 %{buildroot}%{_datadir}/crystal/shards
 PYTHONDONTWRITEBYTECODE=1 %{python3} -B -c "import ast, pathlib; [ast.parse(pathlib.Path(p).read_text()) for p in ('crystalshard.prov', 'crystalshard.req', 'shards-link')]"
 PYTHONDONTWRITEBYTECODE=1 %{python3} -B -m pytest -q
 PYTHONDONTWRITEBYTECODE=1 %{python3} -B %{buildroot}%{_bindir}/shards-link --version
+
+%files -n crystal-srpm-macros
+%license LICENSE
+%{_rpmmacrodir}/macros.crystal-srpm
 
 %files
 %license LICENSE

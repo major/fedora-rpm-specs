@@ -12,7 +12,7 @@
 %global nscl_commit a894acf6e5e0e57cc92d9d5d5e7890251addf657
 
 Name:           mozilla-noscript
-Version:        13.6.39
+Version:        13.6.40
 Release:        %autorelease
 Summary:        JavaScript white list extension for Mozilla Firefox
 
@@ -25,6 +25,8 @@ Source2:        https://github.com/hackademix/nscl/archive/%{nscl_commit}/nscl-%
 # work offline
 # use zip instead of web-ext
 Patch0:         %{name}-fedora.patch
+# fix version in manifest
+Patch1:         %{name}-version.patch
 
 BuildRequires:  libappstream-glib
 BuildRequires:  /usr/bin/node
@@ -54,6 +56,7 @@ provides Anti-XSS protection.
 %setup -q -n noscript-%{version}
 tar -xz -C src/nscl --strip-components=1 -f %{S:2}
 %patch 0 -p1 -b .f
+%patch -P1 -p1 -b .v
 cp -p src/nscl/COPYING nscl.COPYING
 cp -p src/nscl/LICENSE.md nscl.LICENSE.md
 

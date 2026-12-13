@@ -6,7 +6,7 @@
 %global crate wl-nl80211
 
 Name:           rust-wl-nl80211
-Version:        0.7.0
+Version:        0.9.0
 Release:        %autorelease
 Summary:        Linux kernel wireless(802.11) netlink Library
 
@@ -34,6 +34,7 @@ use the "%{crate}" crate.
 %license %{crate_instdir}/LICENSE-MIT
 %doc %{crate_instdir}/CHANGELOG
 %doc %{crate_instdir}/README.md
+%doc %{crate_instdir}/TODO.md
 %{crate_instdir}/
 
 %package     -n %{name}+default-devel

@@ -9,6 +9,8 @@ Release:  %autorelease
 License:  GPL-2.0-or-later
 Source0:  https://github.com/%{name}/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
 Source3:  opensips.sysusers
+ExcludeArch:   %{ix86}
+
 # Fedora-specific patches
 Patch: opensips-0001-Consistently-use-rtpproxy-switches.patch
 Patch: opensips-0002-Cleanup-Oracle-s-makefiles.patch

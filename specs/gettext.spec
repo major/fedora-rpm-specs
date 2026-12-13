@@ -8,7 +8,7 @@
 Summary: GNU tools and libraries for localized translated messages
 Name: gettext
 Version: 1.0
-Release: 5%{?dist}
+Release: 6%{?dist}
 
 # The following are licensed under LGPLv2+:
 # - libintl and its headers
@@ -30,6 +30,7 @@ Source2: msghack.py
 Source3: msghack.1
 Patch1: gettext-1.0-gnulib-posix_addchdr.patch
 Patch2: emacs-31_fix_lexical-binding_warning.patch
+Patch3: 0001-po-mode-Define-po-subedit-mode-map-before-major-mode.patch
 
 # for bootstrapping
 # BuildRequires: autoconf >= 2.62
@@ -198,6 +199,7 @@ Substitutes the values of environment variables.
 %setup -q
 %patch 1 -p1 -b .orig~
 %patch 2 -p1 -b .orig~
+%patch 3 -p1 -b .orig~
 autoreconf
 
 # Defeat libtextstyle attempt to bundle libxml2.  The comments
@@ -463,6 +465,10 @@ make check LIBUNISTRING=-lunistring
 %{_mandir}/man1/msghack.1*
 
 %changelog
+* Thu Dec 10 2026 Manish Tiwari <matiwari@redhat.com> - 1.0-6
+- Add patch to define po-subedit-mode-map before major mode in po-mode (rhbz#2593431)
+- Patch Ref: https://savannah.gnu.org/bugs/?68158
+
 * Tue Dec 1 2026 Manish Tiwari <matiwari@redhat.com> - 1.0-5
 - Add patch to fix emacs-31 lexical-binding warnings
 - Patch Ref: https://github.com/emacsmirror/po-mode/commit/be0c57e778fe90e71abe6a7e68d8961fa1782a97

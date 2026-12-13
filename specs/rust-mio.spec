@@ -5,7 +5,7 @@
 %global crate mio
 
 Name:           rust-mio
-Version:        1.2.5
+Version:        1.2.6
 Release:        %autorelease
 Summary:        Lightweight non-blocking I/O
 

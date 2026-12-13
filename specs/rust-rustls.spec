@@ -6,7 +6,7 @@
 %global crate rustls
 
 Name:           rust-rustls
-Version:        0.23.48
+Version:        0.23.49
 Release:        %autorelease
 Summary:        Rustls is a modern TLS library written in Rust
 

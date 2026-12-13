@@ -5,7 +5,7 @@
 %global ftest_shortcommit %(c=%{ftest_commit}; echo ${c:0:7})
 
 Name:       utf8cpp
-Version:    5.0.0
+Version:    5.0.1
 Release:    1%{?dist}
 Summary:    A simple, portable and lightweight library for handling UTF-8 encoded strings
 License:    BSL-1.0
@@ -86,6 +86,9 @@ popd
 %{_datadir}/cmake/utf8cpp
 
 %changelog
+* Sat Dec 12 2026 Dominik Mierzejewski <dominik@greysector.net> - 5.0.1-1
+- update to 5.0.1 (resolves rhbz#2591584)
+
 * Thu Nov 19 2026 Dominik Mierzejewski <dominik@greysector.net> - 5.0.0-1
 - update to 5.0.0 (resolves rhbz#2573617)
 

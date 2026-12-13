@@ -13,7 +13,7 @@
 %bcond manifold %{without bootstrap}
 
 Name:           python-trimesh
-Version:        5.2.4
+Version:        5.2.5
 Release:        %autorelease
 Summary:        Import, export, process, analyze and view triangular meshes
 

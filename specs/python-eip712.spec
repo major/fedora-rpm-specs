@@ -1,16 +1,14 @@
 %global pypi_name eip712
 
 Name:          python-%{pypi_name}
-Version:       0.3.3
+Version:       0.3.4
 Release:       %autorelease
 BuildArch:     noarch
 Summary:       Message classes for typed structured data hashing and signing in Ethereum
 License:       Apache-2.0
 URL:           https://github.com/ApeWorX/eip712
 VCS:           git:%{url}.git
-Source0:       %{pypi_source %pypi_name}
-Patch:         python-eip712-0001-refactor-move-pytest-cov-to-lint-dependency-group.patch
-Patch:         python-eip712-0002-Relax-deps.patch
+Source:        %{pypi_source %pypi_name}
 BuildRequires: python3-eth-account
 BuildRequires: python3-eth-utils
 BuildRequires: python3-hypothesis
@@ -29,13 +27,16 @@ Summary: %{summary}
 %description -n python3-%{pypi_name}
 %{summary}.
 
-%prep -a
-# Upstream caps these three at the next major purely as a precaution, not in
-# response to any known incompatibility.
-%pyproject_patch_dependency eth-account:drop_upper
-
 %check -a
-%pytest
+# Upstream's pytest addopts only enable coverage, and --no-cov is itself a
+# pytest-cov option, so neither works without pytest-cov in the buildroot.
+# Override addopts instead of pulling coverage tooling into the build.
+#
+# Deselect the 5000-example Hypothesis soak test. It is a randomised run that
+# trips Hypothesis' time-based health checks on slower builders (seen on
+# s390x), which says nothing about the package. Upstream likewise keeps it out
+# of its main CI test job with the same expression.
+%pytest -o addopts= -m "not fuzzing"
 
 %files -n python3-%{pypi_name} -f %{pyproject_files}
 %doc README.md

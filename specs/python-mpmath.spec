@@ -119,6 +119,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_MPMATH=%{version}
 %pyproject_save_files mpmath
 
 %check
+%pyproject_verify_license
 cd mpmath/tests/
 OPTIONS=(
     # Some of those tests fail with 'failed to import mpmath'.

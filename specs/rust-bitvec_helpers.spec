@@ -5,7 +5,7 @@
 %global crate bitvec_helpers
 
 Name:           rust-bitvec_helpers
-Version:        4.0.1
+Version:        4.0.2
 Release:        %autorelease
 Summary:        BitVec based bitstream reader and writer
 

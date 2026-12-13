@@ -1,5 +1,5 @@
 Name:           kicad
-Version:        10.0.8
+Version:        10.0.9
 Release:        1%{?dist}
 Epoch:          1
 Summary:        EDA software suite for creation of schematic diagrams and PCBs
@@ -228,6 +228,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
 
 
 %changelog
+* Sat Dec 12 2026 Steven A. Falco <stevenfalco@gmail.com> - 1:10.0.9-1
+- Update to 10.0.9
+
 * Thu Oct 29 2026 Steven A. Falco <stevenfalco@gmail.com> - 1:10.0.8-1
 - Update to 10.0.8
 

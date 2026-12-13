@@ -1,13 +1,12 @@
 Name: Box2D
-Version:  3.1.1
-Release:  3%{?dist}
+Version:  3.2.0
+Release:  1%{?dist}
 Summary: A 2D Physics Engine for Games
 
 License: Zlib
 URL: http://box2d.org/
 Source0: https://github.com/erincatto/box2d/archive/v%{version}/%{name}-%{version}.tar.gz
-# Don't fetch enkiTS from git
-Patch: noenkit.patch
+
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires: cmake
@@ -46,27 +45,6 @@ rm -r extern
 %install
 %cmake_install
 
-# Add pkgconfig file
-# This mimics what debian does
-# Adding the file has been requested upstream
-# https://github.com/erincatto/box2d/issues/1068
-mkdir %{buildroot}%{_libdir}/pkgconfig
-
-cat > box2d.pc << 'EOF'
-prefix=%{_prefix}
-exec_prefix=${prefix}
-libdir=%{_libdir}
-includedir=%{_includedir}
-
-Name: box2d
-Description: 2D physics engine
-Version: %{version}
-Libs: -L${libdir} -lbox2d
-Cflags: -I${includedir}/box2d
-EOF
-
-mv -f box2d.pc %{buildroot}%{_libdir}/pkgconfig/box2d.pc
-
 %files
 %license LICENSE
 %{_libdir}/*.so.3*
@@ -79,6 +57,9 @@ mv -f box2d.pc %{buildroot}%{_libdir}/pkgconfig/box2d.pc
 %{_libdir}/pkgconfig/box2d.pc
 
 %changelog
+* Sat Dec 12 2026 Mattia Verga <mattia.verga@proton.me> - 3.2.0-1
+- Update to 3.2.0
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.1-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

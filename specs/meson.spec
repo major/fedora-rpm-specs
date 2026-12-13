@@ -40,7 +40,9 @@ BuildRequires:  gcc-objc++
 BuildRequires:  java-25-devel
 BuildRequires:  libomp-devel
 %if %{undefined rhel}
+%ifarch %{mono_arches}
 BuildRequires:  mono-core mono-devel
+%endif
 %endif
 BuildRequires:  rust
 # Since the build is noarch, we can't use %%ifarch
@@ -77,7 +79,9 @@ BuildRequires:  git-core
 BuildRequires:  pkgconfig(protobuf)
 BuildRequires:  pkgconfig(glib-2.0)
 %if %{undefined rhel}
+%ifarch %{mono_arches}
 BuildRequires:  pkgconfig(glib-sharp-2.0)
+%endif
 %endif
 BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  gtk-doc

@@ -63,8 +63,11 @@ Source2:        %{name}.tmpfiles
 Source3:        %{name}-worker.sysusers
 Source4:        %{name}-worker.tmpfiles
 Source5:        %{name}-worker@.service
+# Manually created patch for downstream crate metadata changes
+# * Allow rstest through 0.29: https://github.com/kpcyrd/rebuilderd/pull/298
+Patch0:         rebuilderd-fix-metadata.diff
 # https://github.com/kpcyrd/rebuilderd/pull/292
-Patch0:         0001-Filter-other-architectures-on-Fedora.patch
+Patch1:         0001-Filter-other-architectures-on-Fedora.patch
 
 Requires:       shared-mime-info
 BuildRequires:  shared-mime-info

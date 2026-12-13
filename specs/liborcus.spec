@@ -1,4 +1,4 @@
-%global apiversion 0.21
+%global apiversion 0.22
 
 %if 0%{?rhel}
 
@@ -16,14 +16,13 @@
 %endif
 
 Name: liborcus
-Version: 0.21.0
+Version: 0.22.0
 Release: %autorelease
 Summary: Standalone file import filter library for spreadsheet documents
 
 License: MPL-2.0
 URL: https://gitlab.com/orcus/orcus
 Source0: https://gitlab.com/orcus/orcus/-/archive/%{version}/orcus-%{version}.tar.bz2
-Patch0: include.patch
 
 BuildRequires: make
 BuildRequires: boost-devel
@@ -33,9 +32,9 @@ BuildRequires: automake
 BuildRequires: libtool
 %if %{with convtools}
 BuildRequires: help2man
-BuildRequires: pkgconfig(libixion-0.20)
+BuildRequires: pkgconfig(libixion-0.21)
 %endif
-BuildRequires: pkgconfig(mdds-3.0)
+BuildRequires: pkgconfig(mdds-4.0)
 %if %{with python}
 BuildRequires: pkgconfig(python3)
 %if 0%{?rhel}

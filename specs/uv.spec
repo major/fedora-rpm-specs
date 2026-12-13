@@ -5,7 +5,7 @@
 %bcond other_python_versions %{undefined epel}
 
 Name:           uv
-Version:        0.13.14
+Version:        0.13.15
 # The uv package has a permanent exception to the Updates Policy in Fedora, so
 # it can be updated in stable releases across SemVer boundaries (subject to
 # good judgement and actual compatibility of any reverse dependencies). See
@@ -165,7 +165,8 @@ Patch:          %{url}/pull/20174.patch
 
 # Update Rust crate tikv-jemallocator to 0.7.0
 # https://github.com/astral-sh/uv/pull/19735
-Patch:          %{url}/pull/19735.patch
+# Rebased on 0.13.15
+Patch:          uv-0.13.15-pr-19735.patch
 
 BuildSystem:    pyproject
 BuildOption(install): --assert-license uv

@@ -1,20 +1,21 @@
-%global apiversion 0.20
+%global apiversion 0.21
 
 Name: libixion
-Version: 0.20.0
+Version: 0.21.0
 Release: %autorelease
 Summary: A general purpose formula parser & interpreter library
 
 License: MPL-2.0
 URL: https://gitlab.com/ixion/ixion
-Source0: https://kohei.us/files/ixion/src/%{name}-%{version}.tar.xz
-Patch0: bfe5ab6adadda265d575fec9c192e6f53f2ef9f5.patch
+# Sources are not provided provided at the old URL
+# Source0: https://kohei.us/files/ixion/src/%%{name}-%%{version}.tar.xz
+Source: https://gitlab.com/api/v4/projects/ixion%2Fixion/packages/generic/source/0.21.0/libixion-0.21.0.tar.xz
 
 BuildRequires: boost-devel
 BuildRequires: gcc-c++
 BuildRequires: help2man
 BuildRequires: automake
-BuildRequires: pkgconfig(mdds-3.0)
+BuildRequires: pkgconfig(mdds-4.0)
 BuildRequires: pkgconfig(python3)
 BuildRequires: pkgconfig(spdlog)
 BuildRequires: make

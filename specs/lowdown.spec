@@ -1,5 +1,5 @@
 Name:           lowdown
-Version:        3.1.1
+Version:        3.2.1
 Release:        %autorelease
 Summary:        Simple markdown translator
 
@@ -16,7 +16,7 @@ BuildRequires:  libbsd-devel
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
-%global soversion 4
+%global soversion 5
 %global _docdir_fmt %{name}
 
 %description
