@@ -4,7 +4,7 @@
 %global builddate       %(date -u '+%Y-%m-%dT%H:%M:%SZ')
 # https://github.com/jesseduffield/lazygit
 %global goipath         github.com/jesseduffield/lazygit
-Version:                0.67.0
+Version:                0.68.0
 
 %gometa -L -f
 
@@ -60,7 +60,12 @@ install -m 0755 -vp %{gobuilddir}/bin/* %{buildroot}%{_bindir}/
 %check
 %go_vendor_license_check -c %{S:2}
 %if %{with check}
+# Times out on slow builders: https://github.com/jesseduffield/lazygit/issues/6342
+%ifarch ppc64le
+%gotest ./... -skip 'TestIntegration/ui/range_select_with_autoscroll$'
+%else
 %gotest ./...
+%endif
 %endif
 
 %files -f %{go_vendor_license_filelist}

@@ -18,6 +18,8 @@ Summary:        VTPM based SEV-SNP attestation for Azure Confidential VMs
 License:        MIT
 URL:            https://crates.io/crates/az-snp-vtpm
 Source:         %{crates_source}
+# Manually created patch for downstream crate metadata changes
+Patch:          az-snp-vtpm-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 26
 

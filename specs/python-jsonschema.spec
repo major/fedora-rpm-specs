@@ -61,6 +61,7 @@ sed -i -e 's|"virtue",||' pyproject.toml
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import -e '*.benchmarks*' -e '*.tests*'
 %if %{with tests}
 %{py3_test_envvars} trial-3 %{pypi_name}

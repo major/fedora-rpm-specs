@@ -1,5 +1,5 @@
 Name:           cr2rpm
-Version:        0.4.0
+Version:        0.4.1
 Release:        %autorelease
 Summary:        Generate RPM spec files from Crystal shard manifests
 
@@ -17,12 +17,15 @@ BuildRequires:  python3dist(pytest)
 
 Recommends:     crystal-rpm-macros
 Recommends:     git-core
+Recommends:     rpm-build
+Recommends:     rpmlint
 
 %description
 cr2rpm is a command-line tool designed for Fedora packagers to inspect Crystal
 shards, generate standard-compliant Fedora RPM spec files from shard manifests
-and lock files, query virtual provides and requires, and format topological
-mock chain build sequences.
+and lock files, package reproducible vendor archives with bundled provides,
+format topological Mock chain build sequences, and run mechanical package
+reviews against specs and SRPM archives.
 
 
 %prep
@@ -39,7 +42,7 @@ mock chain build sequences.
 
 %install
 %pyproject_install
-%pyproject_save_files cr2rpm
+%pyproject_save_files -l cr2rpm
 
 
 %check
@@ -47,7 +50,6 @@ mock chain build sequences.
 
 
 %files -f %{pyproject_files}
-%license LICENSE
 %doc CHANGELOG.rst README.rst
 %{_bindir}/cr2rpm
 

@@ -4,7 +4,7 @@
 
 Summary:	Rake-based Ruby C Extension task generator
 Name:		rubygem-%{gem_name}
-Version:	1.3.3
+Version:	1.3.4
 Release:	1%{?dist}
 # SPDX confirmed
 License:	MIT
@@ -124,6 +124,9 @@ popd
 
 
 %changelog
+* Sat Dec 12 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 1.3.4-1
+- 1.3.4
+
 * Wed Nov 04 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 1.3.3-1
 - 1.3.3
 

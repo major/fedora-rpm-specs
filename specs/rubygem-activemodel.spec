@@ -5,7 +5,7 @@
 
 Name: rubygem-%{gem_name}
 Version: 8.1.3.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: A toolkit for building modeling frameworks (part of Rails)
 License: MIT
 URL: https://rubyonrails.org
@@ -14,6 +14,10 @@ Source0: https://rubygems.org/gems/%{gem_name}-%{version}%{?prerelease}.gem
 # git clone https://github.com/rails/rails.git && cd rails/activemodel
 # git archive -v -o activemodel-8.1.3.1-tests.tar.gz v8.1.3.1 test/
 Source1: %{gem_name}-%{version}%{?prerelease}-tests.tar.gz
+# https://github.com/rails/rails/pull/58827
+# Backport alias fallback fixes: ruby4.1 shows deprecation warnings for these
+# which causes railties side testsuite fail
+Patch0: rubygem-activemodel-pr58827-fix-alias-fallback.patch
 BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
 BuildRequires: ruby >= 2.2.2
@@ -38,6 +42,7 @@ Documentation for %{name}.
 
 %prep
 %setup -q -n %{gem_name}-%{version} -b1
+%patch 0 -p2
 
 %build
 gem build ../%{gem_name}-%{version}.gemspec
@@ -82,6 +87,9 @@ ruby -Ilib:test -e "Dir.glob('./test/**/*_test.rb').sort.each {|t| require t}"
 %doc %{gem_instdir}/README.rdoc
 
 %changelog
+* Sun Dec 13 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 8.1.3.1-2
+- Backport upstream fix for alias fallback deprecation
+
 * Mon Aug 03 2026 Vít Ondruch <vondruch@redhat.com> - 8.1.3.1-1
 - Update to Active Model 8.1.3.1.
   Related: rhzb#2405582

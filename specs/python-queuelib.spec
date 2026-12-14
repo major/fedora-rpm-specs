@@ -39,6 +39,7 @@ Python. Queuelib goals are speed and simplicity.
 %pyproject_save_files queuelib
 
 %check
+%pyproject_verify_license
 %pytest -v
 
 %files -n python3-%{srcname} -f %{pyproject_files}

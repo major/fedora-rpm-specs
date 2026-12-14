@@ -10,13 +10,13 @@ SourceLicense:  MIT OR Apache-2.0
 # (MIT OR Apache-2.0) AND Unicode-DFS-2016
 # 0BSD OR MIT OR Apache-2.0
 # Apache-2.0
-# Apache-2.0 AND ISC AND (MIT OR Apache-2.0)
 # Apache-2.0 OR ISC OR MIT
 # Apache-2.0 OR MIT
 # Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
-# BSD-2-Clause OR Apache-2.0 OR MIT
 # BSD-3-Clause
 # ISC
+# ISC AND (Apache-2.0 OR ISC)
+# ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)
 # MIT
 # MIT OR Apache-2.0
 # MIT OR Zlib OR Apache-2.0
@@ -34,9 +34,10 @@ License:        %{shrink:
     AND Zlib
     AND (0BSD OR MIT OR Apache-2.0)
     AND (Apache-2.0 OR BSL-1.0)
+    AND (Apache-2.0 OR ISC)
     AND (Apache-2.0 OR ISC OR MIT)
+    AND (Apache-2.0 OR ISC OR MIT-0)
     AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT)
-    AND (BSD-2-Clause OR Apache-2.0 OR MIT)
     AND (MIT OR Zlib OR Apache-2.0)
     AND (Unlicense OR MIT)
 }
@@ -54,8 +55,6 @@ Patch:          0002-Drop-feature-for-statically-linking-against-vendored.patch
 Patch:          0003-Remove-unused-tracing-support.patch
 # * remove unused git-based versioning and unnecessary "git-testament" dependency
 Patch:          0004-Remove-unused-git-based-versioning.patch
-# * Revert back to rustls/ring instead of aws_lc_rs
-Patch:          0005-Revert-back-to-rustls-ring-instead-of-aws_lc_rs.patch
 # * Disable tests/suite/static_roots to avoid a few dev-deps
 Patch:          0006-Disable-tests-suite-static_roots.patch
 

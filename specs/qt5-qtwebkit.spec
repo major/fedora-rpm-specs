@@ -18,7 +18,7 @@
 
 Name:           qt5-%{qt_module}
 Version:        5.212.0
-Release:        0.101%{?prerel}%{?dist}
+Release:        0.102%{?prerel}%{?dist}
 Summary:        Qt5 - QtWebKit components
 
 License:        LGPL-2.0-only AND BSD-3-Clause
@@ -277,6 +277,9 @@ test -z "$(pkg-config --cflags Qt5WebKit | grep Qt5WebKit)"
 
 
 %changelog
+* Sun Dec 13 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 5.212.0-0.102alpha4
+- Rebuild for new woff2
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 5.212.0-0.101alpha4
 - Rebuilt for libxml-2.5.4
 

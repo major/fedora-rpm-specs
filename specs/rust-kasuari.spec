@@ -13,7 +13,10 @@ License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/kasuari
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * relax rstest dev-dependency to allow both v0.26 and v0.27
+# * relax rstest dev-dependency to allow older 0.26, RHBZ#2529211, and allow
+#   newer 0.28 and 0.29:
+#   https://github.com/ratatui/kasuari/commit/d3da0493c825ac5a49e7a622cc7ba4ec52f3bf9a,
+#   https://github.com/ratatui/kasuari/pull/69
 Patch:          kasuari-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

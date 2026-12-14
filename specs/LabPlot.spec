@@ -12,7 +12,7 @@
 %endif
 
 Name:           LabPlot
-Version:        2.12.1%{?gitdate:~%{gitdate}.%{shortcommit}}
+Version:        3.0.0%{?gitdate}
 Release:        %autorelease
 Summary:        Data Analysis and Visualization
 License:        GPL-2.0-or-later
@@ -26,7 +26,8 @@ Source0:        https://download.kde.org/stable/labplot/labplot-%{version}.tar.x
 #Source0:        https://invent.kde.org/education/labplot/-/archive/%%{version}/labplot-%%{version}.tar.bz2
 #Source0:        https://invent.kde.org/education/labplot/-/archive/%%{gitcommit}/labplot-%%{gitcommit}.tar.bz2
 
-Patch0:         labplot-fix-build-against-qt-6-10.patch
+# Disable -gsplit-dwarf: Seems to crash gdb when making debug symbols
+Patch0:         disable-gsplit-dwarf.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  cmake
@@ -42,6 +43,7 @@ BuildRequires:  cmake(Qt6Svg)
 BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  cmake(Qt6Test)
 BuildRequires:  cmake(Qt6SerialPort)
+BuildRequires:  cmake(Qt6GuiPrivate)
 
 BuildRequires:  cmake(KF6Archive)
 BuildRequires:  cmake(KF6Completion)
@@ -57,6 +59,7 @@ BuildRequires:  cmake(KF6WidgetsAddons)
 BuildRequires:  cmake(KF6XmlGui)
 BuildRequires:  cmake(KF6NewStuffCore)
 BuildRequires:  cmake(KF6NewStuff)
+BuildRequires:  cmake(KF6TextEditor)
 # Optional
 BuildRequires:  cmake(KF6DocTools)
 BuildRequires:  cmake(KF6Service)
@@ -69,6 +72,7 @@ BuildRequires:  cmake(qtadvanceddocking-qt6)
 BuildRequires:  gsl-devel
 BuildRequires:  gettext-devel
 
+BuildRequires:  python3-devel
 BuildRequires:  cantor-devel
 BuildRequires:  pkgconfig(poppler-qt6)
 BuildRequires:  fftw-devel
@@ -146,7 +150,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.xml
 %{_datadir}/icons/hicolor/*/apps/%{genname}*
 %{_datadir}/icons/hicolor/*/apps/org.kde.%{genname}.*
 %{_bindir}/%{genname}
-%{_libdir}/liblabplot.so.*
+%{_libdir}/libliblabplot.so.*
 %{_datadir}/mime/packages/%{genname}.xml
 %{_datadir}/%{genname}/
 %{_datadir}/applications/org.kde.%{genname}.desktop
@@ -156,7 +160,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.xml
 %files devel
 %{_includedir}/labplot/
 %{_libdir}/cmake/%{genname}/
-%{_libdir}/liblabplot.so
+%{_libdir}/libliblabplot.so
 
 
 %changelog

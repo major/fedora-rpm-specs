@@ -13,6 +13,10 @@ License:        BSD-3-Clause OR Apache-2.0
 URL:            https://crates.io/crates/yuv
 Source:         %{crates_source}
 
+# Fix byte-order assumptions in P16 alpha->RGBA tests on big-endian hosts (s390x),
+# backported from upstream commit 3949816308fc (merged in https://github.com/awxkee/yuvutils-rs/pull/154)
+Patch0:         yuv-fix-big-endian-tests.patch
+
 BuildRequires:  cargo-rpm-macros >= 24
 
 %global _description %{expand:

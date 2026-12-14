@@ -2,26 +2,24 @@
 %bcond check 1
 %global debug_package %{nil}
 
-%global crate crc24
+%global crate keyring-core
 
-Name:           rust-crc24
-Version:        0.1.6
+Name:           rust-keyring-core
+Version:        1.1.0
 Release:        %autorelease
-Summary:        CRC-24 implementation (IETF RFC2440-compatible)
+Summary:        Cross-platform library for managing passwords and secrets
 
-# Upstream license specification: MIT/Apache-2.0
 License:        MIT OR Apache-2.0
-URL:            https://crates.io/crates/crc24
+URL:            https://crates.io/crates/keyring-core
 Source:         %{crates_source}
-# * The crate does not ship license texts; take them from the upstream
-#   repository.
-Source2:        https://github.com/sellibitze/crc24-rs/raw/f565288a93806a0202a9c5d194db80dc1dc5a7fd/LICENSE-APACHE
-Source3:        https://github.com/sellibitze/crc24-rs/raw/f565288a93806a0202a9c5d194db80dc1dc5a7fd/LICENSE-MIT
 
 BuildRequires:  cargo-rpm-macros >= 24
 
 %global _description %{expand:
-CRC-24 implementation (IETF RFC2440-compatible).}
+Cross-platform library to manage storage and retrieval of passwords and
+other secrets in secure credential stores. It is the core of the keyring
+ecosystem and is used together with one or more keyring-compatible
+credential store crates.}
 
 %description %{_description}
 
@@ -39,6 +37,8 @@ use the "%{crate}" crate.
 %license %{crate_instdir}/LICENSE-MIT
 %doc %{crate_instdir}/README.md
 %{crate_instdir}/
+%exclude %{crate_instdir}/.cargo/mutants.toml
+%exclude %{crate_instdir}/release.toml
 
 %package     -n %{name}+default-devel
 Summary:        %{summary}
@@ -52,23 +52,34 @@ use the "default" feature of the "%{crate}" crate.
 %files       -n %{name}+default-devel
 %ghost %{crate_instdir}/Cargo.toml
 
+%package     -n %{name}+sample-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+sample-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "sample" feature of the "%{crate}" crate.
+
+%files       -n %{name}+sample-devel
+%ghost %{crate_instdir}/Cargo.toml
+
 %prep
 %autosetup -n %{crate}-%{version} -p1
 %cargo_prep
-cp -pav %{SOURCE2} %{SOURCE3} .
 
 %generate_buildrequires
-%cargo_generate_buildrequires
+%cargo_generate_buildrequires -a
 
 %build
-%cargo_build
+%cargo_build -a
 
 %install
-%cargo_install
+%cargo_install -a
 
 %if %{with check}
 %check
-%cargo_test
+%cargo_test -a
 %endif
 
 %changelog

@@ -7,12 +7,12 @@
 %bcond mingw 1
 
 Name:           flatbuffers
-Version:        25.12.19
+Version:        26.12.11
 # The .so version is equal to the project version since upstream offers no ABI
 # stability guarantees. We manually repeat it here and and use the macro in the
 # file lists as a reminder to avoid undetected .so version bumps. See
 # https://github.com/google/flatbuffers/issues/7759.
-%global so_version 25.12.19
+%global so_version 26.12.11
 Release:        %autorelease
 Summary:        Memory efficient serialization library
 
@@ -117,7 +117,7 @@ This package contains documentation and examples for FlatBuffers.
 
 
 %package -n     python3-flatbuffers
-Summary:        FlatBuffers serialization format for Python
+Summary:        The FlatBuffers serialization format for Python
 
 BuildArch:      noarch
 
@@ -126,10 +126,8 @@ Recommends:     python3dist(numpy)
 Provides:       flatbuffers-python3 = %{version}-%{release}
 Obsoletes:      flatbuffers-python3 < 2.0.0-6
 
-%description -n python3-flatbuffers %{common_description}
-
-This package contains the Python runtime library for use with the Flatbuffers
-serialization format.
+%description -n python3-flatbuffers
+Python runtime library for use with the Flatbuffers serialization format.
 
 
 %if %{with mingw}
@@ -251,7 +249,7 @@ popd
 %install
 %cmake_install
 %pyproject_install
-%pyproject_save_files --no-assert-license flatbuffers
+%pyproject_save_files --assert-license flatbuffers
 install -D --preserve-timestamps --mode=0644 \
     --target='%{buildroot}%{_mandir}/man1' '%{SOURCE1}'
 
@@ -312,7 +310,6 @@ popd
 
 
 %files -n python3-flatbuffers -f %{pyproject_files}
-%license LICENSE
 
 
 %if %{with mingw}
@@ -328,6 +325,8 @@ popd
 %files -n mingw32-python3-%{name}
 %{mingw32_python3_sitearch}/flatbuffers/
 %{mingw32_python3_sitearch}/flatbuffers-%{version}.dist-info/
+# MinGW Python macros do not automatically mark license files.
+%license %{mingw32_python3_sitearch}/flatbuffers-%{version}.dist-info/licenses/
 
 
 %files -n mingw64-%{name}
@@ -342,6 +341,8 @@ popd
 %files -n mingw64-python3-%{name}
 %{mingw64_python3_sitearch}/flatbuffers/
 %{mingw64_python3_sitearch}/flatbuffers-%{version}.dist-info/
+# MinGW Python macros do not automatically mark license files.
+%license %{mingw64_python3_sitearch}/flatbuffers-%{version}.dist-info/licenses/
 %endif
 
 

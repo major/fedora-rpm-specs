@@ -12,6 +12,12 @@ Summary:        Simple crate implementing line and polygon clipping algorithms
 License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/line-clipping
 Source:         %{crates_source}
+# Manually created patch for downstream crate metadata changes
+# * Allow rstest through 0.29:
+#   https://github.com/ratatui/line-clipping/commit/f730be804a111aa6116c91b3e55e44608e312f0d,
+#   https://github.com/ratatui/line-clipping/commit/a27652bcd62cf0dd7b6df553910329125461b295,
+#   https://github.com/ratatui/line-clipping/commit/d0987c3ad380ae7e19eef31dbbf4798895a3be23
+Patch:          line-clipping-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

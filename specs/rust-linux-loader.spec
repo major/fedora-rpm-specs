@@ -8,7 +8,7 @@
 %global supported_arches aarch64 riscv64 x86_64
 
 Name:           rust-linux-loader
-Version:        0.13.2
+Version:        0.14.0
 Release:        %autorelease
 Summary:        Linux kernel image loading crate
 

@@ -12,9 +12,6 @@ Summary:        Metrics-compatible exporter for sending metrics to Prometheus
 License:        MIT AND Apache-2.0
 URL:            https://crates.io/crates/metrics-exporter-prometheus
 Source:         %{crates_source}
-# Manually created patch for downstream crate metadata changes
-# * - Switch hyper-rustls provider to ring
-Patch:          metrics-exporter-prometheus-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

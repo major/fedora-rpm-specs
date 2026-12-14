@@ -48,6 +48,7 @@ BuildRequires:	python3-devel
 %pyproject_save_files -l itemadapter
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest
 

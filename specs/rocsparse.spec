@@ -62,7 +62,7 @@
 %if %{with debug}
 %global build_type DEBUG
 %else
-%global build_type RELEASE
+%global build_type RelWithDebInfo
 %endif
 
 %bcond_without compress
@@ -107,6 +107,8 @@
 %global cmake_config \\\
   -DCMAKE_C_COMPILER=%rocmllvm_bindir/amdclang \\\
   -DCMAKE_CXX_COMPILER=%rocmllvm_bindir/amdclang++ \\\
+  -DCMAKE_CXX_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \\\
+  -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \\\
   -DCMAKE_INSTALL_LIBDIR=%{pkg_libdir} \\\
   -DCMAKE_INSTALL_PREFIX=%{pkg_prefix} \\\
   -DCMAKE_INSTALL_RPATH=%{pkg_prefix}/%{pkg_libdir} \\\
@@ -133,7 +135,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        2%{?dist}
 %endif
 Summary:        SPARSE implementation for ROCm
 License:        MIT
@@ -300,6 +302,9 @@ export LD_LIBRARY_PATH=%{_vpath_builddir}/library:$LD_LIBRARY_PATH
 %endif
 
 %changelog
+* Sun Dec 13 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
+- Disable device debugging
+
 * Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
 - Update to 10.2
 

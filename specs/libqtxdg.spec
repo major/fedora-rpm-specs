@@ -2,7 +2,7 @@ Name:           libqtxdg
 Summary:        QtXdg, a Qt6 implementation of XDG standards
 Version:        4.5.0
 
-Release:        2%{?dist}
+Release:        3%{?dist}
 License:        LGPL-2.1-or-later AND (LGPL-2.1-only OR LGPL-3.0-only)
 URL:            https://lxqt-project.org
 Source0:        https://github.com/lxqt/libqtxdg/archive/%{version}/%{name}-%{version}.tar.gz
@@ -19,6 +19,7 @@ BuildRequires:  pkgconfig(gio-unix-2.0)
 BuildRequires:  file-devel
 BuildRequires:  qt6-qtbase-private-devel
 
+%{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 Requires:       xdg-user-dirs
 Requires:       xdg-utils
 Obsoletes:      libqtxdg-qt5 <= 1.1.0
@@ -67,6 +68,9 @@ Files used for developing and building software that uses qtxdg.
 %{_qt6_archdatadir}/plugins/iconengines/libQt6XdgIconPlugin.so
 
 %changelog
+* Sun Dec 13 2026 Shawn W Dunn <sfalken@kalpadesktop.org> - 4.5.0-3
+- Require the exact qt6-qtbase version, as the private API is used
+
 * Sat Dec 05 2026 Jan Grulich <jgrulich@redhat.com> - 4.5.0-2
 - Rebuild (qt6)
 

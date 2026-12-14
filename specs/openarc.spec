@@ -3,7 +3,7 @@
 
 Summary: An open source library and milter for providing ARC service
 Name: openarc
-Version: 1.3.2
+Version: 1.3.3
 Release: %{?pre_rel:0.}%{baserelease}%{?pre_rel:.%pre_rel}%{?dist}
 # Automatically converted from old format: BSD and Sendmail - review is highly recommended.
 License: LicenseRef-Callaway-BSD AND Sendmail-8.23
@@ -145,8 +145,7 @@ install -m0644 -D %{SOURCE1} %{buildroot}%{_sysusersdir}/openarc.conf
 
 %files -n libopenarc
 %license LICENSE LICENSE.Sendmail
-%{_libdir}/libopenarc.so.1
-%{_libdir}/libopenarc.so.1.1.0
+%{_libdir}/libopenarc.so.1*
 
 %files -n libopenarc-devel
 %{_includedir}/openarc/
@@ -155,6 +154,9 @@ install -m0644 -D %{SOURCE1} %{buildroot}%{_sysusersdir}/openarc.conf
 
 
 %changelog
+* Sun Dec 13 2026 Xavier Bachelot <xavier@bachelot.org> - 1.3.3-1
+- Update to 1.3.3 (RHBZ#2594160)
+
 * Tue Sep 29 2026 Xavier Bachelot <xavier@bachelot.org> - 1.3.2-1
 - Update to 1.3.2 (RHBZ#2542928)
 

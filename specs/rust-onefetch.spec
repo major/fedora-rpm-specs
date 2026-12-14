@@ -7,7 +7,7 @@
 %global crate onefetch
 
 Name:           rust-onefetch
-Version:        3.3.0
+Version:        3.4.0
 Release:        %autorelease
 Summary:        Command-line Git information tool
 
@@ -18,7 +18,7 @@ Source:         %{crates_source}
 Patch:          onefetch-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * Do not depend on criterion; it is needed only for benchmarks
-# * Use older gix 0.85 (upstream wants 0.90):
+# * Use older gix 0.85 (upstream wants 0.91):
 #   https://bugzilla.redhat.com/show_bug.cgi?id=2506441. We must carry a
 #   downstream patch reverting the source-code change from
 #   https://github.com/o2sh/onefetch/commit/f43b0cb3ad4076974e942b54751ee462ce2a6ca5;
@@ -30,9 +30,8 @@ Patch:          onefetch-fix-metadata-auto.diff
 #   but the maintainer of the gix stack in Fedora does not intend to do so,
 #   reasonably citing upstream discouragement in
 #   https://github.com/Byron/gitoxide/discussions/900.
-# * Allow older rstest 0.26 for now (upstream wants 0.28):
-#   https://bugzilla.redhat.com/show_bug.cgi?id=2529211; allow newer rstest
-#   through 0.29: https://github.com/o2sh/onefetch/pull/1937
+# * Allow older rstest 0.26 for now (upstream wants 0.29):
+#   https://bugzilla.redhat.com/show_bug.cgi?id=2529211
 Patch:          onefetch-fix-metadata.diff
 # * Revert the source-code change for gix 0.86+
 # * This allows us to temporarily keep using gix 0.85.
@@ -41,6 +40,9 @@ Patch10:        0001-Revert-chore-deps-Update-Rust-crate-gix-to-0.86.0-18.patch
 # * Previously, path::from_bstr and Repository::is_shallow were infallible.
 # * We revert the changes to keep using older gix for now
 Patch11:        0002-Patch-for-functions-that-were-infallible-before-gix-.patch
+# * Another adaptation for gix 0.85
+# * We haven’t tracked down exactly what changed and in which gix version.
+Patch12:        0003-Another-adaptation-for-gix-0.85.patch
 
 # Dropped i686 for Fedora 46 and later. Building on 32-bit without reducing the
 # debuginfo level results in memory exhaustion, plus:

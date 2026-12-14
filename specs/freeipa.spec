@@ -211,7 +211,7 @@
 
 Name:           %{package_name}
 Version:        %{IPA_VERSION}
-Release:        2%{?rc_version:.%rc_version}%{?dist}.1
+Release:        3%{?rc_version:.%rc_version}%{?dist}.1
 Summary:        The Identity, Policy and Audit system
 
 License:        GPL-3.0-or-later
@@ -1974,6 +1974,12 @@ fi
 %endif
 
 %changelog
+* Sun Dec 13 2026 Alexander Bokovoy <abokovoy@redhat.com> - 4.13.7-3.1
+- Rebuild (Samba 4.25.3) against correct target
+
+* Sun Dec 13 2026 Alexander Bokovoy <abokovoy@redhat.com> - 4.13.7-3
+- Rebuild (Samba 4.25.3)
+
 * Fri Dec 04 2026 Jakub Jelen <jjelen@redhat.com> - 4.13.7-2.1
 - Verify upstream source signatures with openpgpverify
 

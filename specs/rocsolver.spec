@@ -128,7 +128,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        2%{?dist}
 %endif
 Summary:        Next generation LAPACK implementation for ROCm platform
 
@@ -308,6 +308,8 @@ fi
 %cmake %{cmake_generator} \
     -DCMAKE_C_COMPILER=%rocmllvm_bindir/amdclang \
     -DCMAKE_CXX_COMPILER=%rocmllvm_bindir/amdclang++ \
+    -DCMAKE_CXX_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \
+    -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \
     -DCMAKE_INSTALL_LIBDIR=%{pkg_libdir} \
     -DCMAKE_INSTALL_PREFIX=%{pkg_prefix} \
     -DCMAKE_AR=%rocmllvm_bindir/llvm-ar \
@@ -353,6 +355,9 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/rocsolver/LICENSE.md
 %endif
 
 %changelog
+* Sun Dec 13 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
+- Disable device debugging
+
 * Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
 - Update to 10.2
 

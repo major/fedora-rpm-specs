@@ -3,7 +3,7 @@
 
 # https://github.com/gopasspw/gopass-hibp
 %global goipath         github.com/gopasspw/gopass-hibp
-Version:                1.17.5
+Version:                1.17.8
 
 %gometa -L -f
 
@@ -23,6 +23,7 @@ Source1:        %{archivename}-vendor.tar.bz2
 Source2:        go-vendor-tools.toml
 
 BuildRequires:  go-vendor-tools
+Requires:       gopass
 
 %description %{common_description}
 

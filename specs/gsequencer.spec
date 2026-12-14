@@ -1,13 +1,13 @@
 %global _smp_ncpus_max 4
 
 Name:     gsequencer
-Version:  9.4.12
+Version:  9.6.1
 Release:  0%{?dist}
 Summary:  Audio processing engine
 # Automatically converted from old format: GPLv3+ and AGPLv3+ and GFDL - review is highly recommended.
 License:  GPL-3.0-or-later AND AGPL-3.0-or-later AND LicenseRef-Callaway-GFDL
 URL:      http://nongnu.org/gsequencer
-Source:   http://download-mirror.savannah.gnu.org/releases/gsequencer/9.4.x/%{name}-%{version}.tar.gz
+Source:   http://download-mirror.savannah.gnu.org/releases/gsequencer/9.6.x/%{name}-%{version}.tar.gz
 ExcludeArch:        i686
 BuildRequires:      make
 BuildRequires:      libtool
@@ -70,7 +70,7 @@ export CPPFLAGS='-DAGS_CSS_FILENAME=\"/usr/share/gsequencer/styles/ags.css\" -DA
 export CFLAGS="%{build_cflags} -Wno-error=incompatible-pointer-types"
 export GSEQUENCER_LDFLAGS="%{build_ldflags} -L%{_libdir}"
 export MIDI2XML_LDFLAGS="%{build_ldflags} -L%{_libdir}"
-%configure FO_XSL="/usr/share/sgml/docbook/xsl-stylesheets/fo/docbook.xsl" HTMLHELP_XSL="/usr/share/sgml/docbook/xsl-stylesheets/htmlhelp/htmlhelp.xsl" --disable-upstream-gtk-doc --enable-introspection --disable-oss --enable-gtk-doc --enable-gtk-doc-html
+%configure FO_XSL="/usr/share/sgml/docbook/xsl-stylesheets/fo/docbook.xsl" HTMLHELP_XSL="/usr/share/sgml/docbook/xsl-stylesheets/htmlhelp/htmlhelp.xsl" LIBAGS_API_DIR="%{_datadir}/gtk-doc/html/libags" LIBAGS_AUDIO_API_DIR="%{_datadir}/gtk-doc/html/libags-audio" LIBAGS_GUI_API_DIR="%{_datadir}/gtk-doc/html/libags-gui" LIBGSEQUENCER_API_DIR="%{_datadir}/gtk-doc/html/libgsequencer" GOBJECT_API_DOC="../gobject" GTK_API_DOC="../gtk4" LIBAGS_API_DOC="../libags" LIBAGS_AUDIO_DOC="../libags-audio" LIBAGS_GUI_DOC="../libags-gui" --disable-upstream-gtk-doc --enable-introspection --disable-oss --enable-gtk-doc --enable-gtk-doc-html
 %make_build
 %make_build html
 %make_build fix-local-html
@@ -156,6 +156,9 @@ Advanced Gtk+ Sequencer library development documentation.
 %{_datadir}/doc/libags-audio-doc/
 
 %changelog
+* Sun Dec 13 2026 Joël Krähemann <jkraehemann@gmail.com> 9.6.1-0
+- updated Source to point to new major version directory
+
 * Sun Nov 29 2026 Joël Krähemann <jkraehemann@gmail.com> 9.4.12-0
 - updated Source to point to new major version directory
 

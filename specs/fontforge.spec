@@ -2,7 +2,7 @@
 
 Name:           fontforge
 Version:        20251009
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Outline and bitmap font editor
 
 License:        GPL-3.0-or-later
@@ -119,6 +119,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.appdata.xml
 %doc %{_pkgdocdir}
 
 %changelog
+* Sun Dec 13 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 20251009-7
+- Rebuild for new woff2
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 20251009-6
 - Rebuilt for libxml-2.5.4
 

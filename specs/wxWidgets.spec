@@ -1,4 +1,4 @@
-%global wxver 3.3
+%global wxver 3.4
 %global wxstablever 3.4
 %global wxname wxWidgets%{wxstablever}
 %global wxbasename wxBase%{wxstablever}
@@ -6,11 +6,11 @@
 %global wxqtname wxQt%{wxstablever}
 %global gtk3dir bld_gtk3
 %global qt6dir bld_qt6
-%global sover 4
+%global sover 0
 %bcond_without tests
 
 Name:           wxWidgets
-Version:        3.3.4
+Version:        3.4.0
 Release:        1%{?dist}
 Summary:        wxWidgets GUI library
 License:        LGPL-2.0-or-later WITH WxWindows-exception-3.1
@@ -21,9 +21,6 @@ Source0:        https://github.com/wxWidgets/wxWidgets/releases/download/v%{vers
 # remove abort when ABI check fails
 # Backport from wxGTK
 Patch:          wxGTK-3.1.6-abicheck.patch
-Patch:          fix-ipc-big-endian.patch
-Patch:          webview-test-delay.patch
-Patch:          webview-test-crash.patch
 
 BuildRequires:  cmake
 BuildRequires:  cppunit-devel
@@ -422,7 +419,7 @@ fi
 %files -n %{wxgtkname}-webview
 %{_libdir}/libwx_gtk3u_webview-%{wxver}.so.%{sover}{,.*}
 %dir %{_libdir}/wx
-%{_libdir}/wx/%{version}
+%{_libdir}/wx/%{wxver}
 
 %files -n %{wxbasename}
 %doc docs/changes.txt docs/readme.txt
@@ -436,5 +433,8 @@ fi
 %doc html
 
 %changelog
+* Sun Dec 13 2026 Scott Talbert <swt@techie.net> - 3.4.0-1
+- Update to new upstream release 3.4.0
+
 * Sun Nov 01 2026 Scott Talbert <swt@techie.net> - 3.3.4-1
 - Initial packaging of wxWidgets 3.3.x (dev version) (#2443717)

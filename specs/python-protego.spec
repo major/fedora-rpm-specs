@@ -40,6 +40,7 @@ Summary:	%{summary}
 %pyproject_install
 
 %check
+%pyproject_verify_license
 %pytest
 
 %files -n python3-%{pkg_name}

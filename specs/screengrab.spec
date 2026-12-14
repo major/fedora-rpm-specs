@@ -1,7 +1,7 @@
 Name:           screengrab
 Summary:        Crossplatform tool for fast making screenshots
 Version:        3.3.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 License:        GPL-2.0-only
 URL:            https://lxqt-project.org/
 Source0:        https://github.com/lxqt/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
@@ -32,6 +32,7 @@ BuildRequires:  pkgconfig(xcb-xfixes)
 
 BuildRequires:  perl-interpreter
 
+%{?_qt6:Requires: %{_qt6}%{?_isa} = %{_qt6_version}}
 Requires:       hicolor-icon-theme
 
 %description
@@ -66,6 +67,9 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/screengrab.desktop
 %{_datadir}/screengrab/screengrab.conf
 
 %changelog
+* Sun Dec 13 2026 Shawn W Dunn <sfalken@kalpadesktop.org> - 3.3.0-3
+- Require the exact qt6-qtbase version, as the private API is used
+
 * Wed Dec 09 2026 Jan Grulich <jgrulich@redhat.com> - 3.3.0-2
 - Rebuild (qt6)
 

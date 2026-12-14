@@ -3,7 +3,7 @@
 
 # https://github.com/gopasspw/gopass
 %global goipath         github.com/gopasspw/gopass
-Version:                1.17.5
+Version:                1.17.8
 
 %gometa -L -f
 
@@ -27,6 +27,7 @@ BuildRequires:  git-core
 BuildRequires:  gnupg2
 Requires:       git-core
 Requires:       gnupg2
+Requires:       pinentry
 Recommends:     (wl-clipboard if libwayland-client else xclip)
 Recommends:     (xclip if xorg-x11-server-Xorg else wl-clipboard)
 

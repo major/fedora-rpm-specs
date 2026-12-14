@@ -56,6 +56,10 @@ Patch:      skychart-4.3-satmessage.patch
 # This feature was asked upstream specifically for Fedora
 Patch:      skychart-4.3-noupdatemenu.patch
 
+# Fix building bundled bgrabitmap with FPC 3.2.4rc2
+# Backport of: https://github.com/bgrabitmap/bgrabitmap/commit/63d747ff4ab33d4743b25ad45a4f4c7cbc47e94b
+Patch:      skychart-4.3-fpc3.2.4rc2.patch
+
 ExclusiveArch: %{fpc_arches}
 ExcludeArch: %{ix86}
 

@@ -8,7 +8,7 @@
 %global supported_arches aarch64 riscv64 x86_64
 
 Name:           rust-vm-memory
-Version:        0.17.1
+Version:        0.18.0
 Release:        %autorelease
 Summary:        Safe abstractions for accessing the VM physical memory
 
@@ -118,6 +118,18 @@ This package contains library source intended for building other packages which
 use the "bitflags" feature of the "%{crate}" crate.
 
 %files       -n %{name}+bitflags-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+iommu-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+iommu-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "iommu" feature of the "%{crate}" crate.
+
+%files       -n %{name}+iommu-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+rawfd-devel

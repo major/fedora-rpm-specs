@@ -34,7 +34,7 @@ developing applications that use %{name}
 
 
 %build
-%make_build
+%make_build CFLAGS="%{build_cflags}" CXXFLAGS="%{build_cxxflags}"
 
 
 %install

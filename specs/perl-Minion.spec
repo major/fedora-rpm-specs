@@ -1,5 +1,5 @@
 Name:           perl-Minion
-Version:        13.0
+Version:        13.02
 Release:        1%{?dist}
 Summary:        High performance job queue for the Perl programming language
 # Minion itself is Artistic-2.0
@@ -82,6 +82,9 @@ leak protection and multiple backends (such as PostgreSQL).
 %{_mandir}/man3/Mojolicious::Plugin::Minion*
 
 %changelog
+* Sun Dec 13 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 13.02-1
+- Update to 13.02
+
 * Sun Dec 06 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 13.0-1
 - Update to 13.0
 

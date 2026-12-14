@@ -7,7 +7,7 @@
 
 Name:		perl-Cpanel-JSON-XS
 Summary:	JSON::XS for Cpanel, fast and correct serializing
-Version:	4.83
+Version:	4.85
 Release:	1%{?dist}
 License:	GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:		https://metacpan.org/release/Cpanel-JSON-XS
@@ -79,6 +79,7 @@ BuildRequires:	perl(Math::BigInt)
 %if 0%{?fedora:1}
 BuildRequires:	perl(Mojo::JSON) >= 6.11
 %endif
+BuildRequires:	perl(Storable)
 BuildRequires:	perl(Test::LeakTrace)
 BuildRequires:	perl(Tie::IxHash)
 BuildRequires:	perl(Time::Piece)
@@ -165,6 +166,75 @@ make test
 %{_mandir}/man3/Cpanel::JSON::XS::Type.3*
 
 %changelog
+* Sun Dec 13 2026 Paul Howarth <paul@city-fan.org> - 4.85-1
+- Update to 4.85
+  - Security fixes:
+    - incr_parse: Never write into an incr_text buffer shared (copy-on-write)
+      with a copy of it (use-after-free, overwrite of the copy), nor read a
+      buffer that the append just reallocated, as with
+      incr_parse($json->incr_text)
+    - decode: Never write into read-only or static strings, e.g. the native
+      booleans true/false (segfault)
+    - Only objects created by new are accepted: blessed forgeries and
+      Storable/Sereal clones die instead of being used as the C struct; DESTROY
+      ignores them and is idempotent
+    - decode: A BOM no longer turns on utf8 on the object (it stayed on after a
+      failed decode), no longer sets the UTF-8 flag on the caller's string, and
+      a UTF-16/32 BOM no longer unbalances the perl stack; decode_prefix
+      offsets count the BOM
+    - Callbacks can no longer free data the parser or encoder still uses: the
+      object is kept alive during encode/decode, the input is decoded from a
+      private copy when filters, tags, bignum or types are active, canonical
+      encoding pins the keys and values it sorted, and incremental methods die
+      when called from a callback during incr_parse
+    - encode: max_depth also limits chains of TO_JSON and FREEZE results
+    - encode: Canonical sorting of UTF-8 keys no longer allocates per
+      comparison (memory amplification)
+    - decode: allow_bignum calls Math::BigInt/BigFloat->new instead of a string
+      eval for every number
+    - encode: arrays, hashes and objects stay alive while TO_JSON, FREEZE or
+      overloads run, even when those clear the containing data
+    - encode: JSON::PP::Boolean, JSON::XS::Boolean and Mojo::JSON::_Bool
+      objects are booleans only when they bless a scalar (a blessed CV was
+      overwritten)
+    - encode: bignum and stringified values go out unquoted only when they
+      match the JSON number grammar; typed numbers die otherwise
+    - encode: typed INT, FLOAT and STRING and type_all_string no longer expand
+      huge Math::BigFloat exponents into digits, never round the caller's
+      Math::BigFloat in place, and use no string eval
+    - encode: typed scalars die for plain references instead of emitting their
+      address
+    - encode: A "" overload is used also with convert_blessed and
+      allow_stringify, not the object's inner scalar
+    - encode: A cyclic json_type_optional dies instead of hanging
+    - decode: The tag of a ("tag")[...] value is freed when its value croaks
+      (leak)
+    - incr_parse: Scanner state is reset when incr_text was replaced through a
+      kept reference (out-of-bounds read)
+  - binary: \xHH and \ooo escapes above \x7f can not be mixed with non-ASCII
+    characters in one string (gave malformed UTF-8); fixed the bogus error for
+    \xff and \377; \400 and above are errors
+  - allow_singlequote: The quote of one key no longer applies to the next
+  - incr_parse: No input lost after a bare scalar or after a comment ended by
+    \r with relaxed; only JSON white space is skipped between documents; other
+    control and high bytes are errors, as with decode
+  - incr_parse works with max_depth above 2**31, e.g. max_depth()
+  - FREEZE and THAW get "JSON" as serialiser also after the module's END
+  - $Cpanel::JSON::XS::true/false must be references; checked on load
+  - cpanel_json_xs: Document which input formats are unsafe
+  - encode: A dying "" overload no longer leaves allow_stringify and
+    convert_blessed off
+  - max_size accepts values of 2**32 and above; get_max_size no longer
+    overflows; max_size also applies to non-string input
+  - new on an unblessed reference dies instead of crashing
+  - sort_by and filter_json_object may be passed the current callback
+  - Cpanel::JSON::XS::Type: check_type rejects references for scalar types
+  - allow_bigint loads Carp
+  - Fix t/13_limit.t on 32-bit platforms with 64-bit IV, e.g. i686 (GH #263);
+    max_size larger than the maximal string size is now clamped to it, instead
+    of being truncated (2**32 wrapped to 0, disabling the limit)
+  - Fix a -Wpointer-to-int-cast warning in decode_hv on 32-bit
+
 * Mon Nov 23 2026 Paul Howarth <paul@city-fan.org> - 4.83-1
 - Update to 4.83
   - Security fixes:

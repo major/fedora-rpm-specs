@@ -1,7 +1,7 @@
 %global realname gpb
 
 Name:		erlang-%{realname}
-Version:	5.0.0
+Version:	5.0.1
 Release:	%autorelease
 BuildArch:	noarch
 Summary:	A Google Protobuf implementation for Erlang

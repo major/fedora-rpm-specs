@@ -1,5 +1,5 @@
 Name:		stress-ng
-Version:	0.22.02
+Version:	0.22.03
 Release:	%autorelease
 Summary:	Stress test a computer system in various ways
 

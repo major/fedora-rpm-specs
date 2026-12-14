@@ -5,7 +5,7 @@
 %global crate zip
 
 Name:           rust-zip
-Version:        9.8.1
+Version:        9.9.0
 Release:        %autorelease
 Summary:        Library to support the reading and writing of zip files
 
@@ -36,6 +36,12 @@ Patch:          zip-fix-metadata-auto.diff
 #   rust-backend feature, which would only be needed for zip’s zstd-rs feature,
 #   which we have patched out. See
 #   https://bugzilla.redhat.com/show_bug.cgi?id=2572927.
+# * Patch out the jiff-02 feature. Nothing currently uses it, and we would
+#   prefer to encourage new packages to migrate to jiff 1.0, with an eye toward
+#   eventually retiring the rust-jiff0.2 compat package.
+# * “chore(deps): update lzma-rust2 requirement from ^0.25.0 to ^0.26.0
+#   (#1375)”:
+#   https://github.com/zip-rs/zip2/commit/b8b2798bac862f7f2fce23cbef92beaa0acb9531
 Patch:          zip-fix-metadata.diff
 # * Downstream-only: patch out tests that would need omitted test files to
 #   compile
@@ -308,16 +314,16 @@ use the "getrandom" feature of the "%{crate}" crate.
 %files       -n %{name}+getrandom-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+jiff-02-devel
+%package     -n %{name}+jiff-1-devel
 Summary:        %{summary}
 BuildArch:      noarch
 
-%description -n %{name}+jiff-02-devel %{_description}
+%description -n %{name}+jiff-1-devel %{_description}
 
 This package contains library source intended for building other packages which
-use the "jiff-02" feature of the "%{crate}" crate.
+use the "jiff-1" feature of the "%{crate}" crate.
 
-%files       -n %{name}+jiff-02-devel
+%files       -n %{name}+jiff-1-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+legacy-zip-devel

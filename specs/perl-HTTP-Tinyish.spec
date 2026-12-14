@@ -1,9 +1,9 @@
 Name:           perl-HTTP-Tinyish
-Version:        0.20
-Release:        2%{?dist}
+Version:        0.21
+Release:        1%{?dist}
 Summary:        HTTP::Tiny compatible HTTP client wrappers
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
-URL:            https://metacpan.org/release/HTTP-Tinyish
+URL:            https://metacpan.org/dist/HTTP-Tinyish
 Source0:        https://cpan.metacpan.org/authors/id/M/MI/MIYAGAWA/HTTP-Tinyish-%{version}.tar.gz
 BuildArch:      noarch
 # Build
@@ -109,6 +109,9 @@ Provides:       perl(:HTTP-Tinyish:backend) = %{version}
 %{perl_vendorlib}/HTTP/Tinyish/Wget.pm
 
 %changelog
+* Sun Dec 13 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 0.21-1
+- Update to 0.21
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.20-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

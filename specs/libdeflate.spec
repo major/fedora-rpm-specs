@@ -16,6 +16,9 @@ Source:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 # Add a library version to the mingw dll
 Patch:         libdeflate-mingw-libver.patch
+# Loosen test expectations on s390x
+# https://github.com/ebiggers/libdeflate/pull/508
+Patch:         %{url}/pull/508.patch
 
 BuildRequires: gcc
 BuildRequires: cmake
@@ -134,19 +137,7 @@ cmake_opts="\
 %endif
 
 %check
-%ifarch s390x
-# Unexpected return codes from inflate() on s390x with DFLTCC
-# https://github.com/zlib-ng/zlib-ng/issues/2578
-#
-# Test failure on s390x z15 with DFLTCC when using zlib-ng-compat
-# https://github.com/ebiggers/libdeflate/issues/506
-#
-# We are at least adequately satisied that this does not reflect a problem with
-# libdeflate.
-%ctest --exclude-regex 'test_invalid_streams'
-%else
 %ctest
-%endif
 
 %files
 %doc NEWS.md README.md

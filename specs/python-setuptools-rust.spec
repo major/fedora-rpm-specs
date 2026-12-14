@@ -7,7 +7,7 @@
 %global integration_tests_exc '^(html-py-ever)'
 
 Name:           python-setuptools-rust
-Version:        1.13.0
+Version:        1.14.0
 Release:        %autorelease
 Summary:        Setuptools Rust extension plugin
 
@@ -15,19 +15,8 @@ License:        MIT
 URL:            https://github.com/PyO3/setuptools-rust
 Source:         %{pypi_source setuptools_rust}
 
-# Update examples to use PyO3 0.29. Some already have upstream dependabot PR’s:
-#
-# build(deps): bump pyo3 from 0.28.3 to 0.29.0 in /examples/namespace_package
-# https://github.com/PyO3/setuptools-rust/pull/596
-# build(deps): bump pyo3 from 0.28.3 to 0.29.0 in /examples/hello-world
-# https://github.com/PyO3/setuptools-rust/pull/597
-#
-# We presume that the others will get dependabot PR’s shortly.
-Patch:          setuptools_rust-1.13.0-PyO3-0.29.patch
-
 BuildArch:      noarch
 
-BuildRequires:  python3-devel
 BuildRequires:  %{py3_dist pytest}
 %if %{undefined rhel} || %{defined epel}
 BuildRequires:  cargo-rpm-macros >= 24

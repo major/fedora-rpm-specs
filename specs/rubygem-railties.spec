@@ -6,7 +6,7 @@
 
 Name: rubygem-%{gem_name}
 Version: 8.1.3.1
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: Tools for creating, working with, and running Rails applications
 License: MIT
 URL: https://rubyonrails.org
@@ -35,6 +35,9 @@ Patch1: rubygem-railties-8.1.3.1-Use-local-fixtures.patch
 # Support json 2.20 and above
 # https://github.com/rails/rails/pull/57832
 Patch2: rubygem-railties-pr57832-support-json-2_20.patch
+# Fix testcase with sqlite 3.54.0 and later
+# https://github.com/rails/rails/pull/59680
+Patch3: rubygem-railties-pr59680-sqlite-3_54-PS1.patch
 
 # dbconsole requires the executable.
 Suggests: %{_bindir}/sqlite3
@@ -111,6 +114,7 @@ Documentation for %{name}.
 %patch 0 -p2
 %patch 1 -p2
 %patch 2 -p2
+%patch 3 -p2
 
 %build
 gem build ../%{gem_name}-%{version}%{?prerelease}.gemspec
@@ -311,6 +315,9 @@ rm -rf ${PG_DIR}
 %doc %{gem_instdir}/README.rdoc
 
 %changelog
+* Sun Dec 13 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 8.1.3.1-4
+- Backport upstream patch for testcase with sqlite 2.54 and later
+
 * Sun Sep 20 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 8.1.3.1-3
 - Backport upstream fix to support json 2.20
 

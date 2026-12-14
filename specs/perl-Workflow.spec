@@ -1,5 +1,5 @@
 Name:           perl-Workflow
-Version:        2.12
+Version:        2.13
 Release:        1%{?dist}
 Summary:        Simple, flexible system to implement work-flows
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -97,6 +97,9 @@ systems.
 %{_mandir}/man3/*
 
 %changelog
+* Sun Dec 13 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 2.13-1
+- Update to 2.13
+
 * Sun Oct 25 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 2.12-1
 - Update to 2.12
 

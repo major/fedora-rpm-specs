@@ -303,6 +303,7 @@ BuildRequires: google-carlito-fonts
 BuildRequires: google-rubik-fonts
 BuildRequires: google-crosextra-caladea-fonts
 BuildRequires: google-noto-fonts-all
+BuildRequires: google-noto-serif-cjk-fonts
 # Amiri used in vcl/qa/cppunit tests
 BuildRequires: amiri-fonts
 BuildRequires: amiri-quran-fonts
@@ -325,8 +326,12 @@ Patch1: 0001-disble-tip-of-the-day-dialog-by-default.patch
 # rhbz#1736810 disable opencl by default again
 Patch2: 0001-Resolves-rhbz-1432468-disable-opencl-by-default.patch
 # Exclude broken test without pdfium
-# patch proposed upstream
+# patches proposed upstream
 Patch3: no_pdfium-sd-tests.patch
+Patch4: no_pdfium-sw-tests.patch
+# Exclude broken test without David Libre font
+# patch proposed upstream
+Patch5: no_david_font-vcl-tests.patch
 # not upstreamed
 # fix FTB in ppc64le from sharkcz
 # https://lists.freedesktop.org/archives/libreoffice/2023-August/090870.html
@@ -1249,32 +1254,8 @@ sed -i -e 's/defined X86_64/0/' sc/qa/unit/functions_array.cxx
 rm -f vcl/qa/cppunit/graphicfilter/data/tiff/fail/CVE-2017-9936-1.tiff
 
 ## Failing on multiple arches
+# No more! Hurray!
 
-# fails testTdf129810
-# equality assertion failed
-# - Expected: 14
-# - Actual  : 13
-# Started to fail in 25.8.0.0
-sed -i -e /CppunitTest_sw_core_text/d sw/Module_sw.mk
-
-# starts to fail with 25.8.0.1
-# Test name: testTdf154104::TestBody
-# equality assertion failed
-# - Expected: 4
-# - Actual  : 5
-sed -i -e /CppunitTest_vcl_text/d vcl/Module_vcl.mk
-
-# Started to fail in 26.8.0.0
-# missing Reem Kufi font in Fedora
-sed -i -e /CppunitTest_svgio/d svgio/Module_svgio.mk
-
-# Started to fail in 26.8.0.0
-# doesn't find Liberation Mono font
-sed -i -e /CppunitTest_sw_layoutwriter3/d sw/Module_sw.mk
-
-# Started to fail in 26.8.0.0
-# doesn't find Noto Sans Hebrew font
-sed -i -e /CppunitTest_sw_layoutwriter6/d sw/Module_sw.mk
 
 %build
 # path to external tarballs
@@ -1730,7 +1711,7 @@ rm -f %{buildroot}%{baseinstdir}/program/officebean.abignore
 %endif
 
 %check
-make -k unitcheck
+make -k unitcheck NON_APPLICATION_FONT_USE=allow
 # we don't need this anymore
 rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 

@@ -1,6 +1,6 @@
 %global	gem_name	json
 
-%global	pkg_version_num		3.2.0
+%global	pkg_version_num		3.3.0
 %dnl		%global	pkg_version_alpha
 %global	gem_version()		%{pkg_version_num}%{?pkg_version_alpha:.%pkg_version_alpha}
 
@@ -135,6 +135,9 @@ popd
 
 
 %changelog
+* Sun Dec 13 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.3.0-1
+- 3.3.0
+
 * Wed Nov 25 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.2.0-1
 - 3.2.0
 

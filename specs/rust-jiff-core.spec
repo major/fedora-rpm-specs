@@ -5,7 +5,7 @@
 %global crate jiff-core
 
 Name:           rust-jiff-core
-Version:        1.1.0
+Version:        1.1.1
 Release:        %autorelease
 Summary:        Low level datetime primitives for the Jiff library
 

@@ -1,5 +1,5 @@
 Name:           libphidget22
-Version:        1.26.20260821
+Version:        1.27.20261112
 Release:        1%{?dist}
 Summary:        Drivers and API for Phidget devices
 
@@ -78,6 +78,9 @@ install -p -m 0644 plat/linux/udev/99-libphidget22.rules %{buildroot}%{_udevrule
 
 
 %changelog
+* Sun Dec 13 2026 Richard Shaw <hobbes1069@gmail.com> - 1.27.20261112-1
+- Update to 1.27.20261112.
+
 * Mon Sep 14 2026 Richard Shaw <hobbes1069@gmail.com> - 1.26.20260821-1
 - Update to 1.26.20260821.
 

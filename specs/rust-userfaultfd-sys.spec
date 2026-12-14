@@ -5,7 +5,7 @@
 %global crate userfaultfd-sys
 
 Name:           rust-userfaultfd-sys
-Version:        0.5.0
+Version:        0.6.0
 Release:        %autorelease
 Summary:        Low-level bindings for userfaultfd functionality on Linux
 
@@ -13,8 +13,6 @@ License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/userfaultfd-sys
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * bump bindgen build-dependency from 0.68 to 0.72:
-#   https://github.com/bytecodealliance/userfaultfd-rs/pull/77
 Patch:          userfaultfd-sys-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
@@ -60,6 +58,18 @@ This package contains library source intended for building other packages which
 use the "linux4_14" feature of the "%{crate}" crate.
 
 %files       -n %{name}+linux4_14-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+linux5_13-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+linux5_13-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "linux5_13" feature of the "%{crate}" crate.
+
+%files       -n %{name}+linux5_13-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+linux5_7-devel

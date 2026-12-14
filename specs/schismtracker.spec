@@ -11,7 +11,9 @@ Source0:   https://github.com/schismtracker/schismtracker/archive/%{version}.tar
 # taken from: https://raw.githubusercontent.com/chimera-linux/cports/refs/heads/master/main/schismtracker/patches/ppc64le-vec.patch
 #Patch1:     ppc64le-vec.patch
 # fix Patch1
-Patch1:      ppc-minmax.patch
+#Patch1:      ppc-minmax.patch
+
+Patch2:      https://github.com/schismtracker/schismtracker/commit/1266154c18d9ec2016dff0cca96cc19ad0bd4c34.patch
 
 Excludearch:   s390x
 Requires:      hicolor-icon-theme
@@ -40,7 +42,8 @@ is mostly text-based using SDL for graphical output.
 mkdir auto
 
 %ifarch ppc64le
-%patch -P1 -p1
+#%%patch -P1 -p1
+%patch -P2 -p1
 %endif
 
 %build
@@ -78,6 +81,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/schism.desktop
 - bump version
 - fix date in changelog
 - modify patch1
+- add patch2 to fix build on ppc64le
 
 * Tue Aug 25 2026 josef radinger <cheese@nosuchhost.net> - 20260524-4
 - replace Patch1

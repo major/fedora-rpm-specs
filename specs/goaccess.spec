@@ -1,17 +1,19 @@
-%bcond_without openssl
-%bcond_without zlib
+%bcond openssl 1
+%bcond zlib 1
 
 Name:           goaccess
 Version:        1.13.1
 Release:        %autorelease
 Summary:        Real-time web log analyzer and interactive viewer
-# Main code and khash.h are MIT
-# src/tpl.{c,h} is BSD-1-Clause
-# src/pdjson.{c,h} and src/bin2c.c are LicenseRef-Fedora-Public-Domain
-# resources/js/hogan.min.js is ASL 2.0 (Apache-2.0)
-# resources/js/d3.v7.min.js and resources/js/topojson.v3.min.js are ISC
-# resources/css/bootstrap.min.css is MIT
-License:        MIT AND BSD-1-Clause AND Apache-2.0 AND ISC AND LicenseRef-Fedora-Public-Domain
+# MIT: GoAccess, khash, Bootstrap CSS (including Normalize.css),
+# the UTF-8 decoder and SipHash (using upstream's MIT option).
+# BSD-1-Clause: src/tpl.{c,h}
+# BSD-3-Clause: resources/js/topojson.v3.min.js
+# Apache-2.0: resources/js/hogan.min.js
+# ISC: D3 in resources/js/d3.v7.min.js
+# Unlicense: pdjson and robust-predicates (embedded in D3).
+# LicenseRef-Fedora-Public-Domain: bundled SHA code and Natural Earth map data.
+License:        MIT AND BSD-1-Clause AND BSD-3-Clause AND Apache-2.0 AND ISC AND LicenseRef-Fedora-Public-Domain AND Unlicense
 URL:            https://goaccess.io/
 Source0:        https://tar.goaccess.io/%{name}-%{version}.tar.gz
 BuildRequires:  autoconf
@@ -69,9 +71,6 @@ not limited to:
 
 %prep
 %autosetup
-# Prevent flags being overridden again and again.
-#sed -i 's|-pthread|$CFLAGS \0|' configure.ac
-sed -i '/-pthread/d' configure.ac
 
 %build
 autoreconf -fiv
@@ -94,6 +93,7 @@ autoreconf -fiv
 
 %files -f %{name}.lang
 %license COPYING
+%dir %{_sysconfdir}/%{name}
 %config(noreplace) %{_sysconfdir}/%{name}/%{name}.conf
 %config(noreplace) %{_sysconfdir}/%{name}/browsers.list
 %config(noreplace) %{_sysconfdir}/%{name}/podcast.list

@@ -20,6 +20,10 @@ Source0:        https://github.com/pchev/%{name}/archive/%{gittag}/%{name}-%{ver
 Source0:        https://github.com/pchev/%{name}/archive/%{commit}/%{name}-%{commit}.tar.gz
 %endif
 
+# Fix building bundled bgrabitmap with FPC 3.2.4rc2
+# Backport of: https://github.com/bgrabitmap/bgrabitmap/commit/63d747ff4ab33d4743b25ad45a4f4c7cbc47e94b
+Patch0:         0000-fpc-3.2.4rc2-fix.patch
+
 # Patch to avoid stripping debuginfo from executable
 # Since this is Fedora specific we don't ask upstream to include
 Patch100:       ccdciel-0.9.90_no-strip.patch
