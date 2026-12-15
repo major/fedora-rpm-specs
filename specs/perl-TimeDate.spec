@@ -6,15 +6,13 @@
 %endif
 
 Name:           perl-TimeDate
-Version:        2.36
+Version:        2.38
 Epoch:          1
 Release:        1%{?dist}
 Summary:        A Perl module for time and date manipulation
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/TimeDate
 Source0:        https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-%{version}.tar.gz
-# https://github.com/cpan-authors/TimeDate/issues/146
-Patch0:         TimeDate-2.36-fix_timezone.patch
 BuildArch:      noarch
 BuildRequires:  coreutils
 BuildRequires:  make
@@ -35,10 +33,13 @@ BuildRequires:  perl(utf8)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(Test::More)
+BuildRequires:  perl(Time::HiRes)
+BuildRequires:  tzdata
 %if %{with perl_TimeDate_enables_optional_test}
 # Optional tests:
 BuildRequires:  perl(Pod::Checker)
 %endif
+Requires:       tzdata
 
 %description
 This module includes a number of smaller modules suited for
@@ -58,7 +59,6 @@ with "%{_libexecdir}/%{name}/test".
 
 %prep
 %setup -q -n TimeDate-%{version}
-%patch -P 0 -p1
 %if %{without perl_TimeDate_enables_optional_test}
     rm t/pod-valid.t
     perl -i -ne 'print $_ unless m{\At/pod-valid\.t\b}' MANIFEST
@@ -116,6 +116,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Mon Dec 14 2026 Michal Josef Špaček <mspacek@redhat.com> - 1:2.38-1
+- 2.38 bump
+
 * Thu Dec 10 2026 Michal Josef Špaček <mspacek@redhat.com> - 1:2.36-1
 - 2.36 bump
 

@@ -1,21 +1,19 @@
 Summary:    MS Word to ASCII/Postscript converter
 Name:       antiword
-Version:    0.37
+Version:    0.38.1
 Release:    %autorelease
-Source0:    http://www.winfield.demon.nl/linux/%{name}-%{version}.tar.gz
+Source0:    https://github.com/grobian/antiword/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:    antiword.sh
-URL:        http://www.winfield.demon.nl/
-Patch0:     antiword-0.32-fix-flags.patch
-Patch1:     http://seclists.org/oss-sec/2014/q4/att-870/antiword-bGetPPS-Prevent-buffer-overflow-of-atPPSlist-_szName.diff
-Patch2:     50_antiword-manpage-hyphen-to-minus.patch
-Patch3:     docx.patch
-Patch4:     remove-cjb.net-references.patch
+URL:        https://github.com/grobian/antiword
+Patch:      50_antiword-manpage-hyphen-to-minus.patch
+Patch:      docx.patch
+Patch:      remove-cjb.net-references.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=2558142
-Patch5:     antiword-0.37-CVE-2026-111677.patch
+Patch:      antiword-0.37-CVE-2026-111677.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=2558144
-Patch6:     antiword-0.37-CVE-2026-111678.patch
+Patch:      antiword-0.37-CVE-2026-111678.patch
 # The Word 6/7 parser has the flaw that CVE-2026-111678 describes for prop8.c.
-Patch7:     antiword-0.37-prop6-fkp-bounds.patch
+Patch:      antiword-0.37-prop6-fkp-bounds.patch
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:    GPL-2.0-or-later
 BuildRequires: gcc
@@ -27,19 +25,11 @@ the documents from Word 6, 7, 97 and 2000 to ASCII and Postscript. Antiword
 tries to keep the layout of the document intact.
 
 %prep
-%setup -q
-%patch -P0 -p0
-%patch -P1 -p1
-%patch -P2 -p1
-%patch -P3 -p1
-%patch -P4 -p1
-%patch -P5 -p1
-%patch -P6 -p1
-%patch -P7 -p1
+%autosetup -p1
 %{__chmod} a+r * Resources/* Docs/*
 
 %build
-OPT="$RPM_OPT_FLAGS" make all %{?_smp_mflags}
+make all %{?_smp_mflags} OPT="$RPM_OPT_FLAGS" LDFLAGS="%{build_ldflags}"
 
 %install
 %{__mkdir_p} $RPM_BUILD_ROOT%{_bindir}

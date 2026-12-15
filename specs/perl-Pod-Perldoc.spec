@@ -8,7 +8,7 @@
 Name:           perl-Pod-Perldoc
 # let's overwrite the module from perl.srpm
 Version:        3.28.01
-Release:        528%{?dist}
+Release:        529%{?dist}
 Summary:        Look up Perl documentation in Pod format
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Pod-Perldoc
@@ -20,6 +20,8 @@ Patch1:         Pod-Perldoc-3.28-Add-a-test-for-a-truncated-perldoc-f-tr-output.
 # 1/2 Fix searching for builtins in perlop POD, bug #1739463, CPAN RT#126015
 Patch2:         Pod-Perldoc-3.28-Search-for-X-in-the-whole-perlop-document.patch
 BuildArch:      noarch
+BuildRequires:  coreutils
+BuildRequires:  findutils
 BuildRequires:  make
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
@@ -96,11 +98,25 @@ in the perl installation tree or in a Perl script, and displays it via
 "groff -man | $PAGER". This is primarily used for the documentation for
 the Perl library modules.
 
+%package tests
+Summary:        Tests for %{name}
+Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       perl-Test-Harness
+
+%description tests
+Tests from %{name}. Execute them
+with "%{_libexecdir}/%{name}/test".
+
 %prep
 %setup -q -n Pod-Perldoc-%{base_version}
 %patch -P0 -p1
 %patch -P1 -p1
 %patch -P2 -p1
+# Help generators to recognize Perl scripts
+for F in $(find t/ -name '*.t'); do
+    perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!.*perl\b}{$Config{startperl}}' "$F"
+    chmod +x "$F"
+done
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
@@ -108,19 +124,42 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
 
 %install
 %{make_install}
-%{_fixperms} $RPM_BUILD_ROOT/*
+%{_fixperms} %{buildroot}/*
+# Install tests
+mkdir -p %{buildroot}%{_libexecdir}/%{name}
+cp -a t %{buildroot}%{_libexecdir}/%{name}
+# XXX Remove tests which uses external files.
+rm -f %{buildroot}%{_libexecdir}/%{name}/t/02_module_pod_output.t
+rm -f %{buildroot}%{_libexecdir}/%{name}/t/03_builtin_pod_output.t
+# Remove author tests
+rm -f %{buildroot}%{_libexecdir}/%{name}/t/pod.t
+cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
+#!/bin/sh
+cd %{_libexecdir}/%{name} && exec prove -I . -r -j "$(getconf _NPROCESSORS_ONLN)"
+EOF
+chmod +x %{buildroot}%{_libexecdir}/%{name}/test
 
 %check
+export HARNESS_OPTIONS=j$(perl -e 'if ($ARGV[0] =~ /.*-j([0-9][0-9]*).*/) {print $1} else {print 1}' -- '%{?_smp_mflags}')
 make test
 
 %files
 %doc Changes README
 %{_bindir}/perldoc
-%{perl_vendorlib}/*
-%{_mandir}/man1/*
-%{_mandir}/man3/*
+%dir %{perl_vendorlib}/Pod
+%{perl_vendorlib}/Pod/Perldoc*
+%{perl_vendorlib}/perldoc*
+%{_mandir}/man1/perldoc*
+%{_mandir}/man3/Pod::Perldoc*
+%{_mandir}/man3/Pod::perldoc*
+
+%files tests
+%{_libexecdir}/%{name}
 
 %changelog
+* Mon Dec 14 2026 Jitka Plesnikova <jplesnik@redhat.com> - 3.28.01-529
+- Package tests
+
 * Thu Jul 23 2026 Jitka Plesnikova <jplesnik@redhat.com> - 3.28.01-528
 - Perl 5.44 re-rebuild of bootstrapped packages
 

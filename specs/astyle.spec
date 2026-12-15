@@ -1,6 +1,6 @@
 Name:           astyle
-Version:        3.6.16
-Release:        2%{?dist}
+Version:        3.6.29
+Release:        1%{?dist}
 Summary:        Source code formatter for C-like programming languages
 
 %global soversion       %{version}
@@ -40,22 +40,40 @@ find . -type f -exec chmod a-x {} \;
 %build
 pushd AStyle/src
     # it's much easier to compile it here than trying to fix the Makefile
-    g++ %{build_cxxflags} -DASTYLE_LIB -fPIC -c ASBeautifier.cpp ASEnhancer.cpp ASFormatter.cpp ASResource.cpp astyle_main.cpp
-    g++ %{build_ldflags} -shared -o libastyle.so.%{soversion} *.o -Wl,-soname,libastyle.so.%{soversion}
+    %{__cxx} %{build_cxxflags} -Wall -Wextra -DASTYLE_LIB -fPIC -c ASBeautifier.cpp ASEnhancer.cpp ASFormatter.cpp ASResource.cpp astyle_main.cpp
+    %{__cxx} %{build_ldflags} -shared -o libastyle.so.%{soversion} *.o -Wl,-soname,libastyle.so.%{soversion}
     ln -s libastyle.so.%{soversion} libastyle.so
-    g++ %{build_cxxflags} -c ASLocalizer.cpp astyle_main.cpp
-    g++ %{build_ldflags} -o astyle ASLocalizer.o astyle_main.o -L. -lastyle
+    %{__cxx} %{build_cxxflags} -c ASLocalizer.cpp astyle_main.cpp
+    %{__cxx} %{build_ldflags} -o astyle ASLocalizer.o astyle_main.o -L. -lastyle
+popd
+
+
+%check
+# upstream CI regression tests (AStyleTest/regression-sh/run_tests.sh)
+pushd AStyleTest/regression-sh
+# console binary links libastyle.so from its own dir; no rpath set
+export LD_LIBRARY_PATH="$OLDPWD/AStyle/src"
+for dir in */; do
+    dir=${dir%/}
+    args=(${dir//_/ })
+    opt="--${args[0]}=${args[1]}"
+    [ -f "$dir/OPTS" ] && opt=$(cat "$dir/OPTS")
+    ../../AStyle/src/astyle --squeeze-lines=1 "$opt" < tmp.cpp > "$dir/tmp.cpp.new"
+    diff "$dir/tmp.cpp.old" "$dir/tmp.cpp.new"
+    rm -f "$dir/tmp.cpp.new"
+done
 popd
 
 
 %install
 pushd AStyle/src
-    mkdir -p %{buildroot}{%{_bindir},%{_libdir},%{_includedir}}
+    mkdir -p %{buildroot}{%{_bindir},%{_libdir},%{_includedir},%{_mandir}/man1}
 
     install -p -m 755 astyle %{buildroot}%{_bindir}
     install -p -m 755 libastyle.so.%{soversion} %{buildroot}%{_libdir}
     cp -P libastyle.so %{buildroot}%{_libdir}
     install -p -m 644 astyle.h %{buildroot}%{_includedir}
+    install -p -m 644 ../man/astyle.1 %{buildroot}%{_mandir}/man1
 popd
 
 
@@ -64,6 +82,7 @@ popd
 %doc AStyle/doc/*.html
 %{_bindir}/astyle
 %{_libdir}/libastyle.so.%{soversion}
+%{_mandir}/man1/astyle.1*
 
 %files devel
 %{_libdir}/libastyle.so
@@ -71,6 +90,16 @@ popd
 
 
 %changelog
+* Mon Dec 14 2026 Dan Horák <dan[at]danny.cz> - 3.6.29-1
+- updated to 3.6.29 (rhbz#2497803)
+
+* Fri Nov 06 2026 Filipe Rosset <rosset.filipe@gmail.com> - 3.6.22-1
+- Update to version 3.6.22
+- Resolves: rhbz#2497803
+- Enable upstream regression test suite in %check
+- Install upstream man page
+- Use %{__cxx} and -Wall -Wextra
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.6.16-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

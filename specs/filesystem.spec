@@ -327,7 +327,7 @@ for _,path in pairs({"/usr/sbin", "/usr/local/sbin"}) do
   if st and st.type ~= "link" then
     good = true
 
-    items = rpm.glob(path.."/*")
+    items = rpm.glob(path.."/*", "c")
     for _,v in pairs(items) do
       --# rpm.glob() returns the original pattern if match fails :(((
       if v ~= path.."/*" then

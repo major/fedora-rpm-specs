@@ -1,6 +1,6 @@
 Name:           xeus-zmq
-Version:        3.1.1
-Release:        3%{?dist}
+Version:        5.0.1
+Release:        1%{?dist}
 Summary:        ZeroMQ based middleware for xeus
 
 License:        BSD-3-Clause
@@ -17,7 +17,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  json-devel
 BuildRequires:  libuuid-devel
 BuildRequires:  openssl-devel
-BuildRequires:  xeus-devel
+BuildRequires:  xeus-devel >= 7
 BuildRequires:  xtl-devel
 BuildRequires:  zeromq-devel
 # Needed for tests
@@ -58,7 +58,7 @@ Development files for xeus-zmq
 %files
 %license LICENSE
 %doc README.md
-%{_libdir}/libxeus-zmq.so.6*
+%{_libdir}/libxeus-zmq.so.9*
 
 %files devel
 %dir %{_includedir}/xeus-zmq
@@ -68,6 +68,9 @@ Development files for xeus-zmq
 %{_libdir}/libxeus-zmq.so
 
 %changelog
+* Mon Dec 14 2026 Elliott Sales de Andrade <quantum.analyst@gmail.com> - 5.0.1-1
+- Update to 5.0.1 rhbz#2439728
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.1-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

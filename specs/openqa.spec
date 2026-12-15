@@ -23,9 +23,9 @@
 %global github_owner    os-autoinst
 %global github_name     openQA
 %global github_version  5
-%global github_commit   637609536026a0950adf5d3aa30b54f16c73e178
+%global github_commit   696a5d8f7c9a37cf8bae48a820445e2f99b43518
 # if set, will be a post-release snapshot build, otherwise a 'normal' build
-%global github_date     20260604
+%global github_date     20261204
 %global shortcommit     %(c=%{github_commit}; echo ${c:0:7})
 
 # can't use linebreaks here!
@@ -52,13 +52,13 @@
 # their versioning of mojolicious is different due to
 # https://github.com/openSUSE/cpanspec/issues/47
 # The following line is generated from dependencies.yaml (upstream)
-%define common_requires chrony perl-interpreter >= 5.20.0 perl(Carp::Always) >= 0.14.02 perl(Config::IniFiles) perl(Cpanel::JSON::XS) >= 4.09 perl(Cwd) perl(Data::Dump) perl(Data::Dumper) perl(Digest::MD5) perl(Feature::Compat::Try) perl(Filesys::Df) perl(Getopt::Long) perl(HTTP::Status) perl(Minion) >= 10.25 perl(Mojolicious) >= 9.34 perl(Regexp::Common) perl(Storable) perl(Text::Glob) perl(Time::Moment)
+%define common_requires chrony perl-interpreter >= 5.20.0 perl(Archive::Zip) perl(Carp::Always) >= 0.14.02 perl(Config::IniFiles) perl(Cpanel::JSON::XS) >= 4.09 perl(Cwd) perl(Data::Dump) perl(Data::Dumper) perl(Digest::MD5) perl(Feature::Compat::Try) perl(Filesys::Df) perl(Getopt::Long) perl(HTTP::Status) perl(IO::Interactive) perl(Minion) >= 10.25 perl(Mojolicious) >= 9.34 perl(Regexp::Common) perl(Storable) perl(Text::Glob) perl(Time::Moment)
 # Diff from SUSE: we package bsdcat and bsdtar separately
 # runtime requirements for the main package that are not required by other sub-packages
 # The following line is generated from dependencies.yaml (upstream)
-%define main_requires %assetpack_requires bsdcat bsdtar git-core hostname openssh-clients perl(BSD::Resource) perl(Carp) perl(CommonMark) perl(DBD::Pg) >= 3.7.4 perl(DBI) >= 1.632 perl(DBIx::Class) >= 0.082801 perl(DBIx::Class::DeploymentHandler) perl(DBIx::Class::DynamicDefault) perl(DBIx::Class::OptimisticLocking) perl(DBIx::Class::ResultClass::HashRefInflator) perl(DBIx::Class::Schema::Config) perl(DBIx::Class::Storage::Statistics) perl(Date::Format) perl(DateTime) perl(DateTime::Duration) perl(DateTime::Format::Pg) perl(Exporter) perl(Fcntl) perl(File::Basename) perl(File::Copy) perl(File::Copy::Recursive) perl(File::Path) perl(File::Spec) perl(FindBin) perl(Getopt::Long::Descriptive) perl(IO::Handle) perl(IPC::Run) perl(JSON::Validator) perl(LWP::UserAgent) perl(Module::Load::Conditional) perl(Module::Pluggable) perl(Mojo::Base) perl(Mojo::ByteStream) perl(Mojo::IOLoop) perl(Mojo::JSON) perl(Mojo::Pg) perl(Mojo::RabbitMQ::Client) >= 0.2 perl(Mojo::URL) perl(Mojo::Util) perl(Mojolicious::Commands) perl(Mojolicious::Plugin) perl(Mojolicious::Plugin::OAuth2) perl(Mojolicious::Static) perl(Net::OpenID::Consumer) perl(POSIX) perl(Pod::POM) perl(SQL::Translator) perl(Scalar::Util) perl(Sort::Versions) perl(Text::Diff) perl(Time::HiRes) perl(Time::ParseDate) perl(Time::Piece) perl(Time::Seconds) perl(URI::Escape) perl(YAML::PP) >= 0.026 perl(YAML::XS) perl(aliased) perl(base) perl(constant) perl(diagnostics) perl(strict) perl(warnings)
+%define main_requires %assetpack_requires bsdcat bsdtar git-core hostname openssh-clients perl(BSD::Resource) perl(Carp) perl(CommonMark) perl(CryptX) perl(DBD::Pg) >= 3.7.4 perl(DBI) >= 1.632 perl(DBIx::Class) >= 0.082801 perl(DBIx::Class::DeploymentHandler) perl(DBIx::Class::DynamicDefault) perl(DBIx::Class::OptimisticLocking) perl(DBIx::Class::ResultClass::HashRefInflator) perl(DBIx::Class::Schema::Config) perl(DBIx::Class::Storage::Statistics) perl(Date::Format) perl(DateTime) perl(DateTime::Duration) perl(DateTime::Format::Pg) perl(Exporter) perl(Fcntl) perl(File::Basename) perl(File::Copy) perl(File::Copy::Recursive) perl(File::Path) perl(File::Spec) perl(FindBin) perl(Getopt::Long::Descriptive) perl(IO::Handle) perl(IPC::Run) perl(JSON::Validator) perl(LWP::UserAgent) perl(Module::Load::Conditional) perl(Module::Pluggable) perl(Mojo::Base) perl(Mojo::ByteStream) perl(Mojo::IOLoop) perl(Mojo::JSON) perl(Mojo::Pg) perl(Mojo::RabbitMQ::Client) >= 0.2 perl(Mojo::URL) perl(Mojo::Util) perl(Mojolicious::Commands) perl(Mojolicious::Plugin) perl(Mojolicious::Plugin::OAuth2) perl(Mojolicious::Static) perl(Net::OpenID::Consumer) perl(POSIX) perl(Pod::POM) perl(SQL::Translator) perl(Scalar::Util) perl(Sort::Versions) perl(Text::Diff) perl(Time::HiRes) perl(Time::ParseDate) perl(Time::Piece) perl(Time::Seconds) perl(URI::Escape) perl(YAML::PP) >= 0.026 perl(YAML::XS) perl(aliased) perl(base) perl(constant) perl(diagnostics) perl(strict) perl(warnings)
 # The following line is generated from dependencies.yaml (upstream)
-%define client_requires curl git-core jq perl(Getopt::Long::Descriptive) perl(IO::Socket::SSL) >= 2.009 perl(IPC::Run) perl(JSON::Validator) perl(LWP::Protocol::https) perl(LWP::UserAgent) perl(Test::More) perl(YAML::PP) >= 0.020 perl(YAML::XS)
+%define client_requires curl git-core jq perl(Getopt::Long::Descriptive) perl(IO::Interactive) perl(IO::Socket::SSL) >= 2.009 perl(IPC::Run) perl(JSON::Validator) perl(LWP::Protocol::https) perl(LWP::UserAgent) perl(Test::More) perl(YAML::PP) >= 0.020 perl(YAML::XS)
 # Diff from SUSE 1: case (they have openQA-client, we have openqa-client)
 # Diff from SUSE 2: we have 'sqlite' not 'sqlite3'
 # Diff from SUSE 3: we package bsdcat and bsdtar separately
@@ -93,7 +93,7 @@
 # shfmt is omitted as our package for it was orphaned and retired
 # Perl::Critic doesn't have a third version component on Fedora
 # The following line is generated from dependencies.yaml (upstream)
-%define style_check_requires ShellCheck perl(Code::TidyAll) perl(Perl::Critic) >= 1.156 perl(Pod::Markdown) perl(Test::Perl::Critic) gitlint ruff yamllint
+%define style_check_requires ShellCheck perl(Code::TidyAll) perl(Perl::Critic) >= 1.156 perl(Pod::Markdown) perl(Test::Perl::Critic) gitlint python3-typer ruff yamllint
 # diff from SUSE: perl(Devel::Cover::Report::Codecovbash) dropped because
 # it's not in Fedora (this means you can't run 'make coverage-codecov')
 # The following line is generated from dependencies.yaml (upstream)
@@ -141,22 +141,12 @@ Source4:        23-fedora-messaging.t
 # but we need to change the groups so we have our own versions here
 Source5:        geekotest.conf
 Source6:        openQA-worker.conf
-# https://github.com/os-autoinst/openQA/pull/7504
-# Fix 16-tests_dependencies.t when selenium is not present
-Patch:          0001-t-Skip-earlier-in-tests_dependencies.t.patch
-# https://github.com/os-autoinst/openQA/pull/7509
-# Support invent.kde.org as a bug tracker (for bug links)
-Patch:          0001-fix-Support-invent.kde.org-and-work_items-in-bug-URL.patch
-# https://github.com/os-autoinst/openQA/pull/7634
-# Drop token equality test that is invalid with Mojolicious 9.48+
-Patch:          0001-fix-test-Drop-test-for-token-equality.patch
-# https://github.com/os-autoinst/openQA/pull/7657
-# Escape @ sign in strings and regexes
-# Fixes tests with perl 5.44+
-Patch:          0001-fix-Escape-sign-in-strings-and-regexes.patch
-# https://github.com/os-autoinst/openQA/pull/7688
-# Add forge.fp.o support for bugurl/bugref stuff
-Patch:          0001-fix-Add-forge.fedoraproject.org-to-the-bugurl-bugref.patch
+# https://github.com/os-autoinst/openQA/pull/8199
+# Allow us to skip use of 'unshare' in tests so they work in mock
+Patch:          0001-fix-test-allow-skipping-unshare-with-environment-var.patch
+# https://github.com/os-autoinst/openQA/pull/8200
+# fix use of non-standard SQLite syntax that doesn't work with Fedora
+Patch:          8200.patch
 
 BuildRequires: make
 BuildRequires:  %{python_scripts_requires}
@@ -256,7 +246,7 @@ openQA workers.
 
 %package worker
 Summary:        The openQA worker
-%define worker_requires_including_uncovered_in_tests %worker_requires perl(SQL::SplitStatement)
+%define worker_requires_including_uncovered_in_tests %worker_requires
 Requires:       %{worker_requires_including_uncovered_in_tests}
 Requires:       openqa-common = %{version}-%{release}
 Requires(post): coreutils
@@ -399,6 +389,7 @@ Requires:       munin
 Requires:       munin-node
 Requires:       curl
 Requires:       perl-interpreter
+Requires:       perl(DBD::Pg)
 
 %description munin
 Use this package to install munin scripts that allow to monitor some openQA
@@ -430,7 +421,19 @@ Requires:       podman
 openQA workers can optionally host a local llama.cpp server to provide
 LLM features directly from the worker node. This package provides the
 Podman Quadlet configuration to automatically manage the server.
-    
+
+%package llm-decision-server
+Summary:        Local decision model server for openQA workers
+Requires:       %{name}-worker = %{version}
+Requires:       podman
+
+%description llm-decision-server
+openQA workers can optionally host a second local llama.cpp server with a
+decision model. openqa-llm-investigate asks it for the class of a test
+failure if its option --decision-url (LLM_DECISION_URL) is set. This
+package provides the Podman Quadlet configuration to automatically manage
+the server.
+
 %prep
 %autosetup -p1 -n %{github_name}-%{github_commit} -a 1
 sed -e 's,/bin/env python,/bin/python,' -i script/openqa-label-all
@@ -483,8 +486,12 @@ install -m 644 public/openqa-cli.yaml %{buildroot}%{_datadir}/openqa/client/open
 # munin
 install -d -m 755 %{buildroot}/%{_datadir}/munin/plugins
 install -m 755 contrib/munin/plugins/minion %{buildroot}/%{_datadir}/munin/plugins/openqa_minion_
+install -m 755 contrib/munin/plugins/table_sizes %{buildroot}/%{_datadir}/munin/plugins/table_sizes_
+install -m 755 contrib/munin/plugins/group_sizes %{buildroot}/%{_datadir}/munin/plugins/group_sizes_
 install -d -m 755 %{buildroot}/%{_sysconfdir}/munin/plugin-conf.d
 install -m 644 contrib/munin/config/minion.config %{buildroot}/%{_sysconfdir}/munin/plugin-conf.d/openqa-minion
+install -m 644 contrib/munin/config/table_sizes.config %{buildroot}/%{_sysconfdir}/munin/plugin-conf.d/openqa-table-sizes
+install -m 644 contrib/munin/config/group_sizes.config %{buildroot}/%{_sysconfdir}/munin/plugin-conf.d/openqa-group-sizes
 install -m 755 contrib/munin/utils/munin-mail %{buildroot}/%{_datadir}/openqa/script/munin-mail
 
 # on the whole I think it's "less bad" to install our duplicate copies
@@ -518,8 +525,6 @@ export LC_ALL=en_US.UTF-8
 # if they exist. upstream repo does this in .travis.yml.
 touch openqa-debug.log autoinst-log.txt
 chmod a+w openqa-debug.log autoinst-log.txt
-# we can't use 'unshare' in Fedora package build env
-sed -i -e 's,unshare -r -n ,,g' t/40-script_openqa-clone-custom-git-refspec.t
 # Skip tests not working currently, or flaky
 rm \
     t/01-test-utilities.t \
@@ -530,6 +535,8 @@ rm \
 # within CI systems, e.g. OBS. See t/lib/OpenQA/Test/TimeLimit.pm
 export CI=1
 export OPENQA_TEST_TIMEOUT_SCALE_CI=15
+# don't run unshare (it doesn't work and is not needed in mock env)
+export OPENQA_TEST_NO_LIMIT_NETWORK=1
 # Skip container tests that would need additional requirements, e.g.
 # docker-compose. Also, these tests are less relevant (or not relevant) for
 # packaging
@@ -597,6 +604,17 @@ fi
 
 %postun llm-server
 %systemd_postun openqa-llm-server.service
+
+%post llm-decision-server
+# ensure the Podman Quadlet generator is run to create the .service unit
+[ -x /usr/bin/systemctl ] && /usr/bin/systemctl daemon-reload || :
+%systemd_post openqa-llm-decision-server.service
+
+%preun llm-decision-server
+%systemd_preun openqa-llm-decision-server.service
+
+%postun llm-decision-server
+%systemd_postun openqa-llm-decision-server.service
 
 %files
 %doc README.md
@@ -671,6 +689,7 @@ fi
 %{_datadir}/openqa/script/openqa-webui-daemon
 %{_datadir}/openqa/script/upgradedb
 %{_datadir}/openqa/script/modify_needle
+%{_sysusersdir}/geekotest.conf
 %dir %{_localstatedir}/lib/openqa/share
 %defattr(-,geekotest,root)
 # the database script does creation with 'geekotest' privileges
@@ -685,7 +704,6 @@ fi
 # when sqlite is used this file must be server-writable and *not*
 # readable by anyone but server or root, hence expected permissions
 %ghost %attr(0640,geekotest,root) %{_localstatedir}/lib/openqa/db/db.sqlite
-%{_sysusersdir}/geekotest.conf
 
 %files devel
 
@@ -693,6 +711,8 @@ fi
 %{_datadir}/bash-completion/completions/openqa-cli
 
 %files client-zsh-completion
+%dir %{_datadir}/zsh
+%dir %{_datadir}/zsh/site-functions
 %{_datadir}/zsh/site-functions/_openqa-cli
 
 %files common
@@ -767,6 +787,7 @@ fi
 %dir %{_localstatedir}/lib/openqa/pool
 %defattr(-,_openqa-worker,root)
 %dir %{_localstatedir}/lib/openqa/cache
+%dir %{_localstatedir}/lib/openqa/cache/podman
 # own one pool - to create the others is task of the admin
 %dir %{_localstatedir}/lib/openqa/pool/1
 %{_prefix}/lib/sysctl.d/01-openqa-reload-worker-auto-restart.conf
@@ -787,6 +808,7 @@ fi
 %config %{_sysconfdir}/nginx/conf.d/openqa-llm.conf.template
 %config(noreplace) %{_sysconfdir}/nginx/conf.d/openqa-assets.inc
 %config(noreplace) %{_sysconfdir}/nginx/conf.d/openqa-endpoints.inc
+%config(noreplace) %{_sysconfdir}/nginx/conf.d/openqa-limiting.inc
 %config(noreplace) %{_sysconfdir}/nginx/conf.d/openqa-locations.inc
 %config(noreplace) %{_sysconfdir}/nginx/conf.d/openqa-upstreams.inc
 
@@ -816,6 +838,7 @@ fi
 %{_bindir}/openqa-load-templates
 %{_bindir}/openqa-clone-custom-git-refspec
 %{_bindir}/openqa-validate-yaml
+%{_mandir}/man1/openqa-cli.1*
 
 %files python-scripts
 %{_datadir}/openqa/script/openqa-label-all
@@ -848,12 +871,18 @@ fi
 %files munin
 %defattr(-,root,root)
 %doc contrib/munin/config/minion.config
+%doc contrib/munin/config/table_sizes.config
+%doc contrib/munin/config/group_sizes.config
 %dir %{_datadir}/openqa/script
 %dir %{_sysconfdir}/munin
 %dir %{_sysconfdir}/munin/plugin-conf.d
 %{_datadir}/munin/plugins/openqa_minion_
+%{_datadir}/munin/plugins/table_sizes_
+%{_datadir}/munin/plugins/group_sizes_
 %{_datadir}/openqa/script/munin-mail
 %config(noreplace) %{_sysconfdir}/munin/plugin-conf.d/openqa-minion
+%config(noreplace) %{_sysconfdir}/munin/plugin-conf.d/openqa-table-sizes
+%config(noreplace) %{_sysconfdir}/munin/plugin-conf.d/openqa-group-sizes
 
 %files plugin-fedora-messaging
 %{_datadir}/openqa/lib/OpenQA/WebAPI/Plugin/FedoraMessaging.pm
@@ -865,6 +894,15 @@ fi
 %dir %{_datadir}/containers
 %dir %{_datadir}/containers/systemd
 %{_datadir}/containers/systemd/openqa-llm-server.container
+%dir /opt/llm
+%dir /opt/llm/models
+
+%files llm-decision-server
+%dir %{_datadir}/containers
+%dir %{_datadir}/containers/systemd
+%{_datadir}/containers/systemd/openqa-llm-decision-server.container
+%dir /opt/llm
+%dir /opt/llm/models
 
 %changelog
 %{autochangelog}

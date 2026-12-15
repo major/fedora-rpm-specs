@@ -1,3 +1,8 @@
+# gdb-add-index runs out of address space on 32-bit x86 (std::bad_alloc)
+%ifarch %{ix86}
+%undefine _include_gdb_index
+%endif
+
 Summary: C++ wrapper library around CGAL for PostGIS
 Name: SFCGAL
 Version: 2.3.0
@@ -5,6 +10,9 @@ Release: %autorelease
 License: LGPL-2.0-or-later
 URL: https://gitlab.com/sfcgal/SFCGAL/
 Source: https://gitlab.com/sfcgal/SFCGAL/-/archive/v%{version}/SFCGAL-v%{version}.tar.bz2
+
+# Upstream patch http://gitlab.com/sfcgal/SFCGAL/-/merge_requests/841/
+Patch: SFCGAL-v2.3.0-CGAL-6.3-PR841.patch
 
 BuildRequires: CGAL-devel >= 5.6
 BuildRequires: gcc-c++
@@ -36,7 +44,7 @@ Requires: cmake-devel
 Development headers and libraries for SFCGAL.
 
 %prep
-%autosetup -p0 -n SFCGAL-v%{version}
+%autosetup -p1 -n SFCGAL-v%{version}
 
 %build
 %cmake -D LIB_INSTALL_DIR=%{_lib} -DBoost_NO_BOOST_CMAKE=BOOL:ON -DCMAKE_SKIP_RPATH:BOOL=YES -DSFCGAL_BUILD_DOC:BOOL=YES

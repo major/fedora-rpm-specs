@@ -5,7 +5,7 @@
 %global crate autocfg
 
 Name:           rust-autocfg
-Version:        1.5.1
+Version:        1.5.2
 Release:        %autorelease
 Summary:        Automatic cfg for Rust compiler features
 

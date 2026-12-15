@@ -5,7 +5,7 @@
 %global crate roxmltree
 
 Name:           rust-roxmltree
-Version:        0.21.2
+Version:        0.21.3
 Release:        %autorelease
 Summary:        Represent an XML as a read-only tree
 

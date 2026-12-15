@@ -13,9 +13,12 @@ URL:            %forgeurl
 Source:         %forgesource
 
 BuildArch:      noarch
+BuildSystem:    pyproject
+BuildOption(install):  -l pyftpdlib
+BuildOption(generate_buildrequires): -x ssl,test
 
+BuildRequires:  python3-devel
 BuildRequires:  help2man
-BuildRequires:  tomcli
 
 %global desc %{expand: \
 Python FTP server library provides a high-level portable interface to
@@ -60,30 +63,14 @@ Suggests:       python3dist(psutil)
 %description -n python3-pyftpdlib %{desc}
 
 
-%pyproject_extras_subpkg -n python3-pyftpdlib ssl
-
-
-%prep
-%forgeautosetup -p1
-
+%prep -a
 # Don't use pytest-instafail (not in Fedora)
-tomcli set pyproject.toml lists delitem project.optional-dependencies.test \
-    'pytest-instafail\b.*'
+%pyproject_patch_dependency pytest-instafail:ignore
 sed -r -i 's/(--instafail|-p instafail)//' pyproject.toml
 
 
-%generate_buildrequires
-%pyproject_buildrequires -x ssl,test
 
-
-%build
-%pyproject_wheel
-
-
-%install
-%pyproject_install
-%pyproject_save_files -l pyftpdlib
-
+%install -a
 mkdir -p %{buildroot}%{_mandir}/man1
 %{py3_test_envvars} \
   help2man --no-info --version-string 'ftpbench %{version}' \
@@ -91,16 +78,11 @@ mkdir -p %{buildroot}%{_mandir}/man1
   %{buildroot}%{_bindir}/ftpbench
 
 
-%check
-%pyproject_check_import
-
-# Tests fail in Koji, but not in Copr or with mock
-k="${k-}${k+ and }not test_mlst"
-k="${k-}${k+ and }not test_nlst"
-
+%check -a
 %pytest -v -n auto --dist loadgroup \
-        ${k+-k }"${k-}"
+        -k "not test_mlst and not test_nlst"
 
+%pyproject_extras_subpkg -n python3-pyftpdlib ssl
 
 %files -n python3-pyftpdlib -f %{pyproject_files}
 %doc HISTORY.rst README.rst

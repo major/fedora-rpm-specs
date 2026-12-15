@@ -118,7 +118,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        2%{?dist}
 %endif
 Summary:        AMD's Machine Intelligence Library
 License:        MIT AND BSD-2-Clause AND Apache-2.0 AND %{?fedora:LicenseRef-Fedora-Public-Domain}%{?suse_version:SUSE-Public-Domain}
@@ -329,6 +329,11 @@ LINK_JOBS=`eval "expr 1 + ${MEM_GB} / ${LINK_MEM}"`
 %cmake %{cmake_generator} \
        -DCMAKE_C_COMPILER=%rocmllvm_bindir/amdclang \
        -DCMAKE_CXX_COMPILER=%rocmllvm_bindir/amdclang++ \
+       -DCMAKE_CXX_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \
+       -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \
+       -DCMAKE_HIP_COMPILER=%rocmllvm_bindir/amdclang++ \
+       -DCMAKE_HIP_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \
+       -DCMAKE_HIP_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \
        -DCMAKE_INSTALL_LIBDIR=%{pkg_libdir} \
        -DCMAKE_INSTALL_PREFIX=%{pkg_prefix} \
        -DBUILD_FILE_REORG_BACKWARD_COMPATIBILITY=OFF \
@@ -336,7 +341,7 @@ LINK_JOBS=`eval "expr 1 + ${MEM_GB} / ${LINK_MEM}"`
        -DHIP_PLATFORM=amd \
        -DGPU_TARGETS=%{gpu_list} \
        -DBUILD_TESTING=%{build_test} \
-       %{?build_type:-DCMAKE_BUILD_TYPE=%{build_type}} \
+       -DCMAKE_BUILD_TYPE=%{build_type} \
        -DCMAKE_SKIP_RPATH=ON \
        -DBoost_USE_STATIC_LIBS=OFF \
        -DMIOPEN_PARALLEL_COMPILE_JOBS=$COMPILE_JOBS \
@@ -405,6 +410,9 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/miopen-hip/LICENSE.md
 %endif
 
 %changelog
+* Mon Dec 14 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
+- Disable device debugging
+
 * Sun Nov 29 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
 - Update to 10.2
 

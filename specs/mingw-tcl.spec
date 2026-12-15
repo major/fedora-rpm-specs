@@ -5,8 +5,8 @@
 %global fullver %{majorver}.%{minorver}
 
 Name:          mingw-tcl
-Version:       9.0.4
-Release:       3%{?dist}
+Version:       9.0.5
+Release:       1%{?dist}
 Summary:       MinGW Windows Tool Command Language, pronounced tickle
 
 License:       TCL
@@ -183,6 +183,9 @@ rm -rf %{buildroot}%{mingw64_mandir}/man1/ %{buildroot}%{mingw64_mandir}/man3/ %
 
 
 %changelog
+* Mon Dec 14 2026 Sandro Mani <manisandro@gmail.com> - 9.0.5-1
+- Update to 9.0.5
+
 * Tue Sep 22 2026 Sandro Mani <manisandro@gmail.com> - 9.0.4-3
 - Fix unsubstituted configura variables in pc file
 

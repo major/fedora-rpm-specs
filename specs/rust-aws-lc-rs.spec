@@ -5,7 +5,7 @@
 %global crate aws-lc-rs
 
 Name:           rust-aws-lc-rs
-Version:        1.19.0
+Version:        1.20.0
 Release:        %autorelease
 Summary:        Cryptographic library using AWS-LC for its cryptographic operations
 

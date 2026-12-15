@@ -3,7 +3,7 @@
 %global _python_bytecompile_extra 0
 
 Name:		lilypond
-Version:	2.27.5
+Version:	2.27.6
 Release:	1%{?dist}
 Summary:	A typesetting system for music notation
 
@@ -120,6 +120,9 @@ ln -s %{_fontdir} $RPM_BUILD_ROOT%{_datadir}/lilypond/%{version}/fonts/otf
 %doc COPYING
 
 %changelog
+* Thu Dec 10 2026 Gwyn Ciesla <gwync@protonmail.com> - 2.27.6-1
+- 2.27.6
+
 * Tue Nov 17 2026 Gwyn Ciesla <gwync@protonmail.com> - 2.27.5-1
 - 2.27.5
 

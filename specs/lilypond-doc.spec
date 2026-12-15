@@ -1,5 +1,5 @@
 Name:           lilypond-doc
-Version:        2.27.5
+Version:        2.27.6
 Release:        1%{?dist}
 Summary:        HTML documentation for LilyPond
 
@@ -34,6 +34,9 @@ mkdir -p $RPM_BUILD_ROOT
 %doc share/doc/lilypond/html/VERSION
 
 %changelog
+* Thu Dec 10 2026 Gwyn Ciesla <gwync@protonmail.com> - 2.27.6-1
+- 2.27.6
+
 * Tue Nov 17 2026 Gwyn Ciesla <gwync@protonmail.com> - 2.27.5-1
 - 2.27.5
 

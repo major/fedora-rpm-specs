@@ -1,6 +1,6 @@
 Name:          glogg
 Version:       1.1.4
-Release:       38%{?dist}
+Release:       39%{?dist}
 Summary:       Smart interactive log explorer
 # Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:       GPL-3.0-or-later
@@ -11,6 +11,8 @@ Source:        http://glogg.bonnefon.org/files/%{name}-%{version}.tar.gz
 Patch0:        %{name}-python-markdown.patch
 # Look for Qt5DBus rather than QtDBus
 Patch1:        %{name}-qt5dbus.patch
+# Missing header for std::string https://github.com/nickbnf/glogg/pull/304
+Patch2:        %{name}-include-string.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  boost-devel
@@ -29,7 +31,7 @@ combination of grep and less.
 
 
 %prep
-%autosetup
+%autosetup -p1
 
 
 %build
@@ -52,6 +54,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 
 
 %changelog
+* Sun Dec 13 2026 Jonathan Wakely <jwakely@fedoraproject.org> - 1.1.4-39
+- Patch to add missing header
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.4-38
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

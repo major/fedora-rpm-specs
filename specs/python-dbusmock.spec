@@ -1,7 +1,7 @@
 %global modname dbusmock
 
 Name:             python-%{modname}
-Version:          0.38.2
+Version:          0.39.0
 Release:          1%{?dist}
 Summary:          Mock D-Bus objects
 
@@ -14,6 +14,7 @@ BuildRequires:    git
 BuildRequires:    python3-devel
 BuildRequires:    python3-gobject
 BuildRequires:    python3-pytest
+BuildRequires:    libnotify
 BuildRequires:    dbus-x11
 BuildRequires:    upower
 
@@ -53,6 +54,14 @@ rm -rf python-%{modname}.egg-info
 %doc README.md COPYING
 
 %changelog
+* Mon Dec 14 2026 Packit <hello@packit.dev> - 0.39.0-1
+- release: publish a wheel as well as sdist (thanks David Hotham)
+- mockobject: Unwrap variants in Properties.Set()
+- testcase: fix wrong method signature inspection in spawn_with_template() objects
+- notification_daemon: show how to test a libnotify client with actions (thanks AC)
+- upower: add battery charge threshold API
+- doc: fix sphinx markup and cover correctness in CI
+
 * Thu Dec 03 2026 Packit <hello@packit.dev> - 0.38.2-1
 - mockobject: Fix UpdateProperties for ObjectPath and Signature values (thanks Lars Smith Eier)
 - mockobject: Fix property values with UnixFd, containers, or nested variants

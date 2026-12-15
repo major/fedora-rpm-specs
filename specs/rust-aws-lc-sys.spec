@@ -11,7 +11,7 @@
 %global crate aws-lc-sys
 
 Name:           rust-aws-lc-sys
-Version:        0.47.0
+Version:        0.48.0
 Release:        %autorelease
 Summary:        General-purpose cryptographic library
 
@@ -48,7 +48,7 @@ Requires:       golang
 Requires:       nasm
 Requires:       perl
 
-Provides:       bundled(aws-lc) = 5.12.0
+Provides:       bundled(aws-lc) = 5.16.0
 
 %description    devel %{_description}
 

@@ -43,6 +43,7 @@ sed -i '/importlib-metadata/s/, < [^"]*//' pyproject.toml
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 
 # The ignored tests have a dependency on the top-level test folder from

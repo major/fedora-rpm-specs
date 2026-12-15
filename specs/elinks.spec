@@ -6,7 +6,7 @@
 
 Name:      elinks
 Summary:   A text-mode Web browser
-Version:   0.20.0
+Version:   0.20.1.1
 Release:   1%{?dist}
 License:   GPL-2.0-only
 URL:       https://github.com/rkd77/elinks
@@ -131,6 +131,9 @@ exit 0
 %{_mandir}/man5/*
 
 %changelog
+* Mon Dec 14 2026 Lukáš Zaoral <lzaoral@redhat.com> - 0.20.1.1-1
+- rebase to the latest upstream release (rhbz#2591503)
+
 * Tue Aug 04 2026 Lukáš Zaoral <lzaoral@redhat.com> - 0.20.0-1
 - rebase to the latest upstream release
 - correct configure option for lua integration

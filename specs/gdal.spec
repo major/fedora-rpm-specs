@@ -51,8 +51,8 @@
 
 
 Name:          gdal
-Version:       3.13.3
-Release:       7%{?dist}
+Version:       3.13.4
+Release:       1%{?dist}
 Summary:       GIS file format library
 License:       MIT
 URL:           http://www.gdal.org
@@ -72,8 +72,8 @@ Source5:       %{name}-cleaner.sh
 
 # Add some utils to the default install target
 Patch0:        gdal_utils.patch
-# Set CMP0190 to OLD for now to preserve previous mingw-python detection
-Patch1:        gdal_CMP0190.patch
+# Workaround Python/NumPy detection when cross-compiling
+Patch1:        gdal-cmake-cross.patch
 
 BuildRequires: cmake
 BuildRequires: gcc-c++
@@ -430,13 +430,9 @@ cp -a %{SOURCE4} .
 %cmake_build
 
 %if %{with mingw}
-# NOTE: FindPython looks for the numpy headers with find_path, using numpy.get_include() as a path hint. As it
-# is cross-compiling, it sets CMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY, so it prepends the mingw prefix path to the path hint.
-# This results in a double-prefix hint, and FindPython failing to find NumPy. So manually specify the Python_NumPy_INCLUDE_DIR.
-export MINGW32_CMAKE_ARGS=\
-  -DPython_NumPy_INCLUDE_DIR=$(mingw32-python3 -c "import sys;import numpy;sys.stdout.write(numpy.get_include())")
-export MINGW64_CMAKE_ARGS=\
-  -DPython_NumPy_INCLUDE_DIR=$(mingw64-python3 -c "import sys;import numpy;sys.stdout.write(numpy.get_include())")
+# See gdal-cmake-cross.patch
+export MINGW32_CMAKE_ARGS="-DPython_EXECUTABLE=%{_bindir}/mingw32-python3"
+export MINGW64_CMAKE_ARGS="-DPython_EXECUTABLE=%{_bindir}/mingw64-python3"
 %mingw_cmake \
   -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DBUILD_TESTING=OFF \
@@ -638,7 +634,9 @@ done
 %{_mandir}/man1/gdal-vector-clip.1*
 %{_mandir}/man1/gdal-vector-combine.1*
 %{_mandir}/man1/gdal-vector-concat.1*
+%{_mandir}/man1/gdal-vector-concave-hull.1*
 %{_mandir}/man1/gdal-vector-convert.1*
+%{_mandir}/man1/gdal-vector-convex-hull.1*
 %{_mandir}/man1/gdal-vector-create.1*
 %{_mandir}/man1/gdal-vector-dissolve.1*
 %{_mandir}/man1/gdal-vector-edit.1*
@@ -919,6 +917,9 @@ done
 
 
 %changelog
+* Sat Dec 12 2026 Sandro Mani <manisandro@gmail.com> - 3.13.4-1
+- Update to 3.13.4
+
 * Fri Nov 13 2026 Sandro Mani <manisandro@gmail.com> - 3.13.3-7
 - Rebuild (mingw-poppler)
 

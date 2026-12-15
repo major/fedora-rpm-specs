@@ -5,7 +5,7 @@
 %global crate crypto-auditing-agent
 
 Name:           rust-crypto-auditing-agent
-Version:        0.4.0
+Version:        0.4.1
 Release:        %autorelease
 Summary:        Event collector agent for crypto-auditing project
 
@@ -15,7 +15,8 @@ Source:         %{crates_source}
 Source2:        agent.conf
 Source3:        crau-agent.service
 Source4:        crypto-auditing.sysusers
-Patch10:        rust-crypto-auditing-agent-0.2.4-no-probe.patch
+# Manually created patch for downstream crate metadata changes
+Patch:          crypto-auditing-agent-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 BuildRequires:  kernel-devel
@@ -66,6 +67,7 @@ License:        %{shrink:
 %license LICENSE.GPL-2.0
 %license LICENSE.LGPL-2.1
 %license LICENSE.dependencies
+%doc CHANGELOG.md
 %doc README.md
 %{_bindir}/crau-agent
 %attr(0755,root,root) %dir %{_sysconfdir}/crypto-auditing

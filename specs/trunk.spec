@@ -8,7 +8,7 @@
 %global _trunk_features -n -f native-tls
 
 Name:           trunk
-Version:        0.21.13
+Version:        0.22.2
 Release:        %autorelease
 Summary:        Build, bundle & ship your Rust WASM application to the web
 
@@ -61,7 +61,6 @@ Build, bundle & ship your Rust WASM application to the web.}
 %autosetup -n %{name}-%{version} -p1 -a1
 %cargo_prep -v vendor
 chmod a-x vendor/bumpalo/src/lib.rs
-chmod a-x vendor/zip/src/spec.rs
 
 %build
 %cargo_build %{_trunk_features}

@@ -12,9 +12,12 @@ License:        MIT
 URL:            https://crates.io/crates/git-delta
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * bump rstest dev-dependency from 0.21.0 to 0.26.0:
-#   https://github.com/dandavison/delta/pull/1970#issuecomment-3153268557
-# * relax console dependency from 0.15.0 to >=0.15.0,<0.17.0
+# * bump rstest dev-dependency from 0.21.0 to 0.26.0,
+#   https://github.com/dandavison/delta/pull/1970#issuecomment-3153268557, and
+#   allow through 0.29,
+#   https://github.com/dandavison/delta/pull/1970#issuecomment-7678990670
+# * relax console dependency from 0.15.0 to >=0.15.0,<0.17.0:
+#   https://github.com/dandavison/delta/pull/2021
 # * bump terminal-colorsaurus from 0.4.8 to 1.0.3:
 #   https://github.com/dandavison/delta/pull/2119
 # * Update xdg from 2.4.1. to 3.0.0:

@@ -9,6 +9,8 @@ URL: http://www.gnu.org/software/libcdio/
 Source0: https://github.com/libcdio/libcdio/releases/download/%{version}/libcdio-%{version}.tar.bz2
 Source2: libcdio-no_date_footer.hml
 Source3: cdio_config.h
+# https://github.com/libcdio/libcdio-C/commit/cfe052866b0b012126e716ef15a6c0e4d0510516
+Patch0: libcdio-2.4.0-udf-null-psz_name.patch
 
 BuildRequires: gcc gcc-c++
 BuildRequires: pkgconfig doxygen
@@ -34,7 +36,7 @@ This package contains header files and libraries for %{name}.
 
 
 %prep
-%autosetup
+%autosetup -p1
 
 iconv -f ISO88591 -t utf-8 -o THANKS.utf8 THANKS && mv THANKS.utf8 THANKS
 

@@ -1,15 +1,20 @@
-%global _configure ../configure
+%global _configure ../configure --libdir=%{_libdir}
 
 Name:		lis
-Version:	2.1.27
+Version:	2.2.0
 Release:	%autorelease
 Summary:	A library for solving linear equations and eigenvalue problems
 License:	BSD-3-Clause
 URL:		http://www.ssisc.org/lis/index.en.html
 Source0:	http://www.ssisc.org/lis/dl/lis-%{version}.zip
+Patch1:	0001-test.sh-use-build-dir-binaries-for-VPATH-builds.patch
+Patch2:	0002-Skip-flaky-convergence-tests-on-non-x86_64-arches.patch
+Patch3:	0003-Fix-C23-empty-paren-function-pointers-in-SAAMG.patch
 ExcludeArch:	%{ix86}
 BuildRequires:	autoconf
+BuildRequires:	automake
 BuildRequires:	chrpath
+BuildRequires:	libtool
 BuildRequires:	gcc
 BuildRequires:	gcc-gfortran
 BuildRequires:	make
@@ -21,6 +26,7 @@ problems with real sparse matrices using iterative methods.
 
 %package bin
 Summary:	lis executables
+Requires:	%{name} = %{version}-%{release}
 
 %description bin
 This package contains binaries shipped with the lis library.
@@ -48,16 +54,16 @@ problems with real sparse matrices using iterative methods.
 This package contains the developer documentation for lis.
 
 %prep
-%autosetup
+%autosetup -p1
 
 # Remove stale generated files shipped in the tarball (they contain x86-64
 # settings, e.g. HAVE_QUADMATH_H, which break the build on arm64/s390x)
 rm -f include/lis_config.h include/lisf.h
 
 %build
-export CFLAGS="${CFLAGS} -std=gnu17"
+export CFLAGS="${CFLAGS} -std=gnu23"
 export CC=gcc
-autoconf --force
+autoreconf -fvi -I m4
 
 mkdir -p omp
 pushd omp
@@ -66,6 +72,10 @@ pushd omp
     --disable-rpath
 %make_build
 popd
+
+%check
+# Upstream autotools test suite (serial; MPI/OpenCL disabled)
+make check -C omp
 
 %install
 %make_install -C omp
@@ -86,7 +96,20 @@ rm -rf %{buildroot}%{_datadir}/examples
 %{_libdir}/liblis.so.*
 
 %files bin
-%{_bindir}/*
+%{_bindir}/esolve
+%{_bindir}/esolver
+%{_bindir}/gesolve
+%{_bindir}/gesolver
+%{_bindir}/hpcg_kernel
+%{_bindir}/hpcg_spmvtest
+%{_bindir}/lsolve
+%{_bindir}/spmvtest1
+%{_bindir}/spmvtest2
+%{_bindir}/spmvtest2b
+%{_bindir}/spmvtest3
+%{_bindir}/spmvtest3b
+%{_bindir}/spmvtest4
+%{_bindir}/spmvtest5
 %{_mandir}/man1/*
 
 %files devel

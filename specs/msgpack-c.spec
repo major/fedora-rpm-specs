@@ -1,14 +1,11 @@
 Name:           msgpack-c
-Version:        7.0.0
+Version:        7.0.2
 Release:        %autorelease
 Summary:        Binary-based efficient object serialization library
 
 License:        BSL-1.0
 URL:            https://msgpack.org
 Source0:        https://github.com/msgpack/msgpack-c/releases/download/c-%{version}/%{name}-%{version}.tar.gz
-# Fix INSTALL_INSTALL interface so users get the correct include directory
-# https://github.com/msgpack/msgpack-c/pull/1177
-Patch:          msgpack-c-interface.patch
 
 BuildRequires:  make
 BuildRequires:  cmake

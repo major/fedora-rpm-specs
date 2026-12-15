@@ -1,13 +1,6 @@
-# rhel 8+ do not ship tcp_wrappers
-%if 0%{?rhel} == 7
-  %bcond_without libwrap
-%else
-  %bcond_with libwrap
-%endif
-
 Name:           conserver
-Version:        8.3.0
-Release:        4%{?dist}
+Version:        8.4.0
+Release:        1%{?dist}
 Summary:        Serial console server daemon/client
 
 License:        BSD-3-Clause AND Zlib
@@ -63,9 +56,6 @@ find . -name Makefile.in -exec \
 %build
 %configure --with-freeipmi   \
            --with-gssapi     \
-%if %{with libwrap}
-           --with-libwrap    \
-%endif
            --with-openssl    \
            --with-pam        \
            --with-port=782   \
@@ -115,6 +105,9 @@ install -D -m 644 %{SOURCE3} %{buildroot}%{_unitdir}/conserver.service
 %{_mandir}/man1/console.1*
 
 %changelog
+* Mon Dec 14 2026 Lukáš Zaoral <lzaoral@redhat.com> - 8.4.0-1
+- rebase to the latest upstream release (rhbz#2592767)
+
 * Sat Oct 31 2026 Jakub Jelen <jjelen@redhat.com> - 8.3.0-4
 - Verify upstream source signatures with openpgpverify
 

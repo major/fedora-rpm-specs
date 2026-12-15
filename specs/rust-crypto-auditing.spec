@@ -5,7 +5,7 @@
 %global crate crypto-auditing
 
 Name:           rust-crypto-auditing
-Version:        0.4.0
+Version:        0.4.1
 Release:        %autorelease
 Summary:        Client library for crypto-auditing project
 
@@ -31,6 +31,7 @@ use the "%{crate}" crate.
 
 %files          devel
 %license %{crate_instdir}/LICENSE
+%doc %{crate_instdir}/CHANGELOG.md
 %doc %{crate_instdir}/README.md
 %{crate_instdir}/
 
@@ -44,6 +45,18 @@ This package contains library source intended for building other packages which
 use the "default" feature of the "%{crate}" crate.
 
 %files       -n %{name}+default-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+encode-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+encode-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "encode" feature of the "%{crate}" crate.
+
+%files       -n %{name}+encode-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep
@@ -61,13 +74,12 @@ use the "default" feature of the "%{crate}" crate.
 
 %if %{with check}
 %check
-%cargo_test -- -- \
-	    --skip encode::tests::test_blob_data \
-	    --skip encode::tests::test_matches_pid \
-	    --skip encode::tests::test_new_context \
-	    --skip encode::tests::test_release_context \
-	    --skip encode::tests::test_string_data \
-	    --skip encode::tests::test_word_data
+# * encode and trace tests are using a fixture generated on 64-bit architecture,
+#   which is different on 32-bit and causes alignment mismatch
+%{cargo_test -- -- %{shrink:
+    --skip encode::tests
+    --skip trace::tests
+}}
 %endif
 
 %changelog

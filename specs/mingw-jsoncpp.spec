@@ -12,8 +12,8 @@ generate. \
 %{nil}
 
 Name:           mingw-%{pkgname}
-Version:        1.8.4
-Release:        22%{?dist}
+Version:        1.9.8
+Release:        1%{?dist}
 Summary:        JSON library implemented in C++
 
 # Automatically converted from old format: Public Domain or MIT - review is highly recommended.
@@ -67,6 +67,7 @@ This package provides the library for the Win64 target.
 
 %build
 %mingw_cmake -DBUILD_STATIC_LIBS=OFF                \
+             -DBUILD_OBJECT_LIBS=OFF                \
              -DJSONCPP_WITH_WARNING_AS_ERROR=OFF    \
              -DJSONCPP_WITH_PKGCONFIG_SUPPORT=ON    \
              -DJSONCPP_WITH_CMAKE_PACKAGE=ON        \
@@ -101,6 +102,9 @@ This package provides the library for the Win64 target.
 
 
 %changelog
+* Tue Oct 27 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.9.8-1
+- Update to v1.9.8
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.4-22
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,7 +1,7 @@
 Summary:          Latency Logging and Graphing System
 Name:             smokeping
 Version:          2.9.0
-Release:          16%{?dist}
+Release:          17%{?dist}
 License:          GPL-2.0-or-later AND GPL-3.0-or-later AND MIT
 URL:              https://oss.oetiker.ch/smokeping/
 Source0:          https://oss.oetiker.ch/smokeping/pub/smokeping-%{version}.tar.gz
@@ -13,11 +13,13 @@ Source5:          smokeping-tmpfs.conf
 Source6:          smokeping-fix-ownership
 Source7:          README.fedora
 Source8:          smokeping.sysusers.conf
-Patch0:           smokeping-2.9.0-paths.patch
-Patch1:           smokeping-2.9.0-config.patch
-Patch2:           smokeping-2.6.7-silence.patch
-Patch3:           smokeping-2.8.2-no-3rd-party.patch
-Patch4:           smokeping-2.8.2-remove-date.patch
+Patch:            smokeping-2.9.0-paths.patch
+Patch:            smokeping-2.9.0-config.patch
+Patch:            smokeping-2.6.7-silence.patch
+Patch:            smokeping-2.8.2-no-3rd-party.patch
+Patch:            smokeping-2.8.2-remove-date.patch
+# https://github.com/oetiker/SmokePing/commit/54e23d2e48841e1579853dd45d0ed934965ef80a
+Patch:            smokeping-2.9.0-rrd-version-compare.patch
 BuildRequires:    /usr/bin/pod2man
 BuildRequires:    automake
 BuildRequires:    coreutils
@@ -181,6 +183,9 @@ exit 0
 %{_mandir}/man7/smokeping_*.7*
 
 %changelog
+* Mon Dec 14 2026 Terje Rosten <terjeros@gmail.com> - 2.9.0-17
+- Fix patch from upstream to fix rrd version issue (rhbz#2598084)
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.9.0-16
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

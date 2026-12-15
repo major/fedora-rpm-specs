@@ -1,6 +1,6 @@
 Summary:	A fast and simple mbox folder reader
 Name:		perl-Mail-Mbox-MessageParser
-Version:	1.5300
+Version:	1.5301
 Release:	1%{?dist}
 License:	GPL-2.0-only
 URL:		https://metacpan.org/release/Mail-Mbox-MessageParser
@@ -23,6 +23,8 @@ BuildRequires:	perl(File::Spec)
 BuildRequires:	perl(File::Temp)
 BuildRequires:	perl(FileHandle::Unget)
 BuildRequires:	perl(IPC::Cmd)
+BuildRequires:	perl(POSIX)
+BuildRequires:	perl(Scalar::Util)
 BuildRequires:	perl(Storable)
 BuildRequires:	perl(strict)
 BuildRequires:	perl(UNIVERSAL::isa)
@@ -34,7 +36,6 @@ BuildRequires:	perl(FileHandle)
 BuildRequires:	perl(lib)
 BuildRequires:	perl(POSIX)
 BuildRequires:	perl(Test::More)
-BuildRequires:	perl(UNIVERSAL::require)
 BuildRequires:	perl(vars)
 # Dependencies
 Requires:	grep, gzip, bzip2, lzip >= 1.3, xz, /usr/bin/diff
@@ -46,9 +47,17 @@ Requires:	perl(Storable)
 Requires:	perl(UNIVERSAL::isa)
 
 %description
-Mail::Mbox::MessageParser is a feature-poor but very fast mbox parser. It uses
-the best of three strategies for parsing a mailbox: either using cached folder
-information, GNU grep, or highly optimized Perl.
+This module reads the emails in an mbox mailbox one at a time, as fast as it
+can. It splits the mailbox into emails, but doesn't parse the emails. It reads
+mailboxes compressed with bzip2, gzip, lzip or xz, and mailboxes with DOS line
+endings, and it keeps a multipart email whole when one of its parts has a
+"From " line, such as a forwarded email.
+
+There are two implementations, and new() picks one. The Perl implementation
+parses the mailbox. The cache implementation uses the offset and length of each
+email that the Perl implementation found the last time it read the mailbox, and
+is about two and a half times as fast. See SETUP_CACHE(). A third
+implementation, which used GNU grep to find the emails, is disabled.
 
 %prep
 %setup -q -n Mail-Mbox-MessageParser-%{version}
@@ -66,7 +75,7 @@ make test
 
 %files
 %license LICENSE
-%doc anonymize_mailbox Changes README.md TODO
+%doc anonymize_mailbox Changes README.md
 %{perl_vendorlib}/Mail/
 %{_mandir}/man3/Mail::Mbox::MessageParser.3*
 %{_mandir}/man3/Mail::Mbox::MessageParser::Cache.3*
@@ -76,6 +85,35 @@ make test
 %{_mandir}/man3/Mail::Mbox::MessageParser::Perl.3*
 
 %changelog
+* Mon Dec 14 2026 Paul Howarth <paul@city-fan.org> - 1.5301-1
+- Update to 1.5301
+  - Move the TODO items to GitHub issues and remove the TODO file
+  - Restyle the code: 120-column lines, separator comments, one module per
+    "use" line, early returns, every object field set in the constructor, and
+    comments without history
+  - Fix the examples in the documentation, which used indirect object syntax
+    and had a stray semicolon after "while"
+  - Fix new() changing and blessing the caller's options hash, which made a
+    second parser created with the same hash read the first one's file handle
+  - Count the Content-Length of a multipart email that has no closing boundary
+    from the start of the body, not the start of the email
+  - When decompressing a file handle, end the child process that feeds the
+    decompressor without running the program's END blocks, or returning into
+    the program if the decompressor can't be run
+  - Fix a mailbox that grows while it is read with a read_chunk_size of 0: the
+    email being read was dropped
+  - Return an error from new() when it gets neither a file name nor a file
+    handle, and from SETUP_CACHE() when it gets no directory, instead of
+    warning and going on with a stream of "uninitialized value" warnings
+  - Drop the checks for Storable, which comes with perl, and list every module
+    the code uses as a prerequisite
+  - Modernize the tests: "use warnings", no indirect object syntax, spaces
+    instead of tabs, and no checks for Storable
+  - Remove parse_test.pl and announce.sample, leftovers from development and
+    SourceForge announcements
+  - Rewrite the description in the documentation, and add an ALTERNATIVES
+    section comparing Email::Folder::Mbox, Mail::Box and Mail::MboxParser
+
 * Tue Dec  8 2026 Paul Howarth <paul@city-fan.org> - 1.5300-1
 - Update to 1.5300
   - Fix minimum perl version

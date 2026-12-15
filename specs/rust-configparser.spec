@@ -5,7 +5,7 @@
 %global crate configparser
 
 Name:           rust-configparser
-Version:        3.3.0
+Version:        3.3.1
 Release:        %autorelease
 Summary:        Simple configuration parsing utility with no dependencies
 

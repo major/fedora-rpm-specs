@@ -9,7 +9,7 @@
 Summary: Alternative packet radio system for Linux
 Name: uronode
 Version: 2.15
-Release: 13%{?dist}
+Release: 14%{?dist}
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License: GPL-2.0-or-later
 URL: http://uronode.sourceforge.net
@@ -33,6 +33,8 @@ Patch: uronode-2.7-install-fix.patch
 Patch: uronode-2.7-configure-non-interactive.patch
 # Sent upstream
 Patch: uronode-2.15-gcc-15-fix.patch
+# Currently no upstream to send
+Patch: uronode-2.15-harden-config.patch
 
 %description
 URONode is an alternative packet radio system for Linux. It supports
@@ -117,6 +119,9 @@ touch %{buildroot}/%{_var}/lib/flexd/destinations
 %ghost %{_var}/lib/flexd/destinations
 
 %changelog
+* Mon Dec 14 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 2.15-14
+- Hardened default config (problem reported by Nathan Hopper)
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.15-13
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

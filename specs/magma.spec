@@ -166,6 +166,8 @@ make generate
        -DBLA_VENDOR=FlexiBLAS \
        -DCMAKE_BUILD_TYPE=%{build_type} \
        -DCMAKE_CXX_COMPILER=%rocmllvm_bindir/amdclang++ \
+       -DCMAKE_CXX_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \
+       -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \
        -DAMDGPU_TARGETS=%{gpu_list} \
        -DCMAKE_INSTALL_LIBDIR=%_libdir \
        -DMAGMA_ENABLE_HIP=ON \

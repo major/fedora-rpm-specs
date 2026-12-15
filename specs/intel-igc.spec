@@ -1,4 +1,4 @@
-%global vc_commit 27f7c4f34738f5eaf7a045b77edf8d9e034443d8
+%global vc_commit e2bb84f509f613b0e36bd131c3a90800b4fe8f88
 %global vc_shortcommit %(c=%{vc_commit}; echo ${c:0:7})
 
 %global llvm_ver 22.1.8
@@ -9,7 +9,7 @@
 %global use_system_headers 0
 %global clang_commit b953eceebb0abc6ea954a14545420e3f97540a77
 %global clang_shortcommit %(c=%{clang_commit}; echo ${c:0:7})
-%global translator_commit 0e67244861402a51b071414d7cb231a052b1ce03
+%global translator_commit 67b3fc338a3ce0ebce5d249cbc437e8b36ffdeaa
 %global translator_shortcommit %(c=%{translator_commit}; echo ${c:0:7})
 %global spirv_headers_commit 575b6512579ebde466ed3dfc04e413439d14d95d
 %global spirv_headers_shortcommit %(c=%{spirv_headers_commit}; echo ${c:0:7})
@@ -33,10 +33,10 @@
 %global optflags %{optflags} -w
 
 # This patch level is reused in cflags
-%global igc_patch 14
+%global igc_patch 10
 
 Name: intel-igc
-Version: 2.42.%{igc_patch}
+Version: 2.43.%{igc_patch}
 Release: %autorelease
 Summary: Intel Graphics Compiler for OpenCL
 
@@ -53,6 +53,7 @@ Source6: https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-%{llvm_v
 %endif
 
 Patch0: 0001-Use-Module-print-instead-of-Module-dump.patch
+Patch1: 0002-fix-flex-buffer-abi.patch
 
 # This is just for Intel GPUs
 ExclusiveArch:  x86_64

@@ -94,7 +94,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        2%{?dist}
 %endif
 Summary:        ROCm Communication Collectives Library
 
@@ -215,6 +215,10 @@ sed -i '/#include <map.*/a#include <iomanip>' test/common/TestBed.hpp
 # Convert the c++14 to c++17
 sed -i -e 's@set(CMAKE_CXX_STANDARD   14)@set(CMAKE_CXX_STANDARD 17)@' CMakeLists.txt
 
+# duplicate the cmake args, rccl at this time forces
+sed -i -e 's@set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "-O3 -g" CACHE@set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "-O3 -g -Xarch_device -O3 -Xarch_device -g0" CACHE@' CMakeLists.txt
+sed -i -e 's@set(DL_OPT_FLAGS -O3)@set(DL_OPT_FLAGS -O3 -Xarch_device -g0)@' cmake/DeviceLinker.cmake
+
 # Do not force install
 sed -i -e 's@set(CMAKE_INSTALL_LIBDIR@#set(CMAKE_INSTALL_LIBDIR@' cmake/Dependencies.cmake
 
@@ -283,6 +287,8 @@ export PATH=%rocmllvm_bindir:$PATH
     -DCMAKE_BUILD_TYPE=%{build_type} \
     -DCMAKE_C_COMPILER=%rocmllvm_bindir/amdclang \
     -DCMAKE_CXX_COMPILER=%rocmllvm_bindir/amdclang++ \
+    -DCMAKE_CXX_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \
+    -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=%{build_compile_db} \
     -DCMAKE_INSTALL_LIBDIR=%{pkg_libdir} \
     -DCMAKE_INSTALL_PREFIX=%{pkg_prefix} \
@@ -325,6 +331,9 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/rccl/LICENSE.txt
 %endif
 
 %changelog
+* Mon Dec 14 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
+- Disable device debugging
+
 * Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
 - Update to 10.2
 

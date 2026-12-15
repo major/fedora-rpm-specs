@@ -10,12 +10,12 @@
 
 Summary: NetworkManager VPN plugin for SSH
 Name: NetworkManager-ssh
-Version: 1.4.5
-Release: 3%{?dist}
+Version: 1.4.6
+Release: 1%{?dist}
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License: GPL-2.0-or-later
 URL: https://github.com/danfruehauf/NetworkManager-ssh
-Source0: https://github.com/danfruehauf/NetworkManager-ssh/archive/1.4.5.tar.gz#/%{name}-%{version}.tar.gz
+Source0: https://github.com/danfruehauf/NetworkManager-ssh/archive/1.4.6.tar.gz#/%{name}-%{version}.tar.gz
 
 BuildRequires: make
 BuildRequires: autoconf
@@ -130,6 +130,18 @@ fi
 %selinux_relabel_post -s %{selinuxtype} &> /dev/null
 
 %changelog
+* Mon Dec 14 2026 Dan Fruehauf <malkodan@gmail.com> - 1.4.6-1
+- Update to upstream 1.4.6 (security release)
+- Run ssh as the connection owner for private connections, fixing local
+  privilege escalation
+- Fix property validation, which accepted most properties unchecked
+- Refuse UNIX socket forwards in private connections
+- Restrict no-tunnel-interface to dummy interfaces in private connections
+- Refuse private connections listing more than one user
+- Mark ssh-auth-sock as a not-saved secret (fixes new ssh-agent connections)
+- SELinux: allow setuid, setgid, kill and tun relabel; allow ssh-agent
+  sockets in ~/.ssh/agent; drop /run/NetworkManager/cert rules
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.5-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

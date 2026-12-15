@@ -14,6 +14,8 @@ URL:            https://crates.io/crates/parse_datetime
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * exclude renovate.json
+# * allow rstest through 0.29:
+#   https://github.com/uutils/parse_datetime/commit/5a1a0326832af4f81e0a9235197af5036b344ef1
 Patch:          parse_datetime-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

@@ -14,7 +14,7 @@
 %bcond readline 0
 
 Name:           nix
-Version:        2.36.0
+Version:        2.36.1
 Release:        %autorelease
 Summary:        A purely functional package manager
 
@@ -265,7 +265,9 @@ sed -i -e '/^\.UR [@#.]/,/^\.UE/{ /^\.UR [@#.]/d; /^\.UE/d}' %{buildroot}%{_mand
 
 
 %check
-LD_LIBRARY_PATH=%{buildroot}%{_libdir} %{buildroot}%{_bindir}/nix --help
+%define runnix LD_LIBRARY_PATH=%{buildroot}%{_libdir} %{buildroot}%{_bindir}/nix
+%runnix --version
+%runnix --help >/dev/null
 %if %{with tests}
 #export TEST_ROOT=$HOME/tmp/nix-test
 %meson_test

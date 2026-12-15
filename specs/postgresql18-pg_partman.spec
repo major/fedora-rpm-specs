@@ -4,7 +4,7 @@
 %global extension pg_partman
 
 Name: postgresql%{pgversion}-%{extension}
-Version: 5.4.3
+Version: 5.5.1
 Release: %autorelease
 
 Summary: PostgresSQL Partition Manager

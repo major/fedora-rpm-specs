@@ -7,6 +7,12 @@
 # Use clang
 %bcond clang 0
 
+# Code coverage reports (MIR_ENABLE_COVERAGE)
+%bcond coverage 0
+
+# Run the test suite under valgrind (ENABLE_MEMCHECK_OPTION)
+%bcond memcheck 0
+
 %if %{with clang}
 # Force clang toolchain
 %global toolchain clang
@@ -24,19 +30,19 @@
 
 # Track various library soversions
 %global miral_sover 8
-%global mircommon_sover 13
+%global mircommon_sover 14
 %global mircore_sover 3
-%global miroil_sover 10
-%global mirplatform_sover 35
-%global mirserver_sover 68
+%global miroil_sover 11
+%global mirplatform_sover 37
+%global mirserver_sover 71
 %global mirwayland_sover 7
-%global mirplatformgraphics_sover 24
+%global mirplatformgraphics_sover 26
 %global mirplatforminput_sover 11
 
 
 Name:           mir
-Version:        2.29.0
-Release:        1%{?dist}
+Version:        2.32.0
+Release:        3%{?dist}
 Summary:        Next generation Wayland display server toolkit
 
 # mircommon is LGPL-2.1-only/LGPL-3.0-only, everything else is GPL-2.0-only/GPL-3.0-only
@@ -53,9 +59,8 @@ BuildRequires:  clang
 BuildRequires:  gcc-c++
 %endif
 BuildRequires:  git-core
-BuildRequires:  cmake, ninja-build, doxygen, graphviz, lcov, gcovr
+BuildRequires:  cmake, ninja-build, doxygen, graphviz
 BuildRequires:  cargo-rpm-macros >= 24
-BuildRequires:  /usr/bin/xsltproc
 BuildRequires:  boost-devel
 BuildRequires:  python3
 BuildRequires:  glm-devel
@@ -95,9 +100,6 @@ BuildRequires:  pkgconfig(xkbcommon-x11)
 BuildRequires:  pkgconfig(yaml-cpp)
 BuildRequires:  pkgconfig(wlcs)
 
-# pkgconfig(egl) is now from glvnd, so we need to manually pull this in for the Mesa specific bits...
-BuildRequires:  mesa-libEGL-devel
-
 # For some reason, this doesn't get pulled in automatically into the buildroot
 BuildRequires:  libatomic
 
@@ -112,9 +114,15 @@ BuildRequires:  dbus-daemon
 BuildRequires:  python3-dbusmock
 BuildRequires:  xorg-x11-server-Xwayland
 
+%if %{with memcheck}
 # Add architectures as verified to work
 %ifarch %{ix86} %{x86_64} %{arm32} %{arm64} riscv64
 BuildRequires:  valgrind
+%endif
+%endif
+
+%if %{with coverage}
+BuildRequires:  lcov, gcovr
 %endif
 
 
@@ -234,6 +242,8 @@ Mir unit and integration tests.
 	%{?with_ccache:-DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache} \
 	%{?with_debug:-DCMAKE_BUILD_TYPE=Debug} \
 	%{!?with_debug:-DMIR_FATAL_COMPILE_WARNINGS=OFF} \
+	%{?with_coverage:-DMIR_ENABLE_COVERAGE=ON} \
+	%{?with_memcheck:-DENABLE_MEMCHECK_OPTION=ON} \
 	-DMIR_USE_PRECOMPILED_HEADERS=OFF \
 	-DCMAKE_INSTALL_LIBEXECDIR="usr/libexec/mir" \
 	-DMIR_PLATFORM="atomic-kms;gbm-kms;wayland;x11"
@@ -252,7 +262,11 @@ Mir unit and integration tests.
 %check
 %if %{with run_tests}
 export XDG_RUNTIME_DIR=$(mktemp -d)
+%if %{with coverage}
+%cmake_build --target coverage
+%else
 %ctest
+%endif
 rm -rf $XDG_RUNTIME_DIR
 %endif
 desktop-file-validate %{buildroot}%{_datadir}/applications/miral-shell.desktop
@@ -298,6 +312,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/miral-shell.desktop
 %{_libdir}/%{name}/server-platform/input-evdev.so.%{mirplatforminput_sover}
 %{_libdir}/%{name}/server-platform/input-evdev-rs.so.%{mirplatforminput_sover}
 %{_libdir}/%{name}/server-platform/renderer-egl-generic.so.%{mirplatformgraphics_sover}
+%{_libdir}/%{name}/server-platform/renderer-software-blitter.so.%{mirplatformgraphics_sover}
 %{_libdir}/%{name}/server-platform/server-virtual.so.%{mirplatformgraphics_sover}
 %{_libdir}/%{name}/server-platform/server-x11.so.%{mirplatformgraphics_sover}
 
@@ -330,6 +345,14 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/miral-shell.desktop
 
 
 %changelog
+* Mon Dec 14 2026 Shawn W Dunn <sfalken@kalpadesktop.org> - 2.32.0-3
+- Update to 2.32.0
+
+* Mon Oct 12 2026 Shawn W Dunn <sfalken@kalpadesktop.org> - 2.29.0-2
+- Add bconds for code coverage and memcheck, with conditionals to not
+  pull in unnecessary BuildRequires during regular builds
+- Drop unused BuildRequires
+
 * Mon Sep 21 2026 Neal Gompa <ngompa@fedoraproject.org> - 2.29.0-1
 - Update to 2.29.0
 

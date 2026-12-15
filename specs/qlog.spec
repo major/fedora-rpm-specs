@@ -1,5 +1,5 @@
 Name:           qlog
-Version:        0.55.0
+Version:        0.55.1
 Release:        %autorelease
 Summary:        Qt Logging program for ham-radio operators
 

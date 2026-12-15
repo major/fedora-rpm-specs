@@ -6,7 +6,7 @@
 %global crate similar
 
 Name:           rust-similar
-Version:        3.2.1
+Version:        3.3.0
 Release:        %autorelease
 Summary:        Diff library for Rust
 

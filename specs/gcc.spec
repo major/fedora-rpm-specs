@@ -1,10 +1,10 @@
-%global DATE 20261211
-%global gitrev fbab2f56df60fa86cbb274e54cc198f1313fd89f
-%global gcc_version 16.2.1
-%global gcc_major 16
+%global DATE 20261214
+%global gitrev r17-7569-g74c16c9bf2298d80ebab2c5feb9378a11a3b59a9
+%global gcc_version 17.0.0
+%global gcc_major 17
 # Note, gcc_release must be integer, if you want to add suffixes to
 # %%{release}, append them after %%{gcc_release} on Release: line.
-%global gcc_release 6
+%global gcc_release 0
 %global nvptx_tools_gitrev 212da2e781ed0f9423824e85eb04819958513f7a
 %global newlib_cygwin_gitrev d35cc82b5ec15bb8a5fe0fe11e183d1887992e99
 %global _unpackaged_files_terminate_build 0
@@ -209,7 +209,7 @@
 Summary: Various compilers (C, C++, Objective-C, ...)
 Name: gcc
 Version: %{gcc_version}
-Release: %{gcc_release}%{?dist}
+Release: %{gcc_release}.2%{?dist}
 # License notes for some of the less obvious ones:
 #   gcc/doc/cppinternals.texi: Linux-man-pages-copyleft-2-para
 #   isl: MIT, BSD-2-Clause
@@ -219,7 +219,7 @@ Release: %{gcc_release}%{?dist}
 License: GPL-3.0-or-later AND LGPL-3.0-or-later AND (GPL-3.0-or-later WITH GCC-exception-3.1) AND (GPL-3.0-or-later WITH Texinfo-exception) AND (LGPL-2.1-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (GPL-2.0-or-later WITH GNU-compiler-exception) AND BSL-1.0 AND GFDL-1.3-or-later AND Linux-man-pages-copyleft-2-para AND SunPro AND BSD-1-Clause AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND BSD-4-Clause AND BSD-Source-Code AND Zlib AND MIT AND Apache-2.0 AND (Apache-2.0 WITH LLVM-Exception) AND ZPL-2.1 AND ISC AND LicenseRef-Fedora-Public-Domain AND HP-1986 AND curl AND Martin-Birgmeier AND HPND-Markus-Kuhn AND dtoa AND SMLNJ AND AMD-newlib AND OAR AND HPND-merchantability-variant AND HPND-Intel
 # The source for this package was pulled from upstream's vcs.
 # %%{gitrev} is some commit from the
-# https://gcc.gnu.org/git/?p=gcc.git;h=refs/vendors/redhat/heads/gcc-%%{gcc_major}-branch
+# https://gcc.gnu.org/git/?p=gcc.git;h=refs/heads/releases/gcc-%%{gcc_major}
 # branch.  Use the following command to generate the tarball:
 # ./update-gcc.sh %%{gitrev}
 # optionally if say /usr/src/gcc/.git/ is an existing gcc git clone
@@ -361,25 +361,29 @@ Provides: bundled(libbacktrace)
 Provides: bundled(libffi)
 Provides: gcc(major) = %{gcc_major}
 
-Patch0: gcc16-hack.patch
-Patch2: gcc16-sparc-config-detection.patch
-Patch3: gcc16-libgomp-omp_h-multilib.patch
-Patch4: gcc16-libtool-no-rpath.patch
-Patch5: gcc16-isl-dl.patch
-Patch6: gcc16-isl-dl2.patch
-Patch7: gcc16-libstdc++-docs.patch
-Patch8: gcc16-no-add-needed.patch
-Patch9: gcc16-Wno-format-security.patch
-Patch10: gcc16-rh1574936.patch
-Patch11: gcc16-d-shared-libphobos.patch
-Patch12: gcc16-pr119006.patch
-Patch13: gcc16-pr129275.patch
-Patch14: gcc16-pr129316.patch
-Patch15: gcc16-pr129365.patch
+Patch0: gcc17-hack.patch
+Patch1: gcc17-redhat.patch
+Patch2: gcc17-sparc-config-detection.patch
+Patch3: gcc17-libgomp-omp_h-multilib.patch
+Patch4: gcc17-libtool-no-rpath.patch
+Patch5: gcc17-isl-dl.patch
+Patch6: gcc17-isl-dl2.patch
+Patch7: gcc17-libstdc++-docs.patch
+Patch8: gcc17-no-add-needed.patch
+Patch9: gcc17-Wno-format-security.patch
+Patch10: gcc17-rh1574936.patch
+Patch11: gcc17-d-shared-libphobos.patch
+Patch12: gcc17-pr129365.patch
+Patch13: gcc17-pr129034.patch
+Patch14: gcc17-tcl905-1.patch
+Patch15: gcc17-tcl905-2.patch
+Patch16: gcc17-tcl905-3.patch
+Patch17: gcc17-tcl905-4.patch
+Patch18: gcc17-pr126811.patch
 
 Patch50: isl-rh2155127.patch
 
-Patch100: gcc16-fortran-fdec-duplicates.patch
+Patch100: gcc17-fortran-fdec-duplicates.patch
 
 # On ARM EABI systems, we do want -gnueabi to be part of the
 # target triple.
@@ -401,7 +405,7 @@ Patch100: gcc16-fortran-fdec-duplicates.patch
 %if %{build_go}
 # Avoid stripping these libraries and binaries.
 %global __os_install_post \
-chmod 644 %{buildroot}%{_prefix}/%{_lib}/libgo.so.25.* \
+chmod 644 %{buildroot}%{_prefix}/%{_lib}/libgo.so.26.* \
 chmod 644 %{buildroot}%{_prefix}/bin/go.gcc \
 chmod 644 %{buildroot}%{_prefix}/bin/gofmt.gcc \
 chmod 644 %{buildroot}%{_prefix}/libexec/gcc/%{gcc_target_platform}/%{gcc_major}/cgo \
@@ -409,7 +413,7 @@ chmod 644 %{buildroot}%{_prefix}/libexec/gcc/%{gcc_target_platform}/%{gcc_major}
 chmod 644 %{buildroot}%{_prefix}/libexec/gcc/%{gcc_target_platform}/%{gcc_major}/test2json \
 chmod 644 %{buildroot}%{_prefix}/libexec/gcc/%{gcc_target_platform}/%{gcc_major}/vet \
 %__os_install_post \
-chmod 755 %{buildroot}%{_prefix}/%{_lib}/libgo.so.25.* \
+chmod 755 %{buildroot}%{_prefix}/%{_lib}/libgo.so.26.* \
 chmod 755 %{buildroot}%{_prefix}/bin/go.gcc \
 chmod 755 %{buildroot}%{_prefix}/bin/gofmt.gcc \
 chmod 755 %{buildroot}%{_prefix}/libexec/gcc/%{gcc_target_platform}/%{gcc_major}/cgo \
@@ -1307,18 +1311,18 @@ testsuites that can be installed across architectures.
 
 %prep
 %setup -q -n gcc-%{version}-%{DATE} -a 1 -a 2 -a 3
-%autopatch -p0 -m 0 -M 4
+%autopatch -p1 -m 0 -M 4
 %if %{build_isl}
-%autopatch -p0 -m 5 -M 6
+%autopatch -p1 -m 5 -M 6
 %endif
 %if %{build_libstdcxx_docs}
-%autopatch -p0 7
+%autopatch -p1 7
 %endif
-%autopatch -p0 -m 8 -M 9
+%autopatch -p1 -m 8 -M 9
 %if 0%{?fedora} >= 29 || 0%{?rhel} > 7
-%autopatch -p0 10
+%autopatch -p1 10
 %endif
-%autopatch -p0 -m 11 -M 99
+%autopatch -p1 -m 11 -M 99
 touch -r isl-0.24/m4/ax_prog_cxx_for_build.m4 isl-0.24/m4/ax_prog_cc_for_build.m4
 
 %if 0%{?rhel} >= 9
@@ -2566,26 +2570,28 @@ ln -sf ../../../libstdc++.so.6.*[0-9] libstdc++.so
 ln -sf ../../../libgfortran.so.5.* libgfortran.so
 ln -sf ../../../libgomp.so.1.* libgomp.so
 %if %{build_go}
-ln -sf ../../../libgo.so.25.* libgo.so
+ln -sf ../../../libgo.so.26.* libgo.so
 %endif
 %if %{build_libquadmath}
 ln -sf ../../../libquadmath.so.0.* libquadmath.so
 %endif
 %if %{build_d}
-ln -sf ../../../libgdruntime.so.7.* libgdruntime.so
-ln -sf ../../../libgphobos.so.7.* libgphobos.so
+ln -sf ../../../libgdruntime.so.8.* libgdruntime.so
+ln -sf ../../../libgphobos.so.8.* libgphobos.so
 %endif
 %if %{build_m2}
 for i in cor iso log min pim; do
-  ln -sf ../../../libm2$i.so.21.* libm2$i.so
+  ln -sf ../../../libm2$i.so.22.* libm2$i.so
 done
 %endif
 %if %{build_cobol}
-ln -sf ../../../libgcobol.so.2.* libgcobol.so
+ln -sf ../../../libgcobol.so.3.* libgcobol.so
+ln -sf ../../../libgcobol_compat_gnu.so.3.* libgcobol_compat_gnu.so
+ln -sf ../../../libgcobol_posix.so.3.* libgcobol_posix.so
 %endif
 %if %{build_algol68}
-ln -sf ../../../libga68.so.2.* libga68.so
-objcopy --dump-section .a68_exports=ga68.m68 ../../../libga68.so.2.*
+ln -sf ../../../libga68.so.3.* libga68.so
+objcopy --dump-section .a68_exports=ga68.m68 ../../../libga68.so.3.*
 %endif
 %if %{build_libitm}
 ln -sf ../../../libitm.so.1.* libitm.so
@@ -2614,26 +2620,28 @@ ln -sf ../../../../%{_lib}/libstdc++.so.6.*[0-9] libstdc++.so
 ln -sf ../../../../%{_lib}/libgfortran.so.5.* libgfortran.so
 ln -sf ../../../../%{_lib}/libgomp.so.1.* libgomp.so
 %if %{build_go}
-ln -sf ../../../../%{_lib}/libgo.so.25.* libgo.so
+ln -sf ../../../../%{_lib}/libgo.so.26.* libgo.so
 %endif
 %if %{build_libquadmath}
 ln -sf ../../../../%{_lib}/libquadmath.so.0.* libquadmath.so
 %endif
 %if %{build_d}
-ln -sf ../../../../%{_lib}/libgdruntime.so.7.* libgdruntime.so
-ln -sf ../../../../%{_lib}/libgphobos.so.7.* libgphobos.so
+ln -sf ../../../../%{_lib}/libgdruntime.so.8.* libgdruntime.so
+ln -sf ../../../../%{_lib}/libgphobos.so.8.* libgphobos.so
 %endif
 %if %{build_m2}
 for i in cor iso log min pim; do
-  ln -sf ../../../../%{_lib}/libm2$i.so.21.* libm2$i.so
+  ln -sf ../../../../%{_lib}/libm2$i.so.22.* libm2$i.so
 done
 %endif
 %if %{build_cobol}
-ln -sf ../../../../%{_lib}/libgcobol.so.2.* libgcobol.so
+ln -sf ../../../../%{_lib}/libgcobol.so.3.* libgcobol.so
+ln -sf ../../../../%{_lib}/libgcobol_compat_gnu.so.3.* libgcobol_compat_gnu.so
+ln -sf ../../../../%{_lib}/libgcobol_posix.so.3.* libgcobol_posix.so
 %endif
 %if %{build_algol68}
-ln -sf ../../../../%{_lib}/libga68.so.2.* libga68.so
-objcopy --dump-section .a68_exports=ga68.m68 ../../../../%{_lib}/libga68.so.2.*
+ln -sf ../../../../%{_lib}/libga68.so.3.* libga68.so
+objcopy --dump-section .a68_exports=ga68.m68 ../../../../%{_lib}/libga68.so.3.*
 %endif
 %if %{build_libitm}
 ln -sf ../../../../%{_lib}/libitm.so.1.* libitm.so
@@ -2696,6 +2704,8 @@ done
 %endif
 %if %{build_cobol}
 mv -f %{buildroot}%{_prefix}/%{_lib}/libgcobol.*a $FULLLPATH/
+mv -f %{buildroot}%{_prefix}/%{_lib}/libgcobol_compat_gnu.*a $FULLLPATH/
+mv -f %{buildroot}%{_prefix}/%{_lib}/libgcobol_posix.*a $FULLLPATH/
 %endif
 %if %{build_algol68}
 mv -f %{buildroot}%{_prefix}/%{_lib}/libga68.*a $FULLLPATH/
@@ -2775,8 +2785,8 @@ ln -sf ../`echo ../../../../lib/libgfortran.so.5.* | sed s~/lib/~/lib64/~` 64/li
 ln -sf ../`echo ../../../../lib/libgomp.so.1.* | sed s~/lib/~/lib64/~` 64/libgomp.so
 %if %{build_go}
 rm -f libgo.so
-echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libgo.so.25.* | sed 's,^.*libg,libg,'`' )' > libgo.so
-echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libgo.so.25.* | sed 's,^.*libg,libg,'`' )' > 64/libgo.so
+echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libgo.so.26.* | sed 's,^.*libg,libg,'`' )' > libgo.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libgo.so.26.* | sed 's,^.*libg,libg,'`' )' > 64/libgo.so
 %endif
 %if %{build_libquadmath}
 rm -f libquadmath.so
@@ -2785,16 +2795,16 @@ echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libquadmath.so.0.* | sed '
 %endif
 %if %{build_d}
 rm -f libgdruntime.so libgphobos.so
-echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libgdruntime.so.7.* | sed 's,^.*libg,libg,'`' )' > libgdruntime.so
-echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libgdruntime.so.7.* | sed 's,^.*libg,libg,'`' )' > 64/libgdruntime.so
-echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libgphobos.so.7.* | sed 's,^.*libg,libg,'`' )' > libgphobos.so
-echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libgphobos.so.7.* | sed 's,^.*libg,libg,'`' )' > 64/libgphobos.so
+echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libgdruntime.so.8.* | sed 's,^.*libg,libg,'`' )' > libgdruntime.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libgdruntime.so.8.* | sed 's,^.*libg,libg,'`' )' > 64/libgdruntime.so
+echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libgphobos.so.8.* | sed 's,^.*libg,libg,'`' )' > libgphobos.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libgphobos.so.8.* | sed 's,^.*libg,libg,'`' )' > 64/libgphobos.so
 %endif
 %if %{build_m2}
 for i in cor iso log min pim; do
   rm -f libm2$i.so
-  echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libm2$i.so.21.* | sed 's,^.*libm,libm,'`' )' > libm2$i.so
-  echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libm2$i.so.21.* | sed 's,^.*libm,libm,'`' )' > 64/libm2$i.so
+  echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libm2$i.so.22.* | sed 's,^.*libm,libm,'`' )' > libm2$i.so
+  echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libm2$i.so.22.* | sed 's,^.*libm,libm,'`' )' > 64/libm2$i.so
   rm -f 64/m2/m2$i/*.{a,la}
   ln -sf ../../libm2$i.so 64/m2/m2$i/
   ln -sf ../../libm2$i.a 64/m2/m2$i/
@@ -2802,14 +2812,20 @@ done
 %endif
 %if %{build_cobol}
 rm -f libgcobol.so
-echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libgcobol.so.2.* | sed 's,^.*libg,libg,'`' )' > libgcobol.so
-echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libgcobol.so.2.* | sed 's,^.*libg,libg,'`' )' > 64/libgcobol.so
+echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libgcobol.so.3.* | sed 's,^.*libg,libg,'`' )' > libgcobol.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libgcobol.so.3.* | sed 's,^.*libg,libg,'`' )' > 64/libgcobol.so
+rm -f libgcobol_compat_gnu.so
+echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libgcobol_compat_gnu.so.3.* | sed 's,^.*libg,libg,'`' )' > libgcobol_compat_gnu.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libgcobol_compat_gnu.so.3.* | sed 's,^.*libg,libg,'`' )' > 64/libgcobol_compat_gnu.so
+rm -f libgcobol_posix.so
+echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libgcobol_posix.so.3.* | sed 's,^.*libg,libg,'`' )' > libgcobol_posix.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libgcobol_posix.so.3.* | sed 's,^.*libg,libg,'`' )' > 64/libgcobol_posix.so
 %endif
 %if %{build_algol68}
 rm -f libga68.so
-echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libga68.so.2.* | sed 's,^.*libg,libg,'`' )' > libga68.so
-echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libga68.so.2.* | sed 's,^.*libg,libg,'`' )' > 64/libga68.so
-objcopy --dump-section .a68_exports=64/ga68.m68 ../../../../lib/libga68.so.2.*
+echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib/libga68.so.3.* | sed 's,^.*libg,libg,'`' )' > libga68.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib/libga68.so.3.* | sed 's,^.*libg,libg,'`' )' > 64/libga68.so
+objcopy --dump-section .a68_exports=64/ga68.m68 ../../../../lib/libga68.so.3.*
 %endif
 %if %{build_libitm}
 rm -f libitm.so
@@ -2877,6 +2893,10 @@ done
 %if %{build_cobol}
 ln -sf lib32/libgcobol.a libgcobol.a
 ln -sf ../lib64/libgcobol.a 64/libgcobol.a
+ln -sf lib32/libgcobol_compat_gnu.a libgcobol_compat_gnu.a
+ln -sf ../lib64/libgcobol_compat_gnu.a 64/libgcobol_compat_gnu.a
+ln -sf lib32/libgcobol_posix.a libgcobol_posix.a
+ln -sf ../lib64/libgcobol_posix.a 64/libgcobol_posix.a
 %endif
 %if %{build_algol68}
 ln -sf lib32/libga68.a libga68.a
@@ -2919,8 +2939,8 @@ ln -sf ../`echo ../../../../lib64/libgfortran.so.5.* | sed s~/../lib64/~/~` 32/l
 ln -sf ../`echo ../../../../lib64/libgomp.so.1.* | sed s~/../lib64/~/~` 32/libgomp.so
 %if %{build_go}
 rm -f libgo.so
-echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libgo.so.25.* | sed 's,^.*libg,libg,'`' )' > libgo.so
-echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libgo.so.25.* | sed 's,^.*libg,libg,'`' )' > 32/libgo.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libgo.so.26.* | sed 's,^.*libg,libg,'`' )' > libgo.so
+echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libgo.so.26.* | sed 's,^.*libg,libg,'`' )' > 32/libgo.so
 %endif
 %if %{build_libquadmath}
 rm -f libquadmath.so
@@ -2929,16 +2949,16 @@ echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libquadmath.so.0.* | sed '
 %endif
 %if %{build_d}
 rm -f libgdruntime.so libgphobos.so
-echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libgdruntime.so.7.* | sed 's,^.*libg,libg,'`' )' > libgdruntime.so
-echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libgdruntime.so.7.* | sed 's,^.*libg,libg,'`' )' > 32/libgdruntime.so
-echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libgphobos.so.7.* | sed 's,^.*libg,libg,'`' )' > libgphobos.so
-echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libgphobos.so.7.* | sed 's,^.*libg,libg,'`' )' > 32/libgphobos.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libgdruntime.so.8.* | sed 's,^.*libg,libg,'`' )' > libgdruntime.so
+echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libgdruntime.so.8.* | sed 's,^.*libg,libg,'`' )' > 32/libgdruntime.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libgphobos.so.8.* | sed 's,^.*libg,libg,'`' )' > libgphobos.so
+echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libgphobos.so.8.* | sed 's,^.*libg,libg,'`' )' > 32/libgphobos.so
 %endif
 %if %{build_m2}
 for i in cor iso log min pim; do
   rm -f libm2$i.so
-  echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libm2$i.so.21.* | sed 's,^.*libm,libm,'`' )' > libm2$i.so
-  echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libm2$i.so.21.* | sed 's,^.*libm,libm,'`' )' > 32/libm2$i.so
+  echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libm2$i.so.22.* | sed 's,^.*libm,libm,'`' )' > libm2$i.so
+  echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libm2$i.so.22.* | sed 's,^.*libm,libm,'`' )' > 32/libm2$i.so
   rm -f 32/m2/m2$i/*.{a,la}
   ln -sf ../../libm2$i.so 32/m2/m2$i/
   ln -sf ../../libm2$i.a 32/m2/m2$i/
@@ -2946,14 +2966,20 @@ done
 %endif
 %if %{build_cobol}
 rm -f libgcobol.so
-echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libgcobol.so.2.* | sed 's,^.*libg,libg,'`' )' > libgcobol.so
-#echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libgcobol.so.2.* | sed 's,^.*libg,libg,'`' )' > 32/libgcobol.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libgcobol.so.3.* | sed 's,^.*libg,libg,'`' )' > libgcobol.so
+#echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libgcobol.so.3.* | sed 's,^.*libg,libg,'`' )' > 32/libgcobol.so
+rm -f libgcobol_compat_gnu.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libgcobol_compat_gnu.so.3.* | sed 's,^.*libg,libg,'`' )' > libgcobol_compat_gnu.so
+#echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libgcobol_compat_gnu.so.3.* | sed 's,^.*libg,libg,'`' )' > 32/libgcobol_compat_gnu.so
+rm -f libgcobol_posix.so
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libgcobol_posix.so.3.* | sed 's,^.*libg,libg,'`' )' > libgcobol_posix.so
+#echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libgcobol_posix.so.3.* | sed 's,^.*libg,libg,'`' )' > 32/libgcobol_posix.so
 %endif
 %if %{build_algol68}
 rm -f libga68.so
-echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libga68.so.2.* | sed 's,^.*libg,libg,'`' )' > libga68.so
-echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libga68.so.2.* | sed 's,^.*libg,libg,'`' )' > 32/libga68.so
-objcopy --dump-section .a68_exports=32/ga68.m68 ../../../../lib64/libga68.so.2.*
+echo 'INPUT ( %{_prefix}/lib64/'`echo ../../../../lib64/libga68.so.3.* | sed 's,^.*libg,libg,'`' )' > libga68.so
+echo 'INPUT ( %{_prefix}/lib/'`echo ../../../../lib64/libga68.so.3.* | sed 's,^.*libg,libg,'`' )' > 32/libga68.so
+objcopy --dump-section .a68_exports=32/ga68.m68 ../../../../lib64/libga68.so.3.*
 %endif
 %if %{build_libitm}
 rm -f libitm.so
@@ -3023,6 +3049,10 @@ done
 %if %{build_cobol}
 ln -sf ../lib32/libgcobol.a 32/libgcobol.a
 ln -sf lib64/libgcobol.a libgcobol.a
+ln -sf ../lib32/libgcobol_compat_gnu.a 32/libgcobol_compat_gnu.a
+ln -sf lib64/libgcobol_compat_gnu.a libgcobol_compat_gnu.a
+ln -sf ../lib32/libgcobol_posix.a 32/libgcobol_posix.a
+ln -sf lib64/libgcobol_posix.a libgcobol_posix.a
 %endif
 %if %{build_algol68}
 ln -sf ../lib32/libga68.a 32/libga68.a
@@ -3075,6 +3105,8 @@ done
 %endif
 %if %{build_cobol}
 #ln -sf ../../../%{multilib_32_arch}-%{_vendor}-%{_target_os}/%{gcc_major}/libgcobol.a 32/libgcobol.a
+#ln -sf ../../../%{multilib_32_arch}-%{_vendor}-%{_target_os}/%{gcc_major}/libgcobol_compat_gnu.a 32/libgcobol_compat_gnu.a
+#ln -sf ../../../%{multilib_32_arch}-%{_vendor}-%{_target_os}/%{gcc_major}/libgcobol_posix.a 32/libgcobol_posix.a
 %endif
 %if %{build_algol68}
 ln -sf ../../../%{multilib_32_arch}-%{_vendor}-%{_target_os}/%{gcc_major}/libga68.a 32/libga68.a
@@ -3118,6 +3150,7 @@ for d in . $FULLLSUBDIR; do
 		-o -name libm2\*.a -o -name libquadmath.a -o -name libstdc++.a \
 		-o -name libstdc++fs.a -o -name libstdc++exp.a \
 		-o -name libsupc++.a -o -name libgcobol.a \
+		-o -name libgcobol_compat_gnu.a -o -name libgcobol_posix.a \
 		-o -name libtsan.a -o -name libubsan.a \) -a -type f`; do
     cp -a $f $RPM_BUILD_ROOT%{_prefix}/lib/debug%{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/$d/
   done
@@ -3131,7 +3164,8 @@ strip -g `find . \( -name libgfortran.a -o -name libobjc.a -o -name libgomp.a \
 		    -o -name libitm.a -o -name libgo.a -o -name libcaf\*.a \
 		    -o -name libatomic.a -o -name libasan.a -o -name libtsan.a \
 		    -o -name libubsan.a -o -name liblsan.a -o -name libcc1.a \
-		    -o -name libgcobol.a \) \
+		    -o -name libgcobol.a -o -name libgcobol_compat_gnu.a \
+		    -o -name libgcobol_posix.a \) \
 		 -a -type f`
 popd
 chmod 755 %{buildroot}%{_prefix}/%{_lib}/libgfortran.so.5.*
@@ -3141,19 +3175,21 @@ chmod 755 %{buildroot}%{_prefix}/%{_lib}/libcc1.so.0.*
 chmod 755 %{buildroot}%{_prefix}/%{_lib}/libquadmath.so.0.*
 %endif
 %if %{build_d}
-chmod 755 %{buildroot}%{_prefix}/%{_lib}/libgdruntime.so.7.*
-chmod 755 %{buildroot}%{_prefix}/%{_lib}/libgphobos.so.7.*
+chmod 755 %{buildroot}%{_prefix}/%{_lib}/libgdruntime.so.8.*
+chmod 755 %{buildroot}%{_prefix}/%{_lib}/libgphobos.so.8.*
 %endif
 %if %{build_m2}
 for i in cor iso log min pim; do
-  chmod 755 %{buildroot}%{_prefix}/%{_lib}/libm2$i.so.21.*
+  chmod 755 %{buildroot}%{_prefix}/%{_lib}/libm2$i.so.22.*
 done
 %endif
 %if %{build_cobol}
-chmod 755 %{buildroot}%{_prefix}/%{_lib}/libgcobol.so.2.*
+chmod 755 %{buildroot}%{_prefix}/%{_lib}/libgcobol.so.3.*
+chmod 755 %{buildroot}%{_prefix}/%{_lib}/libgcobol_compat_gnu.so.3.*
+chmod 755 %{buildroot}%{_prefix}/%{_lib}/libgcobol_posix.so.3.*
 %endif
 %if %{build_algol68}
-chmod 755 %{buildroot}%{_prefix}/%{_lib}/libga68.so.2.*
+chmod 755 %{buildroot}%{_prefix}/%{_lib}/libga68.so.3.*
 %endif
 %if %{build_libitm}
 chmod 755 %{buildroot}%{_prefix}/%{_lib}/libitm.so.1.*
@@ -3178,7 +3214,7 @@ chmod 755 %{buildroot}%{_prefix}/%{_lib}/liblsan.so.0.*
 %endif
 %if %{build_go}
 # Avoid stripping these libraries and binaries.
-chmod 644 %{buildroot}%{_prefix}/%{_lib}/libgo.so.25.*
+chmod 644 %{buildroot}%{_prefix}/%{_lib}/libgo.so.26.*
 chmod 644 %{buildroot}%{_prefix}/bin/go.gcc
 chmod 644 %{buildroot}%{_prefix}/bin/gofmt.gcc
 chmod 644 %{buildroot}%{_prefix}/libexec/gcc/%{gcc_target_platform}/%{gcc_major}/cgo
@@ -3664,7 +3700,6 @@ end
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/amxavx512intrin.h
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/amxfp8intrin.h
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/amxmovrsintrin.h
-%{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/amxtf32intrin.h
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/avx10_2bf16intrin.h
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/avx10_2convertintrin.h
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/avx10_2copyintrin.h
@@ -3674,6 +3709,9 @@ end
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/movrsintrin.h
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/avx512bmmintrin.h
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/avx512bmmvlintrin.h
+%{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/avx10v1auxintrin.h
+%{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/avx10v2auxintrin.h
+%{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/acev1intrin.h
 %endif
 %ifarch ia64
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/ia64intrin.h
@@ -3739,6 +3777,7 @@ end
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/riscv_th_vector.h
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/sifive_vector.h
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/andes_vector.h
+%{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/xuantie_vector.h
 %endif
 %if %{build_libasan}
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/include/sanitizer
@@ -4154,8 +4193,8 @@ end
 %doc rpm.doc/gdc/*
 
 %files -n libgphobos
-%{_prefix}/%{_lib}/libgdruntime.so.7*
-%{_prefix}/%{_lib}/libgphobos.so.7*
+%{_prefix}/%{_lib}/libgdruntime.so.8*
+%{_prefix}/%{_lib}/libgphobos.so.8*
 %doc rpm.doc/libphobos/*
 
 %files -n libgphobos-static
@@ -4212,7 +4251,7 @@ end
 %doc rpm.doc/gm2/*
 
 %files -n libgm2
-%{_prefix}/%{_lib}/libm2*.so.21*
+%{_prefix}/%{_lib}/libm2*.so.22*
 %doc rpm.doc/libgm2/*
 
 %files -n libgm2-static
@@ -4244,11 +4283,15 @@ end
 %{_prefix}/libexec/gcc/%{gcc_target_platform}/%{gcc_major}/cobol1
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/libgcobol.spec
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/libgcobol.so
+%{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/libgcobol_compat_gnu.so
+%{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/libgcobol_posix.so
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/cobol
 %doc rpm.doc/gcobol/*
 
 %files -n libgcobol
-%{_prefix}/%{_lib}/libgcobol.so.2*
+%{_prefix}/%{_lib}/libgcobol.so.3*
+%{_prefix}/%{_lib}/libgcobol_compat_gnu.so.3*
+%{_prefix}/%{_lib}/libgcobol_posix.so.3*
 %doc rpm.doc/libgcobol/*
 
 %files -n libgcobol-static
@@ -4256,6 +4299,8 @@ end
 %dir %{_prefix}/lib/gcc/%{gcc_target_platform}
 %dir %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}
 %{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/libgcobol.a
+%{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/libgcobol_compat_gnu.a
+%{_prefix}/lib/gcc/%{gcc_target_platform}/%{gcc_major}/libgcobol_posix.a
 %endif
 
 %if %{build_algol68}
@@ -4288,7 +4333,7 @@ end
 %doc rpm.doc/algol68/*
 
 %files -n libga68
-%{_prefix}/%{_lib}/libga68.so.2*
+%{_prefix}/%{_lib}/libga68.so.3*
 %doc rpm.doc/libga68/*
 
 %files -n libga68-static
@@ -4608,8 +4653,8 @@ end
 %doc rpm.doc/go/*
 
 %files -n libgo
-%{_prefix}/%{_lib}/libgo.so.25
-%attr(755,root,root) %{_prefix}/%{_lib}/libgo.so.25.*
+%{_prefix}/%{_lib}/libgo.so.26
+%attr(755,root,root) %{_prefix}/%{_lib}/libgo.so.26.*
 %doc rpm.doc/libgo/*
 
 %files -n libgo-devel
@@ -5123,625 +5168,12 @@ end
 
 %files -n %{sysroot_package_arch}-test-support
 # Package the symlinks into usr/ here.
-%{sysroot_prefix}/test-support
+%dir %{sysroot_prefix}/test-support
 %{sysroot_prefix}/test-support/auto-host.h
 
 %dnl build_cross
 %endif
 
 %changelog
-* Fri Dec 11 2026 Jakub Jelinek <jakub@redhat.com> 16.2.1-6
-- update from releases/gcc-16 branch
-  - PRs ada/129397, c/128335, c/128760, c/128789, c++/126870, c++/128425,
-	c++/128850, fortran/129272, fortran/129351, libstdc++/128487,
-	libstdc++/128817, libstdc++/129201, libstdc++/129332,
-	middle-end/116815, middle-end/129249, rtl-optimization/128885,
-	target/124053, target/124328, target/126597, target/128039,
-	target/128284, target/128913, target/128995, target/129054,
-	target/129436, testsuite/124872, tree-optimization/128013,
-	tree-optimization/128147, tree-optimization/128269,
-	tree-optimization/128406, tree-optimization/128424,
-	tree-optimization/128580, tree-optimization/128588,
-	tree-optimization/128641, tree-optimization/128919,
-	tree-optimization/129248
-- allow r30 clobbering in inline asm for -mcpu=power10 -fPIC
-  (PR target/129275)
-- fix indirect tail calls with -mcpu=power10 -fPIC -fno-plt
-  (PR target/129316)
-- fix prefixed detection for SF/SImode unspec moves with -mcpu=power10
-  (PR target/129365)
-
-* Fri Dec  4 2026 Jakub Jelinek <jakub@redhat.com> 16.2.1-5
-- update from releases/gcc-16 branch
-  - PRs ada/128457, ada/128510, ada/128693, ada/128723, ada/129058,
-	analyzer/125265, c/128184, c/128518, c/128554, c++/124977, c++/125819,
-	c++/128508, c++/128970, fortran/124975, fortran/127892,
-	fortran/128042, fortran/128664, fortran/128682, ipa/127967,
-	ipa/128106, libfortran/127893, libstdc++/88947, libstdc++/118099,
-	libstdc++/126274, libstdc++/127815, libstdc++/128264,
-	libstdc++/128413, lto/127922, middle-end/128302, middle-end/128699,
-	middle-end/128920, middle-end/128930, middle-end/128982,
-	middle-end/128994, middle-end/129091, modula2/125129, modula2/125512,
-	modula2/125544, modula2/126174, modula2/126847, modula2/126863,
-	modula2/126911, modula2/127359, modula2/127469, modula2/127554,
-	modula2/127567, modula2/127622, modula2/127657, modula2/127991,
-	modula2/128293, rtl-optimization/128738, rtl-optimization/128910,
-	rtl-optimization/128997, rtl-optimization/129010,
-	rtl-optimization/129169, rtl-optimization/129193,
-	rtl-optimization/129222, target/122965, target/125932, target/126063,
-	target/127142, target/127274, target/127908, target/128270,
-	target/128271, target/128283, target/128310, target/128360,
-	target/128373, target/128388, target/128409, target/128437,
-	target/128440, target/128533, target/128640, target/128665,
-	target/128670, target/128751, target/128770, target/128836,
-	target/128906, target/128911, target/128960, target/128985,
-	target/129020, target/129188, testsuite/124262, testsuite/124342,
-	testsuite/124619, tree-optimization/126460, tree-optimization/126465,
-	tree-optimization/126592, tree-optimization/126593,
-	tree-optimization/126961, tree-optimization/127475,
-	tree-optimization/127876, tree-optimization/127877,
-	tree-optimization/127899, tree-optimization/127924,
-	tree-optimization/127966, tree-optimization/127975,
-	tree-optimization/127978, tree-optimization/128008,
-	tree-optimization/128051, tree-optimization/128054,
-	tree-optimization/128069, tree-optimization/128080,
-	tree-optimization/128095, tree-optimization/128142,
-	tree-optimization/128869, tree-optimization/129081,
-	tree-optimization/129090
-- enable cross-compiler support for aarch64, ppc64le, s390x and x86_64
-
-* Tue Nov 24 2026 Yaakov Selkowitz <yselkowi@redhat.com> 16.2.1-4
-- increase RHEL 11 ppc64le to POWER10 baseline, tune to POWER11
-
-* Thu Oct 29 2026 Jakub Jelinek <jakub@redhat.com> 16.2.1-3
-- update from releases/gcc-16 branch
-  - PRs ada/114065, ada/120106, ada/125984, ada/126125, ada/126448,
-	ada/126907, ada/126928, ada/127026, ada/127756, ada/127759,
-	ada/127880, ada/127974, ada/127994, ada/128044, c/127383, c++/122774,
-	c++/123495, c++/124811, c++/124888, c++/124983, c++/125536,
-	c++/125642, c++/126335, c++/126472, c++/126546, c++/126654,
-	c++/126680, c++/126794, c++/126860, c++/126922, c++/127046,
-	c++/127109, c++/127207, c++/127232, c++/127276, c++/127493,
-	c++/127643, c++/127672, c++/127707, c++/127749, c++/127766,
-	debug/125421, fortran/88632, fortran/98573, fortran/104630,
-	fortran/105594, fortran/110421, fortran/125324, fortran/127128,
-	fortran/127187, fortran/127683, fortran/127845, fortran/127846,
-	fortran/127881, fortran/128067, fortran/128124, ipa/126153,
-	ipa/127023, ipa/127917, libstdc++/114400, libstdc++/115955,
-	libstdc++/118665, libstdc++/122981, libstdc++/123409,
-	libstdc++/123510, libstdc++/124121, libstdc++/124370,
-	libstdc++/125785, libstdc++/126364, libstdc++/126731,
-	libstdc++/126786, libstdc++/126800, libstdc++/126949,
-	libstdc++/127006, libstdc++/127219, libstdc++/127220,
-	libstdc++/127325, libstdc++/127430, libstdc++/127476,
-	libstdc++/127656, libstdc++/127666, libstdc++/127675,
-	libstdc++/127757, middle-end/126939, middle-end/127098,
-	middle-end/127256, middle-end/127336, middle-end/127378,
-	middle-end/127474, middle-end/127492, middle-end/127517,
-	middle-end/127785, middle-end/127848, other/116547,
-	preprocessor/121508, preprocessor/123339, rtl-optimization/125683,
-	rtl-optimization/126426, rtl-optimization/127367,
-	rtl-optimization/127852, target/99293, target/107549, target/117487,
-	target/120528, target/120681, target/122535, target/124629,
-	target/125060, target/126096, target/126196, target/126463,
-	target/126513, target/126629, target/126787, target/126873,
-	target/126932, target/127004, target/127024, target/127153,
-	target/127188, target/127306, target/127318, target/127352,
-	target/127393, target/127459, target/127461, target/127482,
-	target/127498, target/127500, target/127553, target/127650,
-	target/127692, target/127843, target/127851, target/127897,
-	target/128015, target/128105, testsuite/126082, testsuite/127945,
-	tree-optimization/126153, tree-optimization/126462,
-	tree-optimization/126563, tree-optimization/126650,
-	tree-optimization/126658, tree-optimization/126760,
-	tree-optimization/126925, tree-optimization/126926,
-	tree-optimization/127000, tree-optimization/127049,
-	tree-optimization/127100, tree-optimization/127105,
-	tree-optimization/127130, tree-optimization/127149,
-	tree-optimization/127262, tree-optimization/127357,
-	tree-optimization/127377, tree-optimization/127382,
-	tree-optimization/127390, tree-optimization/127391,
-	tree-optimization/127405, tree-optimization/127407,
-	tree-optimization/127521, tree-optimization/127571,
-	tree-optimization/127579, tree-optimization/127588,
-	tree-optimization/127600, tree-optimization/127601,
-	tree-optimization/127687, tree-optimization/127762,
-	tree-optimization/127764, tree-optimization/127784,
-	tree-optimization/127814, tree-optimization/127853,
-	tree-optimization/127858, tree-optimization/127904,
-	tree-optimization/127905, tree-optimization/127916,
-	tree-optimization/127965, tree-optimization/128003
-
-* Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl>
-- rebuilt for libxml-2.5.4
-
-* Tue Aug 25 2026 Sun Haiyong <sunhaiyong@zdbr.net>
-- fix a typo
-
-* Fri Aug 21 2026 Jakub Jelinek <jakub@redhat.com>
-- add cross compiler support for Fedora arches, for the time being
-  disabled through macros
-
-* Wed Aug 19 2026 Jakub Jelinek <jakub@redhat.com> 16.2.1-2
-- update from releases/gcc-16 branch
-  - PRs c++/124794, c++/124806, c++/125069, c++/126093, c++/126483,
-	c++/126752, c++/126754, c++/126783, c++/126867, c++/126918,
-	fortran/104048, fortran/110626, fortran/125263, fortran/126205,
-	fortran/126872, libstdc++/125981, libstdc++/126452, libstdc++/126849,
-	target/125803, target/126334, target/126454, target/126529,
-	target/126550, target/126676, tree-optimization/126534
-
-* Fri Aug  7 2026 Jakub Jelinek <jakub@redhat.com> 16.2.1-1
-- update from releases/gcc-16 branch
-  - GCC 16.2.0 release
-  - PRs ada/126379, ada/126482, ada/126553, algol68/126330, c/123569,
-	c/125072, c/125604, c/125935, c++/91155, c++/119343, c++/121552,
-	c++/125541, c++/125591, c++/125601, c++/125674, c++/125680,
-	c++/125901, c++/126007, c++/126031, c++/126036, c++/126057,
-	c++/126066, c++/126209, c++/126215, c++/126280, c++/126309,
-	c++/126310, c++/126343, c++/126406, c++/126420, c++/126423,
-	c++/126508, driver/124058, fortran/97592, fortran/125172,
-	fortran/125866, fortran/125998, fortran/126127, fortran/126170,
-	fortran/126210, fortran/126234, fortran/126303, fortran/126386,
-	ipa/124128, ipa/125121, ipa/125207, libfortran/126116, libgcc/123976,
-	libstdc++/122197, libstdc++/123165, libstdc++/124851,
-	libstdc++/124852, libstdc++/124853, libstdc++/124854,
-	libstdc++/125200, libstdc++/126111, lto/125257, middle-end/124637,
-	middle-end/125875, middle-end/126084, middle-end/126341,
-	middle-end/126405, middle-end/126410, middle-end/126447,
-	middle-end/126497, preprocessor/125048, rtl-optimization/125209,
-	rtl-optimization/126184, sanitizer/126307, target/67459, target/96446,
-	target/96530, target/96808, target/97360, target/98872, target/100777,
-	target/101849, target/102976, target/103127, target/104923,
-	target/105116, target/106016, target/106017, target/106833,
-	target/110411, target/119210, target/121957, target/122948,
-	target/123625, target/124364, target/124948, target/126049,
-	target/126054, target/126081, target/126098, target/126148,
-	target/126320, target/126429, target/126438, target/126446,
-	target/126450, target/126484, target/126581, testsuite/112728,
-	testsuite/118407, testsuite/124043, testsuite/124112,
-	testsuite/124361, testsuite/124726, testsuite/126261,
-	tree-optimization/120201, tree-optimization/124663,
-	tree-optimization/125040, tree-optimization/125290,
-	tree-optimization/125296, tree-optimization/125396,
-	tree-optimization/125597, tree-optimization/125668,
-	tree-optimization/125730, tree-optimization/125786,
-	tree-optimization/125953, tree-optimization/126008,
-	tree-optimization/126150, tree-optimization/126171,
-	tree-optimization/126194, tree-optimization/126225,
-	tree-optimization/126257, tree-optimization/126262,
-	tree-optimization/126404, tree-optimization/126457,
-	tree-optimization/126464, tree-optimization/126471,
-	tree-optimization/126476, tree-optimization/126490,
-	tree-optimization/126503, tree-optimization/126504,
-	tree-optimization/126547, tree-optimization/126549,
-	tree-optimization/126564, tree-optimization/126576,
-	tree-optimization/126601
-   - fix up s390x ICE on botan (PR target/126667)
-
-* Fri Jul  3 2026 Jakub Jelinek <jakub@redhat.com> 16.1.1-4
-- update from releases/gcc-16 branch
-  - PRs ada/18205, ada/125695, c/124303, c/124532, c/124985, c/125252,
-	c++/65271, c++/113563, c++/115314, c++/117259, c++/121094, c++/123536,
-	c++/124584, c++/124978, c++/125007, c++/125123, c++/125135,
-	c++/125284, c++/125333, c++/125334, c++/125376, c++/125378,
-	c++/125384, c++/125408, c++/125412, c++/125423, c++/125454,
-	c++/125490, c++/125498, c++/125745, c++/125759, c++/125764,
-	c++/125768, c++/125770, c++/125889, c++/125900, c++/125939,
-	fortran/60576, fortran/105582, fortran/106546, fortran/115260,
-	fortran/125021, fortran/125051, fortran/125391, fortran/125393,
-	fortran/125416, fortran/125430, fortran/125481, fortran/125527,
-	fortran/125528, fortran/125529, fortran/125530, fortran/125531,
-	fortran/125534, fortran/125535, fortran/125606, fortran/125650,
-	fortran/125669, fortran/125902, fortran/126018, ipa/125699,
-	libstdc++/71301, libstdc++/78302, libstdc++/118158, libstdc++/125228,
-	libstdc++/125312, libstdc++/125369, libstdc++/125374,
-	libstdc++/125450, libstdc++/125890, libstdc++/125956,
-	middle-end/125156, middle-end/125621, middle-end/125977, other/125348,
-	rtl-optimization/125173, rtl-optimization/125375, target/106895,
-	target/120144, target/120870, target/122665, target/122827,
-	target/124870, target/124895, target/124908, target/125148,
-	target/125215, target/125320, target/125351, target/125355,
-	target/125362, target/125373, target/125409, target/125448,
-	target/125469, target/125478, target/125611, target/125628,
-	target/125670, target/125751, target/125752, target/125795,
-	target/125818, target/125838, target/125883, target/125949,
-	target/125972, target/125992, tree-optimization/124151,
-	tree-optimization/125250, tree-optimization/125291,
-	tree-optimization/125419, tree-optimization/125431,
-	tree-optimization/125477, tree-optimization/125501,
-	tree-optimization/125502, tree-optimization/125545,
-	tree-optimization/125553, tree-optimization/125646,
-	tree-optimization/125652, tree-optimization/125686,
-	tree-optimization/125774, tree-optimization/125776
-
-* Tue May 19 2026 Yaakov Selkowitz <yselkowi@redhat.com> 16.1.1-3
-- increase s390x baselines for RHEL 11
-
-* Fri May 15 2026 Jakub Jelinek <jakub@redhat.com> 16.1.1-2
-- update from releases/gcc-16 branch
-  - PRs ada/125168, ada/125240, c++/100903, c++/115181, c++/124628,
-	c++/124770, c++/124957, c++/124979, c++/124991, c++/125043,
-	c++/125111, c++/125115, c++/125179, c++/125184, c++/125206,
-	c++/125208, c++/125280, c++/125315, d/125089, fortran/111952,
-	fortran/125059, fortran/125192, fortran/125198, libfortran/125095,
-	libstdc++/109965, libstdc++/121919, middle-end/125146,
-	middle-end/125259, rtl-optimization/123967, target/53929,
-	target/120587, target/124316, target/125049, target/125057,
-	target/125155, target/125180, target/125194, target/125308,
-	tree-optimization/120003, tree-optimization/125025,
-	tree-optimization/125153, tree-optimization/125185
-- create and include ga68.m68 files in gcc-algol68 package (#2463921)
-
-* Fri May  1 2026 Jakub Jelinek <jakub@redhat.com> 16.1.1-1
-- update from trunk and releases/gcc-16 branch
-  - GCC 16.1.0 release
-  - PRs ada/107391, ada/107392, ada/124918, ada/125044, c/84717, c++/120502,
-	c++/123879, c++/124582, c++/124632, c++/124706, c++/124756,
-	c++/124855, c++/124910, c++/124926, c++/124927, c++/124944,
-	c++/124950, c++/124953, c++/124973, c++/124981, c++/124989,
-	c++/125035, c++/125096, cobol/119818, d/123411, d/124157, d/124922,
-	fortran/63858, fortran/93329, fortran/93463, fortran/108382,
-	fortran/117077, fortran/120431, ipa/120098, libfortran/120431,
-	libstdc++/112490, libstdc++/119714, libstdc++/124410,
-	libstdc++/124540, libstdc++/124890, libstdc++/125024,
-	libstdc++/125112, middle-end/95551, middle-end/122021,
-	middle-end/124900, middle-end/124971, modula2/120189,
-	preprocessor/124930, rtl-optimization/124643, sanitizer/124248,
-	sanitizer/124969, target/103383, target/124133, target/124933,
-	target/124959, target/124984, target/125117, testsuite/124682,
-	testsuite/124939, tree-optimization/116463, tree-optimization/124909,
-	tree-optimization/124941, tree-optimization/124988,
-	tree-optimization/125019, tree-optimization/125039,
-	tree-optimization/125079
-
-* Thu Apr 16 2026 Jakub Jelinek <jakub@redhat.com> 16.0.1-0.11
-- update from trunk
-  - PRs ada/77535, ada/87170, ada/95452, ada/105212, ada/124596, ada/124606,
-	ada/124607, ada/124836, c/61896, c/123234, c/123424, c/124635,
-	c++/98930, c++/103901, c++/117133, c++/118630, c++/120338, c++/121643,
-	c++/121961, c++/122632, c++/122884, c++/123087, c++/123237,
-	c++/123346, c++/123529, c++/123566, c++/123613, c++/123700,
-	c++/123726, c++/123783, c++/123975, c++/123998, c++/124120,
-	c++/124177, c++/124198, c++/124246, c++/124457, c++/124477,
-	c++/124487, c++/124488, c++/124531, c++/124544, c++/124573,
-	c++/124614, c++/124617, c++/124645, c++/124646, c++/124648,
-	c++/124689, c++/124735, c++/124755, c++/124768, c++/124771,
-	c++/124773, c++/124781, c++/124785, c++/124790, c++/124792,
-	c++/124824, c++/124831, c++/124835, c++/124842, c++/124844,
-	c++/124850, c++/124862, d/88150, debug/94491, debug/124644,
-	fortran/66973, fortran/79330, fortran/79524, fortran/84245,
-	fortran/85352, fortran/93554, fortran/93715, fortran/93814,
-	fortran/94978, fortran/95163, fortran/95879, fortran/96986,
-	fortran/98203, fortran/100155, fortran/100194, fortran/101281,
-	fortran/101760, fortran/102314, fortran/102430, fortran/102619,
-	fortran/103367, fortran/104827, fortran/107425, fortran/109788,
-	fortran/114021, fortran/115315, fortran/119273, fortran/120140,
-	fortran/121185, fortran/124259, fortran/124512, fortran/124567,
-	fortran/124598, fortran/124631, fortran/124652, fortran/124656,
-	fortran/124661, fortran/124666, fortran/124739, fortran/124751,
-	fortran/124780, fortran/124807, gcov-profile/121074, ipa/124700,
-	ipa/124777, libfortran/124543, libgomp/123177, libgomp/124123,
-	libstdc++/124722, lto/124828, middle-end/123635, middle-end/124634,
-	middle-end/124671, middle-end/124697, middle-end/124827,
-	middle-end/124877, modula2/105408, modula2/124081, modula2/124840,
-	other/94182, other/124784, preprocessor/70917,
-	rtl-optimization/124572, rtl-optimization/124649,
-	rtl-optimization/124696, sanitizer/124170, target/69639,
-	target/102309, target/105192, target/107337, target/109116,
-	target/120839, target/122483, target/123102, target/123210,
-	target/123238, target/123852, target/124597, target/124613,
-	target/124670, target/124674, target/124684, target/124704,
-	target/124705, target/124710, target/124712, target/124759,
-	target/124789, target/124818, target/124876, target/124892,
-	target/124897, testsuite/93080, testsuite/113276, testsuite/123135,
-	testsuite/124326, testsuite/124548, testsuite/124849,
-	tree-optimization/88576, tree-optimization/122976,
-	tree-optimization/124597, tree-optimization/124599,
-	tree-optimization/124627, tree-optimization/124677,
-	tree-optimization/124692, tree-optimization/124742,
-	tree-optimization/124743, tree-optimization/124746,
-	tree-optimization/124754, tree-optimization/124802,
-	tree-optimization/124809, tree-optimization/124810,
-	tree-optimization/124826, tree-optimization/124868,
-	tree-optimization/124875, tree-optimization/124891
-
-* Sat Mar 21 2026 Jakub Jelinek <jakub@redhat.com> 16.0.1-0.10
-- update from trunk
-  - PRs ada/107475, ada/120669, ada/124369, ada/124376, algol68/124322,
-	algol68/124372, analyzer/107646, analyzer/124375, analyzer/124433,
-	analyzer/124451, bootstrap/124406, bootstrap/124547, c/97991,
-	c/122866, c/123461, c/123856, c/124230, c++/39057, c++/109521,
-	c++/115852, c++/118482, c++/120039, c++/120285, c++/122559,
-	c++/122786, c++/123618, c++/123622, c++/124118, c++/124145,
-	c++/124154, c++/124200, c++/124297, c++/124307, c++/124309,
-	c++/124311, c++/124331, c++/124388, c++/124389, c++/124390,
-	c++/124397, c++/124399, c++/124404, c++/124417, c++/124425,
-	c++/124431, c++/124440, c++/124447, c++/124456, c++/124459,
-	c++/124466, c++/124472, c++/124474, c++/124478, c++/124483,
-	c++/124485, c++/124489, c++/124493, c++/124494, c++/124496,
-	c++/124575, d/123202, d/124158, driver/69367, driver/69849,
-	fortran/82721, fortran/84779, fortran/93832, fortran/95338,
-	fortran/97818, fortran/102333, fortran/102459, fortran/102596,
-	fortran/103139, fortran/105168, fortran/106946, fortran/110877,
-	fortran/115316, fortran/120286, fortran/120723, fortran/121043,
-	fortran/121743, fortran/122696, fortran/122902, fortran/124161,
-	fortran/124450, fortran/124482, gcov-profile/123923,
-	gcov-profile/124075, ipa/124291, ipa/124462, libfortran/124371,
-	libstdc++/116110, libstdc++/118030, libstdc++/118341,
-	libstdc++/119794, libstdc++/120527, libstdc++/121790,
-	libstdc++/122300, libstdc++/122567, libstdc++/124268,
-	libstdc++/124290, libstdc++/124443, libstdc++/124444,
-	libstdc++/124463, libstdc++/124513, libstdc++/124568,
-	middle-end/120030, middle-end/121159, middle-end/124435,
-	middle-end/124491, middle-end/124552, objc/124260, other/124508,
-	preprocessor/105412, rtl-optimization/121649, rtl-optimization/123094,
-	rtl-optimization/123822, rtl-optimization/124078,
-	rtl-optimization/124439, rtl-optimization/124452,
-	rtl-optimization/124454, rtl-optimization/124476, target/117182,
-	target/122000, target/122925, target/122953, target/123271,
-	target/123749, target/124044, target/124126, target/124333,
-	target/124403, target/124407, target/124409, target/124436,
-	target/124461, target/124565, target/124566, testsuite/112520,
-	testsuite/119930, testsuite/124066, testsuite/124484,
-	translation/124422, tree-optimization/80006, tree-optimization/98064,
-	tree-optimization/120987, tree-optimization/122380,
-	tree-optimization/124037, tree-optimization/124135,
-	tree-optimization/124358, tree-optimization/124528,
-	tree-optimization/124555, tree-optimization/124578
-
-* Thu Mar  5 2026 Jakub Jelinek <jakub@redhat.com> 16.0.1-0.9
-- update from trunk
-  - PRs c/122572, c++/123408, c++/123665, c++/123810, c++/124229, c++/124306,
-	c++/124324, c++/124368, cobol/119456, fortran/124330, ipa/60674,
-	libfortran/124330, libstdc++/117402, libstdc++/119197,
-	libstdc++/122217, libstdc++/124363, middle-end/45273,
-	rtl-optimization/123786, rtl-optimization/124041,
-	rtl-optimization/124351, target/64835, target/124165, target/124315,
-	target/124335, target/124336, target/124341, target/124349,
-	target/124366, target/124367, testsuite/122961, testsuite/124320,
-	testsuite/124359, tree-optimization/119568
-  - fix -flto -g handling of aarch64 AEABI attributes
-    (#2439677, PR target/124365)
-
-* Mon Mar  2 2026 Jakub Jelinek <jakub@redhat.com> 16.0.1-0.8
-- update from trunk
-  - PRs ada/124016, ada/124054, ada/124106, ada/124179, ada/124192,
-	ada/124201, ada/124224, ada/124226, ada/124282, ada/124285,
-	algol68/124028, algol68/124049, algol68/124115, analyzer/108400,
-	analyzer/111099, analyzer/113496, analyzer/117369, analyzer/121928,
-	analyzer/123973, analyzer/123981, analyzer/124055, analyzer/124073,
-	analyzer/124104, analyzer/124116, analyzer/124139, analyzer/124188,
-	analyzer/124195, analyzer/124232, c/87591, c/105555, c/119651,
-	c/123365, c/123472, c/123716, c++/98939, c++/101670, c++/102397,
-	c++/119756, c++/120685, c++/120974, c++/121500, c++/121822,
-	c++/122318, c++/122621, c++/123143, c++/123440, c++/123608,
-	c++/123612, c++/123641, c++/123642, c++/123660, c++/123661,
-	c++/123662, c++/123989, c++/124012, c++/124045, c++/124070,
-	c++/124096, c++/124119, c++/124150, c++/124153, c++/124173,
-	c++/124184, c++/124204, c++/124215, c++/124227, cobol/119455,
-	cobol/121499, cobol/122839, cobol/123238, demangler/106641,
-	diagnostics/122001, diagnostics/124014, fortran/78187, fortran/80012,
-	fortran/88076, fortran/99250, fortran/108663, fortran/120505,
-	fortran/121360, fortran/121429, fortran/122491, fortran/123943,
-	fortran/123947, fortran/123949, fortran/124071, fortran/124080,
-	fortran/124208, fortran/124235, fortran/124286, ipa/122856,
-	ipa/123229, ipa/123629, libfortran/88076, libfortran/123366,
-	libstdc++/105580, libstdc++/113450, libstdc++/119745,
-	libstdc++/121402, libstdc++/121771, libstdc++/123176,
-	libstdc++/123875, libstdc++/123908, libstdc++/123991,
-	libstdc++/124015, libstdc++/124024, libstdc++/124124,
-	middle-end/113436, middle-end/123386, middle-end/124056,
-	middle-end/124250, middle-end/124280, other/88472,
-	rtl-optimization/116053, rtl-optimization/116600,
-	rtl-optimization/120169, rtl-optimization/121191,
-	rtl-optimization/123048, rtl-optimization/123381,
-	rtl-optimization/123994, rtl-optimization/124062,
-	rtl-optimization/124079, target/57261, target/80881, target/112400,
-	target/113453, target/115042, target/119979, target/120233,
-	target/120234, target/120241, target/120888, target/122448,
-	target/123137, target/123195, target/123285, target/123556,
-	target/123624, target/124048, target/124094, target/124098,
-	target/124134, target/124136, target/124138, target/124147,
-	target/124162, target/124167, target/124194, target/124236,
-	target/124294, testsuite/103515, testsuite/115827, testsuite/123191,
-	testsuite/124064, translation/118988, tree-optimization/90036,
-	tree-optimization/95825, tree-optimization/99959,
-	tree-optimization/107690, tree-optimization/110091,
-	tree-optimization/114375, tree-optimization/117935,
-	tree-optimization/121103, tree-optimization/122297,
-	tree-optimization/124038, tree-optimization/124068,
-	tree-optimization/124086, tree-optimization/124099,
-	tree-optimization/124108, tree-optimization/124130,
-	tree-optimization/124132, tree-optimization/124142,
-	tree-optimization/124288
-
-* Mon Feb  9 2026 Jakub Jelinek <jakub@redhat.com> 16.0.1-0.7
-- update from trunk
-  - PRs ada/121576, ada/124025, c++/123616, c++/123640, c++/123823,
-	c++/123889, c++/123984, d/123995, d/124026, fortran/85547,
-	fortran/122949, fortran/123545, fortran/123673, fortran/123961,
-	rtl-optimization/123796, target/123911, target/123926,
-	testsuite/124036, tree-optimization/117217, tree-optimization/123225,
-	tree-optimization/124034
-
-* Sat Feb  7 2026 Jakub Jelinek <jakub@redhat.com> 16.0.1-0.6
-- update from trunk
-  - PRs ada/89159, ada/121316, ada/123580, ada/123832, ada/123857, ada/123861,
-	ada/123867, ada/123902, algol68/123959, analyzer/98447,
-	analyzer/116228, analyzer/116865, analyzer/117491, analyzer/122623,
-	analyzer/123880, c/101312, c/102846, c/123500, c/123583, c/123882,
-	c++/38612, c++/102613, c++/102846, c++/110871, c++/110872, c++/113968,
-	c++/114450, c++/121832, c++/122169, c++/122785, c++/123557,
-	c++/123611, c++/123614, c++/123659, c++/123695, c++/123738,
-	c++/123752, c++/123790, c++/123818, c++/123825, c++/123837,
-	c++/123845, c++/123866, c++/123871, c++/123913, c++/123918,
-	c++/123920, c++/123934, c++/123964, c++/123977, c++/124002,
-	cobol/119332, d/116975, d/120096, d/121477, d/122817, d/123046,
-	d/123263, d/123264, d/123349, d/123407, d/123419, d/123422, d/123798,
-	debug/110885, debug/123376, debug/123886, diagnostics/110522,
-	fortran/117303, fortran/123868, fortran/123941, fortran/123952,
-	gcov-profile/121084, gcov-profile/121123, gcov-profile/121409,
-	gcov-profile/123855, ipa/106260, ipa/111036, ipa/116296, ipa/123226,
-	ipa/123416, ipa/123619, libffi/117635, libgomp/113213, libgomp/121813,
-	libitm/69018, libstdc++/86164, libstdc++/114865, libstdc++/117404,
-	libstdc++/120567, libstdc++/123921, middle-end/49330,
-	middle-end/97898, middle-end/118608, middle-end/121661,
-	middle-end/122689, middle-end/123447, middle-end/123575,
-	middle-end/123826, middle-end/123869, middle-end/123876,
-	middle-end/123887, middle-end/123892, middle-end/123978, other/123841,
-	rtl-optimization/106859, rtl-optimization/119982,
-	rtl-optimization/122170, rtl-optimization/123294,
-	rtl-optimization/123322, rtl-optimization/123833,
-	rtl-optimization/123922, target/36503, target/117048, target/121571,
-	target/122097, target/122343, target/123016, target/123206,
-	target/123245, target/123548, target/123604, target/123766,
-	target/123779, target/123806, target/123807, target/123824,
-	target/123870, target/123910, target/123969, target/123971,
-	testsuite/123559, testsuite/123936, translation/89915,
-	tree-optimization/109410, tree-optimization/110043,
-	tree-optimization/114274, tree-optimization/114969,
-	tree-optimization/116747, tree-optimization/121104,
-	tree-optimization/121726, tree-optimization/122197,
-	tree-optimization/122537, tree-optimization/123537,
-	tree-optimization/123596, tree-optimization/123672,
-	tree-optimization/123849, tree-optimization/123864,
-	tree-optimization/123897, tree-optimization/123898,
-	tree-optimization/123925, tree-optimization/123940,
-	tree-optimization/123958, tree-optimization/123983,
-	tree-optimization/123986
-
-* Tue Jan 27 2026 Jakub Jelinek <jakub@redhat.com> 16.0.1-0.5
-- update from trunk
-  - PRs algol68/123733, algol68/123785, c++/101140, c++/122494, c++/122609,
-	c++/123354, c++/123404, c++/123578, c++/123597, c++/123620,
-	c++/123663, c++/123667, c++/123676, c++/123684, c++/123737,
-	c++/123814, d/122800, fortran/118955, fortran/123772,
-	libstdc++/123758, middle-end/122348, middle-end/123703,
-	middle-end/123709, middle-end/123775, other/67300,
-	rtl-optimization/80357, rtl-optimization/94014,
-	rtl-optimization/123144, target/123780, target/123791, target/123792,
-	tree-optimization/106883, tree-optimization/120258,
-	tree-optimization/121347, tree-optimization/122474,
-	tree-optimization/122749, tree-optimization/123628,
-	tree-optimization/123657, tree-optimization/123767,
-	tree-optimization/123771, tree-optimization/123776,
-	tree-optimization/123778, tree-optimization/123794,
-	tree-optimization/123799, tree-optimization/123803,
-	tree-optimization/123820
-
-* Thu Jan 22 2026 Jakub Jelinek <jakub@redhat.com> 16.0.1-0.4
-- update from trunk
-  - PRs ada/68179, ada/123589, algol68/123007, algol68/123653, algol68/123734,
-	analyzer/123145, analyzer/123540, c/123437, c++/122391, c++/123601,
-	c++/123627, c++/123639, c++/123677, c++/123692, c++/123694,
-	diagnostics/122622, fortran/94377, fortran/109512, fortran/123375,
-	ipa/123412, libgcc/123650, libgomp/88707, libgomp/122314,
-	libgomp/122356, libstdc++/114153, middle-end/123697,
-	middle-end/123744, modula2/123739, pch/110746,
-	rtl-optimization/121787, rtl-optimization/122215,
-	rtl-optimization/123380, rtl-optimization/123585, sarif-replay/123056,
-	target/71340, target/113666, target/117575, target/122781,
-	target/122869, target/123279, target/123460, target/123521,
-	target/123584, target/123603, target/123607, target/123626,
-	target/123631, target/123724, target/123742, testsuite/123175,
-	testsuite/123751, tree-optimization/113524, tree-optimization/123061,
-	tree-optimization/123314, tree-optimization/123513,
-	tree-optimization/123602, tree-optimization/123636,
-	tree-optimization/123645, tree-optimization/123656,
-	tree-optimization/123729, tree-optimization/123731,
-	tree-optimization/123736, tree-optimization/123741,
-	tree-optimization/123745, tree-optimization/123753,
-	tree-optimization/123755, tree-optimization/123756
-
-* Thu Jan 15 2026 Jakub Jelinek <jakub@redhat.com> 16.0.1-0.3
-- update from trunk
-  - PRs c/123309, c++/120775, c++/122634, c++/123081, c++/123551,
-	debug/121045, driver/108865, driver/123504, ipa/122852, ipa/123542,
-	middle-end/123115, middle-end/123392, middle-end/123573,
-	rtl-optimization/123312, rtl-optimization/123544, target/38118,
-	target/114528, target/120250, target/121240, target/123092,
-	testsuite/122522, tree-optimization/119402, tree-optimization/120322,
-	tree-optimization/123109, tree-optimization/123190,
-	tree-optimization/123530
-
-* Tue Jan 13 2026 Jakub Jelinek <jakub@redhat.com> 16.0.1-0.2
-- update from trunk
-  - PRs fortran/91960, fortran/112460, libstdc++/123396,
-	rtl-optimization/123444, rtl-optimization/123501, target/117581,
-	target/123484, testsuite/123098, tree-optimization/122843,
-	tree-optimization/122845, tree-optimization/123301,
-	tree-optimization/123525, tree-optimization/123539
-
-* Mon Jan 12 2026 Jakub Jelinek <jakub@redhat.com> 16.0.1-0.1
-- update from trunk
-  - PRs c++/81337, c++/115163, c++/123526, fortran/77415, ipa/122458,
-	ipa/123543, libfortran/123012, middle-end/123175,
-	rtl-optimization/123523, target/123415, testsuite/121752,
-	testsuite/123129, tree-optimization/122824, tree-optimization/122830,
-	tree-optimization/123417, tree-optimization/123528
-
-* Sat Jan 10 2026 Jakub Jelinek <jakub@redhat.com> 16.0.0-0.5
-- update from trunk
-  - PRs ada/123003, ada/123371, ada/123490, c/117687, c/121081, c/121507,
-	c/123212, c/123435, c/123463, c/123475, c++/123331, c++/123347,
-	c++/123393, debug/123259, fortran/90218, fortran/123012,
-	fortran/123029, fortran/123071, fortran/123321, fortran/123352,
-	fortran/123483, gcov-profile/123019, ipa/123383, libstdc++/122878,
-	libstdc++/123100, libstdc++/123183, libstdc++/123326,
-	libstdc++/123378, libstdc++/123406, middle-end/111817,
-	middle-end/123107, rtl-optimization/119291, rtl-optimization/121675,
-	rtl-optimization/121773, rtl-optimization/123121,
-	rtl-optimization/123491, target/119430, target/121192, target/121290,
-	target/121535, target/121778, target/122846, target/123010,
-	target/123017, target/123268, target/123269, target/123317,
-	target/123320, target/123390, target/123403, target/123457,
-	target/123489, target/123492, testsuite/123353, testsuite/123377,
-	tree-optimization/42196, tree-optimization/102486,
-	tree-optimization/102954, tree-optimization/122103,
-	tree-optimization/122608, tree-optimization/122793,
-	tree-optimization/123197, tree-optimization/123200,
-	tree-optimization/123221, tree-optimization/123298,
-	tree-optimization/123300, tree-optimization/123310,
-	tree-optimization/123315, tree-optimization/123316,
-	tree-optimization/123319, tree-optimization/123351,
-	tree-optimization/123372, tree-optimization/123374,
-	tree-optimization/123382, tree-optimization/123414,
-	tree-optimization/123431
-- fix ICE on friend with noexcept (PR c++/123189)
-- fix -E -fdirectives-only comment handling (PR preprocessor/123273)
-- provide libatomic-static from gcc subpackage
-
-* Sat Jan  3 2026 Jakub Jelinek <jakub@redhat.com> 16.0.0-0.4
-- update from trunk
-  - PRs ada/123060, ada/123088, ada/123185, ada/123289, ada/123302,
-	ada/123306, ada/15605, c++/117518, c++/119097, c++/120005, c++/121864,
-	c++/122550, c++/122690, c++/122712, c++/122819, c++/122958,
-	c++/122994, c++/123080, c++/123261, c++/123277, fortran/101399,
-	fortran/121472, fortran/121475, fortran/122957, fortran/123201,
-	fortran/123253, libfortran/119136, middle-end/123067,
-	middle-end/123222, other/122243, rtl-optimization/123114,
-	rtl-optimization/123267, rtl-optimization/123276,
-	rtl-optimization/123295, rtl-optimization/123308, target/121485,
-	target/122769, target/123216, target/123217, target/123274,
-	target/123278, target/123283, target/123318, testsuite/123299,
-	testsuite/123334, tree-optimization/123089
-- require libatomic package from gcc package as -latomic is now linked
-  as-needed by default
-- remove libatomic-static package, move libatomic.a into gcc package
-
-* Sat Dec 20 2025 Jakub Jelinek <jakub@redhat.com> 16.0.0-0.3
-- update from trunk
-  - PRs bootstrap/12407, c/123156, c++/91388, c++/117034, c++/122070,
-	c++/122509, c++/122690, c++/122712, c++/122772, c++/122834,
-	c++/122922, c++/122995, c++/123030, c++/123044, c++/123186,
-	debug/122968, fortran/71565, fortran/92613, libstdc++/112591,
-	libstdc++/123147, libstdc++/123180, rtl-optimization/123223,
-	target/55212, target/122970, target/123171, target/123216,
-	target/123217, tree-optimization/122734, tree-optimization/123097,
-	tree-optimization/123117, tree-optimization/123118,
-	tree-optimization/123152, tree-optimization/123153,
-	tree-optimization/123192, tree-optimization/123205
-
-* Thu Dec 18 2025 Jakub Jelinek <jakub@redhat.com> 16.0.0-0.2
+* Mon Dec 14 2026 Jakub Jelinek <jakub@redhat.com> 17.0.0-0.2
 - new package

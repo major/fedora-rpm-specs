@@ -1,6 +1,6 @@
 Name:           ssh-audit
 Version:        3.9.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        An SSH server & client configuration security auditing tool
 
 License:        MIT
@@ -12,7 +12,7 @@ Source:         %{url}/releases/download/v%{version}/jtesta_2026-2029.asc
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 BuildRequires:  python3dist(pytest)
 
 %description
@@ -20,7 +20,7 @@ ssh-audit is an SSH server & client security auditing (banner, key exchange,
 encryption, mac, compression, compatibility, security, etc)
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 
 %autosetup
 
@@ -50,6 +50,9 @@ install -t %{buildroot}%{_mandir}/man1 -Dpm 0644 ssh-audit.1
 %{_bindir}/ssh-audit
 
 %changelog
+* Mon Dec 14 2026 Jakub Jelen <jjelen@redhat.com> - 3.9.0-2
+- Verify upstream source signatures with openpgpverify
+
 * Sun Aug 30 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 3.9.0-1
 - Update to v3.9.0 (rhbz#2497104)
 

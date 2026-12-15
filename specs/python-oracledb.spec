@@ -47,6 +47,7 @@ Summary:        %{summary}
 
 # Tests require an Oracle database to connect to.
 %check
+%pyproject_verify_license
 # google extension not available
 %pyproject_check_import -e oracledb.plugins.gcp_config_provider
 

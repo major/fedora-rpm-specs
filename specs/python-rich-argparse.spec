@@ -53,6 +53,7 @@ sed -i \
 
 
 %check
+%pyproject_verify_license
 # Regressions in python3.15a
 # TODO: regression in Python 3.15.0a3: https://github.com/python/cpython/issues/142950
 # https://github.com/hamdanal/rich-argparse/commit/129fd67f7d92cffb3402422112fde6b3121352f6 

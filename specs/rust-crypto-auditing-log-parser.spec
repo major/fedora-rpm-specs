@@ -4,7 +4,7 @@
 %global crate crypto-auditing-log-parser
 
 Name:           rust-crypto-auditing-log-parser
-Version:        0.4.0
+Version:        0.4.1
 Release:        %autorelease
 Summary:        Event log parser for crypto-auditing project
 
@@ -68,7 +68,7 @@ install -p -m 644 %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/crypto-auditing
 
 %if %{with check}
 %check
-# * these tests requires binary fixtures only available in workspace
+# * these tests requires binary fixtures not available in published crate
 %cargo_test -- -- --skip implicit_context --skip since_until --skip test_event_window --skip test_event_window_until
 %endif
 

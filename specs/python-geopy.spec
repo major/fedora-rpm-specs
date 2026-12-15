@@ -1,29 +1,14 @@
 Name:           python-geopy
-Version:        2.4.1
+Version:        2.5.0
 Release:        %autorelease
 Summary:        Geocoding library for Python
 
-# SPDX
 License:        MIT
 URL:            https://geopy.readthedocs.io
 %global forgeurl https://github.com/geopy/geopy
 Source:         %{forgeurl}/archive/%{version}/geopy-%{version}.tar.gz
 
-# Downstream-only: drop coverage from test extra
-# https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/#_linters
-Patch:          0001-Downstream-only-drop-coverage-from-test-extra.patch
-
-# Downstream-only: allow newer Sphinx for testing
-# (We have no choice; we must use what we have!)
-#
-# Applies on top of the coverage patch.
-Patch:          0002-Downstream-only-allow-newer-Sphinx-for-testing.patch
-
-# Fix pytest >= 9.1 error: marks cannot be applied to fixtures
-Patch:          https://github.com/geopy/geopy/pull/609.patch
-
 BuildArch:      noarch
-
 BuildRequires:  python3-devel
 
 %global common_description %{expand:
@@ -59,6 +44,8 @@ Summary:        %{summary}
 %pyproject_save_files -l geopy
 
 %check
+%pyproject_check_import
+
 # Exclude tests which make API calls (require network access)
 k="${k-}${k+ and }not test_geocoder_constructor_uses_https_proxy"
 k="${k-}${k+ and }not test_geocoder_https_proxy_auth_is_respected"

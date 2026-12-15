@@ -1,6 +1,6 @@
 Summary:	A FileHandle that supports ungetting of multiple bytes
 Name:		perl-FileHandle-Unget
-Version:	0.1701
+Version:	0.1702
 Release:	1%{?dist}
 License:	GPL-2.0-only
 URL:		https://metacpan.org/release/FileHandle-Unget
@@ -15,6 +15,7 @@ BuildRequires:	perl(:VERSION) >= 5.8.1
 BuildRequires:	perl(ExtUtils::MakeMaker) >= 6.76
 # Module Runtime
 BuildRequires:	perl(bytes)
+BuildRequires:	perl(Carp)
 BuildRequires:	perl(Exporter)
 BuildRequires:	perl(FileHandle)
 BuildRequires:	perl(Scalar::Util) >= 1.14
@@ -61,6 +62,42 @@ make test
 %{_mandir}/man3/FileHandle::Unget.3*
 
 %changelog
+* Mon Dec 14 2026 Paul Howarth <paul@city-fan.org> - 0.1702-1
+- Update to 0.1702
+  - Drop Broc Seib from the README copyright line; he wrote CGI::Cache, not
+    this module
+  - Rename the test helper module to t/Test/Utils.pm, as in the other dists
+  - Remove the empty TODO file
+  - Restyle the code: 120-column lines, separator comments, early returns, one
+    place for the untie/retie around each tie method, and every per-handle
+    field initialized in the constructor
+  - Fix class methods inherited from FileHandle, such as new_tmpfile, failing
+    with "Undefined subroutine" on their second call
+  - Return the real result of close(), print(), printf(), syswrite(), open()
+    and binmode() instead of always true, so close() reports a failed pipe
+  - Fix binmode() ignoring its layer argument and warning about it
+  - Fix seek($fh, N, 1) within the unget buffer of an unseekable handle such
+    as a pipe failing with "Seeking forward is not yet implemented"
+  - Make new_tmpfile() return a handle that supports unget
+  - With a decoding layer such as :encoding(UTF-8), return characters from the
+    unget buffer and count it in bytes for tell() and seek(), as FileHandle
+    does, instead of mixing bytes and characters
+  - Fix readline() when $/ is a string with regex characters such as "|" or
+    ".", "" (paragraph mode, which looped forever) or a reference to a record
+    length
+  - Fix read() with an offset past the end of the scalar dying with "substr
+    outside of string" instead of padding with nulls, and make an offset before
+    its start die with "Offset outside string", as read() does
+  - Define the tie methods directly instead of through AUTOLOAD, and use
+    lexical filehandles in the documentation and indirect-object-free
+    constructor calls in the tests
+  - Discard ungot data when the filehandle is closed or reopened, as FileHandle
+    does, instead of returning it from the next read
+  - Accept a bareword filehandle glob in new(*FH), which died with "Can't
+    weaken a nonreference"
+  - Note in the documentation that since Perl 5.8, FileHandle's own ungetc()
+    can push back more than one character
+
 * Mon Dec  7 2026 Paul Howarth <paul@city-fan.org> - 0.1701-1
 - Update to 0.1701
   - Fix minimum perl version

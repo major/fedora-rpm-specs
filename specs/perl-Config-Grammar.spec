@@ -1,7 +1,7 @@
+Summary:        Grammar-based, user-friendly config parser
 Name:           perl-Config-Grammar
 Version:        1.13
-Release:        22%{?dist}
-Summary:        Grammar-based, user-friendly config parser
+Release:        23%{?dist}
 # Automatically converted from old format: GPL+ or Artistic - review is highly recommended.
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Config-Grammar
@@ -31,11 +31,11 @@ syntax errors. Using the makepod method you can generate documentation
 of the configuration file format.
 
 %prep
-%setup -q -n Config-Grammar-%{version}
+%autosetup -n Config-Grammar-%{version}
 
 %build
 %{__perl} Makefile.PL INSTALLDIRS=vendor
-make %{?_smp_mflags}
+%{make_build}
 
 %install
 make pure_install PERL_INSTALL_ROOT=%{buildroot}
@@ -47,11 +47,15 @@ find %{buildroot} -type f -name .packlist -delete
 make test
 
 %files
+%license LICENSE
 %doc Changes README
 %{perl_vendorlib}/Config/Grammar*
 %{_mandir}/man3//Config::Grammar*
 
 %changelog
+* Mon Dec 14 2026 Terje Røsten <terjeros@gmail.com> - 1.13-23
+- Minor fixes
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.13-22
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

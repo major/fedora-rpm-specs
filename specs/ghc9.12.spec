@@ -36,12 +36,12 @@
 %endif
 
 %global ghc_major 9.12
-%global ghc_patchlevel 4
-# %%global ghc_snapshot 20260311
+%global ghc_patchlevel 5
+#global ghc_snapshot 20261118
 %global ghc_name ghc%{ghc_major}
 
 %global Cabal_ver 3.14.2.0
-%global base_ver 4.21.2.0
+%global base_ver 4.21.3.0
 %global directory_ver 1.3.10.1
 %global file_io_ver 0.1.6
 %global ghc_bignum_ver 1.3
@@ -79,6 +79,9 @@
 # no longer build testsuite (takes time and not really being used)
 %bcond testsuite 0
 
+# RUNPATH takes care of finding shared libs
+%bcond ldsoconf 0
+
 # 9.12 needs llvm 13-19
 # note the llvm backend is unsupported for ppc64le
 # rhel9 binutils too old for llvm13:
@@ -96,7 +99,7 @@ Name: %{ghc_name}
 Version: %{ghc_major}.%{ghc_patchlevel}%{?ghc_snapshot:.%{ghc_snapshot}}
 # Since library subpackages are versioned:
 # - release can only be reset if *all* subpackage versions get bumped simultaneously
-Release: 18%{?dist}
+Release: 19%{?dist}
 Summary: Glasgow Haskell Compiler
 
 License: BSD-3-Clause AND HaskellReport
@@ -105,6 +108,9 @@ Source0: https://downloads.haskell.org/ghc/%{version}/ghc-%{version}-src.tar.xz
 %if %{with testsuite}
 Source1: https://downloads.haskell.org/ghc/%{version}/ghc-%{version}-testsuite.tar.xz
 %endif
+Source2: https://downloads.haskell.org/ghc/%{version}/ghc-%{version}-src.tar.xz.sig
+# referenced on download pages
+#Source3: https://keys.openpgp.org/vks/v1/by-fingerprint/88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4#/88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4.asc
 Source5: ghc-pkg.man
 Source6: haddock.man
 Source7: runghc.man
@@ -317,6 +323,7 @@ Conflicts: ghc9.6-compiler-default
 Conflicts: ghc9.8-compiler-default
 Conflicts: ghc9.10-compiler-default
 Conflicts: ghc9.14-compiler-default
+Conflicts: ghc10.0-compiler-default
 
 %description compiler-default
 The package contains symlinks to make %{name} the default GHC compiler.
@@ -415,9 +422,9 @@ This provides the hadrian tool which can be used to build ghc.
 %ghc_lib_subpackage -d -l BSD-3-Clause os-string-2.0.10
 %ghc_lib_subpackage -d -l BSD-3-Clause parsec-3.1.18.0
 %ghc_lib_subpackage -d -l BSD-3-Clause pretty-1.1.3.6
-%ghc_lib_subpackage -d -l %BSDHaskellReport process-1.6.26.1
+%ghc_lib_subpackage -d -l %BSDHaskellReport process-1.6.30.0
 # see below for rts
-%ghc_lib_subpackage -d -l BSD-3-Clause semaphore-compat-1.0.0
+%ghc_lib_subpackage -d -l BSD-3-Clause semaphore-compat-2.0.1
 %ghc_lib_subpackage -d -l BSD-3-Clause stm-2.5.3.1
 %ghc_lib_subpackage -d -l BSD-3-Clause template-haskell-2.23.0.0
 %ghc_lib_subpackage -d -l BSD-3-Clause -c ncurses-devel%{?_isa} terminfo-0.4.1.7
@@ -456,6 +463,10 @@ Installing this package causes %{name}-*-prof packages corresponding to
 
 
 %prep
+%if %{with releasebuild}
+# waiting for mangoiv's key
+#%%{gpgverify} --keyring='%{SOURCE3}' --signature='%{SOURCE2}' --data='%{SOURCE0}'
+%endif
 %setup -q -n ghc-%{version} %{?with_testsuite:-b1}
 # allow ghc-9.6 unix
 ( cd libraries/Cabal/Cabal
@@ -588,13 +599,9 @@ cd _build/bindist/ghc-%{version}-*
 make install
 )
 
-%if "%{?_ghcdynlibdir}" != "%_libdir"
+%if %{with ldsoconf}
 mkdir -p %{buildroot}%{_sysconfdir}/ld.so.conf.d
 echo "%{ghclibplatform}*" > %{buildroot}%{_sysconfdir}/ld.so.conf.d/%{name}.conf
-%else
-for i in $(find %{buildroot} -type f -executable -exec sh -c "file {} | grep -q 'dynamically linked'" \; -print); do
-  chrpath -d $i
-done
 %endif
 
 %if %{with haddock}
@@ -602,8 +609,6 @@ done
 for pkg in $(/usr/lib/rpm/ghc-pkg-wrapper %{buildroot}%{ghclibdir} list --simple-output | sed -e s/rts-%{rts_ver}// -e s/system-cxx-std-lib-1.0//); do
 pkgid=$(/usr/lib/rpm/ghc-pkg-wrapper %{buildroot}%{ghclibdir} field $pkg id --simple-output)
 sed -i -e "s!\(^haddock-.*\)$pkgid!\\1$pkg!" %{buildroot}%{ghcliblib}/package.conf.d/$pkgid.conf
-# FIXME this breaks haddock index links
-mv %{buildroot}%{ghc_html_libraries_dir}/{$pkgid,$pkg}
 done
 %endif
 
@@ -627,9 +632,9 @@ ver=$(echo $i | sed -e "s/.*-\(.*\)/\1/")
 echo "%%license libraries/$name/LICENSE" >> %{name}-$name.files
 done
 
-echo "%%dir %{ghclibdir}" >> %{name}-base%{?_ghcdynlibdir:-devel}.files
-echo "%%dir %{ghcliblib}" >> %{name}-base%{?_ghcdynlibdir:-devel}.files
-echo "%%dir %{ghclibplatform}*" >> %{name}-base%{?_ghcdynlibdir:-devel}.files
+echo "%%dir %{ghclibdir}" >> %{name}-base.files
+echo "%%dir %{ghcliblib}" >> %{name}-base.files
+echo "%%dir %{ghclibplatform}*" >> %{name}-base.files
 
 %ghc_gen_filelists ghc %{ghc_version_override}
 %ghc_gen_filelists ghc-bignum %{ghc_bignum_ver}
@@ -652,7 +657,7 @@ echo "%%dir %{ghclibplatform}*" >> %{name}-base%{?_ghcdynlibdir:-devel}.files
 %ghc_merge_filelist integer-gmp base
 %ghc_merge_filelist rts base
 
-%if "%{?_ghcdynlibdir}" != "%_libdir"
+%if %{with ldsoconf}
 echo "%{_sysconfdir}/ld.so.conf.d/%{name}.conf" >> %{name}-base.files
 %endif
 
@@ -789,7 +794,7 @@ make test
 
 
 %if %{defined ghclibdir}
-%if "%{?_ghcdynlibdir}" != "%_libdir"
+%if %{with ldsoconf}
 %post base -p /sbin/ldconfig
 %postun base -p /sbin/ldconfig
 %endif
@@ -934,6 +939,9 @@ make test
 
 
 %changelog
+* Fri Dec 11 2026 Jens Petersen <petersen@redhat.com> - 9.12.5-19
+- https://downloads.haskell.org/ghc/9.12.5/docs/users_guide/9.12.5-notes.html
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 9.12.4-18
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

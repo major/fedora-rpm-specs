@@ -14,7 +14,7 @@ BuildRequires: flex
 BuildRequires: libcmocka-devel
 BuildRequires: gnutls-devel
 
-ExcludeArch:   i686
+ExcludeArch:   %{ix86}
 
 %description
 %{summary}.

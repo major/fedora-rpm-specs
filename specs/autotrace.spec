@@ -1,5 +1,5 @@
 Name:           autotrace
-Version:        0.31.14
+Version:        0.40.1
 Release:        %autorelease
 Summary:        Utility for converting bitmaps to vector graphics
 License:        GPL-2.0-or-later and LGPL-2.1-or-later
@@ -14,7 +14,7 @@ BuildRequires:	automake
 BuildRequires:	gcc
 BuildRequires:	gcc-c++
 BuildRequires:	gettext-devel >= 0.19.8
-BuildRequires:	glib2-devel >= 2.58
+BuildRequires:	glib2-devel >= 2.72
 BuildRequires:	intltool
 BuildRequires:	libpng-devel > 2:1.2
 BuildRequires:	libstdc++-devel
@@ -72,7 +72,7 @@ make check
 
 %files -f %{name}.lang
 %license COPYING COPYING.LIB
-%doc AUTHORS NEWS SECURITY.md README.md THANKS TODO
+%doc AUTHORS NEWS README.md SECURITY.md THANKS TODO
 %{_bindir}/autotrace
 %{_libdir}/*.so.*
 %{_mandir}/man[^3]/*

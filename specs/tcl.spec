@@ -9,7 +9,7 @@
 Summary: Tool Command Language, pronounced tickle
 Name: tcl
 Version: %{vers}
-Release: 1%{?dist}
+Release: 3%{?dist}
 Epoch: 1
 License: TCL AND GPL-3.0-or-later WITH Bison-exception-2.2 AND BSD-3-Clause
 URL: http://tcl.sourceforge.net/
@@ -31,6 +31,8 @@ Provides: bundled(zlib) = 1.3.1
 Patch: tcl-9.0.2-autopath.patch
 Patch: tcl-8.6.15-conf.patch
 Patch: tcl-9.0.0-tcltests-path-fix.patch
+# https://core.tcl-lang.org/tcl/vpatch?from=f2fac887a1bafbfa&to=cff10390d354067f
+Patch: tcl-9.0.5-regex-detect-stack-limit.patch
 
 %if %sdt
 BuildRequires: systemtap-sdt-dtrace
@@ -160,6 +162,15 @@ ln -s %{_bindir}/tclsh %{_bindir}/tclsh%{majorver} %{buildroot}%{_usr}/bin/
 %{_libdir}/pkgconfig/tcl.pc
 
 %changelog
+* Mon Dec 14 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 1:9.0.5-3
+- Used upstream proposed patch for the stack limit detection
+  Related: rhbz#2597873
+
+* Mon Dec 14 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 1:9.0.5-2
+- As a workaround set temporary the REG_MAX_STACK_DEPTH to 4 MB
+  until upstream fixes it the better way
+  Resolves: rhbz#2597873
+
 * Mon Dec 07 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 1:9.0.5-1
 - New version
   Resolves: rhbz#2591277

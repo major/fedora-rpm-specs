@@ -1,5 +1,5 @@
 Name:           xeus
-Version:        5.2.8
+Version:        7.0.0
 Release:        %autorelease
 Summary:        C++ implementation of the Jupyter kernel protocol
 
@@ -61,7 +61,7 @@ rm docs/build/html/.buildinfo
 %files
 %doc README.md docs/build/html
 %license LICENSE
-%{_libdir}/libxeus.so.13{,.*}
+%{_libdir}/libxeus.so.16{,.*}
 
 %files devel
 %{_includedir}/xeus/

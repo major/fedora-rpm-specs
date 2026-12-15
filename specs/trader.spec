@@ -13,7 +13,7 @@
 
 Name:           trader
 Version:        7.21
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Star Traders, a simple game of interstellar trading
 License:        GPL-3.0-or-later
 Url:            https://www.zap.org.au/projects/trader/
@@ -21,7 +21,8 @@ Source0:        https://ftp.zap.org.au/pub/trader/unix/trader-%{version}.tar.xz
 Source1:        https://ftp.zap.org.au/pub/trader/unix/trader-%{version}.tar.xz.sig
 Source2:        https://www.zap.org.au/~john/pubkey.gpg
 
-BuildRequires:  gcc make gettext pkgconfig(ncurses) desktop-file-utils libappstream-glib gperf gnupg2
+BuildRequires:  gcc make gettext pkgconfig(ncurses) desktop-file-utils libappstream-glib gperf
+BuildRequires:  openpgpverify
 Provides:       bundled(gnulib)
 
 %description
@@ -32,7 +33,7 @@ order to become the wealthiest player (the winner).
 %global _hardened_build 1
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %setup -q
 
 %build
@@ -55,6 +56,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
 %{_metainfodir}/*.metainfo.xml
 
 %changelog
+* Sat Oct 31 2026 Jakub Jelen <jjelen@redhat.com> - 7.21-3
+- Verify upstream source signatures with openpgpverify
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.21-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

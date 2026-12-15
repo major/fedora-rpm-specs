@@ -2,8 +2,8 @@
 %bcond aspell %[%{undefined rhel} && 0%{?fedora} < 46]
 
 Name:          enchant2
-Version:       2.8.21
-Release:       2%{?dist}
+Version:       2.8.22
+Release:       1%{?dist}
 Summary:       An Enchanting Spell Checking Library
 
 License:       LGPL-2.0-or-later
@@ -247,6 +247,9 @@ find %{buildroot} -name '*.la' -delete
 
 
 %changelog
+* Mon Dec 14 2026 Sandro Mani <manisandro@gmail.com> - 2.8.22-1
+- Update to 2.8.22
+
 * Mon Nov 02 2026 Sandro Mani <manisandro@gmail.com> - 2.8.21-2
 - Drop aspell on fedora>=46 (#2564627)
 

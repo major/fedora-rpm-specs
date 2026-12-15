@@ -1,8 +1,8 @@
 %global pypi_name aenum
 
 Name:           python-%{pypi_name}
-Version:        3.1.17
-Release:        2%{?dist}
+Version:        3.1.18
+Release:        1%{?dist}
 Summary:        Advanced Enumerations, NamedTuples and NamedConstants for Python
 
 License:        BSD-3-Clause
@@ -78,6 +78,9 @@ PYTHONPATH=%{buildroot}%{python3_sitelib} %{__python3} %{pypi_name}/test.py
 %{python3_sitelib}/%{pypi_name}-%{version}.dist-info/
 
 %changelog
+* Mon Dec 14 2026 Federico Pellegrin <fede@evolware.org> - 3.1.18-1
+- Update to 3.1.18 (rhbz#2596633)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.17-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

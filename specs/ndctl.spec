@@ -1,6 +1,6 @@
 Name:		ndctl
-Version:	85
-Release:	2%{?dist}
+Version:	86
+Release:	1%{?dist}
 Summary:	Manage "libnvdimm" subsystem devices (Non-volatile Memory)
 License:	GPL-2.0-only AND LGPL-2.1-only AND CC0-1.0 AND MIT
 Url:		https://github.com/pmem/ndctl
@@ -12,6 +12,7 @@ Requires:	cxl-libs%{?_isa} = %{version}-%{release}
 BuildRequires:	autoconf
 %if 0%{?rhel} && 0%{?rhel} < 9
 BuildRequires:	asciidoc
+BuildRequires:	xmlto
 %define asciidoctor -Dasciidoctor=disabled
 %define libtracefs -Dlibtracefs=disabled
 %else
@@ -21,7 +22,6 @@ BuildRequires:	libtracefs-devel
 %define asciidoctor -Dasciidoctor=enabled
 %define libtracefs -Dlibtracefs=enabled
 %endif
-BuildRequires:	xmlto
 BuildRequires:	automake
 BuildRequires:	libtool
 BuildRequires:	pkgconfig
@@ -240,6 +240,9 @@ fi
 
 
 %changelog
+* Mon Dec 14 2026 Alison Schofield <alison.schofield@intel.com> - 86-1
+- release v86
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 85-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -22,6 +22,10 @@ Patch9:         https://patches.osdyson.org/patch/series/dl/id3lib3.8.3/3.8.3-15
 Patch10:        https://patches.osdyson.org/patch/series/dl/id3lib3.8.3/3.8.3-15+dyson1/61-fix_vbr_stack_smash.patch
 # https://sourceforge.net/p/id3lib/bugs/215/
 Patch11:        id3lib-3.8.3-c23-bool.patch
+# CVE-2026-151649
+Patch12:        https://sources.debian.org/data/main/i/id3lib3.8.3/3.8.3-24/debian/patches/72-fix-render-buffer-overflow.patch
+# The Debian patch for CVE-2026-151649 does not cover tags linked to a file.
+Patch13:        id3lib-3.8.3-size-upper-bound.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake

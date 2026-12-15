@@ -1,14 +1,10 @@
 Name: liboauth2
-Version: 2.2.0
-Release: 4%{?dist}
+Version: 2.4.2
+Release: 1%{?dist}
 Summary: Generic library to build OAuth 2.x and OpenID Connect servers and clients in C
 License: Apache-2.0
 URL: https://github.com/OpenIDC/liboauth2
 Source0: https://github.com/OpenIDC/liboauth2/archive/v%{version}/%{name}-%{version}.tar.gz
-# Upstream PR: https://github.com/OpenIDC/liboauth2/pull/65
-Patch0: 0001-Fix-use-of-strchr-with-new-GCC.patch
-# Upstream PR: https://github.com/OpenIDC/liboauth2/pull/66
-Patch1: 0001-Few-more-fixes-for-discarded-qualifiers-in-tests.patch
 
 BuildRequires: automake
 BuildRequires: cmake
@@ -81,14 +77,14 @@ find %{buildroot}%{_includedir}/oauth2 -name '*.h' | grep -v apache | sed 's@%{b
 %{_libdir}/liboauth2.so
 
 %files
-%{_libdir}/liboauth2.so.0
-%{_libdir}/liboauth2.so.0.0.0
+%{_libdir}/liboauth2.so.1
+%{_libdir}/liboauth2.so.1.*
 %license LICENSE
 %doc README.md
 
 %files apache
-%{_libdir}/liboauth2_apache.so.0
-%{_libdir}/liboauth2_apache.so.0.0.0
+%{_libdir}/liboauth2_apache.so.1
+%{_libdir}/liboauth2_apache.so.1.*
 
 %files apache-devel
 %{_includedir}/oauth2/apache.h
@@ -97,6 +93,11 @@ find %{buildroot}%{_includedir}/oauth2 -name '*.h' | grep -v apache | sed 's@%{b
 
 
 %changelog
+* Mon Dec 14 2026 Alexander Bokovoy <abokovoy@redhat.com> - 2.4.2-1
+- Update to upstream release 2.4.2
+- Drop upstreamed GCC 15/glibc 2.43 patches
+- Update SONAMEs to liboauth2.so.1 and liboauth2_apache.so.1
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

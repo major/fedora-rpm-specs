@@ -734,13 +734,13 @@ CARGO_HOME=`pwd`/my_rust_vendor/.cargo NINJA_FLAGS=-v CC=clang CXX=clang++ env -
     -DCMAKE_INSTALL_PREFIX=build/install \
     -DCMAKE_C_COMPILER_WORKS=ON \
     -DCMAKE_CXX_COMPILER_WORKS=ON \
-    -DCMAKE_C_COMPILER=%{_bindir}/clang \
-    -DCMAKE_CXX_COMPILER=%{_bindir}/clang++ \
+    -DCMAKE_C_COMPILER=`which clang` \
+    -DCMAKE_CXX_COMPILER=`which clang++` \
     -DCMAKE_C_COMPILER_TARGET=wasm32-wasip1 \
     -DCMAKE_CXX_COMPILER_TARGET=wasm32-wasip1 \
     -DWASI_SDK_TARGETS=wasm32-wasip1 \
-    -DCMAKE_AR=%{_bindir}/llvm-ar \
-    -DCMAKE_RANLIB=%{_bindir}/llvm-ranlib \
+    -DCMAKE_AR=`which llvm-ar` \
+    -DCMAKE_RANLIB=`which llvm-ranlib` \
     -DCMAKE_C_COMPILER_WORKS=ON \
     -DCMAKE_CXX_COMPILER_WORKS=ON
 CARGO_HOME=`pwd`/my_rust_vendor/.cargo NINJA_FLAGS=-v CC=clang CXX=clang++ env -u CFLAGS -u CXXFLAGS -u FFLAGS -u VALFLAGS -u RUSTFLAGS -u LDFLAGS -u LT_SYS_LIBRARY_PATH cmake --build build/sysroot --target install

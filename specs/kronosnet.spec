@@ -42,7 +42,7 @@
 Name: kronosnet
 Summary: Multipoint-to-Multipoint VPN daemon
 Version: 1.36
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.1-or-later
 URL: https://kronosnet.org
 Source0: https://kronosnet.org/releases/%{name}-%{version}.tar.xz
@@ -462,6 +462,9 @@ Requires: libknet1%{_isa} = %{version}-%{release}
 %endif
 
 %changelog
+* Mon Dec 14 2026 Fabio M. Di Nitto <fdinitto@redhat.com> - 1.36-2
+- Rebuild for wireshark
+
 * Mon Nov 02 2026 Fabio M. Di Nitto <fdinitto@redhat.com> - 1.36-1
 - New upstream release
 - Fix copyright and licenses across the board

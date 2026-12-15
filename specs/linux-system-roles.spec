@@ -24,7 +24,7 @@ Name: linux-system-roles
 Url: https://github.com/linux-system-roles
 Summary: Set of interfaces for unified system management
 Version: 2.8.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 # Automatically converted from old format: GPLv3+ and MIT and BSD and Python - review is highly recommended.
 License: GPL-3.0-or-later AND LicenseRef-Callaway-MIT AND LicenseRef-Callaway-BSD AND LicenseRef-Callaway-Python
@@ -348,6 +348,28 @@ cd %{rolename7}
 rolesdir=$(pwd)/roles
 realrolesdir=$(realpath "$rolesdir")
 if [ "$rolesdir" != "$realrolesdir" ]; then
+    # look for any dangling symlinks for files in the roles
+    # subdirectory - these are files that are symlinks to files
+    # in the vendor directory outside of the roles dir
+    # e.g. roles/pcp/library/pcp_push.py ->
+    # ../../../plugins/modules/pcp_push.py - once the vendor
+    # directory is removed below, the symlinks will dangle -
+    # replace the symlink with a copy of the file
+    # do this before replacing the roles symlink and removing
+    # the vendor directory so that the symlink targets still
+    # resolve - relative symlink targets like the above will not
+    # resolve once the roles directory is moved out of the
+    # vendor directory
+    if [ -d vendor ]; then
+        vendordir=$(realpath vendor)
+        find "$realrolesdir" -type l | while read link; do
+            realfile=$(realpath "$link" 2>/dev/null || true)
+            if [[ -f "$realfile" && "$realfile" == "$vendordir"/* && "$realfile" != "$realrolesdir"/* ]]; then
+                rm -f "$link"
+                cp -p "$realfile" "$link"
+            fi
+        done
+    fi
     rm -rf roles
     mv "$realrolesdir" .
     rm -rf vendor
@@ -712,6 +734,9 @@ find %{buildroot}%{ansible_roles_dir} -mindepth 1 -maxdepth 1 | \
 %endif
 
 %changelog
+* Mon Dec 14 2026 Rich Megginson <rmeggins@redhat.com> - 2.8.0-2
+- ensure no dangling symlinks from metrics vendor directory
+
 * Fri Dec 11 2026 Packit <hello@packit.dev> - 2.8.0-1
 - Update to upstream version 2.8.0
 

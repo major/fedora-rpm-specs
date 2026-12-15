@@ -109,6 +109,7 @@ done
 
 
 %check
+%pyproject_verify_license
 MPLBACKEND=Agg \
     %{pytest} -n auto -p no:pytest_mpl --doctest-modules --pyargs cartopy \
     -k "not (test_robinson or test_oblique_mercator or test_geostationary or test_transverse_mercator or test_lambert_conformal or test_LatitudeFormatter_mercator or test_extents or test_get_extent or test_pcolormesh_datalim or test_invalid_xy_domain_corner or test_invalid_y_domain or test_plot_after_contour_doesnt_shrink or test_cursor_values or test_gridliner_labels_zoom or test_tiny_point_between_boundary_points or test_infinite_loop_bounds or test_with_transform)" \

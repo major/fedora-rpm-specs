@@ -3,9 +3,20 @@
 
 %global srcname fltk
 
+# Break self-dependency cycles by disabling certain packages on major version bumps
+%bcond_with bootstrap
+
+# MinGW is enabled by default (except for RHEL), to disable use '--without mingw'
+%if 0%{?rhel} || 0%{?flatpak} || 0%{?_with_bootstrap}
+%bcond_with mingw
+%else
+%bcond_without mingw
+%endif
+
+
 Name:		    fltk1.3
 Version:	    1.3.11
-Release:	    6%{?dist}
+Release:	    7%{?dist}
 Summary:	    C++ user interface toolkit
 
 # see COPYING (or http://www.fltk.org/COPYING.php ) for exceptions details
@@ -36,6 +47,34 @@ BuildRequires:  pkgconfig(xext) pkgconfig(xinerama) pkgconfig(xft) pkgconfig(xt)
 BuildRequires:  pkgconfig(xcursor)
 BuildRequires:  pkgconfig(xproto)
 BuildRequires:  pkgconfig(zlib)
+
+%if %{with mingw}
+# For MinGW builds
+BuildRequires:  fltk1.3-fluid
+# MinGW
+BuildRequires:  mingw32-filesystem >= 95
+BuildRequires:  mingw32-gcc
+BuildRequires:  mingw32-gcc-c++
+BuildRequires:  mingw32-binutils
+BuildRequires:  mingw32-gettext
+BuildRequires:  mingw32-win-iconv
+BuildRequires:  mingw32-zlib
+# Libraries
+BuildRequires:  mingw32-libpng
+BuildRequires:  mingw32-libjpeg
+
+BuildRequires:  mingw64-filesystem >= 95
+BuildRequires:  mingw64-gcc
+BuildRequires:  mingw64-gcc-c++
+BuildRequires:  mingw64-binutils
+BuildRequires:  mingw64-gettext
+BuildRequires:  mingw64-win-iconv
+BuildRequires:  mingw64-zlib
+# Libraries
+BuildRequires:  mingw64-libpng
+BuildRequires:  mingw64-libjpeg
+%endif
+
 
 %global _description \
 FLTK (pronounced "fulltick") is a cross-platform C++ GUI toolkit. \
@@ -75,6 +114,40 @@ Requires:       %{name}-devel
 %description fluid
 %{summary}, an interactive GUI designer for %{name}.
 
+%if %{with mingw}
+%package -n mingw32-%{name}
+Summary:       MinGW compiled %{name} for the Win32 target
+Conflicts:     mingw32-fltk
+
+%description -n mingw32-%{name}
+%{_description}
+
+# Win64
+%package -n mingw64-%{name}
+Summary:       MinGW compiled %{name} for the Win64 target
+Conflicts:     mingw64-fltk
+
+%description -n mingw64-%{name}
+%{_description}
+
+%package -n mingw32-%{name}-static
+Summary:       MinGW compiled %{name} for the Win32 target
+Conflicts:     mingw32-fltk-static
+
+%description -n mingw32-%{name}-static
+%{_description}
+
+# Win64
+%package -n mingw64-%{name}-static
+Summary:       MinGW compiled %{name} for the Win64 target
+Conflicts:     mingw64-fltk-static
+
+%description -n mingw64-%{name}-static
+%{_description}
+
+%{?mingw_debug_package}
+%endif
+
 
 %prep
 %autosetup -C -p1
@@ -86,12 +159,19 @@ Requires:       %{name}-devel
        -DOPTION_BUILD_HTML_DOCUMENTATION:BOOL=ON \
        -DOPTION_BUILD_PDF_DOCUMENTATION:BOOL=OFF \
        -DOPTION_BUILD_SHARED_LIBS:BOOL=ON
+%if %{with mingw}
+%mingw_cmake -DOPTION_BUILD_SHARED_LIBS=TRUE
+%endif
 
 
 %build
 %cmake_build
 
 %cmake_build --target docs
+
+%if %{with mingw}
+%mingw_make_build
+%endif
 
 
 %install
@@ -106,6 +186,15 @@ mv src/xutf8/COPYING ./COPYING.xutf8
 mv $RPM_BUILD_ROOT%{_bindir}/fltk-config \
    $RPM_BUILD_ROOT%{_bindir}/fltk-config-%{arch}
 install -p -m755 -D %{SOURCE1} $RPM_BUILD_ROOT%{_bindir}/fltk-config
+%endif
+
+%if %{with mingw}
+%mingw_make_install
+%mingw_debug_install_post
+
+# Delete redundant man pages
+rm -rf %{buildroot}%{mingw32_mandir}
+rm -rf %{buildroot}%{mingw64_mandir}
 %endif
 
 
@@ -144,8 +233,53 @@ install -p -m755 -D %{SOURCE1} $RPM_BUILD_ROOT%{_bindir}/fltk-config
 %{_datadir}/mime/packages/fluid.xml
 %{_datadir}/icons/hicolor/*/*/fluid.png
 
+%if %{with mingw}
+%files -n mingw32-%{name}
+%license COPYING COPYING.xutf8
+%{mingw32_bindir}/fltk-config
+%{mingw32_bindir}/libfltk.dll
+%{mingw32_libdir}/libfltk.dll.a
+%{mingw32_bindir}/libfltk_forms.dll
+%{mingw32_libdir}/libfltk_forms.dll.a
+%{mingw32_bindir}/libfltk_images.dll
+%{mingw32_libdir}/libfltk_images.dll.a
+%{mingw32_bindir}/libfltk_gl.dll
+%{mingw32_libdir}/libfltk_gl.dll.a
+%{mingw32_includedir}/FL/
+%{mingw32_datadir}/cmake/fltk/
+
+%files -n mingw64-%{name}
+%license COPYING COPYING.xutf8
+%{mingw64_bindir}/fltk-config
+%{mingw64_bindir}/libfltk.dll
+%{mingw64_libdir}/libfltk.dll.a
+%{mingw64_bindir}/libfltk_forms.dll
+%{mingw64_libdir}/libfltk_forms.dll.a
+%{mingw64_bindir}/libfltk_images.dll
+%{mingw64_libdir}/libfltk_images.dll.a
+%{mingw64_bindir}/libfltk_gl.dll
+%{mingw64_libdir}/libfltk_gl.dll.a
+%{mingw64_includedir}/FL/
+%{mingw64_datadir}/cmake/fltk/
+
+%files -n mingw32-%{name}-static
+%{mingw32_libdir}/libfltk.a
+%{mingw32_libdir}/libfltk_forms.a
+%{mingw32_libdir}/libfltk_images.a
+%{mingw32_libdir}/libfltk_gl.a
+
+%files -n mingw64-%{name}-static
+%{mingw64_libdir}/libfltk.a
+%{mingw64_libdir}/libfltk_forms.a
+%{mingw64_libdir}/libfltk_images.a
+%{mingw64_libdir}/libfltk_gl.a
+%endif
+
 
 %changelog
+* Mon Dec 14 2026 Neal Gompa <ngompa@fedoraproject.org> - 1.3.11-7
+- Restore MinGW subpackages (rhbz#2586124)
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.11-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

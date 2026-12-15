@@ -1,11 +1,13 @@
 Name:           irqbalance
 Version:        1.9.5
-Release:        3%{?dist}
+Release:        4%{?dist}
 Epoch:          2
 Summary:        IRQ balancing daemon
 License:        GPL-2.0-only
 URL:            https://github.com/Irqbalance/irqbalance
 Source0:        %{url}/archive/v%{version}/irqbalance-%{version}.tar.gz
+# https://github.com/Irqbalance/irqbalance/commit/2804ba1f5c31bb2257bbb2d6d03372ffea11db2c
+Patch1:         2804ba1f5c31bb2257bbb2d6d03372ffea11db2c.patch
 
 BuildRequires: gcc
 BuildRequires: glib2-devel
@@ -15,11 +17,9 @@ BuildRequires: ncurses-devel
 BuildRequires: systemd
 BuildRequires: systemd-devel
 BuildRequires: libnl3-devel
-Requires: ncurses-libs
 
 %ifnarch %{arm}
 BuildRequires:  numactl-devel
-Requires: numactl-libs
 %endif
 
 ExcludeArch: s390 s390x %{ix86}
@@ -54,7 +54,7 @@ for enhanced performance.
 %{_unitdir}/irqbalance.service
 %{_mandir}/man1/*
 %{_prefix}/lib/irqbalance/irqbalance.env
-%ghost %config(noreplace) %{_sysconfdir}/sysconfig/irqbalance
+%ghost %config(noreplace) %attr(0644,root,root) %{_sysconfdir}/sysconfig/irqbalance
 
 %post
 %systemd_post irqbalance.service
@@ -66,6 +66,11 @@ for enhanced performance.
 %systemd_postun_with_restart irqbalance.service
 
 %changelog
+* Tue Dec 08 2026 Tomasz Bojanowski <tomasz@bojanowski.me> - 2:1.9.5-4
+- Backport fix for un-affine-able IRQ warnings from upstream (fedora#2594162)
+- Drop explicit Requires for libraries
+- Set permissions for ghost files entry
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2:1.9.5-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

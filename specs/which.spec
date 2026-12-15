@@ -2,8 +2,8 @@
 
 Summary: Displays where a particular program in your path is located
 Name: which
-Version: 2.25
-Release: 2%{?dist}
+Version: 2.26
+Release: 1%{?dist}
 License: GPL-3.0-only
 Url: https://savannah.gnu.org/projects/which/
 Source0: http://ftp.gnu.org/gnu/which/%{name}-%{version}.tar.gz
@@ -46,6 +46,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %{_mandir}/man1/which.1*
 
 %changelog
+* Mon Dec 14 2026 Than Ngo <than@redhat.com> - 2.26-1
+- rhbz#2585778, Update tp 2.26, fix two low priority bugs found by AI
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.25-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

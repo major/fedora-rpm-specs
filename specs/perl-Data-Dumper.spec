@@ -1,20 +1,12 @@
-%global base_version 2.183
+%global base_version 2.193
 
 Name:           perl-Data-Dumper
-Version:        2.192
-Release:        528%{?dist}
+Version:        2.193
+Release:        1%{?dist}
 Summary:        Stringify perl data structures, suitable for printing and eval
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Data-Dumper
-Source0:        https://cpan.metacpan.org/authors/id/N/NW/NWCLARK/Data-Dumper-%{base_version}.tar.gz
-# Upgrade to 2.184 based on perl-5.35.11
-Patch0:         Data-Dumper-2.183-Upgrade-to-2.184.patch
-# Upgrade to 2.188 based on perl-5.37.11
-Patch1:         Data-Dumper-2.184-Upgrade-to-2.188.patch
-# Upgrade to 2.189 based on perl-5.40.0-RC1
-Patch2:         Data-Dumper-2.188-Upgrade-to-2.189.patch
-# Upgrade to 2.192 based on perl-5.42.0
-Patch3:         Data-Dumper-2.189-Upgrade-to-2.192.patch
+Source0:        https://cpan.metacpan.org/authors/id/Y/YV/YVES/Data-Dumper-%{base_version}.tar.gz
 BuildRequires:  coreutils
 BuildRequires:  findutils
 BuildRequires:  gcc
@@ -22,9 +14,8 @@ BuildRequires:  make
 BuildRequires:  perl-devel
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
-BuildRequires:  perl(Devel::PPPort)
+#BuildRequires:  perl(Devel::PPPort)
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
-BuildRequires:  perl(File::Copy)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 # perl-Test-Simple is in cycle with perl-Data-Dumper
@@ -44,7 +35,6 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(Test::More) >= 0.98
-BuildRequires:  perl(vars)
 # Optional tests:
 BuildRequires:  perl(Encode)
 %endif
@@ -67,6 +57,7 @@ structures correctly.
 
 %package tests
 Summary:        Tests for %{name}
+BuildArch:      noarch
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       perl(Encode)
 Requires:       perl-Test-Harness
@@ -77,10 +68,6 @@ with "%{_libexecdir}/%{name}/test".
 
 %prep
 %setup -q -n Data-Dumper-%{base_version}
-%patch -P0 -p1
-%patch -P1 -p1
-%patch -P2 -p1
-%patch -P3 -p1
 
 # Generate ppport.h
 #perl -MDevel::PPPort \
@@ -126,6 +113,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Thu Dec 10 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.193-1
+- 2.193 bump (rhbz#2590094)
+
 * Thu Jul 23 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.192-528
 - Perl 5.44 re-rebuild of bootstrapped packages
 

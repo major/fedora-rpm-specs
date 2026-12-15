@@ -1,11 +1,11 @@
 %global inst_xinput %{_sbindir}/update-alternatives --install %{_sysconfdir}/X11/xinit/xinputrc xinputrc %{_sysconfdir}/X11/xinit/xinput.d/uim.conf 50
 %global uninst_xinput %{_sbindir}/update-alternatives --remove xinputrc %{_sysconfdir}/X11/xinit/xinput.d/uim.conf
-%global srcver	2.0.0
+%global srcver	2.0.1
 
 %bcond_with	canna
 
 Name:		uim
-Version:	2.0.0
+Version:	2.0.1
 Release:	%autorelease
 # uim itself is licensed under BSD
 # scm/py.scm, helper/eggtrayicon.[ch], qt/pref-kseparator.{cpp,h}
@@ -15,7 +15,7 @@ License:	BSD-3-Clause AND LGPL-2.1-or-later AND (BSD-3-Clause OR LGPL-2.1-or-lat
 URL:		https://github.com/uim/uim/
 
 BuildRequires:	libXft-devel libX11-devel libXext-devel libXrender-devel libXau-devel libXdmcp-devel libXt-devel
-BuildRequires:	libgcroots-devel
+BuildRequires:	libgcroots-devel valgrind-devel
 BuildRequires:	gtk3-devel gtk4-devel ncurses-devel
 %if %{with canna}
 BuildRequires:	Canna-devel
@@ -25,11 +25,11 @@ BuildRequires:	wayland-devel wayland-protocols-devel
 BuildRequires:	qt-devel cmake extra-cmake-modules
 BuildRequires:	qt5-qtbase-devel qt5-qtbase-private-devel qt5-qtx11extras-devel
 BuildRequires:	qt6-qtbase-devel qt6-qtbase-private-devel
-BuildRequires:	libedit-devel sqlite-devel expat-devel
+BuildRequires:	libedit-devel sqlite-devel expat-devel libvterm-devel
 BuildRequires:	m17n-lib-devel m17n-db-devel
 BuildRequires:	m17n-db m17n-db-extras
 BuildRequires:	ibus-devel
-BuildRequires:	emacs libtool automake autoconf intltool
+BuildRequires:	emacs meson
 BuildRequires:	protobuf3-devel
 %if 0%{?fedora} < 36
 BuildRequires:	xemacs
@@ -49,10 +49,11 @@ Requires:	(%{name}-wayland = %{version}-%{release} if libwayland-client)
 Requires:	(%{name}-xorg = %{version}-%{release} if xorg-x11-server-Xorg)
 Requires:	(%{name}-gtk3 = %{version}-%{release} if gtk3)
 Requires:	(%{name}-gtk4 = %{version}-%{release} if gtk4)
-Requires:	(%{name}-qt4 = %{version}-%{release} if qt)
 Requires:	(%{name}-qt5 = %{version}-%{release} if qt5-qtbase)
 Requires:	(%{name}-qt6 = %{version}-%{release} if qt6-qtbase)
 Recommends:	(%{name}-anthy or %{name}-canna or %{name}-skk or %{name}-m17n or %{name}-eb)
+# Dropped from upstream - to make sure the upgrade path
+Obsoletes:	uim-qt4 < 2.0.1
 
 %package	libs
 Summary:	Uim Library files
@@ -119,22 +120,22 @@ Summary:	GTK+4 support for Uim
 Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 Requires:	%{name}-common = %{version}-%{release}
 
-%package	qt4
-Summary:	Qt4 support for Uim
-Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
-Requires:	%{name}-common = %{version}-%{release}
-Provides:	uim-qt3 = %{version}-%{release}
-Obsoletes:	uim-qt3 < 1.8.6-11
-Provides:	uim-qt = %{version}-%{release}
-Obsoletes:	uim-qt < 1.9.8-1
-
 %package	qt5
 Summary:	Qt5 support for Uim
 Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 Requires:	%{name}-common = %{version}-%{release}
+Requires:	%{name}-sni%{?_isa} = %{version}-%{release}
 
 %package	qt6
 Summary:	Qt6 support for Uim
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	%{name}-common = %{version}-%{release}
+Requires:	%{name}-sni%{?_isa} = %{version}-%{release}
+Provides:	uim-qt = %{version}-%{release}
+Obsoletes:	uim-qt < 1.9.8-1
+
+%package	sni
+Summary:	StatusNotifierItem support for Uim
 Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 Requires:	%{name}-common = %{version}-%{release}
 
@@ -251,11 +252,6 @@ This package provides the Gtk3 IM module and helper program.
 
 This package provides the Gtk4 IM module and helper program.
 
-%description	qt4
-%{common_desc}
-
-This package provides the Qt4 IM module and helper programs.
-
 %description	qt5
 %{common_desc}
 
@@ -265,6 +261,11 @@ This package provides the Qt5 IM module and helper programs.
 %{common_desc}
 
 This package provides the Qt6 IM module and helper programs.
+
+%description	sni
+%{common_desc}
+
+This package provides the StatusNotifierItem helper program.
 
 %description	eb
 %{common_desc}
@@ -302,44 +303,44 @@ This package provides support for Mozc, a Japanese input method.
 
 %prep
 %autosetup -p1 -n uim-%{srcver}
-autoconf
 
 
 %build
-%configure --with-x --with-xft \
-	--with-libgcroots=installed \
+%meson	\
+	-Danthy=disabled \
+	-Danthy_utf8=enabled \
 %if %{with canna}
-	--with-canna \
+	-Dcanna=enabled \
 %endif
-	--with-ibus \
-	--without-anthy \
-	--with-anthy-utf8 \
-	--with-m17nlib \
-	--with-mozc \
-	--with-eb --with-eb-conf=%{_libdir}/eb.conf \
-	--without-scim \
-	--with-wayland \
-	--with-gtk3 --enable-gnome3-applet \
-	--with-gtk4 \
-	--with-qt4 --with-qt4-immodule --disable-kde4-applet \
-	--with-qt5 --with-qt5-immodule --disable-kde5-applet \
-	--with-qt6 --with-qt6-immodule --enable-kde6-applet \
-	--with-expat \
-	--disable-openssl \
-	--with-sqlite3 \
-	--with-lispdir=%{_datadir}/emacs/site-lisp \
-	--enable-pref \
-	--enable-default-toolkit=gtk3
-#sed -i -e 's/^\(hardcode_direct=\)$/\1yes/' -e 's/^\(hardcode_minus_L=\)$/\1no/' -e 's/^\(libext=\)$/\1"a"/' -e 's/^hardcode_libdir_flag_spec.*$'/'hardcode_libdir_flag_spec=" -D__LIBTOOL_IS_A_FOOL__ "/' libtool
-sed -i -e 's/^\(hardcode_direct=\)$/\1no/' -e 's/^\(hardcode_minus_L=\)$/\1no/' -e 's/^\(libext=\)$/\1"a"/' libtool
-make
+	-Deb=enabled \
+	-Demacs=enabled \
+	-Dexpat=enabled \
+	-Dfep=enabled \
+	-Dgtk3=enabled \
+	-Dgtk4=enabled \
+	-Dibus=enabled \
+	-Dkde5_applet=disabled \
+	-Dlibvterm=enabled \
+	-Dm17nlib=enabled \
+	-Dmozc=enabled \
+	-Dpref=enabled \
+	-Dqt5=enabled \
+	-Dqt6=enabled \
+	-Drime=disabled \
+	-Dsni=enabled \
+	-Dsqlite3=enabled \
+	-Dtde_applet=disabled \
+	-Dtests=disabled \
+	-Dtqt=disabled \
+	-Dwayland=enabled \
+	-Dwineime=disabled \
+	-Dx11=enabled \
+	-Dxim=enabled
+
+%meson_build
 
 %install
-make install DESTDIR=$RPM_BUILD_ROOT
-%if 0%{?fedora} < 36
-# For XEmacs
-(cd emacs; make install DESTDIR=$RPM_BUILD_ROOT UIMEL_LISP_DIR=%{_datadir}/xemacs/site-packages/lisp/uim-el)
-%endif
+%meson_install
 
 # remove .desktop file (#240706)
 rm -f $RPM_BUILD_ROOT%{_datadir}/applications/uim.desktop
@@ -357,8 +358,18 @@ rm -rf $RPM_BUILD_ROOT%{_docdir}/sigscheme
 rm -rf $RPM_BUILD_ROOT%{_datadir}/uim/{installed-modules,loader}.scm
 #rm -rf $RPM_BUILD_ROOT%{_libdir}/kde3/*.la
 #rm -rf $RPM_BUILD_ROOT%{_datadir}/apps/kicker/applets/uimapplet.desktop
-rm $RPM_BUILD_ROOT%{_datadir}/uim/scim.scm || :
-rm $RPM_BUILD_ROOT%{_datadir}/uim/pixmaps/scim.{svg,png} || :
+rm $RPM_BUILD_ROOT%{_datadir}/uim/pixmaps/scim*.{png,svg} || :
+rm $RPM_BUILD_ROOT%{_docdir}/uim/doc/{karukan,packaging}.md
+rm $RPM_BUILD_ROOT%{_docdir}/uim/doc/{README,action,compatibility,custom,dot-uim,env,helper-candwin,helper-protocol,key,plugin,skk-utf8-migration-guide,skk-utf8-migration-guide-ja,test,tutcode-utf8-migration-guide,tutcode-utf8-migration-guide-ja,uim-custom-cli,uim-im-switcher-cli,uim-scm,uim-sh,uim-sni,uim-wayland}.md
+rm -rf $RPM_BUILD_ROOT%{_docdir}/uim/COPYING
+rm -rf $RPM_BUILD_ROOT%{_docdir}/uim/fep
+rm -rf $RPM_BUILD_ROOT%{_docdir}/uim/emacs
+rm -rf $RPM_BUILD_ROOT%{_docdir}/uim/mozc
+rm -rf $RPM_BUILD_ROOT%{_docdir}/uim/subprojects
+rm -rf $RPM_BUILD_ROOT%{_docdir}/uim/wineime
+rm -rf $RPM_BUILD_ROOT%{_docdir}/uim/xim
+rm -rf $RPM_BUILD_ROOT%{_docdir}/uim/pixmaps/COPYING.{BSDL,LGPL,Mozc,Karukan,Rime}
+rm -rf $RPM_BUILD_ROOT%{_docdir}/uim/depmf.json
 
 install -d $RPM_BUILD_ROOT%{_sysconfdir}/X11/xinit/xinput.d
 install -m 0644 -p %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/X11/xinit/xinput.d/uim.conf
@@ -373,13 +384,8 @@ cp -a fep/README fep/README.fep
 cp -a fep/README.ja fep/README.fep.ja
 cp -a fep/README.key fep/README.fep.key
 cp -a xim/README xim/README.xim
-cp -a emacs/COPYING emacs/COPYING.emacs
 cp -a emacs/README emacs/README.emacs
-
-install -d $RPM_BUILD_ROOT%{_localstatedir}/lib/uim
-touch $RPM_BUILD_ROOT%{_localstatedir}/lib/uim/{installed-modules,loader}.scm
-ln -sf %{_localstatedir}/lib/uim/installed-modules.scm $RPM_BUILD_ROOT%{_datadir}/uim/
-ln -sf %{_localstatedir}/lib/uim/loader.scm $RPM_BUILD_ROOT%{_datadir}/uim/
+cp -a mozc/README.md mozc/README.mozc.md
 
 pushd $RPM_BUILD_ROOT
 find . -type l | while read -r link; do
@@ -403,6 +409,9 @@ find $RPM_BUILD_ROOT -name "*.png" -type f | egrep -v ".*/(anthy|canna|m17n|skk)
 cat png.list | sed -e s,$RPM_BUILD_ROOT,,g >> %{name}.lang
 find $RPM_BUILD_ROOT -name "*.svg" -type f | egrep -v ".*/(anthy|canna|m17n|skk)" > svg.list
 cat svg.list | sed -e s,$RPM_BUILD_ROOT,,g >> %{name}.lang
+
+%check
+%meson_test
 
 
 %ldconfig_post libs
@@ -470,11 +479,12 @@ fi
 
 
 %files
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md
 %license COPYING
 
 %files libs
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md doc/tutcode-utf8-migration-guide.md
+%lang(ja) %doc doc/tutcode-utf8-migration-guide-ja.md
 %license COPYING
 %dir %{_libdir}/uim
 %dir %{_libdir}/uim/plugin
@@ -497,13 +507,13 @@ fi
 %{_libexecdir}/uim-helper-server
 
 %files wayland
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md doc/uim-wayland.md
 %license COPYING
 %{_bindir}/uim-wayland
 %{_datadir}/applications/uim-wayland.desktop
 
 %files xorg
-%doc AUTHORS NEWS README xim/README.xim
+%doc AUTHORS NEWS.md README.md xim/README.xim
 %license COPYING
 %{_bindir}/uim-xim
 %{_sysconfdir}/X11/xinit/xinput.d
@@ -512,7 +522,7 @@ fi
 %{_mandir}/man1/uim-xim.1*
 
 %files cli
-%doc AUTHORS NEWS README fep/README.fep fep/README.fep.key
+%doc AUTHORS NEWS.md README.md fep/README.fep fep/README.fep.key doc/uim-im-switcher-cli.md doc/uim-custom-cli.md
 %lang(ja) %doc fep/README.fep.ja
 %license COPYING
 %{_bindir}/uim-custom-cli
@@ -521,31 +531,35 @@ fi
 %{_libdir}/uim/plugin/libuim-editline.so
 
 %files -f %{name}.lang common
-%doc AUTHORS NEWS README
-%license COPYING
+%doc AUTHORS NEWS.md README.md doc/dot-uim.md doc/key.md
+%license COPYING pixmaps/COPYING.BSDL pixmaps/COPYING.LGPL
 %dir %{_datadir}/uim
 %dir %{_datadir}/uim/lib
 %dir %{_datadir}/uim/pixmaps
 %dir %{_localstatedir}/lib/uim
 %{_datadir}/uim/byeoru-data/byeoru-dict
 %{_datadir}/uim/helperdata
-%verify(not md5 size mtime) %{_datadir}/uim/installed-modules.scm
-%verify(not md5 size mtime) %{_datadir}/uim/loader.scm
-%ghost %{_localstatedir}/lib/uim/*.scm
+%verify(not md5 size mtime) %{_localstatedir}/lib/uim/installed-modules.scm
+%verify(not md5 size mtime) %{_localstatedir}/lib/uim/loader.scm
 %exclude %{_datadir}/uim/anthy*.scm
 %exclude %{_datadir}/uim/canna*.scm
+%exclude %{_datadir}/uim/karukan*.scm
 %exclude %{_datadir}/uim/m17nlib.scm
 %exclude %{_datadir}/uim/mozc*.scm
+%exclude %{_datadir}/uim/rime*.scm
 %exclude %{_datadir}/uim/skk*.scm
+%exclude %{_datadir}/uim/wineime*.scm
 ## pixmaps are licensed under BSD or LGPLv2
 %exclude %{_datadir}/uim/pixmaps/anthy*.png
 %exclude %{_datadir}/uim/pixmaps/canna.png
+%exclude %{_datadir}/uim/pixmaps/karukan*.png
 %exclude %{_datadir}/uim/pixmaps/m17n*png
+%exclude %{_datadir}/uim/pixmaps/mozc*.png
+%exclude %{_datadir}/uim/pixmaps/rime*.png
 %exclude %{_datadir}/uim/pixmaps/skk.png
 %exclude %{_datadir}/uim/pixmaps/skk.svg
 %doc emacs/README.emacs
 %lang(ja) %doc emacs/README.ja
-%license emacs/COPYING.emacs
 %{_datadir}/emacs/site-lisp/uim-el
 %{_datadir}/emacs/site-lisp/site-start.d/uim-init.el
 %if 0%{?fedora} < 36
@@ -554,7 +568,7 @@ fi
 %endif
 
 %files	devel
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md doc/action.md doc/custom.md doc/compatibility.md doc/env.md doc/helper-candwin.md doc/helper-protocol.md doc/plugin.md doc/test.md doc/uim-scm.md doc/uim-sh.md
 %license COPYING
 %{_bindir}/uim-sh
 %{_includedir}/uim/
@@ -562,13 +576,13 @@ fi
 %{_libdir}/pkgconfig/*
 
 %files -n ibus-%{name}
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md
 %license COPYING
 %{_libexecdir}/ibus-engine-uim
 %{_datadir}/ibus/component/uim.xml
 
 %files	gtk3
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md
 %license COPYING
 %{_bindir}/uim-im-switcher-gtk3
 %{_bindir}/uim-input-pad-ja-gtk3
@@ -581,22 +595,12 @@ fi
 %{_libexecdir}/uim-candwin-tbl-gtk3
 
 %files	gtk4
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md
 %license COPYING
 %{_libdir}/gtk-4.0/4.*/immodules/*.so
 
-%files qt4
-%doc AUTHORS NEWS README
-%license COPYING
-%{_bindir}/uim-chardict-qt4
-%{_bindir}/uim-im-switcher-qt4
-%{_bindir}/uim-pref-qt4
-%{_bindir}/uim-toolbar-qt4
-%{_libexecdir}/uim-candwin-qt4
-%{_libdir}/qt4/plugins/inputmethods/libuiminputcontextplugin.so
-
 %files qt5
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md
 %license COPYING
 %{_bindir}/uim-chardict-qt5
 %{_bindir}/uim-im-switcher-qt5
@@ -606,7 +610,7 @@ fi
 %{_libdir}/qt5/plugins/platforminputcontexts/libuimplatforminputcontextplugin.so
 
 %files qt6
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md
 %license COPYING
 %{_bindir}/uim-chardict-qt6
 %{_bindir}/uim-im-switcher-qt6
@@ -615,13 +619,18 @@ fi
 %{_libexecdir}/uim-candwin-qt6
 %{_libdir}/qt6/plugins/platforminputcontexts/libuimplatforminputcontextplugin.so
 
+%files sni
+%doc AUTHORS NEWS.md README.md doc/uim-sni.md
+%license COPYING
+%{_bindir}/uim-sni
+
 %files	eb
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md
 %license COPYING
 %{_libdir}/uim/plugin/libuim-eb.so
 
 %files	anthy
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md
 %license COPYING
 %{_libdir}/uim/plugin/libuim-anthy.so
 %{_datadir}/uim/anthy*.scm
@@ -631,7 +640,7 @@ fi
 
 %if %{with canna}
 %files	canna
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md
 %license COPYING
 %{_datadir}/uim/canna*.scm
 # BSD or LGPLv2
@@ -640,7 +649,8 @@ fi
 %endif
 
 %files	skk
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md doc/skk-utf8-migration-guide.md
+%lang(ja) %doc doc/skk-utf8-migration-guide-ja.md
 %license COPYING
 %{_libdir}/uim/plugin/libuim-skk.so
 %{_datadir}/uim/skk*.scm
@@ -649,7 +659,7 @@ fi
 %dir %{_datadir}/uim
 
 %files m17n
-%doc AUTHORS NEWS README
+%doc AUTHORS NEWS.md README.md
 %license COPYING
 %{_libdir}/uim/plugin/libuim-m17nlib.so
 %{_datadir}/uim/m17nlib.scm
@@ -659,10 +669,11 @@ fi
 %dir %{_datadir}/uim
 
 %files mozc
-%doc AUTHORS NEWS README
-%license COPYING
+%doc AUTHORS NEWS.md README.md mozc/README.mozc.md
+%license COPYING pixmaps/COPYING.Mozc
 %{_bindir}/uim-mozc-helper
 %{_datadir}/uim/mozc*.scm
+%{_datadir}/uim/pixmaps/mozc*.png
 
 %changelog
 %autochangelog

@@ -1,7 +1,7 @@
 %{?mingw_package_header}
 
 Name:           mingw-pango
-Version:        1.58.2
+Version:        1.59.0
 Release:        1%{?dist}
 Summary:        MinGW Windows Pango library
 
@@ -171,6 +171,9 @@ mkdir -p %{buildroot}%{mingw64_sysconfdir}/pango/
 
 
 %changelog
+* Mon Dec 14 2026 Sandro Mani <manisandro@gmail.com> - 1.59.0-1
+- Update to 1.59.0
+
 * Sat Aug 08 2026 Sandro Mani <manisandro@gmail.com> - 1.58.2-1
 - Update to 1.58.2
 

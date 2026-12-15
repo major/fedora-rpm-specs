@@ -5,7 +5,7 @@
 %global crate ordermap
 
 Name:           rust-ordermap
-Version:        1.2.2
+Version:        1.3.0
 Release:        %autorelease
 Summary:        Hash table with consistent order and fast iteration
 
@@ -16,7 +16,6 @@ Source:         %{crates_source}
 # * drop unused benchmark definitions
 # * drop unused optional support for borsh
 # * drop unused optional support for sval
-# * loosen quickcheck dev-dependency, pinned due to dep. cycle
 Patch:          ordermap-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

@@ -141,6 +141,7 @@ rm -rf html/.{doctrees,buildinfo}
 
 
 %check
+%pyproject_verify_license
 # This test compares against files in .github/. It does not work on the PyPI
 # sdist, and is only relevant to upstream CI anyway.
 #

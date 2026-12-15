@@ -73,6 +73,7 @@ sed -i \
 
 
 %check
+%pyproject_verify_license
 %if %{with bootstrap}
 %pyproject_check_import -e stevedore.example* -e stevedore.sphinxext -e stevedore.tests.test_sphinxext
 %else

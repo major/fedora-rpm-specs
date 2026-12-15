@@ -43,6 +43,7 @@ sed -i '/Cython>=3/s/, *<3[^"]*//' pyproject.toml
 %pyproject_save_files astroscrappy
 
 %check
+%pyproject_verify_license
 %ifnarch s390x
 export PYTEST_ADDOPTS='-p no:cacheprovider'
 pushd %{buildroot}/%{python3_sitearch}

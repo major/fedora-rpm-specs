@@ -1,9 +1,9 @@
 Name: libmodsecurity
-Version: 3.0.17
+Version: 3.0.18
 Release: %autorelease
 Summary: A library that loads/interprets rules written in the ModSecurity SecRules
 
-License: Apache-2.0
+License: Apache-2.0 AND BSD-3-Clause
 URL: https://github.com/owasp-modsecurity/ModSecurity
 
 Source0: https://github.com/owasp-modsecurity/ModSecurity/releases/download/v%{version}/modsecurity-v%{version}.tar.gz
@@ -30,9 +30,11 @@ BuildRequires: pkgconfig(lmdb)
 BuildRequires: pkgconfig(yajl)
 BuildRequires: ssdeep-devel
 
-# libinjection is supposed to be bundled (same as with mod_security 2.x)
-# See: https://github.com/client9/libinjection#embedding
-Provides: bundled(libinjection) = 3.9.2
+# Upstream builds these directly into libmodsecurity. Fedora's system
+# libinjection and Mbed TLS packages are on older major versions.
+Provides: bundled(libinjection) = 4.0.3
+Provides: bundled(mbedtls) = 4.1.0
+Provides: bundled(tf-psa-crypto) = 1.1.0
 
 %description
 Libmodsecurity is one component of the ModSecurity v3 project.
@@ -45,6 +47,7 @@ by your application via Connectors.
 
 %package devel
 Summary: Development files for %{name}
+License: Apache-2.0
 Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
@@ -65,9 +68,13 @@ applications that use %{name}.
 %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -n modsecurity-v%{version} -S git
 
+cp -p others/libinjection/COPYING LICENSE.libinjection
+cp -p others/mbedtls/LICENSE LICENSE.mbedtls
+cp -p others/mbedtls/tf-psa-crypto/LICENSE LICENSE.tf-psa-crypto
+
 
 %build
-%configure --libdir=%{_libdir} --with-lmdb --with-pcre2 --without-pcre
+%configure --with-lmdb --with-pcre2 --without-pcre
 %make_build
 
 
@@ -77,24 +84,28 @@ applications that use %{name}.
 # Clean out files that should not be part of the rpm.
 find %{buildroot} -name '*.la' -delete
 
-%ldconfig_scriptlets
+%check
+LD_LIBRARY_PATH=%{buildroot}%{_libdir} \
+    %{buildroot}%{_bindir}/modsec-rules-check modsecurity.conf-recommended
 
 
 %files
 %doc README.md AUTHORS
-%{_libdir}/*.so.*
-%{_bindir}/*
-%license LICENSE
+%{_libdir}/libmodsecurity.so.3
+%{_libdir}/libmodsecurity.so.3.*
+%{_bindir}/modsec-rules-check
+%license LICENSE LICENSE.libinjection LICENSE.mbedtls LICENSE.tf-psa-crypto
 
 %files devel
 %doc README.md AUTHORS
-%{_includedir}/*
-%{_libdir}/*.so
-%{_libdir}/pkgconfig
+%{_includedir}/modsecurity/
+%{_libdir}/libmodsecurity.so
+%{_libdir}/pkgconfig/modsecurity.pc
 %license LICENSE
 
 %files static
-%{_libdir}/*.a
+%{_libdir}/libmodsecurity.a
+%license LICENSE LICENSE.libinjection LICENSE.mbedtls LICENSE.tf-psa-crypto
 
 
 %changelog

@@ -59,6 +59,7 @@ done
 %find_lang %{name}
 
 %check
+%pyproject_verify_license
 %{python3} -m unittest discover --verbose --start-directory test/
 
 %files -f %{name}.lang

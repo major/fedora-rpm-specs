@@ -1,6 +1,6 @@
 Summary:	Search mailboxes for a particular email
 Name:		grepmail
-Version:	5.3500
+Version:	5.3501
 Release:	1%{?dist}
 License:	GPL-2.0-only
 URL:		https://metacpan.org/release/grepmail
@@ -89,11 +89,80 @@ make test
 
 %files
 %license LICENSE
-%doc Changes README.md TODO
+%doc Changes README.md
 %{_bindir}/grepmail
+%{perl_vendorlib}/Grepmail/
 %{_mandir}/man1/grepmail.1*
+%{_mandir}/man3/Grepmail::DateSpec.3*
+%{_mandir}/man3/Grepmail::MIME.3*
+%{_mandir}/man3/Grepmail::MaildirReader.3*
+%{_mandir}/man3/Grepmail::TarArchive.3*
 
 %changelog
+* Mon Dec 14 2026 Paul Howarth <paul@city-fan.org> - 5.3501-1
+- Update to 5.3501
+  - Fixed: HTML parts were searched with their paragraphs and other blocks run
+    together ("alpha" and "beta" in two paragraphs matched "alphabeta"),
+    because the list of block tags was set after the main code had run
+  - Fixed: A character whose bytes were split across two encoded words in a
+    header, as some mail programs do, was decoded into garbage
+  - Fixed: A part whose Content-Type can't be parsed is searched as text/plain,
+    as RFC 2045 says, instead of being left encoded
+  - Fixed: Text in UTF-7 or HZ, which has no 8-bit bytes, was never decoded,
+    and HZ-GB-2312 was decoded as GB2312
+  - Text labeled GB2312 is decoded as GBK, its superset, as browsers do, since
+    such mail often has GBK characters
+  - The decoding is now done by a module, Grepmail::MIME, with methods named
+    like Email::MIME's (header_str, body, body_str, subparts, walk_parts,
+    filename), plus searchable_header and searchable_body for what grepmail
+    searches; it is as fast as the code it replaces, about 3 times faster than
+    doing the same with Email::MIME, and it keeps parts that have no header,
+    decodes 8-bit headers and never dies on a badly formed email
+  - The main program is now a subroutine called at the end of the script, so
+    file-level variables set below it are set before it runs (them being
+    unset caused the HTML paragraph bug fixed above)
+  - -D prints the versions of the modules grepmail actually loaded, at the
+    start and, for modules loaded later like Date::Manip or Digest::MD5, at
+    the end, instead of a fixed list that had to be kept up to date
+  - The Maildir reader, the tar archive reader and the -d date parsing are
+    now modules, Grepmail::MaildirReader, Grepmail::TarArchive and
+    Grepmail::DateSpec, with unit tests, including tests that archive entries
+    can't be written outside the extraction directory
+  - Move the TODO items to GitHub issues and remove the TODO file
+  - Restyle the code: 120-column lines, separator comments, one module per
+    "use" line, early returns, snake_case variable names, quoted hash keys,
+    documented settings, and comments without history
+  - Fixed: a "$" in a pattern was handled wrongly. An escaped "\$" or a "$" in
+    a character class, as in '\$[0-9]' or '[$]5', matched a line break
+    instead of a dollar sign. In mailboxes with "\r\n" line endings, only
+    the first "$" matched at the end of a line, so '(foo$|bar$)' couldn't
+    find "bar". With -Y, a "$" never matched.
+  - Fixed: "--help" or "--version" as the value of an option, as in
+    "grepmail -e --help", printed the help or the version instead of searching
+    for it
+  - Fixed: -j with a character that is special in a regular expression, like
+    "*", made grepmail die with a regex error
+  - Fixed: With Date::Parse 2.31 or later, a -d date without a year, like
+    "dec 25" or "jan 15 10:00", was put in the wrong year (2011 instead of
+    2026, for example); Date::Parse now returns the century as well, which
+    shifted the parts of the date that grepmail filled in
+  - Fixed: -M searched binary attachments when the email's boundary wasn't
+    quoted and was followed by another parameter or a space, as in
+    "boundary=XyZ; charset=us-ascii"; it also missed a match at the first
+    character of a binary attachment
+  - -D quotes the arguments with spaces in the command line it prints, as it
+    was meant to, and says "[No date line found]" instead of "[No subject
+    line found]" for an email without a date
+  - Merge the matching code for patterns and -E expressions, which repeated
+    the code that prints or counts a match six times
+  - Load File::Find, Digest::MD5 and Date::Parse without checking that they
+    are installed; they are core modules or prerequisites, so the checks and
+    the fallback for a missing Digest::MD5 never ran
+  - The tests share one function that runs a grepmail command and compares
+    its output with the expected results, instead of 32 copies of it
+  - The documentation has an ALTERNATIVES section comparing grepmail with
+    mu, notmuch, mairix, mblaze, mboxgrep and ripgrep
+
 * Thu Dec 10 2026 Paul Howarth <paul@city-fan.org> - 5.3500-1
 - Update to 5.3500
   - grepmail now searches what people read: with 5.3400 and this release, all

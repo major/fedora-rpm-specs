@@ -9,6 +9,8 @@ Source:		%{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 # https://github.com/qualcomm/fastrpc/pull/372
 Patch0:		372.patch
+# https://github.com/qualcomm/fastrpc/pull/441
+Patch1:		441.patch
 
 ExclusiveArch:	%{arm64}
 

@@ -5,7 +5,7 @@
 %global crate indexmap
 
 Name:           rust-indexmap
-Version:        2.14.2
+Version:        2.15.0
 Release:        %autorelease
 Summary:        Hash table with consistent order and fast iteration
 

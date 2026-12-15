@@ -29,7 +29,7 @@ Patch:     mapnik-visual-compare.patch
 # Exclude big endian architectures as mapnik does not support them
 # https://github.com/mapnik/mapnik/issues/2313
 # https://bugzilla.redhat.com/show_bug.cgi?id=1395208
-ExcludeArch: ppc ppc64 s390 s390x i686
+ExcludeArch: ppc ppc64 s390 s390x %{ix86}
 
 Requires: dejavu-serif-fonts dejavu-sans-fonts dejavu-sans-mono-fonts dejavu-lgc-serif-fonts dejavu-lgc-sans-fonts dejavu-lgc-sans-mono-fonts
 Requires: proj

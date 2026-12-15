@@ -23,7 +23,7 @@
 
 
 Name:           mapserver
-Version:        8.6.6
+Version:        8.6.7
 Release:        1%{?dist}
 Summary:        Platform for publishing spatial data and interactive mapping applications to the web
 %global dashver %(echo %version | sed 's|\\.|-|g')
@@ -35,6 +35,8 @@ Source0:        https://github.com/%{project_owner}/%{project_name}/archive/rel-
 # Replace removed Python 2 C API macros with Python 3 equivalents
 # for compatibility with SWIG 4.5.0
 Patch0:         mapserver-swig45.patch
+# Backport patch to support cmake < 4.5
+Patch1:         https://github.com/MapServer/MapServer/commit/59612a117015c7d8cb1f9d43524450970d835362.patch
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch: %{ix86}
@@ -340,6 +342,9 @@ rm %{buildroot}%{_usr}/%{_sysconfdir}/mapserver-sample.conf
 %{ruby_sitearchdir}/mapscript.so
 
 %changelog
+* Mon Dec 14 2026 Sandro Mani <manisandro@gmail.com> - 8.6.7-1
+- Update to 8.6.7
+
 * Sat Sep 19 2026 Sandro Mani <manisandro@gmail.com> - 8.6.6-1
 - Update to 8.6.6
 

@@ -1,7 +1,7 @@
 %bcond tests 1
 
 Name:           python-soupsieve
-Version:        2.8.3
+Version:        4.1.5
 Release:        %autorelease
 Summary:        CSS selector library
 
@@ -13,6 +13,8 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
+BuildRequires:  python3dist(beautifulsoup4)
+BuildRequires:  python3dist(html5lib)
 
 %global _description %{expand:
 Soup Sieve is a CSS selector library designed to be used with Beautiful Soup 4.
@@ -34,18 +36,17 @@ simply do not match anything.}
 %description %_description
 
 %package -n python3-soupsieve
-Summary:        %{summary}
+Summary:   %{summary}
+Requires:  python3dist(beautifulsoup4)
+Requires:  python3dist(html5lib)
 
 %description -n python3-soupsieve %_description
 
 %prep
 %autosetup -n soupsieve-%{version}
 
-# Do not run coverage report during check
-sed -i -e '/coverage/d' -e '/pytest-cov/d' requirements/tests.txt
-
 %generate_buildrequires
-%pyproject_buildrequires %{?with_tests:-r requirements/tests.txt}
+%pyproject_buildrequires
 
 %build
 %pyproject_wheel

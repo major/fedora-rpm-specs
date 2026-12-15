@@ -173,7 +173,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        2%{?dist}
 %endif
 Summary:        Performance Portable Programming Model for Machine Learning Tensor Operators
 License:        MIT AND BSD-3-Clause
@@ -322,10 +322,14 @@ LINK_JOBS=`eval "expr 1 + ${MEM_GB} / ${LINK_MEM}"`
     -DCMAKE_BUILD_TYPE=%{build_type} \
     -DCMAKE_C_COMPILER=%rocmllvm_bindir/amdclang \
     -DCMAKE_CXX_COMPILER=%rocmllvm_bindir/amdclang++ \
+    -DCMAKE_CXX_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \
+    -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \
     -DCMAKE_CXX_FLAGS="-fuse-ld=bfd" \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=%{build_compile_db} \
     -DCMAKE_HIP_COMPILER=%rocmllvm_bindir/clang++ \
     -DCMAKE_HIP_COMPILER_ROCM_ROOT=%{pkg_prefix} \
+    -DCMAKE_HIP_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \
+    -DCMAKE_HIP_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \
     -DCMAKE_INSTALL_LIBDIR=%{pkg_libdir} \
     -DCMAKE_INSTALL_PREFIX=%{pkg_prefix} \
     -DENABLE_CLANG_CPP_CHECKS=OFF \
@@ -388,6 +392,9 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/composablekernel/LICENSE
 %endif
 
 %changelog
+* Sun Dec 13 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
+- Disable device debugging
+
 * Sun Nov 29 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
 - Update to 10.2
 

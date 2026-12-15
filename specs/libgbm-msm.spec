@@ -53,13 +53,15 @@ applications that use %{name}.
 %files
 %license LICENSE
 %doc README.md
+%dir %{_sysconfdir}/gbm
+%config(noreplace) %{_sysconfdir}/gbm/default_fmt_alignment.xml
 %dir %{_libdir}/gbm
 %{_libdir}/gbm/msm_gbm.so
 %{_libdir}/gbm/msm-kms_gbm.so
-%{_libdir}/gbm/default_fmt_alignment.xml
 
 %files devel
 %{_includedir}/gbm-msm
+%{_libdir}/pkgconfig/gbm-msm.pc
 
 %changelog
 %autochangelog

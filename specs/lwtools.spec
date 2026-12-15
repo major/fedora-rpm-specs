@@ -1,5 +1,5 @@
 Name:           lwtools
-Version:        4.25
+Version:        4.26
 Release:        1%{?dist}
 Summary:        Cross-development tool chain for Motorola 6809 and Hitachi 6309
 
@@ -55,6 +55,9 @@ cp -a 00README.txt %{buildroot}%{_docdir}/%{name}
 
 
 %changelog
+* Mon Dec 14 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.26-1
+- Update for version 4.26 from upstream
+
 * Tue Nov 10 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.25-1
 - Update for version 4.25 from upstream
 

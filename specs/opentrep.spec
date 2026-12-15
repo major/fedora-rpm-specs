@@ -6,7 +6,7 @@
 
 #
 Name:           opentrep
-Version:        0.09.01
+Version:        0.09.04
 Release:        %autorelease
 
 Summary:        C++ library providing a clean API for parsing travel-focused requests
@@ -145,8 +145,8 @@ chmod a-x %{buildroot}%{python3_sitearch}/py%{name}/Travel_pb2.py
 %endif
 
 
-#check
-ctest
+%check
+%ctest
 
 %if %{with python}
 %post -n python3-%{name}

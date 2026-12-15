@@ -10,14 +10,17 @@
 %global _kf5_iconsdir %{_datadir}/icons
 
 Name:       smb4k
-Version:    4.0.8
-Release:    1%{?dist}
+Version:    4.0.9
+Release:    2%{?dist}
 Summary:    The SMB/CIFS Share Browser for KDE
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:    GPL-2.0-or-later
 URL:        https://smb4k.sourceforge.net/
 Source0:    https://downloads.sourceforge.net/smb4k/%{name}-%{version}.tar.xz
+
+# https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
+ExcludeArch:    %{ix86}
 
 BuildRequires:  cmake >= 2.6.0
 BuildRequires:  extra-cmake-modules
@@ -125,6 +128,13 @@ appstream-util validate-relax --nonet %{buildroot}/%{_kf6_metainfodir}/*.appdata
 %{_kf6_qmldir}/org/kde/smb4k/
 
 %changelog
+* Mon Dec 14 2026 Timothée Ravier <tim@siosm.fr> - 4.0.9-2
+- Exclude i686 arch
+
+* Sat Dec 12 2026 Packit <hello@packit.dev> - 4.0.9-1
+- Update to version 4.0.9
+- Resolves: rhbz#2597390
+
 * Fri Nov 06 2026 Packit <hello@packit.dev> - 4.0.8-1
 - Update to version 4.0.8
 - Resolves: rhbz#2568250

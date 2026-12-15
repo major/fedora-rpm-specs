@@ -1,5 +1,5 @@
 Name:           pgbadger
-Version:        13.2
+Version:        13.4
 Release:        %autorelease
 Summary:        PostgreSQL log analyzer with fully detailed reports and graphs
 

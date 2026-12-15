@@ -1,22 +1,34 @@
 Summary: Run-time libraries and programs
 Name: motif
 Version: 2.5.2
-Release: 1%{?dist}
-License: LicenseRef-Callaway-LGPLv2+
+Release: 2%{?dist}
+License: LGPL-2.1-or-later
 URL: https://github.com/thentenaar/motif
 Source0: %{url}/archive/v%{version}/motif-%{version}.tar.gz
 Source1: xmbind
 Requires: xorg-x11-xbitmaps
 
+BuildRequires: autoconf
+BuildRequires: automake
+BuildRequires: byacc
+BuildRequires: libtool
 BuildRequires: make
-BuildRequires: automake, libtool, autoconf, flex
+BuildRequires: flex
 BuildRequires: flex-static
-BuildRequires: byacc, pkgconfig
-BuildRequires: libjpeg-devel libpng-devel
-BuildRequires: libXft-devel libXmu-devel libXp-devel libXt-devel libXext-devel
-BuildRequires: xorg-x11-xbitmaps
 BuildRequires: perl-interpreter
-BuildRequires: libXpm-devel
+BuildRequires: pkgconfig(fontconfig)
+BuildRequires: pkgconfig(libjpeg)
+BuildRequires: pkgconfig(libpng)
+BuildRequires: pkgconfig(x11)
+BuildRequires: pkgconfig(xcursor)
+BuildRequires: pkgconfig(xext)
+BuildRequires: pkgconfig(xft) >= 2
+BuildRequires: pkgconfig(xmu)
+BuildRequires: pkgconfig(xpm)
+BuildRequires: pkgconfig(xrender)
+BuildRequires: pkgconfig(xrandr)
+BuildRequires: pkgconfig(xt)
+BuildRequires: xorg-x11-xbitmaps
 
 %description
 This is the Motif %{version} run-time environment. It includes the
@@ -26,9 +38,6 @@ linked against Motif and the Motif Window Manager mwm.
 %package devel
 Summary: Development libraries and header files
 Requires: %{name}%{?_isa} = %{version}-%{release}
-Requires: libjpeg-devel%{?_isa} libpng-devel%{?_isa}
-Requires: libXft-devel%{?_isa} libXmu-devel%{?_isa} libXp-devel%{?_isa}
-Requires: libXt-devel%{?_isa} libXext-devel%{?_isa}
 
 %description devel
 This is the Motif %{version} development environment. It includes the
@@ -37,17 +46,20 @@ header files and also static libraries necessary to build Motif applications.
 %package static
 Summary: Static libraries
 Requires: %{name}-devel%{?_isa} = %{version}-%{release}
+# Only needed when doing static linking
+Requires: libjpeg-devel%{?_isa} libpng-devel%{?_isa}
 
 %description static
 This package contains the static Motif libraries.
 
 %prep
-%setup -q
+%autosetup -C -p1
 
-%build
-./autogen.sh
+%conf
+autoreconf -fiv
 %configure --enable-static --enable-xft --enable-jpeg --enable-png
 
+%build
 %make_build
 
 %install
@@ -61,7 +73,8 @@ rm -f %{buildroot}%{_libdir}/*.la
 %ldconfig_scriptlets
 
 %files
-%doc LICENSE README.md
+%doc README.md
+%license LICENSE
 /etc/X11/xinit/xinitrc.d/xmbind.sh
 %config(noreplace) /etc/X11/system.mwmrc
 %{_bindir}/mwm
@@ -94,6 +107,10 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_libdir}/lib*.a
 
 %changelog
+* Sun Dec 13 2026 Neal Gompa <ngompa@fedoraproject.org> - 2.5.2-2
+- Clean up and modernize packaging
+- Use correct SPDX license identifier tag
+
 * Thu Sep 03 2026 Gwyn Ciesla <gwync@protonmail.com> - 2.5.2-1
 - 2.5.2, new upstream.
 

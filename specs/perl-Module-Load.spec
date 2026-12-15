@@ -1,8 +1,8 @@
 Name:           perl-Module-Load
 # Epoch to compete with perl.spec
 Epoch:          1
-Version:        0.36
-Release:        527%{?dist}
+Version:        0.40
+Release:        1%{?dist}
 Summary:        Run-time require of both modules and files
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Module-Load
@@ -21,6 +21,7 @@ BuildRequires:  perl(warnings)
 # Tests:
 BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(Exporter)
+BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More) >= 0.94
 BuildRequires:  perl(vars)
@@ -82,13 +83,19 @@ make test
 
 %files
 %doc CHANGES README
-%{perl_vendorlib}/Module*
-%{_mandir}/man3/Module::Load*
+%{perl_vendorlib}/Module/
+%{_mandir}/man3/Module::Load.3*
 
 %files tests
 %{_libexecdir}/%{name}
 
 %changelog
+* Mon Dec 14 2026 Paul Howarth <paul@city-fan.org> - 1:0.40-1
+- 0.40 bump (rhbz#2597983)
+
+* Mon Dec 14 2026 Paul Howarth <paul@city-fan.org> - 1:0.38-1
+- 0.38 bump (rhbz#2597720)
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1:0.36-527
 - Increase release to favour standalone package
 

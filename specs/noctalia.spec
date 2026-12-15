@@ -1,5 +1,5 @@
 Name:           noctalia
-Version:        5.7.0
+Version:        5.8.0
 Release:        %autorelease
 ExcludeArch:    %{ix86}
 Summary:        A sleek, customizable desktop shell crafted for Wayland

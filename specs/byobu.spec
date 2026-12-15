@@ -4,7 +4,7 @@
 %global trustmuxlibdir %{_prefix}/lib/trustmux
 
 Name:		byobu
-Version:	7.24
+Version:	7.25
 Release:	%autorelease
 Summary:	Light-weight, configurable window manager built upon GNU screen
 
@@ -137,6 +137,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_mandir}/man1/manifest.1*
 %{_mandir}/man1/purge-old-kernels.1*
 %{_mandir}/man1/wifi-status.1*
+%{_mandir}/man1/whats-my-public-ip.1.gz
 %{_libexecdir}/%{name}/
 %config(noreplace) %{_sysconfdir}/%{name}/
 

@@ -35,7 +35,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.61.7
-Release:       1%{?dist}
+Release:       2%{?dist}
 License:       LGPL-2.1-or-later
 
 # Build only for architectures that have a kernel
@@ -68,6 +68,12 @@ Source7:       rich@annexia.org-pubkey.txt
 
 # Maintainer script which helps with handling patches.
 Source8:       copy-patches.sh
+
+# Fix PHP build on Rawhide
+# https://bugzilla.redhat.com/show_bug.cgi?id=2595460
+# commit ed0049d76ca1662a7a6b93990009bb5619ac304f
+# Upstream in libguestfs >= 1.61.8
+Patch:         0001-php-Replace-use-of-deprecated-zval_dtor.patch
 
 # For applying patches:
 BuildRequires: git
@@ -1031,6 +1037,9 @@ rm ocaml/html/.gitignore
 
 
 %changelog
+* Mon Dec 14 2026 Richard W.M. Jones <rich@annexia.org> - 1:1.61.7-2
+- Fix PHP build on Rawhide (RHBZ#2595460)
+
 * Tue Dec 01 2026 Richard W.M. Jones <rich@annexia.org> - 1:1.61.7-1
 - New upstream development version 1.61.7
 

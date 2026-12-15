@@ -24,9 +24,9 @@
 %global github_owner    os-autoinst
 %global github_name     os-autoinst
 %global github_version  5
-%global github_commit   6ee8da2b6ee5c5f5c0a30581cc3a0b42ab5a8224
+%global github_commit   bb22e002cf3198d07d71c98750a59433ffcd0b27
 # if set, will be a post-release snapshot build, otherwise a 'normal' build
-%global github_date     20260601
+%global github_date     20261120
 %global shortcommit     %(c=%{github_commit}; echo ${c:0:7})
 
 Name:           os-autoinst
@@ -39,14 +39,6 @@ License:        GPL-2.0-or-later
 URL:            https://github.com/os-autoinst/os-autoinst
 ExcludeArch:    %{ix86}
 Source0:        https://github.com/%{github_owner}/%{github_name}/archive/%{github_commit}/%{github_name}-%{github_commit}.tar.gz
-# https://github.com/os-autoinst/os-autoinst/pull/2952
-# https://progress.opensuse.org/issues/201516
-# Type command and "marker string" together on the serial console in
-# script_run to avoid weird bug where we get extra chars between them
-Patch:          0001-script_run-type-command-and-marker-together-on-seria.patch
-# https://github.com/os-autoinst/os-autoinst/pull/2953
-# Adjust tests for removal of linuxboot.bin in qemu 11
-Patch:          0001-fix-test-use-linuxboot_dma.bin-in-18-backend-qemu.t.patch
 
 # on SUSE this is conditional, for us it doesn't have to be but we
 # still use a macro just to keep build_requires similar for ease of
@@ -75,7 +67,7 @@ Patch:          0001-fix-test-use-linuxboot_dma.bin-in-18-backend-qemu.t.patch
 # https://github.com/openSUSE/cpanspec/issues/47
 # they have iproute2, we have iproute
 # The following line is generated from dependencies.yaml (upstream)
-%define main_requires %main_requires_additional git-core iproute iputils jq openssh-clients perl(B::Deparse) perl(Carp) perl(Carp::Always) perl(Config) perl(Cpanel::JSON::XS) perl(Crypt::DES) perl(Cwd) perl(Data::Dumper) perl(Digest::MD5) perl(DynaLoader) perl(English) perl(Errno) perl(Exception::Class) perl(Exporter) perl(ExtUtils::testlib) perl(Fcntl) perl(Feature::Compat::Try) perl(File::Basename) perl(File::Find) perl(File::Map) perl(File::Path) perl(File::Temp) perl(File::Which) perl(File::chdir) perl(IO::Handle) perl(IO::Scalar) perl(IO::Select) perl(IO::Socket) perl(IO::Socket::INET) perl(IO::Socket::UNIX) perl(IPC::Open3) perl(IPC::Run::Debug) perl(IPC::System::Simple) perl(JSON::Validator) perl(List::MoreUtils) perl(List::Util) perl(Mojo::IOLoop::ReadWriteProcess) >= 0.26 perl(Mojo::JSON) perl(Mojo::Log) perl(Mojo::URL) perl(Mojo::UserAgent) perl(Mojolicious) >= 9.34 perl(Mojolicious::Lite) perl(Net::DBus) perl(Net::IP) perl(Net::SNMP) perl(Net::SSH2) perl(POSIX) perl(Scalar::Util) perl(Socket) perl(Socket::MsgHdr) perl(Term::ANSIColor) perl(Thread::Queue) perl(Time::HiRes) perl(Time::Moment) perl(Time::Seconds) perl(XML::LibXML) perl(XML::SemanticDiff) perl(YAML::PP) perl(YAML::XS) perl(autodie) perl(base) perl(constant) perl(integer) perl(strict) perl(version) perl(warnings) rsync sshpass
+%define main_requires %main_requires_additional git-core iproute iputils jq openssh-clients openssl perl(B::Deparse) perl(Carp) perl(Carp::Always) perl(Config) perl(Cpanel::JSON::XS) perl(Crypt::DES) perl(Cwd) perl(Data::Dumper) perl(Digest::MD5) perl(DynaLoader) perl(English) perl(Errno) perl(Exception::Class) perl(Exporter) perl(ExtUtils::testlib) perl(Fcntl) perl(Feature::Compat::Try) perl(File::Basename) perl(File::Find) perl(File::Map) perl(File::Path) perl(File::Temp) perl(File::Which) perl(File::chdir) perl(IO::Handle) perl(IO::Scalar) perl(IO::Select) perl(IO::Socket) perl(IO::Socket::INET) perl(IO::Socket::UNIX) perl(IPC::Open3) perl(IPC::Run::Debug) perl(IPC::System::Simple) perl(JSON::Validator) perl(List::MoreUtils) perl(List::Util) perl(Mojo::IOLoop::ReadWriteProcess) >= 0.26 perl(Mojo::JSON) perl(Mojo::Log) perl(Mojo::URL) perl(Mojo::UserAgent) perl(Mojolicious) >= 9.34 perl(Mojolicious::Lite) perl(Net::DBus) perl(Net::IP) perl(Net::SNMP) perl(Net::SSH2) perl(POSIX) perl(Scalar::Util) perl(Socket) perl(Socket::MsgHdr) perl(Term::ANSIColor) perl(Thread::Queue) perl(Time::HiRes) perl(Time::Moment) perl(Time::Seconds) perl(XML::LibXML) perl(XML::SemanticDiff) perl(YAML::PP) perl(YAML::XS) perl(autodie) perl(base) perl(constant) perl(integer) perl(strict) perl(version) perl(warnings) rsync sshpass
 # diff from SUSE: SUSE has python3-yamllint, Fedora has just yamllint
 # The following line is generated from dependencies.yaml (upstream)
 %define yamllint_requires yamllint
@@ -96,8 +88,10 @@ Patch:          0001-fix-test-use-linuxboot_dma.bin-in-18-backend-qemu.t.patch
 # are available on s390x, ditto python_support_requires
 # we don't use lua_support_requires because perl-Inline-Lua isn't
 # packaged on Fedora at all
+# we need seabios-bin for the BIOS file location test, SUSE has it
+# in their qemu package I think
 # The following line is generated from dependencies.yaml (upstream)
-%define test_requires %build_requires %ocr_requires %test_base_requires %yamllint_requires ipxe-bootimgs-x86 ipxe-bootimgs-aarch64 ffmpeg-free perl(Inline::Python) perl(YAML::PP) python3-pillow-tk gitlint python3-pytest python3-pytest-cov python3-pytest-mock python3-pytest-xdist
+%define test_requires %build_requires %ocr_requires %test_base_requires %yamllint_requires ipxe-bootimgs-x86 ipxe-bootimgs-aarch64 ffmpeg-free perl(Inline::Python) perl(YAML::PP) python3-pillow-tk gitlint python3-pytest python3-pytest-cov python3-pytest-mock python3-pytest-xdist seabios-bin
 %ifnarch s390x
 # The following line is generated from dependencies.yaml
 %define devel_non_s390_requires ShellCheck
@@ -176,10 +170,13 @@ rm -f t/99-full-stack.t
 rm xt/00-tidy.t tools/tidyall
 # Remove test relying on a git working copy
 rm xt/30-make.t
-%ifarch aarch64 s390x riscv64
+%ifarch aarch64 s390x ppc64le riscv64
 # https://progress.opensuse.org/issues/194359
 # https://progress.opensuse.org/issues/199940
+# https://progress.opensuse.org/issues/202836
 rm -f t/28-signalblocker.t
+%endif
+%ifarch aarch64 s390x ppc64le riscv64
 # https://progress.opensuse.org/issues/200949
 rm -f t/26-video_stream.t
 %endif

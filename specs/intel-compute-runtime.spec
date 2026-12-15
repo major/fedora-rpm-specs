@@ -1,7 +1,7 @@
 %global neo_major 26
-%global neo_minor 40
-%global neo_build 40196
-%global neo_hotfix 15
+%global neo_minor 44
+%global neo_build 40734
+%global neo_hotfix 11
 
 %if 0%{?rhel}
 %global use_system_headers 0

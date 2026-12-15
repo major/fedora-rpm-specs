@@ -1,4 +1,4 @@
-Version:        4.6.10
+Version:        4.6.11
 
 %global forgeurl https://github.com/cminyard/ser2net
 %forgemeta
@@ -6,12 +6,10 @@ Version:        4.6.10
 Name:           ser2net
 Release:        %autorelease
 Summary:        Proxy that allows TCP/UDP to serial port connections
-
 License:        GPL-2.0-only
 URL:            %{forgeurl}
 Source0:        %{forgesource}
 Source1:        %{name}.sysusers
-
 BuildRequires:  gcc-c++
 BuildRequires:  libtool
 BuildRequires:  make

@@ -11,7 +11,7 @@ OSTree commits. Uses osbuild under the hood.
 }
 
 Name:           image-builder
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        An image building executable using osbuild
 ExcludeArch:    i686
 
@@ -24,6 +24,7 @@ URL:            %{gourl}
 Source0:        https://github.com/osbuild/image-builder/releases/download/v%{version}/image-builder-%{version}.tar.gz
 Patch0:         2890.patch
 Patch1:         2892.patch
+Patch2:         2894.patch
 
 
 BuildRequires:  %{?go_compiler:compiler(go-compiler)}%{!?go_compiler:golang}
@@ -275,6 +276,9 @@ cd $PWD/_build/src/%{goipath}
 %ghost %attr(0755, root, root) %dir /var/cache/image-builder
 
 %changelog
+* Mon Dec 14 2026 Adam Williamson <awilliam@redhat.com> - 92.0.0-4
+- Backport upstream PR 2894 to explicitly select fedora-eln-release for ELN installers.
+
 * Fri Dec 11 2026 Simon de Vlieger <cmdr@supakeen.com> - 92.0.0-3
 - Backport upstream PR 2892 to explicitly select the Fedora identity for the everything network installer.
 

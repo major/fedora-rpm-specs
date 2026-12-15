@@ -2,17 +2,15 @@
 %bcond_without  tests
 
 %global         srcname     proto-plus
-%global         forgeurl    https://github.com/googleapis/proto-plus-python
-Version:        1.22.3
-%forgemeta
+Version:        1.29.0
 
 Name:           python-%{srcname}
 Release:        %autorelease
 Summary:        Python wrapper around protocol buffers
 
 License:        Apache-2.0
-URL:            %forgeurl
-Source0:        %forgesource
+URL:            https://github.com/googleapis/google-cloud-python/tree/main/packages/proto-plus
+Source0:        %{pypi_source proto_plus}
 
 BuildArch:      noarch
 
@@ -21,6 +19,9 @@ BuildRequires:  python3-devel
 %if %{with tests}
 BuildRequires:  python3dist(pytest)
 BuildRequires:  python3dist(pytz)
+# tests/test_fields_enum.py imports google.type; the "testing" extra would
+# pull it in only through google-api-core, which requires this package
+BuildRequires:  python3dist(googleapis-common-protos)
 %endif
 
 %global _description %{expand:
@@ -38,11 +39,11 @@ Summary:        %{summary}
 
 
 %prep
-%forgeautosetup -p1
+%autosetup -p1 -n proto_plus-%{version}
 
 
 %generate_buildrequires
-%pyproject_buildrequires %{?with_tests:-x testing}
+%pyproject_buildrequires
 
 
 %build
@@ -63,7 +64,7 @@ Summary:        %{summary}
 
 
 %files -n python3-%{srcname} -f %{pyproject_files}
-%doc README.rst CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md CONTRIBUTING.rst
+%doc README.rst
 
 
 %changelog

@@ -102,6 +102,7 @@ rm -r doc/build/html/.doctrees
 
 
 %check
+%pyproject_verify_license
 %if %{with bootstrap}
 %pyproject_check_import os_service_types -e os_service_types.tests.*
 %else

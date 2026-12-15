@@ -44,6 +44,7 @@ both WGS84 (EPSG:4326) and Spheric Mercator (EPSG:3857).
 %pyproject_save_files -l %{srcname}
 
 %check
+%pyproject_verify_license
 %{pytest} %{!?with_network:-m 'not network'}
 
 %files -n python3-%{srcname} -f %{pyproject_files}

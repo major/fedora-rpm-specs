@@ -61,6 +61,7 @@ xz -dc '%{SOURCE0}' | %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOU
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest
 

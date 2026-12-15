@@ -5,7 +5,7 @@
 %global crate cookie
 
 Name:           rust-cookie
-Version:        0.18.3
+Version:        0.18.4
 Release:        %autorelease
 Summary:        HTTP cookie parsing and cookie jar management
 

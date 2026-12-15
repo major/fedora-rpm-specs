@@ -1,13 +1,11 @@
 Name:           egl-x11
-Version:        1.0.6
+Version:        1.0.7
 Release:        %autorelease
 Summary:        NVIDIA XLib and XCB EGL Platform Library
 License:        Apache-2.0
 URL:            https://github.com/NVIDIA/egl-x11
 
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-# Allow building with an older meson:
-Patch0:         egl-x11-meson-0.58.patch
 
 BuildRequires:  gcc
 BuildRequires:  meson
@@ -17,8 +15,7 @@ BuildRequires:  pkgconfig(gbm) >= 21.2.0
 BuildRequires:  pkgconfig(libdrm) >= 2.4.99
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(x11-xcb)
-# Minimum version 1.17.0 for explicit sync support (Fedora 40+):
-BuildRequires:  pkgconfig(xcb)
+BuildRequires:  pkgconfig(xcb) >= 1.17.0
 BuildRequires:  pkgconfig(xcb-dri3)
 BuildRequires:  pkgconfig(xcb-present)
 

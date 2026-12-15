@@ -5,7 +5,7 @@
 %global crate getset
 
 Name:           rust-getset
-Version:        0.1.7
+Version:        0.1.8
 Release:        %autorelease
 Summary:        Procedural macro for generating the most basic getters and setters on fields
 

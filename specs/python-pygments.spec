@@ -82,9 +82,10 @@ chmod -x %{buildroot}%{_mandir}/man1/*.1
 %endif
 
 
-%if %{with tests}
 %check
 %pyproject_verify_license
+%pyproject_check_import %{!?with_docs:-e pygments.sphinxext}
+%if %{with tests}
 %pytest %{?rhel:--ignore tests/contrast/test_contrasts.py}
 %endif
 
