@@ -7,6 +7,13 @@
 %global build_test OFF
 %endif
 
+%bcond_with debug
+%if %{with debug}
+%global build_type DEBUG
+%else
+%global build_type RelWithDebInfo
+%endif
+
 # use dispatch, dl feature to dynamically pick backend
 %bcond_with dl_backend
 %if %{with dl_backend}
@@ -191,6 +198,9 @@ gpu=`rocm_agent_enumerator | head -n 1`
 %endif
 
 %cmake \
+    -DCMAKE_BUILD_TYPE=%{build_type} \
+    -DCMAKE_CXX_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \
+    -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \
     -DCMAKE_INSTALL_LIBDIR=%{_lib} \
     -DCMAKE_SKIP_RPATH=ON \
     -DGGML_AMX_TILE=%{build_dl} \

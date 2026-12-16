@@ -17,6 +17,9 @@ URL:            https://github.com/libbpf/veristat
 
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        %{libbpf_url}/archive/%{libbpf_commit}/libbpf-%{libbpf_version}.tar.gz
+# libbpf: add 128-bit integer types to linux/types.h
+# https://github.com/libbpf/libbpf/pull/982 (merged in 1.8.0)
+Source2:        0001-libbpf-include-add-128-bit-integer-types.patch
 
 BuildRequires:  gcc
 BuildRequires:  make
@@ -42,6 +45,7 @@ mv libbpf-%{libbpf_commit} libbpf
 mv libbpf/LICENSE libbpf-LICENSE
 mv libbpf/LICENSE.BSD-2-Clause libbpf-LICENSE.BSD-2-Clause
 mv libbpf/LICENSE.LGPL-2.1 libbpf-LICENSE.LGPL-2.1
+patch -p1 < %{SOURCE2}
 
 %build
 export EXTRA_CFLAGS="%{optflags}"

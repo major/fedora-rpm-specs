@@ -1,13 +1,9 @@
 # Run optional test
-%if ! (0%{?rhel})
-%bcond_without perl_Test_CPAN_Meta_enables_optional_test
-%else
-%bcond_with perl_Test_CPAN_Meta_enables_optional_test
-%endif
+%bcond perl_Test_CPAN_Meta_enables_optional_test %{undefined rhel}
 
 Name:           perl-Test-CPAN-Meta
 Version:        0.25
-Release:        42%{?dist}
+Release:        43%{?dist}
 Summary:        Validation of the META.yml file in a CPAN distribution
 License:        Artistic-2.0
 URL:            https://metacpan.org/release/Test-CPAN-Meta
@@ -19,6 +15,7 @@ BuildRequires:  coreutils
 BuildRequires:  make
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
+BuildRequires:  perl(Config)
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
 # Module Runtime
 BuildRequires:  perl(Parse::CPAN::Meta) >= 0.02
@@ -38,8 +35,6 @@ BuildRequires:  perl(Test::CPAN::Meta::JSON)
 %endif
 BuildRequires:  perl(Test::Pod) >= 1.00
 BuildRequires:  perl(Test::Pod::Coverage) >= 0.08
-# Dependencies
-# (none)
 
 %description
 This module was written to ensure that a META.yml file, provided with a
@@ -48,11 +43,26 @@ slowly being introduced to module uploads, via the use of package makers
 and installers such as ExtUtils::MakeMaker, Module::Build and
 Module::Install.
 
+%package tests
+Summary:        Tests for %{name}
+Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       perl-Test-Harness
+
+%description tests
+Tests from %{name}. Execute them
+with "%{_libexecdir}/%{name}/test".
+
 %prep
 %setup -q -n Test-CPAN-Meta-%{version}
 
 # Re-code documentation as UTF-8
 %patch -P0
+
+# Help generators to recognize Perl scripts
+for F in t/*.t; do
+    perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!.*perl\b}{$Config{startperl}}' "$F"
+    chmod +x "$F"
+done
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
@@ -61,6 +71,15 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
 %install
 %{make_install}
 %{_fixperms} -c %{buildroot}
+# Install tests
+mkdir -p %{buildroot}%{_libexecdir}/%{name}
+cp -a t %{buildroot}%{_libexecdir}/%{name}
+rm -f %{buildroot}%{_libexecdir}/%{name}/t/9*t
+cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
+#!/bin/sh
+cd %{_libexecdir}/%{name} && exec prove -I . -j "$(getconf _NPROCESSORS_ONLN)"
+EOF
+chmod +x %{buildroot}%{_libexecdir}/%{name}/test
 
 %check
 make test AUTOMATED_TESTING=1
@@ -72,7 +91,13 @@ make test AUTOMATED_TESTING=1
 %{_mandir}/man3/Test::CPAN::Meta.3*
 %{_mandir}/man3/Test::CPAN::Meta::Version.3*
 
+%files tests
+%{_libexecdir}/%{name}
+
 %changelog
+* Tue Dec 15 2026 Jitka Plesnikova <jplesnik@redhat.com> - 0.25-43
+- Package tests
+
 * Wed Sep 23 2026 Paul Howarth <paul@city-fan.org> - 0.25-42
 - Use %%{make_build} and %%{make_install}
 

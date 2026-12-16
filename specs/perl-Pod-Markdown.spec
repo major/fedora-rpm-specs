@@ -1,6 +1,6 @@
 Name:           perl-Pod-Markdown
 Version:        3.400
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Convert POD to Markdown
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Pod-Markdown
@@ -10,6 +10,7 @@ BuildRequires:  coreutils
 BuildRequires:  make
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
+BuildRequires:  perl(Config)
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
@@ -34,11 +35,28 @@ BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(version)
 
+# Remove private test modules
+%global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\(MarkdownTests\\)$
+
 %description
 This module subclasses Pod::Parser and converts POD to Markdown.
 
+%package tests
+Summary:        Tests for %{name}
+Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       perl-Test-Harness
+
+%description tests
+Tests from %{name}. Execute them
+with "%{_libexecdir}/%{name}/test".
+
 %prep
 %setup -q -n Pod-Markdown-%{version}
+# Help generators to recognize Perl scripts
+for F in t/*.t; do
+    perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!.*perl\b}{$Config{startperl}}' "$F"
+    chmod +x "$F"
+done
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
@@ -46,7 +64,19 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
 
 %install
 %{make_install}
-%{_fixperms} -c $RPM_BUILD_ROOT
+%{_fixperms} -c %{buildroot}
+# Install tests
+mkdir -p %{buildroot}%{_libexecdir}/%{name}
+cp -a t %{buildroot}%{_libexecdir}/%{name}
+cp -a corpus %{buildroot}%{_libexecdir}/%{name}
+cp -a bin %{buildroot}%{_libexecdir}/%{name}
+# Fix path to perl in bin/pod2markdown script
+perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!.*perl\b}{$Config{startperl}}' "%{buildroot}%{_libexecdir}/%{name}/bin/pod2markdown"
+cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
+#!/bin/sh
+cd %{_libexecdir}/%{name} && exec prove -I . -j "$(getconf _NPROCESSORS_ONLN)"
+EOF
+chmod +x %{buildroot}%{_libexecdir}/%{name}/test
 
 %check
 make test
@@ -60,7 +90,13 @@ make test
 %{_mandir}/man3/Pod::Markdown.3*
 %{_mandir}/man3/Pod::Perldoc::ToMarkdown.3*
 
+%files tests
+%{_libexecdir}/%{name}
+
 %changelog
+* Tue Dec 15 2026 Jitka Plesnikova <jplesnik@redhat.com> - 3.400-9
+- Package tests
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.400-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,5 +1,5 @@
 Name:           bino
-Version:        2.8
+Version:        2.9
 Release:        %autorelease
 Summary:        3D video player
 

@@ -8,7 +8,7 @@
 %global unsupported_arches %{ix86}
 
 Name:           rust-string-interner
-Version:        0.19.0
+Version:        0.20.0
 Release:        %autorelease
 Summary:        Efficient and fast string interner
 

@@ -66,6 +66,8 @@ Source1: openvswitch.sysusers
 # ovs-patches
 
 # OVS (including OVN) backports (0 - 300)
+# https://github.com/openvswitch/ovs/commit/bcc41cc8db596693d6a0867eaed0043b6e127d9b
+Patch0: ovs-ctl-Only-wait-for-ovsdb-when-deleting-transient-ports.patch
 
 BuildRequires: gcc gcc-c++ make
 BuildRequires: autoconf automake libtool

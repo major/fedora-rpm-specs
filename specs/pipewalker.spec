@@ -2,8 +2,8 @@ Name: pipewalker
 Summary: Puzzle game about connecting components into a single circuit
 License: MIT
 
-Version: 1.1
-Release: 7%{?dist}
+Version: 1.2
+Release: 1%{?dist}
 
 URL: https://github.com/artemsen/pipewalker
 Source0: %{URL}/archive/v%{version}/%{name}-v%{version}.tar.gz
@@ -17,17 +17,12 @@ Patch2: 0002-no-games-subdir-for-data.patch
 # Disable a debug feature where the game generates the levels already solved.
 Patch3: 0003-fix-levels-being-already-solved.patch
 
-# Fix missing includes.
-# Submitted upstream: https://github.com/artemsen/pipewalker/pull/12
-Patch4: 0004-missing-includes.patch
-
 BuildRequires: desktop-file-utils
 BuildRequires: gcc-c++
 BuildRequires: libappstream-glib
 BuildRequires: meson
 
-BuildRequires: SDL2-devel
-BuildRequires: SDL2_image-devel
+BuildRequires: SDL3-devel
 
 Requires: hicolor-icon-theme
 
@@ -87,6 +82,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name}.metain
 
 
 %changelog
+* Tue Dec 15 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.2-1
+- Update to v1.2
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.1-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

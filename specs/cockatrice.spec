@@ -1,9 +1,11 @@
-%global		gittag0			2026-06-26-Release-3.0.2
+%global		gittag0			2026-10-25-Release-3.1.2
+
+%global		langarch			noarch
 
 %define			lang_subpkg() \
 %package		langpack-%{1}\
 Summary:		%{2} language data for %{name}\
-BuildArch:	noarch\
+BuildArch:	%{langarch}\
 Requires:		%{name} = %{version}-%{release}\
 Supplements:	(%{name} = %{version}-%{release} and langpacks-%{1})\
 \
@@ -15,7 +17,7 @@ Supplements:	(%{name} = %{version}-%{release} and langpacks-%{1})\
 %{_datadir}/oracle/translations/oracle_%{1}.qm
 
 Name:		cockatrice
-Version:	3.0.2
+Version:	3.1.2
 Release:	%autorelease
 Summary:	A cross-platform virtual tabletop software for multi-player card games
 
@@ -34,19 +36,22 @@ Source0:	https://github.com/%{name}/%{name}/archive/%{gittag0}.tar.gz
 Source1:	cockatrice.appdata.xml
 Patch0:		cockatrice-ea9e966330-fix-desktop-entry-files.patch
 
+BuildRequires:	cmake >= 3.16
 BuildRequires:	gcc-c++
-BuildRequires:	cmake >= 3.1
+BuildRequires:	gtest-devel
+BuildRequires:	openssl-devel
 BuildRequires:	protobuf-devel
 BuildRequires:	qt6-qtbase-devel
+BuildRequires:	qt6-qtdeclarative-devel
+BuildRequires:	qt6-qtshadertools-devel
 BuildRequires:	qt6-qttools-devel
-BuildRequires:	qt6-qtsvg-devel
 BuildRequires:	qt6-qtmultimedia-devel
+BuildRequires:	qt6-qtsvg-devel
 BuildRequires:	qt6-qtwebsockets-devel
 BuildRequires:	zlib-devel
 BuildRequires:	sqlite-devel
 BuildRequires:	libappstream-glib
 BuildRequires:	desktop-file-utils
-Requires:		wget
 Requires:		hicolor-icon-theme
 
 %description
@@ -81,7 +86,8 @@ find . -iname "*.cpp" -exec chmod a-x "{}" \;
 %build
 %cmake \
 	-DCMAKE_BUILD_TYPE=RelWithDebInfo \
-	-DWITH_SERVER=ON
+	-DWITH_SERVER=ON \
+	-DTEST=ON
 
 %cmake_build
 
@@ -91,6 +97,7 @@ appstream-util validate-relax --nonet %{SOURCE1}
 desktop-file-validate cockatrice/%{name}.desktop
 desktop-file-validate servatrice/servatrice.desktop
 desktop-file-validate oracle/oracle.desktop
+ctest --test-dir redhat-linux-build -LE bench
 
 
 %install
@@ -109,6 +116,7 @@ rm %{buildroot}%{_datadir}/oracle/translations/oracle_en@pirate.qm
 %{_datadir}/appdata/*
 %{_datadir}/%{name}
 %{_datadir}/icons/hicolor/{48x48,scalable}/apps/*
+%{_datadir}/mime/packages/cockatrice-cod.xml
 %{_datadir}/oracle
 %exclude %{_datadir}/%{name}/translations/%{name}_*.qm
 %exclude %{_datadir}/oracle/translations/oracle_*.qm
@@ -136,6 +144,18 @@ rm %{buildroot}%{_datadir}/oracle/translations/oracle_en@pirate.qm
 %lang_subpkg tr Turkish
 %lang_subpkg yue Cantonese
 %lang_subpkg zh-Hans "Chinese (Simplified)"
+
+%package langpack-ca
+Summary:	Catalan language data for %{name}
+BuildArch:	noarch
+Requires:	%{name} = %{version}-%{release}
+Supplements:	(%{name} = %{version}-%{release} and langpacks-ca)
+
+%description langpack-ca
+Catalan language data for %{name}.
+
+%files langpack-ca
+%{_datadir}/oracle/translations/oracle_ca.qm
 
 %package langpack-zh-Hant
 Summary:	Chinese (Traditional) language data for %{name}

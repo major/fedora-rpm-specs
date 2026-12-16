@@ -1,9 +1,9 @@
 %define ruby_inc %(pkg-config --cflags ruby)
-%define libsepolver 3.12-1
+%define libsepolver 3.12.1-1
 
 Summary: SELinux library and simple utilities
 Name: libselinux
-Version: 3.12
+Version: 3.12.1
 Release: 1%{?dist}
 License: LicenseRef-Fedora-Public-Domain
 # https://github.com/SELinuxProject/selinux/wiki/Releases
@@ -17,7 +17,7 @@ Url: https://github.com/SELinuxProject/selinux/wiki
 VCS: git:https://github.com/SELinuxProject/selinux.git
 # $ git clone https://github.com/fedora-selinux/selinux.git
 # $ cd selinux
-# $ git format-patch -N v3.12 -- libselinux
+# $ git format-patch -N v3.12.1 -- libselinux
 # $ i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
 Patch0001: 0001-Use-SHA-2-instead-of-SHA-1.patch

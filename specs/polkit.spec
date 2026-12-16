@@ -4,11 +4,13 @@
 Summary: An authorization framework
 Name: polkit
 Version: 128
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: LGPL-2.0-or-later
 URL: https://github.com/polkit-org/polkit
 Source0: https://github.com/polkit-org/polkit/archive/refs/tags/%{version}.tar.gz
 Source1: polkit.sysusers
+
+Patch0: prevent-pidfd-reuse-in-retained-authorization-checks.patch
 
 BuildRequires: gcc-c++
 BuildRequires: glib2-devel >= 2.30.0
@@ -162,6 +164,9 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 %{_libdir}/girepository-1.0/*.typelib
 
 %changelog
+* Tue Dec 15 2026 Jan Rybar <jrybar@redhat.com> - 128-2
+- Prevent pidfd reuse in retained authorization checks
+
 * Thu Oct 15 2026 Jan Rybar <jrybar@redhat.com> - 128-1
 - Rebase to polkit-128
 

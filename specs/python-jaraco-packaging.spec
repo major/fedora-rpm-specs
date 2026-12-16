@@ -73,6 +73,7 @@ rm -rf html/.{doctrees,buildinfo}
 
 
 %check
+%pyproject_verify_license
 # Overriding --import-mode because it was picking up `jaraco.packaging` as `packaging`
 # metadata.hunt_down_url, print-metadata.main: tests run `pip install` without `--no-build-isolation`
 # sphinx._load_metadata_from_wheel: test runs `pip download`

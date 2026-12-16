@@ -3,11 +3,10 @@
 %define _legacy_common_support 1
 
 Name:		ax25-tools
-Version:	1.0.4
-Release:	18%{?dist}
+Version:	1.1.0
+Release:	%autorelease
 Summary:	Tools used to configure an ax.25 enabled computer
 
-# Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:	GPL-2.0-or-later
 URL:		http://www.linux-ax25.org/wiki/LinuxAX25
 
@@ -18,13 +17,14 @@ Source0:	https://github.com/ve7fet/linuxax25/archive/ax25tools-%{version}.tar.gz
 # this patch disabled the compilation of the legacy X/GUI tools in hdlcutil/
 # which rely on linux/hdlcdrv.h (removed from modern kernel headers)
 Patch:		ax25tools-disable-hdlcutil.patch
+# rpmlint: missing-call-to-setgroups-before-setuid
+Patch:		ax25tools-axspawn-setgroups.patch
 
 BuildRequires:	automake
 BuildRequires:	gcc
 BuildRequires:	gcc-c++
 BuildRequires:	libax25-devel
 BuildRequires:	make
-BuildRequires:	ncurses-devel
 BuildRequires:	zlib-devel
 
 
@@ -81,32 +81,42 @@ ax25-tools is a collection of tools that are used to configure an ax.25 enabled
 computer. This package contains the documentation for ax25-tools.
 
 
+# 1.1.0 is the linuxax25 monorepo; only the ax25tools/ subproject is
+# packaged here (libax25 and ax25apps are separate Fedora packages)
 %prep
-%autosetup -p1 -n ax25tools-%{version}
+%autosetup -p1 -n linuxax25-ax25tools-%{version}
 
 
 %build
+cd ax25tools
 ./autogen.sh
 %configure
 %make_build
 
 
 %install
+cd ax25tools
 %make_install
+
+# upstream installs mheard.dat world-writable (0666)
+chmod 664 $RPM_BUILD_ROOT%{_localstatedir}/ax25/mheard/mheard.dat
 
 #don't include these twice
 rm -rf $RPM_BUILD_ROOT%{_docdir}/ax25tools
 
 
 %files
-%doc AUTHORS ChangeLog
-%doc doc/README*
-%license COPYING
+%doc ax25tools/AUTHORS ax25tools/ChangeLog
+%doc ax25tools/doc/README*
+%license ax25tools/COPYING
 %{_bindir}/*
 %if "%{_bindir}" != "%{_sbindir}"
 %{_sbindir}/*
 %endif
-%{_localstatedir}/ax25/mheard/
+# upstream installs this empty file with 0666 perms; it is only a
+# placeholder for runtime data, so do not own its contents
+%ghost %{_localstatedir}/ax25/mheard/mheard.dat
+%dir %{_localstatedir}/ax25/mheard/
 %config(noreplace) %{_sysconfdir}/ax25/ax25.profile
 %config(noreplace) %{_sysconfdir}/ax25/ax25d.conf
 %config(noreplace) %{_sysconfdir}/ax25/axports
@@ -120,181 +130,8 @@ rm -rf $RPM_BUILD_ROOT%{_docdir}/ax25tools
 
 
 %files docs
-%doc COPYING
+%doc ax25tools/COPYING
 %{_mandir}/man?/*
 
 %changelog
-* Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-18
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Sat Jan 24 2026 Richard Shaw <hobbes1069@gmail.com> - 1.0.4-17
-- Rebuild with fltk 1.4.
-
-* Fri Jan 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-16
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Fri Jan 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-15
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Wed Jul 23 2025 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-14
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Thu Jan 16 2025 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-13
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Thu Jul 25 2024 Miroslav Suchý <msuchy@redhat.com> - 1.0.4-12
-- convert license to SPDX
-
-* Wed Jul 17 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-11
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_41_Mass_Rebuild
-
-* Tue Jan 23 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-10
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Fri Jan 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
-
-* Wed Jul 19 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_39_Mass_Rebuild
-
-* Wed Jan 18 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
-
-* Wed Jul 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
-
-* Wed Jan 19 2022 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
-
-* Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
-
-* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
-
-* Mon Jul 27 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.4-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
-
-* Sun Feb 16 2020 Richard Shaw <hobbes1069@gmail.com> - 1.0.4-1
-- Update to 1.0.4.
-
-* Tue Jan 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-11
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Wed Jul 24 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-10
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Thu Jan 31 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Tue Aug 14 2018 Richard Shaw <hobbes1069@gmail.com> - 1.0.3-8
-- Add patch for mkiss segfault.
-
-* Thu Jul 12 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Wed Aug 02 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Binutils_Mass_Rebuild
-
-* Wed Jul 26 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
-
-* Fri Feb 10 2017 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_26_Mass_Rebuild
-
-* Wed Feb 03 2016 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.3-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
-
-* Fri Sep 18 2015 Richard Shaw <hobbes1069@gmail.com> - 0.0.10-0.15.rc4
-- Update to latest upstream release.
-
-* Fri Sep 18 2015 Richard Shaw <hobbes1069@gmail.com> - 0.0.10-0.14.rc2
-- Prevent duplicate binaries from being packaged, fixes BZ#1058070.
-- Add patch to allow more than 4 netrom ports, fixes BZ#1152001.
-- Spec file cleanup.
-
-* Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.0.10-0.13.rc2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
-
-* Mon Apr 20 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 0.0.10-0.12.rc2
-- Fixed crash when processing ROSE packets (by rose-fix patch)
-  Resolves: rhbz#1210008
-
-* Tue Apr  7 2015 Jaroslav Škarvada <jskarvad@redhat.com> - 0.0.10-0.11.rc2
-- Fixed netrom nrattach
-  Resolves: rhbz#981833
-- Fixed format string build error
-
-* Thu Feb 19 2015 Rex Dieter <rdieter@fedoraproject.org> 0.0.10-0.10.rc2
-- rebuild (fltk)
-
-* Fri Aug 15 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.0.10-0.9.rc2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
-
-* Fri Jun 20 2014 Yaakov Selkowitz <yselkowi@redhat.com> - 0.0.10-0.8.rc2
-- Fix FTBFS with automake-1.14 and -Werror=format-security (#1105990)
-- Cleanup spec
-
-* Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.0.10-0.7.rc2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
-
-* Sat Aug 03 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.0.10-0.6.rc2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_20_Mass_Rebuild
-
-* Wed Feb 13 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.0.10-0.5.rc2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
-
-* Wed Jul 18 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.0.10-0.4.rc2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_18_Mass_Rebuild
-
-* Thu Jan 12 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.0.10-0.3.rc2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_17_Mass_Rebuild
-
-* Sat Jul 30 2011 Randall J. Berry, N3LRX <dp67@fedoraproject.org> - 0.0.10-0.2.rc2
-- Rebuild for broken deps on Rawhide/F16
-
-* Mon Jun 27 2011 Randall J. Berry, N3LRX <dp67@fedoraproject.org> - 0.0.10-0.1.rc2
-- New upstream release
-
-* Sun Jun 26 2011 Randall J. Berry, N3LRX <dp67@fedoraproject.org> - 0.0.9-9
-- Add .desktop files for GUI applications in ax25-tools-x
-- Upload source to git
-
-* Sun Jun 26 2011 Randall J. Berry, N3LRX <dp67@fedoraproject.org> - 0.0.9-8
-- Seperate documentation into sperate package
-
-* Sun Jun 26 2011 Randall J. Berry, N3LRX <dp67@fedoraproject.org> - 0.0.9-7
-- Attempt rebuild including upstream recommendations
-- Additional BuildRequires libX11-devel
-
-* Tue Jun 21 2011 Randall J. Berry, N3LRX <dp67@fedoraproject.org> - 0.0.9-6
-- Rebuild test including new BRs
-
-* Tue Jun 21 2011 Ralf Baechle <ralf@linux-mips.org> - 0.0.9-5
-- Added BRs libXi-devel, fltk-devel
-
-* Tue Jun 21 2011 Randall J. Berry, N3LRX <dp67@fedoraproject.org> - 0.0.9-4
-- Rebuild per bz #545272
-
-* Mon Feb 07 2011 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.0.9-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_15_Mass_Rebuild
-
-* Fri Jul 24 2009 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.0.9-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_12_Mass_Rebuild
-
-* Thu Mar 12 2009 Randall J. Berry <dp67@fedoraproject.org> 0.0.9-1
-- Upstream update to 0.0.9, #488049
-- Upstream URL has changed
-- Remove patches applied to newer source
-
-* Thu Dec 11 2008 Sindre Pedersen Bjørdal <foolish@guezz.net> 0.0.8-3
-- Fix pseudo-terminal issue, #475045
-
-* Sat Feb 16 2008 Robert 'Bob' Jensen <bob@bobjensen.com> 0.0.8-2
-- Submit for review
-
-* Thu Dec 06 2007 Sindre Pedersen Bjørdal <foolish@guezz.net> 0.0.8-1
-- Initial Build
+%autochangelog

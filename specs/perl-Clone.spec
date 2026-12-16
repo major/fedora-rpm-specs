@@ -3,8 +3,8 @@
 %bcond perl_Clone_enables_optional_test %[%{undefined rhel} && %{undefined perl_bootstrap}]
 
 Name:           perl-Clone
-Version:        0.51
-Release:        1%{?dist}
+Version:        0.52
+Release:        3%{?dist}
 Summary:        Recursively copy perl data types
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Clone
@@ -27,14 +27,20 @@ BuildRequires:  perl(XSLoader)
 # Tests:
 BuildRequires:  perl(B)
 BuildRequires:  perl(B::COW) >= 0.004
+BuildRequires:  perl(constant)
 BuildRequires:  perl(File::Spec)
+BuildRequires:  perl(fields)
+BuildRequires:  perl(locale)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(Test::More) >= 0.88
+BuildRequires:  perl(Text::Abbrev)
 BuildRequires:  perl(threads)
 BuildRequires:  perl(threads::shared)
+BuildRequires:  perl(Tie::Hash)
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(vars)
+BuildRequires:  perl(version)
 %if %{with perl_Clone_enables_optional_test}
 # Optional tests:
 BuildRequires:  perl(base)
@@ -43,13 +49,16 @@ BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(DBD::SQLite)
 BuildRequires:  perl(DBI)
 BuildRequires:  perl(Devel::Peek)
+BuildRequires:  perl(Hash::Util)
 BuildRequires:  perl(Hash::Util::FieldHash)
+# HTTP::XSHeaders not available in Fedora
 BuildRequires:  perl(IO::File)
 BuildRequires:  perl(IO::Handle)
 BuildRequires:  perl(IO::Socket::INET)
 BuildRequires:  perl(Math::BigInt)
 BuildRequires:  perl(Math::BigInt::GMP)
 BuildRequires:  perl(POSIX)
+BuildRequires:  perl(PPI)
 BuildRequires:  perl(Storable)
 BuildRequires:  perl(Taint::Runtime)
 %endif
@@ -72,6 +81,8 @@ Summary:        Tests for %{name}
 BuildArch:      noarch
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       perl-Test-Harness
+Requires:       perl(fields)
+Requires:       perl(Text::Abbrev)
 %if %{with perl_Clone_enables_optional_test}
 Requires:       perl(base)
 Requires:       perl(Class::DBI)
@@ -79,6 +90,7 @@ Requires:       perl(Data::Dumper)
 Requires:       perl(DBD::SQLite)
 Requires:       perl(DBI)
 Requires:       perl(Devel::Peek)
+Requires:       perl(Hash::Util)
 Requires:       perl(Hash::Util::FieldHash)
 Requires:       perl(IO::File)
 Requires:       perl(IO::Handle)
@@ -86,6 +98,7 @@ Requires:       perl(IO::Socket::INET)
 Requires:       perl(Math::BigInt)
 Requires:       perl(Math::BigInt::GMP)
 Requires:       perl(POSIX)
+Requires:       perl(PPI)
 Requires:       perl(Storable)
 Requires:       perl(Taint::Runtime)
 %endif
@@ -133,6 +146,58 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Tue Dec 15 2026 Paul Howarth <paul@city-fan.org> - 0.52-3
+- Add fields.pm for tests package
+
+* Tue Dec 15 2026 Paul Howarth <paul@city-fan.org> - 0.52-2
+- Add further dependencies for tests package
+
+* Tue Dec 15 2026 Paul Howarth <paul@city-fan.org> - 0.52-1
+- Update to 0.52
+  - Security: Fix CVE-2026-149919 (GHSA-2xg3-wx6v-w2jp): Clone copied
+    perl-internal and XS extension magic to the clone, causing memory
+    corruption (use-after-free, double free, out-of-bounds reads and writes)
+    and binding clones of %%ENV and %%SIG to the process; the magic fixes
+    below are all part of it
+  - Security: Fix CVE-2026-151076 (GHSA-36w8-2fp8-rfpw): Heap over-read from
+    hash keys read through a tie; see the encoding entry below
+  - Fix: Cloning a UTF-8 string no longer copies perl's internal length cache
+  - Fix: A clone of %%ENV, %%SIG or a special variable such as $0 is plain data
+    and no longer bound to the process
+  - A clone of a scalar special variable such as $1 is now a snapshot of its
+    value; tied special hashes (%%+, %%-, %%!) stay tied
+  - Fix: Cloning @-, @+ or an overloaded package stash no longer copies
+    perl-internal magic
+  - Fix: Clone copies only the perl-internal magic it knows to be safe; any
+    other magic is left off the clone
+  - A clone of @ISA is a plain array
+  - Fix: pos() of a cloned string now matches the original, also after a
+    zero-length match
+  - Fix: Clone no longer copies the internal data of XS extension objects; such
+    objects (e.g. Math::BigInt::GMP) are cloned without it, so use the class's
+    copy method or Storable's dclone for them (CVE-2026-149919)
+  - Fix: A cloned qr// no longer depends on the original on perl 5.10 and older
+  - Fix: Keys of a cloned threads::shared hash, or of a tied hash cloned past
+    the recursion limit, keep their encoding; they were stored with the wrong
+    encoding (regression in 0.48_07; CVE-2026-151076)
+  - Fix: A croak in the middle of a clone (e.g. a tied FETCH that dies) no
+    longer leaks the part of the copy already built (GH#152)
+  - Doc: The second argument of clone() limits the copy depth; it does not
+    raise the recursion limit, as the POD used to say (GH#160)
+  - Doc: The repository and bug tracker moved to
+    https://github.com/cpan-authors/Clone
+  - Fix: Stop using the 5.10 defined-or operator (//) in t/16 and t/17, which
+    made both files fail to compile on threaded perl 5.8 (GH#162)
+  - Test: Add t/33-perl58-syntax.t, a static check guarding shipped
+    .t/.pl/.pm/.PL files against 5.10+ syntax, plus a CI job to run it (the
+    old-perl CI images are unthreaded, so they exit in BEGIN before parsing the
+    thread tests - which is why GH#162 reached CPAN)
+  - Tests: Skip t/16-threads-shared.t when threads::shared predates
+    shared_clone() (1.21), fixing a hard failure on perl 5.10.0 (GH#161)
+  - Tests: Skip t/17-threads-classdbi.t's thread subtests on perl 5.10.0,
+    which SEGV at thread creation; suspected perl 5.10.0 ithreads bug,
+    not yet reproduced, so a Clone bug is not ruled out (GH#161)
+
 * Sun Oct  4 2026 Paul Howarth <paul@city-fan.org> - 0.51-1
 - Update to 0.51
   - Fix: Clone deep hash and mixed array/hash structures past MAX_DEPTH without

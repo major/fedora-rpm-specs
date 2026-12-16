@@ -1,13 +1,9 @@
 # Run optional tests
-%if ! (0%{?rhel})
-%{bcond_without perl_strictures_enables_optional_test}
-%else
-%{bcond_with perl_strictures_enables_optional_test}
-%endif
+%bcond perl_strictures_enables_optional_test %{undefined rhel}
 
 Name:           perl-strictures
 Version:        2.000006
-Release:        24%{?dist}
+Release:        25%{?dist}
 Summary:        Turn on strict and make most warnings fatal
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/strictures
@@ -50,8 +46,27 @@ Requires:       perl(Carp)
 %description
 This package turns on strict and makes most warnings fatal.
 
+%package tests
+Summary:        Tests for %{name}
+Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       perl-Test-Harness
+%if %{with perl_strictures_enables_optional_test}
+# Optional Tests
+Requires:       perl(indirect)
+Requires:       perl(multidimensional)
+Requires:       perl(bareword::filehandles)
+%endif
+
+%description tests
+Tests from %{name}. Execute them
+with "%{_libexecdir}/%{name}/test".
+
 %prep
 %setup -q -n strictures-%{version}
+for F in t/*.t; do
+    perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!.*perl\b}{$Config{startperl}}' "$F"
+    chmod +x "$F"
+done
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
@@ -60,6 +75,14 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
 %install
 %{make_install}
 %{_fixperms} -c %{buildroot}
+# Install tests
+mkdir -p %{buildroot}%{_libexecdir}/%{name}
+cp -a t %{buildroot}%{_libexecdir}/%{name}
+cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
+#!/bin/sh
+cd %{_libexecdir}/%{name} && exec prove -I . -j "$(getconf _NPROCESSORS_ONLN)"
+EOF
+chmod +x %{buildroot}%{_libexecdir}/%{name}/test
 
 %check
 make test
@@ -72,7 +95,13 @@ make test
 %{_mandir}/man3/strictures.3*
 %{_mandir}/man3/strictures::extra.3*
 
+%files tests
+%{_libexecdir}/%{name}
+
 %changelog
+* Tue Dec 15 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.000006-25
+- Package tests
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.000006-24
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,6 +1,6 @@
 Summary:	A FileHandle that supports ungetting of multiple bytes
 Name:		perl-FileHandle-Unget
-Version:	0.1702
+Version:	0.1703
 Release:	1%{?dist}
 License:	GPL-2.0-only
 URL:		https://metacpan.org/release/FileHandle-Unget
@@ -62,6 +62,11 @@ make test
 %{_mandir}/man3/FileHandle::Unget.3*
 
 %changelog
+* Tue Dec 15 2026 Paul Howarth <paul@city-fan.org> - 0.1703-1
+- Update to 0.1703
+  - Replace the Free Software Foundation's old postal address in LICENSE with
+    its web addresses, as in the FSF's current license text (GH#9)
+
 * Mon Dec 14 2026 Paul Howarth <paul@city-fan.org> - 0.1702-1
 - Update to 0.1702
   - Drop Broc Seib from the README copyright line; he wrote CGI::Cache, not

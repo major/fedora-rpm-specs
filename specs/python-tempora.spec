@@ -63,6 +63,7 @@ rm -rf html/.{doctrees,buildinfo}
 %pyproject_save_files %{pypi_name}
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %pytest
 

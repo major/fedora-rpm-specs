@@ -1,5 +1,5 @@
 Name: tuned-switcher
-Version: 1.1.3
+Version: 1.1.4
 Release: %autorelease
 
 # Main code - GPL-3.0-or-later.

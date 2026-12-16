@@ -54,7 +54,7 @@ License:        MIT AND PSF-2.0 AND GPL-2.0-or-later
   %{load:macros.python-srpm}
 %endif
 Version:        %{__default_python3_version}
-Release:        2%{?dist}
+Release:        3%{?dist}
 
 BuildArch:      noarch
 
@@ -181,7 +181,11 @@ grep -iF PLACEHOLDER %{buildroot}%{rpmmacrodir}/macros.* && exit 1 || true
 
 
 %changelog
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.14-2
+* Mon Nov 30 2026 Miro Hrončok <miro@hroncok.cz> - 3.15-3
+- %%python_extras_subpkg: Fixup the -v option to also override the epoch part
+- %%python_extras_subpkg: Repeat the Epoch, Version and Release in the %%package declaration
+
+* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.15-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 
 * Wed Jun 03 2026 Miro Hrončok <mhroncok@redhat.com> - 3.15-1
@@ -215,7 +219,7 @@ grep -iF PLACEHOLDER %{buildroot}%{rpmmacrodir}/macros.* && exit 1 || true
 * Mon Aug 11 2025 Lumír Balhar <lbalhar@redhat.com> - 3.14-5
 - import_all_modules: Add error handling for import failures
 
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org>
+* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 3.14-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
 
 * Mon Jul 21 2025 Íñigo Huguet <ihuguet@riseup.net> - 3.14-3
@@ -235,7 +239,7 @@ grep -iF PLACEHOLDER %{buildroot}%{rpmmacrodir}/macros.* && exit 1 || true
 * Sat Jan 18 2025 Fedora Release Engineering <releng@fedoraproject.org> - 3.13-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
 
-* Fri Jul 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 3.12-3
+* Fri Jul 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 3.13-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_41_Mass_Rebuild
 
 * Tue Jun 25 2024 Cristian Le <fedora@lecris.me> - 3.13-2
@@ -297,7 +301,7 @@ grep -iF PLACEHOLDER %{buildroot}%{rpmmacrodir}/macros.* && exit 1 || true
 * Tue Oct 25 2022 Lumír Balhar <lbalhar@redhat.com> - 3.11-5
 - Include pathfix.py in this package
 
-* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.10-4
+* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.11-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
 
 * Tue Jul 19 2022 Miro Hrončok <mhroncok@redhat.com> - 3.11-3
@@ -360,7 +364,7 @@ Resolves: rhbz#2011056
   (for Python 3)
 - Resolves: rhbz#1977895
 
-* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.9-7
+* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.10-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
 
 * Wed Jul 07 2021 Miro Hrončok <mhroncok@redhat.com> - 3.10-6

@@ -657,7 +657,7 @@ BuildRequires: autoconf automake perl sed coreutils make gcc findutils gcc-c++
 # ExcludeArch: ppc64le-%%{linux_system} ppc64le-%%{redhat_system}
 
 %description -n cross-binutils-ppc64le
-<This package contains a PPC64LE cross targeted version of the binutils for
+This package contains a PPC64LE cross targeted version of the binutils for
 use by developers.  It is NOT INTENDED FOR PRODUCTION use.
 
 #----------------------------------------------------------------------------

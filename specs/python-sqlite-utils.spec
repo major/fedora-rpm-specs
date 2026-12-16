@@ -1,6 +1,6 @@
 Summary:        Python CLI utility and library for manipulating SQLite databases
 Name:           python-sqlite-utils
-Version:        4.3
+Version:        4.4
 Release:        1%{?dist}
 License:        Apache-2.0
 URL:            https://pypi.python.org/project/sqlite-utils/
@@ -59,6 +59,9 @@ Summary:        %{summary}
 %{_bindir}/sqlite-utils
 
 %changelog
+* Tue Dec 15 2026 Terje Røsten <terjeros@gmail.com> - 4.4-1
+- 4.4
+
 * Fri Dec 11 2026 Terje Røsten <terjeros@gmail.com> - 4.3-1
 - 4.3
 

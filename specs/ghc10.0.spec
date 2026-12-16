@@ -37,7 +37,7 @@
 
 %global ghc_major 10.0
 %global ghc_patchlevel 0
-%global ghc_snapshot 20261109
+%global ghc_snapshot 20261210
 %global ghc_name ghc%{ghc_major}
 
 %global Cabal_ver 3.18.1.0
@@ -63,7 +63,7 @@
 # https://bugzilla.redhat.com/show_bug.cgi?id=2390105
 # https://fedoraproject.org/wiki/Changes/StaticLibraryPreserveDebuginfo
 # debugedit-5.2 adds 1-3 hours to koji build times
-%if 0%{?fedora} >= 43
+%if %{defined fedora}
 #%%undefine _preserve_static_debuginfo
 %define _find_debuginfo_opts --no-ar-files
 %endif
@@ -79,6 +79,9 @@
 # no longer build testsuite (takes time and not really being used)
 %bcond testsuite 0
 
+# RUNPATH takes care of finding shared libs
+%bcond ldsoconf 0
+
 # 10.0 needs llvm 1?-23
 # note the llvm backend is unsupported for ppc64le
 # rhel9 binutils too old for llvm13
@@ -90,7 +93,7 @@ Name: %{ghc_name}
 Version: %{ghc_major}.%{ghc_patchlevel}%{?ghc_snapshot:.%{ghc_snapshot}}
 # Since library subpackages are versioned:
 # - release can only be reset if *all* subpackage versions get bumped simultaneously
-Release: 0.2%{?dist}
+Release: 0.3%{?dist}
 Summary: Glasgow Haskell Compiler
 
 License: BSD-3-Clause AND HaskellReport
@@ -99,6 +102,9 @@ Source0: https://downloads.haskell.org/ghc/%{version}/ghc-%{version}-src.tar.xz
 %if %{with testsuite}
 Source1: https://downloads.haskell.org/ghc/%{version}/ghc-%{version}-testsuite.tar.xz
 %endif
+Source2: https://downloads.haskell.org/ghc/%{version}/ghc-%{version}-src.tar.xz.sig
+# referenced on download pages
+#Source3: https://keys.openpgp.org/vks/v1/by-fingerprint/88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4#/88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4.asc
 Source5: ghc-pkg.man
 Source6: haddock.man
 Source7: runghc.man
@@ -117,9 +123,6 @@ Patch20: ghc-rts.cabal-ppc64le.patch
 Patch21: ghc-platform-ppc64le.patch
 
 # Debian patches:
-# bad according to upstream: https://gitlab.haskell.org/ghc/ghc/-/issues/10424
-# see https://gitlab.haskell.org/ghc/ghc/-/merge_requests/9604 above
-#Patch24: buildpath-abi-stability.patch
 Patch26: no-missing-haddock-file-warning.patch
 Patch27: haddock-remove-googleapis-fonts.patch
 
@@ -306,6 +309,7 @@ Conflicts: ghc9.6-compiler-default
 Conflicts: ghc9.8-compiler-default
 Conflicts: ghc9.10-compiler-default
 Conflicts: ghc9.12-compiler-default
+Conflicts: ghc9.14-compiler-default
 
 %description compiler-default
 The package contains symlinks to make %{name} the default GHC compiler.
@@ -447,6 +451,9 @@ Installing this package causes %{name}-*-prof packages corresponding to
 
 
 %prep
+%if %{with releasebuild}
+# %%{gpgverify} --keyring='%%{SOURCE3}' --signature='%%{SOURCE2}' --data='%%{SOURCE0}'
+%endif
 %setup -q -n ghc-%{version} %{?with_testsuite:-b1}
 ( cd libraries/Cabal/Cabal
   cabal-tweak-dep-ver process '>= 1.6.26.2' '>= 1.6.26.1'
@@ -574,13 +581,9 @@ cd _build/bindist/ghc-%{version}-*
 make install
 )
 
-%if "%{?_ghcdynlibdir}" != "%_libdir"
+%if %{with ldsoconf}
 mkdir -p %{buildroot}%{_sysconfdir}/ld.so.conf.d
 echo "%{ghclibplatform}*" > %{buildroot}%{_sysconfdir}/ld.so.conf.d/%{name}.conf
-%else
-for i in $(find %{buildroot} -type f -executable -exec sh -c "file {} | grep -q 'dynamically linked'" \; -print); do
-  chrpath -d $i
-done
 %endif
 
 # containers src moved to a subdir
@@ -603,9 +606,9 @@ ver=$(echo $i | sed -e "s/.*-\(.*\)/\1/")
 echo "%%license libraries/$name/LICENSE" >> %{name}-$name.files
 done
 
-echo "%%dir %{ghclibdir}" >> %{name}-base%{?_ghcdynlibdir:-devel}.files
-echo "%%dir %{ghcliblib}" >> %{name}-base%{?_ghcdynlibdir:-devel}.files
-echo "%%dir %{ghclibplatform}*" >> %{name}-base%{?_ghcdynlibdir:-devel}.files
+echo "%%dir %{ghclibdir}" >> %{name}-base.files
+echo "%%dir %{ghcliblib}" >> %{name}-base.files
+echo "%%dir %{ghclibplatform}*" >> %{name}-base.files
 
 %ghc_gen_filelists ghc %{ghc_version_override}
 %ghc_gen_filelists ghc-bignum %{ghc_bignum_ver}
@@ -628,7 +631,7 @@ echo "%%dir %{ghclibplatform}*" >> %{name}-base%{?_ghcdynlibdir:-devel}.files
 %ghc_merge_filelist integer-gmp base
 %ghc_merge_filelist rts base
 
-%if "%{?_ghcdynlibdir}" != "%_libdir"
+%if %{with ldsoconf}
 echo "%{_sysconfdir}/ld.so.conf.d/%{name}.conf" >> %{name}-base.files
 %endif
 
@@ -756,7 +759,7 @@ make test
 
 
 %if %{defined ghclibdir}
-%if "%{?_ghcdynlibdir}" != "%_libdir"
+%if %{with ldsoconf}
 %post base -p /sbin/ldconfig
 %postun base -p /sbin/ldconfig
 %endif
@@ -895,6 +898,10 @@ make test
 
 
 %changelog
+* Tue Dec 15 2026 Jens Petersen <petersen@redhat.com> - 10.0.0.20261210-0.3
+- 10.0 rc1
+- https://downloads.haskell.org/ghc/10.0.1-rc1/docs/users_guide/10.0.1-notes.html
+
 * Sat Nov 14 2026 Jens Petersen <petersen@redhat.com> - 10.0.0.20261109-0.2
 - 10.0 alpha2
 - https://downloads.haskell.org/ghc/10.0.1-alpha2/docs/users_guide/10.0.1-notes.html

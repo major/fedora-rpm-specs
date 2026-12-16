@@ -1,6 +1,6 @@
 Name:           gramps
 Version:        6.0.8
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Genealogical Research and Analysis Management Programming System
 
 License: GPL-2.0-or-later
@@ -8,6 +8,8 @@ URL:            https://gramps-project.org/
 Source0:        https://github.com/gramps-project/gramps/archive/v%{version}/gramps-%{version}.tar.gz
 # Allow GExiv2 0.16
 Patch:          https://github.com/gramps-project/gramps/pull/2271.patch
+# Based on https://github.com/gramps-project/gramps/pull/2622
+Patch:          0001-Replace-orjson-with-stdlib-json.patch
 
 BuildArch:	noarch
 
@@ -16,6 +18,13 @@ BuildRequires:  gettext
 BuildRequires:	perl(XML::Parser)
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-gobject
+# Unit test dependencies
+BuildRequires:  gobject-introspection
+BuildRequires:  gtk3
+BuildRequires:  python%{python3_pkgversion}-bsddb3
+BuildRequires:  python%{python3_pkgversion}-jsonschema
+BuildRequires:  python%{python3_pkgversion}-lxml
+BuildRequires:  python%{python3_pkgversion}-pyicu
 BuildRequires:  intltool
 BuildRequires:  libappstream-glib
 
@@ -45,8 +54,7 @@ System) is a GNOME based genealogy program supporting a Python
 based plugin system.
 
 %prep
-%setup -q
-%patch -P0 -p1
+%autosetup -p1
 
 %generate_buildrequires
 %pyproject_buildrequires
@@ -89,6 +97,11 @@ desktop-file-install --delete-original  \
   --dir ${RPM_BUILD_ROOT}%{_datadir}/applications   	\
   build/data/org.gramps_project.Gramps.desktop
 
+%check
+export GDK_BACKEND=-
+export GRAMPS_RESOURCES=.
+%{py3_test_envvars} %{python3} -m unittest discover -p "*_test.py"
+
 %files -f %{name}.lang
 %license COPYING
 %doc AUTHORS COPYING FAQ NEWS TODO example/
@@ -120,6 +133,9 @@ desktop-file-install --delete-original  \
 %{python3_sitelib}/gramps/plugins
 
 %changelog
+* Tue Dec 15 2026 Maxwell G <maxwell@gtmx.me> - 6.0.8-5
+- Replace orjson with stdlib json due to security vulnerability
+
 * Tue Sep 01 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 6.0.8-4
 - Allow GExiv2 0.16
 

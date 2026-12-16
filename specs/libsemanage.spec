@@ -1,15 +1,15 @@
-%define libsepolver 3.12-1
-%define libselinuxver 3.12-1
+%define libsepolver 3.12.1-1
+%define libselinuxver 3.12.1-1
 
 Summary: SELinux binary policy manipulation library
 Name: libsemanage
-Version: 3.12
+Version: 3.12.1
 Release: 1%{?dist}
 License: LGPL-2.1-or-later
 Source0: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/libsemanage-%{version}.tar.gz
 Source1: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/libsemanage-%{version}.tar.gz.asc
 Source2: https://github.com/bachradsusi.gpg
-# git format-patch -N v3.12 -- libsemanage
+# git format-patch -N v3.12.1 -- libsemanage
 # i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
 Patch0001: 0001-libsemanage-backport-sha256-WaterJuice-WjCryptLib-3..patch

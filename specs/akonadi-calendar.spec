@@ -53,6 +53,9 @@ BuildRequires:  python3dist(setuptools)
 # without the driver, #include_next <limits.h> fails to find clang's limits.h
 BuildRequires:  clang
 
+%if 0%{?rhel} && 0%{?rhel} == 10
+BuildRequires:  python3-wheel
+%endif
 
 Obsoletes:      kf5-akonadi-calendar < 24.01.80-1
 

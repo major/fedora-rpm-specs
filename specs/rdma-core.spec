@@ -1,3 +1,14 @@
+%if 0%{?rhel}
+# rpmlint reports files-duplicated-waste for identical files that are not
+# hardlinked. Fedora deduplicates the whole buildroot as part of
+# %%__os_install_post (linkdupes from add-determinism), RHEL buildroots
+# do not, so hardlink the duplicates here. This must run at the end of
+# %%__os_install_post: the debugsource files are created by
+# find-debuginfo.sh during that phase, after %%install, so a call placed
+# in %%install would miss them.
+%global __os_install_post %{expand:%%{?__os_install_post}hardlink -c %%{buildroot}}
+%endif
+
 Name: rdma-core
 Version: 66.0
 Release: %autorelease
@@ -14,6 +25,45 @@ Source: https://github.com/linux-rdma/rdma-core/releases/download/v%{version}/%{
 # If you ever need to change the ranges for patch numbers, do that in the %prep section as well
 # Unconditional patches 1-5000
 Patch0001: 0001-Revert-dracut-do-not-install-dracut-module-in-non-ho.patch
+
+# Selected upstream patches (bugfixes) since v66 that have been merged
+# For each set of commits, a respective pull request link is provided
+# https://github.com/linux-rdma/rdma-core/pull/1795
+Patch2001: 2001-providers-mana-Use-extra-large-power-of-two-WQEs.patch
+Patch2002: 2002-providers-mana-Set-MSN-in-read-response-receive-WQE.patch
+Patch2003: 2003-providers-mana-Create-RC-QPs-with-flags-and-MMQ.patch
+# https://github.com/linux-rdma/rdma-core/pull/1816
+Patch2004: 2004-rxe-Prevent-overflow-in-wr_set_inline_data_list-boun.patch
+# https://github.com/linux-rdma/rdma-core/pull/1852
+Patch2005: 2005-providers-irdma-Serialize-SRQ-ring-updates-during-CQ.patch
+Patch2006: 2006-providers-irdma-Fix-CQ-scrub-for-SRQ-associated-QPs.patch
+Patch2007: 2007-providers-irdma-Release-SRQ-slots-during-CQ-scrub.patch
+Patch2008: 2008-providers-irdma-Check-QP-handle-before-decoding-CQE-.patch
+# https://github.com/linux-rdma/rdma-core/pull/1855
+Patch2009: 2009-pyverbs-Add-legacy-poll-over-an-extended-CQ.patch
+Patch2010: 2010-tests-Fix-VFIO-context-lost-during-init-chain.patch
+Patch2011: 2011-tests-Fix-VFIO-EQ-buffer-init-and-EQE-read-size.patch
+# https://github.com/linux-rdma/rdma-core/pull/1859
+Patch2012: 2012-mlx5-Fix-NULL-pointer-dereference-in-mlx5_free_db.patch
+# https://github.com/linux-rdma/rdma-core/pull/1835
+Patch2013: 2013-neigh-Fix-nl_addr-leak-in-handle_encoded_mac-on-pref.patch
+# https://github.com/linux-rdma/rdma-core/pull/1839
+Patch2014: 2014-libibnetdisc-Add-NULL-check-after-malloc-in-ibnetdis.patch
+# https://github.com/linux-rdma/rdma-core/pull/1840
+Patch2015: 2015-ibacm-Fix-realloc-return-value-without-detecting-nul.patch
+# https://github.com/linux-rdma/rdma-core/pull/1841
+Patch2016: 2016-ibacm-bound-the-resolve_data-index-against-the-array.patch
+# https://github.com/linux-rdma/rdma-core/pull/1843
+Patch2017: 2017-verbs-Fix-UD-pingpong-default-message-size-in-usage.patch
+# https://github.com/linux-rdma/rdma-core/pull/1861
+Patch2018: 2018-verbs-Avoid-copying-padding-into-comp_mask-in-ibv_cm.patch
+# https://github.com/linux-rdma/rdma-core/pull/1825
+Patch2019: 2019-providers-mana-flush-both-queues-on-shared-CQ-errors.patch
+# https://github.com/linux-rdma/rdma-core/pull/1828
+Patch2020: 2020-librdmacm-rsocket-Fix-SOCK_DGRAM-QP-creation-on-Ethe.patch
+# NOTE: excluded PR 1833 since on ELN it fails to install
+# due to lack of pandoc package processing man pages
+
 # Fedora-only patches 9800-9899
 Patch9800: 9800-kernel-boot-Do-not-perform-device-rename-on-OPA-devi.patch
 # RHEL-only patches 9900-9999
@@ -61,6 +111,10 @@ BuildRequires: python-docutils
 
 %if 0%{?fedora} >= 21 || 0%{?rhel} >= 8
 BuildRequires: perl-generators
+%endif
+
+%if 0%{?rhel}
+BuildRequires:    hardlink
 %endif
 
 Requires: %{name}-common = %{version}-%{release}

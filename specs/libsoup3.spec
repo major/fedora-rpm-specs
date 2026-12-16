@@ -7,7 +7,7 @@
 %endif
 
 Name:    libsoup3
-Version: 3.8.1
+Version: 3.8.2
 Release: %autorelease
 Summary: Soup, an HTTP library implementation
 
@@ -162,7 +162,7 @@ install -m 644 -D tests/libsoup.supp %{buildroot}%{_datadir}/libsoup-3.0/libsoup
 %mingw_debug_install_post
 %endif
 
-%ifnarch s390x
+%ifnarch s390x %{ix86}
 %check
 %meson_test
 %endif

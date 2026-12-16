@@ -197,7 +197,7 @@ BuildRequires:  pulseaudio-libs-devel
 BuildRequires:  libicu-devel
 BuildRequires:  perl-interpreter
 Requires:       mozilla-filesystem
-BuildRequires:  dbus-glib-devel
+BuildRequires:  dbus-devel
 Obsoletes:      thunderbird-lightning
 Provides:       thunderbird-lightning
 Obsoletes:      thunderbird-lightning-gdata <= 1:3.3.0.14

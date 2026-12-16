@@ -1,5 +1,5 @@
 Name:		audioreach-conf
-Version:	1.1.3
+Version:	1.3.0
 Release:	%autorelease
 Summary:	AudioReach configuration files
 

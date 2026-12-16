@@ -1,6 +1,6 @@
 Name:           perl-Authen-WebAuthn
-Version:        0.005
-Release:        5%{?dist}
+Version:        0.006
+Release:        1%{?dist}
 Summary:        Library to add Web Authentication support to server applications
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/dist/Authen-WebAuthn
@@ -13,7 +13,7 @@ BuildRequires:  make
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
 BuildRequires:  perl(Carp)
-BuildRequires:  perl(CBOR::XS)
+BuildRequires:  perl(CBOR::XS) >= 1.6
 BuildRequires:  perl(constant)
 BuildRequires:  perl(Crypt::OpenSSL::X509) >= 1.808
 BuildRequires:  perl(Crypt::PK::ECC)
@@ -70,6 +70,9 @@ make test
 
 
 %changelog
+* Tue Dec 15 2026 Xavier Bachelot <xavier@bachelot.org> - 0.006-1
+- Update to 0.006 (RHBZ#2598212)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.005-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

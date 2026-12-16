@@ -1,6 +1,6 @@
 Name:    kwin
 Version: 6.8.4
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: KDE Window manager
 
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND GPL-3.0-or-later AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
@@ -16,6 +16,9 @@ Source10: macros.kwin.in
 
 ## upstream patches
 
+# scene/surfaceitem_wayland: ignore screencast views for primary view selection
+# https://invent.kde.org/plasma/kwin/-/commit/610e4f3b0fa4c97838f28c981321e8ec2068aef2
+Patch0:   610e4f3b0fa4c97838f28c981321e8ec2068aef2.patch
 
 ## proposed patches
 
@@ -294,6 +297,9 @@ sed -i \
 
 
 %changelog
+* Tue Dec 15 2026 Steve Cossette <farchord@gmail.com> - 6.8.4-3
+- Added upstream patch for kwin
+
 * Tue Dec 08 2026 Jan Grulich <jgrulich@redhat.com> - 6.8.4-2
 - Rebuild (qt6)
 

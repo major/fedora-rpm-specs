@@ -390,7 +390,7 @@ Source41: pip-dummy-certifi.patch
 #
 # (Patches taken from github.com/fedora-python/cpython)
 
-# 00251 # 5ac6e7781923cbb3e4606e3bca381a1167d322e5
+# 5ac6e7781923cbb3e4606e3bca381a1167d322e5
 # Change user install location
 #
 # Set values of base and platbase in sysconfig from /usr
@@ -405,9 +405,9 @@ Source41: pip-dummy-certifi.patch
 # see https://bugzilla.redhat.com/2026979 or https://bugzilla.redhat.com/2097183
 #
 # pypa/distutils integration: https://github.com/pypa/distutils/pull/70
-Patch251: 00251-change-user-install-location.patch
+Patch: change-user-install-location.patch
 
-# 00466 # 713a1368544eddd55088d67f88a23ce31722a4cb
+# 713a1368544eddd55088d67f88a23ce31722a4cb
 # Downstream only: Lower XML_COMBINED_VERSION threshold for reparse deferral
 #
 # RHEL 9 expat 2.5.0 has XML_SetReparseDeferralEnabled backported
@@ -424,15 +424,15 @@ Patch251: 00251-change-user-install-location.patch
 #
 # The spec file BuildRequires expat-devel >= 2.5.0-2 to ensure the
 # backported function is available.
-Patch466: 00466-downstream-only-lower-xml_combined_version-threshold-for-reparse-deferral.patch
+Patch: downstream-only-lower-xml_combined_version-threshold-for-reparse-deferral.patch
 
-# 00475 # 91e12ebfb2a88b265f3764a0d852b6fa53b2386a
+# 91e12ebfb2a88b265f3764a0d852b6fa53b2386a
 # CVE-2025-15367
 #
 # Downstream only: Reject control characters in POP3 commands
-Patch475: 00475-cve-2025-15367.patch
+Patch: cve-2025-15367.patch
 
-# 00477 # f9f53e560d161531a0c3476c08ee26b89a628bde
+# f9f53e560d161531a0c3476c08ee26b89a628bde
 # Raise an error when importing stdlib modules compiled for a different Python version
 #
 # This is a downstream workaround "implementing"
@@ -446,11 +446,11 @@ Patch475: 00475-cve-2025-15367.patch
 # _tkinter, _tracemalloc and readline are not calling PyModuleDef_Init,
 # which is modified with this patch, hence they need a
 # direct call to the check function.
-Patch477: 00477-raise-an-error-when-importing-stdlib-modules-compiled-for-a-different-python-version.patch
+Patch: raise-an-error-when-importing-stdlib-modules-compiled-for-a-different-python-version.patch
 
-# 00486 # 5ae0b81b3135319f8d75a886fb7a11fa40ac11f4
+# 5ae0b81b3135319f8d75a886fb7a11fa40ac11f4
 # gh-148646: Add --enable-prebuilt-jit-stencils configure flag
-Patch486: 00486-gh-148646-add---enable-prebuilt-jit-stencils-configure-flag.patch
+Patch: gh-148646-add---enable-prebuilt-jit-stencils-configure-flag.patch
 
 # (New patches go here ^^^)
 #

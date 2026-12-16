@@ -1,6 +1,6 @@
 Name:           python3-mypy
 Version:        1.18.2
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        A static type checker for Python
 
 # The files under lib-python and lib-typing/3.2 are Python-licensed, but this
@@ -29,6 +29,10 @@ BuildRequires:  python3dist(mypy-extensions)
 
 BuildArch:      noarch
 
+# Obsolete the faster-cache extra.
+# This was removed, as it depends on orjson which has serious unpatched security vulnerabilities.
+Obsoletes:      python3-mypy+faster-cache < 1.18.2-7
+
 %description
 Mypy is an optional static type checker for Python.  You can add type
 hints to your Python programs using the upcoming standard for type
@@ -36,7 +40,7 @@ annotations introduced in Python 3.5 beta 1 (PEP 484), and use mypy to
 type check them statically. Find bugs in your programs without even
 running them!
 
-%python_extras_subpkg -n %{name} -i %{python3_sitelib}/mypy-*.dist-info dmypy,mypyc,reports,install-types,faster-cache
+%python_extras_subpkg -n %{name} -i %{python3_sitelib}/mypy-*.dist-info dmypy,mypyc,reports,install-types
 
 %prep
 %autosetup -n mypy-%{version} -p1
@@ -79,6 +83,9 @@ PYTHONPATH=%{buildroot}%{python3_sitelib} \
 %{_mandir}/man1/stubgen.1*
 
 %changelog
+* Fri Dec 11 2026 Maxwell G <maxwell@gtmx.me> - 1.18.2-7
+- Remove and obsolete faster-cache extra due to orjson vulnerability
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.18.2-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

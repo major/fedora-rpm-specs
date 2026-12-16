@@ -3,8 +3,8 @@
 
 # https://github.com/facebook/time
 %global goipath         github.com/facebook/time
-%global date            20261203
-%global commit          8c9ba4bd30cb31d0242e3eaa63284f28eeeb160b
+%global date            20261215
+%global commit          86612352c80827c107da2b257b1f6370530d98fb
 %global shortcommit     %(c=%{commit}; echo ${c:0:7})
 
 %gometa -L -f
@@ -277,6 +277,22 @@ rm -f timestamp/timestamp_linux_test.go
 %{_bindir}/fbclock-daemon
 
 %changelog
+* Tue Dec 15 2026 Oleg Obleukhov <leoleovich@fedoraproject.org> - 0^20261215git8661235-1
+- Update to 20261215 snapshot (8661235)
+- exit when the interface is re-registered (Pablo Mazzini)
+- Add whole-responder Go NTS fuzzers (serve + live UDP) (Matt Hazinski)
+- Fix double-digit datacenters, and don't panic or exit the reconciler on bad data (Alexander Bulimov)
+- Report started firmware upgrades and health check results (Alexander Bulimov)
+- share one fake Calnex across the tests (Shyam Balaji)
+- Print addresses, names and sizes instead of raw bytes (Oleg Obleukhov)
+- fix calnextest lint issue (Shyam Balaji)
+- export measurement data in a single request (Shyam Balaji)
+- sptp: apply the clock quality limits before picking the best GM (#613) (Gabriel Changamire)
+- count v3 reads that meet a write (Yixin Wei)
+- ntpcheck: fail when signfile cannot read the input (#614) (Zain Qureshi)
+- Prometheus stats backend behind -prometheus (Oleg Obleukhov)
+- Run the fbclock synthetic in the daemon with the Prometheus backend (Oleg Obleukhov)
+
 * Fri Dec 04 2026 Oleg Obleukhov <leoleovich@fedoraproject.org> - 0^20261203git8c9ba4b-1
 - Update to 20261203 snapshot (8c9ba4b)
 - sptp: skip unstamped event packets from unknown senders (#610) (Anuj Yamdagni)

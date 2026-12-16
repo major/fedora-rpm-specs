@@ -1,7 +1,7 @@
 %global apiversion 0.0
 
 Name: libzmf
-Version: 0.0.2
+Version: 0.0.3
 Release: %autorelease
 Summary: A library for import of Zoner document formats
 
@@ -21,8 +21,6 @@ BuildRequires: pkgconfig(librevenge-stream-0.0)
 BuildRequires: pkgconfig(libpng)
 BuildRequires: pkgconfig(zlib)
 BuildRequires: make
-
-Patch: libzmf-install-docs.patch
 
 %description
 libzmf is library providing ability to interpret and import Zoner
@@ -56,7 +54,8 @@ Currently supported: SVG, raw.
 %autosetup -p1
 
 %build
-%configure --disable-silent-rules --disable-static --disable-werror
+# libzmf sets -std=c++11, but Boost.Math requires C++14 and ICU C++17 -> enforce C++17
+%configure --disable-silent-rules --disable-static --disable-werror CPPFLAGS=-std=c++17
 sed -i \
     -e 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' \
     -e 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' \

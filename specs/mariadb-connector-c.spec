@@ -14,7 +14,7 @@
 
 
 Name:           mariadb-connector-c
-Version:        3.4.11
+Version:        3.4.12
 Release:        1%{?with_debug:.debug}%{?dist}
 Summary:        MariaDB Native Client library (C driver)
 License:        LGPL-2.1-or-later AND PHP-3.0 AND PHP-3.01 AND LicenseRef-Fedora-Public-Domain

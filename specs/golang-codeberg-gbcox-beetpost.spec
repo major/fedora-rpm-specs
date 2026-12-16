@@ -1,7 +1,7 @@
 %global project beetpost
 %global goipath codeberg.org/gbcox/%{project}
 %global forgeurl https://codeberg.org/gbcox/%{project}/
-%global commit 3923fcba49e30385604381d3f35c2621435be020
+%global commit d653cbd1cd141893698fcb5d65c6539e3d16a7da
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global golicenses LICENSE.md
@@ -12,7 +12,7 @@
 the gap between your local media playback and
 Beetbrainz.}
 
-Version:        1.8.3
+Version:        1.8.4
 
 %if 0%{?buildtag:1}
 %gometa

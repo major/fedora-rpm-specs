@@ -7,7 +7,7 @@
 
 Name:		codeblocks
 Version:	25.03
-Release:	8%{?svnrelease}%{?dist}
+Release:	9%{?svnrelease}%{?dist}
 Summary:	An open source, cross platform, free C++ IDE
 # Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:	GPL-3.0-or-later
@@ -355,6 +355,9 @@ rm -f %{buildroot}/%{pkgdatadir}/docs/index.ini
 
 
 %changelog
+* Tue Dec 15 2026 Dan Horák <dan[at]danny.cz> - 25.03-9
+- rebuilt for astyle 3.6.29
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 25.03-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

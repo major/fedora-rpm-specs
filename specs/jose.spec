@@ -1,5 +1,5 @@
 Name:           jose
-Version:        14
+Version:        16
 Release:        %autorelease
 Summary:        Tools for JSON Object Signing and Encryption (JOSE)
 

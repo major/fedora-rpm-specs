@@ -37,10 +37,8 @@
 # The sha's here likely need to get bumped when bumping dpcpp version
 #   vc-intrinsics    llvm/lib/SYCLLowerIR/CMakeLists.txt   (LLVMGenXIntrinsics_GIT_TAG)
 #   emhash           sycl/cmake/modules/FetchEmhash.cmake  (GIT_TAG)
-#   umf              unified-runtime/source/common/CMakeLists.txt (UMF_TAG)
 %global vc_intrinsics_commit 4fc83e12979096db72c129bd432238d5ca397e4d
 %global emhash_commit 5e131ba09a5290823fe71099d9c35eb5df5345b6
-%global umf_version 1.2.0
 %global ocl_headers_version 2025.07.22
 
 Name:           intel-dpcpp
@@ -49,13 +47,12 @@ Release:        %autorelease
 Summary:        Intel oneAPI DPC++/SYCL LLVM-based compiler
 
 # LLVM: Apache-2.0 WITH LLVM-exception; vendored bits: MIT (vc-intrinsics,
-# emhash), Apache-2.0 WITH LLVM-exception (UMF), BSD-1-Clause (UMF's uthash)
-License:        Apache-2.0 WITH LLVM-exception AND MIT AND NCSA AND BSD-1-Clause%{?rhel: AND Apache-2.0}
+# emhash)
+License:        Apache-2.0 WITH LLVM-exception AND MIT AND NCSA%{?rhel: AND Apache-2.0}
 URL:            https://github.com/intel/llvm
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/llvm-%{version}.tar.gz
 Source10:       https://github.com/intel/vc-intrinsics/archive/%{vc_intrinsics_commit}/vc-intrinsics-%{vc_intrinsics_commit}.tar.gz
 Source11:       https://github.com/ktprime/emhash/archive/%{emhash_commit}/emhash-%{emhash_commit}.tar.gz
-Source12:       https://github.com/oneapi-src/unified-memory-framework/archive/v%{umf_version}/unified-memory-framework-%{umf_version}.tar.gz
 %if 0%{?rhel}
 Source13:       https://github.com/KhronosGroup/OpenCL-Headers/archive/v%{ocl_headers_version}/OpenCL-Headers-%{ocl_headers_version}.tar.gz
 %endif
@@ -83,8 +80,7 @@ BuildRequires:  z3-devel
 BuildRequires:  zlib-ng-compat-devel
 BuildRequires:  libzstd-devel
 BuildRequires:  ncurses-devel
-BuildRequires:  hwloc-devel
-BuildRequires:  tbb-devel
+BuildRequires:  oneapi-umf-devel
 %ifarch x86_64
 BuildRequires:  oneapi-level-zero-devel
 BuildRequires:  intel-level-zero-devel
@@ -99,7 +95,6 @@ BuildRequires:  parallel-hashmap-devel
 Provides:       bundled(llvm-project) = %{llvm_major}
 Provides:       bundled(vc-intrinsics)
 Provides:       bundled(emhash)
-Provides:       bundled(unified-memory-framework) = %{umf_version}
 %if 0%{?rhel}
 Provides:       bundled(opencl-headers) = %{ocl_headers_version}
 %endif
@@ -208,10 +203,9 @@ Headers, CMake config and pkg-config files for the XPTI framework.
 
 # Unpack the vendored dependencies into vendor/, where the FetchContent
 # overrides in %%build point to
-mkdir -p vendor/{vc-intrinsics,emhash,unified-memory-framework}
+mkdir -p vendor/{vc-intrinsics,emhash}
 tar -xzf %{SOURCE10} -C vendor/vc-intrinsics --strip-components=1
 tar -xzf %{SOURCE11} -C vendor/emhash --strip-components=1
-tar -xzf %{SOURCE12} -C vendor/unified-memory-framework --strip-components=1
 %if 0%{?rhel}
 mkdir -p vendor/opencl-headers
 tar -xzf %{SOURCE13} -C vendor/opencl-headers --strip-components=1
@@ -221,8 +215,6 @@ cp -p vendor/opencl-headers/LICENSE LICENSE.opencl-headers
 # Keep bundled notices distinct from LLVM's LICENSE.TXT in the RPM license dir.
 cp -p vendor/vc-intrinsics/LICENSE.md LICENSE.vc-intrinsics
 cp -p vendor/emhash/LICENSE LICENSE.emhash
-cp -p vendor/unified-memory-framework/LICENSE.TXT LICENSE.umf
-cp -p vendor/unified-memory-framework/licensing/third-party-programs.txt NOTICE.umf
 
 %build
 %ifarch x86_64
@@ -257,15 +249,13 @@ export ASMFLAGS="-fcf-protection"
     -DDPCPP_VERSION_PATCH=%{dpcpp_patch} \
     -DPRE_RELEASE=0 \
     -DUR_STATIC_LOADER=ON \
-    -DUR_USE_EXTERNAL_UMF=OFF \
-    -DUMF_BUILD_SHARED_LIBRARY=OFF \
+    -DUR_USE_EXTERNAL_UMF=ON \
 %if 0%{?rhel}
     -DOpenCL_INCLUDE_DIR=$PWD/vendor/opencl-headers \
 %endif
     -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
     -DFETCHCONTENT_SOURCE_DIR_VC-INTRINSICS=$PWD/vendor/vc-intrinsics \
-    -DFETCHCONTENT_SOURCE_DIR_EMHASH=$PWD/vendor/emhash \
-    -DFETCHCONTENT_SOURCE_DIR_UNIFIED-MEMORY-FRAMEWORK=$PWD/vendor/unified-memory-framework
+    -DFETCHCONTENT_SOURCE_DIR_EMHASH=$PWD/vendor/emhash
 
 %cmake_build
 
@@ -297,7 +287,7 @@ find %{buildroot} -mindepth 1 -maxdepth 1 -not -name usr -exec rm -rf {} +
 # so they must live in the default library search path
 mkdir -p %{buildroot}%{_libdir}
 mv %{buildroot}%{dpcpp_prefix}/%{_lib}/lib*_collector.so %{buildroot}%{_libdir}/
-# lib64/ and libexec/ only hold duplicates of lib/ (UR, UMF) and static libs
+# lib64/ and libexec/ only hold duplicates of lib/ (UR) and static libs
 rm -rf %{buildroot}%{dpcpp_prefix}/%{_lib} %{buildroot}%{dpcpp_prefix}/libexec \
        %{buildroot}%{dpcpp_includedir}/xpti
 
@@ -314,9 +304,8 @@ cp -a xpti/include/xpti %{buildroot}%{_includedir}/
 # Remove development artifacts of the private LLVM/clang that we do not ship
 rm -rf %{buildroot}%{dpcpp_libdir}/cmake \
        %{buildroot}%{dpcpp_prefix}/share \
-       %{buildroot}%{dpcpp_includedir}/{llvm,llvm-c,clang,clang-c,clang-tidy,lld,LLVMSPIRVLib,umf,umf.h} \
+       %{buildroot}%{dpcpp_includedir}/{llvm,llvm-c,clang,clang-c,clang-tidy,lld,LLVMSPIRVLib} \
        %{buildroot}%{dpcpp_libdir}/libur_loader.a \
-       %{buildroot}%{dpcpp_libdir}/libumf.a \
        %{buildroot}%{dpcpp_libdir}/libLLVM*.so \
        %{buildroot}%{dpcpp_libdir}/libclang[A-Z]*.so \
        %{buildroot}%{dpcpp_libdir}/libSYCLJITPasses.so \
@@ -440,7 +429,7 @@ LIT_FILTER_OUT+='|esimd|invoke_simd|basic_tests/(interop-level-zero-2020|generic
 
 %files runtime
 %license llvm/LICENSE.TXT
-%license LICENSE.emhash LICENSE.umf NOTICE.umf
+%license LICENSE.emhash
 %if 0%{?rhel}
 %license LICENSE.opencl-headers
 %endif

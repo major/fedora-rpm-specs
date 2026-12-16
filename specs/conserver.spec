@@ -1,5 +1,5 @@
 Name:           conserver
-Version:        8.4.0
+Version:        8.4.1
 Release:        1%{?dist}
 Summary:        Serial console server daemon/client
 
@@ -105,6 +105,9 @@ install -D -m 644 %{SOURCE3} %{buildroot}%{_unitdir}/conserver.service
 %{_mandir}/man1/console.1*
 
 %changelog
+* Tue Dec 15 2026 Lukáš Zaoral <lzaoral@redhat.com> - 8.4.1-1
+- rebase to the latest upstream version (rhbz#2599190)
+
 * Mon Dec 14 2026 Lukáš Zaoral <lzaoral@redhat.com> - 8.4.0-1
 - rebase to the latest upstream release (rhbz#2592767)
 

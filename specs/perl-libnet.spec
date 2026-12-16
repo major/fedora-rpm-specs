@@ -1,4 +1,4 @@
-%global base_version 3.17
+%global base_version 3.18
 
 # Run optional test
 %if ! (0%{?rhel})
@@ -12,7 +12,7 @@
 %bcond_without perl_libnet_enables_ssl
 
 Name:           perl-libnet
-Version:        3.17
+Version:        3.18
 Release:        1%{?dist}
 Summary:        Perl clients for various network protocols
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -127,7 +127,7 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1 </dev/null
 
 %install
 %{make_install}
-%{_fixperms} $RPM_BUILD_ROOT/*
+%{_fixperms} %{buildroot}/*
 # Install tests
 mkdir -p %{buildroot}%{_libexecdir}/%{name}
 cp -a t %{buildroot}%{_libexecdir}/%{name}
@@ -164,6 +164,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Tue Dec 15 2026 Jitka Plesnikova <jplesnik@redhat.com> - 3.18-1
+- 3.18 bump (rhbz#2597385)
+
 * Tue Nov 24 2026 Jitka Plesnikova <jplesnik@redhat.com> - 3.17-1
 - 3.17 bump (rhbz#2580692)
 - Fix CVE-2026-40558 (Net::FTP::pasv() followed the server-supplied IP address in the 227 reply)

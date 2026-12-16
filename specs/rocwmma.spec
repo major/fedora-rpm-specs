@@ -86,7 +86,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        %autorelease
 %endif
 
 Summary:        ROCm Matrix Multiple and Accumulate library
@@ -236,70 +236,4 @@ rm -f %{buildroot}%{pkg_prefix}/bin/rocwmma/*.cmake
 %endif
 
 %changelog
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sat Oct 10 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Mon Sep 21 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Sat Aug 8 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Thu Mar 12 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Add --with preview
-
-* Thu Feb 26 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Increase build memory requirements
-- Fix --with test
-
-* Mon Feb 16 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Change cmake install location
-
-* Tue Jan 27 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Tue Jan 13 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.0-4
-- Fix --with test
-
-* Wed Dec 24 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-3
-- Add --with compat
-
-* Sat Nov 22 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Remove dir tags
-
-* Fri Oct 31 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Sat Oct 11 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.2-1
-- Update to 7.0.2
-
-* Sun Sep 21 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Thu Aug 28 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-4
-- Add Fedora copyright
-
-* Wed Jul 30 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-3
-- Remove -mtls-dialect cflag
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Sun Apr 20 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Mon Feb 17 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-2
-- Remove ninja-build dependency
-
-* Thu Feb 6 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-1
-- Initial package
-
+%autochangelog

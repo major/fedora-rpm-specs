@@ -5,7 +5,7 @@
 %endif
 
 Name:           cppcheck
-Version:        2.22.0
+Version:        2.23.0
 Release:        1%{?dist}
 Summary:        Tool for static C/C++ code analysis
 License:        GPL-3.0-or-later
@@ -107,7 +107,7 @@ install -D -p -m 644 gui/cppcheck-gui.png %{buildroot}%{_datadir}/pixmaps/cppche
 install -D -p -m 644 gui/help/online-help.qhc %{buildroot}%{_datadir}/Cppcheck/help/online-help.qhc
 install -D -p -m 644 gui/help/online-help.qch %{buildroot}%{_datadir}/Cppcheck/help/online-help.qch
 # Install htmlreport
-install -D -p -m 755 htmlreport/cppcheck-htmlreport %{buildroot}%{_bindir}/cppcheck-htmlreport
+install -D -p -m 755 reports/htmlreport/cppcheck-htmlreport %{buildroot}%{_bindir}/cppcheck-htmlreport
 # Restore execute permission of python files
 grep -l "#\!/usr/bin/env python3" %{buildroot}%{_datadir}/Cppcheck/addons/*.py | xargs chmod +x
 
@@ -137,6 +137,9 @@ grep -l "#\!/usr/bin/env python3" %{buildroot}%{_datadir}/Cppcheck/addons/*.py |
 %{_bindir}/cppcheck-htmlreport
 
 %changelog
+* Tue Dec 15 2026 Gwyn Ciesla <gwync@protonmail.com> - 2.23.0-1
+- 2.23.0
+
 * Sat Sep 19 2026 Gwyn Ciesla <gwync@protonmail.com> - 2.22.0-1
 - 2.22.0
 

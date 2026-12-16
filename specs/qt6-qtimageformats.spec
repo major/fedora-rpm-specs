@@ -9,7 +9,7 @@
 Summary: Qt6 - QtImageFormats component
 Name:    qt6-%{qt_module}
 Version: 6.12.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 Url:     http://www.qt.io
@@ -59,7 +59,7 @@ rm -rv src/3rdparty
 
 
 %build
-%cmake_qt6 -DFEATURE_mng=ON
+%cmake_qt6 -DFEATURE_mng=ON -DFEATURE_jasper=ON
 
 %cmake_build
 
@@ -77,11 +77,15 @@ rm -rv src/3rdparty
 %{_qt6_plugindir}/imageformats/libqtiff.so
 %{_qt6_plugindir}/imageformats/libqwbmp.so
 %{_qt6_plugindir}/imageformats/libqicns.so
+%{_qt6_plugindir}/imageformats/libqjp2.so
 %{_qt6_plugindir}/imageformats/libqwebp.so
 %{_qt6_libdir}/cmake/Qt6/*.cmake
 %{_qt6_libdir}/cmake/Qt6Gui/*.cmake
 
 %changelog
+* Mon Dec 14 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 6.12.1-2
+- Restore JPEG-2000 plugin
+
 * Thu Dec 03 2026 Jan Grulich <jgrulich@redhat.com> - 6.12.1-1
 - 6.12.1
 

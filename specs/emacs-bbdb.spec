@@ -1,8 +1,8 @@
 %define lispdir %{_emacs_sitelispdir}/bbdb
 
 Name:           emacs-bbdb
-Version:        3.2.2b
-Release:        %autorelease -s 20220729git1b121e9
+Version:        3.2.2d^1.git53e8ba0
+Release:        %autorelease
 Epoch:          1
 Summary:        A contact management utility for use with Emacs
 Summary(sv):    Ett verktyg för att hantera kontakter i Emacs
@@ -10,24 +10,21 @@ Summary(sv):    Ett verktyg för att hantera kontakter i Emacs
 License:        GPL-3.0-or-later AND GFDL-1.3-or-later
 URL:            http://savannah.nongnu.org/projects/bbdb/
 
-# Releases are somewhat sporadic. Using the lates commit seems more
-# reliable. The forgemeta macros don't support Savannah. Use the following
+# Releases are very sporadic. Using the latest commit is better.
+#
+# The forgemeta macros don't support Savannah. Use the following
 # commands to generate the tarball:
-#   git clone --depth=1 https://git.savannah.gnu.org/git/bbdb.git
-#   tar cJ --exclude=.git --file=bbdb-20201013.tar.xz bbdb
-Source0:	bbdb-20220729.tar.xz
+#   git clone --depth=1 https://https.git.savannah.gnu.org/git/bbdb.git
+#   tar cJ --exclude=.git --file=bbdb-$(date +%Y%m%d).tar.xz bbdb
+Source0:	bbdb-20261215.tar.xz
 Source1:	emacs-bbdb.metainfo.xml
 Patch0:		bbdb-3.2-migrate-fix.patch
 Patch1:		bbdb-3.2-mh-folder-mode-fix.patch
-# https://lists.nongnu.org/archive/html/bbdb-user/2023-03/msg00000.html
-Patch2:         bbdb-compiler-warnings.patch
 
 BuildArch:      noarch
 BuildRequires:  autoconf automake emacs info texinfo texinfo-tex
 BuildRequires:	libappstream-glib
-BuildRequires:  emacs-vm
-
-BuildRequires: make
+BuildRequires:  make
 
 Requires:       emacs(bin) >= %{_emacs_version}
 
@@ -51,17 +48,22 @@ och VM).  BBDB går att anpassa fullständigt.
 
 %build
 ./autogen.sh
-%configure --with-lispdir=%{_emacs_sitelispdir}/bbdb --with-vm-dir=%{_emacs_sitelispdir}/vm
+%configure --with-lispdir=%{_emacs_sitelispdir}/bbdb
 
 # Note: make %{?_smp_mflags} fails.
 make all
 
 %install
 make DESTDIR=%{buildroot} install
+# The generated loaddefs don't include a lexical binding declaration.
+# This is fixed in the devel branch, but not yet in master
+sed --in-place '1i;;; Big Brother DataBase -*- lexical-binding: t -*-' \
+  %{buildroot}/%{lispdir}/bbdb-loaddefs.el
 
 # Create and install init file
 install -d $RPM_BUILD_ROOT%{_emacs_sitestartdir}
 cat > $RPM_BUILD_ROOT%{_emacs_sitestartdir}/bbdb-init.el << EOF
+;;; bbdb.el --- Big Brother DataBase -*- lexical-binding: t -*-
 (require 'bbdb-loaddefs)
 EOF
 

@@ -26,6 +26,9 @@ Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submod
 Source1: qt3dcore-config-multilib_p.h
 
 Patch0:  qt3d-assimp-fix-build.patch
+%if 0%{?rhel} >= 11
+Patch1:  qt3d-assimp-fix-build-with-gcc16-ppc64le.patch
+%endif
 
 BuildRequires: gcc-c++
 BuildRequires: cmake

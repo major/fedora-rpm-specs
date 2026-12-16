@@ -23,7 +23,12 @@ BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  cmake(Qt6Network)
 BuildRequires:  cmake(Qt6PrintSupport)
 
-BuildRequires:  gpgmepp-devel
+# Use gpgme2 for epel10
+%if 0%{?rhel} && 0%{?rhel} == 10
+BuildRequires:  gpgme2pp-devel
+%else
+BuildRequires:  gpgmepp-devel >= 1.7.1
+%endif
 BuildRequires:  cmake(QGpgmeQt6)
 BuildRequires:  libassuan2-devel
 

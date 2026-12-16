@@ -1,8 +1,8 @@
-%define libselinuxver 3.12-1
+%define libselinuxver 3.12.1-1
 
 Summary: SELinux Translation Daemon
 Name: mcstrans
-Version: 3.12
+Version: 3.12.1
 Release: 1%{?dist}
 License: GPL-2.0-or-later
 Url: https://github.com/SELinuxProject/selinux/wiki
@@ -11,7 +11,7 @@ Source0: https://github.com/SELinuxProject/selinux/releases/download/v%{version}
 Source1: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/mcstrans-%{version}.tar.gz.asc
 Source2: https://github.com/bachradsusi.gpg
 Source3: secolor.conf.8
-# fedora-selinux/selinux: git format-patch -N v3.12 -- mcstrans
+# fedora-selinux/selinux: git format-patch -N v3.12.1 -- mcstrans
 # i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
 # Patch list end

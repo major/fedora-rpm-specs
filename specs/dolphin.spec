@@ -5,11 +5,10 @@
 %global tests 1
 %endif
 
-
 Name:           dolphin
 Summary:        KDE File Manager
 Version:        26.12.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 
 License:        BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-3.0-only AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only)
 URL:            https://invent.kde.org/system/dolphin
@@ -172,6 +171,9 @@ xvfb-run -a bash -c "%ctest" || :
 
 
 %changelog
+* Tue Dec 15 2026 Troy Dawson <tdawson@redhat.com> - 26.12.0-2
+- Rebuild for qt6 update
+
 * Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
 - 26.12.0
 

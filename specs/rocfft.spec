@@ -124,6 +124,8 @@
   -DCMAKE_C_COMPILER=%rocmllvm_bindir/amdclang \\\
   -DCMAKE_CXX_COMPILER=%rocmllvm_bindir/amdclang++ \\\
   -DCMAKE_CXX_FLAGS="--rtlib=compiler-rt --unwindlib=libgcc" \\\
+  -DCMAKE_CXX_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \\\
+  -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \\\
   -DCMAKE_INSTALL_LIBDIR=%{pkg_libdir} \\\
   -DCMAKE_INSTALL_PREFIX=%{pkg_prefix} \\\
   -DCMAKE_LINKER=%rocmllvm_bindir/ld.lld \\\
@@ -142,7 +144,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        2%{?dist}
 %endif
 Summary:        ROCm Fast Fourier Transforms (FFT) library
 License:        MIT AND BSD-3-Clause
@@ -299,6 +301,9 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/rocfft/LICENSE.md
 %endif
 
 %changelog
+* Tue Dec 15 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
+- Remove device debugging
+
 * Fri Nov 27 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
 - Update to 10.2
 

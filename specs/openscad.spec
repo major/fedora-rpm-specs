@@ -29,6 +29,9 @@ Patch5:         CVE-2022-0497.patch
 Patch6:         %{name}-2021.01-cgal6-cpp17.patch
 # https://github.com/openscad/openscad/commit/cc51ea0a0dd14075df0f9af09ed4e20cce7fcb4c
 Patch7:         %{name}-boost1.90.patch
+# CGAL 6.3 removed the deprecated CGAL::Color alias
+# Backported from https://github.com/openscad/openscad/commit/8e9e87f54d2a270c66e7925a022b548668b55171
+Patch8:         %{name}-cgal6.3-color.patch
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}

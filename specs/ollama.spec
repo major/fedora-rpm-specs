@@ -197,7 +197,7 @@ sed -i 's@zTail = strrchr@zTail = (char \*)strrchr@' vendor/github.com/mattn/go-
 
 %build
 %if %{with rocm}
-export HIPCC_COMPILE_FLAGS_APPEND="--offload-compress -Wno-unused-command-line-argument"
+export HIPCC_COMPILE_FLAGS_APPEND="--offload-compress -Wno-unused-command-line-argument -Xarch_device -O3 -Xarch_device -g0"
 %endif
 %cmake %{cmake_config}
 %cmake_build

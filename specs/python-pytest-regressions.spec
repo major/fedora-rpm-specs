@@ -1,7 +1,7 @@
 %global giturl  https://github.com/ESSS/pytest-regressions
 
 Name:           python-pytest-regressions
-Version:        2.11.0
+Version:        3.0.0
 Release:        %autorelease
 Summary:        Pytest fixtures for writing regression tests
 
@@ -82,12 +82,7 @@ rst2html --no-datestamp README.rst README.html
 rm doc/_build/html/.buildinfo
 
 %check
-# Adapt the expected ndarray type on s390x
-# https://github.com/ESSS/pytest-regressions/issues/156
-if [ $(uname -m) = s390x ]; then
-  sed -i 's/int64/<i8/' tests/test_ndarrays_regression.py
-fi
-%pytest
+%pytest -v
 
 %files -n python3-pytest-regressions -f %{pyproject_files}
 %doc CHANGELOG.html README.html

@@ -1,7 +1,7 @@
 %global libauditver     4.0
-%global libsepolver     3.12-1
-%global libsemanagever  3.12-1
-%global libselinuxver   3.12-1
+%global libsepolver     3.12.1-1
+%global libsemanagever  3.12.1-1
+%global libselinuxver   3.12.1-1
 
 %global generatorsdir %{_prefix}/lib/systemd/system-generators
 
@@ -10,7 +10,7 @@
 
 Summary: SELinux policy core utilities
 Name:    policycoreutils
-Version: 3.12
+Version: 3.12.1
 Release: 1%{?dist}
 License: GPL-2.0-or-later
 # https://github.com/SELinuxProject/selinux/wiki/Releases
@@ -38,7 +38,7 @@ Source22: selinux-gui.zip
 # wlc --key <apikey> --url https://translate.fedoraproject.org/api/ download selinux/sandbox --output ./
 Source23: selinux-sandbox.zip
 # https://github.com/fedora-selinux/selinux
-# $ git format-patch -N v3.12 -- policycoreutils python gui sandbox dbus semodule-utils restorecond
+# $ git format-patch -N v3.12.1 -- policycoreutils python gui sandbox dbus semodule-utils restorecond
 # $ for j in [0-9]*.patch; do printf "Patch%s: %s\n" ${j/-*/} $j; done
 # Patch list start
 Patch0001: 0001-Don-t-be-verbose-if-you-are-not-on-a-tty.patch

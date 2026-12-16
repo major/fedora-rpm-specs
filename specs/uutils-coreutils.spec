@@ -11,7 +11,7 @@
 %global _smp_tasksize_proc 8192
 
 Name:           uutils-coreutils
-Version:        0.8.0
+Version:        0.9.0
 Release:        %autorelease
 Summary:        GNU coreutils reimplementation in Rust
 
@@ -63,24 +63,21 @@ Source:         https://github.com/uutils/coreutils/archive/%{version}/%{name}-%
 # drop benchmark targets and benchmark-specific dependencies (downstream-only)
 Patch:          0001-Drop-benchmark-specific-dependencies.patch
 
-# loosen notify version bound from =8.2.0 to 8.2.0 and drop macos_kqueue feature
-# loosen selinux version bound from =0.6.0 to 0.6.0
 # update zip to 9: https://github.com/uutils/coreutils/commit/33a2889a6
 # allow rstest through 0.29:
 #   https://github.com/uutils/coreutils/commit/99651738f923782e1d398232de077814b6dbefd9
-Patch:          0002-Update-and-relax-dependencies-notify-rstest-selinux-.patch
-
-# backport update to ctor v1:
-# v0.8  ->  v0.9: https://github.com/uutils/coreutils/commit/761add4
-# v0.9  -> v0.10: https://github.com/uutils/coreutils/commit/66a7f8b
-# v0.10 -> v0.11: https://github.com/uutils/coreutils/commit/9132884
-# v0.11 -> v0.12: https://github.com/uutils/coreutils/commit/99d3620
-# v0.12 -> v1:    https://github.com/uutils/coreutils/commit/17cb678
-Patch:          0003-Update-ctor-dependency-from-v0.8-to-v1.patch
+Patch:          0002-Update-and-relax-dependencies-rstest-zip.patch
 
 # backport upstream patch to fix compiling uu_stty on ppc64le:
 # https://github.com/uutils/coreutils/commit/5beb621e8d0618f88e4dd4702f94d3f038f69355
-Patch:          0004-stty-backport-fix-for-build-failure-on-ppc64le.patch
+Patch:          0003-stty-backport-fix-for-build-failure-on-ppc64le.patch
+
+# relax exacl dependency to allow both v0.12 and v0.13
+# downstream-only: exacl dependency dropped entirely from uu_cp v0.10.0+
+Patch:          0004-Relax-exacl-dependency-to-allow-both-v0.12-and-v0.13.patch
+
+# drop macOS-specific notify/macos_kqueue flag (downstream-only)
+Patch:          0005-Drop-macos_kqueue-feature-from-the-notify-dependency.patch
 
 ExcludeArch:    %{ix86}
 

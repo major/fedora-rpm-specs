@@ -15,8 +15,7 @@ Summary:        Library for AMD SEV
 License:        Apache-2.0
 URL:            https://crates.io/crates/sev
 Source:         %{crates_source}
-
-Patch1:         deps.diff
+Patch2:         deps.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

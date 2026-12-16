@@ -6,7 +6,7 @@
 %bcond_without docs
 
 Name:           avrdude
-Version:        8.2
+Version:        8.3
 Release:        %autorelease
 Summary:        Software for programming Atmel AVR Microcontroller
 

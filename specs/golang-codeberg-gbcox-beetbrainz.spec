@@ -1,7 +1,7 @@
 %global project beetbrainz
 %global goipath codeberg.org/gbcox/%{project}
 %global forgeurl https://codeberg.org/gbcox/%{project}/
-%global commit d68689ad1b090c9e4eac5f44bf99d9104a919842
+%global commit b6d0ae916a901f644b710d66d9ce066e4b0f5692
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global golicenses LICENSE.md
@@ -12,7 +12,7 @@
 the gap between your media server playback and your MusicBrainz
 scrobbling via ListenBrainz.}
 
-Version:        1.13.2
+Version:        1.14.0
 
 %if 0%{?buildtag:1}
 %gometa

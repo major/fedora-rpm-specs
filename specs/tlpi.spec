@@ -1,5 +1,5 @@
 Name:		tlpi
-Version:	260523
+Version:	261213
 Release:	%autorelease
 Summary:	Utilities to display namespaces and control groups
 

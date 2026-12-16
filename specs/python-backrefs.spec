@@ -2,7 +2,7 @@
 %global pypi_name backrefs
 
 Name:           python-%{pypi_name}
-Version:        8.3.1
+Version:        8.3.2
 Release:        1%{?dist}
 Summary:        A wrapper around re and regex that adds additional back references
 
@@ -63,6 +63,9 @@ py.test-3
 %doc README.md
 
 %changelog
+* Tue Dec 15 2026 Parag Nemade <pnemade AT redhat DOT com> - 8.3.2-1
+- Update to 8.3.2 version (#2597689)
+
 * Mon Nov 23 2026 Parag Nemade <pnemade AT redhat DOT com> - 8.3.1-1
 - Update to 8.3.1 version (#2578253)
 

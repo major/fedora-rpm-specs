@@ -4,7 +4,7 @@
 %global gitversion 58abea394
 
 Name:           libinput
-Version:        1.32.0
+Version:        1.33.0
 Release:        1%{?gitdate:.%{gitdate}git%{gitversion}}%{?dist}
 Summary:        Input device library
 
@@ -161,6 +161,9 @@ intended to be run by users.
 
 
 %changelog
+* Tue Dec 15 2026 Peter Hutterer <peter.hutterer@redhat.com> - 1.33.0-1
+- libinput 1.33.0
+
 * Thu Sep 17 2026 Peter Hutterer <peter.hutterer@redhat.com> - 1.32.0-1
 - libinput 1.32.0
 

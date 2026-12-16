@@ -1,25 +1,17 @@
 # Enable optional MLDBM support
-%if 0%{?rhel}
-%bcond_with perl_IO_All_enables_mldbm
-%else
-%bcond_without perl_IO_All_enables_mldbm
-%endif
+%bcond perl_IO_All_enables_mldbm %{undefined rhel}
 # Run optional test
 %bcond_without perl_IO_All_enables_optional_test
-# Run extra test
-%if 0%{?rhel}
-%bcond_with perl_IO_All_enables_extra_test
-%else
-%bcond_without perl_IO_All_enables_extra_test
-%endif
 
 Name:           perl-IO-All
 Version:        0.87
-Release:        27%{?dist}
+Release:        28%{?dist}
 Summary:        IO::All Perl module
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/IO-All
 Source0:        https://cpan.metacpan.org/authors/id/F/FR/FREW/IO-All-%{version}.tar.gz
+# The patch is for *-tests package
+Patch0:         0001-Rename_internal_test_name.patch
 BuildArch:      noarch
 # Module Build
 BuildRequires:  coreutils
@@ -27,6 +19,7 @@ BuildRequires:  findutils
 BuildRequires:  make
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
+BuildRequires:  perl(Config)
 BuildRequires:  perl(ExtUtils::MakeMaker)
 # Module Runtime
 BuildRequires:  perl(Carp)
@@ -54,7 +47,6 @@ BuildRequires:  perl(Tie::File)
 BuildRequires:  perl(warnings)
 # Test Suite
 BuildRequires:  perl(base)
-BuildRequires:  perl(Config)
 BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(diagnostics)
 BuildRequires:  perl(Exporter)
@@ -71,10 +63,6 @@ BuildRequires:  perl(vars)
 # Optional Tests
 BuildRequires:  perl(PerlIO::encoding)
 %endif
-%if %{with perl_IO_All_enables_extra_test}
-# Extra Tests
-BuildRequires:  perl(Test::Pod) >= 1.41
-%endif
 # Runtime
 Requires:       perl(File::Copy)
 Requires:       perl(File::MimeInfo)
@@ -87,6 +75,10 @@ Recommends:     perl(MLDBM)
 Requires:       perl(Tie::File)
 Requires:       perl(warnings)
 
+# Remove private test modules
+%global __provides_exclude_from %{?__provides_exclude_from:%__provides_exclude_from|}^%{_libexecdir}
+%global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\((IO_All_Test|IO_Dumper)\\)$
+
 %description
 The IO::All object is a proxy for IO::File, IO::Dir, IO::Socket,
 IO::String, Tie::File, File::Spec, File::Path and File::ReadBackwards; as
@@ -95,26 +87,50 @@ found in these classes and in IO::Handle (which they inherit from). IO::All
 adds dozens of other helpful idiomatic methods including file stat and
 manipulation functions.
 
+%package tests
+Summary:        Tests for %{name}
+Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       perl-Test-Harness
+
+%description tests
+Tests from %{name}. Execute them
+with "%{_libexecdir}/%{name}/test".
+
 %prep
 %setup -q -n IO-All-%{version}
+%patch -P0 -p1
 find -type f -perm /0100 -name '*.pm' -exec chmod -c a-x {} \;
+# Help generators to recognize Perl scripts
+for F in t/*.t; do
+    perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!.*perl\b}{$Config{startperl}}' "$F"
+    chmod +x "$F"
+done
 
 %build
-perl Makefile.PL INSTALLDIRS=vendor
-make %{?_smp_mflags}
+perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
+%{make_build}
 
 %install
-make pure_install DESTDIR=%{buildroot}
-find %{buildroot} -type f -name .packlist -delete
+%{make_install}
 %{_fixperms} -c %{buildroot}
+# Install tests
+mkdir -p %{buildroot}%{_libexecdir}/%{name}
+cp -a t %{buildroot}%{_libexecdir}/%{name}
+rm -f %{buildroot}%{_libexecdir}/%{name}/t/author-pod-syntax.t
+# Use lib directory for testing purposes
+mkdir -p %{buildroot}%{_libexecdir}/%{name}/lib/IO
+cp -a lib/IO/All.pod %{buildroot}%{_libexecdir}/%{name}/lib/IO
+# Remove 000-compile-modules.t which is testing on t/lib dir which we haven't.
+rm -f %{buildroot}%{_libexecdir}/%{name}/t/000-compile-modules.t
+cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
+#!/bin/sh
+cd %{_libexecdir}/%{name} && exec prove -I . -j "$(getconf _NPROCESSORS_ONLN)"
+EOF
+chmod +x %{buildroot}%{_libexecdir}/%{name}/test
 
 %check
-%if %{with perl_IO_All_enables_extra_test}
-RELEASE_TESTING=1
-%else
-unset RELEASE_TESTING
-%endif
-make %{?_smp_mflags} test
+unset AUTHOR_TESTING
+%{make_build} test
 
 %files
 %license LICENSE
@@ -133,7 +149,13 @@ make %{?_smp_mflags} test
 %{_mandir}/man3/IO::All::String.3*
 %{_mandir}/man3/IO::All::Temp.3*
 
+%files tests
+%{_libexecdir}/%{name}
+
 %changelog
+* Tue Dec 15 2026 Jitka Plesnikova <jplesnik@redhat.com> - 0.87-28
+- Package tests
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.87-27
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

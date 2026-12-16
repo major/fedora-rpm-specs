@@ -5,7 +5,7 @@
 
 # github repo with selinux-policy sources
 %global giturl https://github.com/fedora-selinux/selinux-policy
-%global commit 1e9d58947ce759cc2465e96686688a2423ecfe1e
+%global commit 5cf7161008aa7f34ce3939993e10b027d547fdcd
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define distro redhat
@@ -19,7 +19,7 @@
 %define STABLEVER 42.10
 Summary: SELinux policy configuration
 Name: selinux-policy
-Version: 45.32
+Version: 45.33
 Release: 1%{?dist}
 License: GPL-2.0-or-later
 VCS: git:https://github.com/fedora-selinux/selinux-policy.git

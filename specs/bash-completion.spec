@@ -2,10 +2,10 @@
 %bcond_with tests
 # The *.py files we ship are not python scripts, #813651
 %global _python_bytecompile_errors_terminate_build 0
-%define upstream_version 2.18.0
+%define upstream_version 2.19.0
 
 Name:           bash-completion
-Version:        2.18
+Version:        2.19
 Release:        1%{?dist}
 Epoch:          1
 Summary:        Programmable completion for Bash
@@ -93,6 +93,10 @@ make -C completions check
 %{_datadir}/pkgconfig/bash-completion.pc
 
 %changelog
+* Tue Dec 15 2026 Siteshwar Vashisht <svashisht@redhat.com> - 1:2.19-1
+- Update to version 2.19
+  Resolves: #2591572
+
 * Thu Jul 23 2026 Siteshwar Vashisht <svashisht@redhat.com> - 1:2.18-1
 - Update to version 2.18
   Resolves: #2499654

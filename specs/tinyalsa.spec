@@ -1,14 +1,16 @@
+%global commitdate 20261209
+%global commit 0310596b6a50ac413fb8bfaa66385c4f01e8debb
+%global shortcommit %(c=%{commit}; echo ${c:0:7})
+
 Name:		tinyalsa
-Version:	2.0.0
+Version:	2.0.0^git%{commitdate}.%{shortcommit}
 Release:	%autorelease
 Summary:	A small library to interface with ALSA in the Linux kernel
 
 License:	BSD-3-Clause
 URL:		https://github.com/tinyalsa/tinyalsa
-Source:		%{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-
-# https://github.com/tinyalsa/tinyalsa/pull/216
-Patch0:		216.patch
+%dnl Source:		%{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+Source:		%{url}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
 
 ExcludeArch:	%{ix86}
 
@@ -27,7 +29,7 @@ The %{name}-devel package contains libraries and header files for
 applications that use %{name}.
 
 %prep
-%autosetup -p1
+%autosetup -n %{name}-%{commit}
 
 %conf
 %meson

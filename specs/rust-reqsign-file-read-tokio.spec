@@ -5,7 +5,7 @@
 %global crate reqsign-file-read-tokio
 
 Name:           rust-reqsign-file-read-tokio
-Version:        3.0.9
+Version:        4.0.0
 Release:        %autorelease
 Summary:        Tokio-based file reader implementation for reqsign
 

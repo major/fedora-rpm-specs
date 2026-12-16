@@ -27,7 +27,7 @@
 
 # This can be slightly different than %%{version}.
 # For example, it has dash instead of tilde for release candidates.
-%global package_version 1.6.0
+%global package_version 1.6.1
 
 %global gocryptfs_version 2.6.1
 %global squashfuse_version 0.6.5
@@ -49,7 +49,7 @@
 
 Summary: Application and environment virtualization formerly known as Singularity
 Name: apptainer
-Version: 1.6.0
+Version: 1.6.1
 Release: 1%{?dist}
 # See LICENSE.md for first party code (BSD-3-Clause and BSD-3-Clause-LBNL)
 # See LICENSE_THIRD_PARTY.md for incorporated code (Apache-2.0)
@@ -168,7 +168,7 @@ Provides: bundled(golang(github.com/creack/pty)) = v1.1.24
 Provides: bundled(golang(github.com/cyberphone/json_canonicalization)) = v0.0.0_20241213102144_19d51d7fe467
 Provides: bundled(golang(github.com/cyphar/filepath_securejoin)) = v0.7.0
 Provides: bundled(golang(github.com/distribution/reference)) = v0.6.0
-Provides: bundled(golang(github.com/docker/cli)) = v29.10.0+incompatible
+Provides: bundled(golang(github.com/docker/cli)) = v29.10.1+incompatible
 Provides: bundled(golang(github.com/docker/distribution)) = v2.8.3+incompatible
 Provides: bundled(golang(github.com/docker/docker)) = v28.5.2+incompatible
 Provides: bundled(golang(github.com/docker/docker_credential_helpers)) = v0.9.10
@@ -217,19 +217,19 @@ Provides: bundled(golang(github.com/moby/moby/client)) = v0.6.3
 Provides: bundled(golang(github.com/moby/patternmatcher)) = v0.6.1
 Provides: bundled(golang(github.com/moby/sys/atomicwriter)) = v0.1.0
 Provides: bundled(golang(github.com/moby/sys/capability)) = v0.5.0
-Provides: bundled(golang(github.com/moby/sys/mountinfo)) = v0.7.2
+Provides: bundled(golang(github.com/moby/sys/mountinfo)) = v0.7.3
 Provides: bundled(golang(github.com/moby/sys/sequential)) = v0.7.0
-Provides: bundled(golang(github.com/moby/sys/user)) = v0.5.0
+Provides: bundled(golang(github.com/moby/sys/user)) = v0.5.1
 Provides: bundled(golang(github.com/moby/sys/userns)) = v0.2.1
 Provides: bundled(golang(github.com/modern_go/concurrent)) = v0.0.0_20180306012644_bacd9c7ef1dd
 Provides: bundled(golang(github.com/modern_go/reflect2)) = v1.0.3_0.20250322232337_35a7c28c31ee
 Provides: bundled(golang(github.com/morikuni/aec)) = v1.1.0
 Provides: bundled(golang(github.com/munnerz/goautoneg)) = v0.0.0_20191010083416_a7dc8b61c822
 Provides: bundled(golang(github.com/networkplumbing/go_nft)) = v0.4.0
-Provides: bundled(golang(github.com/opencontainers/cgroups)) = v0.1.1
+Provides: bundled(golang(github.com/opencontainers/cgroups)) = v0.1.2
 Provides: bundled(golang(github.com/opencontainers/go_digest)) = v1.0.0
 Provides: bundled(golang(github.com/opencontainers/image_spec)) = v1.1.1
-Provides: bundled(golang(github.com/opencontainers/runc)) = v1.5.3
+Provides: bundled(golang(github.com/opencontainers/runc)) = v1.6.0
 Provides: bundled(golang(github.com/opencontainers/runtime_spec)) = v1.3.0
 Provides: bundled(golang(github.com/opencontainers/runtime_tools)) = v0.9.1_0.20260316125833_8a4db579f5c8
 Provides: bundled(golang(github.com/opencontainers/selinux)) = v1.15.1
@@ -282,10 +282,10 @@ Provides: bundled(golang(go.podman.io/image/v5)) = v5.42.1
 Provides: bundled(golang(go.podman.io/storage)) = v1.65.1
 Provides: bundled(golang(go.yaml.in/yaml/v3)) = v3.0.5
 Provides: bundled(golang(go.yaml.in/yaml/v4)) = v4.0.0
-Provides: bundled(golang(golang.org/x/crypto)) = v0.59.0
-Provides: bundled(golang(golang.org/x/net)) = v0.62.0
+Provides: bundled(golang(golang.org/x/crypto)) = v0.60.0
+Provides: bundled(golang(golang.org/x/net)) = v0.63.0
 Provides: bundled(golang(golang.org/x/sync)) = v0.25.0
-Provides: bundled(golang(golang.org/x/sys)) = v0.50.0
+Provides: bundled(golang(golang.org/x/sys)) = v0.51.0
 Provides: bundled(golang(golang.org/x/term)) = v0.48.0
 Provides: bundled(golang(golang.org/x/text)) = v0.44.0
 Provides: bundled(golang(google.golang.org/genproto/googleapis/api)) = v0.0.0_20260825221802_da73d73af1c5
@@ -546,6 +546,9 @@ fi
 %attr(4755, root, root) %{_libexecdir}/%{name}/bin/starter-suid
 
 %changelog
+* Tue Dec 15 2026 Dave Dykstra <dwd@cern.ch> - 1.6.1
+- Update to upstream 1.6.1
+
 * Tue Dec  1 2026 Dave Dykstra <dwd@cern.ch> - 1.6.0
 - Update to upstream 1.6.0
 

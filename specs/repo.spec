@@ -1,5 +1,5 @@
 Name:           repo
-Version:        2.74.1
+Version:        2.75
 Release:        %autorelease
 Summary:        Repository management tool built on top of git
 

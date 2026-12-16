@@ -1,7 +1,7 @@
-%global libsepolver 3.12-1
+%global libsepolver 3.12.1-1
 
 Name:           secilc
-Version:        3.12
+Version:        3.12.1
 Release:        1%{?dist}
 Summary:        The SELinux CIL Compiler
 
@@ -11,7 +11,7 @@ VCS:            git:https://github.com/SELinuxProject/selinux.git
 Source0:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/secilc-%{version}.tar.gz
 Source1:        https://github.com/SELinuxProject/selinux/releases/download/v%{version}/secilc-%{version}.tar.gz.asc
 Source2:        https://github.com/bachradsusi.gpg
-# fedora-selinux/selinux: git format-patch -N v3.12 -- secilc
+# fedora-selinux/selinux: git format-patch -N v3.12.1 -- secilc
 # i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
 # Patch list end

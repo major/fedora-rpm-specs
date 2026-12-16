@@ -9,7 +9,7 @@
 
 Name:		owfs
 Version:	3.2p4
-Release:	16%{?dist}
+Release:	17%{?dist}
 Summary:	1-Wire Virtual File System
 
 # some parts licensed differently, see http://owfs.org/index.php?page=license
@@ -371,6 +371,9 @@ install -m0644 -D owfs.sysusers.conf %{buildroot}%{_sysusersdir}/owfs.conf
 
 
 %changelog
+* Tue Dec 15 2026 Tomasz Torcz <ttorcz@fedoraproject.org> - 3.2p4-17
+- rebuilt without PHP
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.2p4-16
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

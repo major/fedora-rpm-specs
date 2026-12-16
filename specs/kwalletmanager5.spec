@@ -78,7 +78,9 @@ KDE Wallet Manager is a tool to manage the passwords on your KDE system.
 %check
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.kwalletmanager.desktop
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/kwalletmanager5-kwalletd.desktop
+%if ! 0%{?flatpak}
 desktop-file-validate %{buildroot}%{_kf6_datadir}//applications/kcm_kwallet.desktop
+%endif
 appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.kwalletmanager5.appdata.xml
 
 

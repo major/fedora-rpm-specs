@@ -13,7 +13,7 @@
 
 Name:           ImageMagick
 Epoch:          1
-Version:        7.1.2.37
+Version:        7.1.2.38
 Release:        2%{?dist}
 Summary:        An X application for displaying and manipulating images
 
@@ -27,6 +27,9 @@ URL:            https://imagemagick.org/
 Source0:        https://download.imagemagick.org/archive/%{name}-%{VER}-%{Patchlevel}.tar.xz
 Source1:        https://download.imagemagick.org/archive/%{name}-%{VER}-%{Patchlevel}.tar.xz.asc
 Source2:        ImageMagick.keyring
+
+# Allow rounding noise when comparing unselected channels in the Magick++ test.
+Patch0:         %{name}-guided-filter-channel-tolerance.patch
 
 BuildRequires:  pkgconfig(bzip2)
 BuildRequires:  pkgconfig(freetype2)
@@ -381,7 +384,18 @@ fi
 %check
 %if %{with tests}
 export LD_LIBRARY_PATH=%{buildroot}/%{_libdir}
-%make_build check
+if %make_build check; then
+    :
+else
+    check_status=$?
+    for test_log in Magick++/tests/tests.tap.log test-suite.log; do
+        if [ -f "$test_log" ]; then
+            echo "Test failure details: $test_log"
+            cat "$test_log"
+        fi
+    done
+    exit "$check_status"
+fi
 %endif
 rm PerlMagick/demo/Generic.ttf
 
@@ -427,6 +441,8 @@ rm PerlMagick/demo/Generic.ttf
 %{_libdir}/%{name}-%{VER}/modules-Q16HDRI/coders/djvu.*
 
 %files dot
+%doc NOTICE AUTHORS.txt
+%license LICENSE.md
 %{_libdir}/%{name}-%{VER}/modules-Q16HDRI/coders/dot.*
 
 %if %{with libheif}
@@ -461,6 +477,16 @@ rm PerlMagick/demo/Generic.ttf
 %endif
 
 %changelog
+* Mon Dec 14 2026 Luya tshimbalanga <luya@fedoraproject.org> - 1:7.1.2.38-2
+- Use LICENSE.md, which replaces LICENSE in the upstream source archive
+- Retain the separate Magick++ license
+- Include documentation and license in ImageMagick-dot
+- Allow floating-point rounding in the guidedFilter channel test
+
+* Sun Dec 13 2026 Packit <hello@packit.dev> - 1:7.1.2.38-1
+- Update to version 7.1.2.38
+- Resolves: rhbz#2597651
+
 * Thu Dec 10 2026 Neal Gompa <ngompa@fedoraproject.org> - 1:7.1.2.37-2
 - Rebuild for jbigkit 2.2
 

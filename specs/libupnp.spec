@@ -1,4 +1,4 @@
-Version: 22.4.0
+Version: 22.4.1
 Summary: Universal Plug and Play (UPnP) SDK
 Name: libupnp
 Release: 1%{?dist}
@@ -56,6 +56,9 @@ the UPnP SDK libraries.
 
 
 %changelog
+* Tue Dec 15 2026 Gwyn Ciesla <gwync@protonmail.com> - 22.4.1-1
+- 22.4.1
+
 * Thu Dec 10 2026 Gwyn Ciesla <gwync@protonmail.com> - 22.4.0-1
 - 22.4.0
 

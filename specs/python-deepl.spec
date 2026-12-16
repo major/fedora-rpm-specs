@@ -13,7 +13,6 @@ BuildOption(generate_buildrequires): -x keyring
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
-BuildRequires:  crudini
 
 %global _description %{expand:
 The DeepL Python library offers a convenient way for applications
@@ -30,7 +29,7 @@ Summary:        %{summary}
 
 %prep -a
 # relax the deps
-crudini --set pyproject.toml tool.poetry.dependencies keyring '{version = ">=25.7.0", optional = true}'
+%pyproject_patch_dependency keyring:drop_upper
 
 %pyproject_extras_subpkg -n python3-deepl keyring
 

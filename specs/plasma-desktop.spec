@@ -116,17 +116,11 @@ BuildRequires:  xdg-user-dirs
 # KCM touchpad has been merged to plasma-desktop in 5.3
 Provides:       kcm_touchpad = %{version}-%{release}
 Obsoletes:      kcm_touchpad < 5.3.0
-# for xserver-properties
-BuildRequires:  xorg-x11-server-devel
 Requires:       kf6-kded
 
 # for kcm_keyboard
 BuildRequires:  pkgconfig(libudev)
 Requires:       iso-codes
-
-# for kcm_input, kcm_touchpad
-BuildRequires:  pkgconfig(xorg-evdev)
-BuildRequires:  pkgconfig(xorg-libinput)
 
 %endif
 

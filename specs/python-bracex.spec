@@ -2,7 +2,7 @@
 %global pypi_name bracex
 
 Name:           python-%{pypi_name}
-Version:        3.2.4
+Version:        3.3
 Release:        1%{?dist}
 Summary:        Bash style brace expander
 
@@ -49,6 +49,9 @@ Brace expanding is used to generate arbitrary strings.
 %doc README.md
 
 %changelog
+* Tue Dec 15 2026 Parag Nemade <pnemade AT redhat DOT com> - 3.3-1
+- Update to 3.3 version (#2599226)
+
 * Mon Nov 23 2026 Parag Nemade <pnemade AT redhat DOT com> - 3.2.4-1
 - Update to 3.2.4 version (#2578279)
 

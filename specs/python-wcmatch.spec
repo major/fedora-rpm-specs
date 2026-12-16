@@ -2,7 +2,7 @@
 %global pypi_name wcmatch
 
 Name:           python-%{pypi_name}
-Version:        13.0
+Version:        13.0.1
 Release:        1%{?dist}
 Summary:        Wildcard/glob file name matcher
 
@@ -63,6 +63,9 @@ globmatch which functions like fnmatch, but for paths.
 %doc README.md
 
 %changelog
+* Tue Dec 15 2026 Parag Nemade <pnemade AT redhat DOT com> - 13.0.1-1
+- Update to 13.0.1 version (#2599213)
+
 * Sun Dec 06 2026 Parag Nemade <pnemade AT redhat DOT com> - 13.0-1
 - Update to 13.0 version (#2588014)
 

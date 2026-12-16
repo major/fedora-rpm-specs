@@ -2,22 +2,26 @@
 %bcond check 1
 %global debug_package %{nil}
 
-%global crate dummy
+%global crate reqsign-http-send-reqwest
 
-Name:           rust-dummy
-Version:        0.11.0
+Name:           rust-reqsign-http-send-reqwest4
+Version:        4.0.9
 Release:        %autorelease
-Summary:        Macros implementation of #[derive(Dummy)]
+Summary:        Reqwest-based HTTP client implementation for reqsign
 
-License:        MIT OR Apache-2.0
-URL:            https://crates.io/crates/dummy
+License:        Apache-2.0
+URL:            https://crates.io/crates/reqsign-http-send-reqwest
 Source:         %{crates_source}
+# Automatically generated patch to strip dependencies and normalize metadata
+Patch:          reqsign-http-send-reqwest-fix-metadata-auto.diff
+# Manually created patch for downstream crate metadata changes
+# * Downstream-only: omit wasm-bindgen-test dev-dependency
+Patch:          reqsign-http-send-reqwest-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
-BuildRequires:  dos2unix
 
 %global _description %{expand:
-Macros implementation of #[derive(Dummy)].}
+Reqwest-based HTTP client implementation for reqsign.}
 
 %description %{_description}
 
@@ -31,8 +35,8 @@ This package contains library source intended for building other packages which
 use the "%{crate}" crate.
 
 %files          devel
-%license %{crate_instdir}/LICENSE-APACHE
-%license %{crate_instdir}/LICENSE-MIT
+%license %{crate_instdir}/LICENSE
+%license %{crate_instdir}/NOTICE
 %doc %{crate_instdir}/README.md
 %{crate_instdir}/
 
@@ -51,7 +55,6 @@ use the "default" feature of the "%{crate}" crate.
 %prep
 %autosetup -n %{crate}-%{version} -p1
 %cargo_prep
-dos2unix --keepdate README.md src/lib.rs
 
 %generate_buildrequires
 %cargo_generate_buildrequires

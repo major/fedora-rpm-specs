@@ -3,7 +3,7 @@
 %global giturl  https://github.com/arminbiere/kissat
 
 Name:           kissat
-Version:        4.0.4
+Version:        4.0.5
 Release:        %autorelease
 Summary:        Keep It Simple SAT solver
 

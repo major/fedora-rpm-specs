@@ -52,14 +52,7 @@ ExcludeArch: %{ix86}
 %bcond config 0
 
 # Various plugins
-# TO-DO:
-#   Need to check and fix the ON/OFF matrix of those plugins.
-#   It seems the current implementation is buggy, e.g.:
-#     - ldap needs krb5-devel too
-#     - when kr5-devel is part of the buildroot, kerberos plugin is compiled no matter the WITH_AUTHENTICATION_KERBEROS value
-#     - when fido is disabled but ldap enabled, authentication_oci_client.so is still built
-#     - authentication_openid_connect_client and mysql_native_password require none of those, but are only built if one of them are enabled
-# To avoid issues, leave either all ON or all OFF.
+# Note: ldap optionally uses krb5-devel for GSSAPI/Kerberos SASL support (builds without it)
 %if 0%{?fedora}
 %bcond fido 1
 %bcond kerberos 1
@@ -100,7 +93,7 @@ ExcludeArch: %{ix86}
 
 Name:             %{majorname}%{majorversion}
 Version:          %{package_version}
-Release:          1%{?with_debug:.debug}%{?dist}
+Release:          2%{?with_debug:.debug}%{?dist}
 Summary:          MySQL client programs and shared libraries
 URL:              http://www.mysql.com
 
@@ -234,6 +227,7 @@ BuildRequires:    systemd
 
 Requires:         bash coreutils grep
 Requires:         %{pkgname}-common = %{sameevr}
+Suggests:         %{pkgname}-client-plugins = %{sameevr}
 
 # 'boost' header files must be bundled
 # See https://bugzilla.redhat.com/show_bug.cgi?id=2260138#c7 for details
@@ -313,6 +307,21 @@ The mysql-libs package provides the essential shared libraries for any
 MySQL client program or interface. You will need to install this package
 to use any other MySQL package or any clients that need to connect to a
 MySQL server.
+%endif
+
+
+%if %{with clibrary}
+%package          -n %{pkgname}-client-plugins
+Summary:          Client authentication plugins for MySQL
+Requires:         %{pkgname}-libs%{?_isa} = %{sameevr}
+
+%add_metadata_arched client-plugins
+
+%description      -n %{pkgname}-client-plugins
+Client-side authentication plugins for MySQL. These plugins are loaded by
+libmysqlclient to authenticate against MySQL servers using Kerberos,
+FIDO2/WebAuthn, LDAP/SASL, OCI, or OpenID Connect methods.
+The server-side counterparts are Enterprise-only (except WebAuthn).
 %endif
 
 
@@ -587,6 +596,8 @@ cp %{SOURCE3} %{SOURCE10} %{SOURCE11} %{SOURCE12} \
          -DWITH_FIDO=%{?with_fido:system}%{!?with_fido:none} \
          -DWITH_AUTHENTICATION_FIDO=%{?with_fido:ON}%{!?with_fido:OFF} \
          -DWITH_AUTHENTICATION_WEBAUTHN=%{?with_fido:ON}%{!?with_fido:OFF} \
+         -DWITH_AUTHENTICATION_CLIENT_PLUGINS=ON \
+         -DWITH_KERBEROS=%{?with_kerberos:system}%{!?with_kerberos:none} \
          -DWITH_AUTHENTICATION_KERBEROS=%{?with_kerberos:ON}%{!?with_kerberos:OFF} \
          -DWITH_AUTHENTICATION_LDAP=%{?with_ldap:ON}%{!?with_ldap:OFF} \
          -DWITH_BOOST=boost \
@@ -817,8 +828,22 @@ popd
 %if %{with clibrary}
 %files -n %{pkgname}-libs
 %dir %{_libdir}/mysql
+%dir %{_libdir}/mysql/plugin
 %{_libdir}/mysql/libmysqlclient*.so.*
+# Client-side authentication plugin; server counterpart was removed in 9.0
+%{_libdir}/mysql/plugin/mysql_native_password.so
 %config(noreplace) %{_sysconfdir}/ld.so.conf.d/*
+%endif
+
+%if %{with clibrary}
+%files -n %{pkgname}-client-plugins
+%dir %{_libdir}/mysql/plugin
+# Client-side authentication plugins; server counterparts are Enterprise-only (except WebAuthn)
+%{_libdir}/mysql/plugin/authentication_openid_connect_client.so
+%{_libdir}/mysql/plugin/authentication_oci_client.so
+%{?with_kerberos:%{_libdir}/mysql/plugin/authentication_kerberos_client.so}
+%{?with_fido:%{_libdir}/mysql/plugin/authentication_webauthn_client.so}
+%{?with_ldap:%{_libdir}/mysql/plugin/authentication_ldap_sasl_client.so}
 %endif
 
 %if %{with config}
@@ -942,12 +967,6 @@ popd
 %{_libdir}/mysql/plugin/semisync_source.so
 %{_libdir}/mysql/plugin/telemetry_client.so
 %{_libdir}/mysql/plugin/validate_password.so
-%{?with_fido:%{_libdir}/mysql/plugin/authentication_webauthn_client.so}
-%{?with_fido:%{_libdir}/mysql/plugin/authentication_oci_client.so}
-%{?with_kerberos:%{_libdir}/mysql/plugin/authentication_kerberos_client.so}
-%{?with_kerberos:%{_libdir}/mysql/plugin/authentication_openid_connect_client.so}
-%{?with_kerberos:%{_libdir}/mysql/plugin/mysql_native_password.so}
-%{?with_ldap:%{_libdir}/mysql/plugin/authentication_ldap_sasl_client.so}
 
 %{_mandir}/man1/ibd2sdi.1*
 %{_mandir}/man1/innochecksum.1*
@@ -1120,6 +1139,10 @@ popd
 %endif
 
 %changelog
+* Tue Dec 15 2026 Michal Schorm <mschorm@redhat.com> - 9.7.4.1-2
+- 'mysql_native_password' moved to 'mysql-libs' sub-package
+- the rest of the client plugins moved to a new 'mysql-client-plugins' sub-package
+
 * Tue Nov 24 2026 Michal Schorm <mschorm@redhat.com> - 9.7.4.1-1
 - Rebase to 9.7.4.1
 

@@ -133,6 +133,12 @@ sslarch=linux-elf
 # Also add -DPURIFY to make using valgrind with openssl easier as we do not
 # want to depend on the uninitialized memory as a source of entropy anyway.
 RPM_OPT_FLAGS="$RPM_OPT_FLAGS -Wa,--noexecstack -Wa,--generate-missing-build-notes=yes -DPURIFY $RPM_LD_FLAGS -Wl,--allow-multiple-definition"
+%if 0%{?rhel} >= 11
+%ifarch ppc64le
+# ppc_aes_gcm_encrypt is not compatible with PCREL (enabled by default on POWER10)
+RPM_OPT_FLAGS="$RPM_OPT_FLAGS -mno-pcrel"
+%endif
+%endif
 
 pushd openssl-%{osslver}
 

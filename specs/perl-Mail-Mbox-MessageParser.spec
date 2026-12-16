@@ -1,6 +1,6 @@
 Summary:	A fast and simple mbox folder reader
 Name:		perl-Mail-Mbox-MessageParser
-Version:	1.5301
+Version:	1.5302
 Release:	1%{?dist}
 License:	GPL-2.0-only
 URL:		https://metacpan.org/release/Mail-Mbox-MessageParser
@@ -12,7 +12,7 @@ BuildRequires:	grep, gzip, bzip2, lzip >= 1.3, xz, /usr/bin/diff
 BuildRequires:	make
 BuildRequires:	perl-generators
 BuildRequires:	perl-interpreter
-BuildRequires:	perl(:VERSION) >= 5.8.1
+BuildRequires:	perl(:VERSION) >= 5.10.0
 BuildRequires:	perl(ExtUtils::MakeMaker) >= 6.76
 # Module Runtime
 BuildRequires:	perl(Carp)
@@ -21,8 +21,7 @@ BuildRequires:	perl(Digest::MD5)
 BuildRequires:	perl(File::Path) >= 2.08
 BuildRequires:	perl(File::Spec)
 BuildRequires:	perl(File::Temp)
-BuildRequires:	perl(FileHandle::Unget)
-BuildRequires:	perl(IPC::Cmd)
+BuildRequires:	perl(FileHandle)
 BuildRequires:	perl(POSIX)
 BuildRequires:	perl(Scalar::Util)
 BuildRequires:	perl(Storable)
@@ -30,11 +29,10 @@ BuildRequires:	perl(strict)
 BuildRequires:	perl(UNIVERSAL::isa)
 BuildRequires:	perl(warnings)
 # Test Suite
+BuildRequires:	perl(Config)
 BuildRequires:	perl(Exporter)
 BuildRequires:	perl(File::Spec::Functions)
-BuildRequires:	perl(FileHandle)
 BuildRequires:	perl(lib)
-BuildRequires:	perl(POSIX)
 BuildRequires:	perl(Test::More)
 BuildRequires:	perl(vars)
 # Dependencies
@@ -42,7 +40,8 @@ Requires:	grep, gzip, bzip2, lzip >= 1.3, xz, /usr/bin/diff
 Requires:	perl(Cwd)
 Requires:	perl(Digest::MD5)
 Requires:	perl(File::Path) >= 2.08
-Requires:	perl(IPC::Cmd)
+Requires:	perl(File::Temp)
+Requires:	perl(POSIX)
 Requires:	perl(Storable)
 Requires:	perl(UNIVERSAL::isa)
 
@@ -85,6 +84,24 @@ make test
 %{_mandir}/man3/Mail::Mbox::MessageParser::Perl.3*
 
 %changelog
+* Tue Dec 15 2026 Paul Howarth <paul@city-fan.org> - 1.5302-1
+- Update to 1.5302
+  - Read file handles directly and push characters back with perl's own ungetc
+    on perl 5.10 and newer, instead of through FileHandle::Unget's tied handle;
+    searching a 10 MB mailbox of small emails with grepmail takes about 13%%
+    less time; FileHandle::Unget is now needed only on perls older than 5.10,
+    and a FileHandle::Unget passed in still works
+  - Load File::Temp and POSIX only when they are needed (for decompressing on
+    Windows, writing the cache, and ending the decompression child); loading
+    them took about 8 ms, which is 10-20%% of reading a 10 MB mailbox
+  - Compile the patterns that depend on the line ending once, and check the
+    buffer before the file handle in end_of_file
+  - Look for the decompressors in the PATH with a few lines of our own instead
+    of IPC::Cmd, which took about 25 ms to load; IPC::Cmd is no longer a
+    prerequisite
+  - Replace the Free Software Foundation's old postal address in LICENSE with
+    its web addresses, as in the FSF's current license text
+
 * Mon Dec 14 2026 Paul Howarth <paul@city-fan.org> - 1.5301-1
 - Update to 1.5301
   - Move the TODO items to GitHub issues and remove the TODO file

@@ -15,7 +15,7 @@
 # seems to consider the command-line tool to be the primary interface, so we
 # use application naming guidelines.
 Name:           spec2nii
-Version:        0.8.18
+Version:        0.8.19
 Release:        %autorelease
 Summary:        Multi-format in vivo MR spectroscopy conversion to NIFTI
 
@@ -131,6 +131,10 @@ mv %{test_data_dir} tests/spec2nii_test_data
 # https://github.com/wtclarke/spec2nii/pull/200 for reasons not described in
 # the commit or PR text. We must work with what we have.
 %pyproject_patch_dependency brukerapi:drop_upper
+
+# We’ve chosen not to update chardet to version 7 after a controversial
+# LLM-assisted rewrite. Version 6 works fine here.
+%pyproject_patch_dependency chardet:set_lower:6
 
 
 %generate_buildrequires -p

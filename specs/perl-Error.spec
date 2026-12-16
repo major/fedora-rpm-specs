@@ -1,6 +1,6 @@
 Name:           perl-Error
 Epoch:          1
-Version:        0.17031
+Version:        0.17032
 Release:        1%{?dist}
 Summary:        Error/exception handling in an OO-ish way
 License:        (GPL-1.0-or-later OR Artistic-1.0-Perl) AND X11
@@ -67,6 +67,12 @@ make test
 %{_mandir}/man3/Error::Simple.3*
 
 %changelog
+* Tue Dec 15 2026 Paul Howarth <paul@city-fan.org> - 1:0.17032-1
+- Update to 0.17032 (rhbz#2599581)
+  - Error::Simple->new stripped the trailing "at FILE line N" with a regex that
+    is quadratic in the message, so every try { die "...$input" } costs O(n²)
+    CPU (CVE-2026-119252)
+
 * Tue Oct 27 2026 Paul Howarth <paul@city-fan.org> - 1:0.17031-1
 - Update to 0.17031 (rhbz#2561999)
   - t/08warndie.t: Update to handle blead's updated line number tracking

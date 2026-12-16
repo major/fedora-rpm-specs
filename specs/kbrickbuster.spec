@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 
 Name:    kbrickbuster
 Summary: Destroy bricks with a ball
-Version: 26.08.0
+Version: 26.12.0
 Release: 1%{?dist}
 
 # Automatically converted from old format: GPLv2+ and GFDL - review is highly recommended.
@@ -74,11 +74,15 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_datadir}/metainfo/org.k
 %{_kf6_datadir}/applications/org.kde.%{name}.desktop
 %{_kf6_datadir}/icons/hicolor/*/apps/%{name}.*
 %{_kf6_datadir}/%{name}/
+%{_kf6_datadir}/config.kcfg/%{name}.kcfg
 %{_kf6_datadir}/metainfo/org.kde.%{name}.appdata.xml
 %{_kf6_datadir}/qlogging-categories6/%{name}.categories
 
 
 %changelog
+* Wed Dec 16 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 26.12.0-1
+- 26.12.0
+
 * Tue Aug 25 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 26.08.0-1
 - 26.08.0
 

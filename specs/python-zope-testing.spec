@@ -51,6 +51,7 @@ sed -i 's/setuptools [<=]= .*/setuptools/' tox.ini
 rm -f %{buildroot}%{python3_sitelib}/zope/__init__.py*
 
 %check
+%pyproject_verify_license
 %py3_check_import zope.testing
 %if %{with tests}
 %tox

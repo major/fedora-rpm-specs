@@ -11,6 +11,16 @@ BuildArch:      noarch
 # PyPI tarball is missing docs-requirements.in
 Source:         %{url}/archive/v%{version}/trustme-%{version}.tar.gz
 
+# Only add subjectAltName when there are identities
+# https://github.com/python-trio/trustme/pull/732
+#
+# Fixes:
+#
+# Regression with cryptography 51: ValueError: general_names must be a
+# non-empty list
+# https://github.com/python-trio/trustme/issues/733
+Patch:          %{url}/pull/732.patch
+
 %global common_description %{expand:
 You wrote a cool network client or server.  It encrypts connections using TLS.
 Your test suite needs to make TLS connections to itself.  Uh oh.  Your test

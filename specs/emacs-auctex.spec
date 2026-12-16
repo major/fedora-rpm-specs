@@ -1,6 +1,6 @@
 Summary:        Enhanced TeX modes for Emacs
 Name:           emacs-auctex
-Version:        14.2.0
+Version:        14.2.1
 Release:        %autorelease
 
 # The project as a whole is GPL-3.0-or-later.  Exceptions:
@@ -10,11 +10,18 @@ Release:        %autorelease
 License:        GPL-3.0-or-later AND FSFAP AND GFDL-1.3-no-invariants-or-later AND Knuth-CTAN
 URL:            https://www.gnu.org/software/auctex/
 VCS:            git:https://git.savannah.gnu.org/cgit/auctex.git
-Source:         https://github.com/emacsmirror/auctex/archive/auctex-%{version}.tar.gz
+Source0:        https://elpa.gnu.org/packages/auctex-%{version}.tar
+Source1:        https://elpa.gnu.org/packages/auctex-%{version}.tar.sig
+# Signing key rotates from time to time.  Current key is available from:
+# https://elpa.gnu.org/packages/gnu-elpa-keyring-update.html
+Source2:        gnu-elpa.gpg-keyring
+# lpath.el was omitted from the 14.2.1 tarball, but is still needed
+Source3:        lpath.el
 
 BuildArch:      noarch
 BuildRequires:  emacs-nw
 BuildRequires:  make
+BuildRequires:  openpgpverify
 BuildRequires:  perl-interpreter
 BuildRequires:  tex(german.ldf)
 BuildRequires:  tex(tex)
@@ -61,7 +68,7 @@ Requires:       texlive-base
 Requires:       texlive-kpathsea
 # This is the latest build we accidentally provided from texlive
 Obsoletes:      texlive-preview <= 12:svn78824-5
-Provides:       texlive-preview = 12:svn78824-5
+Provides:       texlive-preview = 12:svn78824-6
 
 %description -n tex-preview
 The preview package for LaTeX allows for the processing of selected parts of a
@@ -82,7 +89,9 @@ postprocessed by Ghostscript).
 The tex-preview package is generated from the AUCTeX package for Emacs.
 
 %prep
-%autosetup -n auctex-auctex-%{version}
+%{openpgpverify} --data=%{SOURCE0} --signature=%{SOURCE1} --keyring=%{SOURCE2}
+%autosetup -n auctex-%{version}
+cp -p %{SOURCE3} .
 
 %build
 # Parallel builds repeat work and sometimes fail
@@ -113,11 +122,12 @@ cp -p latex/*.{cfg,def,sty} %{buildroot}%{_texmf_main}/tex/latex/preview
 mkdir -p %{buildroot}%{_texmf_main}/doc/latex/preview
 cp -p latex/{README,preview.pdf} %{buildroot}%{_texmf_main}/doc/latex/preview
 
-%check
-make -C tests
+# We used to do this, but the ELPA tarballs do not include the tests
+#%%check
+#make -C tests
 
 %files
-%doc ChangeLog.1 NEWS.org
+%doc ChangeLog NEWS.org README
 %doc %{_infodir}/*.info*
 %license COPYING
 %{_emacs_sitestartdir}/*

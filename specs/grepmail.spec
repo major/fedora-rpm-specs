@@ -1,6 +1,6 @@
 Summary:	Search mailboxes for a particular email
 Name:		grepmail
-Version:	5.3501
+Version:	5.3502
 Release:	1%{?dist}
 License:	GPL-2.0-only
 URL:		https://metacpan.org/release/grepmail
@@ -58,6 +58,8 @@ Requires:	perl(File::Find)
 Requires:	perl(File::Glob)
 Requires:	perl(File::Spec)
 Requires:	perl(File::Temp)
+Requires:	perl(HTML::Entities)
+Requires:	perl(HTML::Parser) >= 3.84
 Requires:	perl(I18N::Langinfo)
 Requires:	perl(MIME::Base64)
 Requires:	perl(MIME::QuotedPrint)
@@ -99,6 +101,24 @@ make test
 %{_mandir}/man3/Grepmail::TarArchive.3*
 
 %changelog
+* Tue Dec 15 2026 Paul Howarth <paul@city-fan.org> - 5.3502-1
+- Update to 5.3502
+  - Faster on mailboxes of small emails: text that isn't UTF-8 is read as
+    Windows-1252 without loading Encode, which took longer than searching a
+    10 MB mailbox of small emails, and HTML::Parser and the -d date parsing are
+    loaded only when they are needed
+  - Faster on mailboxes with large attachments: email bodies are no longer
+    copied while they are checked for text to decode, and the check for 8-bit
+    text looks at many bytes at a time and skips multipart bodies whose parts'
+    headers already show what to decode
+  - Faster on emails with attachments: the parts of a multipart email are
+    decoded in one pass, looking at each part's header once instead of three
+    times, and without splitting the whole body into pieces
+  - The Maildir code is loaded only when a directory is searched, and the tar
+    archive code only when a named file is, which saves about 1 ms per run
+  - Replace the Free Software Foundation's old postal address in LICENSE with
+    its web addresses, as in the FSF's current license text
+
 * Mon Dec 14 2026 Paul Howarth <paul@city-fan.org> - 5.3501-1
 - Update to 5.3501
   - Fixed: HTML parts were searched with their paragraphs and other blocks run

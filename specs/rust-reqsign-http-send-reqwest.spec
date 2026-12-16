@@ -5,7 +5,7 @@
 %global crate reqsign-http-send-reqwest
 
 Name:           rust-reqsign-http-send-reqwest
-Version:        4.0.9
+Version:        5.0.0
 Release:        %autorelease
 Summary:        Reqwest-based HTTP client implementation for reqsign
 

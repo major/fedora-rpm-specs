@@ -48,8 +48,6 @@ Patch351:       https://github.com/archlinux/svntogit-community/blob/1dea61c0b5/
 Patch395:       prusa-slicer-opencascade.patch
 # https://github.com/prusa3d/PrusaSlicer/pull/13761
 Patch396:	prusa-slicer-pr-13761.patch
-# https://github.com/prusa3d/PrusaSlicer/pull/13081
-Patch421:       prusa-slicer-pr-13081.patch
 # https://github.com/prusa3d/PrusaSlicer/pull/14388 and https://bugzilla.redhat.com/show_bug.cgi?id=2381383
 Patch431:       prusa-slicer-pr-14388-cmake-4.patch
 # https://github.com/prusa3d/PrusaSlicer/issues/14534
@@ -61,10 +59,17 @@ Patch442:	prusa-slicer-boost-1.84567.patch
 Patch423:	prusa-slicer-boost-1.89.patch
 # Relax eigen3 version check, port away from DynamicSparseMatrix which was removed in eigen3-5.0.0
 Patch444:       prusa-slicer-eigen3.patch
+# Support CGAL 6.1 and later, backport of
+# https://github.com/prusa3d/PrusaSlicer/pull/16460
+Patch445:       prusa-slicer-pr-16460-cgal-6.patch
+# Fix a race condition that makes slic3rutils_tests fail randomly
+Patch446:       prusa-slicer-fix-jobs-test-race.patch
 
-# Highly-parallel uild can run out of memory on PPC64le
-%ifarch ppc64le
-%global _smp_ncpus_max 8
+# Some files need several GiB of memory to compile, so limit the number of
+# parallel jobs by memory. s390x builders have few CPUs and little memory,
+# and would drop to a single job.
+%ifnarch s390x
+%global _smp_tasksize_proc 4096
 %endif
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval

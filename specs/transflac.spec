@@ -1,16 +1,24 @@
 %global project transflac
 %global forgeurl https://codeberg.org/gbcox/%{project}/
+%global commit 930e5f363854658effdb83dc24a59954ff787ef1
+%global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global tag v%{version}
 
 Name:           %{project}
-Version:        1.3.1
+Version:        1.3.2
 Summary:        Transcode FLAC to lossy formats
 License:        GPL-3.0-or-later
 
-%{forgemeta}
+%if 0%{?buildtag:1}
+%forgemeta
+%global build_id %{lua:print((rpm.expand("%{buildtag}"):gsub("^%.copr", "")))}
+Release:        %autorelease -s %{build_id}
+%else
+Release:        %autorelease
+%forgemeta
+%endif
 
 URL:            %{forgeurl}
-Release:        %autorelease
 Source0:        %{forgesource}
 Source1:        %{name}.rpmlintrc
 

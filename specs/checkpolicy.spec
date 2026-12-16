@@ -1,9 +1,9 @@
-%define libselinuxver 3.12-1
-%define libsepolver 3.12-1
+%define libselinuxver 3.12.1-1
+%define libsepolver 3.12.1-1
 
 Summary: SELinux policy compiler
 Name: checkpolicy
-Version: 3.12
+Version: 3.12.1
 Release: 1%{?dist}
 License: GPL-2.0-or-later AND LGPL-2.1-or-later
 VCS: git:https://github.com/SELinuxProject/selinux.git
@@ -12,10 +12,9 @@ Source1: https://github.com/SELinuxProject/selinux/releases/download/v%{version}
 Source2: https://github.com/bachradsusi.gpg
 # $ git clone https://github.com/fedora-selinux/selinux.git
 # $ cd selinux
-# $ git format-patch -N v3.12 -- checkpolicy
+# $ git format-patch -N v3.12.1 -- checkpolicy
 # $ i=1; for j in 00*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
-Patch0001: 0001-Revert-libsepol-check-all-declaring-blocks-when-enab.patch
 # Patch list end
 BuildRequires: gcc
 BuildRequires: make

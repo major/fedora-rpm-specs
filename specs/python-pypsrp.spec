@@ -1,6 +1,6 @@
 Summary:        PowerShell Remoting Protocol and WinRM for Python
 Name:           python-pypsrp
-Version:        0.9.1
+Version:        0.10.0
 Release:        %autorelease
 License:        MIT
 URL:            https://github.com/jborean93/pypsrp
@@ -8,6 +8,10 @@ Source:         %{pypi_source pypsrp}
 Patch:          0001-Relax-to-setuptools-69.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
+BuildRequires:  python3-pyyaml
+BuildRequires:  python3-pytest
+BuildRequires:  python3-pytest-mock
+BuildRequires:  python3-xmldiff
 %global _description %{expand:
 pypsrp is a Python client for the PowerShell Remoting Protocol (PSRP)
 and Windows Remote Management (WinRM) service. It allows your to
@@ -23,6 +27,7 @@ Summary:        %{summary}
 
 %prep
 %autosetup -p1 -n pypsrp-%{version}
+%pyproject_patch_dependency setuptools:drop_constraints
 
 %generate_buildrequires
 %pyproject_buildrequires -x kerberos
@@ -37,7 +42,7 @@ Summary:        %{summary}
 %check
 %pyproject_check_import
 # needs xmldiff
-#pytest
+%pytest
 
 %files -n python3-pypsrp -f %{pyproject_files}
 

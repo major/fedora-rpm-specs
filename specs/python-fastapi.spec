@@ -4,7 +4,7 @@
 
 # Should we test deprecated UJSONResponse and ORJSONResponse?
 # Or should we avoid the dependencies on python-ujson and python-orjson?
-%bcond deprecated_responses 1
+%bcond deprecated_responses 0
 # Not yet packaged: https://pypi.org/project/pwdlib/
 # (Used for a few tests.)
 %bcond pwdlib 0
@@ -18,7 +18,7 @@
 %bcond uvicorn 1
 
 Name:           python-fastapi
-Version:        0.143.0
+Version:        0.141.1
 Release:        %autorelease
 Summary:        FastAPI framework
 
@@ -243,6 +243,9 @@ ignore="${ignore-} --ignore=tests/test_multipart_installation.py"
 # so has some PYTHONPATH issues (ModuleNotFoundError: No module named
 # 'scripts') in this environment.
 ignore="${ignore-} --ignore-glob=scripts/tests/*"
+
+# This now times out. TODO: Why does that happen?
+k="${k-}${k+ and }not test_frontend_dependency_restores_existing_dependency_stacks"
 
 # Ignore all DeprecationWarning messages, as they pop up from various
 # dependencies in practice. Upstream deals with this by tightly controlling

@@ -6,7 +6,7 @@
 Name:           pgadmin4
 # NOTE: Also regenerate requires as indicated below when updating!
 # Verify Patch4 on next update
-Version:        9.19
+Version:        9.20
 Release:        1%{?dist}
 Summary:        Administration tool for PostgreSQL
 
@@ -47,13 +47,14 @@ BuildRequires:  python3-sphinx
 BuildRequires:  %{_bindir}/npm
 
 # Printed by ./adjust_requirements.py (which also generates pgadmin4_requirements.patch)
-Requires: python3dist(authlib) >= 1.5.2
-Requires: python3dist(azure-identity) >= 1.25.3
+
+Requires: python3dist(authlib) >= 1.9
+Requires: python3dist(azure-identity) >= 1.27.1
 Requires: python3dist(azure-mgmt-rdbms) >= 10.1.1
 Requires: python3dist(azure-mgmt-resource) >= 24
 Requires: python3dist(azure-mgmt-subscription) >= 3.1.1
 Requires: python3dist(bcrypt) >= 4.3
-Requires: python3dist(boto3) >= 1.43
+Requires: python3dist(boto3) >= 1.44
 Requires: python3dist(certifi) >= 2026.1.4
 Requires: python3dist(cryptography) >= 50
 Requires: python3dist(flask-babel) >= 4
@@ -74,18 +75,18 @@ Requires: python3dist(jsonformatter) >= 0.3.4
 Requires: python3dist(keyring) >= 25
 Requires: python3dist(ldap3) >= 2
 Requires: python3dist(libgravatar) >= 1
-Requires: python3dist(paramiko) >= 3.5.1
+Requires: python3dist(paramiko) >= 5
 Requires: python3dist(psutil) >= 7.2
-Requires: python3dist(psycopg) >= 3.3.6
+Requires: python3dist(psycopg) >= 3.3.9
 Requires: python3dist(pyotp) >= 2
 Requires: python3dist(python-dateutil) >= 2
 Requires: python3dist(pytz) >= 2026
 Requires: python3dist(qrcode) >= 8
 Requires: python3dist(setuptools) >= 84
 Requires: python3dist(sqlalchemy) >= 2
-Requires: python3dist(sqlparse) >= 0
-Requires: python3dist(sshtunnel) >= 0
-Requires: python3dist(typer) >= 0.27
+Requires: python3dist(sqlparse) >= 0.5.3
+Requires: python3dist(sshtunnel) >= 0.4
+Requires: python3dist(typer) >= 0.29
 Requires: python3dist(urllib3) >= 2.8
 Requires: python3dist(user-agents) >= 2.2
 Requires: python3dist(werkzeug) >= 3.1
@@ -247,6 +248,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 
 
 %changelog
+* Tue Dec 15 2026 Sandro Mani <manisandro@gmail.com> - 9.20-1
+- Update to 9.20
+
 * Fri Oct 30 2026 Sandro Mani <manisandro@gmail.com> - 9.19-1
 - Update to 9.19
 

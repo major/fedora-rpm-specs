@@ -1,7 +1,7 @@
 %bcond_with bootstrap
 
 Name:           maven-enforcer
-Version:        3.6.3
+Version:        3.7.0
 Release:        %autorelease
 Summary:        Maven Enforcer
 License:        Apache-2.0
@@ -10,11 +10,18 @@ BuildArch:      noarch
 ExclusiveArch:  %{java_arches} noarch
 
 Source0:        https://repo1.maven.org/maven2/org/apache/maven/enforcer/enforcer/%{version}/enforcer-%{version}-source-release.zip
+Source1:        https://repo1.maven.org/maven2/org/apache/maven/enforcer/enforcer/%{version}/enforcer-%{version}-source-release.zip.asc
+# from https://downloads.apache.org/maven/KEYS
+Source2:        KEYS
 
 %if %{with bootstrap}
 BuildRequires:  javapackages-bootstrap
 %else
+%if 0%{?rhel} && 0%{?rhel} <= 10
+BuildRequires:  maven-local-openjdk21
+%else
 BuildRequires:  maven-local-openjdk25
+%endif
 BuildRequires:  mvn(com.google.code.findbugs:jsr305)
 BuildRequires:  mvn(commons-codec:commons-codec)
 BuildRequires:  mvn(commons-io:commons-io)
@@ -32,15 +39,20 @@ BuildRequires:  mvn(org.apache.maven:maven-model-builder)
 BuildRequires:  mvn(org.apache.maven:maven-parent:pom:)
 BuildRequires:  mvn(org.apache.maven:maven-plugin-api)
 BuildRequires:  mvn(org.apache.maven:maven-settings)
+BuildRequires:  mvn(org.assertj:assertj-core)
 BuildRequires:  mvn(org.codehaus.plexus:plexus-classworlds)
 BuildRequires:  mvn(org.codehaus.plexus:plexus-utils)
 BuildRequires:  mvn(org.codehaus.plexus:plexus-xml)
 BuildRequires:  mvn(org.eclipse.sisu:org.eclipse.sisu.plexus)
 BuildRequires:  mvn(org.eclipse.sisu:sisu-maven-plugin)
+BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-api)
+BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-params)
+BuildRequires:  mvn(org.mockito:mockito-core)
+BuildRequires:  mvn(org.mockito:mockito-junit-jupiter)
 BuildRequires:  mvn(org.slf4j:slf4j-api)
+BuildRequires:  mvn(org.slf4j:slf4j-simple)
+BuildRequires:  openpgpverify
 %endif
-# TODO Remove in Fedora 46
-Obsoletes:      %{name}-javadoc < 3.5.0-9
 
 %description
 Enforcer is a build rule execution framework.
@@ -71,20 +83,25 @@ Summary:        Maven Enforcer Extension
 
 %description extension
 The Enforcer Extension provides a way to globally define rules without
-making use of pom inheritence. This way you don't have to adjust the
+making use of pom inheritance. This way you don't have to adjust the
 pom.xml, but you can enforce a set of rules.
 
 %prep
+# Verify upstream signature against the Apache release keyring
+export GNUPGHOME=$(mktemp -d)
+%{openpgpverify} --data=%{SOURCE0} --signature=%{SOURCE1} --keyring=%{SOURCE2}
+
 %autosetup -p1 -C
-find -name '*.java' -exec sed -i 's/\r//' {} +
+rm enforcer-rules/src/main/java/org/apache/maven/enforcer/rules/EvaluateBeanshell.java
+rm enforcer-rules/src/test/java/org/apache/maven/enforcer/rules/TestEvaluateBeanshell.java
 
-find -name EvaluateBeanshell.java -delete
-
-%pom_remove_dep :bsh enforcer-rules
+%pom_remove_dep org.apache-extras.beanshell:bsh enforcer-rules
 
 %build
 # Use system version of maven-enforcer-plugin instead of reactor version
-%mvn_build -j -s -f -- -Dversion.maven-enforcer-plugin=SYSTEM
+# -s = singleton packaging; tests are NOT skipped and run during the
+# default 'verify' phase (308 tests: 283 enforcer-rules + 25 plugin).
+%mvn_build -j -s -- -Dversion.maven-enforcer-plugin=SYSTEM
 
 %install
 %mvn_install

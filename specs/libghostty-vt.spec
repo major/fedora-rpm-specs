@@ -1,11 +1,12 @@
 %global ghostty_minisign_key RWQlAjJC23149WL2sEpT/l0QKy7hMIFhYdQOFy0Z7z7PbneUgvlsnYcV
+%global zig_build_options -fsys=highway
 
 Name:           libghostty-vt
 Version:        1.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Portable, high-performance C library for terminal emulation
 
-License:        MIT AND (Apache-2.0 OR BSD-3-Clause) AND (Apache-2.0 OR MIT) AND (MIT AND Unicode-3.0)
+License:        MIT AND (Apache-2.0 OR MIT) AND (MIT AND Unicode-3.0)
 URL:            https://lib.ghostty.org/vt/
 Source0:        https://release.files.ghostty.org/%{name}/%{version}/%{name}-%{version}.tar.gz
 Source1:        https://release.files.ghostty.org/%{name}/%{version}/%{name}-%{version}-deps.tar.gz
@@ -21,18 +22,15 @@ Source3:        https://release.files.ghostty.org/%{name}/%{version}/%{name}-%{v
 ExclusiveArch:  %{zig_arches}
 
 BuildRequires:  cmake
+BuildRequires:  highway-devel
 BuildRequires:  minisign
 BuildRequires:  (zig >= 0.17 with zig < 0.18~)
 BuildRequires:  zig-rpm-macros
 
 # Bundled code at runtime per libghostty-vt-third-party.json
 # NOTE: This needs to be evaluated every update with the libghostty-vt-third-party.json file!
-## Apache-2.0 OR BSD-3-Clause
-Provides:       bundled(highway) = 1.2.0
 ## Apache-2.0 OR MIT
 Provides:       bundled(simdutf) = 9.0.0
-## MIT
-Provides:       bundled(translate_c) = 2.0.0
 ## MIT AND Unicode-3.0
 Provides:       bundled(uucode) = 0.2.0
 ## Apache-2.0 OR MIT
@@ -73,15 +71,11 @@ tar -xf %{S:1} -C %{_zig_package_dir} --strip-components=1
 
 # NOTE: This needs to be evaluated every update with the libghostty-vt-third-party.json file!
 # Capture licenses of third party deps
-mkdir -p deps/third-party-licenses/{highway,simdutf,translate_c,uucode,wuffs}
-## highway
-cp %{_zig_package_dir}/N-V-__8AAGmZhABbsPJLfbqrh6JTHsXhY6qCaLAQyx25e0XE/LICENSE* deps/third-party-licenses/highway
+mkdir -p deps/third-party-licenses/{simdutf,uucode,wuffs}
 ## simdutf
 cp pkg/simdutf/vendor/LICENSE* deps/third-party-licenses/simdutf
 ## wuffs
 cp %{_zig_package_dir}/N-V-__8AAP5JWgCGP_AD0teWpa4krRvE9VPZzvviGdbmN4jI/LICENSE* deps/third-party-licenses/wuffs
-## translate_c
-cp %{_zig_package_dir}/translate_c-*/LICENSE* deps/third-party-licenses/translate_c
 ## uucode
 cp %{_zig_package_dir}/uucode-*/LICENSE* deps/third-party-licenses/uucode
 
@@ -113,6 +107,9 @@ rm %{buildroot}%{_libdir}/pkgconfig/%{name}-static.pc
 
 
 %changelog
+* Sun Dec 13 2026 David Senoner <seda18@rolmail.net> - 1.1.0-2
+- Unbundle and use the system-provided version of highway
+
 * Thu Dec 10 2026 Neal Gompa <ngompa@fedoraproject.org> - 1.1.0-1
 - Update to 1.1.0
 

@@ -1,7 +1,7 @@
 Summary: Management tools for Virtual Data Optimizer
 Name: vdo
 Version: 8.3.2.1
-Release: 3%{?dist}
+Release: 4%{?dist}
 
 License: GPL-2.0-only
 URL: https://github.com/dm-vdo/vdo
@@ -49,7 +49,13 @@ This package provides the user-space support tools for VDO.
 %autosetup -p1
 
 %build
+%ifarch riscv64
+# GCC reports cast-alignment errors in UDS on riscv64.
+# https://github.com/dm-vdo/vdo/issues/69
+%make_build VDO_VERSION=%{version} MY_CFLAGS=-Wno-cast-align
+%else
 %make_build VDO_VERSION=%{version}
+%endif
 
 %install
 %make_install INSTALLOWNER= name=%{name} bindir=%{_bindir} \
@@ -95,6 +101,9 @@ This package provides the user-space support tools for VDO.
 %{_mandir}/man8/vdorecover.8*
 
 %changelog
+* Wed Dec 2 2026 Ales Musil <amusil@redhat.com> - 8.3.2.1-4
+- Fix RISC-V build by disabling align warnings on riscv64.
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 8.3.2.1-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

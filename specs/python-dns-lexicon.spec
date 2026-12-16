@@ -1,6 +1,6 @@
 
 %global forgeurl    https://github.com/dns-lexicon/dns-lexicon
-%global forgeversion 3.21.1
+%global forgeversion 3.28.0
 Version:            %{forgeversion}
 %forgemeta
 
@@ -20,7 +20,7 @@ Version:            %{forgeversion}
 %bcond_without tests
 
 Name:           python-%{pypi_name}
-Release:        8%{?dist}
+Release:        1%{?dist}
 Summary:        Manipulate DNS records on various DNS providers in a standardized/agnostic way
 
 License:        MIT
@@ -164,6 +164,8 @@ sed -i '1d' src/lexicon/_private/cli.py
 %if %{with tests}
 %check
 export TLDEXTRACT_CACHE=%{_builddir}/tldextract-cache
+# lexicon passes its own cache_dir to tldextract, taken from this variable
+export TLDEXTRACT_CACHE_PATH=${TLDEXTRACT_CACHE}
 
 # tldextract tries to fetch "public_suffix_list.dat" from the internet on first
 # invocation.
@@ -178,8 +180,8 @@ export TLDEXTRACT_CACHE=%{_builddir}/tldextract-cache
 /usr/bin/python3 %{SOURCE1} %{buildroot}%{python3_sitelib}
 
 # lexicon providers which do not work in Fedora due to missing dependencies:
-# - SoftLayerProviderTests
-TEST_SELECTOR="not SoftLayerProviderTests"
+# - TestSoftLayerProvider
+TEST_SELECTOR="not TestSoftLayerProvider"
 
 %if %{without extras}
 TEST_SELECTOR+=" and not GransyProviderTests and not LocalzoneProviderTests and not OciProviderTests and not OciInstancePrincipalProviderTests and not Route53ProviderTests"
@@ -227,6 +229,12 @@ ln -s lexicon-%{python3_version} lexicon-3
 # }}}
 
 %changelog
+* Sun Dec 13 2026 Nick Bebout <nb@fedoraproject.org> - 3.28.0-1
+- Update to 3.28.0
+- Rebase tox config patch for 3.28.0
+- Point lexicon at the local tldextract cache during tests
+- Update SoftLayer test exclusion for renamed test class
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.21.1-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

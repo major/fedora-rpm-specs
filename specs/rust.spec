@@ -176,6 +176,9 @@ Source103:      cargo_vendor.prov
 # Disable cargo->libgit2->libssh2 on RHEL, as it's not approved for FIPS (rhbz1732949)
 Patch100:       rustc-1.100.0-disable-libssh2.patch
 
+# [RHEL-8 ONLY] Remove walrus operator from gdb testing scripts as RHEL8 uses Python 3.6
+Patch101:       rustc-1.100.1-debugger-tester-py36-no-walrus.patch
+
 # Get the Rust triple for any architecture and ABI.
 %{lua: function rust_triple(arch, abi)
   abi = abi or "gnu"
@@ -759,6 +762,10 @@ test "$(cut -d' ' -f1 ./version)" = "%{lua: print((rpm.expand('%version'):gsub('
 
 %if %with disabled_libssh2
 %patch -P100 -p1
+%endif
+
+%if 0%{?rhel} == 8
+%patch -P101 -p1
 %endif
 
 # Use our explicit python3 first

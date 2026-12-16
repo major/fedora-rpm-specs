@@ -161,7 +161,7 @@
 %global build_cross 1
 %else
 %if 0%{?rhel} >= 11
-%ifnarch %{ix86}
+%ifnarch %{ix86} riscv64
 %global build_cross 1
 %else
 %global build_cross 0

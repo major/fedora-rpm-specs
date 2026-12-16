@@ -49,7 +49,7 @@
 %endif
 
 Name:           webkitgtk
-Version:        2.54.3
+Version:        2.54.5
 Release:        %autorelease
 Summary:        GTK web content engine library
 
@@ -87,9 +87,6 @@ Source1:        https://webkitgtk.org/releases/webkitgtk-%{version}.tar.xz.asc
 #   sq --home=none network keyserver search 013A0127AC9C65B34FFA62526C1009B693975393 5AA3BC334FD7E3369E7C77B291C559DBE4C9123B --output webkitgtk-keys.gpg --overwrite
 Source2:        webkitgtk-keys.gpg
 
-# backport https://github.com/WebKit/WebKit/commit/b3aa62a to fix build errors
-Patch:          0001-gtk-WebKitWebViewBase.cpp-3849-23-error-no-viable-ov.patch
-
 # CMake: add missing ordering information to fix a potential race condition that
 #   can lead to build failures due to unresolvable #include's  
 Patch:          0001-cmake-resolve-race-condition-between-source-generati.patch
@@ -106,7 +103,7 @@ BuildRequires:  flite-devel
 BuildRequires:  gettext
 BuildRequires:  gi-docgen
 BuildRequires:  git
-BuildRequires:  openpgpverify
+BuildRequires:  gnupg2
 BuildRequires:  gperf
 BuildRequires:  hyphen-devel
 BuildRequires:  libatomic
@@ -308,7 +305,7 @@ The javascriptcoregtk4.1-devel package contains libraries, build data, and heade
 files for developing applications that use JavaScript engine from webkit2gtk-4.1.
 
 %prep
-%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p1 -n webkitgtk-%{version}
 
 %build

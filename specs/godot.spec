@@ -13,7 +13,7 @@
 %define rdnsname org.godotengine.Godot
 
 Name:           godot
-Version:        4.7.2
+Version:        4.8
 Release:        1%{?dist}
 Summary:        Multi-platform 2D and 3D game engine with a feature-rich editor
 %if 0%{?mageia}
@@ -27,6 +27,8 @@ Source1:        https://github.com/godotengine/godot-builds/releases/download/%{
 
 # Preconfigure Blender and oidnDenoise paths to use system-installed versions.
 Patch0:         preconfigure-blender-oidn-paths.patch
+# https://github.com/godotengine/godot/pull/126515
+Patch1:         0001-RegEx-Restore-support-for-building-against-system-pc.patch
 
 # Upstream does not support this arch (for now)
 ExcludeArch:    s390x
@@ -55,7 +57,6 @@ BuildRequires:  pkgconfig(libwebp)
 BuildRequires:  pkgconfig(libwslay)
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(ogg)
-BuildRequires:  pkgconfig(openxr)
 BuildRequires:  pkgconfig(sdl3)
 BuildRequires:  pkgconfig(speech-dispatcher)
 BuildRequires:  pkgconfig(theora)
@@ -81,6 +82,7 @@ BuildRequires:  embree-devel >= 4
 
 %if 0%{?mageia}
 BuildRequires:  scons
+BuildRequires:  python3-zstandard
 %else
 BuildRequires:  python3-scons
 %endif
@@ -88,6 +90,7 @@ BuildRequires:  python3-scons
 # See bundled section for explanations.
 %define system_glslang 0
 %define system_harfbuzz %{expr:0%{?fedora} >= 44 || 0%{?mageia} >= 11}
+%define system_openxr 0
 %define system_recastnavigation 0%{?mageia}
 
 %if %{system_glslang}
@@ -99,6 +102,10 @@ BuildRequires:  pkgconfig(harfbuzz)
 BuildRequires:  pkgconfig(harfbuzz-icu)
 BuildRequires:  pkgconfig(harfbuzz-raster)
 BuildRequires:  pkgconfig(harfbuzz-vector)
+%endif
+
+%if %{system_openxr}
+BuildRequires:  pkgconfig(openxr)
 %endif
 
 %if %{system_recastnavigation}
@@ -136,11 +143,15 @@ Provides:       bundled(glslang) = 16.1.0
 %endif
 %if ! %{system_harfbuzz}
 # Requires harfbuzz >= 13.0 for vector and raster APIs.
-Provides:       bundled(harfbuzz) = 14.2.0
+Provides:       bundled(harfbuzz) = 15.0.0
 %endif
 # Has custom changes to support seeking in zip archives.
 # Should not be unbundled.
 Provides:       bundled(minizip) = 1.3.2
+%if ! %{system_openxr}
+# Requires cutting edge versions and uses private APIs.
+Provides:       bundled(openxr) = 1.1.63
+%endif
 %if ! %{system_recastnavigation}
 # Could be unbundled if packaged.
 Provides:       bundled(recastnavigation) = 1.6.0
@@ -221,13 +232,16 @@ end}
 %build
 # Needs to be in %%build so that system_libs stays in scope
 # We don't unbundle enet and minizip as they have necessary custom changes
-to_unbundle="brotli embree freetype graphite icu4c libjpeg_turbo libogg libpng libtheora libvorbis libwebp mbedtls miniupnpc openxr pcre2 sdl wslay zlib zstd"
+to_unbundle="brotli embree freetype graphite icu4c libjpeg_turbo libogg libpng libtheora libvorbis libwebp mbedtls miniupnpc pcre2 sdl wslay zlib zstd"
 
 %if %{system_glslang}
 to_unbundle+=" glslang"
 %endif
 %if %{system_harfbuzz}
 to_unbundle+=" harfbuzz"
+%endif
+%if %{system_openxr}
+to_unbundle+=" openxr"
 %endif
 %if %{system_recastnavigation}
 to_unbundle+=" recastnavigation"
@@ -287,6 +301,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{rdnsname}.desktop
 appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/%{rdnsname}.appdata.xml
 
 %changelog
+* Tue Dec 15 2026 Rémi Verschelde <akien@fedoraproject.org> - 4.8-1
+- Version 4.8-stable
+
 * Tue Aug 18 2026 Rémi Verschelde <akien@fedoraproject.org> - 4.7.2-1
 - Version 4.7.2-stable
 

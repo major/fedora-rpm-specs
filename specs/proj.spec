@@ -7,7 +7,7 @@
 %global data_version 1.25
 Name:           proj
 # Also check whether there is a new proj-data release when upgrading!
-Version:        9.9.0
+Version:        9.9.1
 Release:        1%{?dist}
 Summary:        Cartographic projection software (PROJ)
 
@@ -365,6 +365,9 @@ rm -rf %{buildroot}%{mingw64_datadir}/bash-completion
 
 
 %changelog
+* Tue Dec 15 2026 Sandro Mani <manisandro@gmail.com> - 9.9.1-1
+- Update to 9.9.1
+
 * Tue Sep 15 2026 Sandro Mani <manisandro@gmail.com> - 9.9.0-1
 - Update to 9.9.0
 

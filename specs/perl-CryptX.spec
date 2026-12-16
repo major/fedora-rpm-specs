@@ -4,7 +4,7 @@
 %bcond_without perl_CryptX_enables_optional_test
 
 Name:           perl-CryptX
-Version:        0.091
+Version:        0.092
 Release:        1%{?dist}
 Summary:        Cryptographic toolkit
 # src/ltc/*:    Unlicense
@@ -52,8 +52,8 @@ BuildRequires:  perl(Storable) >= 2.0
 BuildRequires:  perl(Test::Pod)
 %endif
 
-Provides:       bundled(libtomcrypt) = 1.18.2-1.20260807gita10cad62
-Provides:       bundled(libtommath) = 1.2.0-1.20260420gitae40a87
+Provides:       bundled(libtomcrypt) = 1.18.2-1.20261212gited2117dd
+Provides:       bundled(libtommath) = 1.2.0-1.20261211git22583d9
 
 
 # Remove under-specified dependencies
@@ -153,6 +153,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Tue Dec 15 2026 Xavier Bachelot <xavier@bachelot.org> - 0.092-1
+- Update to 0.092 (RHBZ#2598399)
+
 * Mon Aug 10 2026 Xavier Bachelot <xavier@bachelot.org> - 0.091-1
 - Update to 0.091 (RHBZ#2513561)
 

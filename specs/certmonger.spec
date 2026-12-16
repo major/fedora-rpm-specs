@@ -27,27 +27,13 @@
 %bcond_with xmlrpc
 
 Name:		certmonger
-Version:	0.79.21
-Release:	10%{?dist}
+Version:	0.80.1
+Release:	1%{?dist}
 Summary:	Certificate status monitor and PKI enrollment client
 
 License:	GPL-3.0-or-later
-URL:		http://pagure.io/certmonger/
-Source0:	http://releases.pagure.org/certmonger/certmonger-%{version}.tar.gz
-#Source1:	http://releases.pagure.org/certmonger/certmonger-%%{version}.tar.gz.sig
-
-Patch0001:	0001-Replace-deprecated-OpenSSL-3.0.0-function-calls.patch
-Patch0002:	0002-Add-initial-ML-DSA-support-with-OpenSSL-3.5.0.patch
-Patch0003:	0003-Add-initial-ML-DSA-support-with-NSS-3.112.0-4.patch
-Patch0004:	0004-Add-helper-to-get-the-generated-key-size.patch
-Patch0005:	0005-Test-for-PQ-support-in-NSS-print-summary-at-end-of-c.patch
-Patch0006:	0006-Implement-more-PQ-testing-for-both-NSS-and-OpenSSL.patch
-Patch0007:	0007-Add-abstraction-to-ML-DSA-key-sizing-to-be-in-line-w.patch
-Patch0008:	0008-Add-helper-function-to-extract-an-ML-DSA-public-key.patch
-Patch0009:	0009-csrgen-o.c-implement-a-new-way-to-get-the-signing-al.patch
-Patch0010:	0010-Add-a-function-to-return-the-right-digest-for-signin.patch
-Patch0011:	0011-Add-a-selfsign-test-for-ML-DSA.patch
-Patch0012:	0012-Skip-the-mldsa-tests-if-NSS-is-not-capable-of-mldsa.patch
+URL:		https://codeberg.org/freeipa/certmonger/
+Source0:	https://codeberg.org/freeipa/certmonger/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 BuildRequires:	autoconf
 BuildRequires:	automake
@@ -135,7 +121,7 @@ Certmonger is a service which is primarily concerned with getting your
 system enrolled with a certificate authority (CA) and keeping it enrolled.
 
 %prep
-%autosetup -p1
+%autosetup -n certmonger -p1
 
 %if 0%{?rhel} > 0
 # Enabled by default for RHEL for bug #765600, still disabled by default for
@@ -277,6 +263,10 @@ exit 0
 %endif
 
 %changelog
+* Thu Dec 03 2026 Fraser Tweedale <ftweedal@redhat.com> - 0.80.1-1
+- Rebase to upstream 0.80.1
+- Upstream moved from Pagure to Codeberg
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 0.79.21-10
 - Rebuilt for libxml-2.5.4
 

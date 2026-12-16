@@ -1,8 +1,8 @@
 %{!?qt6_qtwebengine_arches:%global qt6_qtwebengine_arches %{ix86} x86_64 %{arm} aarch64 mips mipsel mips64el}
 
 Name:           frescobaldi
-Version:        4.0.7
-Release:        4%{?dist}
+Version:        4.0.8
+Release:        1%{?dist}
 Summary:        Edit LilyPond sheet music with ease!
 
 # hyphenator.py is LGPL-2.0-or-later
@@ -97,6 +97,9 @@ cp frescobaldi/icons/org.frescobaldi.Frescobaldi.svg %{buildroot}%{_datadir}/ico
 %{_metainfodir}/*.metainfo.xml
 
 %changelog
+* Tue Dec 15 2026 Gwyn Ciesla <gwync@protonmail.com> - 4.0.8-1
+- 4.0.8
+
 * Mon Nov 30 2026 Gwyn Ciesla <gwync@protonmail.com> - 4.0.7-4
 - Drop portmidi
 

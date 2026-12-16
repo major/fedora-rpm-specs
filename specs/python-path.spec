@@ -44,6 +44,7 @@ operations on files to be invoked on those path objects directly.
 
 
 %check
+%pyproject_verify_license
 %pytest
 
 

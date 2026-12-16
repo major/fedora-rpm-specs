@@ -1,6 +1,6 @@
 Summary: SELinux binary policy manipulation library
 Name: libsepol
-Version: 3.12
+Version: 3.12.1
 Release: 1%{?dist}
 License: LGPL-2.1-or-later
 Source0: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/libsepol-%{version}.tar.gz
@@ -10,10 +10,9 @@ URL: https://github.com/SELinuxProject/selinux/wiki
 VCS: git:https://github.com/SELinuxProject/selinux.git
 # $ git clone https://github.com/fedora-selinux/selinux.git
 # $ cd selinux
-# $ git format-patch -N libsepol-3.12 -- libsepol
+# $ git format-patch -N libsepol-3.12.1 -- libsepol
 # $ i=1; for j in 0*patch; do printf "Patch%04d: %s\n" $i $j; i=$((i+1));done
 # Patch list start
-Patch0001: 0001-Revert-libsepol-check-all-declaring-blocks-when-enab.patch
 # Patch list end
 BuildRequires: make
 BuildRequires: gcc

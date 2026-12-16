@@ -1,7 +1,7 @@
 %bcond tests %{undefined rhel}
 
 Name:           ansible-collection-community-postgresql
-Version:        5.1.3
+Version:        5.1.5
 Release:        1%{?dist}
 Summary:        Manage PostgreSQL with Ansible
 
@@ -48,6 +48,9 @@ find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{
 
 
 %changelog
+* Sat Dec 12 2026 Federico Pellegrin <fede@evolware.org> - 5.1.5-1
+- Bump to 5.1.5 (rhbz#2591089)
+
 * Mon Nov 30 2026 Federico Pellegrin <fede@evolware.org> - 5.1.3-1
 - Bump to 5.1.3 (rhbz#2231970)
 

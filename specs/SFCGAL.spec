@@ -3,6 +3,10 @@
 %undefine _include_gdb_index
 %endif
 
+# CGAL-heavy C++ files need several GB of RAM each to compile: allow 4 GB per
+# job, so that builders with many cores do not run out of memory
+%global _smp_tasksize_proc 4096
+
 Summary: C++ wrapper library around CGAL for PostGIS
 Name: SFCGAL
 Version: 2.3.0
@@ -38,7 +42,7 @@ can be either 2D or 3D.
 %package devel
 Summary: The development files for SFCGAL
 Requires: %{name}%{?_isa} = %{version}-%{release}
-Requires: cmake-devel
+Requires: cmake
 
 %description devel
 Development headers and libraries for SFCGAL.

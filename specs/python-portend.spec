@@ -63,6 +63,7 @@ rm -rf html/.{doctrees,buildinfo}
 %pyproject_install
 
 %check
+%pyproject_verify_license
 %if 0%{?el8}
 # disable flake8 in the tests, need a newer version of pytest (3.5) which is not
 # available on EL8, and is pulled in by python-pytest-flake8.

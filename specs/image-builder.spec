@@ -1,7 +1,7 @@
 %global min_osbuild_version 183
 %global goipath         github.com/osbuild/image-builder
 
-Version:        92.0.0
+Version:        93.0.0
 
 %gometa
 
@@ -11,7 +11,7 @@ OSTree commits. Uses osbuild under the hood.
 }
 
 Name:           image-builder
-Release:        4%{?dist}
+Release:        1%{?dist}
 Summary:        An image building executable using osbuild
 ExcludeArch:    i686
 
@@ -23,8 +23,6 @@ License:        Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND CC-BY-SA-4.0 AN
 URL:            %{gourl}
 Source0:        https://github.com/osbuild/image-builder/releases/download/v%{version}/image-builder-%{version}.tar.gz
 Patch0:         2890.patch
-Patch1:         2892.patch
-Patch2:         2894.patch
 
 
 BuildRequires:  %{?go_compiler:compiler(go-compiler)}%{!?go_compiler:golang}
@@ -276,6 +274,44 @@ cd $PWD/_build/src/%{goipath}
 %ghost %attr(0755, root, root) %dir /var/cache/image-builder
 
 %changelog
+* Tue Dec 15 2026 Packit <hello@packit.dev> - 93.0.0-1
+Changes with 93.0.0
+----------------
+  - Add configurable rootfs size multiplier for bootc images (#2871)
+    - Author: Dana Orr, Reviewers: Achilleas Koutsou, Simon de Vlieger
+  - RISCV-64 support for CentOS and RHEL Installers (HMS-11275) (#2886)
+    - Author: Simon de Vlieger, Reviewers: Brian C. Lane
+  - Update osbuild dependency commit ID (#2875)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou
+  - Update snapshots to 20261214 (#2900)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou, Gianluca Zuccarelli, Sanne Raymaekers
+  - add support for boot-gcp command (HMS-11558) (#2784)
+    - Author: src-up, Reviewers: Achilleas Koutsou, Brian C. Lane, Sanne Raymaekers
+  - boot-gcp: add --user-data (#2882)
+    - Author: rrakesh-gomid, Reviewers: Loris Fauster, Simon de Vlieger
+  - boot-oci: add user-data support (#2885)
+    - Author: src-up, Reviewers: Achilleas Koutsou
+  - ci: run gobump in a privileged job container (HMS-11734) (#2898)
+    - Author: Florian Schüller, Reviewers: Achilleas Koutsou
+  - eln: explicitly include `fedora-eln-release` (#2894)
+    - Author: Simon de Vlieger, Reviewers: Loris Fauster
+  - fedora: identity for `everything-network-installer` (#2892)
+    - Author: Simon de Vlieger, Reviewers: Brian C. Lane
+  - image-builder: add OCI upload support (HMS-11557) (#2884)
+    - Author: src-up, Reviewers: Achilleas Koutsou
+  - image-installer: propagate localization settings to kickstart (HMS-11151) (#2808)
+    - Author: Sanne Raymaekers, Reviewers: Brian C. Lane
+  - internal/common: Cleanup legacy/unused code (#2887)
+    - Author: Anna Vítová, Reviewers: Achilleas Koutsou, Loris Fauster, Simon de Vlieger
+  - many: CentOS Stream 11 and RHEL 11.0 preparation (HMS-11661) (#2883)
+    - Author: Simon de Vlieger, Reviewers: Achilleas Koutsou
+  - many: ability to create initramfs (#2854)
+    - Author: Simon de Vlieger, Reviewers: Sanne Raymaekers
+  - rhel-10: add ami-nvidia-xz image type (HMS-11680) (#2869)
+    - Author: Loris Fauster, Reviewers: Achilleas Koutsou, Simon de Vlieger
+
+— Somewhere on the Internet, 2026-12-15
+
 * Mon Dec 14 2026 Adam Williamson <awilliam@redhat.com> - 92.0.0-4
 - Backport upstream PR 2894 to explicitly select fedora-eln-release for ELN installers.
 

@@ -397,7 +397,7 @@ Source41: pip-dummy-certifi.patch
 #
 # (Patches taken from github.com/fedora-python/cpython)
 
-# 00251 # 93b061db627244b2488f91c1e6874eb1106deb90
+# 93b061db627244b2488f91c1e6874eb1106deb90
 # Change user install location
 #
 # Set values of base and platbase in sysconfig from /usr
@@ -412,9 +412,9 @@ Source41: pip-dummy-certifi.patch
 # see https://bugzilla.redhat.com/2026979 or https://bugzilla.redhat.com/2097183
 #
 # pypa/distutils integration: https://github.com/pypa/distutils/pull/70
-Patch251: 00251-change-user-install-location.patch
+Patch: change-user-install-location.patch
 
-# 00466 # 6efa22fd3d3e5e8621713e6b3a257c459dcf4479
+# 6efa22fd3d3e5e8621713e6b3a257c459dcf4479
 # Downstream only: Lower XML_COMBINED_VERSION threshold for reparse deferral
 #
 # RHEL 9 expat 2.5.0 has XML_SetReparseDeferralEnabled backported
@@ -431,11 +431,11 @@ Patch251: 00251-change-user-install-location.patch
 #
 # The spec file BuildRequires expat-devel >= 2.5.0-2 to ensure the
 # backported function is available.
-Patch466: 00466-downstream-only-lower-xml_combined_version-threshold-for-reparse-deferral.patch
+Patch: downstream-only-lower-xml_combined_version-threshold-for-reparse-deferral.patch
 
-# 00486 # 1a2c71465a24c72fd06c7839e7cbd2d17ddf4ebc
+# 1a2c71465a24c72fd06c7839e7cbd2d17ddf4ebc
 # gh-148646: Add --enable-prebuilt-jit-stencils configure flag
-Patch486: 00486-gh-148646-add---enable-prebuilt-jit-stencils-configure-flag.patch
+Patch: gh-148646-add---enable-prebuilt-jit-stencils-configure-flag.patch
 
 # (New patches go here ^^^)
 #
