@@ -1,4 +1,4 @@
-%global glibcsrcdir glibc-2.44.9000-428-g8fbc272fe8
+%global glibcsrcdir glibc-2.44.9000-548-g561f5d80ac
 %global glibcversion 2.44.9000
 # Pre-release tarballs are pulled in from git using a command that is
 # effectively:
@@ -153,7 +153,7 @@ Version: %{glibcversion}
 # - It allows using the Release number without the %%dist tag in the dependency
 #   generator to make the generated requires interchangeable between Rawhide
 #   and ELN (.elnYY < .fcXX).
-%global baserelease 11
+%global baserelease 12
 Release: %{baserelease}%{?dist}
 
 # Licenses:
@@ -763,7 +763,6 @@ local locales =  {
   { code="az", name="Azerbaijani", regions={ "AZ", "IR" } },
   { code="be", name="Belarusian", regions={ "BY" } },
   { code="bem", name="Bemba", regions={ "ZM" } },
-  { code="ber", name="Berber", regions={ "DZ", "MA" } },
   { code="bg", name="Bulgarian", regions={ "BG" } },
   { code="bhb", name="Bhili", regions={ "IN" } },
   { code="bho", name="Bhojpuri", regions={ "IN", "NP" } },
@@ -774,6 +773,7 @@ local locales =  {
   { code="brh", name="Brahui", regions={ "PK" } },
   { code="brx", name="Bodo", regions={ "IN" } },
   { code="bs", name="Bosnian", regions={ "BA" } },
+  { code="bua", name="Buriat", regions={ "RU" } },
   { code="byn", name="Blin", regions={ "ER" } },
   { code="ca", name="Catalan", regions={ "AD", "ES", "FR", "IT" } },
   { code="ce", name="Chechen", regions={ "RU" } },
@@ -802,6 +802,7 @@ local locales =  {
     regions={
       "AG",
       "AU",
+      "BD",
       "BW",
       "CA",
       "DK",
@@ -819,7 +820,7 @@ local locales =  {
       "US",
       "ZA",
       "ZM",
-      "ZW" 
+      "ZW"
     } 
   },
   { code="eo", name="Esperanto", regions={} },
@@ -2481,6 +2482,140 @@ update_gconv_modules_cache ()
 %endif
 
 %changelog
+* Wed Dec 16 2026 Frédéric Bérat <fberat@redhat.com> - 2.44.9000-12
+- Auto-sync with upstream branch master,
+  commit 561f5d80ac95c0db4e4668692ea4af9725d790e2:
+- SHARED-FILES: Fix CORE-MATH entries (Adhemerval Zanella)
+- math: Sync erfc with CORE-MATH ea3793cc (Adhemerval Zanella)
+- math: Sync atan2f with CORE-MATH f83ac5e3 (Adhemerval Zanella)
+- AArch64: Make small-scale lookup conditional in SVE tanh (Thomas Daubney)
+- AArch64: Fix inconsistent tie rounding in AdvSIMD pow(r) [BZ #35142] (Thomas Daubney)
+- AArch64: Fix inconsistent tie rounding in AdvSIMD pow(r)f [BZ #35141] (Thomas Daubney)
+- posix: Fix double free in re_copy_regs (BZ 35136, CVE-2026-145112) (DJ Delorie)
+- stdio: add missing range check in access to printf modifier table (bug 35065) (Andreas Schwab)
+- nscd: Copy IPv4/IPv6 keys to aligned stack buffers in readdhstbyaddr* (John David Anglin)
+- scripts: Allow directory prefix in GDB breakpoint file output (John David Anglin)
+- x86_64: Run tst-cet-legacy-1 with SHSTK available and assert that it is off (Hyungwon Kim)
+- posix: fix wordexp to handle $[] like $(()) in all aspects (bug 35041) (Andreas Schwab)
+- advisories/CVE-2026-146838: Fix grammar (Siddhesh Poyarekar)
+- advisories: Fix minor issues in CVE-2026-146837 description (Siddhesh Poyarekar)
+- LoongArch: Build tst-dlopen-abi-mod-* without stack protector (Adhemerval Zanella)
+- AArch64: Vectorize AdvSIMD tan special case (Thomas Daubney)
+- AArch64: Add fast path to AdvSIMD atan (Thomas Daubney)
+- AArch64: Add fast path to SVE atan (Thomas Daubney)
+- AArch64: Add fast path to SVE atanf (Thomas Daubney)
+- AArch64: Add fast path to AdvSIMD atanf (Thomas Daubney)
+- math: Use rsqrt from CORE-MATH (Adhemerval Zanella)
+- linux: Check the OPEN_TREE_* constants in tst-mount-consts.py (Adhemerval Zanella)
+- Add CLOCK_AUX and CLOCK_AUX_LAST from Linux 6.17 to bits/time.h (Adhemerval Zanella)
+- nptl: Add __ prefix to the futex-internal.h functions (Adhemerval Zanella)
+- linux: Add statmount and listmount (Adhemerval Zanella)
+- linux: Add membarrier (Adhemerval Zanella)
+- linux: Fix inverted memfd link check in tst-memfd_create (Igor Shevlyakov)
+- elf: test ld.so --program-fd (Christian Brauner)
+- elf: add ld.so --program-fd (Christian Brauner)
+- elf: test AT_EXECFD consumption through a binfmt_misc 'O' handler (Christian Brauner)
+- elf: load the main program from AT_EXECFD when run as a binfmt interpreter (Christian Brauner)
+- elf/elf.h: Add missing PPC and PPC64 relocations from binutils (Aaron Merey)
+- CVE-2026-148716: resolv: Handle overlong server responses with RES_NOAAAA (bug 35140) (Florian Weimer)
+- resolv: Context leak and assert after res_nsend with RES_NOAAAA (bug 35149) (Florian Weimer)
+- nscd: Run tst-nscd-basic in a network namespace (Aurelien Jarno)
+- support: Link links-dso-program with -Wl,--no-as-needed (Aurelien Jarno)
+- stdlib: Restore FAIL_UNSUPPORTED in test-bz22786 when allocation fails (John David Anglin)
+- Publish advisory for CVE-2026-148716 (Siddhesh Poyarekar)
+- localedata: bua_RU: week 7;19971130;1 -> week 7;19971130;4 to agree with ru_RU and CLDR [BZ #35122] (Mike FABIAN)
+- localedata: add bua_RU locale (Vladimir Timofeev)
+- nptl: Clamp stacksize to next mapping for _STACK_GROWS_UP in pthread_getattr_np (John David Anglin)
+- linux: Do not rely on kernel include guard in bits/mman_ext.h (Adhemerval Zanella)
+- nptl: Restore the caller's cancellation state in sem_open (BZ 35054) (Adhemerval Zanella)
+- NEWS: Add entry about adding MTE support for malloc (Yury Khrustalev)
+- LoongArch: Make greg_t 64-bit wide on LoongArch32 (caiyinyu)
+- LoongArch: Drop nonexistent directory from ilp32 Implies (caiyinyu)
+- LoongArch: Fix HP_TIMING_NOW on LoongArch32 (caiyinyu)
+- LoongArch: Add bits/environments.h (caiyinyu)
+- LoongArch: Fix fpregs offset in setjmp on LA32 (Deng Jianbo)
+- posix: update wordexp-tst expected output (Andreas Schwab)
+- posix: reject negative file descriptor in posix_spawn_file_actions_addfchdir (bug 35045) (Andreas Schwab)
+- Remove ber_{DZ,MA} locales [BZ #35135] (Mike FABIAN)
+- localedata: bs_BA: Fix postal address format (Semsudin Mekanic)
+- localedata: bs_BA: Fix date, number, currency, name and telephone formats (Semsudin Mekanic)
+- x86_64: Add CFI for rbx/r14 saves in libmvec wrappers [BZ #35128] (Andrew Gaul)
+- x86_64: Fix CFI in libmvec wrapper macros [BZ #35128] (Andrew Gaul)
+- riscv: Enable TOINT_INTRINSICS when USE_ROUND_BUILTIN is set (Julian Zhu)
+- riscv: Add Zfa for the rounding functions (Julian Zhu)
+- riscv: Add Zfa implementations for fmaximum and fminimum (Julian Zhu)
+- riscv: Use builtins for the fmaximum and fminimum (Julian Zhu)
+- elf: Bound program header and dynamic section reads in ldconfig (bug 35049) (JT Wang)
+- elf: Remove the PT_INTERP case from ldconfig's process_elf_file (JT Wang)
+- elf: Move the ldconfig test object builder to tst-ldconfig-elf.h (JT Wang)
+- Update attribution for CVE-2026-146837 as per reporter's request (Siddhesh Poyarekar)
+- Publish advisory for CVE-2026-146838 (Siddhesh Poyarekar)
+- Publish advisory for CVE-2026-146837 (Siddhesh Poyarekar)
+- Publish advisory for CVE-2026-145112 (Siddhesh Poyarekar)
+- Publish advisory for CVE-2026-136270 (Siddhesh Poyarekar)
+- intl: Add test for OUTPUT_CHARSET in AT_SECURE programs (CVE-2026-136270) (Ozgun Kultekin)
+- intl: Ignore OUTPUT_CHARSET in AT_SECURE programs (CVE-2026-136270) (Ozgun Kultekin)
+- nss: Free getaddrinfo results on cancellation (bug 35115) (Ignat Loskutov)
+- Linux: Close the __check_pf netlink socket on cancellation (bug 35115) (Ignat Loskutov)
+- Linux: Fix leak on realloc failure in make_request (Ignat Loskutov)
+- kab_DZ: Fix collation [BZ #35117] (Mike FABIAN)
+- posix: Fix wordexp word delimitation for empty expansions (Adhemerval Zanella)
+- posix: Fix spurious wordexp WRDE_NOSPACE for empty expansions (BZ 34629) (Adhemerval Zanella)
+- posix: Fix wordexp buffer overflow for $* without positional parameters [BZ #34608] (Adhemerval Zanella)
+- AArch64: use FEXPA in SVE powf and powrf (Pierre Blanchard)
+- AArch64: Sync __memset_sve_zva64 with AOR (Wilco Dijkstra)
+- malloc: Fix pvalloc rounding in libc_malloc_debug [BZ #35034] (Avinal Kumar)
+- LoongArch: Reject DSOs with incompatible floating-point ABI (Deng Jianbo)
+- Revert "LoongArch: Reject DSOs with incompatible floating-point ABI" (caiyinyu)
+- LoongArch: Reject DSOs with incompatible floating-point ABI (Deng Jianbo)
+- Fix MB_CUR_MAX in locales with stateful converters. [BZ #35092] (Bruno Haible)
+- riscv: Handle character conversion in RVV strrchr (Jin Ma)
+- CVE-2026-121757: Avoid advancing read pointer twice on UHC/CP949 decode error (bug 35016) (Florian Weimer)
+- linux: Add cachestat (Adhemerval Zanella)
+- linux: Add listns (Adhemerval Zanella)
+- linux: Add ioprio_get and ioprio_set (Adhemerval Zanella)
+- linux: Add memfd_secret (Adhemerval Zanella)
+- linux: Add quotactl_fd (Adhemerval Zanella)
+- linux: Add file_getattr and file_setattr (Adhemerval Zanella)
+- linux: Add setxattrat, getxattrat, listxattrat, and removexattrat (Adhemerval Zanella)
+- linux: Add open_tree_attr (Adhemerval Zanella)
+- linux: Add fchroot (Adhemerval Zanella)
+- Use Linux 7.3 in build-many-glibcs.py (Adhemerval Zanella)
+- Update kernel version to 7.3 in header constant tests (Adhemerval Zanella)
+- Add FD_INVALID from Linux 6.17 to bits/fcntl-linux.h (Adhemerval Zanella)
+- Add PTRACE_SET_SYSCALL_INFO from Linux 6.16 to sys/ptrace.h (Adhemerval Zanella)
+- Add TCP_AO_* and TCP_IS_MPTCP from Linux 6.7 and 6.10 to netinet/tcp.h (Adhemerval Zanella)
+- powerpc: Add new HWCAP2 definitions from Linux 7.3 (Adhemerval Zanella)
+- Add new AArch64 HWCAP3 definitions from Linux 7.2 to bits/hwcap.h (Adhemerval Zanella)
+- Add new constants from Linux 7.2 and 7.3 to bits/fcntl-linux.h (Adhemerval Zanella)
+- Add OPENAT2_REGULAR from Linux 7.2 to bits/openat2.h (Adhemerval Zanella)
+- Add EFTYPE from Linux 7.2 to bits/errno.h (Adhemerval Zanella)
+- Update syscall lists for Linux 7.3 (Adhemerval Zanella)
+- manual: Clarify the integer ranges used by fromfp [BZ #35094] (Christian Sagstetter)
+- scripts: Add cve-fix-branches.py (Adhemerval Zanella)
+- tests: Fix elf/list-tunables (Yury Khrustalev)
+- malloc: Add realloc_zero tunable (Wilco Dijkstra)
+- iconvdata: Use pending base character state in IBM1390, IBM1399 encoders (bug 35036) (JT Wang)
+- iconv: ISO-2022-CN: fix SS2 handling with //IGNORE (bug 35025) (JT Wang)
+- iconv: ISO-2022-CN-EXT: fix SS2 error position (bug 35025) (JT Wang)
+- misc: Report insufficient fcvt_r buffer space (Muhammed Sariyildiz)
+- localedata: Fix currency symbol position for eu_ES and gl_ES [BZ #34762] (Avinal Kumar)
+- GLIBC-SA-2026-0032: Update with fixed commits (Florian Weimer)
+- SHARED-FILES: Update AOR math paths (Pierre Blanchard)
+- sparc64: Regenerate configure with autoconf 2.73 (Stian Halseth)
+- hurd: Do not fail kill (SIGKILL) on an exiting process [BZ #35083] (ajrojas)
+- localedata: Add en_BD locale (Omi Azad)
+- Remove locale support:
+  - ber_DZ (Berber)
+  - ber_MA (Berber)
+
+- Add locale support:
+  - bua_RU (Buriat)
+  - en_BD (English)
+
+- Allow test failures:
+  - string/test-strrchr (https://sourceware.org/bugzilla/show_bug.cgi?id=35167)
+
 * Tue Dec 01 2026 Frédéric Bérat <fberat@redhat.com> - 2.44.9000-11
 - Auto-sync with upstream branch master,
   commit 8fbc272fe8f1970ab1d1bbda83dca8398c478f7c:

@@ -1,7 +1,7 @@
 Summary: The GNU disk partition manipulation program
 Name:    parted
-Version: 3.8
-Release: 4%{?dist}
+Version: 3.8.14
+Release: 1%{?dist}
 License: GPL-3.0-or-later
 URL:     http://www.gnu.org/software/parted
 
@@ -9,14 +9,6 @@ Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
 Source1: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz.sig
 Source2: pubkey.phillip.susi
 Source3: pubkey.brian.lane
-
-Patch0001: 0001-Add-command-disk_uuid-to-set-UUID-of-disk-on-GPT.patch
-Patch0002: 0002-Add-command-uuid-to-set-UUID-of-partition-on-GPT.patch
-Patch0003: 0003-tests-Added-tests-for-setting-disk-and-partition-uui.patch
-Patch0004: 0004-tests-t3000-resize-fs.sh-mount-fails.patch
-Patch0005: 0005-fat-Add-explicit-null-check-to-fat-resize.patch
-Patch0006: 0006-configure.ac-add-fno-delete-null-pointer-checks.patch
-Patch0007: 0007-libparted-Moved-some-asserts-before-dereferencing.patch
 
 BuildRequires: gcc
 BuildRequires: e2fsprogs-devel
@@ -122,6 +114,12 @@ make check
 
 
 %changelog
+* Wed Dec 16 2026 Brian C. Lane <bcl@redhat.com> - 3.8.14-1
+- Remove included patches
+- New upstream release v3.8.14
+- sun: accept a label whose geometry covers the device (bogdan)
+- libparted: Fix an index underflow in mac_partition_set_name (bcl)
+
 * Thu Dec 03 2026 Brian C. Lane <bcl@redhat.com> - 3.8-4
 - libparted: Moved some asserts before dereferencing (aschnell)
 - configure.ac: add -fno-delete-null-pointer-checks (aschnell)

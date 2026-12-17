@@ -7,8 +7,8 @@
 %endif
 
 Name:           movit
-Version:        1.7.1
-Release:        9%{?dist}
+Version:        1.7.3
+Release:        1%{?dist}
 Summary:        GPU video filter library
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
@@ -25,7 +25,7 @@ BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(eigen3)
 BuildRequires:  pkgconfig(epoxy)
 BuildRequires:  pkgconfig(fftw3)
-BuildRequires:  pkgconfig(sdl2)
+BuildRequires:  pkgconfig(sdl3)
 BuildRequires:  pkgconfig(libpng)
 #BuildRequires:  pkgconfig(microbenchmark)
 BuildRequires:  pkgconfig(SDL2_image)
@@ -104,6 +104,10 @@ rm %{buildroot}%{_libdir}/libmovit.la
 %{_libdir}/pkgconfig/movit.pc
 
 %changelog
+* Wed Dec 16 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.7.3-1
+- Update to 1.7.3
+- use BR SDL3
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.7.1-9
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,5 +1,5 @@
 %global         forgeurl0 https://github.com/carlbyington2/ical
-%global         version0  4.0.3
+%global         version0  4.0.4
 %global         tag       v%{version0}
 %forgemeta
 
@@ -9,6 +9,11 @@ Version: %{forgeversion}
 Source:  %{forgesource}
 URL:     %{forgeurl}
 Release: %autorelease
+
+# the source code is GPL-2.0-only
+# com.five-ten-sg.ical.metainfo.xml is CC0-1.0
+# COPYRIGHT.ORIG (the original 1993 copyright notice by Sanjay Ghemawat) is NTP
+#
 License: GPL-2.0-only AND NTP AND CC0-1.0
 
 BuildRequires:  autoconf automake libtool
@@ -19,6 +24,7 @@ BuildRequires:  libical-devel, libicu-devel
 # for %%check section
 BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
+BuildRequires:  xorg-x11-server-Xvfb
 
 # packages required at runtime
 Requires:       tcl tk
@@ -63,6 +69,7 @@ chmod 755 %{buildroot}%{_libdir}/%{name}/v%{version}/contrib/oster_termine
 %check
 desktop-file-validate %{buildroot}/%{_datadir}/applications/%{name}.desktop
 appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/com.five-ten-sg.ical.metainfo.xml
+xvfb-run -a %make_build check
 
 
 %files

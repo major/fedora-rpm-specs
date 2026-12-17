@@ -5,7 +5,7 @@
 %global crate vhost-user-backend
 
 Name:           rust-vhost-user-backend
-Version:        0.20.0
+Version:        0.24.1
 Release:        %autorelease
 Summary:        Framework to build vhost-user backend service daemon
 
@@ -61,18 +61,6 @@ This package contains library source intended for building other packages which
 use the "postcopy" feature of the "%{crate}" crate.
 
 %files       -n %{name}+postcopy-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+userfaultfd-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+userfaultfd-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "userfaultfd" feature of the "%{crate}" crate.
-
-%files       -n %{name}+userfaultfd-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+xen-devel

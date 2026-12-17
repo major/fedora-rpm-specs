@@ -32,6 +32,10 @@ Patch7:         %{name}-boost1.90.patch
 # CGAL 6.3 removed the deprecated CGAL::Color alias
 # Backported from https://github.com/openscad/openscad/commit/8e9e87f54d2a270c66e7925a022b548668b55171
 Patch8:         %{name}-cgal6.3-color.patch
+# Boost.System is header-only since Boost 1.69, do not link to it
+# https://bugzilla.redhat.com/show_bug.cgi?id=2483999
+# Upstream's CMake build no longer does either: https://github.com/openscad/openscad/commit/6afea6fcab08e2cfefffef04e26ce9068b53b37c
+Patch9:         %{name}-no-boost_system.patch
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}

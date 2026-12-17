@@ -14,12 +14,12 @@
 %global default_backend64 %{default_backend}64
 
 %global major_version 3
-%global minor_version 5
+%global minor_version 6
 %global patch_version 0
 
 Name:           flexiblas
 Version:        %{major_version}.%{minor_version}.%{patch_version}
-Release:        4%{?dist}
+Release:        1%{?dist}
 Summary:        A BLAS/LAPACK wrapper library with runtime exchangeable backends
 
 # LGPL-3.0-or-later
@@ -243,12 +243,16 @@ threading support with a 64-integer interface.
 %build
 %if %{with system_lapack}
 rm -rf contributed/{cblas,lapack-*,netlib-blas,win32ports}
+export LAPACK_API_VERSION=$(pkg-config --modversion lapack)
 %endif
 %global _vpath_builddir build
 %cmake \
 %if %{with system_lapack}
-    -DSYS_BLAS_LIBRARY=$(pkg-config --variable=libdir blas)/libblas.a \
-    -DSYS_LAPACK_LIBRARY=$(pkg-config --variable=libdir lapack)/liblapack.a \
+    -DSYS_BLAS_LIBRARY=%{_libdir}/libblas.a \
+    -DSYS_CBLAS_LIBRARY=%{_libdir}/libcblas.a \
+    -DSYS_LAPACK_LIBRARY=%{_libdir}/liblapack.a \
+    -DSYS_LAPACKE_LIBRARY=%{_libdir}/liblapacke.a \
+    -DLAPACK_API_VERSION=%{LAPACK_API_VERSION} \
 %endif
     -DINTEGER8=OFF \
     -DCMAKE_SKIP_INSTALL_RPATH=ON \
@@ -258,8 +262,11 @@ rm -rf contributed/{cblas,lapack-*,netlib-blas,win32ports}
 %global _vpath_builddir build64
 %cmake \
 %if %{with system_lapack}
-    -DSYS_BLAS_LIBRARY=$(pkg-config --variable=libdir blas)/libblas64.a \
-    -DSYS_LAPACK_LIBRARY=$(pkg-config --variable=libdir lapack)/liblapack64.a \
+    -DSYS_BLAS_LIBRARY=%{_libdir}/libblas64.a \
+    -DSYS_CBLAS_LIBRARY=%{_libdir}/libcblas64.a \
+    -DSYS_LAPACK_LIBRARY=%{_libdir}/liblapack64.a \
+    -DSYS_LAPACKE_LIBRARY=%{_libdir}/liblapacke64.a \
+    -DLAPACK_API_VERSION=%{LAPACK_API_VERSION} \
 %endif
     -DINTEGER8=ON \
     -DCMAKE_SKIP_INSTALL_RPATH=ON \
@@ -439,6 +446,9 @@ export FLEXIBLAS64_TEST=%{buildroot}%{_libdir}/%{name}64/lib%{name}_%{default_ba
 %endif
 
 %changelog
+* Wed Dec 16 2026 Iñaki Úcar <iucar@fedoraproject.org> - 3.6.0-1
+- Update to 3.6.0
+
 * Wed Sep 23 2026 Jakub Martisko <jamartis@redhat.com> - 3.5.0-4
 - Drop Atlas support in Fedora 46+
 - Atlas is going to be deprecated soon

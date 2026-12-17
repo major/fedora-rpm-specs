@@ -3,7 +3,7 @@
 # Copyright (C) 2017-2020 Red Hat, Inc.
 
 Name:           cockpit-podman
-Version:        134
+Version:        135
 Release:        1%{?dist}
 Summary:        Cockpit component for Podman containers
 License:        LGPL-2.1-or-later
@@ -58,7 +58,7 @@ Provides: bundled(npm(lodash)) = 4.18.1
 Provides: bundled(npm(react)) = 18.3.1
 Provides: bundled(npm(react-dom)) = 18.3.1
 Provides: bundled(npm(scheduler)) = 0.23.2
-Provides: bundled(npm(tabbable)) = 6.5.2
+Provides: bundled(npm(tabbable)) = 6.5.3
 Provides: bundled(npm(throttle-debounce)) = 5.0.2
 Provides: bundled(npm(tslib)) = 2.9.1
 
@@ -94,6 +94,10 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Wed Dec 16 2026 Packit <hello@packit.dev> - 135-1
+- Support specifying TCP/UDP ports at the same time
+- Bug fixes, translation and dependency updates
+
 * Fri Dec 04 2026 Packit <hello@packit.dev> - 134-1
 - implement container auto update support
 - translations and dependency updates

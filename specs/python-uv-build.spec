@@ -1,7 +1,7 @@
 %bcond check 1
 
 Name:           python-uv-build
-Version:        0.13.15
+Version:        0.13.16
 Release:        %autorelease
 Summary:        The uv build backend
 

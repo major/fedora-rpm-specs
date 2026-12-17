@@ -5,7 +5,7 @@
 %bcond extradeps %{undefined rhel}
 
 Name:           python-urllib3
-Version:        2.8.0
+Version:        2.8.1
 Release:        %autorelease
 Summary:        HTTP library with thread-safe connection pooling, file post, and more
 
@@ -28,20 +28,8 @@ Source0:        %{url}/archive/%{version}/urllib3-%{version}.tar.gz
 # We do not need to treat this as a bundled dependency because it is not
 # installed in the buildroot or otherwise included in any of the binary RPMs.
 %global hypercorn_url https://github.com/urllib3/hypercorn
-%global hypercorn_commit d1719f8c1570cbd8e6a3719ffdb14a4d72880abb
+%global hypercorn_commit 851cf5998398310f9e2912938924f753e9bed6b4
 Source1:        %{hypercorn_url}/archive/%{hypercorn_commit}/hypercorn-%{hypercorn_commit}.tar.gz
-
-# fix ValueError: check_hostname requires server_hostname with latest Python
-# https://github.com/urllib3/urllib3/pull/5289
-Patch:          %{url}/commit/be5a3f30aae8e0ee89759083b8ec01cfe8d60195.patch
-# Avoid flushing swallowed gzip trailing garbage
-# https://github.com/urllib3/urllib3/pull/5271
-#
-# Fixes:
-#
-# test_response.py fails with Python >= 3.14.8 (unreleased)
-# https://github.com/urllib3/urllib3/issues/5268
-Patch:          %{url}/commit/48113e7a5fa3b98a61467afa6bcbb0f9b7ca7207.patch
 
 BuildArch:      noarch
 
@@ -49,7 +37,9 @@ BuildArch:      noarch
 # Make trustme a test dependency
 # https://github.com/urllib3/urllib3/pull/5261
 BuildRequires:  %{py3_dist trustme}
-# In the “dev” dependency, not “test”; however, enables additional tests
+# In the “dev-base” dependency group, not “test”; allows testing in parallel
+BuildRequires:  %{py3_dist pytest-xdist}
+# In the “dev” dependency group, not “test”; however, enables additional tests
 BuildRequires:  %{py3_dist pyOpenSSL}
 %endif
 
@@ -172,8 +162,8 @@ export PYTHONPATH="${hypercorndir}:%{buildroot}%{python3_sitelib}"
 # even when we export the CI environment variable to increase timeouts.
 k="${k-}${k+ and }not (TestHTTPProxyManager and test_tunneling_proxy_request_timeout[https-https])"
 
-%pytest --verbose -rs ${ignore-} -k "${k-}"
-%pytest --verbose -rs ${ignore-} -k "${k-}" --integration
+%pytest --verbose -rs ${ignore-} -k "${k-}" --numprocesses auto
+%pytest --verbose -rs ${ignore-} -k "${k-}" --numprocesses auto --integration
 %endif
 
 

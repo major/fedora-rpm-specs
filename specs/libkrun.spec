@@ -14,7 +14,7 @@
 
 Name:           libkrun
 Version:        1.19.8
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Dynamic library providing Virtualization-based process isolation capabilities
 
 License:        Apache-2.0
@@ -40,6 +40,12 @@ Patch4:         libkrun-bump-kvm-bindings-dep.diff
 Patch5:         libkrun-bump-kvm-ioctls-dep.diff
 # For aarch64, remove references to SEV and TDX deps which are only available on x86_64
 Patch6:         libkrun-remove-sev-deps.diff
+# Bump linux-loader dependency to match the version packaged in Fedora.
+Patch7:         libkrun-bump-linux-loader-dep.diff
+# Bump vm-memory dependency to match the version packaged in Fedora.
+Patch8:         libkrun-bump-vm-memory-dep.diff
+# Bump vmm-sys-util dependency to match the version packaged in Fedora.
+Patch9:         libkrun-bump-vmm-sys-util-dep.diff
 %endif
 
 # libkrun only supports x86_64 and aarch64
@@ -85,11 +91,11 @@ BuildRequires:  libfdt-devel
 
 %if ! 0%{?bundled_rust_deps}
 BuildRequires:  crate(libc/default) >= 0.2.39
-BuildRequires:  crate(vm-memory/backend-mmap) >= 0.16.0
-BuildRequires:  crate(vm-memory/default) >= 0.16.0
-BuildRequires:  crate(kvm-bindings/default) >= 0.13.0
-BuildRequires:  crate(kvm-bindings/fam-wrappers) >= 0.13.0
-BuildRequires:  crate(kvm-ioctls/default) >= 0.23.0
+BuildRequires:  crate(vm-memory/backend-mmap) >= 0.18.0
+BuildRequires:  crate(vm-memory/default) >= 0.18.0
+BuildRequires:  crate(kvm-bindings/default) >= 0.14.2
+BuildRequires:  crate(kvm-bindings/fam-wrappers) >= 0.14.2
+BuildRequires:  crate(kvm-ioctls/default) >= 0.25.1
 BuildRequires:  crate(vmm-sys-util/default) >= 0.15.0
 BuildRequires:  crate(vm-fdt/default) >= 0.2.0
 BuildRequires:  (crate(virtio-bindings/default) >= 0.2.0 with crate(virtio-bindings/default) < 0.3.0~)
@@ -107,7 +113,7 @@ BuildRequires:  (crate(zerocopy/default) >= 0.8.0 with crate(zerocopy/default) <
 BuildRequires:  (crate(remain/default) >= 0.2.0 with crate(remain/default) < 0.3.0~)
 BuildRequires:  (crate(caps/default) >= 0.5.0 with crate(caps/default) < 0.6.0~)
 BuildRequires:  (crate(imago/default) >= 0.2.1 with crate(imago/default) < 0.3.0~)
-BuildRequires:  (crate(linux-loader/default) >= 0.13.0 with crate(linux-loader/default) < 0.14.0~)
+BuildRequires:  (crate(linux-loader/default) >= 0.14.0 with crate(linux-loader/default) < 0.15.0~)
 BuildRequires:  (crate(bzip2/default) >= 0.6.0 with crate(bzip2/default) < 0.7.0~)
 BuildRequires:  (crate(zstd/default) >= 0.13.0 with crate(zstd/default) < 0.14.0~)
 BuildRequires:  (crate(flate2/default) >= 1.0.0 with crate(flate2/default) < 2.0.0~)
@@ -180,6 +186,9 @@ capabilities.
 %if ! 0%{?build_sev}
 %patch -P 6 -p1
 %endif
+%patch -P 7 -p1
+%patch -P 8 -p1
+%patch -P 9 -p1
 %cargo_prep
 %endif
 
@@ -241,6 +250,9 @@ capabilities.
 %endif
 
 %changelog
+* Tue Dec 15 2026 David Michael <fedora.dm0@gmail.com> - 1.19.8-2
+- Bump the rust-vmm dependency patches
+
 * Fri Nov 06 2026 Sergio Lopez <slp@redhat.com> - 1.19.8-1
 - Update to version 1.19.8
 

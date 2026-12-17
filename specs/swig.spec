@@ -68,7 +68,7 @@
 Summary: Connects C/C++/Objective C to some high-level programming languages
 Name:    swig
 Version: 4.5.1
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPL-3.0-or-later AND BSD-3-Clause
 URL:     https://www.swig.org/
 Source0: http://downloads.sourceforge.net/project/swig/swig/swig-%{version}/swig-%{version}.tar.gz
@@ -81,6 +81,9 @@ Source4: ccache-swig.csh
 %endif
 # Backported fixes for PHP 8.6 (in upstream after 4.5.1)
 Patch0:  swig-php86-fix.patch
+# https://github.com/swig/swig/commit/441dbf3deb1d8ea0ae0628d8c73994eb56be8742
+# Fix ruby_typeddata_embedded testcase for Ruby 4.1
+Patch1:  swig-ruby41-typeddata-embedded-testcase.patch
 
 BuildRequires: coreutils
 BuildRequires: findutils
@@ -399,6 +402,9 @@ _EOF
 %endif
 
 %changelog
+* Tue Dec 15 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 4.5.1-5
+- Backport upstream fix for testsuite with ruby 4.1
+
 * Thu Dec 10 2026 Jitka Plesnikova <jplesnik@redhat.com> - 4.5.1-4
 - Fix compilation with PHP 8.6.0
 

@@ -1,6 +1,6 @@
 Name:           spice
 Version:        0.16.0
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        Implements the SPICE protocol
 # Automatically converted from old format: LGPLv2+ - review is highly recommended.
 License:        LicenseRef-Callaway-LGPLv2+
@@ -14,7 +14,7 @@ Patch0002:      0001-inputs-Fix-keyboard-and-mouse-state-leaks-on-interfa.patch
 %if 0%{?rhel} && 0%{?rhel} <= 7
 ExclusiveArch:  x86_64
 %else
-ExclusiveArch:  %{ix86} x86_64 %{arm} aarch64 riscv64 loongarch64
+ExclusiveArch:  %{ix86} x86_64 %{arm} aarch64 riscv64 loongarch64 ppc64le
 %endif
 
 BuildRequires:  meson ninja-build
@@ -100,6 +100,9 @@ using spice-server, you will need to install spice-server-devel.
 
 
 %changelog
+* Thu Dec 17 2026 Trung Lê <8@tle.id.au> - 0.16.0-10
+- Add ppc64le support
+
 * Tue Jul 21 2026 Marc-André Lureau <marcandre.lureau@redhat.com> - 0.16.0-9
 - Backport keyboad & mouse state leak fix.
 

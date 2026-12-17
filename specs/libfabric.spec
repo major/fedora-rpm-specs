@@ -9,7 +9,7 @@
 %endif
 
 Name:           libfabric
-Version:        2.7.0
+Version:        2.8.0
 Release:        %autorelease
 Summary:        Open Fabric Interfaces
 

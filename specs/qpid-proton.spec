@@ -1,16 +1,13 @@
 %global proton_datadir %{_datadir}/proton
-%global __cmake_in_source_build 1
 
 %global __provides_exclude_from ^%{proton_datadir}/examples/.*$
 %global __requires_exclude_from ^%{proton_datadir}/examples/.*$
 
 %undefine __brp_mangle_shebangs
 
-%global _cmake_generator "Unix Makefiles"
-
 Name:           qpid-proton
 Version:        0.41.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A high performance, lightweight messaging library
 # Automatically converted from old format: ASL 2.0 - review is highly recommended.
 License:        Apache-2.0
@@ -26,9 +23,9 @@ Source1:        licenses.xml
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
-BuildRequires:  make
 BuildRequires:  cmake
-BuildRequires:  libuuid-devel
+BuildRequires:  ninja-build
+BuildRequires:  c-ares-devel
 BuildRequires:  openssl-devel
 BuildRequires:  cyrus-sasl-devel
 BuildRequires:  cyrus-sasl-plain
@@ -214,36 +211,30 @@ BuildArch: noarch
 %setup -q -n %{name}-%{version}
 %patch -p1 0
 
-%build
-mkdir -p BLD
-cd BLD
+%conf
 %cmake \
-    -DCMAKE_SKIP_RPATH:BOOL=OFF \
-   "-DCMAKE_C_FLAGS=$CFLAGS -Wno-deprecated-declarations" \
+    -DBUILD_EXAMPLES=NO \
     -DENABLE_FUZZ_TESTING=NO \
-    -DENABLE_PYTHON_ISOLATED=NO \
-    ..
-make all docs %{?_smp_mflags}
+    -DENABLE_PYTHON_ISOLATED=NO
+
+%build
+%cmake_build --target all
+%cmake_build --target docs
 
 
 %install
-rm -rf %{buildroot}
+%cmake_install
 
-cd BLD
-%make_install
-
-(cd python/dist
 # Need to remove anything built by the python cmake build in proton
 # so that we rebuild from scratch
-rm -rf build
-%global whl_tags cp%{python3_version_nodots}-cp%{python3_version_nodots}-%(echo %{python3_platform} | tr -- - _)
-%global _pyproject_wheeldir %{buildroot}/../qpid-proton-%{version}/BLD/python/dist
-cd ..
+rm -rf %{_vpath_builddir}/python/dist/build
+
+%global _pyproject_wheeldir %{_vpath_builddir}/python/dist
 %pyproject_install
 # We seem to need to strip the build extension otherwise it seems to embed a reference to
 # the buildroot in the debug info which fails the rpmbuild - probably because we massaged
 # the pkgconfig path above
-strip %{buildroot}%{python3_sitearch}/cproton*.so)
+strip %{buildroot}%{python3_sitearch}/cproton*.so
 
 install -dm 755 %{buildroot}%{proton_licensedir}
 install -pm 644 %{SOURCE1} %{buildroot}%{proton_licensedir}
@@ -251,63 +242,9 @@ install -pm 644 %{buildroot}%{proton_datadir}/LICENSE.txt %{buildroot}%{proton_l
 rm -f %{buildroot}%{proton_datadir}/LICENSE.txt
 
 # clean up files that are not shipped
-rm -rf %{buildroot}%{_exec_prefix}/bindings
-rm -rf %{buildroot}%{_libdir}/java
-rm -rf %{buildroot}%{_libdir}/libproton-jni.so
-rm -rf %{buildroot}%{_datarootdir}/java
-rm -rf %{buildroot}%{_libdir}/proton.cmake
-rm -fr %{buildroot}%{proton_datadir}/examples/CMakeFiles
-rm -f  %{buildroot}%{proton_datadir}/examples/Makefile
-rm -f  %{buildroot}%{proton_datadir}/examples/*.cmake
-rm -fr %{buildroot}%{proton_datadir}/examples/c/CMakeFiles
-rm -f  %{buildroot}%{proton_datadir}/examples/c/*.cmake
-rm -f  %{buildroot}%{proton_datadir}/examples/c/Makefile
-rm -f  %{buildroot}%{proton_datadir}/examples/c/Makefile.pkgconfig
-rm -f  %{buildroot}%{proton_datadir}/examples/c/broker
-rm -f  %{buildroot}%{proton_datadir}/examples/c/direct
-rm -f  %{buildroot}%{proton_datadir}/examples/c/receive
-rm -f  %{buildroot}%{proton_datadir}/examples/c/send
-rm -f  %{buildroot}%{proton_datadir}/examples/c/send-abort
-rm -f  %{buildroot}%{proton_datadir}/examples/c/send-ssl
-rm -f  %{buildroot}%{proton_datadir}/examples/c/raw_connect
-rm -f  %{buildroot}%{proton_datadir}/examples/c/raw_echo
-rm -fr %{buildroot}%{proton_datadir}/examples/cpp/CMakeFiles
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/*.cmake
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/Makefile
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/Makefile.pkgconfig
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/broker
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/client
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/connection_options
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/direct_recv
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/direct_send
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/encode_decode
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/flow_control
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/helloworld
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/helloworld_direct
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/queue_browser
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/scheduled_send_03
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/scheduled_send
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/selected_recv
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/server
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/server_direct
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/service_bus
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/simple_connect
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/simple_recv
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/simple_send
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/ssl
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/ssl_client_cert
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/message_properties
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/multithreaded_client
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/multithreaded_client_flow_control
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/reconnect_client
-rm -f  %{buildroot}%{proton_datadir}/examples/cpp/colour_send
-rm -fr %{buildroot}%{proton_datadir}/examples/engine/java
-rm -fr %{buildroot}%{proton_datadir}/examples/go
-rm -fr %{buildroot}%{proton_datadir}/examples/java
-rm -fr %{buildroot}%{proton_datadir}/examples/javascript
-rm -fr %{buildroot}%{proton_datadir}/examples/perl
-rm -fr %{buildroot}%{proton_datadir}/examples/php
-rm -f  %{buildroot}%{proton_datadir}/CMakeLists.txt
+rm %{buildroot}%{proton_datadir}/examples/c/Makefile.pkgconfig
+rm %{buildroot}%{proton_datadir}/examples/cpp/Makefile.pkgconfig
+rm %{buildroot}%{proton_datadir}/CMakeLists.txt
 
 %check
 

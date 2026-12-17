@@ -3,7 +3,7 @@
 
 Name:           mint-themes
 Epoch:          1
-Version:        2.4.6
+Version:        2.4.9
 Release:        %autorelease
 %{forgemeta}
 Summary:        Mint themes

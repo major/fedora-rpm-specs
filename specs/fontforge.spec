@@ -2,12 +2,31 @@
 
 Name:           fontforge
 Version:        20251009
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Outline and bitmap font editor
 
 License:        GPL-3.0-or-later
 URL:            http://fontforge.github.io/
 Source0:        https://github.com/fontforge/%{name}/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+
+# CVE-2025-15279 https://github.com/fontforge/fontforge/pull/5720
+# https://sourceforge.net/p/fontforge/patches/32/
+Patch0:         https://patch-diff.githubusercontent.com/raw/fontforge/fontforge/pull/5720.patch
+# CVE-2025-15275 https://github.com/fontforge/fontforge/pull/5721
+# https://sourceforge.net/p/fontforge/patches/37/
+Patch1:          https://patch-diff.githubusercontent.com/raw/fontforge/fontforge/pull/5721.patch
+# CVE-2025-15269 https://github.com/fontforge/fontforge/pull/5722
+# https://sourceforge.net/p/fontforge/patches/40/
+Patch2:         https://patch-diff.githubusercontent.com/raw/fontforge/fontforge/pull/5722.patch
+# CVE-2025-15279 https://github.com/fontforge/fontforge/pull/5723
+# https://sourceforge.net/p/fontforge/patches/32/
+Patch3:         https://patch-diff.githubusercontent.com/raw/fontforge/fontforge/pull/5723.patch
+# CVE-2025-15270 https://github.com/fontforge/fontforge/pull/5743
+# https://sourceforge.net/p/fontforge/patches/41/
+Patch4:         https://patch-diff.githubusercontent.com/raw/fontforge/fontforge/pull/5743.patch
+# CVE-2026-135295 https://github.com/fontforge/fontforge/pull/5957
+# https://github.com/fontforge/fontforge/commit/65e80b5dfb6691a1c8a532cfbb8ec905949e0c9a
+Patch5:         https://patch-diff.githubusercontent.com/raw/fontforge/fontforge/pull/5957.patch
 
 Requires:       xdg-utils
 Requires:       (autotrace or potrace)
@@ -68,7 +87,7 @@ This package contains documentation files for %{name}.
 
 
 %prep
-%autosetup
+%autosetup -p1
 
 %build
 export CFLAGS="%{optflags} -fno-strict-aliasing"
@@ -119,6 +138,10 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.appdata.xml
 %doc %{_pkgdocdir}
 
 %changelog
+* Wed Dec 16 2026 Parag Nemade <panemade AT redhat DOT com> - 20251009-8
+- Resolves fixes CVE-2025-15279, CVE-2025-15275, CVE-2025-15269
+  CVE-2025-15270, CVE-2026-135295
+
 * Sun Dec 13 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 20251009-7
 - Rebuild for new woff2
 

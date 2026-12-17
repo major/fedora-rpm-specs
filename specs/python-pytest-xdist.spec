@@ -1,15 +1,13 @@
 %global pypi_name pytest_xdist
 
 Name:           python-pytest-xdist
-Version:        3.8.0
+Version:        3.9.0
 Release:        1%{?dist}
 Summary:        pytest plugin for distributed testing and loop-on-failing modes
 
 License:        MIT
 URL:            https://github.com/pytest-dev/pytest-xdist
 Source0:        %{pypi_source}
-Patch:          https://github.com/pytest-dev/pytest-xdist/commit/44f4bea.patch
-Patch:          https://github.com/pytest-dev/pytest-xdist/commit/0c98447.patch
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
@@ -57,6 +55,9 @@ sed -i 's/\r$//' README.rst
 %doc README.rst
 
 %changelog
+* Thu Dec 17 2026 Scott Talbert <swt@techie.net> - 3.9.0-1
+- Update to new upstream release 3.9.0 (#2597022)
+
 * Fri Aug 21 2026 Filipe Rosset <rosset.filipe@gmail.com> - 3.8.0-1
 - Update to 3.8.0
 

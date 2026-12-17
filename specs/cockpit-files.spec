@@ -1,5 +1,5 @@
 Name: cockpit-files
-Version: 48
+Version: 49
 Release: 1%{?dist}
 Summary: A filesystem browser for Cockpit
 License: LGPL-2.1-or-later
@@ -38,13 +38,12 @@ Provides: bundled(npm(@patternfly/react-icons)) = 6.7.0
 Provides: bundled(npm(@patternfly/react-styles)) = 6.7.0
 Provides: bundled(npm(@patternfly/react-table)) = 6.7.0
 Provides: bundled(npm(@patternfly/react-tokens)) = 6.7.0
-Provides: bundled(npm(dequal)) = 2.0.3
 Provides: bundled(npm(focus-trap)) = 7.6.6
 Provides: bundled(npm(lodash)) = 4.18.1
 Provides: bundled(npm(react)) = 18.3.1
 Provides: bundled(npm(react-dom)) = 18.3.1
 Provides: bundled(npm(scheduler)) = 0.23.2
-Provides: bundled(npm(tabbable)) = 6.5.2
+Provides: bundled(npm(tabbable)) = 6.5.3
 Provides: bundled(npm(throttle-debounce)) = 5.0.2
 Provides: bundled(npm(tslib)) = 2.9.1
 
@@ -86,6 +85,9 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/*
 %{_datadir}/metainfo/*
 
 %changelog
+* Wed Dec 16 2026 Packit <hello@packit.dev> - 49-1
+- Bug fixes, dependency and translation updates
+
 * Fri Dec 4 2026 Packit <hello@packit.dev> - 48-1
 - support file range selection with shift+click
 - translations and dependency updates

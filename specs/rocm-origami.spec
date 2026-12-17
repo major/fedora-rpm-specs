@@ -46,18 +46,12 @@
 %global pkg_suffix %{nil}
 %endif
 
-%if 0%{?suse_version}
-%global pkg_name lib%{pkg_library_name}%{pkg_library_version}%{pkg_suffix}
-%else
-%global pkg_name %{NAME}
-%endif
-
 Name:       rocm-origami%{pkg_suffix}
 Version:    %{rocm_version}
 %if %{with preview}
 Release:    0%{?dist}
 %else
-Release:    1%{?dist}
+Release:    %autorelease
 %endif
 Summary:    Analytical GEMM Solution Selection
 
@@ -89,19 +83,9 @@ mapping configurations and to make informed decisions on
 data and computation mapping for high-performance GEMM
 operations.
 
-%if 0%{?suse_version}
-%package -n %{pkg_name}
-Summary:        Shared libraries for %{name}
-
-%description -n %{pkg_name}
-%{summary}
-
-%ldconfig_scriptlets -n %{pkg_name}
-%endif
-
 %package devel
 Summary: Libraries and headers for %{name}
-Requires: %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires: %{name}%{?_isa} = %{version}-%{release}
 Requires: rocm-filesystem%{pkg_suffix}
 
 %description devel
@@ -128,7 +112,7 @@ sed -i -e 's@if(NOT ROCM_FOUND)@if(FALSE)@' cmake/dependencies.cmake
 # Extra license
 rm -f %{buildroot}%{pkg_prefix}/share/doc/origami/LICENSE.md
 
-%files -n %{pkg_name}
+%files
 %doc README.md
 %license LICENSE.md
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}{,.*}
@@ -139,44 +123,4 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/origami/LICENSE.md
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so
 
 %changelog
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sun Oct 11 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Mon Sep 21 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Sat Jun 6 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-5
-- merge compat changes
-
-* Wed Apr 22 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Generate suse package name
-
-* Wed Mar 11 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Add --with preview
-
-* Fri Feb 20 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Fix TW build
-
-* Wed Jan 28 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Thu Dec 25 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-3
-- Add --with compat
-
-* Sat Dec 13 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-2
-- Support SUSE
-
-* Thu Nov 27 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-1
-- Update to 7.1.1
-
-* Sun Nov 2 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Initial package
+%autochangelog

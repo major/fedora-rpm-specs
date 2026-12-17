@@ -6,7 +6,7 @@
 %global tag      %{version}
 
 Name:           nemo-extensions
-Version:        6.8.0
+Version:        6.8.2
 Release:        %{autorelease}
 %{forgemeta}
 Summary:        Extensions for Nemo
@@ -14,7 +14,6 @@ Summary:        Extensions for Nemo
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later
 URL:            %{forgeurl}
 Source0:        %{forgesource}
-Patch0:         %{url}/commit/c3e1369dba41dd223d86963d6ccd7da64d7e1bd6.patch
 
 ExcludeArch:    %{ix86}
 

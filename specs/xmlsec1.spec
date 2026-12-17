@@ -35,6 +35,8 @@ BuildRequires: pkgconfig(nspr) >= %{nspr_ver}
 %endif
 %if %{with gcrypt}
 BuildRequires: libgcrypt-devel >= %{gcrypt_ver}
+%else
+Obsoletes: %{name}-gcrypt < 1:1.2.41-5
 %endif
 %if %{with gnutls}
 BuildRequires: pkgconfig(gnutls) >= %{gnutls_ver}
@@ -54,6 +56,9 @@ standards "XML Digital Signature" and "XML Encryption".
 %package devel
 Summary: Libraries, includes, etc. to develop applications with XML Digital Signatures and XML Encryption support.
 Requires: xmlsec1%{?_isa} = 1:%{version}-%{release}
+%if %{without gcrypt}
+Obsoletes: %{name}-gcrypt-devel < 1:1.2.41-5
+%endif
 
 %description devel
 Libraries, includes, etc. you can use to develop applications with XML Digital

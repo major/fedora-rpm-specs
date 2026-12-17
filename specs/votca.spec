@@ -2,11 +2,13 @@ Name:           votca
 Version:        2026
 %global         uversion %{version}
 %global         sover 2026
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Versatile Object-oriented Toolkit for Coarse-graining Applications
 License:        Apache-2.0
 URL:            http://www.votca.org
 Source0:        https://github.com/votca/votca/archive/v%{uversion}.tar.gz#/%{name}-%{uversion}.tar.gz
+# Backported from next release https://github.com/votca/votca/issues/1284#issuecomment-7762973374
+Patch0:         0001-xtp-tests-libecpint-1.1-reference-for-large_l_test-b.patch
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 # no gromacs package on s390x
@@ -209,6 +211,10 @@ This package contains bash completion support for the VOTCA package.
 %{_datadir}/bash-completion/completions/votca
 
 %changelog
+* Wed Dec 16 2026 Christoph Junghans <junghans@votca.org> - 2026-4
+- Rebuilt for libecpint-1.1.0
+- Fixes: rhbz#2598167
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2026-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

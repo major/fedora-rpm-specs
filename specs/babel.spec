@@ -11,7 +11,6 @@
 # so we make the dependency conditional.
 # Ideally, the dependency would be conditional on pytz availability in the repo,
 # but that's not possible in 2023 yet.
-# Additionally, the date/time tests require freezegun, which is unwanted in RHEL.
 %bcond datetime_tests %{undefined rhel}
 
 Name:           babel
@@ -24,6 +23,8 @@ URL:            https://babel.pocoo.org/
 Source:         %{pypi_source}
 # https://github.com/python-babel/babel/pull/1490
 Patch:          0001-Fix-required-hatchling-version.patch
+# https://github.com/python-babel/babel/pull/1520
+Patch:          0002-Replace-freezegun-dependency.patch
 
 BuildArch:      noarch
 
@@ -35,12 +36,11 @@ BuildRequires:  coreutils
 # because it would require complex patching to be usable
 # and because we want to avoid the tox dependency in ELN/RHEL.
 BuildRequires:  python3-pytest
+# Builds with hatchling, but includes some setuptools integration
+BuildRequires:  python3-setuptools
 %if %{with datetime_tests}
-BuildRequires:  python3-freezegun
 # The pytz tests are skipped when pytz is missing
 BuildRequires:  python3-pytz
-# The setuptools tests are skipped if setuptools is missing
-BuildRequires:  python3-setuptools
 %endif
 # build the documentation
 BuildRequires:  make
@@ -116,13 +116,8 @@ export TZ=UTC
 %if %{without bootstrap}
 # The deselected doctests fail without pytz when run during Eastern Daylight Time
 # https://github.com/python-babel/babel/issues/988
-# The ignored files use freezegun
 %pytest %{!?with_datetime_tests:\
-  -k "not (babel.dates.format_time or babel.dates.get_timezone_name)" \
-  --ignore tests/test_dates.py \
-  --ignore tests/messages/frontend/test_cli.py \
-  --ignore tests/messages/frontend/test_extract.py \
-  --ignore tests/messages/frontend/test_init.py}
+  -k "not (babel.dates.format_time or babel.dates.get_timezone_name)"}
 %endif
 
 %files

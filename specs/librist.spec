@@ -4,17 +4,14 @@
 %bcond_with tests
 
 Name:           librist
-Version:        0.2.11
-Release:        2%{?dist}
+Version:        0.2.20
+Release:        1%{?dist}
 Summary:        Library for Reliable Internet Stream Transport (RIST) protocol
 
 # Everything used is BSD-2-Clause except getopt-shim, which is ISC as well
 License:        BSD-2-Clause and ISC
 URL:            https://code.videolan.org/rist/librist
 Source0:        %{url}/-/archive/v%{version}/librist-v%{version}.tar.gz
-
-# upstream: https://code.videolan.org/rist/librist/-/merge_requests/287
-Patch0:         gcc16-fix-const-correctness.patch
 
 BuildRequires:  gcc
 BuildRequires:  meson
@@ -101,13 +98,17 @@ cp -av docs/* %{buildroot}%{_docdir}/%{name}
 
 %files -n rist-tools
 %{_bindir}/rist*
+%{_bindir}/udp2udp
 
 
 %changelog
+* Mon Dec 07 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 0.2.20-1
+- Update to 0.2.20
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.2.11-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 
-* Fri Jan 30 2025 Bill Roberts <bill.roberts@arm.com> - 0.2.11-1
+* Fri Jan 30 2026 Bill Roberts <bill.roberts@arm.com> - 0.2.11-1
 - Use gnutls over mbedtls
 - Update to 0.2.11
 

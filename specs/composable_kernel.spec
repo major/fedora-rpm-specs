@@ -53,7 +53,7 @@
 
 # This package takes a very long time to build, build only the most useful.
 # ck is needed for hipTensor but hipTensor only supports gfx908,gfx90a,gfx942,gfx950
-%global ck_gpu_list "gfx11-generic;gfx12-generic"
+%global ck_gpu_list "gfx11-generic;gfx12-generic;gfx942"
 %global _ck_gpu_list "gfx11-generic"
 
 
@@ -173,7 +173,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        2%{?dist}
+Release:        3%{?dist}
 %endif
 Summary:        Performance Portable Programming Model for Machine Learning Tensor Operators
 License:        MIT AND BSD-3-Clause
@@ -392,6 +392,9 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/composablekernel/LICENSE
 %endif
 
 %changelog
+* Wed Dec 16 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-3
+- Enable gfx942
+
 * Sun Dec 13 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
 - Disable device debugging
 

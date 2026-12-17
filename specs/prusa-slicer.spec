@@ -198,13 +198,14 @@ Provides: bundled(miniz) = 2.1.0prusa
 # Upstream: https://github.com/tamasmeszaros/libnest2d
 Provides: bundled(libnest2d) = 0.3.2
 
-# A tiny header-only library, not packaged in Fedora (but could be, though
-# there is little point).  The filees appear to include commits up to and
-# including one made on 2018-12-14 (c1f6e20) but nothing after.
+# NanoSVG is no longer bundled, the nanosvg package is used instead. But only
+# the rasterizer comes from its shared library: the parser is compiled into
+# prusa-slicer from the header in nanosvg-devel, because
+# src/libslic3r/Format/SL1_SVG.cpp defines NANOSVG_IMPLEMENTATION. So this
+# package must be rebuilt to get fixes to the parser (nanosvg.h), as was needed
+# for CVE-2026-88366.
 # License: zlib
-# Upstream: https://github.com/memononen/nanosvg
-# No longer bundled, uses nanosvg-devel
-# Provides: bundled(nanosvg)
+# Upstream: https://github.com/fltk/nanosvg
 
 # Two files from an old version of the Clipper/polyclipping library are used,
 # but have been modified to add dependencies on other pieces of PrusaSlicer and
@@ -342,15 +343,6 @@ popd
 %install
 %cmake_install
 
-# Since the binary segfaults under Wayland, we have to wrap it.
-mv %buildroot%_bindir/prusa-slicer %buildroot%_bindir/prusa-slicer.wrapped
-cat >> %buildroot%_bindir/prusa-slicer <<'END'
-#!/bin/bash
-export GDK_BACKEND=x11
-exec %_bindir/prusa-slicer.wrapped "$@"
-END
-chmod 755 %buildroot%_bindir/prusa-slicer
-
 mkdir -p %buildroot%_datadir/appdata
 install -m 644 %SOURCE2 %buildroot%_datadir/appdata/%name.appdata.xml
 
@@ -422,7 +414,6 @@ desktop-file-validate %buildroot%_datadir/applications/PrusaGcodeviewer.desktop
 %doc README.md
 %_bindir/%name
 %_bindir/prusa-gcodeviewer
-%_bindir/%name.wrapped
 %_libdir/OCCTWrapper.so
 %_datadir/icons/hicolor/*/apps/PrusaSlicer*.png
 %_datadir/applications/PrusaGcodeviewer.desktop

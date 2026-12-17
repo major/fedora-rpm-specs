@@ -35,6 +35,8 @@ License:	GPL-3.0-or-later
 URL:		https://codeberg.org/freeipa/certmonger/
 Source0:	https://codeberg.org/freeipa/certmonger/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
+Patch0:		0000-tests-make-042-timestamp-pass-on-32-bit-time_t-i686.patch
+
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	gettext-devel
@@ -266,6 +268,7 @@ exit 0
 * Thu Dec 03 2026 Fraser Tweedale <ftweedal@redhat.com> - 0.80.1-1
 - Rebase to upstream 0.80.1
 - Upstream moved from Pagure to Codeberg
+- Make the 042-timestamp test pass on i686
 
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 0.79.21-10
 - Rebuilt for libxml-2.5.4

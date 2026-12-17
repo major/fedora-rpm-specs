@@ -29,14 +29,17 @@
 
 Summary: Apache HTTP Server
 Name: httpd
-Version: 2.4.71
-Release: 4%{?dist}
+Version: 2.4.72
+Release: 3%{?dist}
 URL: https://httpd.apache.org/
 Source0: https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
 Source1: https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2.asc
-# gpg key file downloaded and verified by luhliarik
+# Upstream's KEYS file, converted by GnuPG (sqv cannot read the v3 keys in it):
+#   curl -fsSL -O https://dist.apache.org/repos/dist/release/httpd/KEYS
+#   GNUPGHOME="$(mktemp -d)" sh -c 'gpg --batch --import KEYS; gpg --batch --export --output KEYS.pgp'
+#   rm KEYS
 # https://httpd.apache.org/dev/verification.html
-Source2: https://dist.apache.org/repos/dist/release/httpd/KEYS
+Source2: KEYS.pgp
 Source3: httpd.logrotate
 Source4: instance.conf
 Source5: httpd-ssl-pass-dialog
@@ -91,7 +94,7 @@ Patch3: httpd-2.4.43-deplibs.patch
 Patch19: httpd-2.4.53-detect-systemd.patch
 # Features/functional changes
 Patch20: httpd-2.4.48-r1842929+.patch
-Patch21: httpd-2.4.64-mod_systemd.patch
+Patch21: httpd-2.4.72-mod_systemd.patch
 Patch22: httpd-2.4.53-export.patch
 Patch23: httpd-2.4.43-corelimit.patch
 Patch24: httpd-2.4.66-autoindex.patch
@@ -99,10 +102,11 @@ Patch25: httpd-2.4.43-cachehardmax.patch
 Patch26: httpd-2.4.43-sslciphdefault.patch
 Patch27: httpd-2.4.64-sslprotdefault.patch
 Patch28: httpd-2.4.43-logjournal.patch
-Patch29: httpd-2.4.69-r1912477+.patch
-Patch30: httpd-2.4.64-separate-systemd-fns.patch
-Patch31: httpd-2.4.69-r1938247+.patch
-Patch32: httpd-2.4.71-mod_md-state_dir.patch
+Patch29: httpd-2.4.72-separate-systemd-fns.patch
+Patch30: httpd-2.4.69-r1938247+.patch
+Patch31: httpd-2.4.71-mod_md-state_dir.patch
+Patch32: httpd-2.4.72-mod_ssl-persist-cert-depth.patch
+Patch33: httpd-2.4.72-davfs-statedir.patch
 
 # Bug fixes
 # https://bugzilla.redhat.com/show_bug.cgi?id=1397243
@@ -133,7 +137,7 @@ BuildRequires: pcre-devel > 5.0
 %if %{with libmagic}
 BuildRequires: file-devel
 %endif
-BuildRequires: gnupg2
+BuildRequires: openpgpverify
 Requires: system-logos(httpd-logo-ng)
 Provides: webserver
 Requires: httpd-core = 0:%{version}-%{release}
@@ -290,7 +294,7 @@ certificate provisioning.  Certificates will be configured for managed
 domains and their virtual hosts automatically, including at renewal.
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p1 -S gendiff
 
 # Patch in the vendor string
@@ -916,6 +920,15 @@ exit $rv
 %{_rpmconfigdir}/macros.d/macros.httpd
 
 %changelog
+* Wed Dec 16 2026 Jakub Jelen <jjelen@redhat.com> - 2.4.72-3
+- Verify upstream source signatures with openpgpverify
+
+* Wed Dec 16 2026 Joe Orton  <jorton@redhat.com> - 2.4.72-2
+- mod_dav_fs: use the state_dir API
+
+* Wed Dec 16 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.4.72-1
+- new version 2.4.72
+
 * Tue Dec 01 2026 Luboš Uhliarik <luhliari@redhat.com> - 2.4.71-4
 - mod_md is now built from the httpd source tree
 

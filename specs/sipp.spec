@@ -1,6 +1,6 @@
 Summary:	SIP test tool / traffic generator
 Name:		sipp
-Version:	3.8.0
+Version:	3.8.1
 Release:	%autorelease
 License:	GPL-2.0-or-later
 URL:		https://github.com/SIPp/sipp
@@ -36,7 +36,7 @@ install -p -m 644 pcap/*.pcap %{buildroot}%{_datadir}/%{name}/pcap
 %license LICENSE.txt
 %doc CHANGES.md README.md THANKS
 %caps(cap_net_raw=ep) %{_bindir}/%{name}
-%{_bindir}/%{name}-multi.py
+#%%{_bindir}/%{name}-multi.py
 %{_datadir}/%{name}
 
 %changelog

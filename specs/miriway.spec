@@ -1,5 +1,5 @@
 Name:           miriway
-Version:        26.08
+Version:        26.11.1
 Release:        1%{?dist}
 Summary:        Simple Wayland compositor built on Mir
 
@@ -35,6 +35,21 @@ BuildArch:      noarch
 %description    session
 This package contains configuration and dependencies for
 the basic Miriway session.
+
+
+%package -n mddm-wayland-%{name}
+Summary:        Miriway MDDM greeter configuration
+Provides:       mddm-greeter-displayserver
+Conflicts:      mddm-greeter-displayserver
+Requires:       %{name} = %{version}-%{release}
+Requires:       layer-shell-qt
+Requires:       mddm
+Supplements:    (mddm and %{name})
+BuildArch:      noarch
+
+%description -n mddm-wayland-%{name}
+This package contains configuration and dependencies for MDDM
+to use Miriway for the Wayland compositor for the greeter.
 
 
 %package -n sddm-wayland-%{name}
@@ -77,7 +92,7 @@ sed -e "s/-Werror//g" -i CMakeLists.txt
 
 %conf
 # Deal with some goofiness around sysconfdir
-%cmake -GNinja -DCMAKE_INSTALL_SYSCONFDIR=%{_sysconfdir} -DSDDM=ON
+%cmake -GNinja -DCMAKE_INSTALL_SYSCONFDIR=%{_sysconfdir} -DMDDM=ON -DSDDM=ON
 
 
 %build
@@ -89,6 +104,13 @@ sed -e "s/-Werror//g" -i CMakeLists.txt
 
 # Remove miriway-unsnap as it's kind of pointless
 rm -f %{buildroot}%{_bindir}/%{name}-{unconfine,unsnap}
+
+# Remove usage of miriway-unsnap from miriway-first-run
+sed -e "s/miriway-unsnap//" -i %{buildroot}%{_bindir}/%{name}-first-run
+
+# move mddm configuration snippet to the right place
+mkdir -p %{buildroot}%{_prefix}/lib/mddm
+mv %{buildroot}%{_sysconfdir}/mddm.conf.d %{buildroot}%{_prefix}/lib/mddm
 
 # move sddm configuration snippet to the right place
 mkdir -p %{buildroot}%{_prefix}/lib/sddm
@@ -114,10 +136,15 @@ install -pm 0755 %{S:1} %{buildroot}%{_libexecdir}/initial-setup/run-gui-backend
 
 %files session
 %doc example-configs
+%{_bindir}/%{name}-first-run
 %{_bindir}/%{name}-session
+%{_bindir}/%{name}-setup
 %{_libexecdir}/%{name}-session*
 %{_datadir}/wayland-sessions/%{name}.desktop
 %{_userunitdir}/%{name}-session.target
+
+%files -n mddm-wayland-%{name}
+%{_prefix}/lib/mddm/mddm.conf.d/%{name}.conf
 
 %files -n sddm-wayland-%{name}
 %{_prefix}/lib/sddm/sddm.conf.d/%{name}.conf
@@ -127,6 +154,9 @@ install -pm 0755 %{S:1} %{buildroot}%{_libexecdir}/initial-setup/run-gui-backend
 
 
 %changelog
+* Wed Dec 16 2026 Neal Gompa <ngompa@fedoraproject.org> - 26.11.1-1
+- Update to 26.11.1
+
 * Mon Sep 21 2026 Neal Gompa <ngompa@fedoraproject.org> - 26.08-1
 - Update to 26.08
 

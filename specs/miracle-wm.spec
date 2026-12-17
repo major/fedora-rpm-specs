@@ -10,16 +10,13 @@
 %endif
 
 Name:           miracle-wm
-Version:        0.11.0
+Version:        0.12.0
 Release:        1%{?dist}
 Summary:        A tiling Wayland compositor based on Mir
 
 License:        GPL-3.0-or-later and MIT
 URL:            https://github.com/miracle-window-manager/miracle-wm
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-
-# Backport from upstream
-Patch0001:      https://github.com/miracle-wm-org/miracle-wm/commit/ae5afbf1f542ebfb17ad4901f8473ba4d05a489c.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -132,6 +129,9 @@ This package provides additional tools useful for debugging %{name}.
 
 
 %changelog
+* Wed Dec 16 2026 Neal Gompa <ngompa@fedoraproject.org> - 0.12.0-1
+- Update to 0.12.0
+
 * Mon Sep 21 2026 Neal Gompa <ngompa@fedoraproject.org> - 0.11.0-1
 - Update to 0.11.0
 

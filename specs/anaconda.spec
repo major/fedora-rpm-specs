@@ -1,6 +1,6 @@
 Summary: Graphical system installer
 Name:    anaconda
-Version: 46.11
+Version: 46.12
 Release: 1%{?dist}
 ExcludeArch: %{ix86}
 License: GPL-2.0-or-later
@@ -542,6 +542,10 @@ rm -rf \
 %{_prefix}/libexec/anaconda/dd_*
 
 %changelog
+* Wed Dec 16 2026 Packit <hello@packit.dev> - 46.12-1
+- fix(ostree): pass canonical sysroot path to systemd-tmpfiles (kkoukiou)
+  Resolves: rhbz#2590518
+
 * Thu Dec 10 2026 Packit <hello@packit.dev> - 46.11-1
 - Don't fail when RPM is missing in the installer image (kkoukiou)
 

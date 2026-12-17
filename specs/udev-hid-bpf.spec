@@ -1,3 +1,5 @@
+%global __brp_strip_lto %{nil}
+
 %bcond_without check
 %global udevdir %(pkg-config --variable=udevdir udev)
 %global cargo_install_lib 0
@@ -63,6 +65,9 @@ Patch02:        0001-Cargo.toml-drop-libbpf-sys-to-1.5.0.patch
 # https://gitlab.freedesktop.org/libevdev/udev-hid-bpf/-/merge_requests/223
 # Here, we still allow 0.5 as well for compatibility with vendored deps.
 Patch03:        udev-hid-bpf-2.2.0-20251121-stderrlog-0.6.patch
+# meson: raise BPF memcpy inline limit for LLVM 23
+# https://gitlab.freedesktop.org/libevdev/udev-hid-bpf/-/merge_requests/262
+Patch04:        udev-hid-bpf-2.2.0_p20251121-clang23.patch
 
 %if 0%{?rhel}
 BuildRequires:  rust-toolset

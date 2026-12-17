@@ -2,7 +2,7 @@
 %global tag      %{version}
 
 Name:          muffin
-Version:       6.8.6
+Version:       6.8.9
 Release:       %{autorelease}
 %{forgemeta}
 Summary:       Window and compositing manager based on Clutter

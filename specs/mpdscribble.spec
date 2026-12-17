@@ -1,5 +1,5 @@
 Name:           mpdscribble
-Version:        0.25
+Version:        0.27
 Release:        %autorelease
 Summary:        A mpd client which submits information about tracks being played to Last.fm
 License:        GPL-2.0-or-later AND BSD-2-Clause
@@ -22,11 +22,12 @@ Source2:        0392335A78083894A4301C43236E8A58C6DB4512.gpg
 Source3:        %{name}.tmpfiles.conf
 
 BuildRequires: gcc-g++
-BuildRequires: libcurl-devel
-BuildRequires: libgcrypt-devel
-BuildRequires: libmpdclient-devel >= 2.2
+BuildRequires: pkgconfig(fmt)
+BuildRequires: pkgconfig(libcurl)
+BuildRequires: pkgconfig(libgcrypt)
+BuildRequires: pkgconfig(libmpdclient)
 BuildRequires: meson
-BuildRequires: systemd-devel
+BuildRequires: pkgconfig(libsystemd)
 
 Requires(post): systemd
 Requires(preun): systemd
@@ -61,7 +62,7 @@ install -d %{buildroot}%{_localstatedir}/run/%{name}
 # Make room for logs
 install -d %{buildroot}%{_localstatedir}/cache/%{name}
 
-# Remove installed docs (this will mess with versione/unversioned docdirs)
+# Remove installed docs (this will mess with versioned/unversioned docdirs)
 rm -rf %{buildroot}%{_defaultdocdir}
 
 install -m0644 -D mpdscribble.sysusers.conf %{buildroot}%{_sysusersdir}/mpdscribble.conf

@@ -50,12 +50,6 @@
 %global skip_install_rpath ON
 %endif
 
-%if 0%{?suse_version}
-%global pkg_name %{NAME}-libs
-%else
-%global pkg_name %{NAME}
-%endif
-
 %global toolchain clang
 # hipcc does not support some clang flags
 %global build_cxxflags %(echo %{optflags} | sed -e 's/-fstack-protector-strong/-Xarch_host -fstack-protector-strong/' -e 's/-fcf-protection/-Xarch_host -fcf-protection/')
@@ -83,7 +77,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        %autorelease
 %endif
 Summary:        ROCm Tracer Callback/Activity Library for Performance tracing AMD GPUs
 License:        MIT
@@ -92,6 +86,9 @@ Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{up
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
+BuildRequires:  libatomic
+# https://github.com/ROCm/roctracer/issues/113
+BuildRequires:  python3-cppheaderparser
 BuildRequires:  rocm-cmake%{pkg_suffix}
 BuildRequires:  rocm-comgr%{pkg_suffix}-devel
 BuildRequires:  rocm-compilersupport%{pkg_suffix}-macros
@@ -99,15 +96,6 @@ BuildRequires:  rocm-filesystem%{pkg_suffix}
 BuildRequires:  rocm-hip%{pkg_suffix}-devel
 BuildRequires:  rocm-runtime%{pkg_suffix}-devel
 BuildRequires:  rocm-rpm-macros%{pkg_suffix}
-
-%if 0%{?suse_version}
-BuildRequires:  libatomic1
-BuildRequires:  %{python_module CppHeaderParser}
-%else
-BuildRequires:  libatomic
-# https://github.com/ROCm/roctracer/issues/113
-BuildRequires:  python3-cppheaderparser
-%endif
 
 %if %{with doc}
 BuildRequires:  doxygen
@@ -154,19 +142,9 @@ ROC-tracer
   * roctxRangePush
   * roctxRangePop
 
-%if 0%{?suse_version}
-%package -n %{pkg_name}
-Summary:        Runtime for %{name}
-
-%description -n %{pkg_name}
-%summary
-
-%ldconfig_scriptlets -n %{pkg_name}
-%endif
-
 %package devel
 Summary:        The %{name} development package
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
 
 %description devel
@@ -183,7 +161,7 @@ Summary:        Docs for %{name}
 %if %{with test}
 %package test
 Summary:        Tests for %{name}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description test
 %{summary}
@@ -247,7 +225,7 @@ rm -f %{buildroot}%{pkg_prefix}/%{pkg_libdir}/roctracer/libroctracer_tool.so
 rm -f %{buildroot}%{pkg_prefix}/%{pkg_libdir}/roctracer/libfile_plugin.so
 %endif
 
-%files -n %{pkg_name}
+%files
 %license LICENSE.md
 %doc README.md
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}{,.*}
@@ -270,96 +248,4 @@ rm -f %{buildroot}%{pkg_prefix}/%{pkg_libdir}/roctracer/libfile_plugin.so
 %endif
 
 %changelog
-* Sun Nov 29 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Fri Oct 9 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Upate to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Wed Aug 26 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-2
-- Test all gpus
-
-* Fri Aug 7 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.2-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Sat Jun 6 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.2-3
-- merge compat changes
-
-* Wed Apr 22 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.2-2
-- Generate suse package names
-
-* Tue Apr 14 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.2-1
-- Update to 7.2.2
-
-* Thu Mar 12 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Add --with preview
-
-* Mon Feb 16 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Fix ldconfig
-- Fix whitespace
-
-* Sat Feb 7 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Sat Jan 3 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.0-4
-- Fix SUSE
-
-* Thu Jan 1 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.0-3
-- Add --with debug
-
-* Thu Dec 25 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Add --with compat
-
-* Fri Oct 31 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Sat Sep 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-6
-- Add Fedora copyright
-
-* Thu Aug 7 2025 Egbert Eich <eich@suse.com> - 6.4.0-5
-- Fix python dependencies for SUSE.
-
-* Thu Aug 7 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-4
-- Fix building test subpackage - 6.4.0-3
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Sun Jun 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-2
-- Remove suse check of ldconfig
-
-* Fri Apr 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Mon Feb 24 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-7
-- Specialize python-cppheaderparser for tw
-
-* Thu Feb 13 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-6
-- Fix SLE 15.6
-
-* Wed Feb 5 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-5
-- Fix TW build
-
-* Mon Jan 20 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-4
-- multithread compress
-
-* Sat Jan 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-3
-- fix gpu list
-
-* Wed Jan 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- build requires gcc-c++
-
-* Tue Dec 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
+%autochangelog

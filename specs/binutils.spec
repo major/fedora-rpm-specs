@@ -7,7 +7,7 @@ Name: binutils%{?_with_debug:-debug}
 # The variable %%{source} (see below) should be set to indicate which of these
 # origins is being used.
 Version: 2.47.50
-Release: 33%{?dist}
+Release: 34%{?dist}
 License: GPL-3.0-or-later AND (GPL-3.0-or-later WITH Bison-exception-2.2) AND (LGPL-2.0-or-later WITH GCC-exception-2.0) AND BSD-3-Clause AND GFDL-1.3-or-later AND GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.0-or-later
 URL: https://sourceware.org/binutils
 
@@ -188,10 +188,10 @@ URL: https://sourceware.org/binutils
 
 %if 0%{?rhel} >= 11
 # The RHEL kernel team uses cross compilers, but they are a special case and
-# builds for them are handled separately.  In general we do not want to
+# are not shipped in product repositories.  In general we do not want to
 # expose cross-compiling capabilities to ordinary RHEL users as this is
 # not something that is supported by Red Hat.
-%bcond crossbuilds 0
+%bcond crossbuilds 1
 %elif 0%{?fedora} >= 46
 # Fedora users on the other hand do get cross compilation capability
 # by default.
@@ -404,6 +404,13 @@ Patch21: binutils-ld-default-z-text.patch
 # Purpose:  Fix a predictable directory name in gprofng.
 # Lifetime: Fixed n 2.48
 Patch22: binutils-CVE-2026-140038.patch
+
+# Purpose:  Disable PC-relative codegen (-mno-pcrel) for powerpc in the
+#           pcrel-sensitive ld-elf (pr28348, pr26302b, pr29655) and ld-srec
+#           tests, which otherwise fail on POWER10-enabled ppc64le where the
+#           compiler defaults to -mcpu=power10 (and hence -mpcrel).
+# Lifetime: TEMPORARY - needs to be submitted upstream.
+Patch23: binutils-ppc64le-no-pcrel-testsuite.patch
 
 #----------------------------------------------------------------------------
 
@@ -1868,6 +1875,10 @@ exit 0
 
 #----------------------------------------------------------------------------
 %changelog
+* Wed Dec 16 2026 Carlos O'Donell <carlos@redhat.com> - 2.47.50-34
+- Disable -mpcrel for powerpc in the ld-elf and ld-srec tests that fail on
+  POWER10-enabled ppc64le ELN.
+
 * Thu Dec 03 2026 Nick Clifton <nickc@redhat.com> - 2.47.50-33
 - Fix a potentially exploitable temporary directory name in gprofng: CVE-2026-140038.  (#2587563)
 

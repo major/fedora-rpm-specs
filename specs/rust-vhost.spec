@@ -5,7 +5,7 @@
 %global crate vhost
 
 Name:           rust-vhost
-Version:        0.14.0
+Version:        0.18.1
 Release:        %autorelease
 Summary:        Pure rust library for vdpa, vhost and vhost-user
 
@@ -63,6 +63,18 @@ This package contains library source intended for building other packages which
 use the "postcopy" feature of the "%{crate}" crate.
 
 %files       -n %{name}+postcopy-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+postcopy-frontend-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+postcopy-frontend-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "postcopy-frontend" feature of the "%{crate}" crate.
+
+%files       -n %{name}+postcopy-frontend-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+test-utils-devel

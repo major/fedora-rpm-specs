@@ -3,7 +3,7 @@
 
 Summary:        ASN.1 encode/decode library
 Name:           perl-Convert-ASN1
-Version:        0.37
+Version:        0.39
 Release:        1%{?dist}
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Convert-ASN1
@@ -115,6 +115,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Wed Dec 16 2026 Michal Josef Špaček <mspacek@redhat.com> - 0.39-1
+- 0.39 bump
+
 * Fri Nov 20 2026 Petr Pisar <ppisar@redhat.com> - 0.37-1
 - 0.37 bump
 

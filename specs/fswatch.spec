@@ -1,8 +1,8 @@
 %global _hardened_build 1
 
 Name:		fswatch
-Version:	1.17.1
-Release:	7%{?dist}
+Version:	1.22.0
+Release:	1%{?dist}
 Summary:	A cross-platform file change monitor
 # Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:	GPL-3.0-or-later
@@ -27,13 +27,14 @@ The %{name}-devel package contains libraries and headers for lib%{name}.
 Summary:	Static library for %{name}
 Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
-%description static 
+%description static
 Static library (.a) of lib%{name}.
 
 %prep
 %autosetup -n %{name}-%{version} -p1
 
 %build
+./autogen.sh
 %configure
 %make_build
 
@@ -68,6 +69,9 @@ make check
 %{_libdir}/*.a
 
 %changelog
+* Wed Dec 16 2026 Federico Pellegrin <fede@evolware.org> - 1.22.0-1
+- Bump to 1.22.0
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.17.1-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

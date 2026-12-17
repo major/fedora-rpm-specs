@@ -101,6 +101,7 @@ rm -rf html/{.buildinfo,.doctrees}
 %pyproject_save_files --assert-license %{srcname}
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %if %{with tests}
 # Deselect tests downloading files from external hosts and tests requiring

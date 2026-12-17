@@ -3,7 +3,7 @@
 
 # https://github.com/syncthing/syncthing
 %global goipath         github.com/syncthing/syncthing
-Version:                2.1.7
+Version:                2.2.0
 
 %gometa -L -f
 

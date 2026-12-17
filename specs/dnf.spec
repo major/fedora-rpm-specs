@@ -1,5 +1,5 @@
 # default dependencies
-%global hawkey_version 0.75.0
+%global hawkey_version 0.77.0
 %global libcomps_version 0.1.8
 %global libmodulemd_version 2.9.3
 %global rpm_version 4.14.0
@@ -50,20 +50,16 @@
 It supports RPMs, modules and comps groups & environments.
 
 Name:           dnf
-Version:        4.24.0
-Release:        6%{?dist}
+Version:        4.25.0
+Release:        1%{?dist}
 Summary:        %{pkg_summary}
 # For a breakdown of the licensing, see PACKAGE-LICENSING
 License:        GPL-2.0-or-later AND GPL-1.0-only
 URL:            https://github.com/rpm-software-management/dnf
-Source0:        %{url}/releases/download/%{version}/%{name}-%{version}.tar.gz
-Source1:        %{url}/releases/download/%{version}/%{name}-%{version}.tar.gz.asc
-# Key exported from Petr Pisar's keyring
-Source2:        gpgkey-E3F42FCE156830A80358E6E94FD1AEC3365AF7BF.gpg
+Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  cmake >= 3.5.0
 BuildRequires:  gettext
-BuildRequires:  openpgpverify
 # Documentation
 BuildRequires:  systemd
 %if 0%{?fedora} > 40 || 0%{?rhel} > 10
@@ -167,6 +163,7 @@ Python 3 interface to DNF.
 Summary:        %{pkg_summary} - automated upgrades
 BuildRequires:  systemd
 Requires:       python3-%{name} = %{version}-%{release}
+Recommends:     (python3-dbus if systemd)
 %{?systemd_requires}
 
 %description automatic
@@ -181,12 +178,12 @@ Requires:       python3-gobject-base
 Requires:       util-linux-core
 
 %description bootc
-Additional dependencies needed to perform transactions on booted bootc (bootable containers) systems.
+Additional dependencies needed to perform transactions on booted bootc
+(bootable containers) systems.
 
 
 %prep
-%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
-%autosetup -p1
+%autosetup
 
 %build
 %cmake -DPYTHON_DESIRED:FILEPATH=%{__python3} -DDNF_VERSION=%{version}
@@ -316,7 +313,7 @@ fi
 
 %files data
 %license COPYING PACKAGE-LICENSING
-%doc AUTHORS README.rst
+%doc AUTHORS README.rst doc/release_notes.rst
 %dir %{confdir}
 %dir %{confdir}/modules.d
 %dir %{confdir}/modules.defaults.d
@@ -413,6 +410,50 @@ fi
 # bootc subpackage does not include any files
 
 %changelog
+* Mon Dec 14 2026 Ales Matej <amatej@redhat.com> - 4.25.0-1
+- Update to 4.25.0
+- spec: Package release notes
+- spec: Wrap overlong dnf-bootc description
+- Update GPL-2.0 text to current FSF's wording
+- Teach dnf about Elbrus2000 architecture
+- Preserve ACL when rotating logs
+- bootc: unlock only if /usr is read-only
+- doc: use FIND_PROGRAM for sphinx binary instead of hardcoding for Python3
+- doc: link to GitHub
+- autoremove: warn and skip dangling protected dependencies
+- CMakeLists.txt: Allow overriding PYTHON_INSTALL_DIR
+- rpmkeys: Ignore untrusted signatures if there is trusted one
+- Documenting dnf updateinfo subcommands
+- Add '--noplugins' tsflag config value
+- Fix unconditional result overwrite in GPG signature check for untrusted keys
+- fix: correct typos in source code, documentation, and tests
+- history info: Fix Persistence display for interval queries
+- doc: fix poorly formatted Python examples in use_cases.rst
+- bootc: Call make_writable when DeploymentUnlockedState.TRANSIENT
+- Don't use spec defined version if it contains '^'
+- Fix pattern to remove temp metadata files during cleanup
+- Amend os.walk list for test_clean.py.
+- repoinfo/repolist -v: print number of nevra unique packages
+- Fix remote packages not copied to destdir in download_packages
+- automatic: Add systemd inhibitor lock
+- Fix delta RPM wasted percentage calculation to use expected full size as base
+- doc: Document filtering update advisories with modularity
+- Don't prepend installroot to cachedir when set from commandline
+- ConfigureTest: use writable installroot
+- tests: use installroot for fake root tests
+- Add `FileLock` for read/write and blocking/non blocking locks
+- Add clean command lock demand
+- Configure `demands.clean_command_lock` for commands that need it
+- repolist: Format number of unique packages consistently
+- Import keys allowed by auto_import_local_keys without asking
+- Require libdnf >= 0.77.0 with `auto_import_local_keys` option
+- RepoReader: disclose ConfigError
+- Add new test for Base._sig_check_pkg()
+- Docs: Link dnf-automatic boolean options to boolean type
+- Docs: Fix makecache metadata refresh description
+- comps: Do not record an already installed group
+- util: detect bootc systems by probing bootc status
+
 * Mon Oct 12 2026 Jakub Jelen <jjelen@redhat.com> - 4.24.0-6
 - Verify upstream source signatures with openpgpverify
 

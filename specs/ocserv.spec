@@ -25,8 +25,6 @@ Source8:	ocserv-genkey
 Source9:	ocserv-script
 Source10:	gpgkey-56EE7FA9E8173B19FE86268D763712747F343FA7.gpg
 
-Patch0:		pam-guard-page.patch
-
 BuildRequires: meson
 BuildRequires: libxcrypt-devel
 BuildRequires:	gcc
@@ -35,9 +33,11 @@ BuildRequires:	nettle-devel
 BuildRequires:	pam-devel, iproute, ipcalc, openconnect, gnutls-utils
 BuildRequires:	protobuf-c-devel
 BuildRequires:	libnl3-devel, krb5-devel, libtasn1-devel, gperf, libtalloc-devel
-BuildRequires:	libev-devel, llhttp-devel, radcli-devel, lz4-devel, readline-devel
+BuildRequires:	libev-devel, llhttp-devel, radcli-devel, pkgconfig(radcli), lz4-devel, readline-devel
 
 BuildRequires:	libmaxminddb-devel
+# occtl provides geoip information if available
+Recommends:    libmaxminddb, dbip-lite-city, dbip-lite-country, dbip-lite-asn
 
 %if %{use_systemd}
 BuildRequires:	systemd
@@ -118,7 +118,10 @@ mkdir -p -m 700 %{_sysconfdir}/pki/ocserv/private
 mkdir -p %{_sysconfdir}/pki/ocserv/cacerts
 
 %check
-%meson_test
+# test-cert-opt-pass: its LD_PRELOAD syslog shim only intercepts syslog(), but
+# with _FORTIFY_SOURCE ocserv calls __syslog_chk(), so the shim never records
+# the expected LOG_INFO message.
+%meson_test --exclude test-cert-opt-pass
 
 %if %{use_systemd}
 %post
@@ -178,7 +181,6 @@ install -m0644 -D ocserv.sysusers.conf %{buildroot}%{_sysusersdir}/ocserv.conf
 %{_sbindir}/ocserv
 %{_sbindir}/ocserv-worker
 %{_sbindir}/ocserv-genkey
-%{_localstatedir}/lib/ocserv/profile.xml
 %if %{use_systemd}
 %{_unitdir}/ocserv.service
 %endif

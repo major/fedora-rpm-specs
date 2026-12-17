@@ -6,7 +6,7 @@
 %endif
 
 Name:           perl-PPI
-Version:        1.292
+Version:        1.293
 Release:        1%{?dist}
 Summary:        Parse, Analyze and Manipulate Perl
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -48,6 +48,7 @@ BuildRequires:  perl(Class::XSAccessor)
 BuildRequires:  perl(B)
 BuildRequires:  perl(Class::Inspector) >= 1.22
 BuildRequires:  perl(CPAN::Meta) >= 2.120900
+BuildRequires:  perl(Cwd)
 BuildRequires:  perl(Encode)
 BuildRequires:  perl(File::Copy)
 BuildRequires:  perl(File::Spec::Functions)
@@ -101,6 +102,19 @@ make test
 %{_mandir}/man3/PPI*.3*
 
 %changelog
+* Wed Dec 16 2026 Paul Howarth <paul@city-fan.org> - 1.293-1
+- Update to 1.293
+  - Fail parse on references to undef or to another reference again, as before
+    1.286 (GH#481)
+  - Load files named 0 again, as before 1.286
+  - PPI::Normal->register no longer skips the functions listed after one that
+    is already registered (GH#474)
+  - PPI::Normal->register now also rejects an invalid layer for a function that
+    is already registered
+  - Parse ~.= as ~. and =, as perl has no ~.= operator
+  - Parse caret variables like $^W, @^W and %^W as perl does, ending them after
+    one character (GH#478)
+
 * Fri Dec 11 2026 Paul Howarth <paul@city-fan.org> - 1.292-1
 - Update to 1.292
   - Apply feature changes from use and no statements to code later on the same

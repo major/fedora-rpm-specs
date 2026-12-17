@@ -2,7 +2,7 @@
 %global src_name XlsxWriter
 
 Name:		python-%{pypi_name}
-Version:	3.3.5
+Version:	3.3.6
 Release:	1%{?dist}
 Summary:	Python module for writing files in the Excel 2007+ XLSX file format
 License:	BSD-2-Clause
@@ -68,6 +68,9 @@ rm -rf %{pypi_name}.egg-info
 %{_bindir}/vba_extract.py
 
 %changelog
+* Wed Dec 16 2026 Rajeesh KV <rajeeshknambiar@gmail.com> - 3.3.6-1
+- Update to version 3.3.6
+
 * Mon Dec 07 2026 Rajeesh KV <rajeeshknambiar@gmail.com> - 3.3.5-1
 - Update to version 3.3.5
 

@@ -1,7 +1,7 @@
 Summary: A file compression and packaging utility compatible with PKZIP
 Name: zip
 Version: 3.0
-Release: 46%{?dist}
+Release: 47%{?dist}
 License: Info-ZIP
 Source: http://downloads.sourceforge.net/infozip/zip30.tar.gz
 URL: http://www.info-zip.org/Zip.html
@@ -19,6 +19,14 @@ Patch6: zipnote.patch
 Patch7: zip-gnu89-build.patch
 Patch8: buffer_overflow.patch
 Patch9: zip-3.0-man-strip-extra.patch
+# CVE-2018-13410: one-byte heap overflow of the "unzip -t" command buffer
+# (closing quote not accounted for).  Also a prerequisite for Patch11.
+# https://bugs.debian.org/1093629
+Patch10: zip-3.0-cve-2018-13410.patch
+# CVE-2026-130335: command injection via shell metacharacters in the
+# archive name passed to system() by check_zipfile() (zip -T).
+# https://bugs.debian.org/1143866
+Patch11: zip-3.0-cve-2026-130335.patch
 BuildRequires: make
 BuildRequires: bzip2-devel, gcc
 Requires: unzip
@@ -43,6 +51,8 @@ program.
 %patch -P7 -p1 -b .gnu89-build
 %patch -P8 -p1
 %patch -P9 -p1
+%patch -P10 -p1
+%patch -P11 -p1
 
 %build
 %{make_build} -f unix/Makefile prefix=%{_prefix} "CFLAGS_NOOPT=-I. -DUNIX $RPM_OPT_FLAGS" generic_gcc
@@ -68,6 +78,20 @@ mkdir -p $RPM_BULD_ROOT%{_mandir}/man1
 %{_mandir}/man1/zipsplit.1*
 
 %changelog
+* Tue Dec 15 2026 Jakub Martisko <jamartis@redhat.com> - 3.0-47
+- Fix command injection via shell metacharacters in the archive name
+  passed to system() by check_zipfile(): the name is now quoted and
+  escaped properly instead of merely wrapped in single quotes
+  Resolves: CVE-2026-130335
+  Resolves: rhbz#2599246
+- Fix one-byte heap buffer overflow in the same command buffer: the
+  allocation did not account for the closing quote, so "zip -T -TT"
+  wrote past the end of the buffer and handed a truncated string to
+  execve().  Reachable with any archive name, not only a crafted one.
+  Also a prerequisite for the CVE-2026-130335 fix above.
+  Resolves: CVE-2018-13410
+- Both patches were ported from Debian with AI assistance
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.0-46
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

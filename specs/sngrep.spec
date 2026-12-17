@@ -1,5 +1,5 @@
 Name:           sngrep
-Version:        1.10.0
+Version:        1.10.1
 Release:        %autorelease
 Summary:        Ncurses SIP Messages flow viewer
 License:        GPL-3.0-or-later WITH cryptsetup-OpenSSL-exception

@@ -1,7 +1,7 @@
 %bcond_without  dafsa
 
 Name:           publicsuffix-list
-Version:        20260624
+Version:        20261213
 Release:        %autorelease
 Summary:        Cross-vendor public domain suffix database
 

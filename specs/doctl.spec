@@ -2,12 +2,12 @@
 %bcond check 1
 
 %global major 2
-%global minor 0
+%global minor 18
 %global patchlevel 0
 
 # https://github.com/digitalocean/doctl
 %global goipath         github.com/digitalocean/doctl
-Version:                2.0.0
+Version:                2.18.0
 
 %gometa -L -f
 

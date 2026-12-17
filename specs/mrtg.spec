@@ -11,7 +11,7 @@
 Summary:   Multi Router Traffic Grapher
 Name:      mrtg
 Version:   2.17.10
-Release:   15%{?dist}
+Release:   16%{?dist}
 URL:       http://oss.oetiker.ch/mrtg/
 Source0:   http://oss.oetiker.ch/mrtg/pub/mrtg-%{version}.tar.gz
 Source1:   http://oss.oetiker.ch/mrtg/pub/mrtg-%{version}.tar.gz.md5
@@ -52,6 +52,7 @@ Requires:  gd
 # into containers and other systems that do not use SELinux
 Requires:  (%{name}-selinux if selinux-policy-%{selinuxtype})
 %endif
+BuildRequires: autoconf, automake
 BuildRequires: make
 BuildRequires: gd-devel, libpng-devel
 BuildRequires: perl-generators
@@ -97,6 +98,7 @@ done
 rm -rf contrib/nt-services
 
 %build
+autoreconf -fi
 %configure
 # Don't link rateup statically, don't link to indirect dependencies
 # LIBS derived from autodetected by removing -Wl,-B(static|dynamic), -lpng, -lz
@@ -215,6 +217,9 @@ fi
 %endif
 
 %changelog
+* Fri Dec 11 2026 Jason Montleon <jmontleo@redhat.com> 2.17.10-16
+- Run autoreconf to fix riscv64 builds
+
 * Wed Aug 26 2026 Vitezslav Crhonek <vcrhonek@redhat.com> - 2.17.10-15
 - Fix CVE-2026-72694: symlink-following privilege escalation in PID file handling
   Resolves: #2513829

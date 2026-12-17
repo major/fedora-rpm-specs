@@ -83,7 +83,7 @@ Name:           rocprim%{pkg_suffix}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        %autorelease
 %endif
 Version:        %{rocm_version}
 Summary:        ROCm parallel primitives
@@ -125,11 +125,7 @@ BuildRequires:  python3dist(marshalparser)
 %endif
 
 %if %{with test}
-%if 0%{?suse_version}
-BuildRequires:  gtest
-%else
 BuildRequires:  gtest-devel
-%endif
 BuildRequires:  rocminfo%{pkg_suffix}
 %endif
 
@@ -223,107 +219,4 @@ sed -i -e 's@\.\.@\/usr\/bin@' %{buildroot}%{pkg_prefix}/bin/rocprim/CTestTestfi
 
 
 %changelog
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sat Oct 10 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Sat Aug 8 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Wed Jun 3 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-5
-- merge compat changes
-
-* Thu May 28 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Explicitly license smoke tests 0BSD
-- Smoke test not part of srpm so remove from license tag
-
-* Fri Mar 6 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Change --with gitcommit to preview
-
-* Sat Feb 14 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Fix spelling
-- Remove macro in changelog
-
-* Sat Jan 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Mon Dec 22 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-2
-- Add --with compat
-
-* Wed Nov 26 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-1
-- Update to 7.1.1
-
-* Thu Nov 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Remove dir tags
-
-* Thu Oct 30 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.0.1
-
-* Sat Oct 11 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.2-1
-- Update to 7.0.2
-
-* Tue Oct 7 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-2
-- Fix -test subpackage build
-
-* Sat Sep 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-6
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-5
-- Simplify file removal
-
-* Mon Aug 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-4
-- Remove check option
-
-* Tue Jul 29 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-3
-- Remove -mtls-dialect cflag
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Tue Jul 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.2-1
-- Update to 6.4.2
-- Rebase patch0
-
-* Tue Jun 3 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-4
-- change to autosetup
-
-* Mon Jun 2 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-3
-- Improve testing on suse
-- Add macros for gfx950
-
-* Mon May 5 2025 Tim Flink <tflink@fedoraproject.org> - 6.4.0-2
-- create test subpackage and add --with test flag
-- move during-build checks to check section
-- change build to be noarch only for -devel subpackage so that arch-specific tests could be packaged in -test
-
-* Fri Apr 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Fri Apr 4 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-4
-- Use correct spdx license
-
-* Sat Jan 18 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Tue Jan 14 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- build requires gcc-c++
-
-* Mon Dec 9 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Sun Nov 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
+%autochangelog

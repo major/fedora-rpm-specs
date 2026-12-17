@@ -5,7 +5,7 @@
 %global crate serial_test
 
 Name:           rust-serial_test
-Version:        3.4.0
+Version:        4.0.1
 Release:        %autorelease
 Summary:        Allows for the creation of serialised Rust tests
 

@@ -4,8 +4,8 @@
 %global  fastnetmon_config_path    %{_sysconfdir}/fastnetmon.conf
 
 Name:              fastnetmon
-Version:           1.2.9
-Release:           5%{?dist}
+Version:           1.2.10
+Release:           1%{?dist}
 
 Summary:           DDoS detection tool with sFlow, Netflow, IPFIX and port mirror support
 # Automatically converted from old format: GPLv2 - review is highly recommended.
@@ -16,7 +16,6 @@ ExcludeArch:       %{ix86}
 
 Source0:           https://github.com/pavel-odintsov/fastnetmon/archive/refs/tags/v%{version}.tar.gz
 Source1:           fastnetmon.sysusers
-Patch0:            fix-absl-link-order.patch
 
 BuildRequires:     make
 BuildRequires:     gcc
@@ -115,6 +114,10 @@ install -D -p -m 0644 %{SOURCE1} %{buildroot}%{_sysusersdir}/fastnetmon.conf
 %doc README.md SECURITY.md THANKS.md
 
 %changelog
+* Wed Dec 16 2026 Dmitry Belyavskiy <beldmit@gmail.com> - 1.2.10-1
+- Rebase to version 1.2.10
+  Fixes CVE-2026-92693, CVE-2026-92694, CVE-2026-92695, CVE-2026-92696, CVE-2026-92697, CVE-2026-92698
+
 * Thu Nov 05 2026 Neil Hanlon <neil@shrug.pw> - 1.2.9-5
 - Rebuild for grpc 1.75.1
 

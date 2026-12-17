@@ -37,9 +37,9 @@
 
 %define rpmhome /usr/lib/rpm
 
-%global rpmver 6.1.0
+%global rpmver 6.1.1
 #global snapver rc1
-%global baserelease 3
+%global baserelease 1
 %global sover 10
 
 %global srcver %{rpmver}%{?snapver:-%{snapver}}
@@ -653,6 +653,9 @@ fi
 %doc %{_defaultdocdir}/rpm/API/
 
 %changelog
+* Tue Dec 15 2026 Timotej Tabaček <ttabacek@redhat.com> - 6.1.1-1
+- Rebase to 6.1.1 (https://rpm.org/releases/6.1.1)
+
 * Thu Nov 19 2026 Panu Matilainen <pmatilai@redhat.com> - 6.1.0-3
 - Various minor packaging tweaks pointed out by rpmlint
 

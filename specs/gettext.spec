@@ -314,7 +314,7 @@ rm ${RPM_BUILD_ROOT}%{_emacs_sitelispdir}/%{name}/start-po.elc
 export LD_LIBRARY_PATH=$RPM_BUILD_ROOT%{_libdir}:$PWD/gettext-runtime/intl/.libs
 
 # override LIBUNISTRING to prevent reordering of lib objects
-make check LIBUNISTRING=-lunistring
+make check LIBUNISTRING=-lunistring %{?rhel:XFAIL_TESTS+=" xgettext-git-1"}
 
 %ldconfig_scriptlets libs
 

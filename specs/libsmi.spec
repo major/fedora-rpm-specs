@@ -11,29 +11,20 @@
 %global build_type_safety_c 1
 
 Name:		libsmi
-Version:	0.4.8
-Release:	46%{?dist}
+Version:	0.6.0
+Release:	1%{?dist}
 Summary:	A library to access SMI MIB information
 # lib/parser-smi.c is GPL-2.0-or-later, but with the Bison exception that says it can be used under any terms
 # as part of the larger libsmi work, so we are choosing to use it under the core libsmi licenses instead.
 License:	TCL AND BSD-3-Clause
 URL:		http://www.ibr.cs.tu-bs.de/projects/libsmi/index.html
-Source0:	https://gitlab.ibr.cs.tu-bs.de/nm/libsmi/-/archive/%{commit}/libsmi-%{commit}.tar.gz
+Source0:	https://gitlab.ibr.cs.tu-bs.de/nm/libsmi/-/archive/v%{version}/libsmi-v%{version}.tar.gz
 Source1:	smi.conf
 Source2:	IETF-MIB-LICENSE.txt
-Patch0:		libsmi-0.4.8-wget111.patch
-Patch2:		libsmi-c5830721-symbols-clash.patch
-Patch4:		libsmi-c5830721-configure-c99.patch
-Patch5:		libsmi-c99.patch
-Patch6:		libsmi-c5830721-fix-missing-declaration.patch
-Patch7:		libsmi-c5830721-switch-fixes.patch
-Patch8:		libsmi-c5830721-include-fix.patch
-Patch9:		libsmi-c5830721-missing-semicolon.patch
-Patch10:	libsmi-c5830721-cleanups.patch
-Patch11:	libsmi-c5830721-test-fix-typo.patch
+Patch1:		libsmi-v0.6.0-switch-fixes.patch
+Patch2:		libsmi-v0.6.0-yybuffer-fix.patch
 BuildRequires:	libtool
-BuildRequires:	flex, bison
-BuildRequires:	make
+BuildRequires:	make, flex, bison
 Requires:	gawk, wget
 
 %description
@@ -60,23 +51,9 @@ This package contains development files needed to develop
 libsmi-based applications.
 
 %prep
-%setup -q -n %{name}-%{commit}
-%patch -P 0 -p1 -b .wget111
-%patch -P 2 -p1 -b .clash
-%patch -P 4 -p1
-%patch -P 5 -p1
-%patch -P 6 -p1 -b .fix-missing-declaration
-%patch -P 7 -p1 -b .switch-fixes
-%patch -P 8 -p1 -b .include-fix
-%patch -P 9 -p1 -b .missing-semicolon
-%patch -P 10 -p1 -b .cleanups
-%patch -P 11 -p1 -b .fix-test-typo
-
-# We need to prime the pump here.
-pushd lib
-bison -v -t -d -psming parser-sming.y
-bison -v -t -d -pyang parser-yang.y
-popd
+%setup -q -n %{name}-v%{version}
+%patch -P 1 -p1 -b .switch-fixes
+%patch -P 2 -p1 -b .flex
 cp %{SOURCE2} .
 
 %build
@@ -85,7 +62,6 @@ export CFLAGS="$CFLAGS -std=gnu99"
 autoreconf -iv
 %configure \
     --enable-smi \
-    --enable-sming \
     --enable-shared \
     --with-yangdir=%{_datadir}/libsmi-yang/ \
     --disable-static
@@ -95,7 +71,6 @@ iconv -f latin1 -t utf-8 <COPYING >COPYING.utf8
 mv COPYING.utf8 COPYING
 
 %install
-rm -rf $RPM_BUILD_ROOT
 %{make_install}
 
 install -d -m 755 $RPM_BUILD_ROOT%{_sysconfdir}
@@ -103,6 +78,8 @@ install -p -m 644 %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/smi.conf
 
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.a
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
+
+rm -rf $RPM_BUILD_ROOT%{_defaultdocdir}/%{name}/LICENSE
 
 %check
 # fails a couple of tests (2 in {0.4.4, 0.4.5}, 3 as of 2024-01-03)
@@ -113,10 +90,11 @@ make check ||:
 
 
 %files
-%doc ANNOUNCE ChangeLog COPYING README THANKS TODO
-%doc doc/draft-irtf-nmrg-sming-02.txt smi.conf-example
+%doc ANNOUNCE COPYING NEWS README.md THANKS TODO
+%doc smi.conf-example
 %doc IETF-MIB-LICENSE.txt
 %config(noreplace) %{_sysconfdir}/smi.conf
+%license LICENSES/*
 %{_bindir}/*
 %{_libdir}/*.so.*
 %{_datadir}/mibs/
@@ -133,6 +111,9 @@ make check ||:
 
 
 %changelog
+* Wed Dec 16 2026 Tom Callaway <spot@fedoraproject.org> - 0.6.0-1
+- update to 0.6.0
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.8-46
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

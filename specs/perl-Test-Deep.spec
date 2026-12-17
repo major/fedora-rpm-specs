@@ -1,6 +1,6 @@
 Name:           perl-Test-Deep
 Version:        1.205
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Extremely flexible deep comparison
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Test-Deep
@@ -8,10 +8,12 @@ Source0:        https://cpan.metacpan.org/modules/by-module/Test/Test-Deep-%{ver
 BuildArch:      noarch
 # Module Build
 BuildRequires:  coreutils
+BuildRequires:  findutils
 BuildRequires:  make
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
 BuildRequires:  perl(:VERSION) >= 5.12
+BuildRequires:  perl(Config)
 BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.78
 # Module Runtime
 BuildRequires:  perl(base)
@@ -30,6 +32,10 @@ BuildRequires:  perl(Test::Tester) >= 0.107
 # Dependencies
 Requires:       perl(Test::Builder)
 
+# Remove private test modules
+%global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\(Std\\)$
+%global __provides_exclude %{?__provides_exclude:%__provides_exclude|}^perl\\(Over\\)$
+
 %description
 Test::Deep gives you very flexible ways to check that the result you
 got is the result you were expecting. At its simplest it compares two
@@ -38,8 +44,22 @@ match, that arrays and hashes have the same elements and that
 references are blessed into the correct class. It also handles
 circular data structures without getting caught in an infinite loop.
 
+%package tests
+Summary:        Tests for %{name}
+Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       perl-Test-Harness
+
+%description tests
+Tests from %{name}. Execute them
+with "%{_libexecdir}/%{name}/test".
+
 %prep
 %setup -q -n Test-Deep-%{version}
+# Help generators to recognize Perl scripts
+for F in t/*.t; do
+    perl -i -MConfig -ple 'print $Config{startperl} if $. == 1 && !s{\A#!.*perl\b}{$Config{startperl}}' "$F"
+    chmod +x "$F"
+done
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
@@ -47,6 +67,18 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
 
 %install
 %{make_install}
+# Install tests
+mkdir -p %{buildroot}%{_libexecdir}/%{name}
+cp -a t %{buildroot}%{_libexecdir}/%{name}
+# Remove author tests.
+rm -f %{buildroot}%{_libexecdir}/%{name}/t/00*
+# Remove unused test
+rm -f %{buildroot}%{_libexecdir}/%{name}/t/regexp.t.orig
+cat > %{buildroot}%{_libexecdir}/%{name}/test << 'EOF'
+#!/bin/sh
+cd %{_libexecdir}/%{name} && exec prove -I . -j "$(getconf _NPROCESSORS_ONLN)"
+EOF
+chmod +x %{buildroot}%{_libexecdir}/%{name}/test
 %{_fixperms} -c %{buildroot}
 
 %check
@@ -59,7 +91,13 @@ make test
 %{_mandir}/man3/Test::Deep.3*
 %{_mandir}/man3/Test::Deep::*.3*
 
+%files tests
+%{_libexecdir}/%{name}
+
 %changelog
+* Wed Dec 16 2026 Michal Josef Špaček <mspacek@redhat.com> - 1.205-5
+- Package tests
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.205-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

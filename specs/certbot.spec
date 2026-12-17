@@ -17,7 +17,7 @@
 
 
 Name:           certbot
-Version:        5.8.0
+Version:        5.12.0
 Release:        1%{?dist}
 Summary:        A free, automated certificate authority client
 
@@ -397,6 +397,15 @@ fi
 
 
 %changelog
+* Tue Dec 15 2026 Nick Bebout <nb@fedoraproject.org> - 5.12.0-1
+- Update to 5.12.0
+
+* Tue Dec 8 2026 Nick Bebout <nb@fedoraproject.org> - 5.11.0-1
+- Update to 5.11.0
+
+* Tue Nov 10 2026 Nick Bebout <nb@fedoraproject.org> - 5.10.0-1
+- Update to 5.10.0
+
 * Sun Sep 13 2026 Nick Bebout <nb@fedoraproject.org> - 5.8.0-1
 - Update to 5.8.0
 
@@ -442,6 +451,9 @@ fi
 
 * Tue Sep 09 2025 Jonathan Wright <jonathan@almalinux.org> - 4.2.0-1
 - update to 4.2.0
+
+* Tue Sep 30 2025 Paul Howarth <paul@city-fan.org> - 4.1.1-4
+- Rebuilt for Python 3.14.0rc3 bytecode (rhbz#2396684)
 
 * Fri Aug 15 2025 Python Maint <python-maint@redhat.com> - 4.1.1-3
 - Rebuilt for Python 3.14.0rc2 bytecode

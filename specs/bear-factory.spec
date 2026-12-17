@@ -5,7 +5,7 @@
 
 Name:           %{srcname}-factory
 Version:        0.7.0
-Release:        0.55.20200220git%{shortcommit0}%{?dist}
+Release:        0.56.20200220git%{shortcommit0}%{?dist}
 Summary:        Game engine and editors dedicated to creating great 2D games
 # Automatically converted from old format: GPLv3+ and CC-BY-SA - review is highly recommended.
 License:        GPL-3.0-or-later AND LicenseRef-Callaway-CC-BY-SA
@@ -21,6 +21,8 @@ Patch4:         0004-sound_manager-Fix-segmentation-fault-due-to-invalid-.patch
 Patch5:         0005-world-Fix-assertion-failure-in-physical_item-set_own.patch
 # Boost 1.90 support https://github.com/j-jorge/bear/issues/15
 Patch6:         bear-boost190.patch
+# libclaw 1.9.1 support (rhbz#2597898)
+Patch7:         bear-libclaw191.patch
 
 # Build is broken on ppc64le
 ExcludeArch:    ppc64le
@@ -31,7 +33,7 @@ BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
 BuildRequires:  docbook-utils
 BuildRequires:  gettext
-BuildRequires:  libclaw-devel >= 1.7.4-17
+BuildRequires:  libclaw-devel >= 1.9.1
 BuildRequires:  libjpeg-turbo-devel
 BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(sdl2)
@@ -140,8 +142,10 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %doc README.md
 %{_includedir}/%{name}
 %{_datadir}/cmake/%{srcname}-engine
-
 %changelog
+* Tue Dec 15 2026 Francisco Emiliano Juárez Quintero <fran.fejq@gmail.com> - 0.7.0-0.56.20200220git2a78522
+- Fix build with libclaw 1.9.1 (rhbz#2597898)
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.7.0-0.55.20200220git2a78522
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

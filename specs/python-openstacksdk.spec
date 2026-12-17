@@ -86,6 +86,7 @@ rm -rf doc/build/html/.{doctrees,buildinfo}
 
 
 %check
+%pyproject_verify_license
 rm -f ./openstack/tests/unit/test_hacking.py
 %tox -e %{default_toxenv} -- -- --exclude-regex '(openstack.tests.unit.test_connection.TestConnection.test_create_unknown_proxy|openstack.tests.unit.test_missing_version.TestMissingVersion.test_unsupported_version_override)'
 

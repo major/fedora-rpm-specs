@@ -1,5 +1,5 @@
 Name:           python-types-docutils
-Version:        0.23.1.20261212
+Version:        0.23.1.20261215
 Release:        %{autorelease}
 Summary:        Typing stubs for docutils
 

@@ -1,7 +1,7 @@
 %global realname certifi
 
 Name:     erlang-%{realname}
-Version:  2.19.0
+Version:  2.20.0
 Release:  %autorelease
 BuildArch:noarch
 Summary:  Dummy certifi (certificate bundle) package for erlang

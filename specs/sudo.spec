@@ -28,6 +28,9 @@ BuildRequires: zlib-devel
 Patch1: 0001-cve-2026-35535.patch
 Patch2: 0002-Fix-OpenSSL-4.0-compatibility.patch
 Patch3: 0003-cve-2026-96512.patch
+Patch4: 0004-cve-2026-150135.patch
+Patch5: 0005-cve-2026-149763.patch
+
 
 %description
 Sudo (superuser do) allows a system administrator to give certain

@@ -50,12 +50,6 @@
 %global skip_install_rpath ON
 %endif
 
-%if 0%{?suse_version}
-%global pkg_name lib%{pkg_library_name}%{pkg_library_version}%{pkg_suffix}
-%else
-%global pkg_name %{NAME}
-%endif
-
 %global toolchain rocm
 # hipcc does not support some clang flags
 %global build_cxxflags %(echo %{optflags} | sed -e 's/-fstack-protector-strong/-Xarch_host -fstack-protector-strong/' -e 's/-fcf-protection/-Xarch_host -fcf-protection/' -e 's/-mtls-dialect=gnu2//')
@@ -179,7 +173,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        2%{?dist}
+Release:        %autorelease
 %endif
 
 Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{upstreamname}-%{version}.tar.gz
@@ -205,19 +199,8 @@ BuildRequires:  rocm-runtime%{pkg_suffix}-devel
 BuildRequires:  rocm-rpm-macros%{pkg_suffix}
 
 %if %{with tensile}
-%if 0%{?suse_version}
-%if 0%{?suse_version} <= 1600
-%global tensile_library_format yaml
-%else
-%global tensile_library_format msgpack
-%endif
-# OBS vm times out without console output
-%global tensile_verbose 2
-%else
 %global tensile_verbose 1
 %global tensile_library_format msgpack
-# suse_version
-%endif
 %else
 %global tensile_verbose %{nil}
 %global tensile_library_format %{nil}
@@ -226,19 +209,6 @@ BuildRequires:  rocm-rpm-macros%{pkg_suffix}
 
 %if %{with tensile}
 %if %{with bundled_tensile}
-%if 0%{?suse_version}
-BuildRequires:  python-rpm-macros
-BuildRequires:  %{python_module setuptools}
-BuildRequires:  %{python_module joblib}
-BuildRequires:  %{python_module msgpack}
-BuildRequires:  %{python_module PyYAML}
-BuildRequires:  %{python_module setuptools}
-%if 0%{?suse_version} <= 1600
-%else
-BuildRequires:  msgpack-cxx-devel
-# suse version <= 1600
-%endif
-%else
 BuildRequires:  python3-devel
 BuildRequires:  python3dist(setuptools)
 BuildRequires:  python3dist(pip)
@@ -249,22 +219,9 @@ BuildRequires:  python3dist(joblib)
 %endif
 BuildRequires:  python3dist(msgpack)
 BuildRequires:  python3dist(pyyaml)
-# suse version
-%endif
-%else
-%if 0%{?suse_version}
-%if 0%{?suse_version} <= 1600
-%else
-BuildRequires:  msgpack-cxx-devel
-# suse version <= 1600
-%endif
-BuildRequires: %{python_module tensile-devel}
-BuildRequires: %{python_module joblib}
 %else
 BuildRequires:  python3dist(tensile)
 BuildRequires:  msgpack-devel
-# suse_version
-%endif
 # bundled_tensile
 %endif
 # tensile
@@ -280,13 +237,6 @@ BuildRequires:  libomp-devel
 BuildRequires:  rocminfo%{pkg_suffix}
 BuildRequires:  rocm-smi%{pkg_suffix}-devel
 
-%if 0%{?suse_version}
-BuildRequires:  openblas-devel
-BuildRequires:  gtest
-BuildRequires:  gcc-fortran
-BuildRequires: %{python_module PyYAML}
-%global blaslib openblas
-%else
 BuildRequires:  gcc-gfortran
 BuildRequires:  gtest-devel
 BuildRequires:  python3dist(pyyaml)
@@ -298,16 +248,9 @@ BuildRequires:  blas-devel
 %global blaslib cblas
 %endif
 %endif
-%endif
 
 %if %{with ninja}
-%if 0%{?fedora} || 0%{?rhel}
 BuildRequires:  ninja-build
-%endif
-%if 0%{?suse_version}
-BuildRequires:  ninja
-%define __builder ninja
-%endif
 %endif
 
 Provides:       rocblas%{pkg_suffix} = %{version}-%{release}
@@ -322,19 +265,9 @@ rocBLAS is the AMD library for Basic Linear Algebra Subprograms
 (BLAS) on the ROCm platform. It is implemented in the HIP
 programming language and optimized for AMD GPUs.
 
-%if 0%{?suse_version}
-%package -n %{pkg_name}
-Summary:        Shared libraries for %{name}
-
-%description -n %{pkg_name}
-%{summary}
-
-%ldconfig_scriptlets -n %{pkg_name}
-%endif
-
 %package devel
 Summary:        Libraries and headers for %{name}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
 %if %{without compat}
 Requires:       cmake(hip)
@@ -346,7 +279,7 @@ Requires:       cmake(hip)
 %if %{with test}
 %package test
 Summary:        Tests for %{name}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       diffutils
 
 %description test
@@ -415,29 +348,16 @@ sed -i -e 's@find_package(Git REQUIRED)@find_package(Git)@' library/CMakeLists.t
 # Convert the c++11's to c++14
 sed -i -e 's@CXX_STANDARD 11@CXX_STANDARD 14@' clients/samples/CMakeLists.txt
 
-%if 0%{?suse_version}
-# Suse's libgfortran.so for gcc 14 is here
-# /usr/lib64/gcc/x86_64-suse-linux/14/libgfortran.so
-# Without adding this path with -L, it isn't found, but thankfully it isn't really needed
-sed -i -e 's@list( APPEND COMMON_LINK_LIBS "-lgfortran")@#list( APPEND COMMON_LINK_LIBS "-lgfortran")@' clients/{benchmarks,gtest}/CMakeLists.txt
-%endif
-
 %build
 
 %if %{with tensile}
 %if %{with bundled_tensile}
 cd tensile
 
-%if 0%{?suse_version}
-TL=$PWD
-python3 setup.py install --root $TL
-TP=${TL}/usr/lib/python%{python3_version}/site-packages/Tensile/
-%else
 TL=$PWD/install
 # pip install --no-index --find-links /usr/lib/python%{python3_version}/site-packages --target $TL .
 /usr/bin/python3 -m pip install -vvv --no-build-isolation --no-index --find-links /usr/lib/python%{python3_version}/site-packages --find-links /usr/lib64/python%{python3_version}/site-packages --target $TL .
 TP=${TL}/Tensile/
-%endif
 cd ..
 %else
 TP=`/usr/bin/TensileGetPath`
@@ -492,17 +412,12 @@ chrpath -r %{pkg_prefix}/%{pkg_libdir} %{buildroot}%{pkg_prefix}/bin/rocblas-gem
 %check
 %if %{with test}
 %if %{with check}
-%if 0%{?suse_version}
-export LD_LIBRARY_PATH=%{__builddir}/library/src:$LD_LIBRARY_PATH
-%{__builddir}/clients/staging/rocblas-test --gtest_brief=1
-%else
 export LD_LIBRARY_PATH=%{_vpath_builddir}/library/src:$LD_LIBRARY_PATH
 %{_vpath_builddir}/clients/staging/rocblas-test --gtest_brief=1
 %endif
 %endif
-%endif
 
-%files -n %{pkg_name}
+%files
 %license LICENSE.md
 %doc README.md
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}{,.*}
@@ -521,197 +436,4 @@ export LD_LIBRARY_PATH=%{_vpath_builddir}/library/src:$LD_LIBRARY_PATH
 %endif
 
 %changelog
-* Sun Dec 13 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
-- Disable device debugging
-
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Fri Oct 9 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Fri Aug 7 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Sat Jun 6 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-8
-- merge compat changes
-
-* Thu May 28 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-7
-- Explicitly license smoke tests 0BSD
-- Smoke test not part of srpm so remove from license tag
-
-* Sat Apr 18 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-6
-- Generate suse package names
-
-* Tue Mar 17 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-5
-- Install tensile with pip
-
-* Wed Mar 11 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Do not strip hsaco files
-
-* Sat Mar 7 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Change --with gitcommit to preview
-- Use rocm-libraries for tensile source
-
-* Sun Feb 15 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- strip hsaco files
-- make test optional
-
-* Wed Feb 11 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-- Add smoke test
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.1-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Fri Jan 2 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.1-6
-- Fix SUSE
-
-* Thu Jan 1 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.1-5
-- Fix --with bundled_tensile on RHEL
-
-* Thu Dec 18 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-4
-- Add --with compat
-- Remove --with generic
-
-* Wed Dec 17 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-3
-- Add --with bundled_tensile
-
-* Thu Dec 4 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-2
-- Fix setting sw blas
-
-* Thu Nov 27 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-1
-- Update to 7.1.1
-
-* Wed Nov 19 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-4
-- Remove dir tags
-- Fix build on SUSE 15.6
-
-* Mon Nov 17 2025 Benjamin A. Beasley <code@musicinmybrain.net> - 7.1.0-3
-- Rebuilt for gtest 1.17.0
-
-* Wed Nov 5 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Turn down verbose output on RHEL
-
-* Thu Oct 30 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Mon Oct 27 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.2-2
-- Better handling of shared library on opensuse
-
-* Fri Oct 10 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.2-1
-- Update to 7.0.2
-
-* Mon Oct 6 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-2
-- Remove setting __brp_check_rpaths to nil
-
-* Sat Sep 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-- Build -test on fedora
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-10
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-9
-- Simplify file removal
-
-* Wed Aug 20 2025 Egbert Eich <eich@suse.com> - 6.4.2-8
-- Consoldiate Python module BuildRequires for SUSE.
-
-* Sat Aug 16 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-7
-- set default build type to RelWithDebInfo
-
-* Sat Aug 16 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-6
-- Use msgpack on SUSE
-
-* Wed Aug 13 2025 Egbert Eich <eich@suse.com> - 6.4.2-5
-- Fix build and runtime dependencies of test package.
-
-* Tue Aug 12 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-5
-- remove roctracer
-- Use distro appropriate blas libs
-
-* Tue Jul 29 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-4
-- Remove -mtls-dialect cflag
-
-* Mon Jul 28 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-3
-- Remove experimental gfx950
-- Remove debian dir
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Tue Jul 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.2-1
-- Update to 6.4.2
-
-* Wed Jun 11 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-8
-- Remove suse check for using ldconfig
-
-* Sun May 11 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-7
-- Add experimental gfx950
-
-* Tue May 6 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-6
-- disable roctracer for everyone
-
-* Tue Apr 29 2025 Tim Flink <tflink@fedoraproject.org> - 6.4.0-5
-- add patch for option to disable roctracer logging
-- disable roctracer logging for rhel builds
-- allow for builds on rhel with ninja
-
-* Tue Apr 29 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-4
-- Improve testing for suse
-
-* Sat Apr 26 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-3
-- Add generic gpus
-
-* Wed Apr 23 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-2
-- Use joblib on sle 15.6 and 16.0
-
-* Fri Apr 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Thu Apr 10 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-12
-- Reenable ninja
-
-* Fri Apr 4 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-11
-- Use rocm-llvm strip
-
-* Thu Feb 27 2025 Cristian Le <git@lecris.dev> - 6.3.0-10
-- Add hip requirement to devel package
-
-* Thu Feb 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-9
-- Enable tensile for RHEL
-
-* Wed Feb 26 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-8
-- Enable tensile for SUSE
-
-* Sun Feb 23 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-7
-- Use tensile verbosity to avoid OSB timeout
-
-* Wed Feb 19 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-6
-- Use tensile cmake from the python location
-
-* Tue Feb 11 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-5
-- Remove multibuild
-- Fix SLE 15.6
-
-* Sat Jan 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-4
-- multithread rpm compress
-
-* Tue Jan 14 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-3
-- build requires gcc-c++
-
-* Fri Dec 20 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- Build type should be release
-
-* Fri Dec 6 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Sun Nov 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
+%autochangelog

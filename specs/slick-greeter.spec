@@ -5,7 +5,7 @@
 
 Summary:	A slick-looking LightDM greeter
 Name:		slick-greeter
-Version:	2.2.12
+Version:	2.2.14
 Release:	%autorelease
 %forgemeta
 License:	GPL-3.0-or-later

@@ -97,6 +97,11 @@ ln -s ansible-runner-%{python3_version} %{buildroot}/%{_bindir}/ansible-runner-3
 # Ignore the DeprecationWarnings in builds with Python 3.15 where 
 # "This process is multi-threaded, use of forkpty() may lead to deadlocks in the child."
 # is emitted for ~100 tests
+# cryptography >= 51 deprecates DSA and ansible-core's ssh agent module emits a
+# CryptographyDeprecationWarning on stdout of every ansible-playbook run; it shows
+# up as a 'verbose' event and breaks tests that assert on the first event.
+# -W above does not reach the ansible subprocesses, so set it in the environment.
+export PYTHONWARNINGS="ignore:DSA is deprecated"
 %pytest -n auto -W ignore::DeprecationWarning
 
 %files -n python3-%{pypi_name}

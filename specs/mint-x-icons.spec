@@ -1,7 +1,7 @@
 %bcond_without  nm_icons
 
 Name:           mint-x-icons
-Version:        1.8.1
+Version:        1.8.2
 Release:        %autorelease
 Summary:        Icon theme for Linux Mint
 

@@ -211,7 +211,7 @@
 
 Name:           %{package_name}
 Version:        %{IPA_VERSION}
-Release:        3%{?rc_version:.%rc_version}%{?dist}.1
+Release:        4%{?rc_version:.%rc_version}%{?dist}.1
 Summary:        The Identity, Policy and Audit system
 
 License:        GPL-3.0-or-later
@@ -236,6 +236,7 @@ Source2:        gpgkey-0E63D716D76AC080A4A33513F40800B6298EB963.asc
 %endif
 
 Patch0:         freeipa-version-upgrade-fedora-only.patch
+Patch1:         0001-dns-update-BIND-configuration-when-upgrading-FreeIPA.patch
 
 # RHEL spec file only: START: Change branding to IPA and Identity Management
 # Moved branding logos and background to redhat-logos-ipa-80.4:
@@ -1974,6 +1975,9 @@ fi
 %endif
 
 %changelog
+* Wed Dec 16 2026 David Hanina <dhanina@redhat.com> - 4.13.7-4.1
+- Fix BIND configuration update when upgrading
+
 * Sun Dec 13 2026 Alexander Bokovoy <abokovoy@redhat.com> - 4.13.7-3.1
 - Rebuild (Samba 4.25.3) against correct target
 

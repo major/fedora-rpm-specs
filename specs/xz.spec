@@ -4,8 +4,8 @@
 Summary:	LZMA compression utilities
 Name:		xz
 Epoch:		1
-Version:	5.8.4
-Release:	3%{?dist}
+Version:	5.8.5
+Release:	1%{?dist}
 
 # liblzma - 0BSD
 # xz{,dec}, lzma{dec,info} - 0BSD
@@ -141,11 +141,14 @@ LD_LIBRARY_PATH=$PWD/src/liblzma/.libs make check
 %lang(fr) %{_mandir}/fr/man1/*xz*
 %lang(it) %{_mandir}/it/man1/*xz*
 %lang(ko) %{_mandir}/ko/man1/*xz*
+%lang(lv) %{_mandir}/lv/man1/*xz*
 %lang(pt_BR) %{_mandir}/pt_BR/man1/*xz*
 %lang(ro) %{_mandir}/ro/man1/*xz*
 %lang(sr) %{_mandir}/sr/man1/*xz*
 %lang(sv) %{_mandir}/sv/man1/*xz*
 %lang(uk) %{_mandir}/uk/man1/*xz*
+%lang(zh_CN) %{_mandir}/zh_CN/man1/*xz*
+%lang(zh_TW) %{_mandir}/zh_TW/man1/*xz*
 %{profiledir}/*
 
 
@@ -176,14 +179,20 @@ LD_LIBRARY_PATH=$PWD/src/liblzma/.libs make check
 %lang(fr) %{_mandir}/fr/man1/*lz*
 %lang(it) %{_mandir}/it/man1/*lz*
 %lang(ko) %{_mandir}/ko/man1/*lz*
+%lang(lv) %{_mandir}/lv/man1/*lz*
 %lang(pt_BR) %{_mandir}/pt_BR/man1/*lz*
 %lang(ro) %{_mandir}/ro/man1/*lz*
 %lang(sr) %{_mandir}/sr/man1/*lz*
 %lang(sv) %{_mandir}/sv/man1/*lz*
 %lang(uk) %{_mandir}/uk/man1/*lz*
+%lang(zh_CN) %{_mandir}/zh_CN/man1/*lz*
+%lang(zh_TW) %{_mandir}/zh_TW/man1/*lz*
 
 
 %changelog
+* Wed Dec 16 2026 Richard W.M. Jones <rjones@redhat.com> - 1:5.8.5-1
+- Update to 5.8.5 (RHBZ#2590463)
+
 * Tue Oct 27 2026 Jakub Jelen <jjelen@redhat.com> - 1:5.8.4-3
 - Verify upstream source signatures with openpgpverify
 

@@ -37,7 +37,7 @@
 %endif
 
 Name:           slurm
-Version:        26.11.0
+Version:        26.11.1
 Release:        %autorelease
 Summary:        Simple Linux Utility for Resource Management
 # ./src/common/log.c: BSD 2-Clause License
@@ -63,6 +63,10 @@ Patch11:        slurm_html_doc_path.patch
 Patch12:        slurm_perlapi_rpaths.patch
 # Use htonl to have proper network byte order in dns_test (on big-endian platforms)
 Patch14:	slurm-25.11.4-dns_test-s390-fix.patch
+# `h5cc -show` prints `-lhdf5_hl -lhdf5` on Fedora. `configure` in 26.11.1
+# drops `-lhdf5` because the string `-lhdf5_hl` contains `-lhdf5`. The link
+# test for H5Fcreate then fails and `configure` disables HDF5 support.
+Patch15:        slurm-26.11.1-hdf5-libs.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake

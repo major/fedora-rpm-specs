@@ -47,6 +47,7 @@ Summary:        %{summary}
 
 
 %check
+%pyproject_verify_license
 # Deselect tests that fail due to trying to reach external hosts and can't pass in Mock/Koji.
 %pytest \
     --deselect tests/test_combinations.py::test_parametrize_with_socket_enabled_and_allow_hosts \

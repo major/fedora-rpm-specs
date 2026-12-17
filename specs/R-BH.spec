@@ -1,5 +1,5 @@
 Name:           R-BH
-Version:        %R_rpm_version 1.90.0-1
+Version:        %R_rpm_version 1.93.0-1
 Release:        %autorelease
 Summary:        Boost C++ Header Files for R
 
@@ -10,7 +10,7 @@ Source:         %{cran_source}
 
 BuildArch:      noarch
 BuildRequires:  R-devel
-Obsoletes:      %{name}-devel <= 1.90.0-1
+Obsoletes:      %{name}-devel <= 1.93.0-1
 
 %description
 Boost provides free peer-reviewed portable C++ source libraries. A large part 

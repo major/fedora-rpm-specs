@@ -6,7 +6,7 @@ ExcludeArch: i686
 %bcond bundle_jemalloc 1
 %if %{with bundle_jemalloc}
 %global jemalloc_name jemalloc
-%global jemalloc_ver 5.3.0
+%global jemalloc_ver 5.4.0
 %global __provides_exclude ^libjemalloc\\.so.*$
 %endif
 
@@ -96,13 +96,12 @@ ExcludeArch: i686
 
 Summary:          389 Directory Server (%{variant})
 Name:             389-ds-base
-Version:          3.3.1%{?prerel}
+Version:          3.4.2%{?prerel}
 Release:          %{autorelease -n %{?with_asan:-e asan}}%{?dist}
 License:          GPL-3.0-or-later WITH GPL-3.0-389-ds-base-exception AND (Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT) AND (Apache-2.0 OR LGPL-2.1-or-later OR MIT) AND (Apache-2.0 OR MIT) AND (Apache-2.0 OR MIT) AND Unicode-3.0 AND (CC-BY-4.0 AND MIT) AND (MIT OR Unlicense) AND 0BSD AND Apache-2.0 AND BSD-3-Clause AND ISC AND MIT AND MIT AND ISC AND MPL-2.0 AND Zlib
 URL:              https://www.port389.org
 
 ##### Bundled cargo crates list - START #####
-Provides:  bundled(crate(allocator-api2)) = 0.2.21
 Provides:  bundled(crate(anstream)) = 1.0.0
 Provides:  bundled(crate(anstyle)) = 1.0.14
 Provides:  bundled(crate(anstyle-parse)) = 1.0.0
@@ -114,13 +113,13 @@ Provides:  bundled(crate(bitflags)) = 2.11.0
 Provides:  bundled(crate(bumpalo)) = 3.20.2
 Provides:  bundled(crate(byteorder)) = 1.5.0
 Provides:  bundled(crate(cbindgen)) = 0.29.4
-Provides:  bundled(crate(cc)) = 1.4.4
+Provides:  bundled(crate(cc)) = 1.13.0
 Provides:  bundled(crate(cfg-if)) = 1.0.4
 Provides:  bundled(crate(clap)) = 4.6.4
 Provides:  bundled(crate(clap_builder)) = 4.6.2
 Provides:  bundled(crate(clap_lex)) = 1.1.0
 Provides:  bundled(crate(colorchoice)) = 1.0.5
-Provides:  bundled(crate(concread)) = 0.5.10
+Provides:  bundled(crate(concread)) = 0.5.12
 Provides:  bundled(crate(crossbeam-epoch)) = 0.9.18
 Provides:  bundled(crate(crossbeam-queue)) = 0.3.12
 Provides:  bundled(crate(crossbeam-utils)) = 0.8.21
@@ -128,12 +127,12 @@ Provides:  bundled(crate(equivalent)) = 1.0.2
 Provides:  bundled(crate(errno)) = 0.3.14
 Provides:  bundled(crate(fastrand)) = 2.3.0
 Provides:  bundled(crate(fernet)) = 0.2.2
-Provides:  bundled(crate(find-msvc-tools)) = 0.1.11
+Provides:  bundled(crate(find-msvc-tools)) = 0.1.17
 Provides:  bundled(crate(foldhash)) = 0.2.0
 Provides:  bundled(crate(foreign-types)) = 0.3.2
 Provides:  bundled(crate(foreign-types-shared)) = 0.1.1
 Provides:  bundled(crate(getrandom)) = 0.4.1
-Provides:  bundled(crate(hashbrown)) = 0.16.1
+Provides:  bundled(crate(hashbrown)) = 0.17.1
 Provides:  bundled(crate(heck)) = 0.5.0
 Provides:  bundled(crate(id-arena)) = 2.3.0
 Provides:  bundled(crate(indexmap)) = 2.13.0
@@ -142,16 +141,16 @@ Provides:  bundled(crate(itoa)) = 1.0.17
 Provides:  bundled(crate(jobserver)) = 0.1.34
 Provides:  bundled(crate(js-sys)) = 0.3.95
 Provides:  bundled(crate(leb128fmt)) = 0.1.0
-Provides:  bundled(crate(libc)) = 0.2.189
+Provides:  bundled(crate(libc)) = 0.2.191
 Provides:  bundled(crate(linux-raw-sys)) = 0.11.0
 Provides:  bundled(crate(log)) = 0.4.29
-Provides:  bundled(crate(lru)) = 0.16.3
+Provides:  bundled(crate(lru)) = 0.19.0
 Provides:  bundled(crate(memchr)) = 2.8.0
 Provides:  bundled(crate(once_cell)) = 1.21.3
 Provides:  bundled(crate(once_cell_polyfill)) = 1.70.2
-Provides:  bundled(crate(openssl)) = 0.10.81
+Provides:  bundled(crate(openssl)) = 0.10.82
 Provides:  bundled(crate(openssl-macros)) = 0.1.1
-Provides:  bundled(crate(openssl-sys)) = 0.9.117
+Provides:  bundled(crate(openssl-sys)) = 0.9.118
 Provides:  bundled(crate(paste)) = 1.0.15
 Provides:  bundled(crate(pin-project-lite)) = 0.2.16
 Provides:  bundled(crate(pkg-config)) = 0.3.32
@@ -184,7 +183,7 @@ Provides:  bundled(crate(tracing-core)) = 0.1.36
 Provides:  bundled(crate(unicode-ident)) = 1.0.24
 Provides:  bundled(crate(unicode-xid)) = 0.2.6
 Provides:  bundled(crate(utf8parse)) = 0.2.2
-Provides:  bundled(crate(uuid)) = 1.26.0
+Provides:  bundled(crate(uuid)) = 1.29.3
 Provides:  bundled(crate(vcpkg)) = 0.2.15
 Provides:  bundled(crate(wasi)) = 0.11.1+wasi_snapshot_preview1
 Provides:  bundled(crate(wasip2)) = 1.0.2+wasi_0.2.9
@@ -258,7 +257,7 @@ Provides:  bundled(npm(iconv-lite)) = 0.6.3
 Provides:  bundled(npm(inherits)) = 2.0.4
 Provides:  bundled(npm(internmap)) = 2.0.3
 Provides:  bundled(npm(isarray)) = 1.0.0
-Provides:  bundled(npm(js-sha1)) = 0.7.0
+Provides:  bundled(npm(js-sha1)) = 0.9.0
 Provides:  bundled(npm(js-sha256)) = 0.12.0
 Provides:  bundled(npm(js-tokens)) = 4.0.0
 Provides:  bundled(npm(json-stable-stringify-without-jsonify)) = 1.0.1
@@ -267,7 +266,7 @@ Provides:  bundled(npm(lodash)) = 4.18.1
 Provides:  bundled(npm(loose-envify)) = 1.4.0
 Provides:  bundled(npm(memoize-one)) = 5.2.1
 Provides:  bundled(npm(object-assign)) = 4.1.1
-Provides:  bundled(npm(prettier)) = 3.9.6
+Provides:  bundled(npm(prettier)) = 3.10.3
 Provides:  bundled(npm(process-nextick-args)) = 2.0.1
 Provides:  bundled(npm(prop-types)) = 15.8.1
 Provides:  bundled(npm(react)) = 18.3.1
@@ -286,7 +285,7 @@ Provides:  bundled(npm(tabbable)) = 6.5.0
 Provides:  bundled(npm(throttle-debounce)) = 5.0.2
 Provides:  bundled(npm(tslib)) = 2.8.1
 Provides:  bundled(npm(util-deprecate)) = 1.0.2
-Provides:  bundled(npm(uuid)) = 14.0.2
+Provides:  bundled(npm(uuid)) = 14.0.3
 Provides:  bundled(npm(victory-area)) = 37.3.6
 Provides:  bundled(npm(victory-axis)) = 37.3.6
 Provides:  bundled(npm(victory-bar)) = 37.3.6
@@ -451,27 +450,15 @@ Source0:          %{name}-%{version}.tar.bz2
 Source2:          %{name}-devel.README
 %if %{with bundle_jemalloc}
 Source3:          https://github.com/jemalloc/%{jemalloc_name}/releases/download/%{jemalloc_ver}/%{jemalloc_name}-%{jemalloc_ver}.tar.bz2
-Source5:          jemalloc-5.3.0_throw_bad_alloc.patch
 %endif
 Source4:          https://fedorapeople.org/groups/389ds/libdb-5.3.28-59.tar.bz2
 
 # To override vendor/Cargo.lock/cockpit_dist from the upstream tarball
 # with separately uploaded sources
 # uncomment and replace double percent with a single one
-#Source6:          vendor-%%{version}-1.tar.gz
-#Source7:          Cargo-%%{version}-1.lock
-#Source8:          cockpit_dist-%%{version}-1.tar.bz2
-
-Patch:            0001-Security-fix-for-CVE-2026-115422.patch
-Patch:            0002-Security-fix-for-CVE-2026-115422.patch
-Patch:            0003-Security-fix-for-CVE-2026-118472.patch
-Patch:            0004-Security-fix-for-CVE-2026-118469.patch
-Patch:            0005-Security-fix-for-CVE-2026-118474.patch
-Patch:            0006-Issue-NNNN-Only-load-plugins-from-cn-plugins-cn-conf.patch
-Patch:            0007-Security-fix-for-CVE-2026-119584.patch
-Patch:            0008-Issue-7921-Fix-StartTLS-plaintext-buffer-handling-79.patch
-Patch:            0009-Issue-7919-CVE-2026-86344-Fix-worker-pool-exhaustion.patch
-Patch:            0010-Issue-7919-Coordinate-PDU-writer-handoff-and-buffere.patch
+#Source5:          vendor-%%{version}-1.tar.gz
+#Source6:          Cargo-%%{version}-1.lock
+#Source7:          cockpit_dist-%%{version}-1.tar.bz2
 
 %description
 389 Directory Server is an LDAPv3 compliant server. The base package includes
@@ -632,12 +619,12 @@ cd src/lib389
 
 %prep
 %autosetup -p1 -n %{name}-%{version}
-%if %{defined SOURCE6}
+%if %{defined SOURCE5}
 rm -rf vendor
-tar xzf %{SOURCE6}
+tar xzf %{SOURCE5}
 %endif
-%if %{defined SOURCE7}
-cp %{SOURCE7} src/Cargo.lock
+%if %{defined SOURCE6}
+cp %{SOURCE6} src/Cargo.lock
 %endif
 
 %if %{with bundle_jemalloc}
@@ -648,9 +635,9 @@ cp %{SOURCE7} src/Cargo.lock
 %setup -q -n %{name}-%{version} -T -D -b 4
 %endif
 
-%if %{defined SOURCE8}
+%if %{defined SOURCE7}
 # Unpack prebuilt cockpit files
-tar xvjf %{SOURCE8} -C src/cockpit/389-console
+tar xvjf %{SOURCE7} -C src/cockpit/389-console
 %endif
 
 cp %{SOURCE2} README.devel
@@ -708,7 +695,6 @@ USDT_FLAGS="--disable-usdt"
 
 # Build jemalloc
 pushd ../%{jemalloc_name}-%{jemalloc_ver}
-patch -p1 -F3 < %{SOURCE5}
 %configure \
         --libdir=%{_libdir}/%{pkgname}/lib \
         --bindir=%{_libdir}/%{pkgname}/bin \
@@ -742,7 +728,6 @@ autoreconf -fiv
 %endif
            --with-selinux \
            --with-systemd \
-           --with-tmpfiles-d=%{_sysconfdir}/tmpfiles.d \
            $ASAN_FLAGS $MSAN_FLAGS $TSAN_FLAGS $UBSAN_FLAGS $RUST_FLAGS $CLANG_FLAGS $COCKPIT_FLAGS $USDT_FLAGS \
            --with-libldap-r=no \
 %if %{with hibp}
@@ -794,7 +779,7 @@ done
 popd
 
 # Register CLI tools for bash completion
-for clitool in dsconf dsctl dsidm dscreate ds-replcheck
+for clitool in dsconf dsctl dsidm dscreate ds-replcheck openldap_to_ds
 do
     register-python-argcomplete "${clitool}" > "${clitool}"
     install -p -m 0644 -D -t '%{buildroot}%{bash_completions_dir}' "${clitool}"
@@ -943,6 +928,7 @@ fi
 %dir %{_sysconfdir}/%{pkgname}/config
 %dir %{_sysconfdir}/systemd/system/%{groupname}.wants
 %{_sysusersdir}/%{name}.conf
+%{_tmpfilesdir}/dirsrv.conf
 %config(noreplace)%{_sysconfdir}/%{pkgname}/config/slapd-collations.conf
 %config(noreplace)%{_sysconfdir}/%{pkgname}/config/certmap.conf
 %{_datadir}/%{pkgname}
@@ -1065,6 +1051,7 @@ fi
 %{bash_completions_dir}/dsconf
 %{bash_completions_dir}/dscreate
 %{bash_completions_dir}/dsidm
+%{bash_completions_dir}/openldap_to_ds
 
 %if %{with logconvpl}
 %files logconv-perl

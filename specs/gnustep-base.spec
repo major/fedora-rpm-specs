@@ -9,7 +9,7 @@
 # GNU Public License.
 
 Name: gnustep-base
-Version: 1.31.0
+Version: 1.32.0
 Release: %autorelease
 License: GPL-3.0-or-later AND LGPL-2.0-or-later
 Summary: GNUstep Base library package
@@ -18,12 +18,7 @@ Source0: https://ftp.gnustep.org/pub/gnustep/core/%{name}-%{version}.tar.gz
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1179297
 Patch0: %{name}-use_system-wide_crypto-policies.patch
-
 Patch1: %{name}-fix_GCC15.patch
-
-Patch2: %{name}-fix_ending_tag_mismatch.patch
-
-Patch3: %{name}-1.31.0-fix_s390x.patch
 
 BuildRequires: gcc
 BuildRequires: gcc-objc
@@ -32,17 +27,15 @@ BuildRequires: gnutls-devel
 BuildRequires: libxml2-devel
 BuildRequires: libxslt-devel
 BuildRequires: pkgconfig
-BuildRequires: gnustep-make >= 2.9.2
+BuildRequires: gnustep-make >= 2.9.4
 BuildRequires: avahi-compat-libdns_sd-devel
 BuildRequires: gmp-devel
 BuildRequires: texi2html texinfo-tex
 BuildRequires: libicu-devel
 BuildRequires: libcurl-devel
 BuildRequires: texi2html
-
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 Requires: make
-
 Conflicts: libFoundation
 
 %description
@@ -56,11 +49,9 @@ support (distributed objects), event loops, loadable bundles, attributed
 unicode strings, xml, mime, user defaults. This package includes development
 headers too.
 
-
 %package libs
 Summary: GNUStep Base Libraries
 Requires: gnustep-make%{?_isa} >= 2.9.2
-
 %description libs
 The GNUstep Base Library is a powerful fast library of general-purpose,
 non-graphical Objective C classes, inspired by the superb OpenStep API but
@@ -73,20 +64,16 @@ unicode strings, xml, mime, user defaults. This package includes development
 headers too.
 This packages contains the run-time libraries for %{name}.
 
-
 %package devel
 Summary: Header of the GNUstep Base library packes
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
-
 %description devel
 This package contains the header files of the gnustep-base package.
-
 
 %package doc
 Summary: Documentation for %{name}
 Requires: %{name}%{?_isa} = %{version}-%{release}
 Requires: gnustep-filesystem
-
 %description doc
 The GNUstep Base Library is a powerful fast library of general-purpose,
 non-graphical Objective C classes, inspired by the superb OpenStep API but
@@ -104,10 +91,6 @@ This package contains the documentation for %{name}
 
 %patch -P 0 -p1 -b .backup
 %patch -P 1 -p1 -b .backup
-%patch -P 2 -p1 -b .backup
-%ifarch s390x
-%patch -P 3 -p1 -b .backup
-%endif
 
 iconv -f iso-8859-1 -t utf-8 ChangeLog.2 -o ChangeLog.2.utf8
 mv ChangeLog.2.utf8 ChangeLog.2
@@ -169,12 +152,9 @@ export GNUSTEP_CONFIG_FILE=$(pwd)/GNUstep.conf
 %doc ANNOUNCE ChangeLog* NEWS README*
 %license COPYING.LIB COPYINGv3
 %{gnustep_libraries}/
-%{_libdir}/libgnustep-base.so.1.31
+%{_libdir}/libgnustep-base.so.1.32
 %{_libdir}/libgnustep-base.so.%{version}
-%dir %{_libdir}/GNUstep/Tools
-%dir %{_libdir}/GNUstep/Tools/Resources
-%dir %{_libdir}/GNUstep/Tools/Resources/autogsdoc
-%{_libdir}/GNUstep/Tools/Resources/autogsdoc/default-styles.css
+%{_datadir}/autogsdoc/
 
 %files devel
 %{_includedir}/Foundation/

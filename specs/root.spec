@@ -5,10 +5,6 @@
 %global root7 1
 %global dataframe 1
 %global roofit 1
-%global tmvasofieparser 1
-%global distrdf %{dataframe}
-
-%global bundlejson 0
 
 %if %{?fedora}%{!?fedora:0} || %{?rhel}%{!?rhel:0} >= 10
 %ifarch %{ix86} %{arm}
@@ -20,52 +16,49 @@
 %global pandas 0
 %endif
 
-%global rrr 1
-
-%if %{?fedora}%{!?fedora:0} >= 40 || %{?rhel}%{!?rhel:0} >= 10
-%global roofitmp 1
-%else
-%global roofitmp 0
-%endif
-
 %if %{?fedora}%{!?fedora:0} >= 45 || %{?rhel}%{!?rhel:0} >= 11
 %global davix 0
 %else
 %global davix 1
 %endif
 
+%if %{?fedora}%{!?fedora:0} || %{?rhel}%{!?rhel:0} == 9
+%global vecgeom 1
+%else
+%global vecgeom 0
+%endif
+
 # Do not generate autoprovides for Python modules
 %global __provides_exclude_from ^%{python3_sitearch}/.*/lib.*\\.so$
 
 Name:		root
-Version:	6.40.04
+Version:	6.42.02
 %global libversion %(cut -d. -f 1-2 <<< %{version})
-Release:	8%{?dist}
+Release:	1%{?dist}
 Summary:	Numerical data analysis framework
 
 License:	LGPL-2.1-or-later
 URL:		https://root.cern/
 #		The upstream source is modified to exclude proprietary fonts
-#		See Source8 for how to create Source0
+#		See Source1 for how to create Source0
 Source0:	%{name}-%{version}.tar.xz
-#		Input data for the tests
-Source1:	%{name}-testfiles.tar.xz
-#		Script to generate above source
-Source2:	%{name}-testfiles.sh
-#		Desktop file and icon
-Source3:	%{name}.desktop
-Source4:	%{name}.png
-#		MIME type file and icon
-Source5:	%{name}.xml
-Source6:	application-x-root.png
+Source1:	%{name}-get-src.sh
 #		Instructions for setting up a python virtual environment
 #		for running the JupyROOT notebook on EPEL
-Source7:	JupyROOT-on-EPEL
-#		Script to generate Source0
-Source8:	%{name}-get-src.sh
+Source2:	JupyROOT-on-EPEL
+#		== Bundled sources - possible candadates for unbundling ==
 #		Clad is a source-transformation automatic differentiation (AD)
 #		library for C++, implemented as a plugin for the Clang compiler
-Source9:	https://github.com/vgvassilev/clad/archive/v2.3/clad-2.3.tar.gz
+Source3:	https://github.com/vgvassilev/clad/archive/v2.5/clad-2.5.tar.gz
+#		RenderCore is a lightweight deferred rendering WebGL 2.0
+#		framework in JavaScript
+Source4:	https://github.com/UL-FRI-LGM/RenderCore/releases/download/2.3.2/RenderCore-2.3.2.tar.gz
+Source5:	https://github.com/UL-FRI-LGM/RenderCore/releases/download/assets-1.0/RenderCore-assets-1.0.tar.gz
+#		OpenUI5 is a JavaScript application framework
+Source6:	https://github.com/UI5/openui5/releases/download/1.152.0/openui5-runtime-1.152.0.zip
+#		The vdt mathematical library
+Source7:	https://github.com/dpiparo/vdt/archive/v0.4.6/vdt-0.4.6.tar.gz
+
 #		Use system fonts
 Patch0:		%{name}-fontconfig.patch
 #		Reduce memory usage during linking on ARM and x86 by generating
@@ -78,31 +71,39 @@ Patch2:		%{name}-dont-install-minicern.patch
 Patch3:		%{name}-no-export-python-modules.patch
 #		Run some test on 32 bit that upstream has disabled
 Patch4:		%{name}-32bit-tests.patch
-#		Revert test change that breaks the test
-Patch5:		%{name}-Revert-test-Fetch-the-geometries-from-EOS-and-not-fr.patch
 #		Preserve memory during parallel build
 #		https://github.com/root-project/root/pull/18991
-Patch6:		%{name}-Save-memory-Do-not-link-to-LLVM-libraries-in-parallel.patch
-#		Revert xfail mark (test works except on RHEL/EPEL 9)
-Patch7:		%{name}-Revert-cppyy-Mark-addressof-test-as-xfail-on-modules.patch
+Patch5:		%{name}-Save-memory-Do-not-link-to-LLVM-libraries-in-parallel.patch
 #		Adjust stressGraphics reference
-Patch8:		%{name}-Adjust-stressGraphics-reference.patch
-#		https://github.com/root-project/root/pull/22723
-Patch9:		%{name}-tmva-sofie-Fix-big-endian.patch
-Patch10:	%{name}-tmva-sofie-Complete-big-endian-support-for-ONNX-init.patch
-#		https://github.com/root-project/root/pull/22724
-Patch11:	%{name}-core-The-old-TUUID-constructor-can-create-either-ver.patch
-Patch12:	%{name}-tree-df-Do-not-fail-test-on-32-bit-due-to-mis-aligne.patch
-Patch13:	%{name}-tree-nt-Compare-size-to-the-size-of-the-struct.patch
-#		https://github.com/root-project/root/pull/23188
-Patch14:	%{name}-pdf-Fix-calculation-of-kerning-distances-in-generate.patch
+Patch6:		%{name}-Adjust-stressGraphics-reference.patch
 #		Use the normal text fonts for cyrillic in TMathText
-Patch15:	%{name}-Use-the-normal-text-font-for-cyrillic.patch
+Patch7:		%{name}-Use-the-normal-text-font-for-cyrillic.patch
+#		Build LLVM without LTO (saves memory, avoids missing symbols)
+Patch8:		%{name}-Build-LLVM-without-LTO.patch
+#		Relax test condition to avoid failures
+#		https://github.com/root-project/root/pull/24679
+Patch9:		%{name}-RF-Relax-check-in-RooWrapperPdf.GenerateAndFit-to-av.patch
+#		Avoid random test failures due to unrelated uring warnings
+#		https://github.com/root-project/root/pull/24680
+Patch10:	%{name}-testsupport-Ignore-uring-warnings-in-CheckDiagsRAII.patch
+#		Fix some test issues on 32 bit architectures
+#		https://github.com/root-project/root/pull/24678
+Patch11:	%{name}-tree-Skip-tests-that-expect-ld-to-print-64-bit-value.patch
+Patch12:	%{name}-core-Call-builtin-functions-that-take-the-right-argu.patch
+Patch13:	%{name}-tmva-Avoid-undefined-behaviour-that-causes-test-fail.patch
+#		libmathtext fixes
+Patch14:	%{name}-Properly-detect-little-endian-on-Linux.patch
+Patch15:	%{name}-mathtext-implement-charset-format-2.patch
+#		For systen Python on EPEL 9
+Patch16:	%{name}-Support-Python-3.9.patch
+#		We use the js-jsroot package
+Patch17:	%{name}-Unbundle-jsroot.patch
 
 BuildRequires:	gcc-c++
 BuildRequires:	gcc-gfortran
 BuildRequires:	make
 BuildRequires:	cmake >= 3.20
+BuildRequires:	git-core
 BuildRequires:	libX11-devel
 BuildRequires:	libXpm-devel
 BuildRequires:	libXft-devel
@@ -134,8 +135,8 @@ BuildRequires:	libxcrypt-devel
 BuildRequires:	python3-devel >= 3.9
 BuildRequires:	python3-setuptools
 BuildRequires:	python3-numpy
-%ifarch %{qt6_qtwebengine_arches}
 BuildRequires:	qt6-qtbase-devel
+%ifarch %{qt6_qtwebengine_arches}
 BuildRequires:	qt6-qtwebengine-devel
 %endif
 BuildRequires:	openssl-devel
@@ -150,10 +151,6 @@ BuildRequires:	curl-devel
 #		Davix version >= 0.6.4, but not between 0.6.8 and 0.7.0
 BuildRequires:	davix-devel >= 0.7.1
 %endif
-%if %{rrr}
-BuildRequires:	R-Rcpp-devel
-BuildRequires:	R-RInside-devel
-%endif
 BuildRequires:	readline-devel
 BuildRequires:	tbb-devel >= 2020
 BuildRequires:	libuuid-devel
@@ -161,23 +158,15 @@ BuildRequires:	graphviz-devel
 BuildRequires:	expat-devel
 BuildRequires:	pythia8-devel >= 8.1.80
 BuildRequires:	flexiblas-devel
-%if ! %{bundlejson}
 BuildRequires:	json-devel >= 3.9
-%endif
 BuildRequires:	liburing-devel
-%if %{tmvasofieparser}
-BuildRequires:	protobuf-devel >= 3.0
+%if %{vecgeom}
+BuildRequires:	vecgeom-devel
+BuildRequires:	veccore-devel
+BuildRequires:	xerces-c-devel
 %endif
 %ifnarch %{ix86} %{arm}
 BuildRequires:	libarrow-devel
-%endif
-%if %{roofit}
-%if %{roofitmp}
-#		Required for roofit-multiprocess
-#		Requires new zeromq with zmq_ppoll
-BuildRequires:	zeromq-devel >= 4.3.5
-BuildRequires:	cppzmq-devel
-%endif
 %endif
 BuildRequires:	python3-pytest
 %if %{pandas}
@@ -201,7 +190,6 @@ BuildRequires:	web-assets-devel
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
 Requires:	%{name}-io%{?_isa} = %{version}-%{release}
 Requires:	%{name}-mathcore%{?_isa} = %{version}-%{release}
-Requires:	%{name}-multiproc%{?_isa} = %{version}-%{release}
 Requires:	%{name}-net%{?_isa} = %{version}-%{release}
 Requires:	%{name}-tree%{?_isa} = %{version}-%{release}
 Requires:	%{name}-tree-ntuple%{?_isa} = %{version}-%{release}
@@ -275,18 +263,18 @@ Requires:	%{name}-icons = %{version}-%{release}
 Requires:	%{name}-cling%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf-asimage%{?_isa} = %{version}-%{release}
 #		Packages providing the libraries listed by "root-config --libs"
-#		(Only root-physics and root-multiproc are not dragged in by
+#		(Only root-physics is not dragged in by
 #		recursively resolving the dependency on root-graf-asimage
 #		above, so it is not that much of a bloat...)
 Requires:	%{name}-graf%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf-gpad%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf-postscript%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf3d%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf3d-tgeometry%{?_isa} = %{version}-%{release}
 Requires:	%{name}-hist%{?_isa} = %{version}-%{release}
 Requires:	%{name}-io%{?_isa} = %{version}-%{release}
 Requires:	%{name}-mathcore%{?_isa} = %{version}-%{release}
 Requires:	%{name}-matrix%{?_isa} = %{version}-%{release}
-Requires:	%{name}-multiproc%{?_isa} = %{version}-%{release}
 Requires:	%{name}-net%{?_isa} = %{version}-%{release}
 Requires:	%{name}-physics%{?_isa} = %{version}-%{release}
 Requires:	%{name}-tree%{?_isa} = %{version}-%{release}
@@ -298,11 +286,7 @@ Requires:	%{name}-tree-ntuple-utils%{?_isa} = %{version}-%{release}
 Requires:	%{name}-tree-player%{?_isa} = %{version}-%{release}
 Requires:	%{name}-vecops%{?_isa} = %{version}-%{release}
 #		To resolve dependency in installed ROOTConfig.cmake
-%if %{bundlejson}
-Provides:	bundled(json-devel) = 3.10.5
-%else
 Requires:	json-devel >= 3.9
-%endif
 #		Fonts
 Requires:	xorg-x11-fonts-ISO8859-1-75dpi
 Requires:	font(nimbussans)
@@ -344,22 +328,23 @@ Obsoletes:	%{name}-proof-sessionviewer < 6.38.00
 Obsoletes:	%{name}-sql-mysql < 6.38.00
 Obsoletes:	%{name}-sql-odbc < 6.38.00
 Obsoletes:	%{name}-sql-pgsql < 6.38.00
+Obsoletes:	%{name}-io-sql < 6.42.00
+Obsoletes:	%{name}-net-rpdutils < 6.42.00
+Obsoletes:	%{name}-net-auth < 6.42.00
+Obsoletes:	%{name}-r < 6.42.00
+Obsoletes:	%{name}-r-tools < 6.42.00
+Obsoletes:	%{name}-tmva-r < 6.42.00
+Obsoletes:	%{name}-tmva-sofie-parser-python < 6.42.00
 %if ! %{davix}
-Obsoletes:	%{name}-net-davix < 6.40.02-5
+Obsoletes:	%{name}-net-davix < %{version}-%{release}
 %endif
+#		root-multiproc was merged with root-core
+Provides:	%{name}-multiproc = %{version}-%{release}
+Obsoletes:	%{name}-multiproc < 6.42.00
 
 %description core
-This package contains the core libraries used by ROOT: libCore, libNew,
-libRint and libThread.
-
-%package multiproc
-Summary:	Multi-processor support for ROOT
-Requires:	%{name}-core%{?_isa} = %{version}-%{release}
-Requires:	%{name}-io%{?_isa} = %{version}-%{release}
-Requires:	%{name}-net%{?_isa} = %{version}-%{release}
-
-%description multiproc
-This package provides ROOT's multi-processor support library: libMultiProc.
+This package contains the core libraries used by ROOT: libCore, libImt,
+libMultiProc, libNew, libRint and libThread.
 
 %package cling
 Summary:	Cling C++ interpreter
@@ -409,7 +394,6 @@ Provides:	%{name}-python3 = %{version}-%{release}
 Obsoletes:	%{name}-python3 < 6.08.00
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
 Requires:	%{name}-io%{?_isa} = %{version}-%{release}
-Requires:	%{name}-tree%{?_isa} = %{version}-%{release}
 #		Package split (tpython from Python bindings)
 Obsoletes:	python3-%{name} < 6.22.00
 Obsoletes:	python3-jsmva < 6.32.00
@@ -429,7 +413,7 @@ Obsoletes:	%{name}-notebook < 6.32.00
 #		Package renamed (jupyroot is now a submodule)
 %py_provides	python3-jupyroot
 Obsoletes:	python3-jupyroot < 6.40.00
-Requires:	js-jsroot >= 7.11.1
+Requires:	js-jsroot >= 7.12.0
 %if %{?fedora}%{!?fedora:0} || %{?rhel}%{!?rhel:0} >= 10
 #		jupyter-notebook not available in RHEL/EPEL
 #		some functionality missing
@@ -444,7 +428,7 @@ Requires:	python-jupyter-filesystem
 %description -n python3-root+jupyroot
 The Jupyter kernel for the ROOT notebook.
 
-%if %{distrdf}
+%if %{dataframe}
 %package -n python3-root+distrdf
 Summary:	Distributed RDataFrame
 %py_provides	python3-root+distrdf
@@ -457,35 +441,6 @@ Requires:	%{name}-tree-dataframe%{?_isa} = %{version}-%{release}
 %description -n python3-root+distrdf
 A layer on top of RDataFrame to enable distributed computations. It is
 a port of the previously known PyRDF python package.
-%endif
-
-%if %{rrr}
-%package r
-Summary:	R interface for ROOT
-Requires:	%{name}-core%{?_isa} = %{version}-%{release}
-Requires:	%{name}-matrix%{?_isa} = %{version}-%{release}
-Requires:	R-Rcpp-devel
-Requires:	R-RInside-devel
-
-%description r
-ROOT R is an interface in ROOT to call R functions using an R C++
-interface. This interface opens the possibility in ROOT to use the
-very large set of mathematical and statistical tools provided by R.
-With ROOT R you can perform a conversion from ROOT's C++ objects to
-R's objects, transform the returned R objects into ROOT's C++ objects,
-then the R functionality can be used directly for statistical studies
-in ROOT.
-
-%package r-tools
-Summary:	R Tools
-Requires:	%{name}-core%{?_isa} = %{version}-%{release}
-Requires:	%{name}-mathcore%{?_isa} = %{version}-%{release}
-Requires:	%{name}-matrix%{?_isa} = %{version}-%{release}
-Requires:	%{name}-r%{?_isa} = %{version}-%{release}
-
-%description r-tools
-This package contains a minimizer module for ROOT that uses the ROOT
-R interface.
 %endif
 
 %package genetic
@@ -540,6 +495,7 @@ This package contains a library for checking geometries in ROOT.
 Summary:	Geometry painter library for ROOT
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
 Requires:	%{name}-geom%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf-gpad%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf3d%{?_isa} = %{version}-%{release}
 Requires:	%{name}-hist%{?_isa} = %{version}-%{release}
@@ -548,6 +504,16 @@ Obsoletes:	%{name}-geom < 6.28.00
 
 %description geom-painter
 This package contains a library for drawing geometries in ROOT.
+
+%if %{vecgeom}
+%package geom-vecgeom
+Summary:	VecGeom converter for ROOT
+Requires:	%{name}-core%{?_isa} = %{version}-%{release}
+Requires:	%{name}-geom%{?_isa} = %{version}-%{release}
+
+%description geom-vecgeom
+This package contains a VecGeom converter for ROOT geometries.
+%endif
 
 %package gdml
 Summary:	GDML import/export for ROOT geometries
@@ -563,7 +529,6 @@ This package contains an import/export module for ROOT geometries.
 Summary:	2D graphics library for ROOT
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
 Requires:	%{name}-hist%{?_isa} = %{version}-%{release}
-Requires:	%{name}-io%{?_isa} = %{version}-%{release}
 Requires:	%{name}-mathcore%{?_isa} = %{version}-%{release}
 
 %description graf
@@ -606,9 +571,23 @@ Requires:	%{name}-io%{?_isa} = %{version}-%{release}
 Requires:	%{name}-mathcore%{?_isa} = %{version}-%{release}
 #		Dynamic dependency
 Requires:	%{name}-graf-postscript%{?_isa} = %{version}-%{release}
+#		Package split (graf-padpainter from graf-gpad)
+Obsoletes:	%{name}-graf-gpad < 6.42.00
 
 %description graf-gpad
 This package contains a library for canvas and pad manipulations.
+
+%package graf-padpainter
+Summary:	Pad painter library for ROOT
+Requires:	%{name}-core%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf-asimage%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf-gpad%{?_isa} = %{version}-%{release}
+#		Package split (graf-padpainter from graf-gpad)
+Obsoletes:	%{name}-graf-gpad < 6.42.00
+
+%description graf-padpainter
+This package contains a library for painting pads and canvases in ROOT.
 
 %package graf-gviz
 Summary:	Graphviz 2D library for ROOT
@@ -644,10 +623,24 @@ Requires:	%{name}-graf%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf-gpad%{?_isa} = %{version}-%{release}
 Requires:	%{name}-hist%{?_isa} = %{version}-%{release}
 Requires:	%{name}-mathcore%{?_isa} = %{version}-%{release}
+#		Package split (graf3d-tgeometry from graf3d)
+Obsoletes:	%{name}-graf3d < 6.42.00
 
 %description graf3d
 This library contains the basic 3D shapes and classes for ROOT. For
 a more full-blown geometry library, see the root-geom package.
+
+%package graf3d-tgeometry
+Summary:	TGeometry (Geant 3 shapes) for ROOT
+Requires:	%{name}-core%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf-gpad%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf3d%{?_isa} = %{version}-%{release}
+Requires:	%{name}-mathcore%{?_isa} = %{version}-%{release}
+#		Package split (graf3d-tgeometry from graf3d)
+Obsoletes:	%{name}-graf3d < 6.42.00
+
+%description graf3d-tgeometry
+This package containd TGeometry (Geant 3 shapes) for ROOT
 
 %package graf3d-csg
 Summary:	Constructive solid geometry
@@ -723,7 +716,6 @@ This package contains the 3-dimensional graphviz library for ROOT.
 %package graf3d-x3d
 Summary:	X 3D renderer for ROOT
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
-Requires:	%{name}-graf3d%{?_isa} = %{version}-%{release}
 Requires:	%{name}-gui%{?_isa} = %{version}-%{release}
 
 %description graf3d-x3d
@@ -735,7 +727,9 @@ a low quality 3D viewer for ROOT defined geometries.
 Summary:	GUI library for ROOT
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf-asimage%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf-gpad%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf-padpainter%{?_isa} = %{version}-%{release}
 Requires:	%{name}-io%{?_isa} = %{version}-%{release}
 Requires:	%{name}-mathcore%{?_isa} = %{version}-%{release}
 Requires:	%{name}-tree-ntuple%{?_isa} = %{version}-%{release}
@@ -753,6 +747,7 @@ This package contains a library for defining graphical user interfaces.
 Summary:	HTML GUI library for ROOT
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf-asimage%{?_isa} = %{version}-%{release}
 Requires:	%{name}-gui%{?_isa} = %{version}-%{release}
 Requires:	%{name}-net%{?_isa} = %{version}-%{release}
 #		Package split (gui-html from gui)
@@ -794,6 +789,7 @@ various ROOT objects.
 Summary:	GUI editor library for ROOT
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf-asimage%{?_isa} = %{version}-%{release}
 Requires:	%{name}-gui%{?_isa} = %{version}-%{release}
 Requires:	%{name}-mathcore%{?_isa} = %{version}-%{release}
 #		Package renamed
@@ -896,17 +892,6 @@ Requires:	%{name}-io%{?_isa} = %{version}-%{release}
 
 %description io-dcache
 This package contains the dCache extension for ROOT.
-
-%package io-sql
-Summary:	SQL input/output library for ROOT
-Requires:	%{name}-core%{?_isa} = %{version}-%{release}
-Requires:	%{name}-io%{?_isa} = %{version}-%{release}
-Requires:	%{name}-net%{?_isa} = %{version}-%{release}
-
-%description io-sql
-This package contains the SQL extension for ROOT, that allows
-transparent access to files data via an SQL database, using ROOT's
-TFile interface.
 
 %package io-xml
 Summary:	XML reader library for ROOT
@@ -1157,22 +1142,6 @@ Requires:	%{name}-io%{?_isa} = %{version}-%{release}
 %description net
 This package contains the ROOT networking library.
 
-%package net-rpdutils
-Summary:	Authentication utilities used by rootd
-Requires:	%{name}-core%{?_isa} = %{version}-%{release}
-Requires:	%{name}-net%{?_isa} = %{version}-%{release}
-
-%description net-rpdutils
-This package contains authentication utilities used by rootd.
-
-%package net-auth
-Summary:	Authentication extension for ROOT
-Requires:	%{name}-core%{?_isa} = %{version}-%{release}
-Requires:	%{name}-net%{?_isa} = %{version}-%{release}
-
-%description net-auth
-This package contains the basic authentication algorithms used by ROOT.
-
 %package net-curl
 Summary:	Curl extension for ROOT
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
@@ -1198,7 +1167,7 @@ access to http based storage such as webdav and S3.
 Summary:	HTTP server extension for ROOT
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
 Requires:	%{name}-io%{?_isa} = %{version}-%{release}
-Requires:	js-jsroot >= 7.11.1
+Requires:	js-jsroot >= 7.12.0
 #		Library split (net-httpsniff from net-http)
 Obsoletes:	%{name}-net-http < 6.14.00
 
@@ -1274,10 +1243,7 @@ Requires:	%{name}-mathcore%{?_isa} = %{version}-%{release}
 Requires:	%{name}-matrix%{?_isa} = %{version}-%{release}
 Requires:	%{name}-minuit2%{?_isa} = %{version}-%{release}
 Requires:	%{name}-roofit-batchcompute%{?_isa} = %{version}-%{release}
-%if %{roofitmp}
 Requires:	%{name}-roofit-multiprocess%{?_isa} = %{version}-%{release}
-Requires:	%{name}-roofit-zmq%{?_isa} = %{version}-%{release}
-%endif
 Requires:	%{name}-tree%{?_isa} = %{version}-%{release}
 #		Package split / Library split (from roofit)
 Obsoletes:	%{name}-roofit < 6.20.00
@@ -1374,26 +1340,16 @@ Requires:	%{name}-roofit-core%{?_isa} = %{version}-%{release}
 This package contains a library providing classes that implement
 code generation support for RooFit.
 
-%if %{roofitmp}
 %package roofit-multiprocess
 Summary:	Multi-process support for RooFit
 License:	BSD-2-Clause
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
 Requires:	%{name}-hist%{?_isa} = %{version}-%{release}
-Requires:	%{name}-roofit-zmq%{?_isa} = %{version}-%{release}
+Obsoletes:	%{name}-roofit-zmq < 6.42.00
 
 %description roofit-multiprocess
 This package contains a library providing classes that implement
 mult-process support for RooFit.
-
-%package roofit-zmq
-Summary:	ZeroMQ interface library for RooFit
-License:	BSD-2-Clause
-
-%description roofit-zmq
-This package contains a helper library used by RooFit::MultiProcess to
-interface to the ZeroMQ library.
-%endif
 
 %package roostats
 Summary:	Statistical tools built on top of RooFit
@@ -1488,7 +1444,6 @@ Requires:	%{name}-mathcore%{?_isa} = %{version}-%{release}
 Requires:	%{name}-matrix%{?_isa} = %{version}-%{release}
 Requires:	%{name}-minuit%{?_isa} = %{version}-%{release}
 Requires:	%{name}-mlp%{?_isa} = %{version}-%{release}
-Requires:	%{name}-multiproc%{?_isa} = %{version}-%{release}
 Requires:	%{name}-net%{?_isa} = %{version}-%{release}
 Requires:	%{name}-tree%{?_isa} = %{version}-%{release}
 Requires:	%{name}-tree-player%{?_isa} = %{version}-%{release}
@@ -1520,7 +1475,6 @@ compared.
 Summary:	Toolkit for multivariate data analysis (dataframe utilities)
 License:	BSD-3-Clause
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
-Requires:	%{name}-io%{?_isa} = %{version}-%{release}
 #		Library split (tmva-utils from tmva)
 Obsoletes:	%{name}-tmva < 6.28.08
 #		Library split (tree-ml from tmva-utils)
@@ -1543,24 +1497,10 @@ Obsoletes:	%{name}-tmva-python < 6.40.00
 %description tmva-python
 Python integration with TMVA.
 
-%if %{rrr}
-%package tmva-r
-Summary:	Toolkit for multivariate data analysis (R)
-License:	BSD-3-Clause
-Requires:	%{name}-core%{?_isa} = %{version}-%{release}
-Requires:	%{name}-matrix%{?_isa} = %{version}-%{release}
-Requires:	%{name}-r%{?_isa} = %{version}-%{release}
-Requires:	%{name}-tmva%{?_isa} = %{version}-%{release}
-
-%description tmva-r
-R integration with TMVA.
-%endif
-
 %package tmva-sofie
 Summary:	ROOT/TMVA SOFIE (System for Optimized Fast Inference code Emit)
 License:	BSD-3-Clause
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
-Requires:	%{name}-io%{?_isa} = %{version}-%{release}
 
 %description tmva-sofie
 ROOT/TMVA SOFIE (System for Optimized Fast Inference code Emit)
@@ -1569,7 +1509,6 @@ trained neural network models. It takes ONNX model files as inputs and
 produces C++ header files that can be included and utilized in a
 "plug-and-go" style.
 
-%if %{tmvasofieparser}
 %package tmva-sofie-parser
 Summary:	ROOT/TMVA SOFIE Parsers
 License:	BSD-3-Clause AND MIT
@@ -1578,19 +1517,6 @@ Requires:	%{name}-tmva-sofie%{?_isa} = %{version}-%{release}
 
 %description tmva-sofie-parser
 Parsers for ROOT/TMVA SOFIE
-
-%package tmva-sofie-parser-python
-Summary:	ROOT/TMVA SOFIE Parsers for Python
-License:	BSD-3-Clause AND MIT
-Requires:	%{name}-core%{?_isa} = %{version}-%{release}
-Requires:	%{name}-tmva-sofie%{?_isa} = %{version}-%{release}
-Requires:	python3-numpy
-#		Package split (tmva-sofie-parser-python from tmva-python)
-Obsoletes:	%{name}-tmva-python < 6.40.00
-
-%description tmva-sofie-parser-python
-Parsers for ROOT/TMVA SOFIE for Python
-%endif
 
 %package tmva-gui
 Summary:	Toolkit for multivariate data analysis GUI
@@ -1639,6 +1565,10 @@ This package contains a high level interface to ROOT trees.
 %package tree-ml
 Summary:	ROOT dataframe python
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
+Requires:	%{name}-io%{?_isa} = %{version}-%{release}
+Requires:	%{name}-tree%{?_isa} = %{version}-%{release}
+Requires:	%{name}-tree-dataframe%{?_isa} = %{version}-%{release}
+Requires:	%{name}-tree-ntuple%{?_isa} = %{version}-%{release}
 Requires:	%{name}-vecops%{?_isa} = %{version}-%{release}
 #		Library split (tree-ml from tmva-utils)
 Obsoletes:	%{name}-tmva-utils < 6.40.00
@@ -1656,7 +1586,6 @@ Requires:	%{name}-graf3d%{?_isa} = %{version}-%{release}
 Requires:	%{name}-hist%{?_isa} = %{version}-%{release}
 Requires:	%{name}-io%{?_isa} = %{version}-%{release}
 Requires:	%{name}-mathcore%{?_isa} = %{version}-%{release}
-Requires:	%{name}-multiproc%{?_isa} = %{version}-%{release}
 Requires:	%{name}-net%{?_isa} = %{version}-%{release}
 Requires:	%{name}-tree%{?_isa} = %{version}-%{release}
 #		Library split (tree-dataframe and vecops from tree-player)
@@ -1733,6 +1662,16 @@ Requires:	%{name}-net-http%{?_isa} = %{version}-%{release}
 This package contains a Qt6 web display extension for ROOT.
 %endif
 
+%package gui-qt6canvas
+Summary:	Qt6 Canvas
+Requires:	%{name}-core%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf%{?_isa} = %{version}-%{release}
+Requires:	%{name}-graf-gpad%{?_isa} = %{version}-%{release}
+Requires:	%{name}-io%{?_isa} = %{version}-%{release}
+
+%description gui-qt6canvas
+This package contains a Qt6 canvas extension for ROOT.
+
 %package gui-webgui6
 Summary:	Web based GUI for ROOT
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
@@ -1796,6 +1735,7 @@ This package contains a library for viewing geometries in a web GUI.
 Summary:	The new ROOT n-tuple class
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
 Requires:	%{name}-io%{?_isa} = %{version}-%{release}
+Requires:	%{name}-net-curl%{?_isa} = %{version}-%{release}
 
 %description tree-ntuple
 This package contains the new ROOT n-tuple class (RNTuple).
@@ -1845,6 +1785,7 @@ This package contains graphics primitives for ROOT 7
 Summary:	Event display library for ROOT (ROOT 7)
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
 Requires:	%{name}-geom%{?_isa} = %{version}-%{release}
+Requires:	%{name}-geom-checker%{?_isa} = %{version}-%{release}
 Requires:	%{name}-geom-webviewer%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf%{?_isa} = %{version}-%{release}
 Requires:	%{name}-graf3d%{?_isa} = %{version}-%{release}
@@ -1932,7 +1873,7 @@ This package contains a library for histogramming in ROOT 7.
 %endif
 
 %prep
-%setup -q -a 1 -a 9
+%setup -q
 
 %patch -P0 -p1
 %patch -P1 -p1
@@ -1950,36 +1891,16 @@ This package contains a library for histogramming in ROOT 7.
 %patch -P13 -p1
 %patch -P14 -p1
 %patch -P15 -p1
-
-# Remove bundled sources in order to be sure they are not used
-#  * ftgl
-rm -rf graf3d/ftgl/src graf3d/ftgl/inc
-#  * nlohmann
-%if ! %{bundlejson}
-rm builtins/nlohmann/json.hpp
-%endif
-#  * pcre
-rm builtins/pcre/pcre-*.tar.bz2
-#  * xxhash
-rm builtins/xxhash/xxhash.c builtins/xxhash/xxhash.h
-#  * unuran
-rm math/unuran/src/*.tar.gz
-#  * civetweb
-rm -rf net/http/civetweb
-#  * x11 extension headers
-rm -rf graf2d/x11/inc/X11
-#  * jsroot
-rm -rf js/[^f]* js/files/draw.htm js/files/online.htm
+%patch -P16 -p1
+%patch -P17 -p1
 
 # Additional documentation
-install -p -m 644 %{SOURCE7} \
+install -p -m 644 %{SOURCE2} \
     bindings/pyroot/pythonizations/python/ROOT/_jupyroot
 
 %build
 %if %{?rhel}%{!?rhel:0} == 10
-# This package triggers a fault in LLVM when LTO is enabled.  Until LLVM
-# is analyzed and fixed, disable LTO
-%define _lto_cflags %{nil}
+export FFLAGS="%{__global_fflags} -fno-lto"
 %endif
 
 %cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -1989,39 +1910,42 @@ install -p -m 644 %{SOURCE7} \
        -DCMAKE_INSTALL_SYSCONFDIR:PATH=%{_datadir}/%{name} \
        -DCMAKE_INSTALL_DOCDIR:PATH=%{_pkgdocdir} \
        -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON \
+       -DROOT_DOWNLOAD_DIR:PATH=%{_sourcedir} \
        -DPython3_EXECUTABLE:PATH=%{__python3} \
        -Dgnuinstall:BOOL=ON \
+       -Dbuiltin_bvh:BOOL=ON \
+       -Dbuiltin_cdt:BOOL=ON \
        -Dbuiltin_cfitsio:BOOL=OFF \
        -Dbuiltin_civetweb:BOOL=OFF \
        -Dbuiltin_clang:BOOL=ON \
        -Dbuiltin_cling:BOOL=ON \
-       -Dbuiltin_cppzmq:BOOL=OFF \
        -Dbuiltin_fftw3:BOOL=OFF \
        -Dbuiltin_freetype:BOOL=OFF \
        -Dbuiltin_ftgl:BOOL=OFF \
        -Dbuiltin_gif:BOOL=OFF \
        -Dbuiltin_gl2ps:BOOL=OFF \
+       -Dbuiltin_glu:BOOL=OFF \
        -Dbuiltin_gsl:BOOL=OFF \
        -Dbuiltin_gtest:BOOL=OFF \
        -Dbuiltin_jpeg:BOOL=OFF \
+       -Dbuiltin_jsroot:BOOL=ON \
        -Dbuiltin_llvm:BOOL=ON \
        -Dbuiltin_lz4:BOOL=OFF \
        -Dbuiltin_lzma:BOOL=OFF \
-%if %{bundlejson}
-       -Dbuiltin_nlohmannjson:BOOL=ON \
-%else
+       -Dbuiltin_mathjax:BOOL=OFF \
+       -Dbuiltin_mathtext:BOOL=ON \
        -Dbuiltin_nlohmannjson:BOOL=OFF \
-%endif
        -Dbuiltin_openssl:BOOL=OFF \
        -Dbuiltin_openui5:BOOL=ON \
        -Dbuiltin_pcre:BOOL=OFF \
        -Dbuiltin_png:BOOL=OFF \
+       -Dbuiltin_rendercore:BOOL=ON \
        -Dbuiltin_tbb:BOOL=OFF \
+       -Dbuiltin_tiff:BOOL=OFF \
        -Dbuiltin_unuran:BOOL=OFF \
-       -Dbuiltin_vdt:BOOL=OFF \
+       -Dbuiltin_vdt:BOOL=ON \
        -Dbuiltin_xrootd:BOOL=OFF \
        -Dbuiltin_xxhash:BOOL=OFF \
-       -Dbuiltin_zeromq:BOOL=OFF \
        -Dbuiltin_zlib:BOOL=OFF \
        -Dbuiltin_zstd:BOOL=OFF \
 %ifnarch %{ix86} %{arm}
@@ -2030,13 +1954,9 @@ install -p -m 644 %{SOURCE7} \
        -Darrow:BOOL=OFF \
 %endif
        -Dasimage:BOOL=ON \
-       -Dasimage_tiff:BOOL=ON \
        -Dccache:BOOL=OFF \
-       -Ddistcc:BOOL=OFF \
        -Dcefweb:BOOL=OFF \
-       -Dcheck_connection:BOOL=OFF \
        -Dclad:BOOL=ON \
-       -DCLAD_SOURCE_DIR:PATH=${PWD}/clad-2.3 \
        -Dcocoa:BOOL=OFF \
        -Dcuda:BOOL=OFF \
        -Dcurl:BOOL=ON \
@@ -2053,6 +1973,7 @@ install -p -m 644 %{SOURCE7} \
 %endif
        -Ddcache:BOOL=ON \
        -Ddev:BOOL=OFF \
+       -Ddistcc:BOOL=OFF \
        -Dexperimental_adaptivecpp=OFF \
        -Dexperimental_genvectorx=OFF \
        -Dfcgi:BOOL=ON \
@@ -2075,36 +1996,23 @@ install -p -m 644 %{SOURCE7} \
        -Dopengl:BOOL=ON \
        -Dpyroot:BOOL=ON \
        -Dpythia8:BOOL=ON \
+       -Dqt6canv:BOOL=ON \
 %ifarch %{qt6_qtwebengine_arches}
        -Dqt6web:BOOL=ON \
 %else
        -Dqt6web:BOOL=OFF \
 %endif
-%if %{rrr}
-       -Dr:BOOL=ON \
-%else
-       -Dr:BOOL=OFF \
-%endif
 %if %{roofit}
        -Droofit:BOOL=ON \
-%if %{roofitmp}
-       -Droofit_multiprocess:BOOL=ON \
-%else
-       -Droofit_multiprocess:BOOL=OFF \
-%endif
 %else
        -Droofit:BOOL=OFF \
-       -Droofit_multiprocess:BOOL=OFF \
 %endif
-       -Droofit_hs3_ryml:BOOL=OFF \
 %if %{root7}
        -Droot7:BOOL=ON \
 %else
        -Droot7:BOOL=OFF \
 %endif
-       -Druby:BOOL=OFF \
        -Druntime_cxxmodules:BOOL=OFF \
-       -Dshadowpw:BOOL=ON \
        -Dshared:BOOL=ON \
        -Dsoversion:BOOL=ON \
        -Dspectrum:BOOL=ON \
@@ -2116,36 +2024,32 @@ install -p -m 644 %{SOURCE7} \
        -Dtmva-cudnn:BOOL=OFF \
        -Dtmva-gpu:BOOL=OFF \
        -Dtmva-pymva:BOOL=ON \
-%if %{rrr}
-       -Dtmva-rmva:BOOL=ON \
-%else
-       -Dtmva-rmva:BOOL=OFF \
-%endif
-%if %{tmvasofieparser}
-       -Dtmva-sofie:BOOL=ON \
-%else
-       -Dtmva-sofie:BOOL=OFF \
-%endif
        -Dtpython:BOOL=ON \
        -Dunfold:BOOL=ON \
        -Dunuran:BOOL=ON \
        -During:BOOL=ON \
        -Duse_gsl_cblas:BOOL=OFF \
-       -Dvdt:BOOL=OFF \
+       -Dvdt:BOOL=ON \
+%if %{vecgeom}
+       -Dvecgeom:BOOL=ON \
+%else
        -Dvecgeom:BOOL=OFF \
+%endif
        -Dwebgui:BOOL=ON \
        -Dx11:BOOL=ON \
        -Dxml:BOOL=ON \
        -Dxrootd:BOOL=ON \
        -Dfail-on-missing:BOOL=ON \
-       -Dtesting:BOOL=ON \
-       -Dtestsupport:BOOL=ON \
-       -Dtest_distrdf_pyspark:BOOL=OFF \
-       -Dtest_distrdf_dask:BOOL=OFF \
        -Dclingtest:BOOL=OFF \
        -Dcoverage:BOOL=OFF \
-       -Droottest:BOOL=OFF \
        -Drootbench:BOOL=OFF \
+       -Droottest:BOOL=OFF \
+       -Dtest_distrdf_dask:BOOL=OFF \
+       -Dtest_distrdf_pyspark:BOOL=OFF \
+       -Dtest_roofit_hs3testsuite:BOOL=OFF \
+       -Dtest_tmva_sofie:BOOL=ON \
+       -Dtesting:BOOL=ON \
+       -Dtestsupport:BOOL=ON \
        -Dasan:BOOL=OFF
 %cmake_build
 
@@ -2157,16 +2061,32 @@ find %{buildroot}%{python3_sitearch} -depth -type d -name __pycache__ -exec rm -
 
 # Install desktop entry and icon
 mkdir -p %{buildroot}%{_datadir}/applications
-mkdir -p %{buildroot}%{_datadir}/icons/hicolor/48x48/apps
-desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{SOURCE3}
-install -p -m 644 %{SOURCE4} %{buildroot}%{_datadir}/icons/hicolor/48x48/apps
+desktop-file-install --dir %{buildroot}%{_datadir}/applications \
+		     --set-icon root \
+		     --remove-key Encoding \
+		     --delete-original \
+		     %{buildroot}%{_datadir}/%{name}/root.desktop
+mkdir -p %{buildroot}%{_datadir}/icons/hicolor/64x64/apps
+install -p -m 644 etc/notebook/kernels/root/logo-64x64.png \
+  %{buildroot}%{_datadir}/icons/hicolor/64x64/apps/root.png
 
 # Install mime type and icon
 mkdir -p %{buildroot}%{_datadir}/mime/packages
-mkdir -p %{buildroot}%{_datadir}/icons/hicolor/48x48/mimetypes
-install -p -m 644 %{SOURCE5} %{buildroot}%{_datadir}/mime/packages
-install -p -m 644 %{SOURCE6} \
-    %{buildroot}%{_datadir}/icons/hicolor/48x48/mimetypes
+cat > %{buildroot}%{_datadir}/mime/packages/root.xml << EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-root">
+    <comment>ROOT data file</comment>
+    <glob pattern="*.root"/>
+    <magic priority="80">
+      <match type="string" value="ROOT" offset="0:3"/>
+    </magic>
+  </mime-type>
+</mime-info>
+EOF
+mkdir -p %{buildroot}%{_datadir}/icons/hicolor/64x64/mimetypes
+install -p -m 644 etc/notebook/kernels/root/logo-64x64.png \
+  %{buildroot}%{_datadir}/icons/hicolor/64x64/mimetypes/application-x-root.png
 
 # Move python cli helper to its own directory
 mkdir -p %{buildroot}%{_datadir}/%{name}/cli
@@ -2182,17 +2102,16 @@ mv %{buildroot}%{_libdir}/%{name}/*-gdb.py \
 # Fix python extension suffix
 mv %{buildroot}%{python3_sitearch}/ROOT/libROOTPythonizations.so \
    %{buildroot}%{python3_sitearch}/ROOT/libROOTPythonizations%{python3_ext_suffix}
-mv %{buildroot}%{python3_sitearch}/cppyy/libcppyy.so \
-   %{buildroot}%{python3_sitearch}/cppyy/libcppyy%{python3_ext_suffix}
+mv %{buildroot}%{python3_sitearch}/cppjit/libcppjit.so \
+   %{buildroot}%{python3_sitearch}/cppjit/libcppjit%{python3_ext_suffix}
 
-# Create .dist-info files so that rpm auto-generates provides
-mkdir %{buildroot}%{python3_sitearch}/ROOT-%{version}.dist-info
-cat > %{buildroot}%{python3_sitearch}/ROOT-%{version}.dist-info/METADATA << EOF
-Name: ROOT
-Version: %{version}
+# Add extras to .dist-info file so that rpm auto-generates provides
+cat >> %{buildroot}%{python3_sitearch}/%{name}-%{version}.dist-info/METADATA << EOF
 Provides-Extra: distrdf
 Provides-Extra: jupyroot
 EOF
+
+echo rpm > %{buildroot}%{python3_sitearch}/%{name}-%{version}.dist-info/INSTALLER
 
 # Put jupyter stuff in the right places
 mkdir -p %{buildroot}%{_datadir}/jupyter/kernels
@@ -2244,7 +2163,6 @@ sed -e 's!/usr/bin/python!%{__python3}!' \
     -i %{buildroot}%{_datadir}/%{name}/pdg_table_update.py
 
 # Remove some junk
-rm %{buildroot}%{_datadir}/%{name}/root.desktop
 rm %{buildroot}%{_pkgdocdir}/INSTALL
 rm %{buildroot}%{_pkgdocdir}/README.CXXMODULES.md
 
@@ -2253,9 +2171,6 @@ rm %{buildroot}%{_datadir}/%{name}/macros/fileopen.C
 
 # Remove plugin definitions for non-built and obsolete plugins
 pushd %{buildroot}%{_datadir}/%{name}/plugins
-%if ! %{rrr}
-rm ROOT@@Math@@Minimizer/P090_RMinimizer.C
-%endif
 %if ! %{davix}
 rm ROOT@@Internal@@RRawFile/P010_RRawFileDavix.C
 rm TFile/P130_TDavixFile.C
@@ -2263,11 +2178,13 @@ rm TSystem/P045_TDavixSystem.C
 %endif
 rm TGLManager/P020_TGWin32GLManager.C
 rm TGLManager/P030_TGOSXGLManager.C
+%if ! %{vecgeom}
 rm TVirtualGeoConverter/P010_TGeoVGConverter.C
+rmdir TVirtualGeoConverter
+%endif
 rm TVirtualGLImp/P020_TGWin32GL.C
 rm TVirtualX/P030_TGWin32.C
 rm TVirtualX/P050_TGQuartz.C
-rmdir TVirtualGeoConverter
 popd
 
 # Replace bundled jsroot with symlinks to system version
@@ -2303,7 +2220,7 @@ for f in `find %{_vpath_builddir} -name cmake_install.cmake -a '!' -path '*/llvm
 done
 
 # ... and merge some of them
-cat includelist-core-{[^mw],m[^au]}* > includelist-core
+cat includelist-builtins-clib >> includelist-core
 cat includelist-graf2d-x11ttf >> includelist-graf2d-x11
 
 # Do python byte compilation (for non-standard paths)
@@ -2311,33 +2228,25 @@ cat includelist-graf2d-x11ttf >> includelist-graf2d-x11
 %py_byte_compile %{__python3} %{buildroot}%{_datadir}/gdb/auto-load%{_libdir}/%{name}
 
 %check
-pushd %{_vpath_builddir}
-pushd test
-ln -s ../../files files
-popd
-pushd runtutorials
-ln -s ../../files files
-ln -s ../../files/usa.root usa.root
-popd
-popd
-
 # Exclude some tests that can not be run
 #
 # - test-stressIOPlugins-http
 # - test-stressIOPlugins-xroot
 #   requires network access (by design since they test the remote file IO)
 #
-# - tutorial-analysis-dataframe-df101_h1Analysis
+# - tutorial-analysis-dataframe-df101_h1Analysis(-py)?
 # - tutorial-analysis-tree-run_h1analysis
 # - tutorial-legacy-multicore-mp104_processH1
-#   requires network access: http://root.cern.ch/files/h1/
+#   reads input data over network:
+#   root://eospublic.cern.ch//eos/root-eos/h1/
 #
 # - tutorial-io-tree-imt_parTreeProcessing
-#   requires input data: http://root.cern.ch/files/tp_process_imt.root (707 MB)
+#   reads input data over network:
+#   root://eospublic.cern.ch//eos/root-eos/testfiles/tp_process_imt.root
 #
 # - tutorial-analysis-dataframe-df###_SQlite*
 #   reads sqlite data over network:
-#   http://root.cern.ch/files/root_download_stats.sqlite
+#   http://root.cern/files/root_download_stats.sqlite
 #
 # - tutorial-analysis-dataframe-df033_Describe-py
 # - tutorial-analysis-dataframe-df102_NanoAODDimuonAnalysis(-py)?
@@ -2366,38 +2275,48 @@ popd
 #   reads input data over network:
 #   http://root.cern/files/tutorials/df014_CsvDataSource_MuRun2010B.csv
 #
-# - tutorial-hist-hist039_TH2Poly_usa-py
+# - tutorial-hist-hist039_TH2Poly_usa(-py)?
 #   reads input data over network:
 #   http://root.cern/files/usa.root
 #
+# - tutorial-legacy-hist040_TH2Poly_europe
+#   reads input data over network:
+#   http://root.cern/files/europe.root
+#
 # - tutorial-io-ntuple-ntpl004_dimuon
-#   reads input data over network
-#   http://root.cern.ch/files/NanoAOD_DoubleMuon_CMS2011OpenData.root (1.5 GB)
+#   reads input data over network:
+#   http://root.cern/files/tutorials/ntpl004_dimuon_v1.root
 #
 # - tutorial-io-ntuple-ntpl008_import
-#   reads input data over network
-#   http://root.cern.ch/files/HiggsTauTauReduced/GluGluToHToTauTau.root (20 MB)
+#   reads input data over network:
+#   http://root.cern.ch/files/HiggsTauTauReduced/GluGluToHToTauTau.root
 #
 # - gtest-net-curl-rawfile-curl
-# - gtest-net-curl-tfile-curl
-#   reads input file over network
-#
 # - gtest-net-davix-RRawFileDavix
-#   reads input file over network
-#   http://root.cern.ch/files/davix.test
+#   reads input data over network:
+#   http://root.cern/files/davix.test
+#
+# - gtest-net-curl-tfile-curl
+#   reads input data over network:
+#   https://root.cern.ch/files/tutorials/hsimple.root
 #
 # - gtest-net-netxng-RRawFileNetXNG
-#   reads input file over network
-#   root://eospublic.cern.ch/eos/root-eos/xrootd.test
+#   reads input data over network:
+#   root://eospublic.cern.ch//eos/root-eos/xrootd.test
 #
 # - gtest-net-netxng-TNetXNGFileTest
 # - tutorial-analysis-parallel-mp_processSelector
-#   reads input file over network
-#   root://eospublic.cern.ch/eos/root-eos/h1/dstarmb.root
+#   reads input data over network:
+#   root://eospublic.cern.ch//eos/root-eos/h1/dstarmb.root
 #
 # - tutorial-machine_learning-tmva100_DataPreparation-py
-#   reads input data over network
-#   root://eospublic.cern.ch/eos/root-eos/cms_opendata_2012_nanoaod/SMHiggsToZZTo4L.root
+#   reads input data over network:
+#   root://eospublic.cern.ch//eos/root-eos/cms_opendata_2012_nanoaod/
+#
+# - test-stressgeometry
+# - test-stressgeometry-interpreted
+#   reads input data over network:
+#   root://eospublic.cern.ch//eos/root-eos/testfiles/
 #
 # - test-webgui-ping
 #   error: Cannot display window in native
@@ -2408,8 +2327,8 @@ popd
 # - test-stressgraphics-svg
 #   Font metric differences
 #
-# - tutorial-visualisation-webcanv-fonts_ttf.cxx:
-#   Requires web graphics
+# - tutorial-visualisation-webcanv-fonts_ttf.cxx
+#   Fonts not available
 excluded="\
 test-stressIOPlugins-http|\
 test-stressIOPlugins-xroot|\
@@ -2432,54 +2351,45 @@ tutorial-visualisation-rcanvas-df104-py|\
 tutorial-visualisation-rcanvas-df105-py|\
 tutorial-analysis-dataframe-df014_CSVDataSource|\
 tutorial-analysis-dataframe-df015_LazyDataSource|\
-tutorial-hist-hist039_TH2Poly_usa-py|\
+tutorial-hist-hist039_TH2Poly_usa|\
+tutorial-legacy-hist040_TH2Poly_europe|\
 tutorial-io-ntuple-ntpl004_dimuon|\
 tutorial-io-ntuple-ntpl008_import|\
 gtest-net-curl-rawfile-curl|\
-gtest-net-curl-tfile-curl|\
 gtest-net-davix-RRawFileDavix|\
+gtest-net-curl-tfile-curl|\
 gtest-net-netxng-RRawFileNetXNG|\
 gtest-net-netxng-TNetXNGFileTest|\
 tutorial-analysis-parallel-mp_processSelector|\
 tutorial-machine_learning-tmva100_DataPreparation-py|\
+test-stressgeometry\$\$|\
+test-stressgeometry-interpreted|\
 test-webgui-ping|\
 test-stressgraphics-firefox-skip3d|\
 test-stressgraphics-svg|\
 tutorial-visualisation-webcanv-fonts_ttf.cxx"
 
-%if %{?rhel}%{!?rhel:0} == 9
-# - pyunittests-bindings-pyroot-cppyy-cppyy-test-datatypes
-#   Fails on EPEL 9 (see patch above)
-excluded="${excluded}|\
-pyunittests-bindings-pyroot-cppyy-cppyy-test-datatypes"
-%endif
-
 %ifarch %{ix86}
-# - gtest-hist-hist-TFormulaGradientTests
-#   out of memory
-#
-# - tmva-sofie-test-TestCustomModelsFromONNX
-#   many failures ...
-#
-# - pyunittests-bindings-pyroot-cppyy-cppyy-test-datatypes
-# - pyunittests-bindings-pyroot-cppyy-cppyy-test-lowlevel
-# - pyunittests-bindings-pyroot-cppyy-cppyy-test-regression
-#   cppyy tests failing
+# - pyunittests-bindings-cppjit-test-concurrent
+# - pyunittests-bindings-cppjit-test-datatypes
+# - pyunittests-bindings-cppjit-test-lowlevel
+# - pyunittests-bindings-cppjit-test-stltypes
+#   cppjit tests failing
 excluded="${excluded}|\
-gtest-hist-hist-TFormulaGradientTests|\
-tmva-sofie-test-TestCustomModelsFromONNX|\
-pyunittests-bindings-pyroot-cppyy-cppyy-test-datatypes|\
-pyunittests-bindings-pyroot-cppyy-cppyy-test-lowlevel|\
-pyunittests-bindings-pyroot-cppyy-cppyy-test-regression"
+pyunittests-bindings-cppjit-test-concurrent|\
+pyunittests-bindings-cppjit-test-datatypes|\
+pyunittests-bindings-cppjit-test-lowlevel|\
+pyunittests-bindings-cppjit-test-stltypes"
 %endif
 
 %ifarch %{power64}
-# - gtest-tree-ntuple-ntuple-emulated
-# - gtest-tree-ntuple-ntuple-evolution-shape
-#   waitpid() failed
+%if %{?fedora}%{!?fedora:0} >= 38 || %{?rhel}%{!?rhel:0} >= 10
+# wrong long double ABI in JIT compiler
+# https://github.com/root-project/root/issues/24156
 excluded="${excluded}|\
-gtest-tree-ntuple-ntuple-emulated|\
-gtest-tree-ntuple-ntuple-evolution-shape"
+pyunittests-bindings-cppjit-test-datatypes|\
+pyunittests-bindings-cppjit-test-stltypes"
+%endif
 %endif
 
 %ifarch s390x
@@ -2488,92 +2398,37 @@ gtest-tree-ntuple-ntuple-evolution-shape"
 excluded="${excluded}|\
 gtest-roofit-roofitcore-testNaNPacker"
 
-# - gtest-core-dictgen-dictgen-base
-# - gtest-net-httpsniff-testRootSniffer
-# - gtest-net-net-testParallelMergingFile
-# - gtest-roofit-roofitcore-testLikelihoodGradientJob
-# - gtest-tree-dataframe-dataframe-concurrency
-# - gtest-tree-dataframe-dataframe-snapshot-interpreted-class-read
-# - gtest-tree-dataframe-dataframe-snapshot-interpreted-class-write
-# - gtest-tree-dataframe-dataframe-snapshot-ntuple
-# - gtest-tree-dataframe-dataframe-unified-constructor
-# - gtest-tree-dataframe-dataframe-vary
-# - gtest-tree-dataframe-datasource-ntuple
-# - gtest-tree-ntuple-ntuple-basics
-# - gtest-tree-ntuple-ntuple-bulk
-# - gtest-tree-ntuple-ntuple-cast
-# - gtest-tree-ntuple-ntuple-compat
-# - gtest-tree-ntuple-ntuple-evolution-type
-# - gtest-tree-ntuple-ntuple-extended
-# - gtest-tree-ntuple-ntuple-join-table
-# - gtest-tree-ntuple-ntuple-largefile2
-# - gtest-tree-ntuple-ntuple-merger
-# - gtest-tree-ntuple-ntuple-metrics
-# - gtest-tree-ntuple-ntuple-model
-# - gtest-tree-ntuple-ntuple-modelext
-# - gtest-tree-ntuple-ntuple-multi-column
-# - gtest-tree-ntuple-ntuple-packing
-# - gtest-tree-ntuple-ntuple-parallel-writer
-# - gtest-tree-ntuple-ntuple-processor
-# - gtest-tree-ntuple-ntuple-processor-chain
-# - gtest-tree-ntuple-ntuple-processor-join
-# - gtest-tree-ntuple-ntuple-project
-# - gtest-tree-ntuple-ntuple-show
-# - gtest-tree-ntuple-ntuple-soa
-# - gtest-tree-ntuple-ntuple-storage
-# - gtest-tree-ntuple-ntuple-storage-daos
-# - gtest-tree-ntuple-ntuple-types
-# - gtest-tree-ntuple-ntuple-view
-# - gtest-tree-ntuple-rfield-class
-# - gtest-tree-ntuple-rfield-streamer
-# - gtest-tree-ntuple-rfield-variant
-# - gtest-tree-ntuple-rfield-vector
-# - gtest-tree-ntupleutil-ntuple-importer
-# - gtest-tree-ntupleutil-ntuple-inspector
-# - gtest-tree-tree-testTTreeRegressions
-#   https://github.com/root-project/root/issues/12426
-#
-# - pyunittests-bindings-distrdf-backend-distrdf-unit-backend-graph-caching
-# - pyunittests-bindings-pyroot-pythonizations-pyroot-pyz-rtensor
-# - pyunittests-bindings-pyroot-pythonizations-pyroot-pyz-stl-vector
-# - pyunittests-hist-histv7-hist-py
-# - pyunittests-io-io-rfile-py
-# - tmva-sofie-test-TestCustomModelsFromONNX
-# - tutorial-analysis-dataframe-df006_ranges-py
-# - tutorial-math-exampleFunction-py
-# - tutorial-math-fit-combinedFit-py
-# - tutorial-math-fit-NumericalMinimization-py
-# - tutorial-visualisation-rcanvas-rbox-py
-#   https://github.com/root-project/root/issues/12429
-#
-# - test-stresshistofit
-# - test-stresshistofit-interpreted
-# - test-stresshistogram
-# - test-stresshistogram-interpreted
-#
-# - pyunittests-bindings-pyroot-cppyy-cppyy-test-*
+# Fails on s390x (big endian)
+# https://github.com/root-project/root/issues/12426
+# https://github.com/root-project/root/issues/12429
 excluded="${excluded}|\
+cppinterop-CppInterOpTests|\
 gtest-core-dictgen-dictgen-base|\
+gtest-core-meta-testTDataType|\
+gtest-core-metacling-TClingTest|\
+gtest-graf2d-gpad-SaveHTML|\
 gtest-net-httpsniff-testRootSniffer|\
 gtest-net-net-testParallelMergingFile|\
 gtest-roofit-roofitcore-testLikelihoodGradientJob|\
+gtest-roofit-roofitcore-testRooBatchCompute|\
 gtest-tree-dataframe-dataframe-concurrency|\
 gtest-tree-dataframe-dataframe-snapshot-interpreted-class-read|\
 gtest-tree-dataframe-dataframe-snapshot-interpreted-class-write|\
 gtest-tree-dataframe-dataframe-snapshot-ntuple|\
 gtest-tree-dataframe-dataframe-unified-constructor|\
 gtest-tree-dataframe-dataframe-vary|\
-gtest-tree-dataframe-datasource-ntuple|\
+gtest-tree-dataframe-datasource-ntuple\$\$|\
+gtest-tree-dataframe-datasource-ntuple-processor|\
 gtest-tree-ntuple-ntuple-basics|\
 gtest-tree-ntuple-ntuple-bulk|\
 gtest-tree-ntuple-ntuple-cast|\
 gtest-tree-ntuple-ntuple-compat|\
+gtest-tree-ntuple-ntuple-emulated|\
 gtest-tree-ntuple-ntuple-evolution-type|\
 gtest-tree-ntuple-ntuple-extended|\
 gtest-tree-ntuple-ntuple-join-table|\
 gtest-tree-ntuple-ntuple-largefile2|\
 gtest-tree-ntuple-ntuple-merger|\
-gtest-tree-ntuple-ntuple-metrics|\
 gtest-tree-ntuple-ntuple-model\$\$|\
 gtest-tree-ntuple-ntuple-modelext|\
 gtest-tree-ntuple-ntuple-multi-column|\
@@ -2587,6 +2442,7 @@ gtest-tree-ntuple-ntuple-show|\
 gtest-tree-ntuple-ntuple-soa|\
 gtest-tree-ntuple-ntuple-storage\$\$|\
 gtest-tree-ntuple-ntuple-storage-daos|\
+gtest-tree-ntuple-ntuple-storage-s3|\
 gtest-tree-ntuple-ntuple-types|\
 gtest-tree-ntuple-ntuple-view|\
 gtest-tree-ntuple-rfield-class|\
@@ -2596,22 +2452,24 @@ gtest-tree-ntuple-rfield-vector|\
 gtest-tree-ntupleutil-ntuple-importer|\
 gtest-tree-ntupleutil-ntuple-inspector|\
 gtest-tree-tree-testTTreeRegressions|\
+pyunittests-bindings-cppjit-test|\
 pyunittests-bindings-distrdf-backend-distrdf-unit-backend-graph-caching|\
-pyunittests-bindings-pyroot-pythonizations-pyroot-pyz-rtensor|\
-pyunittests-bindings-pyroot-pythonizations-pyroot-pyz-stl-vector|\
+pyunittests-bindings-pyroot-pythonizations-pyroot-pyz-misc|\
+pyunittests-bindings-pyroot-pythonizations-pyroot-pyz-stl|\
 pyunittests-hist-histv7-hist-py|\
 pyunittests-io-io-rfile-py|\
-tmva-sofie-test-TestCustomModelsFromONNX|\
 tutorial-analysis-dataframe-df006_ranges-py|\
+tutorial-analysis-dataframe-df042_ThreadSafeRNG-py|\
+tutorial-machine_learning-ml_dataloader_filters_vectors-py|\
+tutorial-machine_learning-ml_dataloader_NumPy-py|\
 tutorial-math-exampleFunction-py|\
 tutorial-math-fit-combinedFit-py|\
 tutorial-math-fit-NumericalMinimization-py|\
-tutorial-visualisation-rcanvas-rbox-py|\
+tutorial-roofit-roostats-StandardHypoTestInvDemo-py|\
 test-stresshistofit\$\$|\
 test-stresshistofit-interpreted|\
 test-stresshistogram\$\$|\
-test-stresshistogram-interpreted|\
-pyunittests-bindings-pyroot-cppyy-cppyy-test"
+test-stresshistogram-interpreted"
 
 # The zlib-ng library is compiled with hardware acceleration support on s390x
 # in Fedora 43 and later and RHEL 10.1 and later
@@ -2652,40 +2510,31 @@ gtest-math-matrix-testMatrixTSparse"
 # Fails on ix86 (different alignment 64 bit (non)atomic)
 # gtest-tree-ntuple-ntuple-types: RNTuple.StdAtomic
 #
-# Fails on ppc64le (no __float128 support)
+# Fails on ppc64le (wrong long double ABI in JIT compiler)
+# https://github.com/root-project/root/issues/24156
 # cppinterop-CppInterOpTests: CppInterOpTest/InProcessJIT.Interpreter_Evaluate
 #
 # Fails on s390x (big endian)
 # https://github.com/root-project/root/issues/14512
-# cppinterop-CppInterOpTests: CppInterOpTest/InProcessJIT.Interpreter_Evaluate
-# gtest-core-metacling-TClingTest: TClingDataMemberInfo.Offset
 # gtest-io-io-rfile: RFile.RNTuple
 # gtest-tree-treeplayer-treeplayer-branchobject: TTreeReaderBasic.LorentzVector32
-# gtest-tree-tree-testTTreeRegressions: TTreeRegressions.TTreeFormulaMemberIndex
-#
-# Fails on s390x (differnt compression size with zlib-ng)
-# https://github.com/root-project/root/issues/18995
-# gtest-tree-tree-testTTreeRegressions: TTreeRegressions.PrintClustersRounding
 export GTEST_FILTER=-\
 %ifarch %{ix86}
 RNTuple.StdAtomic:\
 %endif
 %ifarch %{power64}
+%if %{?fedora}%{!?fedora:0} >= 38 || %{?rhel}%{!?rhel:0} >= 10
 CppInterOpTest/InProcessJIT.Interpreter_Evaluate:\
 %endif
+%endif
 %ifarch s390x
-CppInterOpTest/InProcessJIT.Interpreter_Evaluate:\
-TClingDataMemberInfo.Offset:\
 RFile.RNTuple:\
 TTreeReaderBasic.LorentzVector32:\
-TTreeRegressions.TTreeFormulaMemberIndex:\
-TTreeRegressions.PrintClustersRounding:\
 %endif
 RCsvDS.Remote:\
 RFile.RemoteRead:\
 RNTuple.OpenHTTP:\
 RRawFile.Remote:\
-RSqliteDS.Davix:\
 RSqliteDS.Remote:\
 TChainParsing.DoubleSlash:\
 TChainParsing.RemoteGlob:\
@@ -2693,26 +2542,6 @@ TFile.ReadWithoutGlobalRegistrationNet:\
 TFile.ReadWithoutGlobalRegistrationWeb:\
 TFile.ReadWithCacheWithoutGlobalRegistration
 %ctest -- -E "${excluded}"
-
-%pretrans net-http -p <lua>
-path = "%{_datadir}/%{name}/js"
-st = posix.stat(path)
-if st and st.type == "link" then
-    os.remove(path)
-end
-
-%post net-http
-# Replace bundled jsroot with symlinks to system version
-for x in build img mathjax modules scripts files/draw.htm files/online.htm ; do
-    ln -fnrs %{_jsdir}/jsroot/$x %{_datadir}/%{name}/js/$x
-done
-
-%pre -n python3-%{name}
-if [ -r /var/lib/alternatives/libPyROOT.so ] ; then
-    for alt in `grep python3.*/.*.so /var/lib/alternatives/libPyROOT.so` ; do
-	%{_sbindir}/update-alternatives --remove libPyROOT.so $alt
-    done
-fi
 
 %post -n python3-root+jupyroot
 mkdir -p /etc/jupyter
@@ -2754,6 +2583,10 @@ fi
 %post core -p /sbin/ldconfig
 %postun core -p /sbin/ldconfig
 
+%posttrans geom
+[ ! -d %{_includedir}/%{name}/bvh/v2 ] || rmdir %{_includedir}/%{name}/bvh/v2
+[ ! -d %{_includedir}/%{name}/bvh ] || rmdir %{_includedir}/%{name}/bvh
+
 %files
 %{_bindir}/hadd
 %{_bindir}/root
@@ -2774,8 +2607,8 @@ fi
 %{_mandir}/man1/rootn.exe.1*
 %{_mandir}/man1/roots.exe.1*
 %{_datadir}/applications/root.desktop
-%{_datadir}/icons/hicolor/48x48/apps/root.png
-%{_datadir}/icons/hicolor/48x48/mimetypes/application-x-root.png
+%{_datadir}/icons/hicolor/64x64/apps/root.png
+%{_datadir}/icons/hicolor/64x64/mimetypes/application-x-root.png
 %{_datadir}/mime/packages/root.xml
 
 %files icons
@@ -2795,6 +2628,7 @@ fi
 %dir %{_libdir}/%{name}
 %{_libdir}/%{name}/libCore.*
 %{_libdir}/%{name}/libImt.*
+%{_libdir}/%{name}/libMultiProc.*
 %{_libdir}/%{name}/libNew.*
 %{_libdir}/%{name}/libRint.*
 %{_libdir}/%{name}/libThread.*
@@ -2810,27 +2644,17 @@ fi
 %{_datadir}/%{name}/gitinfo.txt
 %{_datadir}/%{name}/helgrind-root.supp
 %{_datadir}/%{name}/lsan-root.supp
-%{_datadir}/%{name}/Makefile.arch
 %{_datadir}/%{name}/root.mimes
-%{_datadir}/%{name}/system.rootauthrc
-%{_datadir}/%{name}/system.rootdaemonrc
 %{_datadir}/%{name}/system.rootrc
 %{_datadir}/%{name}/valgrind-root.supp
 %{_datadir}/%{name}/valgrind-root-python.supp
-%{_mandir}/man1/system.rootdaemonrc.1*
 %dir %{_datadir}/%{name}/cmake
 %{_datadir}/%{name}/cmake/*.cmake
-%dir %{_datadir}/%{name}/cmake/modules
-%{_datadir}/%{name}/cmake/modules/*.cmake
 %dir %{_datadir}/%{name}/macros
 %{_datadir}/%{name}/macros/Dialogs.C
 %dir %{_datadir}/%{name}/plugins
 %dir %{_datadir}/%{name}/plugins/*
 %dir %{_includedir}/%{name}
-%if %{bundlejson}
-%dir %{_includedir}/%{name}/nlohmann
-%{_includedir}/%{name}/nlohmann/json.hpp
-%endif
 %{_includedir}/%{name}/RConfigOptions.h
 %{_includedir}/%{name}/RConfigure.h
 %{_includedir}/%{name}/ROOT.modulemap
@@ -2847,9 +2671,6 @@ fi
 %doc %{_pkgdocdir}/ReleaseNotes
 %doc %{_pkgdocdir}/root_citation.bib
 %license LICENSE LGPL2_1.txt
-
-%files multiproc -f includelist-core-multiproc
-%{_libdir}/%{name}/libMultiProc.*
 
 %files cling
 %{_bindir}/genreflex
@@ -2873,38 +2694,27 @@ fi
 %{_libdir}/%{name}/libROOTTPython_rdict.pcm
 
 %files -n python3-%{name} -f includelist-bindings-pyroot
+%{python3_sitearch}/cppjit
 %{python3_sitearch}/cppyy
 %{python3_sitearch}/ROOT
 %exclude %{python3_sitearch}/ROOT/_distrdf
 %exclude %{python3_sitearch}/ROOT/_jupyroot
-%{python3_sitearch}/ROOT-*.dist-info
-%{_libdir}/%{name}/libCPyCppyy.*
-%dir %{_includedir}/%{name}/CPyCppyy
+%{python3_sitearch}/%{name}-%{version}.dist-info
+%{_libdir}/%{name}/libcpyrt.*
+%{_datadir}/%{name}/cppinterop
 
 %files -n python3-root+jupyroot
 %{python3_sitearch}/ROOT/_jupyroot
-%ghost %{python3_sitearch}/ROOT-*.dist-info
+%ghost %{python3_sitearch}/%{name}-%{version}.dist-info
 %{_datadir}/jupyter/kernels/root
 %{_bindir}/rootnb.exe
 %doc bindings/pyroot/pythonizations/python/ROOT/_jupyroot/README.md
 %doc bindings/pyroot/pythonizations/python/ROOT/_jupyroot/JupyROOT-on-EPEL
 
-%if %{distrdf}
+%if %{dataframe}
 %files -n python3-root+distrdf
 %{python3_sitearch}/ROOT/_distrdf
-%ghost %{python3_sitearch}/ROOT-*.dist-info
-%endif
-
-%if %{rrr}
-%files r -f includelist-bindings-r
-%{_libdir}/%{name}/libRInterface.*
-%{_libdir}/%{name}/libRInterface_rdict.pcm
-%doc bindings/r/doc/users-guide/*.md
-
-%files r-tools -f includelist-math-rtools
-%{_libdir}/%{name}/libRtools.*
-%{_libdir}/%{name}/libRtools_rdict.pcm
-%{_datadir}/%{name}/plugins/ROOT@@Math@@Minimizer/P090_RMinimizer.C
+%ghost %{python3_sitearch}/%{name}-%{version}.dist-info
 %endif
 
 %files genetic -f includelist-math-genetic
@@ -2927,6 +2737,13 @@ fi
 %{_libdir}/%{name}/libGeomPainter_rdict.pcm
 %{_datadir}/%{name}/plugins/TVirtualGeoPainter/P010_TGeoPainter.C
 
+%if %{vecgeom}
+%files geom-vecgeom -f includelist-geom-vecgeom
+%{_libdir}/%{name}/libConverterVG.*
+%{_libdir}/%{name}/libConverterVG_rdict.pcm
+%{_datadir}/%{name}/plugins/TVirtualGeoConverter/P010_TGeoVGConverter.C
+%endif
+
 %files gdml -f includelist-geom-gdml
 %{_libdir}/%{name}/libGdml.*
 %{_libdir}/%{name}/libGdml_rdict.pcm
@@ -2941,6 +2758,8 @@ fi
 %{_libdir}/%{name}/libASImage_rdict.pcm
 %{_libdir}/%{name}/libASImageGui.*
 %{_libdir}/%{name}/libASImageGui_rdict.pcm
+%{_libdir}/%{name}/libASImageUtils.*
+%{_libdir}/%{name}/libASImageUtils_rdict.pcm
 %{_datadir}/%{name}/plugins/TImage/P010_TASImage.C
 %{_datadir}/%{name}/plugins/TImagePlugin/P010_TASPluginGS.C
 %{_datadir}/%{name}/plugins/TPaletteEditor/P010_TASPaletteEditor.C
@@ -2953,6 +2772,11 @@ fi
 %{_libdir}/%{name}/libGpad.*
 %{_libdir}/%{name}/libGpad_rdict.pcm
 %{_datadir}/%{name}/plugins/TVirtualPad/P010_TPad.C
+
+%files graf-padpainter -f includelist-graf2d-padpainter
+%{_libdir}/%{name}/libROOTPadPainter.*
+%{_libdir}/%{name}/libROOTPadPainter_rdict.pcm
+%{_datadir}/%{name}/plugins/TVirtualPadPainter/P020_TPadPainter.C
 
 %files graf-gviz -f includelist-graf2d-gviz
 %{_libdir}/%{name}/libGviz.*
@@ -2980,7 +2804,11 @@ fi
 %{_libdir}/%{name}/libGraf3d_rdict.pcm
 %{_datadir}/%{name}/plugins/TView/P010_TView3D.C
 
-%files graf3d-csg -f includelist-graf3d-csg
+%files graf3d-tgeometry -f includelist-graf3d-TGeometry
+%{_libdir}/%{name}/libTGeometry.*
+%{_libdir}/%{name}/libTGeometry_rdict.pcm
+
+%files graf3d-csg -f includelist-builtins-csg
 %{_libdir}/%{name}/libRCsg.*
 %{_libdir}/%{name}/libRCsg_rdict.pcm
 
@@ -3084,10 +2912,6 @@ fi
 %{_libdir}/%{name}/libDCache_rdict.pcm
 %{_datadir}/%{name}/plugins/TFile/P040_TDCacheFile.C
 %{_datadir}/%{name}/plugins/TSystem/P020_TDCacheSystem.C
-
-%files io-sql -f includelist-io-sql
-%{_libdir}/%{name}/libSQLIO.*
-%{_libdir}/%{name}/libSQLIO_rdict.pcm
 
 %files io-xml -f includelist-io-xml
 %{_libdir}/%{name}/libXMLIO.*
@@ -3208,22 +3032,7 @@ fi
 %{_libdir}/%{name}/libNet_rdict.pcm
 %{_datadir}/%{name}/plugins/TApplication/P010_TApplicationRemote.C
 %{_datadir}/%{name}/plugins/TApplication/P020_TApplicationServer.C
-%{_datadir}/%{name}/plugins/TFile/P010_TWebFile.C
-%{_datadir}/%{name}/plugins/TFile/P120_TNetFile.C
-%{_datadir}/%{name}/plugins/TFile/P150_TS3WebFile.C
-%{_datadir}/%{name}/plugins/TFileStager/P020_TNetFileStager.C
-%{_datadir}/%{name}/plugins/TSystem/P050_TWebSystem.C
-%{_datadir}/%{name}/plugins/TSystem/P070_TNetSystem.C
 %{_datadir}/%{name}/plugins/TVirtualMonitoringWriter/P020_TSQLMonitoringWriter.C
-
-%files net-rpdutils
-%{_libdir}/%{name}/libSrvAuth.*
-
-%files net-auth -f includelist-net-auth
-%{_libdir}/%{name}/libRootAuth.*
-%{_libdir}/%{name}/libRootAuth_rdict.pcm
-%{_datadir}/%{name}/plugins/TVirtualAuth/P010_TRootAuth.C
-%doc %{_pkgdocdir}/README.AUTH
 
 %files net-curl -f includelist-net-curl
 %{_libdir}/%{name}/libRCurlHttp.*
@@ -3249,13 +3058,13 @@ fi
 %{_datadir}/%{name}/js/files/geom_batch.htm
 %{_datadir}/%{name}/js/files/web.config
 %{_datadir}/%{name}/js/files/wslist.htm
-%ghost %{_datadir}/%{name}/js/build
-%ghost %{_datadir}/%{name}/js/img
-%ghost %{_datadir}/%{name}/js/mathjax
-%ghost %{_datadir}/%{name}/js/modules
-%ghost %{_datadir}/%{name}/js/scripts
-%ghost %{_datadir}/%{name}/js/files/draw.htm
-%ghost %{_datadir}/%{name}/js/files/online.htm
+%{_datadir}/%{name}/js/build
+%{_datadir}/%{name}/js/img
+%{_datadir}/%{name}/js/mathjax
+%{_datadir}/%{name}/js/modules
+%{_datadir}/%{name}/js/scripts
+%{_datadir}/%{name}/js/files/draw.htm
+%{_datadir}/%{name}/js/files/online.htm
 %doc net/http/README.txt
 
 %files net-httpsniff -f includelist-net-httpsniff
@@ -3302,15 +3111,10 @@ fi
 %{_libdir}/%{name}/libRooFitCodegen.*
 %{_libdir}/%{name}/libRooFitCodegen_rdict.pcm
 
-%if %{roofitmp}
 %files roofit-multiprocess -f includelist-roofit-multiprocess
 %{_libdir}/%{name}/libRooFitMultiProcess.*
 %dir %{_includedir}/%{name}/RooFit
 %dir %{_includedir}/%{name}/RooFit/MultiProcess
-
-%files roofit-zmq
-%{_libdir}/%{name}/libRooFitZMQ.*
-%endif
 
 %files roostats -f includelist-roofit-roostats
 %{_libdir}/%{name}/libRooStats.*
@@ -3355,8 +3159,6 @@ fi
 %exclude %{_includedir}/%{name}/TMVA/RInferenceUtils.hxx
 %exclude %{_includedir}/%{name}/TMVA/RReader.hxx
 %exclude %{_includedir}/%{name}/TMVA/RSofieReader.hxx
-%exclude %{_includedir}/%{name}/TMVA/RStandardScaler.hxx
-%exclude %{_includedir}/%{name}/TMVA/RTensorUtils.hxx
 
 %if %{dataframe}
 %files tmva-utils
@@ -3367,37 +3169,20 @@ fi
 %{_includedir}/%{name}/TMVA/RInferenceUtils.hxx
 %{_includedir}/%{name}/TMVA/RReader.hxx
 %{_includedir}/%{name}/TMVA/RSofieReader.hxx
-%{_includedir}/%{name}/TMVA/RStandardScaler.hxx
-%{_includedir}/%{name}/TMVA/RTensorUtils.hxx
 %endif
 
 %files tmva-python -f includelist-tmva-pymva
 %{_libdir}/%{name}/libPyMVA.*
 %{_libdir}/%{name}/libPyMVA_rdict.pcm
 
-%if %{rrr}
-%files tmva-r -f includelist-tmva-rmva
-%{_libdir}/%{name}/libRMVA.*
-%{_libdir}/%{name}/libRMVA_rdict.pcm
-%endif
-
 %files tmva-sofie -f includelist-tmva-sofie
 %{_libdir}/%{name}/libROOTTMVASofie.*
 %{_libdir}/%{name}/libROOTTMVASofie_rdict.pcm
 %doc tmva/sofie/README.md
 
-%if %{tmvasofieparser}
 %files tmva-sofie-parser -f includelist-tmva-sofie_parsers
 %{_libdir}/%{name}/libROOTTMVASofieParser.*
 %{_libdir}/%{name}/libROOTTMVASofieParser_rdict.pcm
-%exclude %{_includedir}/%{name}/TMVA/RModelParser_Keras.h
-%exclude %{_includedir}/%{name}/TMVA/RModelParser_PyTorch.h
-
-%files tmva-sofie-parser-python
-%{_libdir}/%{name}/libROOTTMVASofiePyParsers.*
-%{_includedir}/%{name}/TMVA/RModelParser_Keras.h
-%{_includedir}/%{name}/TMVA/RModelParser_PyTorch.h
-%endif
 
 %files tmva-gui -f includelist-tmva-tmvagui
 %{_libdir}/%{name}/libTMVAGui.*
@@ -3412,6 +3197,7 @@ fi
 %files tree-dataframe -f includelist-tree-dataframe
 %{_libdir}/%{name}/libROOTDataFrame.*
 %{_libdir}/%{name}/libROOTDataFrame_rdict.pcm
+%dir %{_includedir}/%{name}/ROOT/RDF
 
 %files tree-ml -f includelist-tree-ml
 %{_libdir}/%{name}/libROOTMLDataLoader.*
@@ -3458,6 +3244,13 @@ fi
 %{_libdir}/%{name}/libROOTQt6WebDisplay.*
 %endif
 
+%files gui-qt6canvas -f includelist-gui-qt6canvas
+%{_libdir}/%{name}/libROOTQt6Canvas.*
+%{_libdir}/%{name}/libROOTQt6Canvas_rdict.pcm
+%{_datadir}/%{name}/plugins/TCanvasImp/P020_TQt6Canvas.C
+%{_datadir}/%{name}/plugins/TGuiFactory/P020_TQt6GuiFactory.C
+%{_datadir}/%{name}/plugins/TVirtualPadEditor/P020_TQt6GedEditor.C
+
 %files gui-webgui6 -f includelist-gui-webgui6
 %{_libdir}/%{name}/libWebGui6.*
 %{_libdir}/%{name}/libWebGui6_rdict.pcm
@@ -3473,6 +3266,7 @@ fi
 %{_libdir}/%{name}/libROOTNTupleBrowseProvider.*
 %{_libdir}/%{name}/libROOTNTupleDraw6Provider.*
 %{_libdir}/%{name}/libROOTObjectDraw6Provider.*
+%dir %{_includedir}/%{name}/ROOT/Browsable
 
 %files gui-browserv7 -f includelist-gui-browserv7
 %{_libdir}/%{name}/libROOTBrowserv7.*
@@ -3496,7 +3290,7 @@ fi
 %files tree-ntuple -f includelist-tree-ntuple
 %{_libdir}/%{name}/libROOTNTuple.*
 %{_libdir}/%{name}/libROOTNTuple_rdict.pcm
-%dir %{_includedir}/%{name}/ROOT/libdaos_mock
+%dir %{_includedir}/%{name}/ROOT/RField
 
 %files tree-ntuple-browse -f includelist-tree-ntuplebrowse
 %{_libdir}/%{name}/libROOTNTupleBrowse.*
@@ -3545,6 +3339,18 @@ fi
 %endif
 
 %changelog
+* Tue Dec 15 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 6.42.02-1
+- Update to 6.42.02
+- Some bundled dependencies are now separate sources:
+  RenderCore, openui-runtime, vdt
+- The root-multiproc package was merged with the root-core package
+- Removed subpackages: root-io-sql, root-net-rpdutils, root-net-auth, root-r,
+  root-r-tools, root-tmva-r, root-tmva-sofie-parser-python, root-roofit-zmq
+- New subpackages: root-geom-vecgeom, root-graf-padpainter,
+  root-graf3d-tgeometry, root-gui-qt6canvas
+- Dropped patches: 8
+- New patches: 10
+
 * Sun Nov 22 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 6.40.04-8
 - Rebuilt for xrootd 6 (EPEL 9)
 

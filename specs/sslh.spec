@@ -2,7 +2,7 @@
 %global with_tests   0
 
 Name:    sslh
-Version: 2.3.1
+Version: 2.3.2
 Release: %autorelease
 Summary: Applicative protocol(SSL/SSH) multiplexer
 License: GPL-2.0-only

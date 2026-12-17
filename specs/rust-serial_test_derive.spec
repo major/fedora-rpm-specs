@@ -5,7 +5,7 @@
 %global crate serial_test_derive
 
 Name:           rust-serial_test_derive
-Version:        3.4.0
+Version:        4.0.1
 Release:        %autorelease
 Summary:        Helper crate for serial_test
 

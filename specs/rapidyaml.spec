@@ -49,6 +49,19 @@ Patch:          %{url}/pull/653.patch
 # CMake configuration fails due to missing c4core dependency
 # https://bugzilla.redhat.com/show_bug.cgi?id=2517507
 Patch:          %{url}/pull/662.patch
+# Parser: ensure error and not assert on excess tags/anchors
+# https://github.com/biojppm/rapidyaml/pull/682
+#
+# Fixes:
+#
+# rapidyaml: out-of-bounds write in the parser annotation buffer
+#     (_add_annotation)
+# https://github.com/biojppm/rapidyaml/issues/680
+# https://www.cve.org/CVERecord?id=CVE-2026-120455
+# https://bugzilla.redhat.com/show_bug.cgi?id=2599109
+#
+# Without modifications to the changelog.
+Patch:          rapidyaml-0.16.0-pr-682.patch
 
 BuildSystem:    cmake
 # Disable RYML_FUZZ_TEST so that we do not have to include the contents of

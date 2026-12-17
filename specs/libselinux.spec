@@ -4,7 +4,7 @@
 Summary: SELinux library and simple utilities
 Name: libselinux
 Version: 3.12.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: LicenseRef-Fedora-Public-Domain
 # https://github.com/SELinuxProject/selinux/wiki/Releases
 Source0: https://github.com/SELinuxProject/selinux/releases/download/v%{version}/libselinux-%{version}.tar.gz
@@ -94,6 +94,8 @@ needed for developing SELinux applications.
 %prep
 %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p 2 -n libselinux-%{version}
+# setuptools 71+ no longer requires wheel
+%pyproject_patch_dependency wheel:ignore
 
 
 %generate_buildrequires

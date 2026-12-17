@@ -8,7 +8,7 @@
 
 Summary:   Xwayland
 Name:      xorg-x11-server-Xwayland
-Version:   26.0.99.904
+Version:   26.1.0
 Release:   1%{?gitdate:.%{gitdate}git%{shortcommit}}%{?dist}
 
 URL:       http://www.x.org
@@ -133,6 +133,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_datadir}/pkgconfig/xwayland.pc
 
 %changelog
+* Wed Dec 16 2026 Olivier Fourdan <ofourdan@redhat.com> - 26.1.0-1
+- xwayland-26.1.0
+
 * Tue Nov 10 2026 Olivier Fourdan <ofourdan@redhat.com> - 26.0.99.904-1
 - Update to xwayland 26.0.99.904 (xwayland 26.1 rc4)
   CVE fix for:

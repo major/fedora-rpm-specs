@@ -1,6 +1,6 @@
 Name:           kaccounts-fedora
-Version:        0.2.5
-Release:        3%{?dist}
+Version:        0.3.1
+Release:        1%{?dist}
 Summary:        Fedora account for KDE Online Accounts with automatic Kerberos login
 
 License:        (LGPL-2.1-only OR LGPL-3.0-only) AND CC0-1.0
@@ -99,6 +99,14 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.ka
 %{_kf6_datadir}/qlogging-categories6/kaccounts-fedora.categories
 
 %changelog
+* Wed Dec 16 2026 Onuralp SEZER <thunderbirdtr@fedoraproject.org> - 0.3.1-1
+- Do not open KWallet at login when there is no Fedora account (rhbz#2599795)
+
+* Wed Dec 16 2026 Onuralp SEZER <thunderbirdtr@fedoraproject.org> - 0.3.0-1
+- Show the ticket status in Fedora Account Settings with a Renew Now button
+- Notify when the ticket expired because the Kerberos server could not be reached
+- Update the Catalan, English (United Kingdom), French, Georgian, German and Turkish translations
+
 * Mon Dec 14 2026 Onuralp SEZER <thunderbirdtr@fedoraproject.org> - 0.2.5-3
 - Add SourceLicense to cover the build files as well
 

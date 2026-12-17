@@ -3,8 +3,8 @@
 %bcond perl_Clone_enables_optional_test %[%{undefined rhel} && %{undefined perl_bootstrap}]
 
 Name:           perl-Clone
-Version:        0.52
-Release:        3%{?dist}
+Version:        0.53
+Release:        1%{?dist}
 Summary:        Recursively copy perl data types
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Clone
@@ -146,6 +146,41 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Wed Dec 16 2026 Paul Howarth <paul@city-fan.org> - 0.53-1
+- Update to 0.53
+  - Security: Fix CVE-2026-151077 (GHSA-q3r2-g229-9gcc): A hash, array or
+    object held in a threads::shared array, or a shared element passed to
+    clone() directly, is cloned instead of aliased to the shared original; past
+    the recursion limit the clone no longer reads or writes a freed shared
+    array; clone($x, 0) on a threads::shared element now returns a copy of the
+    element's value, not the live proxy
+  - Security: Fix CVE-2026-151078 (GHSA-38q2-qch7-jfhq): A tied FETCH that
+    freed data already cloned let new data reuse its address and get the wrong
+    clone, or one of another type, or freed a container clone was still
+    walking; clone now keeps each source alive while it needs it; data freed by
+    perl code during clone() (a tied FETCH) is now held until clone() returns,
+    so its DESTROY runs later
+  - Security: Fix CVE-2026-151079 (GHSA-c6cr-cqg4-78qc): Use-after-free when a
+    tied FETCH clears, refills or lists the hash being cloned; clone no longer
+    reads a freed key or entry, stores a value under a wrong key, or loops
+    forever past the recursion limit; a tied hash walked directly (past the
+    recursion limit, or threads::shared) now has all its NEXTKEYs run before
+    its FETCHes; an entry a FETCH deletes while its hash is cloned is now kept
+    in the clone; in each hash, values that are references or tied/magical are
+    cloned after the plain ones, so tied FETCHes may run in a different order
+  - Security: Fix CVE-2026-151080 (GHSA-rpvp-qxxm-wh63): Past the depth limit,
+    a scalar held in several slots is cloned once and shared in the clone, as
+    below the limit; it was copied once per slot, exhausting memory
+  - Security: Fix CVE-2026-151081 (GHSA-prqp-85pp-54mh): cloning a
+    threads::shared hash that refers back to itself no longer loops until out
+    of memory, and a shared hash reached by several paths is cloned once
+  - Security: Fix CVE-2026-151082 (GHSA-3p4v-3rw7-wxw6): A clone() that croaks
+    part-way now weakens the weak references it already copied, so a partial
+    copy held together by weak back-links is freed instead of leaking
+  - Security: Fix a use-after-free when a tied FETCH, run while the tie of a
+    variable is cloned, unties that variable; clone stops copying the freed tie
+    and returns a plain copy
+
 * Tue Dec 15 2026 Paul Howarth <paul@city-fan.org> - 0.52-3
 - Add fields.pm for tests package
 

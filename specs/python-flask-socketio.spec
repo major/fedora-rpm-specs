@@ -1,5 +1,5 @@
 Name:           python-flask-socketio
-Version:        5.7.2
+Version:        5.7.3
 Release:        %autorelease
 Summary:        Socket.IO integration for Flask applications
 

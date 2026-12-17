@@ -1,12 +1,12 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
-Version: 4.20.0
-Release: 2%{?dist}
+Version: 4.20.5
+Release: 1%{?dist}
 Epoch: 2
 License: BSD-3-Clause AND GPL-2.0-or-later
 URL: https://github.com/shadow-maint/shadow
-Source0: https://github.com/shadow-maint/shadow/releases/download/4.20.0/shadow-4.20.0.tar.xz
-Source1: https://github.com/shadow-maint/shadow/releases/download/4.20.0/shadow-4.20.0.tar.xz.asc
+Source0: https://github.com/shadow-maint/shadow/releases/download/4.20.5/shadow-4.20.5.tar.xz
+Source1: https://github.com/shadow-maint/shadow/releases/download/4.20.5/shadow-4.20.5.tar.xz.asc
 Source2: shadow-utils.useradd
 Source3: shadow-utils.login.defs
 Source4: shadow-bsd.txt
@@ -23,7 +23,7 @@ Source7: passwd.pamd
 # https://github.com/shadow-maint/shadow/pull/1772
 # https://bugzilla.redhat.com/show_bug.cgi?id=2548931
 # Force C locale before regcomp() and regexec()
-# Fixes bogus invalid hash results in Turkish
+# Fixes bogus invalid hash results in Turkish (fixed upstream in 4.21)
 Patch: 0001-Force-C-locale-before-regcomp-regexec.patch
 
 ### Dependencies ###
@@ -103,7 +103,7 @@ Requires: shadow-utils-subid = %{epoch}:%{version}-%{release}
 Development files for shadow-utils-subid.
 
 %prep
-%autosetup -p 1 -S git -n shadow-4.20.0
+%autosetup -p 1 -S git -n shadow-4.20.5
 
 iconv -f ISO88591 -t utf-8  doc/HOWTO > doc/HOWTO.utf8
 cp -f doc/HOWTO.utf8 doc/HOWTO
@@ -269,6 +269,11 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/libsubid.a
 %{_libdir}/libsubid.so
 
 %changelog
+* Wed Dec 16 2026 Alexey Tikhonov <atikhono@redhat.com> - 2:4.20.5-1
+- Rebase to version 4.20.5
+  Resolves: #2581364
+  Resolves: #2599628
+
 * Thu Oct 15 2026 Adam Williamson <adamwill@fedoraproject.org> - 2:4.20.0-2
 - Backport PR #1772 to fix bogus hash check failures in Turkish (#2548931)
 

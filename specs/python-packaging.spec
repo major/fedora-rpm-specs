@@ -5,12 +5,10 @@
 # We don't want python-pretend in future RHEL, so we disable tests on RHEL as well.
 # No reason to ship the documentation in RHEL either, so it is also disabled by default.
 %bcond tests %[%{without bootstrap} && %{undefined rhel}]
-# Doc subpackage is disabled because it requires sphinx-toolbox since packaging 24.1
-# and that package is not available in Fedora yet.
-%bcond docs %[%{without bootstrap} && 0]
+%bcond docs %[%{without bootstrap} && %{undefined rhel}]
 
 Name:           python-packaging
-Version:        26.3
+Version:        26.4
 Release:        %autorelease
 Summary:        Core utilities for Python packages
 
@@ -90,11 +88,11 @@ Documentation for python-packaging
 
 %if %{with docs}
 # generate html docs
-sphinx-build-3 docs html
+# autodoc imports the packaging from sources,
+# not the older one installed via the python3-sphinx dependency
+PYTHONPATH=src sphinx-build-3 docs html
 # remove the sphinx-build leftovers
 rm -rf html/.{doctrees,buildinfo}
-# Do not bundle fonts
-rm -rf html/_static/fonts/
 %endif
 
 

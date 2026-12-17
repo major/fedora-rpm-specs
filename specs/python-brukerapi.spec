@@ -1,5 +1,5 @@
 Name:           python-brukerapi
-Version:        0.4.6
+Version:        0.5.0
 Release:        %autorelease
 Summary:        Python package providing I/O interface for Bruker data sets
 

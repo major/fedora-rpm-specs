@@ -2,7 +2,7 @@
 Name:    annobin
 Summary: Annotate and examine compiled binary files
 Version: 13.34
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPL-3.0-or-later AND LGPL-2.0-or-later AND (GPL-2.0-or-later WITH GCC-exception-2.0) AND (LGPL-2.0-or-later WITH GCC-exception-2.0) AND GFDL-1.3-or-later
 URL: https://sourceware.org/annobin/
 # Maintainer: nickc@redhat.com
@@ -536,6 +536,9 @@ make check
 #---------------------------------------------------------------------------------
 
 %changelog
+* Wed Dec 26 2026 Jakub Jelinek  <jakub@redhat.com> - 13.34-2
+- NVR bump to allow rebuild for new GCC in a side-tag.
+
 * Fri Dec 04 2026 Nick Clifton  <nickc@redhat.com> - 13.34-1
 - GCC Plugin: Replace suspicious characters in the input filename with underscores.
 

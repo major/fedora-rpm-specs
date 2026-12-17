@@ -1,7 +1,7 @@
 Summary: A text file browser similar to more, but better
 Name: less
 Version: 710
-Release: 3%{?dist}
+Release: 4%{?dist}
 # less dual license GPL-3.0-only OR BSD-2-Clause
 # lesspipe GPL-2.0-or-later
 License: (GPL-3.0-only OR BSD-2-Clause) AND GPL-2.0-or-later
@@ -17,6 +17,9 @@ Patch8: less-458-lessecho-usage.patch
 Patch9: less-458-less-filters-man.patch
 Patch11: less-458-old-bot-in-help.patch
 Patch13: less-436-help.patch
+# for < 714, rhbz#2598477
+# https://github.com/gwsw/less/commit/7590475ba0e060f6812dec1cef00233dcc9a5713
+Patch14: less-710-CVE-2026-145754.patch
 URL: https://www.greenwoodsoftware.com/less/
 BuildRequires: ncurses-devel
 BuildRequires: autoconf automake libtool
@@ -63,6 +66,7 @@ mv lesspipe-%{lesspipe_version} lesspipe-src
 %patch -P 9 -p1 -b .less-filters-man
 %patch -P 11 -p1 -b .old-bot
 %patch -P 13 -p1 -b .help
+%patch -P 14 -p1 -b .CVE-2026-145754
 
 # get consistent result localy and on builders
 sed -i -e 's|"#!/usr/bin/env $selected_shell"|"#!$shellcmd"|' -e '/ZSH_/d' lesspipe-src/configure
@@ -112,6 +116,9 @@ popd
 %{_bindir}/archive_color
 
 %changelog
+* Wed Dec 16 2026 Michal Hlavinka <mhlavink@redhat.com> - 710-4
+- fix CVE-2026-145754: terminal filter bypass via nested escape sequences (rhbz@2598477)
+
 * Wed Dec 09 2026 Michal Hlavinka <mhlavink@redhat.com> - 710-3
 - update lesspipe to 2.30
 
