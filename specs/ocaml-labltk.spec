@@ -10,7 +10,7 @@ ExcludeArch: %{ix86}
 
 Name:          ocaml-labltk
 Version:       8.06.16
-Release:       3%{?dist}
+Release:       4%{?dist}
 
 Summary:       Tcl/Tk interface for OCaml
 
@@ -134,6 +134,9 @@ sed 's/8\.06\.6/%{version}/' support/META > \
 
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 8.06.16-4
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 8.06.16-3
 - OCaml 5.5.1 rebuild
 

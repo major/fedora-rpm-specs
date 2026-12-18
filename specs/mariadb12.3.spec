@@ -211,7 +211,7 @@ Provides: mariadb%{majorversion}%{?1:-%{1}}%{?_isa} = %{sameevr}\
 
 Name:             %{majorname}%{majorversion}
 Version:          %{package_version}
-Release:          4%{?with_debug:.debug}%{?dist}
+Release:          5%{?with_debug:.debug}%{?dist}
 Epoch:            3
 
 Summary:          Fast and robust SQL database server
@@ -1877,6 +1877,10 @@ fi
 %endif
 
 %changelog
+* Thu Dec 17 2026 Michal Schorm <mschorm@redhat.com> - 3:12.3.4-5
+- Fix 'mariadb-check-homedir' false-positive warning on every service start
+  (CVE-2026-107814 fixup: systemd does not set '$HOME' when passwd home is '/')
+
 * Mon Nov 23 2026 Michal Schorm <mschorm@redhat.com> - 3:12.3.4-4
 - Move upgrade check from ExecStartPost to RPM %%post (rhbz#2468654)
 

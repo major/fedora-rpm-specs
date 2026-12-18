@@ -1,10 +1,12 @@
+%global mingw_build_ucrt64 1
+
 %{?mingw_package_header}
 
 %global pkgname pcre2
 
 Name:          mingw-%{pkgname}
 Version:       10.49
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       MinGW Windows %{pkgname} library
 
 License:       BSD-3-Clause
@@ -24,6 +26,10 @@ BuildRequires: mingw32-binutils
 BuildRequires: mingw64-filesystem
 BuildRequires: mingw64-gcc
 BuildRequires: mingw64-binutils
+
+BuildRequires: ucrt64-filesystem
+BuildRequires: ucrt64-gcc
+BuildRequires: ucrt64-binutils
 
 
 %description
@@ -61,6 +67,19 @@ Summary:       Static version of the MinGW Windows %{pkgname} library
 
 %description -n mingw64-%{pkgname}-static
 Static version of the MinGW Windows %{pkgname} library.
+
+# Ucrt64
+%package -n ucrt64-%{pkgname}
+Summary:       Ucrt Windows %{pkgname} library
+
+%description -n ucrt64-%{pkgname}
+Ucrt Windows %{pkgname} library.
+
+%package -n ucrt64-%{pkgname}-static
+Summary:       Static version of the Ucrt Windows %{pkgname} library
+
+%description -n ucrt64-%{pkgname}-static
+Static version of the Ucrt Windows %{pkgname} library.
 
 
 %{?mingw_debug_package}
@@ -106,8 +125,10 @@ autoreconf -vif
 
 rm -rf %{buildroot}%{mingw32_datadir}/doc/*
 rm -rf %{buildroot}%{mingw64_datadir}/doc/*
+rm -rf %{buildroot}%{ucrt64_datadir}/doc/*
 rm -rf %{buildroot}%{mingw32_datadir}/man/*
 rm -rf %{buildroot}%{mingw64_datadir}/man/*
+rm -rf %{buildroot}%{ucrt64_datadir}/man/*
 
 # Drop all .la files
 find %{buildroot} -name "*.la" -delete
@@ -115,6 +136,7 @@ find %{buildroot} -name "*.la" -delete
 # Fix spurious-executable-perm
 chmod 0644 %{buildroot}%{mingw32_libdir}/*.dll.a
 chmod 0644 %{buildroot}%{mingw64_libdir}/*.dll.a
+chmod 0644 %{buildroot}%{ucrt64_libdir}/*.dll.a
 
 
 # Win32
@@ -167,8 +189,36 @@ chmod 0644 %{buildroot}%{mingw64_libdir}/*.dll.a
 %{mingw64_libdir}/libpcre2-32.a
 %{mingw64_libdir}/libpcre2-posix.a
 
+# Ucrt64
+%files -n ucrt64-%{pkgname}
+%license COPYING
+%{ucrt64_bindir}/pcre2grep.exe
+%{ucrt64_bindir}/pcre2test.exe
+%{ucrt64_bindir}/pcre2-config
+%{ucrt64_bindir}/libpcre2-8-0.dll
+%{ucrt64_bindir}/libpcre2-16-0.dll
+%{ucrt64_bindir}/libpcre2-32-0.dll
+%{ucrt64_bindir}/libpcre2-posix-3.dll
+%{ucrt64_libdir}/libpcre2-8.dll.a
+%{ucrt64_libdir}/libpcre2-16.dll.a
+%{ucrt64_libdir}/libpcre2-32.dll.a
+%{ucrt64_libdir}/libpcre2-posix.dll.a
+%{ucrt64_libdir}/pkgconfig/libpcre2-*.pc
+%{ucrt64_includedir}/pcre2.h
+%{ucrt64_includedir}/pcre2posix.h
+
+%files -n ucrt64-%{pkgname}-static
+%license COPYING
+%{ucrt64_libdir}/libpcre2-8.a
+%{ucrt64_libdir}/libpcre2-16.a
+%{ucrt64_libdir}/libpcre2-32.a
+%{ucrt64_libdir}/libpcre2-posix.a
+
 
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 10.49-2
+- Enable ucrt64 package build
+
 * Sun Oct 25 2026 Sandro Mani <manisandro@gmail.com> - 10.49-1
 - Update to 10.49
 

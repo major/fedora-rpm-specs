@@ -5,8 +5,8 @@
 %global _python_bytecompile_errors_terminate_build 0
 
 Name:           qt-creator
-Version:        21.0.0
-Release:        2%{?dist}
+Version:        21.0.1
+Release:        1%{?dist}
 Summary:        Cross-platform IDE for Qt
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
@@ -219,6 +219,9 @@ diff -u %{SOURCE1} $outfile
 
 
 %changelog
+* Thu Dec 17 2026 Sandro Mani <manisandro@gmail.com> - 21.0.1-1
+- Update to 21.0.1
+
 * Sat Dec 05 2026 Jan Grulich <jgrulich@redhat.com>
 - Rebuild (qt6)
 
@@ -231,7 +234,7 @@ diff -u %{SOURCE1} $outfile
 * Wed Aug 26 2026 Jan Grulich <jgrulich@redhat.com>
 - Rebuild (qt6)
 
-* Tue Aug 25 2026 Sandro Mani <manisandro@gmail.com>
+* Tue Aug 25 2026 Sandro Mani <manisandro@gmail.com> - 20.0.1-1
 - Update to 20.0.1
 
 * Tue Aug 25 2026 Jan Grulich <jgrulich@redhat.com>

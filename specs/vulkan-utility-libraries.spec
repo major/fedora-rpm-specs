@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           vulkan-utility-libraries
-Version:        1.4.363.0
+Version:        1.4.370.0
 Release:        %autorelease
 Summary:        Vulkan utility libraries
 
@@ -49,6 +49,7 @@ Provides:       vulkan-validation-layers-devel%{?_isa} = %{version}-%{release}
 %{_libdir}/cmake/VulkanUtilityLibraries/*.cmake
 %{_libdir}/libVulkanLayerSettings.so
 %{_libdir}/libVulkanSafeStruct.so
-
+%{_datadir}/vulkan/layers_settings_schema.json
+%{_datadir}/vulkan/validate_json_schema.py
 %changelog
 %autochangelog

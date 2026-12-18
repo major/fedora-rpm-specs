@@ -48,10 +48,18 @@ history.}
 sed -i -e '/^timeout *=/d' pyproject.toml
 %endif
 
-%package -n python3-vcs-versioning
+%package -n python%{python3_pkgversion}-vcs-versioning
 Summary:        %{summary}
 
-%description -n python3-vcs-versioning %_description
+%description -n python%{python3_pkgversion}-vcs-versioning %_description
+
+
+%install -a
+# Allow parallel-installable executable for alternate Python stacks (e.g. in RHEL)
+mv %{buildroot}%{_bindir}/vcs-versioning %{buildroot}%{_bindir}/vcs-versioning-%{python3_version}
+%if "%{python3_pkgversion}" == "3"
+ln -s ./vcs-versioning-%{python3_version} %{buildroot}%{_bindir}/vcs-versioning
+%endif
 
 
 %if %{with tests}
@@ -60,9 +68,12 @@ Summary:        %{summary}
 %endif
 
 
-%files -n python3-vcs-versioning -f %{pyproject_files}
+%files -n python%{python3_pkgversion}-vcs-versioning -f %{pyproject_files}
 %doc README.md
+%{_bindir}/vcs-versioning-%{python3_version}
+%if "%{python3_pkgversion}" == "3"
 %{_bindir}/vcs-versioning
+%endif
 
 
 %changelog

@@ -5,7 +5,7 @@
 %global crate virglrenderer
 
 Name:           rust-virglrenderer
-Version:        0.1.6
+Version:        0.1.7
 Release:        %autorelease
 Summary:        Safe and idiomatic Rust wrapper for virglrenderer
 

@@ -5,7 +5,7 @@
 %global crate salsa-macros
 
 Name:           rust-salsa-macros
-Version:        0.28.7
+Version:        0.29.0
 Release:        %autorelease
 Summary:        Procedural macros for the salsa crate
 

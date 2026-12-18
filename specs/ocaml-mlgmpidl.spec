@@ -1,9 +1,6 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 Name:           ocaml-mlgmpidl
 Version:        1.3.0
-Release:        23%{?dist}
+Release:        24%{?dist}
 Summary:        OCaml interface to GMP and MPFR libraries
 License:        LGPL-2.1-only WITH OCaml-LGPL-linking-exception
 
@@ -16,6 +13,9 @@ Source2:        mlgmpidl_test_result
 Patch:          %{name}-bigarray-compat.patch
 # Create PDFs with pdflatex instead of latex + dvipdf
 Patch:          %{name}-pdflatex.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildRequires:  gcc
 BuildRequires:  make
@@ -164,6 +164,9 @@ cp -p opam/opam $RPM_BUILD_ROOT%{ocamldir}/gmp
 
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 1.3.0-24
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1.3.0-23
 - Bump release and rebuild
 

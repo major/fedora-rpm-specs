@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %global giturl  https://github.com/ocaml/graphics
 
 Name:           ocaml-graphics
@@ -12,6 +9,9 @@ License:        LGPL-2.1-only WITH OCaml-LGPL-linking-exception
 URL:            https://ocaml.github.io/graphics/
 VCS:            git:%{giturl}.git
 Source:         %{giturl}/archive/%{version}/graphics-%{version}.tar.gz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  ocaml >= 4.09.0

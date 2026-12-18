@@ -5,7 +5,7 @@
 %global crate reqsign-aliyun-oss
 
 Name:           rust-reqsign-aliyun-oss
-Version:        3.2.2
+Version:        4.0.0
 Release:        %autorelease
 Summary:        Aliyun OSS signing implementation for reqsign
 

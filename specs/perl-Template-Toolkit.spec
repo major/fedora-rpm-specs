@@ -1,10 +1,10 @@
 Name:           perl-Template-Toolkit
-Version:        3.106
-Release:        3%{?dist}
+Version:        3.107
+Release:        1%{?dist}
 Summary:        Template processing system
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            http://www.template-toolkit.org/
-Source0:        https://cpan.metacpan.org/authors/id/T/TO/TODDR/Template-Toolkit-%{version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Template-Toolkit-%{version}.tar.gz
 # No 225 version available
 Source1:        http://tt2.org/download/TT_v224_html_docs.tar.gz
 
@@ -125,6 +125,9 @@ make test
 
 
 %changelog
+* Thu Dec 17 2026 Tom Callaway <spot@fedoraproject.org> - 3.107-1
+- update to 3.107
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 3.106-3
 - Perl 5.44 rebuild
 

@@ -28,7 +28,6 @@
 %else
 %bcond_with rocm
 %endif
-# Needs a maintainer
 %bcond_without vulkan
 
 %if %{with rocm}
@@ -73,13 +72,17 @@ Summary:        Port of Facebook's LLaMA model in C/C++
 # This is the main license
 
 License:        MIT AND Apache-2.0 AND LicenseRef-Fedora-Public-Domain
-Version:        b12651
+Version:        b13417
 Release:        %autorelease
 
 URL:            https://github.com/ggml-org/llama.cpp
 Source0:        %{url}/archive/%{version}.tar.gz#/llama.cpp-%{version}.tar.gz
 
-# aarch64 needs a maintainer
+# HIP: build gfx9-generic as GCN5 (fixes permlanex16 build error)
+Patch0:		hip-gfx9-generic.patch
+# Vulkan: link system shaderc/SPIRV-Tools instead of downloading them
+Patch1:		vulkan-system-shaderc.patch
+
 ExclusiveArch:  x86_64 aarch64
 
 BuildRequires:  cmake
@@ -115,7 +118,8 @@ Requires:       rocblas
 %endif
 
 %if %{with vulkan}
-BuildRequires:  glslc
+BuildRequires:  pkgconfig(shaderc)
+BuildRequires:  pkgconfig(SPIRV-Tools-shared)
 BuildRequires:  spirv-headers-devel
 BuildRequires:  vulkan-loader-devel
 %endif
@@ -199,8 +203,10 @@ gpu=`rocm_agent_enumerator | head -n 1`
 
 %cmake \
     -DCMAKE_BUILD_TYPE=%{build_type} \
+%if %{with rocm}
     -DCMAKE_CXX_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \
     -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \
+%endif
     -DCMAKE_INSTALL_LIBDIR=%{_lib} \
     -DCMAKE_SKIP_RPATH=ON \
     -DGGML_AMX_TILE=%{build_dl} \
@@ -222,6 +228,7 @@ gpu=`rocm_agent_enumerator | head -n 1`
     -DGGML_HIP=%{build_hip} \
     -DGGML_OPENMP=OFF \
     -DGGML_VULKAN=%{build_vulkan} \
+    -DGGML_VULKAN_SHADERC_SYSTEM=ON \
 %if %{with check}
     -DGPU_TARGETS=${gpu} \
 %else

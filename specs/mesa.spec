@@ -231,6 +231,10 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-mako
 BuildRequires:  python3-pycparser
 BuildRequires:  python3-pyyaml
+%if 0%{?rhel} && !0%{?eln}
+# for building the bundled meson
+BuildRequires:  python3-setuptools
+%endif
 BuildRequires:  vulkan-headers
 BuildRequires:  glslang
 %if 0%{?with_vulkan_hw}

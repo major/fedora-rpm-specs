@@ -1,19 +1,19 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %ifnarch %{ocaml_native_compiler}
 %global debug_package %{nil}
 %endif
 
 Name:           ocaml-camlp-streams
 Version:        5.0.1
-Release:        26%{?dist}
+Release:        27%{?dist}
 Summary:        Stream and Genlex libraries for OCaml
 
 License:        LGPL-2.1-only WITH OCaml-LGPL-linking-exception
 URL:            https://github.com/ocaml/camlp-streams
 VCS:            git:%{url}.git
 Source:         %{url}/archive/v%{version}/camlp-streams-%{version}.tar.gz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  ocaml >= 4.02.3
@@ -58,6 +58,9 @@ developing applications that use %{name}.
 %files devel -f .ofiles-devel
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 5.0.1-27
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 5.0.1-26
 - Bump and rebuild
 

@@ -5,7 +5,7 @@
 %global crate reqsign-oracle
 
 Name:           rust-reqsign-oracle
-Version:        3.1.0
+Version:        4.0.0
 Release:        %autorelease
 Summary:        Oracle Cloud signing implementation for reqsign
 

@@ -1,5 +1,5 @@
 Name:           perl-File-Path
-Version:        2.20
+Version:        2.23
 Release:        1%{?dist}
 Summary:        Create or remove directory trees
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -95,6 +95,13 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Tue Dec 15 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.23-1
+- 2.23 bump (rhbz#2596977)
+- Fix CVE-2026-139841 (make_path applies chmod/owner by name after mkdir)
+- Fix CVE-2026-139842 (make_path recurses once per missing component)
+- Fix CVE-2026-139843 (remove_tree holds the whole path at every level)
+- Fix CVE-2026-139845 (remove_tree's fallback open blocks on a FIFO)
+
 * Thu Dec 03 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.20-1
 - 2.20 bump (rhbz#2588702)
 

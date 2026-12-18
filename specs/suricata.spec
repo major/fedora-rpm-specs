@@ -1,6 +1,6 @@
 Summary: Intrusion Detection System
 Name: suricata
-Version: 8.0.8
+Version: 8.0.9
 Release: 1%{?dist}
 License: GPL-2.0-only
 URL: https://suricata.io/
@@ -199,6 +199,9 @@ fi
 %endif
 
 %changelog
+* Thu Dec 17 2026 Steve Grubb <sgrubb@redhat.com> - 8.0.9-1
+- Upstream security/bugfix release
+
 * Sat Oct 31 2026 Jason Taylor <jtfas90@proton.me> - 8.0.8-1
 - Upstream security/bugfix release
 

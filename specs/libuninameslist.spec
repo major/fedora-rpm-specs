@@ -1,5 +1,5 @@
 Name:           libuninameslist
-Version:        20260918
+Version:        20261216
 Release:        1%{?dist}
 
 Summary:        A library providing Unicode character names and annotations
@@ -50,6 +50,10 @@ find $RPM_BUILD_ROOT -type f -name "*.la" -exec rm -f {} ';'
 %{_libdir}/pkgconfig/libuninameslist.pc
 
 %changelog
+* Thu Dec 17 2026 Packit <hello@packit.dev> - 20261216-1
+- Update to version 20261216
+- Resolves: rhbz#2601535
+
 * Fri Sep 18 2026 Packit <hello@packit.dev> - 20260918-1
 - Update to version 20260918
 - Update to Unicode 18.0

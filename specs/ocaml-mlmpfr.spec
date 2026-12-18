@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 # Uncomment this for bugfix releases
 #%%global bugfix bugfix2
 
@@ -8,7 +5,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-mlmpfr
 Version:        4.2.1
-Release:        16%{?dist}%{?bugfix:.%{bugfix}}
+Release:        17%{?dist}%{?bugfix:.%{bugfix}}
 Summary:        OCaml bindings for MPFR
 
 # FIXME: the individual files say LGPL-3.0-or-later, but opam says this:
@@ -21,6 +18,9 @@ Patch:          %{name}-internals.patch
 # Adapt the tests to dune 3.17.0
 # https://github.com/thvnx/mlmpfr/commit/1e0c151ec39898dcb12d5b2cdc8184e7669f02a3
 Patch:          %{name}-dune.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  ocaml >= 4.04
@@ -58,6 +58,9 @@ cd -
 %files devel -f .ofiles-devel
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 4.2.1-17
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 4.2.1-16
 - OCaml 5.5.1 rebuild
 

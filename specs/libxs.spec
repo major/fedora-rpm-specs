@@ -1,17 +1,15 @@
 %bcond tests 1
 
-%global soversion 1
+%global soversion 2
 
 Name:           libxs
-Version:        1.0.0
+Version:        2.0.0
 Release:        %autorelease
 Summary:        Portable C library for numerics, memory operations, and utilities
 
 License:        BSD-3-Clause
 URL:            https://github.com/hfp/libxs
-Source0:        https://github.com/hfp/libxs/releases/download/%{version}/%{name}-%{version}.tar.gz
-Patch0:         0001-backport-cmake-path-variable-improvements.patch
-Patch1:         0002-cmake-install-layout-options.patch
+Source0:        https://github.com/hfp/libxs/archive/%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  gcc
@@ -67,8 +65,7 @@ This package contains the API and usage documentation for LIBXS.
 
 %files
 %license LICENSE.md
-%{_libdir}/libxs.so.%{soversion}
-%{_libdir}/libxs.so.%{soversion}.*
+%{_libdir}/libxs.so.%{soversion}{,*}
 
 %files devel
 %{_includedir}/%{name}/
@@ -76,9 +73,9 @@ This package contains the API and usage documentation for LIBXS.
 %{_libdir}/libxs.so
 %{_libdir}/pkgconfig/libxs*.pc
 %{_libdir}/cmake/libxs/
+%{_datadir}/%{name}/
 
 %files doc
-%dir %{_docdir}/%{name}
 %doc %{_docdir}/%{name}/
 
 %changelog

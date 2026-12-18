@@ -2,7 +2,7 @@
 #global vsuffix d
 
 Name:           python-jupytext
-Version:        1.19.7
+Version:        1.19.8
 Release:        %autorelease
 Summary:        Save Jupyter notebooks as text documents or scripts
 

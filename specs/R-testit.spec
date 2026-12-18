@@ -1,5 +1,5 @@
 Name:           R-testit
-Version:        %R_rpm_version 0.15
+Version:        %R_rpm_version 1.4
 Release:        %autorelease
 Summary:        A Simple Package for Testing R Packages
 

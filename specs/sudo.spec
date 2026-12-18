@@ -4,10 +4,9 @@
 Summary: Allows restricted root access for specified users
 Name: sudo
 Version: 1.9.17
-# Remove "-b 3" after rebase !!!
-# use "-p -e % {?extraver}" when beta
-# use "-e % {?extraver}" when patch version
-# use nothing special when normal version
+%dnl use "-p -e %{?extraver}" when beta
+%dnl use "-e %{?extraver}" when patch version
+%dnl use nothing special when normal version
 Release: %autorelease -e %{?extraver}
 License: ISC
 URL: https://www.sudo.ws

@@ -5,7 +5,7 @@
 %global crate reqsign
 
 Name:           rust-reqsign
-Version:        0.20.9
+Version:        0.21.0
 Release:        %autorelease
 Summary:        Signing HTTP requests for popular cloud services
 
@@ -16,8 +16,8 @@ Source:         %{crates_source}
 BuildRequires:  cargo-rpm-macros >= 24
 
 %global _description %{expand:
-Signing HTTP requests for AWS, Azure, Google, Huawei, Aliyun, Tencent
-and Oracle services.}
+Signing HTTP requests for AWS, Azure, Cloudflare, Dropbox, GitHub,
+Google, Huawei, Aliyun, Tencent, Oracle, Vercel and Seafile services.}
 
 %description %{_description}
 
@@ -120,16 +120,16 @@ use the "default-context" feature of the "%{crate}" crate.
 %files       -n %{name}+default-context-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+full-devel
+%package     -n %{name}+default-crypto-devel
 Summary:        %{summary}
 BuildArch:      noarch
 
-%description -n %{name}+full-devel %{_description}
+%description -n %{name}+default-crypto-devel %{_description}
 
 This package contains library source intended for building other packages which
-use the "full" feature of the "%{crate}" crate.
+use the "default-crypto" feature of the "%{crate}" crate.
 
-%files       -n %{name}+full-devel
+%files       -n %{name}+default-crypto-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+google-devel
@@ -142,19 +142,6 @@ This package contains library source intended for building other packages which
 use the "google" feature of the "%{crate}" crate.
 
 %files       -n %{name}+google-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+google-credential-access-boundary-client-side-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+google-credential-access-boundary-client-side-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "google-credential-access-boundary-client-side" feature of the
-"%{crate}" crate.
-
-%files       -n %{name}+google-credential-access-boundary-client-side-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+huaweicloud-devel

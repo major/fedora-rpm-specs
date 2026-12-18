@@ -6,8 +6,8 @@ ExcludeArch: %{ix86}
 %endif
 
 Name:           ocaml-cmdliner
-Version:        2.1.1
-Release:        4%{?dist}
+Version:        2.1.2
+Release:        1%{?dist}
 Summary:        Declarative definition of command line interfaces for OCaml
 
 License:        ISC
@@ -83,6 +83,10 @@ sed -i '\@/usr/bin@d;/bash-completion/d;/powershell/d;/zsh/d' .ofiles
 %{zsh_completions_dir}/_cmdliner_generic
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 2.1.2-1
+- OCaml 5.5.2 rebuild
+- Version 2.1.2
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 2.1.1-4
 - OCaml 5.5.1 rebuild
 

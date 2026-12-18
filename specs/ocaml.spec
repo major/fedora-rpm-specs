@@ -38,7 +38,7 @@ ExcludeArch: %{ix86}
 %global rcver %{nil}
 
 Name:           ocaml
-Version:        5.5.1
+Version:        5.5.2
 Release:        1%{?dist}
 
 Summary:        OCaml compiler and programming environment
@@ -51,6 +51,7 @@ VCS:            git:%{giturl}.git
 Source0:        %{giturl}/archive/%{version}%{rcver}/%{name}-%{version}%{rcver}.tar.gz
 Source1:        macros.ocaml-rpm
 Source2:        ocaml_files.py
+Source3:        clean_dune_package.py
 
 # IMPORTANT NOTE:
 #
@@ -189,7 +190,7 @@ may not be portable between versions.
 
 %package rpm-macros
 # LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception: the project as a whole
-# BSD-3-Clause: ocaml_files.py
+# BSD-3-Clause: ocaml_files.py and clean_dune_package.py
 License:        LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception AND BSD-3-Clause
 Summary:        RPM macros for building OCaml packages
 BuildArch:      noarch
@@ -310,7 +311,7 @@ mkdir -p $RPM_BUILD_ROOT%{rpmmacrodir}
 install -m 0644 %{SOURCE1} $RPM_BUILD_ROOT%{rpmmacrodir}/macros.ocaml-rpm
 
 mkdir -p $RPM_BUILD_ROOT%{_rpmconfigdir}/redhat
-install -m 0644 %{SOURCE2} $RPM_BUILD_ROOT%{_rpmconfigdir}/redhat
+install -m 0644 %{SOURCE2} %{SOURCE3} $RPM_BUILD_ROOT%{_rpmconfigdir}/redhat
 
 
 %files
@@ -452,9 +453,15 @@ install -m 0644 %{SOURCE2} $RPM_BUILD_ROOT%{_rpmconfigdir}/redhat
 %files rpm-macros
 %{rpmmacrodir}/macros.ocaml-rpm
 %{_rpmconfigdir}/redhat/ocaml_files.py
+%{_rpmconfigdir}/redhat/clean_dune_package.py
 
 
 %changelog
+* Thu Dec 17 2026 Jerry James  <loganjerry@gmail.com> - 5.5.2-1
+- New upstream version 5.5.2
+- Add clean_dune_package.py to remove references to uninstalled files
+- Modify %%dune_install to use clean_dune_package.py
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 5.5.1-1
 - New upstream version 5.5.1 (RHBZ#2528495)
 - Move from pagure.io (RIP) to github.

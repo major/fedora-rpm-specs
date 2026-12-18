@@ -4,10 +4,13 @@
 %global tb_plugindir %{_libdir}/thunderbird
 %global __provides_exclude_from ^%{tb_plugindir}/.*\\.so$
 
+# exclude architectures where thunderbird is not available
+ExcludeArch:    %{ix86} %{arm} s390x
+
 %global crate sequoia-octopus-librnp
 
 Name:           rust-sequoia-octopus-librnp
-Version:        1.11.1
+Version:        1.12.0
 Release:        %autorelease
 Summary:        Reimplementation of RNP's interface using Sequoia for use with Thunderbird
 
@@ -19,21 +22,7 @@ Patch:          sequoia-octopus-librnp-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * switch crypto backend from Nettle to OpenSSL
 # * enable default features in rand_distr to fix build failures
-# * drop build script and git-based versioning:
-#   https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp/-/commit/37049327
-# * bump sequoia-wot dependency from v0.14 to v0.15:
-#   https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp/-/commit/431c856d
-# * bump sequoia-net dependency from v0.30 to v0.32:
-#   https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp/-/commit/5b1d4723
-# * exclude files only useful for upstream development
 Patch:          sequoia-octopus-librnp-fix-metadata.diff
-# * source code changes for dropped vergen build-dependency
-Patch2:         0001-drop-broken-build-script-based-git-versioning.patch
-# * source code changes for sequoia-net v0.32 update
-Patch3:         0002-port-to-sequoia-net-v0.32.patch
-
-# exclude architectures where thunderbird is not available
-ExcludeArch:    %{ix86} %{arm} s390x
 
 BuildRequires:  cargo-rpm-macros >= 24
 

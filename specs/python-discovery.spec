@@ -1,5 +1,8 @@
+# Some dependencies are too old for python-python-sbom in F44.
+%bcond sbom %{undefined fc44}
+
 Name:           python-discovery
-Version:        1.9.12
+Version:        1.9.14
 Release:        %autorelease
 Summary:        Python interpreter discovery
 
@@ -58,10 +61,16 @@ Summary:        %{summary}
 
 %generate_buildrequires -p
 export SETUPTOOLS_SCM_PRETEND_VERSION='%{version}'
+%if %{without sbom}
+export PYTHON_SBOM_DISABLE=1
+%endif
 
 
 %build -p
 export SETUPTOOLS_SCM_PRETEND_VERSION='%{version}'
+%if %{without sbom}
+export PYTHON_SBOM_DISABLE=1
+%endif
 
 
 %check -a

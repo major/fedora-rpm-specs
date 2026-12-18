@@ -4,7 +4,7 @@ Summary(fr.UTF8):	Outil pour vérifier et restaurer des partitions
 Summary(ru_RU.UTF8): Программа для проверки и восстановления разделов диска
 Name:		testdisk
 Version:	7.2
-Release:	10%{?dist}
+Release:	11%{?dist}
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:	GPL-2.0-or-later
 Source0:	https://www.cgsecurity.org/testdisk-%{version}.tar.bz2
@@ -110,6 +110,9 @@ fi
 %{_datadir}/icons/hicolor/scalable/apps/qphotorec.svg
 
 %changelog
+* Thu Dec 17 2026 Tom Callaway <spot@fedoraproject.org> - 7.2-11
+- Rebuild for ntfs-3g 2026.12.17 (SONAME 93)
+
 * Mon Dec 07 2026 Richard W.M. Jones <rjones@redhat.com> - 7.2-10
 - Rebuild for ntfs-3g 2026.11.30 (SONAME 92)
 

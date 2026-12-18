@@ -47,7 +47,7 @@ URL: https://www.python.org/
 #  WARNING  When rebasing to a new Python version,
 #           remember to update the python3-docs package as well
 %global general_version %{pybasever}.0
-%global prerel a2
+%global prerel a3
 %global upstream_version %{general_version}%{?prerel}
 Version: %{general_version}%{?prerel:~%{prerel}}
 Release: %autorelease
@@ -123,7 +123,7 @@ License: Python-2.0.1
 # This needs to be manually updated when we update Python.
 # Explore the sources tarball (you need the version before %%prep is executed):
 #  $ tar -tf Python-%%{upstream_version}.tar.xz | grep whl
-%global pip_version 26.3
+%global pip_version 26.3.1
 %global setuptools_version 84.2.1
 # All of those also include a list of indirect bundled libs:
 # pip
@@ -1551,8 +1551,6 @@ CheckPython() {
   # see: https://github.com/python/cpython/issues/104280#issuecomment-1669249980
   # test.test_ssl.ThreadedTests.test_sendfile times out on i686:
   # reported in https://github.com/python/cpython/issues/140368
-  # test_build_details:
-  # https://github.com/python/cpython/issues/159420
   LD_LIBRARY_PATH=$ConfDir $ConfDir/python -m test.regrtest \
     -wW --slowest %{_smp_mflags} \
     %ifarch riscv64
@@ -1561,7 +1559,6 @@ CheckPython() {
     --timeout=2700 \
     %endif
     -i test_check_probes \
-    -i test_build_details \
     %ifarch %{ix86}
     -i test_sendfile \
     %endif
@@ -1727,7 +1724,6 @@ CheckPython freethreading
 %{1}/_json.%{2}.so\
 %{1}/_lsprof.%{2}.so\
 %{1}/_lzma.%{2}.so\
-%{1}/_math_integer.%{2}.so\
 %{1}/_md5.%{2}.so\
 %{1}/_multibytecodec.%{2}.so\
 %{1}/_multiprocessing.%{2}.so\
@@ -1753,7 +1749,7 @@ CheckPython freethreading
 %{1}/cmath.%{2}.so\
 %{1}/fcntl.%{2}.so\
 %{1}/grp.%{2}.so\
-%{1}/math.%{2}.so\
+%{1}/math/\
 %{1}/mmap.%{2}.so\
 %{1}/pyexpat.%{2}.so\
 %{1}/readline.%{2}.so\

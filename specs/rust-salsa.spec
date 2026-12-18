@@ -5,7 +5,7 @@
 %global crate salsa
 
 Name:           rust-salsa
-Version:        0.28.7
+Version:        0.29.0
 Release:        %autorelease
 Summary:        Generic framework for on-demand, incrementalized computation
 

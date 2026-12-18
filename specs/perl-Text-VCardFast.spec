@@ -1,5 +1,5 @@
 Name:           perl-Text-VCardFast
-Version:        0.12
+Version:        0.15
 Release:        1%{?dist}
 Summary:        Perl extension for very fast parsing of VCards
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -14,14 +14,17 @@ BuildRequires:  perl-generators
 BuildRequires:  perl(:VERSION) >= 5.14.2
 BuildRequires:  perl(ExtUtils::MakeMaker)
 # Run-time:
-BuildRequires:  perl(Encode)
+BuildRequires:  perl(Carp)
 BuildRequires:  perl(Exporter)
 BuildRequires:  perl(MIME::Base64)
+BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 BuildRequires:  perl(XSLoader)
 # Tests:
 BuildRequires:  perl(Data::Dumper)
+BuildRequires:  perl(File::Map)
+BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(FindBin)
 BuildRequires:  perl(JSON::XS)
 BuildRequires:  perl(Test::More)
@@ -89,6 +92,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Wed Dec 16 2026 Michal Josef Špaček <mspacek@redhat.com> - 0.15-1
+- 0.15 bump
+
 * Thu Sep 10 2026 Michal Josef Špaček <mspacek@redhat.com> - 0.12-1
 - 0.12 bump
 

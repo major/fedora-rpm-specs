@@ -1,11 +1,9 @@
-%bcond new_dnf5 %[0%{?fedora} >= 44 || 0%{?rhel} >= 11]
-
 # Minimum compatible version
-%define libdnf5_minver %[%{with new_dnf5} ? "5.4.0.0" : "5.2.17.0"]
+%define libdnf5_minver 5.4.0.0
 %define tukit_minver 3.6.2
 
 Name:           libdnf-plugin-txnupd
-Version:        0.4.0
+Version:        0.4.1
 Release:        1%{?dist}
 Summary:        libdnf5 plugin to implement transactional updates
 
@@ -13,9 +11,7 @@ License:        LGPL-2.1-or-later
 URL:            https://gitlab.com/VelocityLimitless/Projects/libdnf-plugin-txnupd
 Source:         %{url}/-/archive/%{version}/%{name}-%{version}.tar.gz
 
-# Temporary until all supported releases have DNF 5.4+
-Patch10001:     libdnf-plugin-txnupd-Downgrade-dnf5-dependency.patch
-
+BuildRequires:  git-core
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  dnf5-devel >= %{libdnf5_minver}
@@ -78,13 +74,7 @@ PackageKit to enable this functionality in normal use.
 
 
 %prep
-%autosetup -N
-%autopatch -p1 -M 10000
-
-%if ! %{with new_dnf5}
-# patch for compatibility for dnf5 < 5.4
-%patch -P 10001 -p1
-%endif
+%autosetup -C -S git_am
 
 
 %conf
@@ -114,16 +104,15 @@ echo "libdnf5-plugin-txnupd" > %{buildroot}%{_sysconfdir}/dnf/protected.d/txnupd
 %license LICENSE
 %doc README.md
 %{_libdir}/libdnf5/plugins/txnupd.so
-%if ! %{with new_dnf5}
-%{_sysconfdir}/dnf/libdnf5-plugins/txnupd.conf
-%else
 %{_datadir}/dnf5/libdnf.plugins.conf.d/txnupd.conf
-%endif
 %{_sysconfdir}/dnf/protected.d/txnupd.conf
 %{_mandir}/man5/dnf5-txnupd.conf.5*
 
 
 %changelog
+* Thu Dec 17 2026 Neal Gompa <ngompa@fedoraproject.org> - 0.4.1-1
+- Update to 0.4.1
+
 * Fri Nov 06 2026 Neal Gompa <ngompa@fedoraproject.org> - 0.4.0-1
 - Update to 0.4.0
 

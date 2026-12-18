@@ -21,8 +21,8 @@
 %global ns_project   Comparator
 
 Name:           php-%{pk_vendor}-%{pk_project}%{major}
-Version:        7.1.8
-Release:        2%{?dist}
+Version:        7.1.9
+Release:        1%{?dist}
 Summary:        Compare PHP values for equality, version %{major}
 
 License:        BSD-3-Clause
@@ -41,20 +41,20 @@ BuildRequires:  php-fedora-autoloader-devel
 # from composer.json, "require-dev": {
 #        "phpunit/phpunit": "^12.5.25"
 BuildRequires:  phpunit12 >= 12.5.25
-BuildRequires:  (php-composer(%{pk_vendor}/diff)     >= 7.0   with php-composer(%{pk_vendor}/diff)     < 8)
+BuildRequires:  (php-composer(%{pk_vendor}/diff)     >= 7.0.1 with php-composer(%{pk_vendor}/diff)     < 8)
 BuildRequires:  (php-composer(%{pk_vendor}/exporter) >= 7.0.3 with php-composer(%{pk_vendor}/exporter) < 8)
 %endif
 
 # from composer.json
 #        "php": ">=8.3",
-#        "sebastian/diff": "^7.0",
+#        "sebastian/diff": "^7.0.1",
 #        "sebastian/exporter": "^7.0.3"
 #        "ext-dom": "*",
 #        "ext-mbstring": "*"
 Requires:       php(language) >= 8.3
 Requires:       php-dom
 Requires:       php-mbstring
-Requires:       (php-composer(%{pk_vendor}/diff)     >= 7.0   with php-composer(%{pk_vendor}/diff)     < 8)
+Requires:       (php-composer(%{pk_vendor}/diff)     >= 7.0.1 with php-composer(%{pk_vendor}/diff)     < 8)
 Requires:       (php-composer(%{pk_vendor}/exporter) >= 7.0.3 with php-composer(%{pk_vendor}/exporter) < 8)
 # from phpcompatinfo report for version 6.3.0
 #   Only core, date, spl (bcmath is optional)
@@ -102,7 +102,7 @@ mkdir vendor
 
 : Run upstream test suite
 ret=0
-for cmd in php php83 php84 php85; do
+for cmd in php php83 php84 php85 php86; do
   if which $cmd; then
     $cmd -d auto_prepend_file=%{buildroot}%{php_home}/%{ns_vendor}/%{ns_project}%{major}/autoload.php \
       %{_bindir}/phpunit12 --bootstrap vendor/autoload.php --no-coverage || ret=1
@@ -121,6 +121,10 @@ exit $ret
 
 
 %changelog
+* Wed Dec 16 2026 Remi Collet <remi@remirepo.net> - 7.1.9-1
+- update to 7.1.9
+- raise dependency on sebastian/diff 7.0.1
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.8-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

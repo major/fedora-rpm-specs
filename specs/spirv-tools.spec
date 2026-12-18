@@ -1,9 +1,9 @@
 %undefine __cmake_in_source_build
 
-%global sdkver 1.4.363.0
+%global sdkver 1.4.370.0
 
 Name:           spirv-tools
-Version:        2026.4
+Version:        2026.5
 Release:        %autorelease
 Summary:        API and commands for processing SPIR-V modules
 

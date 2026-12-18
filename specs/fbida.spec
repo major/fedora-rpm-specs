@@ -1,7 +1,7 @@
 Summary:        FrameBuffer Imageviewer
 Name:           fbida
-Version:        2.15
-Release:        3%{?dist}
+Version:        2.16
+Release:        1%{?dist}
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
 URL:            https://www.kraxel.org/blog/linux/fbida/
@@ -111,6 +111,9 @@ install -m 644 -p man/fbgs.1 %{buildroot}%{_mandir}/man1/
 %{_datadir}/X11/app-defaults/Ida
 
 %changelog
+* Thu Dec 17 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 2.16-1
+- Update to v2.16
+
 * Thu Sep 10 2026 Gwyn Ciesla <gwync@protonmail.com> - 2.15-3
 - Motif rebuild
 

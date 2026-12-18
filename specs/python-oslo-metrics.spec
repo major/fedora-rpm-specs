@@ -29,7 +29,7 @@ BuildRequires:  git-core
 BuildRequires:  python3-devel
 # Required for tarball sources verification
 %if 0%{?sources_gpg} == 1
-BuildRequires:  /usr/bin/gpgv2
+BuildRequires:  openpgpverify
 %endif
 
 
@@ -67,7 +67,7 @@ Tests for the Oslo Metrics library.
 %prep
 # Required for tarball sources verification
 %if 0%{?sources_gpg} == 1
-%{gpgverify}  --keyring=%{SOURCE102} --signature=%{SOURCE101} --data=%{SOURCE0}
+%{openpgpverify}  --keyring=%{SOURCE102} --signature=%{SOURCE101} --data=%{SOURCE0}
 %endif
 %autosetup -n %{pypi_name_under}-%{version} -S git
 
@@ -109,6 +109,7 @@ rm -rf doc/build/html/.{doctrees,buildinfo}
 
 
 %check
+%pyproject_verify_license
 %tox -e %{default_toxenv}
 
 

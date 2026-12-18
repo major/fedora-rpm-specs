@@ -5,7 +5,7 @@
 %global crate reqsign-huaweicloud-obs
 
 Name:           rust-reqsign-huaweicloud-obs
-Version:        3.1.0
+Version:        4.0.0
 Release:        %autorelease
 Summary:        Huawei Cloud OBS signing implementation for reqsign
 

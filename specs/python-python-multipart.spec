@@ -1,5 +1,5 @@
 Name:           python-python-multipart
-Version:        0.0.34
+Version:        0.0.36
 Release:        %autorelease
 Summary:        A streaming multipart parser for Python
 
@@ -72,7 +72,11 @@ tomcli set pyproject.toml lists delitem \
 
 %check -a
 %pyproject_verify_license
-%pytest
+
+# We are not interested in benchmarks.
+x="${x-} --ignore=tests/test_benchmarks.py"
+
+%pytest ${x-}
 
 
 %files -n python3-python-multipart -f %{pyproject_files}

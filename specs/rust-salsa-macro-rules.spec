@@ -5,13 +5,15 @@
 %global crate salsa-macro-rules
 
 Name:           rust-salsa-macro-rules
-Version:        0.28.7
+Version:        0.29.0
 Release:        %autorelease
 Summary:        Declarative macros for the salsa crate
 
 License:        Apache-2.0 OR MIT
 URL:            https://crates.io/crates/salsa-macro-rules
 Source:         %{crates_source}
+# Automatically generated patch to strip dependencies and normalize metadata
+Patch:          salsa-macro-rules-fix-metadata-auto.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

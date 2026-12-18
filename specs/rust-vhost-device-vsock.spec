@@ -5,7 +5,7 @@
 %global crate vhost-device-vsock
 
 Name:           rust-vhost-device-vsock
-Version:        0.3.0
+Version:        0.4.0
 Release:        %autorelease
 Summary:        Virtio-vsock device using the vhost-user protocol
 

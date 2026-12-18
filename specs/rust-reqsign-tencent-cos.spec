@@ -5,7 +5,7 @@
 %global crate reqsign-tencent-cos
 
 Name:           rust-reqsign-tencent-cos
-Version:        3.1.0
+Version:        4.0.0
 Release:        %autorelease
 Summary:        Tencent Cloud COS signing implementation for reqsign
 

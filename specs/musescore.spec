@@ -10,33 +10,23 @@
 # Most are in the fonts directory.  Exceptions:
 # - src/framework/ui/data/MusescoreIcon.ttf
 # - share/sound/SF_VERSION
-# IMPORTANT: Change every release number
-# - Reset to 1 if the version changed
-# - Increase by 1 otherwise
 %global mscore_font_ver           2.003
-%global mscore_font_rel           50%{?dist}
 %global mscoretext_font_ver       1.0
-%global mscoretext_font_rel       50%{?dist}
 %global musescoreicon_font_ver    1.0
-%global musescoreicon_font_rel    50%{?dist}
 %global mscorebc_font_ver         1.0
-%global mscorebc_font_rel         50%{?dist}
 %global mscoretabulature_font_ver 001.000
-%global mscoretabulature_font_rel 50%{?dist}
 %global musejazz_font_ver         1.0
-%global musejazz_font_rel         50%{?dist}
 %global gootville_font_ver        1.3
-%global gootville_font_rel        50%{?dist}
 %global gootville_text_font_ver   1.2
-%global gootville_text_font_rel   50%{?dist}
 %global soundfont_ver             0.2.0
-%global soundfont_rel             50%{?dist}
 
+# NOTE: The Release tag can be reset to one only if ALL version numbers above
+# increase.  This is unlikely to happen.  Resign yourself to bumping the release
+# number indefinitely.
 Name:           musescore
 Summary:        Music Composition & Notation Software
 Version:        %{musescore_ver}
-# IMPORTANT: Change all the release numbers above, too!
-Release:        1%{?dist}
+Release:        51%{?dist}
 
 # The MuseScore project itself is GPL-3.0-only WITH Font-exception-2.0.  Other
 # licenses in play:
@@ -95,7 +85,6 @@ Emmentaler font created for Lilypond, but has been modified for MuseScore.}
 %global fontpkgheader1  %{expand:
 Epoch:          1
 Version:        %{mscore_font_ver}
-Release:        %{mscore_font_rel}
 }
 
 %global fontfamily2     MScoreText
@@ -106,7 +95,6 @@ Release:        %{mscore_font_rel}
 %global fontdescription2 This package contains the base MuseScore text font.
 %global fontpkgheader2  %{expand:
 Version:        %{mscoretext_font_ver}
-Release:        %{mscoretext_font_rel}
 }
 
 %global fontfamily3     MusescoreIcon
@@ -117,7 +105,6 @@ Release:        %{mscoretext_font_rel}
 %global fontdescription3 This package contains a set of MuseScore icons.
 %global fontpkgheader3  %{expand:
 Version:        %{musescoreicon_font_ver}
-Release:        %{musescoreicon_font_rel}
 }
 
 %global fontfamily4     MScoreBC
@@ -129,7 +116,6 @@ Release:        %{musescoreicon_font_rel}
 matching glyphs in the main MuseScore font.}
 %global fontpkgheader4  %{expand:
 Version:        %{mscorebc_font_ver}
-Release:        %{mscorebc_font_rel}
 }
 
 %global fontfamily5     MScoreTabulature
@@ -140,7 +126,6 @@ Release:        %{mscorebc_font_rel}
 %global fontdescription5 This package contains a MuseScore font with Renaissance-style tabulatures.
 %global fontpkgheader5  %{expand:
 Version:        %{mscoretabulature_font_ver}
-Release:        %{mscoretabulature_font_rel}
 }
 
 %global fontfamily6     MuseJazz
@@ -153,7 +138,6 @@ Release:        %{mscoretabulature_font_rel}
 names, etc.}
 %global fontpkgheader6  %{expand:
 Version:        %{musejazz_font_ver}
-Release:        %{musejazz_font_rel}
 }
 
 %global fontfamily7     MuseJazz Text
@@ -165,7 +149,6 @@ Release:        %{musejazz_font_rel}
 %global fontdescription7 The MuseJazz Text font is designed to complement the MuseJazz font.
 %global fontpkgheader7  %{expand:
 Version:        %{musejazz_font_ver}
-Release:        %{musejazz_font_rel}
 }
 
 %global fontfamily8     Gootville
@@ -179,7 +162,6 @@ Lilypond.  The two fonts have common graphic aspects, but the registration,
 glyph order, and other aspects of Gootville have been modified for MuseScore.}
 %global fontpkgheader8  %{expand:
 Version:        %{gootville_font_ver}
-Release:        %{gootville_font_rel}
 }
 
 %global fontfamily9     Gootville Text
@@ -191,7 +173,6 @@ Release:        %{gootville_font_rel}
 %global fontdescription9 The Gootville Text font is designed to complement the Gootville font.
 %global fontpkgheader9  %{expand:
 Version:        %{gootville_text_font_ver}
-Release:        %{gootville_text_font_rel}
 }
 
 Source0:        %{giturl}/archive/v%{musescore_ver}/MuseScore-%{musescore_ver}.tar.gz
@@ -328,17 +309,17 @@ BuildRequires:  vst3sdk-devel
 #BuildRequires:  qt6-qtwayland
 #BuildRequires:  xwayland-run
 
-Requires:       gootville-fonts = %{gootville_font_ver}-%{gootville_font_rel}
-Requires:       gootville-text-fonts = %{gootville_text_font_ver}-%{gootville_text_font_rel}
-Requires:       mscore-fonts = 1:%{mscore_font_ver}-%{mscore_font_rel}
-Requires:       mscorebc-fonts = %{mscorebc_font_ver}-%{mscorebc_font_rel}
-Requires:       mscoretabulature-fonts = %{mscoretabulature_font_ver}-%{mscoretabulature_font_rel}
-Requires:       mscoretext-fonts = %{mscoretext_font_ver}-%{mscoretext_font_rel}
-Requires:       musejazz-fonts = %{musejazz_font_ver}-%{musejazz_font_rel}
-Requires:       musejazz-text-fonts = %{musejazz_font_ver}-%{musejazz_font_rel}
-Requires:       musescoreicon-fonts = %{musescoreicon_font_ver}-%{musescoreicon_font_rel}
+Requires:       gootville-fonts = %{gootville_font_ver}-%{release}
+Requires:       gootville-text-fonts = %{gootville_text_font_ver}-%{release}
+Requires:       mscore-fonts = 1:%{mscore_font_ver}-%{release}
+Requires:       mscorebc-fonts = %{mscorebc_font_ver}-%{release}
+Requires:       mscoretabulature-fonts = %{mscoretabulature_font_ver}-%{release}
+Requires:       mscoretext-fonts = %{mscoretext_font_ver}-%{release}
+Requires:       musejazz-fonts = %{musejazz_font_ver}-%{release}
+Requires:       musejazz-text-fonts = %{musejazz_font_ver}-%{release}
+Requires:       musescoreicon-fonts = %{musescoreicon_font_ver}-%{release}
 Requires:       %{name}-data = %{musescore_ver}-%{release}
-Requires:       %{name}-soundfont = %{soundfont_ver}-%{soundfont_rel}
+Requires:       %{name}-soundfont = %{soundfont_ver}-%{release}
 
 Requires:       font(bravura)
 Requires:       font(bravuratext)
@@ -408,7 +389,6 @@ Shared data for all MuseScore installations.
 %package        soundfont
 Summary:        Basic soundfont for MuseScore
 Version:        %{soundfont_ver}
-Release:        %{soundfont_rel}
 License:        MIT
 BuildArch:      noarch
 
@@ -763,6 +743,10 @@ EOF
 %fontfiles -z 9
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 4.7.8-51
+- Revert to the previous version/release management scheme
+- Opt back into mass rebuilds
+
 * Thu Dec 03 2026 Jerry James  <loganjerry@gmail.com> - 4.7.8-1
 - Version 4.7.8
 

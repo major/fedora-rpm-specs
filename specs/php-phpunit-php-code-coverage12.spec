@@ -22,7 +22,7 @@
 %global ver_major    12
 
 Name:           php-%{pk_vendor}-%{pk_project}%{ver_major}
-Version:        12.5.8
+Version:        12.5.10
 Release:        1%{?dist}
 Summary:        PHP code coverage information, version %{ver_major}
 
@@ -40,12 +40,12 @@ BuildArch:      noarch
 BuildRequires:  php(language) >= 8.3
 BuildRequires:  php-fedora-autoloader-devel >= 1.0.0
 %if %{with tests}
-BuildRequires:  (php-composer(nikic/php-parser)                   >= 5.9.0  with php-composer(nikic/php-parser)                   < 6)
+BuildRequires:  (php-composer(nikic/php-parser)                   >= 5.10.0 with php-composer(nikic/php-parser)                   < 6)
 BuildRequires:  (php-composer(phpunit/php-text-template)          >= 5.0.1  with php-composer(phpunit/php-text-template)          < 6)
-BuildRequires:  (php-composer(sebastian/complexity)               >= 5.0    with php-composer(sebastian/complexity)               < 6)
+BuildRequires:  (php-composer(sebastian/complexity)               >= 5.0.1  with php-composer(sebastian/complexity)               < 6)
 BuildRequires:  (php-composer(sebastian/environment)              >= 8.1.2  with php-composer(sebastian/environment)              < 9)
 BuildRequires:  (php-composer(sebastian/lines-of-code)            >= 4.0.1  with php-composer(sebastian/lines-of-code)            < 5)
-BuildRequires:  (php-composer(sebastian/version)                  >= 6.0    with php-composer(sebastian/version)                  < 7)
+BuildRequires:  (php-composer(sebastian/version)                  >= 6.0.2  with php-composer(sebastian/version)                  < 7)
 BuildRequires:  (php-composer(theseer/tokenizer)                  >= 2.0.1  with php-composer(theseer/tokenizer)                  < 3)
 BuildRequires:  php-dom
 BuildRequires:  php-json
@@ -53,8 +53,8 @@ BuildRequires:  php-libxml
 BuildRequires:  php-tokenizer
 BuildRequires:  php-xmlwriter
 # From composer.json, "require-dev": {
-#        "phpunit/phpunit": "^12.5.37"
-BuildRequires:  phpunit12  >= 12.5.37
+#        "phpunit/phpunit": "^12.5.48"
+BuildRequires:  phpunit12  >= 12.5.48
 BuildRequires:  php-xdebug
 %endif
 
@@ -63,23 +63,23 @@ BuildRequires:  php-xdebug
 #        "ext-dom": "*",
 #        "ext-libxml": "*",
 #        "ext-xmlwriter": "*",
-#        "nikic/php-parser": "^5.9.0",
+#        "nikic/php-parser": "^5.10.0",
 #        "phpunit/php-text-template": "^5.0.1",
-#        "sebastian/complexity": "^5.0",
+#        "sebastian/complexity": "^5.0.1",
 #        "sebastian/environment": "^8.1.2",
 #        "sebastian/lines-of-code": "^4.0.1",
-#        "sebastian/version": "^6.0",
+#        "sebastian/version": "^6.0.2",
 #        "theseer/tokenizer": "^2.0.1"
 Requires:       php(language) >= 8.3
 Requires:       php-dom
 Requires:       php-libxml
 Requires:       php-xmlwriter
-Requires:       (php-composer(nikic/php-parser)                   >= 5.9.0  with php-composer(nikic/php-parser)                   < 6)
+Requires:       (php-composer(nikic/php-parser)                   >= 5.10.0 with php-composer(nikic/php-parser)                   < 6)
 Requires:       (php-composer(phpunit/php-text-template)          >= 5.0.1  with php-composer(phpunit/php-text-template)          < 6)
-Requires:       (php-composer(sebastian/complexity)               >= 5.0    with php-composer(sebastian/complexity)               < 6)
+Requires:       (php-composer(sebastian/complexity)               >= 5.0.1  with php-composer(sebastian/complexity)               < 6)
 Requires:       (php-composer(sebastian/environment)              >= 8.1.2  with php-composer(sebastian/environment)              < 9)
 Requires:       (php-composer(sebastian/lines-of-code)            >= 4.0.1  with php-composer(sebastian/lines-of-code)            < 5)
-Requires:       (php-composer(sebastian/version)                  >= 6.0    with php-composer(sebastian/version)                  < 7)
+Requires:       (php-composer(sebastian/version)                  >= 6.0.2  with php-composer(sebastian/version)                  < 7)
 Requires:       (php-composer(theseer/tokenizer)                  >= 2.0.1  with php-composer(theseer/tokenizer)                  < 3)
 # From composer.json, suggest
 #        "ext-pcov": "*",
@@ -158,7 +158,7 @@ EOF
 ret=0
 # testCanBeCreatedFromDefaults rely on git layout
 
-for cmd in php php83 php84 php85; do
+for cmd in php php83 php84 php85 php86; do
   if which $cmd; then
     $cmd $EXT \
       -d auto_prepend_file=%{buildroot}%{php_home}/%{ns_vendor}/%{ns_project}%{ver_major}/autoload.php \
@@ -180,6 +180,12 @@ exit $ret
 
 
 %changelog
+* Wed Dec 16 2026 Remi Collet <remi@remirepo.net> - 12.5.10-1
+- update to 12.5.10
+- raise dependency on nikic/php-parser 5.10.0
+- raise dependency on sebastian/complexity 5.0.1
+- raise dependency on sebastian/version 6.0.2
+
 * Sun Oct  4 2026 Remi Collet <remi@remirepo.net> - 12.5.8-1
 - update to 12.5.8
 - raise dependency on nikic/php-parser 5.9.0

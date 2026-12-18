@@ -77,7 +77,7 @@
 %endif
 
 %global upver        8.6.1
-%global rcver        RC1
+#global rcver        RC1
 
 Summary: PHP scripting language for creating dynamic web sites
 %if %{with rename}
@@ -1705,6 +1705,9 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Thu Dec 17 2026 Remi Collet <remi@remirepo.net> - 8.6.1-1
+- Update to 8.6.1 - http://www.php.net/releases/8_6_1.php
+
 * Wed Dec  9 2026 Remi Collet <remi@remirepo.net> - 8.6.1~RC1-1
 - Update to 8.6.1RC1
 - php-devel requires uriparser-devel as in "php-config --libs" output

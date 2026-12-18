@@ -3,7 +3,7 @@
 
 Name:           python-ibm-cloud-sdk-core
 Epoch:          2
-Version:        3.28.2
+Version:        3.28.3
 Release:        %autorelease
 Summary:        Core library used by SDKs for IBM Cloud Services
 

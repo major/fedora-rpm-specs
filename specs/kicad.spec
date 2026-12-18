@@ -2,7 +2,7 @@
 
 Name:           kicad
 Version:        11.0.0
-Release:        0.1.%{candidate}%{?dist}
+Release:        0.2.%{candidate}%{?dist}
 Epoch:          1
 Summary:        EDA software suite for creation of schematic diagrams and PCBs
 
@@ -54,7 +54,7 @@ BuildRequires:  spirv-tools-devel
 BuildRequires:  unixODBC-devel
 BuildRequires:  vulkan-loader-devel
 BuildRequires:  wayland-devel
-BuildRequires:  wxGTK-devel
+BuildRequires:  wxGTK3.4-devel
 BuildRequires:  zlib-devel
 
 # Documentation
@@ -256,6 +256,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
 
 
 %changelog
+* Thu Dec 17 2026 Steven A. Falco <stevenfalco@gmail.com> - 1:11.0.0-0.2.rc1
+- Switch to wxGTK3.4-devel
+
 * Wed Dec 16 2026 Steven A. Falco <stevenfalco@gmail.com> - 1:11.0.0-0.1.rc1
 - Update to 11.0.0-rc1
 

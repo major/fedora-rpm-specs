@@ -5,7 +5,7 @@
 
 # github repo with selinux-policy sources
 %global giturl https://github.com/fedora-selinux/selinux-policy
-%global commit 5cf7161008aa7f34ce3939993e10b027d547fdcd
+%global commit 0bc1f569f730774761087e08377b1a6cc29f33a4
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %define distro redhat
@@ -19,7 +19,7 @@
 %define STABLEVER 42.10
 Summary: SELinux policy configuration
 Name: selinux-policy
-Version: 45.33
+Version: 45.34
 Release: 1%{?dist}
 License: GPL-2.0-or-later
 VCS: git:https://github.com/fedora-selinux/selinux-policy.git
@@ -327,6 +327,9 @@ if [ $1 -ne 1 ] && [ -s %{_sysconfdir}/selinux/config ]; then \
    fi; \
 fi;
 
+# semodule --refresh only rebuilds when the module set actually changed.
+# This prevents multiple full rebuilds when an RPM transaction contains
+# DSP packages (their %post scriptlets can be triggered before this).
 %define postInstall() \
 if [ -s %{_sysconfdir}/selinux/config ]; then \
     . %{_sysconfdir}/selinux/config &> /dev/null || true; \
@@ -334,7 +337,7 @@ fi; \
 if [ -e %{_sysconfdir}/selinux/%2/.rebuild ]; then \
    rm %{_sysconfdir}/selinux/%2/.rebuild; \
 fi; \
-semodule -B -n -s %2 2> /dev/null; \
+semodule --refresh -n -s %2 2> /dev/null; \
 [ "${SELINUXTYPE}" == "%2" ] && selinuxenabled && load_policy; \
 if [ %1 -eq 1 ]; then \
    restorecon -R /root /var/log /run /etc/passwd* /etc/group* /etc/*shadow* 2> /dev/null; \

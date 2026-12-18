@@ -5,7 +5,7 @@
 %global crate vhost-device-gpu
 
 Name:           rust-vhost-device-gpu
-Version:        0.2.0
+Version:        0.3.0
 Release:        %autorelease
 Summary:        Virtio-gpu device using the vhost-user protocol
 
@@ -13,12 +13,8 @@ License:        Apache-2.0 OR BSD-3-Clause
 URL:            https://crates.io/crates/vhost-device-gpu
 Source0:        %{crates_source}
 # Manually created patch for downstream crate metadata changes
-%if %{without bundled_rust_deps}
-# allow mockall 0.11.4 and other dependencies not updated for now
+# allow mockall 0.11.4 and rutabaga_gfx 0.1.76-libkrun.1 for now
 Patch:          vhost-device-gpu-fix-metadata.diff
-# Fix event API incompatibility with vmm-sys-util 0.14.0
-Patch:          vhost-device-gpu-fix-event-api.patch
-%endif
 
 %if %{with bundled_rust_deps}
 BuildRequires: clang-devel
@@ -110,9 +106,6 @@ use the "%{crate}" crate.
 %files          devel
 %license %{crate_instdir}/LICENSE-APACHE
 %license %{crate_instdir}/LICENSE-BSD-3-Clause
-%if %{with bundled_rust_deps}
-%license cargo-vendor.txt
-%endif
 %doc %{crate_instdir}/CHANGELOG.md
 %doc %{crate_instdir}/README.md
 %{crate_instdir}/

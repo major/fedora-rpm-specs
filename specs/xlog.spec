@@ -1,6 +1,6 @@
 Name:          xlog
-Version:       2.0.25
-Release:       7%{?dist}
+Version:       3.0.0
+Release:       1%{?dist}
 Summary:       Logging program for Hamradio Operators
 
 # Automatically converted from old format: GPLv3 - review is highly recommended.
@@ -10,7 +10,7 @@ Source0:       http://download.savannah.gnu.org/releases/%{name}/%{name}-%{versi
 Source1:       org.nongnu.Xlog.metainfo.xml
 
 Patch0:        %{name}-2.0.19-no-error.patch
-Patch1:        xlog-%{version}-hamlib42.patch
+Patch1:        xlog-3.0.0-hamlib42.patch
 Patch2:        %{name}-2.0.25-aclocal.patch
 
 ExcludeArch:   i686
@@ -19,7 +19,7 @@ BuildRequires: make
 BuildRequires: gcc
 BuildRequires: autoconf
 BuildRequires: automake
-BuildRequires: gtk2-devel
+BuildRequires: gtk3-devel
 BuildRequires: hamlib-devel
 BuildRequires: shared-mime-info
 BuildRequires: gettext-devel
@@ -63,6 +63,9 @@ install -D -p -m644 data/pixmaps/xlog.svg $RPM_BUILD_ROOT%{_datadir}/icons/hicol
 # Install AppStream metainfo file
 install -D -p -m644 %{SOURCE1} $RPM_BUILD_ROOT%{_metainfodir}/org.nongnu.Xlog.metainfo.xml
 
+# Drop intent cache
+rm -f $RPM_BUILD_ROOT%{_datadir}/applications/intent.cache
+
 %files -f %{name}.lang
 %doc AUTHORS data/doc/BUGS ChangeLog COPYING NEWS README data/doc/TODO data/doc/manual data/doc/KEYS data/glabels
 %{_bindir}/%{name}
@@ -76,8 +79,11 @@ install -D -p -m644 %{SOURCE1} $RPM_BUILD_ROOT%{_metainfodir}/org.nongnu.Xlog.me
 %{_datadir}/mime/packages/*.xml
 %{_mandir}/man?/*
 
-
 %changelog
+* Thu Dec 17 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 3.0.0-1
+- New version
+  Resolves: rhbz#2600779
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.25-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

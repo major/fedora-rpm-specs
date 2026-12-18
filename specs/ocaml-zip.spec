@@ -5,7 +5,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-zip
 Version:        1.14
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        OCaml library for reading and writing zip, jar and gzip files
 License:        LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 
@@ -93,6 +93,9 @@ cmp Makefile Makefile.uncompressed
 
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 1.14-6
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1.14-5
 - OCaml 5.5.1 rebuild
 

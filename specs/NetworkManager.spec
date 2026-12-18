@@ -6,7 +6,7 @@ Group:   System Environment/Base
 
 Epoch:   1
 Version: 1.58.1
-Release: 5%{?dist}
+Release: 6%{?dist}
 
 ###############################################################################
 
@@ -158,6 +158,10 @@ Source7: 70-nm-connectivity.conf
 Source8: readme-ifcfg-rh.txt
 Source9: readme-ifcfg-rh-migrated.txt
 Source10: 24-clat-auto.conf
+
+Patch0001: 0001-n-dhcp4-probe-only-raise-lease-events-once-the-lease.patch
+Patch0002: 0002-dhcp-fix-use-after-free-after-repeated-DHCPv6-leases.patch
+Patch0003: 0003-cloud-setup-fix-out-of-bounds-access-in-the-Azure-pr.patch
 
 Requires(post): systemd
 Requires(preun): systemd
@@ -1070,6 +1074,11 @@ fi
 
 
 %changelog
+* Thu Dec 17 2026 Beniamino Galvani <bgalvani@redhat.com> - 1:1.58.2-6
+- Fix a crash in the DHCPv4 client via malformed OFFER or ACK (CVE-2026-132787)
+- Fix use-after-free in the DHCPv6 client after multiple leases with DAD pending (CVE-2026-135229)
+- Fix an out-of-bounds write in the Azure provider of nm-cloud-setup
+
 * Mon Nov 02 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 1:1.58.1-5
 - Rebuilt for new ppp
 

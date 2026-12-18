@@ -2,7 +2,7 @@
 %bcond bootstrap 0
 
 Name:           mkdocs-material
-Version:        9.8.2
+Version:        9.8.3
 Release:        %autorelease
 Summary:        Material design theme for MkDocs
 

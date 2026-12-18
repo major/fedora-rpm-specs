@@ -1,6 +1,6 @@
 Summary:    MS Word to ASCII/Postscript converter
 Name:       antiword
-Version:    0.38.1
+Version:    0.38.2
 Release:    %autorelease
 Source0:    https://github.com/grobian/antiword/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:    antiword.sh
@@ -8,14 +8,9 @@ URL:        https://github.com/grobian/antiword
 Patch:      50_antiword-manpage-hyphen-to-minus.patch
 Patch:      docx.patch
 Patch:      remove-cjb.net-references.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=2558142
-Patch:      antiword-0.37-CVE-2026-111677.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=2558144
-Patch:      antiword-0.37-CVE-2026-111678.patch
-# The Word 6/7 parser has the flaw that CVE-2026-111678 describes for prop8.c.
-Patch:      antiword-0.37-prop6-fkp-bounds.patch
-# Automatically converted from old format: GPLv2+ - review is highly recommended.
-License:    GPL-2.0-or-later
+# Most source files say "Released under GNU GPL" without a version.
+# main_u.c and the man page say version 2 or later.
+License:    GPL-1.0-or-later AND GPL-2.0-or-later
 BuildRequires: gcc
 BuildRequires: make
 

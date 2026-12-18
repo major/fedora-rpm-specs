@@ -34,7 +34,7 @@
 Name:		root
 Version:	6.42.02
 %global libversion %(cut -d. -f 1-2 <<< %{version})
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Numerical data analysis framework
 
 License:	LGPL-2.1-or-later
@@ -98,6 +98,10 @@ Patch15:	%{name}-mathtext-implement-charset-format-2.patch
 Patch16:	%{name}-Support-Python-3.9.patch
 #		We use the js-jsroot package
 Patch17:	%{name}-Unbundle-jsroot.patch
+#		Backport from upstream
+#		https://github.com/root-project/root/issues/24666
+#		https://github.com/root-project/root/pull/24675
+Patch18:	root-io-CMake-Remove-RIOUring.hxx-from-the-public-user-in.patch
 
 BuildRequires:	gcc-c++
 BuildRequires:	gcc-gfortran
@@ -880,7 +884,6 @@ This package contains a painter of spectra for ROOT.
 %package io
 Summary:	Input/output of ROOT objects
 Requires:	%{name}-core%{?_isa} = %{version}-%{release}
-Requires:	liburing-devel
 
 %description io
 This package provides I/O routines for ROOT objects.
@@ -1893,6 +1896,7 @@ This package contains a library for histogramming in ROOT 7.
 %patch -P15 -p1
 %patch -P16 -p1
 %patch -P17 -p1
+%patch -P18 -p1
 
 # Additional documentation
 install -p -m 644 %{SOURCE2} \
@@ -3339,6 +3343,9 @@ fi
 %endif
 
 %changelog
+* Thu Dec 17 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 6.42.02-2
+- Backport fix for broken uring linking
+
 * Tue Dec 15 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 6.42.02-1
 - Update to 6.42.02
 - Some bundled dependencies are now separate sources:

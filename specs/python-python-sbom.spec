@@ -14,7 +14,7 @@
 # effort to avoid confusion. See “apply best judgment”:
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/#_library_naming
 Name:           python-python-sbom
-Version:        0.5.0
+Version:        0.7.0
 Release:        %autorelease
 Summary:        SBOMs for Python distributions: write PEP 770 CycloneDX SBOMs into wheels
 

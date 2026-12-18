@@ -191,7 +191,7 @@ Provides: mariadb%{majorversion}%{?1:-%{1}}%{?_isa} = %{sameevr}\
 
 Name:             %{majorname}%{majorversion}
 Version:          %{package_version}
-Release:          1%{?with_debug:.debug}%{?dist}
+Release:          3%{?with_debug:.debug}%{?dist}
 Epoch:            3
 
 Summary:          A very fast and robust SQL database server
@@ -216,6 +216,7 @@ Source14:         mariadb-check-socket.sh
 Source15:         mariadb-scripts-common.sh
 Source16:         mariadb-check-upgrade.sh
 Source18:         mysql@.service.in
+Source19:         mariadb-check-homedir.sh
 Source50:         rh-skipped-tests-base.list
 Source51:         rh-skipped-tests-arm.list
 Source52:         rh-skipped-tests-s390.list
@@ -894,12 +895,12 @@ cat %{SOURCE53} | tee -a mysql-test/unstable-tests
 %endif
 
 cp %{SOURCE2} %{SOURCE3} %{SOURCE10} %{SOURCE11} %{SOURCE12} \
-   %{SOURCE14} %{SOURCE15} %{SOURCE16} %{SOURCE18} %{SOURCE70} %{SOURCE73} scripts
+   %{SOURCE14} %{SOURCE15} %{SOURCE16} %{SOURCE18} %{SOURCE19} %{SOURCE70} %{SOURCE73} scripts
 
 # Create a sysusers.d config file
 # We no longer enforce the hardcoded UID/GID 27.
 cat > support-files/%{name}.sysusers.conf << EOF
-u mysql 27 'MariaDB and MySQL Server' %{dbdatadir} -
+u mysql 27 'MariaDB and MySQL Server' / -
 EOF
 
 %if %{with galera}
@@ -1100,6 +1101,7 @@ install -p -m 755 %{_vpath_builddir}/scripts/mariadb-prepare-db-dir %{buildroot}
 install -p -m 755 %{_vpath_builddir}/scripts/mariadb-check-socket %{buildroot}%{_libexecdir}/mariadb-check-socket
 install -p -m 755 %{_vpath_builddir}/scripts/mariadb-check-upgrade %{buildroot}%{_libexecdir}/mariadb-check-upgrade
 install -p -m 644 %{_vpath_builddir}/scripts/mariadb-scripts-common %{buildroot}%{_libexecdir}/mariadb-scripts-common
+install -p -m 755 %{SOURCE19} %{buildroot}%{_libexecdir}/mariadb-check-homedir
 
 # Install downstream version of tmpfiles
 install -D -p -m 0644 %{_vpath_builddir}/scripts/mariadb.tmpfiles.d %{buildroot}%{_tmpfilesdir}/%{majorname}.conf
@@ -1686,6 +1688,7 @@ fi
 %{_libexecdir}/mariadb-prepare-db-dir
 %{_libexecdir}/mariadb-check-socket
 %{_libexecdir}/mariadb-check-upgrade
+%{_libexecdir}/mariadb-check-homedir
 %{_libexecdir}/mariadb-scripts-common
 
 # Remember to also update the mariadb.tmpfiles.d.in file when updating these permissions
@@ -1851,6 +1854,15 @@ fi
 %endif
 
 %changelog
+* Fri Dec 18 2026 Michal Schorm <mschorm@redhat.com> - 3:10.11.20-3
+- Change mysql user HOME from '/var/lib/mysql' to '/' (CVE-2026-107814)
+- Add 'mariadb-check-homedir' startup warning for existing unsafe HOME
+
+* Fri Dec 18 2026 Michal Schorm <mschorm@redhat.com> - 3:10.11.20-2
+- Align service files with upstream MDEV-40629 / CVE-2026-107818 fix
+- Fix the service unable to start after the rebase to 10.11.20
+  ('@INSTALL_RUNDATADIR@' no longer defined by the 10.11.20 CMake, substituted as empty)
+
 * Wed Nov 18 2026 Michal Schorm <mschorm@redhat.com> - 3:10.11.20-1
 - Rebase to 10.11.20
 

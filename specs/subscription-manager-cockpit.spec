@@ -1,5 +1,5 @@
 Name: subscription-manager-cockpit
-Version: 21
+Version: 22
 Release: 1%{?dist}
 Summary: Subscription Manager Cockpit UI
 %if 0%{?suse_version}
@@ -41,7 +41,7 @@ Provides: bundled(npm(prop-types)) = 15.8.1
 Provides: bundled(npm(react)) = 18.3.1
 Provides: bundled(npm(react-dom)) = 18.3.1
 Provides: bundled(npm(scheduler)) = 0.23.2
-Provides: bundled(npm(tabbable)) = 6.5.1
+Provides: bundled(npm(tabbable)) = 6.5.3
 Provides: bundled(npm(tslib)) = 2.9.1
 
 %description
@@ -94,6 +94,9 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/*
 %{_datadir}/icons/hicolor/symbolic/apps/*.svg
 
 %changelog
+* Wed Dec 16 2026 Packit <hello@packit.dev> - 22-1
+- Bug fixes, dependency and translation updates
+
 * Fri Dec 04 2026 Packit <hello@packit.dev> - 21-1
 - translations and dependency updates
 

@@ -25,10 +25,10 @@
 %global ns_vendor    PHPUnit13
 %global php_home     %{_datadir}/php
 %global ver_major    13
-%global ver_minor    4
+%global ver_minor    5
 
 Name:           %{pk_project}%{ver_major}
-Version:        13.4.8
+Version:        13.5.4
 Release:        1%{?dist}
 Summary:        The PHP Unit Testing framework version %{ver_major}
 
@@ -43,16 +43,15 @@ Patch0:         %{name}-rpm.patch
 
 BuildArch:      noarch
 BuildRequires:  php(language) >= 8.4.1
-BuildRequires:  (php-composer(myclabs/deep-copy) >= 1.14.0            with php-composer(myclabs/deep-copy) <  2)
 BuildRequires:  (php-composer(phar-io/manifest) >= 2.0.4              with php-composer(phar-io/manifest) < 3)
 BuildRequires:  (php-composer(phar-io/version) >= 3.2.1               with php-composer(phar-io/version) <  4)
-BuildRequires:  (php-composer(phpunit/php-code-coverage) >= 14.5.2    with php-composer(phpunit/php-code-coverage) < 15)
+BuildRequires:  (php-composer(phpunit/php-code-coverage) >= 14.6.3    with php-composer(phpunit/php-code-coverage) < 15)
 BuildRequires:  (php-composer(phpunit/php-file-iterator) >= 7.0.2     with php-composer(phpunit/php-file-iterator) < 8)
 BuildRequires:  (php-composer(phpunit/php-invoker) >= 7.0.0           with php-composer(phpunit/php-invoker) < 8)
 BuildRequires:  (php-composer(phpunit/php-text-template) >= 6.0.1     with php-composer(phpunit/php-text-template) < 7)
 BuildRequires:  (php-composer(phpunit/php-timer) >= 9.0.0             with php-composer(phpunit/php-timer) < 10)
 BuildRequires:  (php-composer(sebastian/cli-parser) >= 5.0.1          with php-composer(sebastian/cli-parser) < 6)
-BuildRequires:  (php-composer(sebastian/comparator) >= 8.4            with php-composer(sebastian/comparator) < 9)
+BuildRequires:  (php-composer(sebastian/comparator) >= 8.4.1          with php-composer(sebastian/comparator) < 9)
 BuildRequires:  (php-composer(sebastian/diff) >= 9.0.1                with php-composer(sebastian/diff) < 10)
 BuildRequires:  (php-composer(sebastian/environment) >= 9.3.3         with php-composer(sebastian/environment) < 10)
 BuildRequires:  (php-composer(sebastian/exporter) >= 8.2.1            with php-composer(sebastian/exporter) < 9)
@@ -63,6 +62,7 @@ BuildRequires:  (php-composer(sebastian/object-enumerator) >= 8.1.0   with php-c
 BuildRequires:  (php-composer(sebastian/recursion-context) >= 8.0.1   with php-composer(sebastian/recursion-context) < 9)
 BuildRequires:  (php-composer(sebastian/type) >= 7.0.2                with php-composer(sebastian/type) < 8)
 BuildRequires:  (php-composer(sebastian/version) >= 7.0.2             with php-composer(sebastian/version) < 8)
+BuildRequires:  (php-composer(sebastian/version-requirement) >= 1.0.0 with php-composer(sebastian/version-requirement) < 2)
 BuildRequires:  (php-composer(staabm/side-effects-detector) >= 1.0.5  with php-composer(staabm/side-effects-detector) < 2)
 BuildRequires:  php-dom
 BuildRequires:  php-json
@@ -81,16 +81,15 @@ BuildRequires:  php-fedora-autoloader-devel >= 1.0.0
 #        "ext-libxml": "*",
 #        "ext-mbstring": "*",
 #        "ext-xmlwriter": "*",
-#        "myclabs/deep-copy": "^1.14.0",
 #        "phar-io/manifest": "^2.0.4",
 #        "phar-io/version": "^3.2.1",
-#        "phpunit/php-code-coverage": "^14.5.2",
+#        "phpunit/php-code-coverage": "^14.6.3",
 #        "phpunit/php-file-iterator": "^7.0.2",
 #        "phpunit/php-invoker": "^7.0.0",
 #        "phpunit/php-text-template": "^6.0.1",
 #        "phpunit/php-timer": "^9.0.0",
 #        "sebastian/cli-parser": "^5.0.1",
-#        "sebastian/comparator": "^8.4",
+#        "sebastian/comparator": "^8.4.1",
 #        "sebastian/diff": "^9.0.1",
 #        "sebastian/environment": "^9.3.3",
 #        "sebastian/exporter": "^8.2.1",
@@ -101,6 +100,7 @@ BuildRequires:  php-fedora-autoloader-devel >= 1.0.0
 #        "sebastian/recursion-context": "^8.0.1",
 #        "sebastian/type": "^7.0.2",
 #        "sebastian/version": "^7.0.2",
+#        "sebastian/version-requirement": "^1.0.0",
 #        "staabm/side-effects-detector": "^1.0.5"
 Requires:       php(language) >= 8.4.1
 Requires:       php-cli
@@ -109,16 +109,15 @@ Requires:       php-json
 Requires:       php-libxml
 Requires:       php-mbstring
 Requires:       php-xmlwriter
-Requires:       (php-composer(myclabs/deep-copy) >= 1.14.0            with php-composer(myclabs/deep-copy) <  2)
 Requires:       (php-composer(phar-io/manifest) >= 2.0.4              with php-composer(phar-io/manifest) < 3)
 Requires:       (php-composer(phar-io/version) >= 3.2.1               with php-composer(phar-io/version) < 4)
-Requires:       (php-composer(phpunit/php-code-coverage) >= 14.5.2    with php-composer(phpunit/php-code-coverage) < 15)
+Requires:       (php-composer(phpunit/php-code-coverage) >= 14.6.3    with php-composer(phpunit/php-code-coverage) < 15)
 Requires:       (php-composer(phpunit/php-file-iterator) >= 7.0.2     with php-composer(phpunit/php-file-iterator) < 8)
 Requires:       (php-composer(phpunit/php-invoker) >= 7.0.0           with php-composer(phpunit/php-invoker) < 8)
 Requires:       (php-composer(phpunit/php-text-template) >= 6.0.1     with php-composer(phpunit/php-text-template) < 7)
 Requires:       (php-composer(phpunit/php-timer) >= 9.0.0             with php-composer(phpunit/php-timer) < 10)
 Requires:       (php-composer(sebastian/cli-parser) >= 5.0.1          with php-composer(sebastian/cli-parser) < 6)
-Requires:       (php-composer(sebastian/comparator) >= 8.4            with php-composer(sebastian/comparator) < 9)
+Requires:       (php-composer(sebastian/comparator) >= 8.4.1          with php-composer(sebastian/comparator) < 9)
 Requires:       (php-composer(sebastian/diff) >= 9.0.1                with php-composer(sebastian/diff) < 10)
 Requires:       (php-composer(sebastian/environment) >= 9.3.3         with php-composer(sebastian/environment) < 10)
 Requires:       (php-composer(sebastian/exporter) >= 8.2.1            with php-composer(sebastian/exporter) < 9)
@@ -129,6 +128,7 @@ Requires:       (php-composer(sebastian/object-enumerator) >= 8.1.0   with php-c
 Requires:       (php-composer(sebastian/recursion-context) >= 8.0.1   with php-composer(sebastian/recursion-context) < 9)
 Requires:       (php-composer(sebastian/type) >= 7.0.2                with php-composer(sebastian/type) < 8)
 Requires:       (php-composer(sebastian/version) >= 7.0.2             with php-composer(sebastian/version) < 8)
+Requires:       (php-composer(sebastian/version-requirement) >= 1.0.0 with php-composer(sebastian/version-requirement) < 2)
 Requires:       (php-composer(staabm/side-effects-detector) >= 1.0.5  with php-composer(staabm/side-effects-detector) < 2)
 # recommends latest versions
 Recommends:     phpunit13
@@ -190,8 +190,8 @@ cat << 'EOF' | tee -a src/autoload.php
     '%{php_home}/SebastianBergmann/RecursionContext8/autoload.php',
     '%{php_home}/SebastianBergmann/Type7/autoload.php',
     '%{php_home}/SebastianBergmann/Version7/autoload.php',
+    '%{php_home}/SebastianBergmann/VersionRequirement1/autoload.php',
     '%{php_home}/staabm/SideEffectsDetector/autoload.php',
-    '%{php_home}/DeepCopy/autoload.php',
     '%{php_home}/PharIo/Manifest2/autoload.php',
     '%{php_home}/PharIo/Version3/autoload.php',
     __DIR__ . '/Framework/Assert/Functions.php',
@@ -265,15 +265,21 @@ ln -s %{name} %{buildroot}%{_bindir}/phpunit
 %if %{with tests}
 %check
 # ignore tests relying on git layout
+IGNORE="testIsInitialized|testExclusionOfFileCanBeQueried"
+IGNORE="$IGNORE|testTestRunHistoryFileIsLocatedNextToTheScriptThatIsRunning"
+IGNORE="$IGNORE|testNamesThePharThatPhpunitIsRunFromAndItsChecksum"
+IGNORE="$IGNORE|testNamesTheBootstrapClassesOfExtensionsAndThePharsInTheDirectoryForExtensions"
+
 DEV='-d display_errors=1 -d display_startup_errors=1 -d error_reporting=-1 -d zend.assertions=1 -d memory_limit=-1'
-OPT='--filter "^((?!(testIsInitialized|testExclusionOfFileCanBeQueried|testTestRunHistoryFileIsLocatedNextToTheScriptThatIsRunning)).)*$" --testsuite=unit --no-coverage'
 sed -e 's:@PATH@:%{buildroot}%{php_home}/%{ns_vendor}:' -i tests/bootstrap.php
 sed -e 's:%{php_home}/%{ns_vendor}:%{buildroot}%{php_home}/%{ns_vendor}:' -i phpunit
 
 ret=0
 for cmd in php php84 php85 php86; do
   if which $cmd; then
-     $cmd $DEV ./phpunit $OPT || ret=1
+    $cmd $DEV ./phpunit \
+       --filter "^((?!($IGNORE)).)*$" \
+       --testsuite=unit --no-coverage || ret=1
   fi
 done
 exit $ret
@@ -292,6 +298,21 @@ exit $ret
 
 
 %changelog
+* Wed Dec 16 2026 Remi Collet <remi@remirepo.net> - 13.5.4-1
+- update to 13.5.4
+- drop dependency on myclabs/deep-copy
+- raise dependency on phpunit/php-code-coverage 14.6.1
+- raise dependency on sebastian/comparator 8.4.1
+
+* Tue Dec  8 2026 Remi Collet <remi@remirepo.net> - 13.5.2-1
+- update to 13.5.2
+- raise dependency on phpunit/php-code-coverage 14.6.1
+
+* Fri Dec  4 2026 Remi Collet <remi@remirepo.net> - 13.5.0-1
+- update to 13.5.0
+- raise dependency on phpunit/php-code-coverage 14.6.0
+- add dependency on sebastian/version-requirement 1.0.0
+
 * Sat Nov 21 2026 Remi Collet <remi@remirepo.net> - 13.4.8-1
 - update to 13.4.8
 

@@ -1,6 +1,6 @@
 Name:           python-sphinx-theme-alabaster
-Version:        0.7.16
-Release:        %autorelease -b 3
+Version:        1.0.0
+Release:        %autorelease
 Summary:        Configurable sidebar-enabled Sphinx theme
 
 License:        BSD-3-Clause

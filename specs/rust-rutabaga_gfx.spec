@@ -5,7 +5,7 @@
 %global crate rutabaga_gfx
 
 Name:           rust-rutabaga_gfx
-Version:        0.1.75
+Version:        0.1.76~libkrun.1
 Release:        %autorelease
 Summary:        Cross-platform, open-source, Rust-based graphics paravirtualization
 
@@ -91,7 +91,7 @@ use the "virgl_renderer" feature of the "%{crate}" crate.
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep
-%autosetup -n %{crate}-%{version} -p1
+%autosetup -n %{crate}-%{version_no_tilde} -p1
 %cargo_prep
 
 %generate_buildrequires

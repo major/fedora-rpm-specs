@@ -48,12 +48,6 @@
 %global skip_install_rpath ON
 %endif
 
-%if 0%{?suse_version}
-%global pkg_name lib%{pkg_library_name}%{pkg_library_version}%{pkg_suffix}
-%else
-%global pkg_name %{NAME}
-%endif
-
 %global toolchain rocm
 # hipcc does not support some clang flags
 %global build_cxxflags %(echo %{optflags} | sed -e 's/-fstack-protector-strong/-Xarch_host -fstack-protector-strong/' -e 's/-fcf-protection/-Xarch_host -fcf-protection/' -e 's/-mtls-dialect=gnu2//')
@@ -92,7 +86,7 @@
 %global _binary_payload w7T0.xzdio
 
 # Use ninja if it is available
-%if 0%{?fedora} || 0%{?suse_version}
+%if 0%{?fedora}
 %bcond_without ninja
 %else
 %bcond_with ninja
@@ -135,7 +129,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        2%{?dist}
+Release:        %autorelease
 %endif
 Summary:        SPARSE implementation for ROCm
 License:        MIT
@@ -146,6 +140,9 @@ Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{up
 BuildRequires:  chrpath
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
+BuildRequires:  gcc-gfortran
+BuildRequires:  gtest-devel
+BuildRequires:  python3dist(pyyaml)
 BuildRequires:  rocblas%{pkg_suffix}-devel
 BuildRequires:  rocm-cmake%{pkg_suffix}
 BuildRequires:  rocm-comgr%{pkg_suffix}-devel
@@ -164,26 +161,10 @@ BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  libomp-devel
 BuildRequires:  rocblas%{pkg_suffix}-devel
 
-%if 0%{?suse_version}
-BuildRequires:  gcc-fortran
-BuildRequires:  gtest
-BuildRequires:  %{python_module PyYAML}
-%else
-BuildRequires:  gcc-gfortran
-BuildRequires:  gtest-devel
-BuildRequires:  python3dist(pyyaml)
-%endif
-
 %endif
 
 %if %{with ninja}
-%if 0%{?fedora}
 BuildRequires:  ninja-build
-%endif
-%if 0%{?suse_version}
-BuildRequires:  ninja
-%define __builder ninja
-%endif
 %endif
 
 Provides:       rocsparse%{pkg_suffix} = %{version}-%{release}
@@ -202,19 +183,9 @@ ROCm runtime and toolchains. rocSPARSE is created using
 the HIP programming language and optimized for AMD's
 latest discrete GPUs.
 
-%if 0%{?suse_version}
-%package -n %{pkg_name}
-Summary:        Shared libraries for %{name}
-
-%description -n %{pkg_name}
-%{summary}
-
-%ldconfig_scriptlets -n %{pkg_name}
-%endif
-
 %package devel
 Summary:        Libraries and headers for %{name}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
 
 %description devel
@@ -272,17 +243,12 @@ chrpath -r %{pkg_prefix}/%{pkg_libdir} %{buildroot}%{pkg_prefix}/%{pkg_libdir}/l
 %check
 %if %{with test}
 %if %{with check}
-%if 0%{?suse_version}
-export LD_LIBRARY_PATH=%{__builddir}/library:$LD_LIBRARY_PATH
-%{__builddir}/clients/staging/rocsparse-test
-%else
 export LD_LIBRARY_PATH=%{_vpath_builddir}/library:$LD_LIBRARY_PATH
 %{_vpath_builddir}/clients/staging/rocsparse-test
 %endif
 %endif
-%endif
 
-%files -n %{pkg_name}
+%files
 %doc README.md
 %license LICENSE.md
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}{,.*}
@@ -302,126 +268,4 @@ export LD_LIBRARY_PATH=%{_vpath_builddir}/library:$LD_LIBRARY_PATH
 %endif
 
 %changelog
-* Sun Dec 13 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
-- Disable device debugging
-
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sat Oct 10 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Sat Aug 8 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Sat Jun 20 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-5
-- merge compat changes
-
-* Mon Apr 20 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Generate suse package name
-
-* Fri Mar 6 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Change --with gitcommit to preview
-
-* Sat Feb 14 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Fix whitespace
-
-* Sat Jan 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Mon Dec 22 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-5
-- Add --with compat
-
-* Mon Nov 24 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-4
-- Fix -test subpackage
-
-* Thu Nov 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-3
-- Remove dir tags
-
-* Fri Nov 7 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Better handling of shared library on opensuse
-
-* Thu Oct 30 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Sat Oct 11 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.2-1
-- Update to 7.0.2
-
-* Sat Sep 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-8
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-7
-- Simplify file removal
-
-* Sat Aug 16 2025 Egbert Eich <eich@suse.com> - 6.4.2-6
-- Fix dependency on SUSE when test is enabled.
-
-* Fri Aug 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-5
-- Build --with test on SUSE
-
-* Wed Jul 30 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-4
-- Remove -mtls-dialect cflag
-
-* Mon Jul 28 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-3
-- Remove experimental gfx950
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Tue Jul 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.2-1
-- Update to 6.4.2
-
-* Tue Jun 17 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-6
-- Fix install of matrices on suse
-
-* Sun Jun 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-5
-- Remove suse check of ldconfig
-
-* Mon May 12 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-4
-- Add experimental gfx950
-
-* Fri May 2 2025 Tim Flink <tflink@fedoraproject.org> - 6.4.0-3
-- include downloaded matrix files for test subpackage
-
-* Tue Apr 29 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-2
-- Improve testing for suse
-
-* Fri Apr 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Thu Apr 10 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-3
-- Reenable ninja
-
-* Wed Feb 12 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-2
-- Remove multi build
-- Fix SLE 15.6
-
-* Wed Jan 29 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-1
-- Update to 6.3.2
-
-* Mon Jan 20 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-4
-- multithread compress
-
-* Sat Jan 18 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Tue Jan 14 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- build requires gcc-c++
-
-* Mon Dec 9 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Sun Nov 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
+%autochangelog

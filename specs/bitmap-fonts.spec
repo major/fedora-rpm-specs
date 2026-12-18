@@ -8,7 +8,7 @@ BuildRequires: make
 %global fontconf 66-%{fontname}
 
 Version: 0.3
-Release: 55%{?dist}
+Release: 56%{?dist}
 License: GPL-2.0-only AND MIT AND LicenseRef-Lucida
 
 %global foundry           Bitmap
@@ -139,6 +139,10 @@ Source16: 66-bitmap-fixed-opentype.conf
 Source17: 66-bitmap-lucida-typewriter.conf
 Source18: 66-bitmap-lucida-typewriter-opentype.conf
 
+# Upstream X.Org bh-lucidatypewriter-75dpi commit 0111838d310b:
+# AVERAGE_WIDTH must be an unquoted INT32 per XLFD 3.2, not a string.
+Patch0:   bitmap-fonts-fix-average-width-type.patch
+
 Name:     bitmap-fonts
 Summary:  Selected set of bitmap fonts
 %description
@@ -183,6 +187,7 @@ Meta-package for installing all font families of opentype bitmap.
 
 %prep
 %setup -q -a 1
+%patch -P 0 -p1
 cp -p %{SOURCE2} .
 cp -p %{SOURCE3} .
 
@@ -220,6 +225,9 @@ gzip *.pcf fixfont-3.5/*.pcf
 %fontfiles -a
 
 %changelog
+* Wed Dec 16 2026 Dominik Röttsches <drott@google.com> - 0.3-56
+- Fix AVERAGE_WIDTH property type in lutBS19.bdf and lutRS19.bdf (INT32, not string)
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.3-55
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

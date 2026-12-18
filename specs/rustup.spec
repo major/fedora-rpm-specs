@@ -1,8 +1,7 @@
-# disable tests until they are adapted for Rust 1.100 builddir layout changes 
-%bcond check 0
+%bcond check 1
 
 Name:           rustup
-Version:        1.29.3
+Version:        1.29.4
 Release:        %autorelease
 Summary:        Manage multiple rust installations with ease
 
@@ -56,7 +55,7 @@ Patch:          0003-Remove-unused-tracing-support.patch
 # * remove unused git-based versioning and unnecessary "git-testament" dependency
 Patch:          0004-Remove-unused-git-based-versioning.patch
 # * Disable tests/suite/static_roots to avoid a few dev-deps
-Patch:          0006-Disable-tests-suite-static_roots.patch
+Patch:          0005-Disable-tests-suite-static_roots.patch
 
 ExcludeArch:    %{ix86}
 
@@ -80,7 +79,7 @@ Manage multiple rust installations with ease.}
 %{cargo_license -f no-self-update} > LICENSE.dependencies
 
 %install
-install -Dpm 0755 target/rpm/rustup-init -t %{buildroot}/%{_bindir} 
+install -Dpm 0755 target/rpm/rustup-init -t %{buildroot}/%{_bindir}
 
 # generate and install shell completions
 cp -pav target/rpm/rustup-init target/rpm/rustup
@@ -95,9 +94,15 @@ install -Dpm 0644 _rustup -t %{buildroot}/%{zsh_completions_dir}
 %if %{with check}
 %check
 # * skip tests that require internet access
+# * skip tests for self-update
 # * skip tests for the "rustup" binary that is not built in this package
 # * skip harmless test failures due to mismatch with the "platforms" crate
-%cargo_test -f test -- -- --skip suite::cli_exact::check_updates --skip suite::cli_ui::rustup_ui_doc_text_tests --skip suite::known_tuples::gen_known_tuples
+%{shrink: %cargo_test -f test -- --
+    --skip suite::cli_exact::check_updates
+    --skip suite::cli_self_upd::
+    --skip suite::cli_ui::rustup_ui_doc_text_tests
+    --skip suite::known_tuples::gen_known_tuples
+}
 %endif
 
 %files

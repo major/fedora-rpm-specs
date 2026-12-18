@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %global srcname jane-street-headers
 
 # This package creates no ELF files, but cannot be noarch since the install
@@ -11,6 +8,9 @@ Name:           ocaml-%{srcname}
 Version:        0.17.0
 Release:        %autorelease
 Summary:        Jane Street header files
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 License:        MIT
 URL:            https://github.com/janestreet/jane-street-headers

@@ -5,7 +5,7 @@
 %global crate mesa3d_util
 
 Name:           rust-mesa3d_util
-Version:        0.1.75
+Version:        0.1.76~libkrun.0
 Release:        %autorelease
 Summary:        Utility crate part of Mesa3D project
 
@@ -46,7 +46,7 @@ use the "default" feature of the "%{crate}" crate.
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep
-%autosetup -n %{crate}-%{version} -p1
+%autosetup -n %{crate}-%{version_no_tilde} -p1
 %cargo_prep
 
 %generate_buildrequires

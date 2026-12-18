@@ -44,7 +44,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        2%{?dist}
 %endif
 Summary:        ROCm RPM macros
 License:        GPL-2.0-or-later
@@ -162,6 +162,9 @@ cp -p modules/* %{buildroot}%{_datadir}/modulefiles/rocm/
 %endif
 
 %changelog
+* Wed Dec 16 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
+- Add gfx942 to hipblaslt set
+
 * Fri Nov 27 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
 - Update to 10.2
 

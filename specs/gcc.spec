@@ -2182,7 +2182,7 @@ for crossarch in %{cross_targets}; do
 
   # Workaround for Fedora/ELN cross-binutils providing *-linux-gnu-{as,ld} etc.
   # programs rather then the RHEL *-redhat-linux-{as,ld} etc.
-%if %{?fedora:1}%{?eln:1}
+%if 0%{?fedora:1}%{?eln:1}
   ALTCROSS=`echo $crossarch | sed 's/redhat-linux/linux-gnu/;s/ppc64le/powerpc64le/'`
   for i in as ld ld.bfd nm strip; do
     ln -sf ../../../../bin/${ALTCROSS}-$i \

@@ -9,7 +9,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-benchmark
 Version:        1.7
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        Benchmarking module for OCaml
 
 License:        LGPL-3.0-only WITH OCaml-LGPL-linking-exception
@@ -51,6 +51,9 @@ developing applications that use %{name}.
 
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 1.7-11
+- OCaml 5.5.2 rebuild
+
 * Thu Sep 17 2026 Richard W.M. Jones <rjones@redhat.com> - 1.7-10
 - Bump and rebuild
 

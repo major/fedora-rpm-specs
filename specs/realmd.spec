@@ -1,6 +1,6 @@
 Name:    realmd
 Version: 0.17.1
-Release: 21%{?dist}
+Release: 22%{?dist}
 Summary: Kerberos realm enrollment service
 License: LGPL-2.1-or-later
 URL:     https://gitlab.freedesktop.org/realmd/realmd
@@ -43,6 +43,9 @@ Patch0034: 0017-Fix-gboolean-typo-use-FALSE-TRUE-for-false-true.patch
 Patch0035: 0018-tests-Add-delegated-user-join-leave-test.patch
 Patch0036: 0019-Add-GitLab-CI-CD-pipeline-configuration.patch
 Patch0037: 0020-Tests-realmd-testcase-set-8.patch
+Patch0038: 0001-service-protect-g_source_destroy-and-g_source_unref.patch
+Patch0039: 0002-service-use-hostname-to-connect-to-LDAP.patch
+Patch0040: 0003-man-page-update.patch
 
 BuildRequires: make
 BuildRequires: gcc
@@ -129,6 +132,10 @@ make check
 %doc ChangeLog
 
 %changelog
+* Wed Dec 16 2026 Sumit Bose <sbose@redhat.com> - 0.17.1-22
+- Fix for CVE-2026-3127
+  Resolves: rhbz#2599837
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.17.1-21
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -4,7 +4,7 @@
 Summary:        Utility to clone and restore a partition
 Name:           partclone
 Version:        0.3.56
-Release:        2%{?dist}
+Release:        3%{?dist}
 # Partclone itself is GPL-2.0-or-later but uses other source codes, breakdown:
 # GPL-3.0-or-later: fail-mbr/fail-mbr.S
 # BSD-2-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-3.0-or-later: src/btrfs*
@@ -132,6 +132,9 @@ make check || { cat tests/test-suite.log; exit 1; }
 %{_mandir}/man8/%{name}*.8*
 
 %changelog
+* Thu Dec 17 2026 Tom Callaway <spot@fedoraproject.org> - 0.3.56-3
+- Rebuild for ntfs-3g 2026.12.17 (SONAME 93)
+
 * Mon Dec 07 2026 Richard W.M. Jones <rjones@redhat.com> - 0.3.56-2
 - Rebuild for ntfs-3g 2026.11.30 (SONAME 92)
 

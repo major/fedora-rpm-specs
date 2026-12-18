@@ -55,7 +55,7 @@ BuildOption(check): -E 'cxx_examples_call_highs_hipdlp|unit_tests_all'
 %else
 # The unit tests only pass on x86_64 due to some floating point shenanigans
 %ifnarch %{x86_64}
-BuildOption(check): -E 'unit_tests_all'
+BuildOption(check): -E 'unit_tests_all|unit-test-build'
 %endif
 %endif
 

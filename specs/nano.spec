@@ -7,8 +7,8 @@
 
 Summary:         A small text editor
 Name:            nano
-Version:         9.3
-Release:         2%{?dist}
+Version:         9.4
+Release:         1%{?dist}
 License:         GPL-3.0-or-later
 URL:             https://www.nano-editor.org
 
@@ -131,6 +131,9 @@ install -Dpm 0644 %{SOURCE13} %{buildroot}%{_datadir}/fish/vendor_conf.d/%{basen
 
 
 %changelog
+* Thu Dec 17 2026 Lukáš Zaoral <lzaoral@redhat.com> - 9.4-1
+- rebase to the latest upstream version (rhbz#2601635)
+
 * Fri Oct 23 2026 Jakub Jelen <jjelen@redhat.com> - 9.3-2
 - Verify upstream source signatures with openpgpverify
 

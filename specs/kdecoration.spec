@@ -1,7 +1,7 @@
 Name:    kdecoration
 Summary: A plugin-based library to create window decorations
 Version: 6.8.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: LGPL-3.0-only AND LGPL-2.1-only AND CC0-1.0
 URL:     https://invent.kde.org/plasma/kdecoration
@@ -41,14 +41,14 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %cmake_install
 # create/own plugin dir
 mkdir -p %{buildroot}%{_kf6_qtplugindir}/org.kde.kdecoration2/
+%find_lang %{name}
 
-%files
+%files -f %{name}.lang
 %license LICENSES/*.txt
 %{_kf6_libdir}/libkdecorations3.so.6
 %{_kf6_libdir}/libkdecorations3.so.%{version}
 %{_kf6_libdir}/libkdecorations3private.so.2
 %{_kf6_libdir}/libkdecorations3private.so.%{version}
-%{_datadir}/locale/*/LC_MESSAGES/kdecoration.mo
 
 %files devel
 %{_kf6_libdir}/libkdecorations3.so
@@ -58,6 +58,9 @@ mkdir -p %{buildroot}%{_kf6_qtplugindir}/org.kde.kdecoration2/
 %{_includedir}/KDecoration3
 
 %changelog
+* Wed Dec 16 2026 Rajeesh KV <rajeeshknambiar@gmail.com> - 6.8.4-2
+- Install locale messages using find_lang to respect _install_langs
+
 * Tue Dec 01 2026 Steve Cossette <farchord@gmail.com> - 6.8.4-1
 - 6.8.4
 

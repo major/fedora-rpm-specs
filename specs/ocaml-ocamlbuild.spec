@@ -10,7 +10,7 @@ ExcludeArch: %{ix86}
 
 Name:          ocaml-ocamlbuild
 Version:       0.16.1
-Release:       8%{?dist}
+Release:       9%{?dist}
 
 Summary:       Build tool for OCaml libraries and programs
 
@@ -107,6 +107,9 @@ popd
 
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 0.16.1-9
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.16.1-8
 - OCaml 5.5.1 rebuild
 

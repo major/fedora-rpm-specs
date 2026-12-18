@@ -1,7 +1,7 @@
 Name:     ntfs-3g-system-compression
 Summary:  NTFS-3G plugin for reading "system compressed" files
 Version:  1.1
-Release:  6%{?dist}
+Release:  7%{?dist}
 License:  GPL-2.0-or-later
 URL:      https://github.com/ebiggers/ntfs-3g-system-compression
 Source:   %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
@@ -47,6 +47,9 @@ rm -rf %{buildroot}%{_libdir}/ntfs-3g/*.la
 %{_libdir}/ntfs-3g/ntfs-plugin-80000017.so
 
 %changelog
+* Thu Dec 17 2026 Tom Callaway <spot@fedoraproject.org> - 1.1-7
+- Rebuild for ntfs-3g 2026.12.17 (SONAME 93)
+
 * Mon Dec 07 2026 Richard W.M. Jones <rich@annexia.org> - 1.1-6
 - Rebuild for ntfs-3g 2026.11.30 (SONAME 92)
 

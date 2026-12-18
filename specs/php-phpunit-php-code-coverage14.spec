@@ -23,7 +23,7 @@
 %global ver_minor    6
 
 Name:           php-%{pk_vendor}-%{pk_project}%{ver_major}
-Version:        14.6.0
+Version:        14.6.3
 Release:        1%{?dist}
 Summary:        PHP code coverage information, version %{ver_major}
 
@@ -49,7 +49,7 @@ BuildRequires:  (php-composer(nikic/php-parser)                   >= 5.10.0 with
 # temp for RPM_NIKIC_PHP_PARSER_VERSION
 BuildRequires:   php-nikic-php-parser5 >= 5.8.0-3
 BuildRequires:  (php-composer(phpunit/php-text-template)          >= 6.0.1  with php-composer(phpunit/php-text-template)          < 7)
-BuildRequires:  (php-composer(sebastian/complexity)               >= 6.0    with php-composer(sebastian/complexity)               < 7)
+BuildRequires:  (php-composer(sebastian/complexity)               >= 6.0.1  with php-composer(sebastian/complexity)               < 7)
 BuildRequires:  (php-composer(sebastian/environment)              >= 9.3.3  with php-composer(sebastian/environment)              < 10)
 BuildRequires:  (php-composer(sebastian/git-state)                >= 1.1.0  with php-composer(sebastian/git-state)                < 2)
 BuildRequires:  (php-composer(sebastian/lines-of-code)            >= 5.0.2  with php-composer(sebastian/lines-of-code)            < 6)
@@ -61,8 +61,8 @@ BuildRequires:  php-mbstring
 BuildRequires:  php-tokenizer
 BuildRequires:  php-xmlwriter
 # From composer.json, "require-dev": {
-#        "phpunit/phpunit": "^13.4.6"
-BuildRequires:  phpunit13 >=  13.4.6
+#        "phpunit/phpunit": "^13.5.2"
+BuildRequires:  phpunit13 >=  13.5.2
 BuildRequires:  php-xdebug
 %endif
 
@@ -74,7 +74,7 @@ BuildRequires:  php-xdebug
 #        "ext-xmlwriter": "*",
 #        "nikic/php-parser": "^5.10.0",
 #        "phpunit/php-text-template": "^6.0.1",
-#        "sebastian/complexity": "^6.0",
+#        "sebastian/complexity": "^6.0.1",
 #        "sebastian/environment": "^9.3.3",
 #        "sebastian/git-state": "^1.1.0",
 #        "sebastian/lines-of-code": "^5.0.2",
@@ -86,7 +86,7 @@ Requires:       php-mbstring
 Requires:       php-xmlwriter
 Requires:       (php-composer(nikic/php-parser)                   >= 5.10.0 with php-composer(nikic/php-parser)                   < 6)
 Requires:       (php-composer(phpunit/php-text-template)          >= 6.0.1  with php-composer(phpunit/php-text-template)          < 7)
-Requires:       (php-composer(sebastian/complexity)               >= 6.0    with php-composer(sebastian/complexity)               < 7)
+Requires:       (php-composer(sebastian/complexity)               >= 6.0.1  with php-composer(sebastian/complexity)               < 7)
 Requires:       (php-composer(sebastian/environment)              >= 9.3.3  with php-composer(sebastian/environment)              < 10)
 Requires:       (php-composer(sebastian/git-state)                >= 1.1.0  with php-composer(sebastian/git-state)                < 2)
 Requires:       (php-composer(sebastian/lines-of-code)            >= 5.0.2  with php-composer(sebastian/lines-of-code)            < 6)
@@ -202,6 +202,13 @@ exit $ret
 
 
 %changelog
+* Wed Dec 16 2026 Remi Collet <remi@remirepo.net> - 14.6.3-1
+- update to 14.6.3
+- raise dependency on sebastian/complexity 6.0.1
+
+* Tue Dec  8 2026 Remi Collet <remi@remirepo.net> - 14.6.1-1
+- update to 14.6.1
+
 * Fri Dec  4 2026 Remi Collet <remi@remirepo.net> - 14.6.0-1
 - update to 14.6.0
 - raise dependency on nikic/php-parser 5.10.0

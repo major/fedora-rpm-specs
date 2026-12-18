@@ -1,8 +1,10 @@
+%global mingw_build_ucrt64 1
+
 %{?mingw_package_header}
 
 Name:           mingw-libtasn1
 Version:        4.21.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        MinGW Windows libtasn1 library
 
 # The libtasn1 library is LGPLv2+, utilities are GPLv3+;
@@ -20,6 +22,9 @@ BuildRequires:  mingw32-gcc
 
 BuildRequires:  mingw64-filesystem >= 98
 BuildRequires:  mingw64-gcc
+
+BuildRequires:  ucrt64-filesystem >= 98
+BuildRequires:  ucrt64-gcc
 
 BuildRequires:  bison
 
@@ -54,6 +59,18 @@ Distinguished Encoding Rules (DER, as per X.690) encoding and decoding functions
 This package contains the MinGW Windows cross compiled libtasn1 library.
 
 
+%package -n ucrt64-libtasn1
+Summary:        Ucrt Windows libtasn1 library
+Requires:       pkgconfig
+
+%description -n ucrt64-libtasn1
+A library that provides Abstract Syntax Notation One (ASN.1, as specified
+by the X.680 ITU-T recommendation) parsing and structures management, and
+Distinguished Encoding Rules (DER, as per X.690) encoding and decoding functions.
+
+This package contains the Ucrt Windows cross compiled libtasn1 library.
+
+
 %?mingw_debug_package
 
 
@@ -72,14 +89,18 @@ This package contains the MinGW Windows cross compiled libtasn1 library.
 # Remove documentation
 rm -rf %{buildroot}%{mingw32_datadir}/info/
 rm -rf %{buildroot}%{mingw64_datadir}/info/
+rm -rf %{buildroot}%{ucrt64_datadir}/info/
 rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{ucrt64_mandir}
 # Remove .la and .def files
 rm -f %{buildroot}%{mingw32_libdir}/{*.la,*.def}
 rm -f %{buildroot}%{mingw64_libdir}/{*.la,*.def}
+rm -f %{buildroot}%{ucrt64_libdir}/{*.la,*.def}
 # Remove utilities
 rm -f %{buildroot}%{mingw32_bindir}/*.exe
 rm -f %{buildroot}%{mingw64_bindir}/*.exe
+rm -f %{buildroot}%{ucrt64_bindir}/*.exe
 
 
 %files -n mingw32-libtasn1
@@ -96,8 +117,18 @@ rm -f %{buildroot}%{mingw64_bindir}/*.exe
 %{mingw64_libdir}/libtasn1.dll.a
 %{mingw64_libdir}/pkgconfig/libtasn1.pc
 
+%files -n ucrt64-libtasn1
+%license COPYING COPYING.LESSERv2
+%{ucrt64_bindir}/libtasn1-6.dll
+%{ucrt64_includedir}/libtasn1.h
+%{ucrt64_libdir}/libtasn1.dll.a
+%{ucrt64_libdir}/pkgconfig/libtasn1.pc
+
 
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 4.21.0-4
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.21.0-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

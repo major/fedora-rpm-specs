@@ -10,7 +10,7 @@
 Name:           qbs
 # qbs was previously packaged as part of qt-creator, using the qt-creator version, hence the epoch bump
 Epoch:          1
-Version:        3.4.0
+Version:        3.4.1
 Release:        1%{?dist}
 Summary:        Cross platform build tool
 # Fails to build on i686
@@ -153,6 +153,9 @@ rm %{buildroot}%{_bindir}/clang-format-test
 
 
 %changelog
+* Thu Dec 17 2026 Sandro Mani <manisandro@gmail.com> - 1:3.4.1-1
+- Update to 3.4.1
+
 * Wed Nov 25 2026 Sandro Mani <manisandro@gmail.com> - 1:3.4.0-1
 - Update to 3.4.0
 

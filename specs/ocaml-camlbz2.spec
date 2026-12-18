@@ -1,11 +1,8 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %global giturl  https://gitlab.com/irill/camlbz2
 
 Name:           ocaml-camlbz2
 Version:        0.8.0
-Release:        15%{?dist}
+Release:        16%{?dist}
 Summary:        OCaml bindings for bzip2
 
 License:        LGPL-3.0-or-later WITH OCaml-LGPL-linking-exception
@@ -16,6 +13,9 @@ Source:         %{giturl}/-/archive/%{version}/camlbz2-%{version}.tar.gz
 Patch:          %{name}-io-h.patch
 # We do not need the stdlib-shims forward compatibility package
 Patch:          %{name}-shims.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  ocaml
@@ -51,6 +51,9 @@ rm src/io.h
 %files devel -f .ofiles-devel
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 0.8.0-16
+- OCaml 5.5.2 rebuild
+
 * Wed Sep 16 2026 Richard W.M. Jones <rjones@redhat.com> - 0.8.0-15
 - Bump and rebuild
 

@@ -6,7 +6,7 @@
 Name: perl-%{FullName}
 Summary: SVG support for Perl PDF::API2 and similar
 License: BSD-2-Clause
-Version: 1.000
+Version: 1.001
 Release: %autorelease
 Source: %{metacpan}/%{FullName}-%{version}.tar.gz
 Url: https://metacpan.org/release/%{FullName}
@@ -54,6 +54,8 @@ to be placed in a PDF document.
 
 This module is intended to be used with PDF::Builder, PDF::API2 and
 other compatible perl PDF packages.
+
+Note that a subset of SVG is supported, which is suitable for most purposes.
 
 %prep
 %setup -q -n %{FullName}-%{version}

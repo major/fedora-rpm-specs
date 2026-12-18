@@ -1,3 +1,5 @@
+%global mingw_build_ucrt64 1
+
 %{?mingw_package_header}
 
 %global underscore_version %(echo %{version} | sed 's/\\./_/g')
@@ -6,7 +8,7 @@
 
 Name:           mingw-icu
 Version:        78.3
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MinGW compilation of International Components for Unicode Tools
 
 License:        Unicode-DFS-2016 AND BSD-2-Clause AND BSD-3-Clause AND LicenseRef-Fedora-Public-Domain
@@ -31,6 +33,11 @@ BuildRequires:  mingw64-filesystem
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-gcc-c++
 BuildRequires:  mingw64-binutils
+
+BuildRequires:  ucrt64-filesystem
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-gcc-c++
+BuildRequires:  ucrt64-binutils
 
 %description
 ICU is a set of C and C++ libraries that provides robust and
@@ -60,6 +67,19 @@ line, and sentence breaking, etc.
 Summary:        MinGW compilation of International Components for Unicode Tools
 
 %description -n mingw64-icu
+ICU is a set of C and C++ libraries that provides robust and
+full-featured Unicode and locale support. The library provides calendar
+support, conversions for many character sets, language sensitive
+collation, date and time formatting, support for many locales, message
+catalogs and resources, message formatting, normalization, number and
+currency formatting, time zone support, transliteration, and word,
+line, and sentence breaking, etc.
+
+# Ucrt64
+%package -n ucrt64-icu
+Summary:        Ucrt compilation of International Components for Unicode Tools
+
+%description -n ucrt64-icu
 ICU is a set of C and C++ libraries that provides robust and
 full-featured Unicode and locale support. The library provides calendar
 support, conversions for many character sets, language sensitive
@@ -103,13 +123,17 @@ popd
 # remove unneded files
 rm -fr %{buildroot}%{mingw32_mandir}
 rm -fr %{buildroot}%{mingw64_mandir}
+rm -fr %{buildroot}%{ucrt64_mandir}
 
 rm %{buildroot}%{mingw32_bindir}/icu-config
 rm %{buildroot}%{mingw64_bindir}/icu-config
+rm %{buildroot}%{ucrt64_bindir}/icu-config
 rm %{buildroot}%{mingw32_libdir}/icu/Makefile.inc
 rm %{buildroot}%{mingw64_libdir}/icu/Makefile.inc
+rm %{buildroot}%{ucrt64_libdir}/icu/Makefile.inc
 rm %{buildroot}%{mingw32_libdir}/icu/pkgdata.inc
 rm %{buildroot}%{mingw64_libdir}/icu/pkgdata.inc
+rm %{buildroot}%{ucrt64_libdir}/icu/pkgdata.inc
 
 
 # Win32
@@ -196,8 +220,53 @@ rm %{buildroot}%{mingw64_libdir}/icu/pkgdata.inc
 %{mingw64_libdir}/icu
 %{mingw64_datadir}/icu
 
+# Ucrt64
+%files -n ucrt64-icu
+%license license.html
+
+%{ucrt64_bindir}/escapesrc.exe
+%{ucrt64_bindir}/genrb.exe
+%{ucrt64_bindir}/gencnval.exe
+%{ucrt64_bindir}/uconv.exe
+%{ucrt64_bindir}/gencmn.exe
+%{ucrt64_bindir}/makeconv.exe
+%{ucrt64_bindir}/genbrk.exe
+%{ucrt64_bindir}/gensprep.exe
+%{ucrt64_bindir}/pkgdata.exe
+%{ucrt64_bindir}/icuexportdata.exe
+%{ucrt64_bindir}/icupkg.exe
+%{ucrt64_bindir}/derb.exe
+%{ucrt64_bindir}/genccode.exe
+%{ucrt64_bindir}/gendict.exe
+%{ucrt64_bindir}/gencfu.exe
+%{ucrt64_bindir}/gennorm2.exe
+%{ucrt64_bindir}/icuinfo.exe
+
+%{ucrt64_bindir}/icuio%{lib_version}.dll
+%{ucrt64_bindir}/icuuc%{lib_version}.dll
+%{ucrt64_bindir}/icui18n%{lib_version}.dll
+%{ucrt64_bindir}/icutu%{lib_version}.dll
+%{ucrt64_bindir}/icudata%{lib_version}.dll
+%{ucrt64_bindir}/icutest%{lib_version}.dll
+
+%{ucrt64_libdir}/libicudata.dll.a
+%{ucrt64_libdir}/libicui18n.dll.a
+%{ucrt64_libdir}/libicuuc.dll.a
+%{ucrt64_libdir}/libicuio.dll.a
+%{ucrt64_libdir}/libicutest.dll.a
+%{ucrt64_libdir}/libicutu.dll.a
+%{ucrt64_libdir}/pkgconfig/icu-i18n.pc
+%{ucrt64_libdir}/pkgconfig/icu-io.pc
+%{ucrt64_libdir}/pkgconfig/icu-uc.pc
+%{ucrt64_includedir}/unicode
+%{ucrt64_libdir}/icu
+%{ucrt64_datadir}/icu
+
 
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 78.3-3
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 78.3-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

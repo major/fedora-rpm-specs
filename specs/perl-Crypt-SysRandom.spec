@@ -1,5 +1,5 @@
 Name:           perl-Crypt-SysRandom
-Version:        0.008
+Version:        0.009
 Release:        1%{?dist}
 Summary:        Perl interface to system randomness
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -79,6 +79,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Thu Dec 17 2026 Jitka Plesnikova <jplesnik@redhat.com> - 0.009-1
+- 0.009 bump (rhbz#2597340)
+
 * Mon Nov 09 2026 Jitka Plesnikova <jplesnik@redhat.com> - 0.008-1
 - 0.008 bump (rhbz#2568389)
 

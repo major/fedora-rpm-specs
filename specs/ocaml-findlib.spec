@@ -7,7 +7,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-findlib
 Version:        1.9.8
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        Objective CAML package manager and build helper
 License:        MIT
 
@@ -102,6 +102,9 @@ sed -i '/etc/d' .ofiles
 
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 1.9.8-12
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1.9.8-11
 - OCaml 5.5.1 rebuild
 

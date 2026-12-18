@@ -7,7 +7,7 @@
 
 Name:           ntfs-3g
 Epoch:          2
-Version:        2026.11.30
+Version:        2026.12.17
 Release:        1%{?dist}
 Summary:        Linux NTFS userspace driver
 License:        GPL-2.0-or-later
@@ -196,6 +196,9 @@ rm -rf %{buildroot}%{_defaultdocdir}/%{name}/README
 %exclude %{_mandir}/man8/ntfs-3g*
 
 %changelog
+* Thu Dec 17 2026 Tom Callaway <spot@fedoraproject.org> - 2:2026.12.17-1
+- update to 2026.12.17
+
 * Mon Dec 07 2026 Richard W.M. Jones <rjones@redhat.com> - 2:2022.11.30-1
 - New upstream version 2026.11.30
 

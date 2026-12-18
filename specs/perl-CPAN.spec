@@ -9,7 +9,7 @@
 %endif
 
 Name:           perl-CPAN
-Version:        2.41
+Version:        2.43
 Release:        1%{?dist}
 Summary:        Query, download and build perl modules from CPAN sites
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -332,6 +332,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Thu Dec 17 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.43-1
+- 2.43 bump (rhbz#2597691)
+
 * Thu Sep 17 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.41-1
 - 2.41 bump (rhbz#2533611)
 

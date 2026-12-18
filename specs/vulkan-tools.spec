@@ -1,5 +1,5 @@
 Name:           vulkan-tools
-Version:        1.4.363.0
+Version:        1.4.370.0
 Release:        %autorelease
 Summary:        Vulkan tools
 
@@ -24,6 +24,8 @@ BuildRequires:  pkgconfig(wayland-egl)
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xrandr)
 BuildRequires:  pkgconfig(xcb)
+BuildRequires:  desktop-file-utils
+Requires:       hicolor-icon-theme
 
 Provides:       vulkan-demos%{?_isa} = %{version}-%{release}
 Obsoletes:      vulkan-demos < %{version}-%{release}
@@ -43,10 +45,18 @@ Vulkan tools
 %install
 %cmake_install
 
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/vkcube.desktop
+desktop-file-validate %{buildroot}%{_datadir}/applications/vkcubepp.desktop
+
 %files
 %license LICENSE.txt
 %doc README.md CONTRIBUTING.md
 %{_bindir}/*
+%{_datadir}/applications/vkcube.desktop
+%{_datadir}/applications/vkcubepp.desktop
+%{_datadir}/icons/hicolor/256x256/apps/vkcube.png
+%{_datadir}/icons/hicolor/256x256/apps/vkcubepp.png
 
 %changelog
 %autochangelog

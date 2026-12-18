@@ -1,6 +1,6 @@
 Name:           perl-SNMP-Info
-%global cpan_version 3.985007
-Version:        3.985.7
+%global cpan_version 3.985008
+Version:        3.985.8
 Release:        1%{?dist}
 Summary:        Object Oriented Perl5 Interface to Network devices and MIBs through SNMP
 License:        BSD-3-Clause
@@ -67,6 +67,9 @@ perl Build.PL installdirs=vendor
 %{_mandir}/man3/SNMP::Info*
 
 %changelog
+* Thu Dec 17 2026 Jitka Plesnikova <jplesnik@redhat.com> - 3.985.8-1
+- 3.985008 bump (rhbz#2599417)
+
 * Thu Dec 03 2026 Jitka Plesnikova <jplesnik@redhat.com> - 3.985.7-1
 - 3.985007 bump (rhbz#2588367)
 

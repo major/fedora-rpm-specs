@@ -4,7 +4,7 @@ Summary:        Settings tool for Ethernet NICs
 Name:           ethtool
 Epoch:          2
 Version:        7.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 # {json_print,qsfp,sff-common}.{c,h} are GPL-2.0-or-later, rest is GPL-2.0-only
 License:        GPL-2.0-only AND GPL-2.0-or-later
 URL:            https://www.kernel.org/pub/software/network/%{name}/
@@ -53,6 +53,9 @@ appstream-util validate-relax --nonet $RPM_BUILD_ROOT%{_metainfodir}/%{appstream
 %{_metainfodir}/%{appstream_id}.metainfo.xml
 
 %changelog
+* Thu Dec 17 2026 Robert Scheck <robert@fedoraproject.org> - 2:7.2-2
+- Verify source signatures with openpgpverify
+
 * Thu Oct 22 2026 Ivan Vecera <ivecera@redhat.com> - 2:7.2-1
 - Upgrade to 7.2 (#2555701)
 

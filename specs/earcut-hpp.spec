@@ -2,7 +2,7 @@
 
 Name:           earcut-hpp
 Summary:        Fast, header-only polygon triangulation 
-Version:        3.2.4
+Version:        3.2.5
 Release:        %autorelease
 
 # SPDX
@@ -14,10 +14,6 @@ Source0:        %{url}/archive/v%{version}/earcut.hpp-%{version}.tar.gz
 # normally downloaded at build time. This source is also licensed ISC, and does
 # not contribute to the binary RPMs.
 Source1:        https://github.com/mapbox/earcut/archive/v%{version}/earcut-%{version}.tar.gz
-
-# Include `type_traits` header for `std::decay`
-# https://github.com/mapbox/earcut.hpp/pull/136
-Patch:          %{url}/pull/136.patch
 
 BuildSystem:    cmake
 # We do want to build the tests, but we have no use for the benchmarks or the

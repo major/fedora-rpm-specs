@@ -10,19 +10,19 @@
 %define real_name Mail-SpamAssassin
 %{!?perl_vendorlib: %define perl_vendorlib %(eval "`%{__perl} -V:installvendorlib`"; echo $installvendorlib)}
 
-%global saversion 4.000002
+%global saversion 4.000003
 #%%global prerev rc2
 
 Summary: Spam filter for email which can be invoked from mail delivery agents
 Name: spamassassin
-Version: 4.0.2
+Version: 4.0.3
 #Release: 0.8.%%{prerev}%%{?dist}
-Release: 5%{?dist}
+Release: 1%{?dist}
 License: Apache-2.0
 URL: https://spamassassin.apache.org/
 Source0: https://www.apache.org/dist/%{name}/source/%{real_name}-%{version}.tar.bz2
 #Source0: %%{real_name}-%%{version}-%%{prerev}.tar.bz2
-Source1: https://downloads.apache.org/%{name}/source/%{real_name}-rules-%{version}.r1928015.tgz
+Source1: https://downloads.apache.org/%{name}/source/%{real_name}-rules-%{version}.r1941940.tgz
 #Source1: %%{real_name}-rules-%%{version}.%%{prerev}.tgz
 Source2: redhat_local.cf
 Source3: spamassassin-default.rc
@@ -42,7 +42,7 @@ Source17: sa-update.timer
 
 # GPG Keys and source signatures
 Source100: https://www.apache.org/dist/%{name}/source/%{real_name}-%{version}.tar.bz2.asc
-Source101: https://www.apache.org/dist/%{name}/source/%{real_name}-rules-%{version}.r1928015.tgz.asc
+Source101: https://www.apache.org/dist/%{name}/source/%{real_name}-rules-%{version}.r1941940.tgz.asc
 Source102: https://www.apache.org/dist/spamassassin/KEYS
 
 # Patches 0-99 are RH specific
@@ -58,7 +58,6 @@ Requires(post): diffutils
 
 BuildRequires: make
 BuildRequires: gcc
-BuildRequires: gnupg2
 BuildRequires: perl-interpreter >= 2:5.8.0
 BuildRequires: perl-generators
 BuildRequires: perl(Net::DNS)
@@ -73,6 +72,7 @@ BuildRequires: perl(Net::CIDR::Lite)
 BuildRequires: perl(LWP::UserAgent)
 BuildRequires: perl(Test::More)
 BuildRequires: systemd-units
+BuildRequires: openpgpverify
 
 Requires: perl(HTTP::Date)
 Requires: perl(LWP::UserAgent)
@@ -148,8 +148,8 @@ This subpackage provides the 'sa-compile' tool.
 sa-compile uses "re2c" to compile the site-wide parts of the SpamAssassin ruleset.
 
 %prep
-%{gpgverify} --keyring='%{SOURCE102}' --signature='%{SOURCE100}' --data='%{SOURCE0}'
-%{gpgverify} --keyring='%{SOURCE102}' --signature='%{SOURCE101}' --data='%{SOURCE1}'
+%{openpgpverify} --keyring='%{SOURCE102}' --signature='%{SOURCE100}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE102}' --signature='%{SOURCE101}' --data='%{SOURCE1}'
 %setup -q -n Mail-SpamAssassin-%{version}
 # Patches 0-99 are RH specific
 %patch 0 -p1
@@ -286,6 +286,11 @@ rm -f %{_sharedstatedir}/razor/*
 %systemd_preun sa-update.timer
 
 %changelog
+* Thu Dec 17 2026 Kevin Fenzi <kevin@scrye.com> - 4.0.3-1
+- Switch to openpgpverify to verify upstream release. Fixes rhbz#2572242
+- Update to 4.0.3 release. Fixes rhbz#2601887
+- Fixes the following cves: https://spamassassin.apache.org/security.html#4.0.3
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.2-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -191,7 +191,7 @@ Provides: mariadb%{majorversion}%{?1:-%{1}}%{?_isa} = %{sameevr}\
 
 Name:             %{majorname}%{majorversion}
 Version:          %{package_version}
-Release:          3%{?with_debug:.debug}%{?dist}
+Release:          4%{?with_debug:.debug}%{?dist}
 Epoch:            3
 
 Summary:          A very fast and robust SQL database server
@@ -1839,6 +1839,10 @@ fi
 %endif
 
 %changelog
+* Thu Dec 17 2026 Michal Schorm <mschorm@redhat.com> - 3:11.8.10-4
+- Fix 'mariadb-check-homedir' false-positive warning on every service start
+  (CVE-2026-107814 fixup: systemd does not set '$HOME' when passwd home is '/')
+
 * Wed Dec 09 2026 Michal Schorm <mschorm@redhat.com> - 3:11.8.10-3
 - Change mysql user HOME from '/var/lib/mysql' to '/' (CVE-2026-107814)
 - Add 'mariadb-check-homedir' startup warning for existing unsafe HOME

@@ -2,7 +2,7 @@
 
 Name:           unar
 Version:        1.10.8
-Release:        17%{?dist}
+Release:        18%{?dist}
 Summary:        Multi-format extractor
 # Automatically converted from old format: LGPLv2+ - review is highly recommended.
 License:        LicenseRef-Callaway-LGPLv2+
@@ -65,6 +65,9 @@ popd
 %{_datadir}/bash-completion/completions/*
 
 %changelog
+* Thu Dec 17 2026 Antonio Trande <sagitter@fedoraproject.org> - 1.10.8-18
+- Rebuild for gnustep-base 1.32.0
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.10.8-17
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

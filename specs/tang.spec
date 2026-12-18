@@ -1,5 +1,5 @@
 Name:           tang
-Version:        16
+Version:        17
 Release:        %autorelease
 Summary:        Network Presence Binding Daemon
 
@@ -91,6 +91,7 @@ fi
 %{_unitdir}/%{name}d@.service
 %{_unitdir}/%{name}d.socket
 %{_libexecdir}/%{name}d-keygen
+%{_libexecdir}/%{name}d-utils.sh
 %{_libexecdir}/%{name}d-rotate-keys
 %{_libexecdir}/%{name}d
 %{_mandir}/man8/tang.8*

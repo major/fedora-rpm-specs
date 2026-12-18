@@ -17,6 +17,8 @@ BuildRequires: numactl-devel
 BuildRequires: systemd
 BuildRequires: gcc
 BuildRequires: make
+BuildRequires: pkgconfig(kmod)
+BuildRequires: pkgconfig(udev)
 Obsoletes: hfi1-psm < 1.0.0
 
 %package devel
@@ -55,6 +57,13 @@ Support for MPIs linked with PSM versions < 2
 # Hardened: ./usr/lib64/libpsm2.so.2.2: FAIL: cf-protection test because no .note.gnu.property section = no control flow information
 # Upstream pull request: https://github.com/cornelisnetworks/opa-psm2/pull/75
 9000-Apply-CFLAGS-to-assembly-file-compilation.patch
+# Cleanups from https://github.com/cornelisnetworks/opa-psm2/pull/76
+9001-Makefile-Remove-unused-substitutions-from-specfile-t.patch
+9002-Remove-obsolete-40-psm.rules-and-redundant-MODE-from.patch
+9003-libpsm2.spec.in-drop-special-RHEL-6-handling.patch
+9004-Makefile-detect-kmod-distconfdir-via-pkg-config.patch
+9005-Makefile-fix-cuda-suffix-addition.patch
+9006-Makefile-replace-DISTRO-detection-with-direct-Fedora.patch
 
 %prep
 %autosetup -p1 -n opa-psm2-PSM2_%{version}
@@ -64,7 +73,7 @@ Support for MPIs linked with PSM versions < 2
 %{make_build} WERROR=
 
 %install
-%make_install DISTRO=%{?rhel:rhel}%{!?rhel:fedora}
+%make_install
 rm -f %{buildroot}%{_libdir}/*.a
 
 %ldconfig_scriptlets
@@ -73,10 +82,6 @@ rm -f %{buildroot}%{_libdir}/*.a
 %license COPYING
 %{_libdir}/libpsm2.so.2.*
 %{_libdir}/libpsm2.so.2
-%if 0%{?rhel} >= 8
-%{_udevrulesdir}/40-psm.rules
-%endif
-
 
 %files devel
 %{_libdir}/libpsm2.so
@@ -89,12 +94,7 @@ rm -f %{buildroot}%{_libdir}/*.a
 %{_libdir}/psm2-compat
 %{_udevrulesdir}/40-psm-compat.rules
 %{_prefix}/lib/libpsm2
-%if 0%{?fedora}
 %{_prefix}/lib/modprobe.d/libpsm2-compat.conf
-%endif
-%if 0%{?rhel} >= 8
-%{_sysconfdir}/modprobe.d/libpsm2-compat.conf
-%endif
 
 %changelog
 %autochangelog

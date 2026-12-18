@@ -1,5 +1,5 @@
 Name:           SimGear
-Version:        2024.1.7
+Version:        2024.1.8
 Release:        1%{?dist}
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
@@ -70,6 +70,9 @@ rm -rf simgear/xml/*.h simgear/xml/*.c
 %{_libdir}/cmake/SimGear
 
 %changelog
+* Thu Dec 17 2026 Tom Callaway <spot@fedoraproject.org> - 2024.1.8-1
+- new upstream release
+
 * Tue Aug 18 2026 Fabrice Bellet <fabrice@bellet.info> - 2024.1.7-1
 - new upstream release
 

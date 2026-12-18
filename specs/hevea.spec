@@ -1,13 +1,10 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %ifnarch %{ocaml_native_compiler}
 %global debug_package %{nil}
 %endif
 
 Name:		hevea
 Version:	2.38
-Release:	6%{?dist}
+Release:	7%{?dist}
 Summary:	LaTeX to HTML translator
 
 # QPL-1.0-INRIA-2004 WITH QPL-1.0-INRIA-2004-exception: the project as a whole
@@ -18,6 +15,9 @@ URL:		http://hevea.inria.fr/
 VCS:		git:https://github.com/maranget/hevea.git
 Source0:	http://hevea.inria.fr/distri/%{name}-%{version}.tar.gz
 Source1:	http://hevea.inria.fr/distri/%{name}-%{version}-manual.pdf
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildRequires:	make
 BuildRequires:	ocaml
@@ -33,22 +33,19 @@ Requires:	tex(comment.sty)
 Requires:	tex(keyval.sty)
 Requires:	tex(url.sty)
 
-
 %description
 HEVEA is a quite complete and fast LATEX to HTML translator.
 HEVEA renders symbols by using the so-called HTML "entities", which
 modern browsers display correctly most of the time.
 
-
 %prep
-%setup -q
+%autosetup
 cp -p %{SOURCE1} .
 
 # Fix encoding
 iconv -f iso-8859-1 -t utf-8 CHANGES > CHANGES.utf8
 touch -r CHANGES CHANGES.utf8
 mv -f CHANGES.utf8 CHANGES
-
 
 %build
 # The next line causes ocamlbuild to pass -g everywhere:
@@ -61,7 +58,6 @@ ulimit -s unlimited
 	PREFIX=%{_prefix} \
 	LIBDIR=%{_datadir}/%{name} \
 	LATEXLIBDIR=%{_texmf_main}/tex/latex/hevea
-
 
 %install
 %make_install \
@@ -84,7 +80,6 @@ rm examples/.gitignore
 rm examples/hevea.sty
 ln -s %{_texmf_main}/tex/latex/hevea/hevea.sty examples
 
-
 %files
 %doc README CHANGES examples %{name}-%{version}-manual.pdf
 %license LICENSE
@@ -92,8 +87,10 @@ ln -s %{_texmf_main}/tex/latex/hevea/hevea.sty examples
 %{_datadir}/hevea
 %{_texmf_main}/tex/latex/hevea/
 
-
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 2.38-7
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 2.38-6
 - OCaml 5.5.1 rebuild
 

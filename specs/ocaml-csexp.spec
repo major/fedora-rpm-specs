@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %ifnarch %{ocaml_native_compiler}
 %global debug_package %{nil}
 %endif
@@ -17,7 +14,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-csexp
 Version:        1.5.2
-Release:        22%{?dist}
+Release:        23%{?dist}
 Summary:        Parsing and printing of S-expressions in canonical form
 
 License:        MIT
@@ -26,6 +23,9 @@ VCS:            git:%{giturl}.git
 Source:         %{giturl}/releases/download/%{version}/csexp-%{version}.tbz
 # Fix an optimization annotation
 Patch:          %{giturl}/commit/07eb898.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildRequires:  ocaml >= 4.03.0
 %if %{with dune}
@@ -94,7 +94,7 @@ plugin(native) = "csexp.cmxs"
 EOF
 
 cat >> %{buildroot}%{ocamldir}/csexp/dune-package << EOF
-(lang dune 3.24)
+(lang dune 3.25)
 (name csexp)
 (version %{version})
 (sections (lib .) (libexec .) (doc ../../doc/csexp))
@@ -110,14 +110,13 @@ cat >> %{buildroot}%{ocamldir}/csexp/dune-package << EOF
 %ifarch %{ocaml_native_compiler}
    csexp.cmxa
 %endif
-   csexp.ml
    csexp.mli
    dune-package
    opam))
 %ifarch %{ocaml_native_compiler}
  (libexec (csexp.cmxs))
 %endif
- (doc (CHANGES.md LICENSE.md README.md)))
+ )
 (library
  (name csexp)
  (kind normal)
@@ -139,7 +138,7 @@ cat >> %{buildroot}%{ocamldir}/csexp/dune-package << EOF
   (singleton
    (obj_name csexp)
    (visibility public)
-   (source (path Csexp) (intf (path csexp.mli)) (impl (path csexp.ml))))))
+   (source (path Csexp) (intf (path csexp.mli))))))
 EOF
 
 %ocaml_files
@@ -152,6 +151,10 @@ EOF
 %files devel -f .ofiles-devel
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 1.5.2-23
+- OCaml 5.5.2 rebuild
+- Remove dune clauses for files that we do not install
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1.5.2-22
 - OCaml 5.5.1 rebuild
 

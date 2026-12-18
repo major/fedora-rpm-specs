@@ -70,20 +70,13 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        %autorelease
 %endif
 Summary:        ROCm Thrust library
 
-%if 0%{?suse_version}
-# https://en.opensuse.org/openSUSE:Accepted_licences
-# Uses 'Public Domain' but this is not a spdx tag and hangs up the SLE 15.7 autochecker
-# The license should also include Public Domain
-License:        Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT
-%else
 # https://docs.fedoraproject.org/en-US/legal/allowed-licenses/
 # Uses 'LicenseRef-Fedora-Public-Domain'
 License:        Apache-2.0 AND MIT AND (Apache-2.0 AND BSL-1.0) AND BSL-1.0 AND LicenseRef-Fedora-Public-Domain AND (Apache-2.0 AND MIT) AND BSD-2-Clause AND BSD-3-Clause
-%endif
 # All files are Apache 2.0 with some exceptions:
 # ./cmake contains only files under MIT
 # These misc files are MIT
@@ -117,11 +110,7 @@ BuildRequires:  rocm-runtime%{pkg_suffix}-devel
 BuildRequires:  rocm-rpm-macros%{pkg_suffix}
 
 %if %{with check}
-%if 0%{?suse_version}
-BuildRequires:  gtest
-%else
 BuildRequires:  gtest-devel
-%endif
 BuildRequires:  rocminfo
 %endif
 
@@ -201,93 +190,4 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/rocthrust/LICENSE
 %{pkg_prefix}/share/cmake/rocthrust/
 
 %changelog
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sat Oct 10 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Sat Aug 8 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Sun Jun 7 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-5
-- merge compat changes
-
-* Thu May 28 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Explicitly license smoke tests 0BSD
-- Smoke test not part of srpm so remove from license tag
-
-* Wed Mar 11 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Change --with gitcommit to preview
-
-* Sun Feb 15 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- change cmake install location
-- fix whitespace
-
-* Sat Jan 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Tue Dec 23 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-2
-- Add --with compat
-
-* Wed Nov 26 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-1
-- Update to 7.1.1
-
-* Thu Oct 30 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Sat Sep 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-5
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-4
-- Simplify file removal
-
-* Tue Jul 29 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-3
-- Remove -mtls-dialect cflag
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Tue Jul 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.2-1
-- Update to 6.4.2
-
-* Tue Jun 3 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-2
-- Improve testing on suse
-
-* Fri Apr 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Fri Apr 4 2025 Tom Rix <Tom.Rix@amd.com> 6.3.0-6
-- correct spdx license for suse
-
-* Fri Apr 4 2025 Tom Rix <Tom.Rix@amd.com> 6.3.0-5
-- correct spdx license usage
-
-* Mon Jan 20 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-4
-- multithread compress
-
-* Sat Jan 18 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Tue Jan 14 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- build requires gcc-c++
-
-* Tue Dec 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Sun Nov 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
-
-
+%autochangelog

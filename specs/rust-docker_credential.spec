@@ -12,6 +12,10 @@ Summary:        Reads a user's docker credentials from config
 License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/docker_credential
 Source:         %{crates_source}
+# Manually created patch for downstream crate metadata changes
+# * Allow rstest through 0.29:
+#   https://github.com/keirlawson/docker_credential/commit/53f0437fead2ecd3936a3fa88ec77b65cc6ff383
+Patch:          docker_credential-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

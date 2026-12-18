@@ -1,10 +1,12 @@
+%global mingw_build_ucrt64 1
+
 %{?mingw_package_header}
 
 %global pkgname win-iconv
 
 Name:          mingw-%{pkgname}
 Version:       0.0.11
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       Iconv implementation using Win32 API
 
 BuildArch:     noarch
@@ -20,6 +22,9 @@ BuildRequires: mingw32-gcc-c++
 
 BuildRequires: mingw64-filesystem
 BuildRequires: mingw64-gcc-c++
+
+BuildRequires: ucrt64-filesystem
+BuildRequires: ucrt64-gcc-c++
 
 
 %description
@@ -57,6 +62,20 @@ Requires:      mingw64-win-iconv = %{version}-%{release}
 %description -n mingw64-win-iconv-static
 Static version of the MinGW Windows Iconv library.
 
+# Ucrt64
+%package -n ucrt64-win-iconv
+Summary:       Ucrt Windows Iconv library
+
+%description -n ucrt64-win-iconv
+Ucrt Windows Iconv library
+
+%package -n ucrt64-win-iconv-static
+Summary:       Static version of the Ucrt Windows Iconv library
+Requires:      ucrt64-win-iconv = %{version}-%{release}
+
+%description -n ucrt64-win-iconv-static
+Static version of the Ucrt Windows Iconv library.
+
 
 %prep
 %autosetup -p1 -n %{pkgname}-%{version}
@@ -73,10 +92,12 @@ sed -i 's|\r||' readme.txt ChangeLog
 
 rm %{buildroot}/%{mingw32_bindir}/win_iconv.exe
 rm %{buildroot}/%{mingw64_bindir}/win_iconv.exe
+rm %{buildroot}/%{ucrt64_bindir}/win_iconv.exe
 
 # Fix file conflict with mingw-libcharset
 rm -f %{buildroot}%{mingw32_includedir}/localcharset.h
 rm -f %{buildroot}%{mingw64_includedir}/localcharset.h
+rm -f %{buildroot}%{ucrt64_includedir}/localcharset.h
 
 
 %files -n mingw32-win-iconv
@@ -97,8 +118,20 @@ rm -f %{buildroot}%{mingw64_includedir}/localcharset.h
 %files -n mingw64-win-iconv-static
 %{mingw64_libdir}/libiconv.a
 
+%files -n ucrt64-win-iconv
+%doc ChangeLog readme.txt
+%{ucrt64_bindir}/iconv.dll
+%{ucrt64_includedir}/iconv.h
+%{ucrt64_libdir}/libiconv.dll.a
+
+%files -n ucrt64-win-iconv-static
+%{ucrt64_libdir}/libiconv.a
+
 
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 0.0.11-2
+- Enable ucrt64 package build
+
 * Mon Nov 09 2026 Sandro Mani <manisandro@gmail.com> - 0.0.11-1
 - Update to 0.0.11
 

@@ -5,7 +5,7 @@
 %global crate reqsign-openstack-keystone
 
 Name:           rust-reqsign-openstack-keystone
-Version:        3.0.1
+Version:        4.0.0
 Release:        %autorelease
 Summary:        OpenStack Keystone authentication implementation for reqsign
 

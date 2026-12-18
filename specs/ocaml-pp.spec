@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %ifnarch %{ocaml_native_compiler}
 %global debug_package %{nil}
 %endif
@@ -24,6 +21,9 @@ License:        MIT
 URL:            https://ocaml-dune.github.io/pp/
 VCS:            git:%{giturl}.git
 Source:         %{giturl}/releases/download/%{version}/pp-%{version}.tbz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildRequires:  ocaml >= 4.08
 %if %{with dune}
@@ -102,7 +102,7 @@ plugin(native) = "pp.cmxs"
 EOF
 
 cat >> %{buildroot}%{ocamldir}/pp/dune-package << EOF
-(lang dune 3.24)
+(lang dune 3.25)
 (name pp)
 (version %{version})
 (sections (lib .) (libexec .) (doc ../../doc/pp))
@@ -120,12 +120,11 @@ cat >> %{buildroot}%{ocamldir}/pp/dune-package << EOF
 %ifarch %{ocaml_native_compiler}
    pp.cmxa
 %endif
-   pp.ml
    pp.mli))
 %ifarch %{ocaml_native_compiler}
  (libexec (pp.cmxs))
 %endif
- (doc (CHANGES.md LICENSE.md README.md)))
+ )
 (library
  (name pp)
  (kind normal)
@@ -147,7 +146,7 @@ cat >> %{buildroot}%{ocamldir}/pp/dune-package << EOF
   (singleton
    (obj_name pp)
    (visibility public)
-   (source (path Pp) (intf (path pp.mli)) (impl (path pp.ml))))))
+   (source (path Pp) (intf (path pp.mli))))))
 EOF
 
 %ocaml_files

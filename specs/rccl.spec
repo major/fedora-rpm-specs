@@ -42,11 +42,6 @@
 %global pkg_prefix %{_prefix}
 %global pkg_suffix %{nil}
 %endif
-%if 0%{?suse_version}
-%global rccl_name librccl1%{pkg_suffix}
-%else
-%global rccl_name rccl%{pkg_suffix}
-%endif
 
 %global toolchain rocm
 # hipcc does not support some clang flags
@@ -89,12 +84,12 @@
 %global gpu_list %{rocm_gpu_list_rccl}
 %global _gpu_list gfx1100
 
-Name:           %{rccl_name}
+Name:           rccl%{pkg_suffix}
 Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        2%{?dist}
+Release:        %autorelease
 %endif
 Summary:        ROCm Communication Collectives Library
 
@@ -123,11 +118,7 @@ BuildRequires:  rocm-rpm-macros%{pkg_suffix}
 BuildRequires:  roctracer%{pkg_suffix}-devel
 
 %if %{with test}
-%if 0%{?suse_version}
-BuildRequires:  gtest
-%else
 BuildRequires:  gtest-devel
-%endif
 %endif
 
 Requires:       %{name}-data = %{version}-%{release}
@@ -152,11 +143,6 @@ The collective operations are implemented using ring and tree
 algorithms and have been optimized for throughput and latency. For
 best performance, small operations can be either batched into
 larger operations or aggregated through the API.
-
-%if 0%{?suse_version}
-%post -p /sbin/ldconfig
-%postun -p /sbin/ldconfig
-%endif
 
 %package devel
 Summary:        Headers and libraries for %{name}
@@ -331,121 +317,4 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/rccl/LICENSE.txt
 %endif
 
 %changelog
-* Mon Dec 14 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
-- Disable device debugging
-
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sun Oct 11 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Mon Sep 21 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Wed Aug 19 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-2
-- Build with roctracer
-
-* Sun Aug 9 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Thu Jun 25 2026 František Zatloukal <fzatlouk@redhat.com> - 7.2.0-5
-- Rebuilt for fmt/spdlog
-
-* Wed Apr 15 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Add --with preview
-
-* Thu Mar 12 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Use bfd/ld from linking
-
-* Fri Feb 20 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Cleanup specfile
-
-* Sun Feb 8 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Thu Jan 29 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.1-5
-- Reduce gpu set
-
-* Thu Jan 29 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.1-4
-- Reduce gpu set
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Mon Dec 22 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-2
-- Add --with compat
-
-* Wed Nov 26 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-1
-- Update to 7.1.1
-
-* Fri Oct 31 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Sat Oct 11 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.2-1
-- Update to 7.0.2
-
-* Sat Sep 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-7
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-6
-- Simplify file removal
-
-* Mon Aug 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-5
-- Fine tune parallel jobs
-
-* Thu Aug 14 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-4
-- build --with test on SUSE
-- Remove multibuild file generation
-
-* Tue Jul 29 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-3
-- Remove -mtls-dialect cflag
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Tue Jul 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.2-1
-- Update to 6.4.2
-
-* Tue Jun 17 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-3
-- Fix builds test subpackage
-
-* Sun Jun 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-2
-- Remove suse check on ldconfig
-
-* Thu May 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.1-1
-- Update to 6.4.1
-
-* Wed Apr 23 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-2
-- Fix suse
-
-* Fri Apr 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Thu Feb 13 2025 Tom Rix <Tom.Rix@amd.com> 6.3.2-3
-- Use rpm macros gpu list
-- Fix SLE 15.6
-
-* Wed Feb 5 2025 Tom Rix <Tom.Rix@amd.com> 6.3.2-2
-- Fix TW build
-
-* Wed Jan 29 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-1
-- Update to 6.3.2
-
-* Sat Jan 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-3
-- Add gfx1200,gfx1201
-
-* Fri Dec 27 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- Add --with export
-- Remove unneeded requires rocm-rpm-macros-modules
-
-* Tue Dec 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-
+%autochangelog

@@ -5,7 +5,7 @@
 %global crate vhost-device-sound
 
 Name:           rust-vhost-device-sound
-Version:        0.3.0
+Version:        0.4.0
 Release:        %autorelease
 Summary:        Virtio-sound device using the vhost-user protocol
 
@@ -13,10 +13,8 @@ License:        Apache-2.0 OR BSD-3-Clause
 URL:            https://crates.io/crates/vhost-device-sound
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
+# * relax alsa crate dependency to allow v0.10 available in Fedora
 # * relax gstreamer crate dependencies to allow both v0.24 and v0.25
-# * relax rstest crate dependency to allow through 0.29: downstream-only because
-#   upstream has already updated to 0.28 in commit d6c7e62, and dependabot
-#   should soon offer a PR for 0.29
 Patch:          vhost-device-sound-fix-metadata.diff
 
 %if %{with bundled_rust_deps}

@@ -5,7 +5,7 @@
 %global crate reqsign-volcengine-tos
 
 Name:           rust-reqsign-volcengine-tos
-Version:        3.2.0
+Version:        4.0.0
 Release:        %autorelease
 Summary:        Volcengine TOS signing implementation for reqsign
 

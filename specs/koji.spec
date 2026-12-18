@@ -8,8 +8,8 @@
 %{?!python3_pkgversion:%global python3_pkgversion 3}
 
 Name: koji
-Version: 1.36.1
-Release: 3%{?dist}
+Version: 1.37.0
+Release: 1%{?dist}
 # the included arch lib from yum's rpmUtils is GPLv2+
 License: LGPL-2.1-only AND GPL-2.0-or-later
 Summary: Build system tools
@@ -50,6 +50,7 @@ BuildRequires: python%{python3_pkgversion}-setuptools
 BuildRequires: make
 BuildRequires: python3-pip
 BuildRequires: python3-wheel
+BuildRequires: python%{python3_pkgversion}-requests-gssapi
 Requires: python%{python3_pkgversion}-rpm
 Requires: python%{python3_pkgversion}-requests
 Requires: python%{python3_pkgversion}-requests-gssapi
@@ -74,10 +75,8 @@ Summary: Koji XMLRPC interface
 License: LGPL-2.1-only
 Requires: %{name} = %{version}-%{release}
 Requires: %{name}-hub-code
-%if 0%{?fedora} || 0%{?rhel} > 7
 Suggests: python%{python3_pkgversion}-%{name}-hub
 Suggests: python%{python3_pkgversion}-%{name}-hub-plugins
-%endif
 
 %description hub
 koji-hub is the XMLRPC interface to the koji database
@@ -100,9 +99,7 @@ koji-hub is the XMLRPC interface to the koji database
 Summary: Koji hub plugins
 License: LGPL-2.1-only
 Requires: %{name}-hub-plugins-code = %{version}-%{release}
-%if 0%{?fedora} || 0%{?rhel} > 7
 Suggests: python%{python3_pkgversion}-%{name}-hub-plugins
-%endif
 
 %description hub-plugins
 Plugins to the koji XMLRPC interface
@@ -131,6 +128,9 @@ Plugins for the koji build daemon
 Summary: Koji RPM builder daemon
 License: LGPL-2.1-only
 Requires: mock >= 0.9.14
+%if 0%{?rhel} <= 10
+Requires(pre): /usr/sbin/useradd
+%endif
 Requires: squashfs-tools
 Requires(post): systemd
 Requires(preun): systemd
@@ -181,9 +181,7 @@ Summary: Koji Web UI
 License: LGPL-2.1-only
 Requires: %{name} = %{version}-%{release}
 Requires: %{name}-web-code = %{version}-%{release}
-%if 0%{?fedora} || 0%{?rhel} > 7
 Suggests: python%{python3_pkgversion}-%{name}-web
-%endif
 
 %description web
 koji-web is a web UI to the Koji system.
@@ -209,7 +207,7 @@ koji-web is a web UI to the Koji system.
 # to the wheel we will produce.
 sed -e '/util\/koji/g' -e '/koji_cli_plugins/g' -i setup.py
 
-%if 0%{?fedora} > 42 || 0%{?rhel} >= 10
+%if 0%{?rhel} >= 10
 # Create a sysusers.d config file
 cat >koji.sysusers.conf <<EOF
 u kojibuilder - - /builddir /bin/bash
@@ -260,7 +258,7 @@ for fn in $extra_dirs ; do
     %py_byte_compile %{__python3} %{buildroot}$fn
 done
 
-%if 0%{?fedora} > 42 || 0%{?rhel} >= 10
+%if 0%{?rhel} >= 10
 install -m0644 -D koji.sysusers.conf %{buildroot}%{_sysusersdir}/koji.conf
 %endif
 
@@ -347,8 +345,12 @@ PYTHONPATH=.:plugins/hub/.:plugins/builder/.:plugins/cli/.:cli/.:www/lib
 %dir /etc/kojid
 %config(noreplace) /etc/kojid/kojid.conf
 %attr(-,kojibuilder,kojibuilder) /etc/mock/koji
-%if 0%{?fedora} > 42 || 0%{?rhel} >= 10
+%if 0%{?rhel} >= 10
 %{_sysusersdir}/koji.conf
+%else
+
+%pre builder
+/usr/sbin/useradd -r -s /bin/bash -G mock -d /builddir -M kojibuilder 2>/dev/null ||:
 %endif
 
 %post builder
@@ -387,6 +389,9 @@ PYTHONPATH=.:plugins/hub/.:plugins/builder/.:plugins/cli/.:cli/.:www/lib
 %systemd_postun kojira.service
 
 %changelog
+* Thu Dec 17 2026 Kevin Fenzi <kevin@scrye.com> - 1.37.0-1
+- Update to 1.37.0. Fixes rhbz#2602238
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.36.1-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

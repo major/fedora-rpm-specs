@@ -1,7 +1,7 @@
 Summary: OpenVPN plugin for LDAP authentication
 Name: openvpn-auth-ldap
 Version: 2.0.4
-Release: 23%{?dist}
+Release: 24%{?dist}
 # Automatically converted from old format: BSD - review is highly recommended.
 License: LicenseRef-Callaway-BSD
 URL: https://github.com/threerings/openvpn-auth-ldap
@@ -74,6 +74,9 @@ install -D -p -m 0600 auth-ldap.conf \
 
 
 %changelog
+* Thu Dec 17 2026 Antonio Trande <sagitter@fedoraproject.org> - 2.0.4-24
+- Rebuild for gnustep-base 1.32.0
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.4-23
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

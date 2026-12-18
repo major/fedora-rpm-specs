@@ -3,7 +3,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-augeas
 Version:        0.7
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        OCaml bindings for Augeas configuration API
 License:        LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 
@@ -85,6 +85,9 @@ ocamlfind install augeas META *.mli *.cma *.a augeas.cmi *.so
 
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 0.7-12
+- OCaml 5.5.2 rebuild
+
 * Tue Nov 03 2026 Jakub Jelen <jjelen@redhat.com> - 0.7-11
 - Verify upstream source signatures with openpgpverify
 

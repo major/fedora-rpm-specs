@@ -17,8 +17,8 @@
 %global giturl  https://github.com/ocaml/dune
 
 Name:           ocaml-dune
-Version:        3.24.2
-Release:        2%{?dist}
+Version:        3.25.0
+Release:        1%{?dist}
 Summary:        Composable build system for OCaml and Reason
 
 # Dune itself is MIT.  Some bundled libraries have a different license:
@@ -50,7 +50,6 @@ Summary:        Composable build system for OCaml and Reason
 # - vendor/ocaml-lmdb
 # - vendor/lwd
 # - vendor/pp
-# - vendor/spawn
 License:        MIT AND BSD-2-Clause AND BSD-3-Clause AND ISC AND LGPL-2.1-only AND LGPL-2.1-only WITH OCaml-LGPL-linking-exception AND LGPL-2.1-or-later
 URL:            https://dune.build
 VCS:            git:%{giturl}.git
@@ -90,7 +89,7 @@ BuildRequires:  %{py3_dist sphinx-design}
 Provides:       bundled(ocaml-bigstringaf) = 0.10.0
 Provides:       bundled(ocaml-blake3-mini) = c6aa40e5f1973c2e6b736660ce2c8dcd3b3f9c9f
 Provides:       bundled(ocaml-build-path-prefix-map) = 0.3
-Provides:       bundled(ocaml-cmdliner) = 1.2.0
+Provides:       bundled(ocaml-cmdliner) = 2.1.1
 Provides:       bundled(ocaml-csexp) = 1.5.2
 Provides:       bundled(ocaml-incremental-cycles) = 1e2030a5d5183d84561cde142eecca40e03db2a3
 Provides:       bundled(ocaml-inotify) = 2.3
@@ -103,7 +102,6 @@ Provides:       bundled(ocaml-patch) = 3.1.0
 Provides:       bundled(ocaml-pp) = 2.0.0
 Provides:       bundled(ocaml-re) = 1.13.2
 Provides:       bundled(ocaml-sha) = 1.15.4
-Provides:       bundled(ocaml-spawn) = 0.15.1
 Provides:       bundled(ocaml-uutf) = 1.0.4
 
 Provides:       dune = %{version}-%{release}
@@ -438,6 +436,10 @@ cd -
 # Generate %%files lists
 %ocaml_files -s
 
+# Remove references to uninstalled files
+%{python3} /usr/lib/rpm/redhat/clean_dune_package.py \
+  $(find %{buildroot}%{_libdir}/ocaml -name dune-package)
+
 %files
 %license LICENSE.md
 %doc CHANGES.md README.md
@@ -497,6 +499,11 @@ cd -
 %files -n ocaml-top-closure-devel -f .ofiles-top-closure-devel
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 3.25.0-1
+- OCaml 5.5.2 rebuild
+- Version 3.25.0
+- Remove references to uninstalled files
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 3.24.2-2
 - OCaml 5.5.1 rebuild
 

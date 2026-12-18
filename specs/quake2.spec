@@ -1,6 +1,6 @@
 Name:           quake2
-Version:        8.60
-Release:        4%{?dist}
+Version:        8.70
+Release:        1%{?dist}
 Summary:        Quake II (Yamagi version)
 
 License:        GPL-2.0-or-later
@@ -16,7 +16,7 @@ BuildRequires:  libvorbis-devel
 BuildRequires:  make
 BuildRequires:  mesa-libGL-devel
 BuildRequires:  openal-soft-devel
-BuildRequires:  SDL2-devel
+BuildRequires:  SDL3-devel
 BuildRequires:  zlib-devel
 
 %description
@@ -131,6 +131,10 @@ desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{SOURCE1}
 
 
 %changelog
+* Thu Dec 17 2026 Kalev Lember <kalevlember@gmail.com> - 8.70-1
+- Update to 8.70
+- Build with SDL3
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 8.60-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

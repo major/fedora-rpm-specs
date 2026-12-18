@@ -1,6 +1,6 @@
 Name:           wimlib
 Version:        1.14.5
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Open source Windows Imaging (WIM) library
 
 # wimlib is dual-licensed (GPL-3.0-or-later/LGPL-3.0-or-later) but is linked to
@@ -88,6 +88,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Thu Dec 17 2026 Tom Callaway <spot@fedoraproject.org> - 1.14.5-6
+- Rebuild for ntfs-3g 2026.12.17 (SONAME 93)
+
 * Mon Dec 07 2026 Richard W.M. Jones <rjones@redhat.com> - 1.14.5-5
 - Run autoreconf unconditionally
 - Rebuild for ntfs-3g 2026.11.30 (SONAME 92)

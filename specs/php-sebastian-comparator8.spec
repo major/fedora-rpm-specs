@@ -21,8 +21,8 @@
 %global ns_project   Comparator
 
 Name:           php-%{pk_vendor}-%{pk_project}%{major}
-Version:        8.4.0
-Release:        2%{?dist}
+Version:        8.4.1
+Release:        1%{?dist}
 Summary:        Compare PHP values for equality, version %{major}
 
 License:        BSD-3-Clause
@@ -39,23 +39,23 @@ BuildRequires:  php-mbstring
 BuildRequires:  php-fedora-autoloader-devel
 %if %{with tests}
 # from composer.json, "require-dev": {
-#        "phpunit/phpunit": "^13.3"
-BuildRequires:  phpunit13 >= 13.3
-BuildRequires:  (php-composer(%{pk_vendor}/diff)     >= 9.0   with php-composer(%{pk_vendor}/diff)     < 10)
-BuildRequires:  (php-composer(%{pk_vendor}/exporter) >= 8.2   with php-composer(%{pk_vendor}/exporter) < 9)
+#        "phpunit/phpunit": "^13.5.2"
+BuildRequires:  phpunit13 >=  13.5.2
+BuildRequires:  (php-composer(%{pk_vendor}/diff)     >= 9.0.1 with php-composer(%{pk_vendor}/diff)     < 10)
+BuildRequires:  (php-composer(%{pk_vendor}/exporter) >= 8.2.1 with php-composer(%{pk_vendor}/exporter) < 9)
 %endif
 
 # from composer.json
 #        "php": ">=8.4",
-#        "sebastian/diff": "^9.0",
-#        "sebastian/exporter": "^8.2"
+#        "sebastian/diff": "^9.0.1",
+#        "sebastian/exporter": "^8.2.1"
 #        "ext-dom": "*",
 #        "ext-mbstring": "*"
 Requires:       php(language) >= 8.4
 Requires:       php-dom
 Requires:       php-mbstring
-Requires:       (php-composer(%{pk_vendor}/diff)     >= 9.0   with php-composer(%{pk_vendor}/diff)     < 10)
-Requires:       (php-composer(%{pk_vendor}/exporter) >= 8.2   with php-composer(%{pk_vendor}/exporter) < 9)
+Requires:       (php-composer(%{pk_vendor}/diff)     >= 9.0.1 with php-composer(%{pk_vendor}/diff)     < 10)
+Requires:       (php-composer(%{pk_vendor}/exporter) >= 8.2.1 with php-composer(%{pk_vendor}/exporter) < 9)
 # from phpcompatinfo report for version 6.3.0
 #   Only core, date, spl (bcmath is optional)
 # Autoloader
@@ -105,7 +105,8 @@ ret=0
 for cmd in php php84 php85 php86; do
   if which $cmd; then
     $cmd -d auto_prepend_file=%{buildroot}%{php_home}/%{ns_vendor}/%{ns_project}%{major}/autoload.php \
-      %{_bindir}/phpunit13 --bootstrap vendor/autoload.php --no-coverage || ret=1
+      %{_bindir}/phpunit13 --bootstrap vendor/autoload.php --no-coverage \
+        --do-not-warn-when-php-is-not-configured-for-development || ret=1
   fi
 done
 exit $ret
@@ -121,6 +122,11 @@ exit $ret
 
 
 %changelog
+* Wed Dec 16 2026 Remi Collet <remi@remirepo.net> - 8.4.1-1
+- update to 8.4.1
+- raise dependency on sebastian/diff 9.0.1
+- raise dependency on sebastian/exporter 8.2.1
+
 * Wed Aug 12 2026 Remi Collet <remi@remirepo.net> - 8.4.0-2
 - enable test suite
 

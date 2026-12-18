@@ -1,5 +1,5 @@
 Name:           vulkan-validation-layers
-Version:        1.4.363.0
+Version:        1.4.370.0
 Release:        %autorelease
 Summary:        Vulkan validation layers
 

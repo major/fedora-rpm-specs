@@ -4,7 +4,7 @@
 
 Name:           rubygem-%{gem_name}
 Version:        3.0.1
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        Commandline option parser for Ruby
 
 License:        MIT
@@ -21,6 +21,10 @@ Patch0:         optimist-pr140-minitest-5_20-compat.patch
 # All of these are in 3.2.0.
 # Backporting manually
 Patch1:         optimist-3.0.1-prs-minitest-6_0_5-compat.patch
+# https://github.com/ManageIQ/optimist/pull/180
+# Note Ruby 4.1 needs this patch after
+# https://github.com/ruby/stringio/pull/279 change
+Patch2:         optimist-pr180-stringio-fix-frozen-string.patch
 
 BuildRequires:  rubygems-devel
 %if %{with check}
@@ -47,6 +51,7 @@ Requires:       %{name} = %{version}-%{release}
 %setup -q -n %{gem_name}-%{version}
 %patch -P0 -p1
 %patch -P1 -p1
+%patch -P2 -p1
 
 
 %build
@@ -86,6 +91,9 @@ ruby -Ilib:test -e '$0="workaround"; Dir.glob "./test/**/*_test.rb", &method(:re
 
 
 %changelog
+* Thu Dec 17 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.0.1-12
+- Apply backport change wrt frozen string with StringIO needed for Ruby 4.1
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.1-11
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

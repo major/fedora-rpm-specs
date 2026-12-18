@@ -3,7 +3,7 @@
 
 Name:		HepMC3
 Version:	3.3.1
-Release:	14%{?dist}
+Release:	15%{?dist}
 Summary:	C++ Event Record for Monte Carlo Generators
 
 #		HepMC3 itself is LGPLv3+
@@ -362,6 +362,9 @@ rm %{buildroot}%{_includedir}/%{name}/bxzstr/LICENSE
 %license COPYING
 
 %changelog
+* Thu Dec 17 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 3.3.1-15
+- Rebuild for root 6.42
+
 * Wed Jul 22 2026 Python Maint <python-maint@redhat.com> - 3.3.1-14
 - Rebuilt for Python 3.15.0b4 ABI change
 

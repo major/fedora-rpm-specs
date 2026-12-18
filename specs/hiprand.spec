@@ -50,12 +50,6 @@
 %global skip_install_rpath ON
 %endif
 
-%if 0%{?suse_version}
-%global pkg_name lib%{pkg_library_name}%{pkg_library_version}%{pkg_suffix}
-%else
-%global pkg_name %{name}
-%endif
-
 %global toolchain rocm
 # hipcc does not support some clang flags
 %global build_cxxflags %(echo %{optflags} | sed -e 's/-fstack-protector-strong/-Xarch_host -fstack-protector-strong/' -e 's/-fcf-protection/-Xarch_host -fcf-protection/' -e 's/-mtls-dialect=gnu2//')
@@ -93,7 +87,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        %autorelease
 %endif
 
 Summary:        HIP random number generator
@@ -114,11 +108,7 @@ BuildRequires:  rocm-runtime%{pkg_suffix}-devel
 BuildRequires:  rocrand%{pkg_suffix}-devel
 
 %if %{with test}
-%if 0%{?suse_version}
-BuildRequires:  gtest
-%else
 BuildRequires:  gtest-devel
-%endif
 %endif
 
 %if %{with doc}
@@ -139,19 +129,9 @@ into the backend and results back to the application. hipRAND exports an
 interface that does not require the client to change, regardless of the chosen
 backend. Currently, hipRAND supports either rocRAND or cuRAND.
 
-%if 0%{?suse_version}
-%package -n %{pkg_name}
-Summary:        The hipRAND runtime package
-
-%description -n %{pkg_name}
-%summary
-
-%ldconfig_scriptlets -n %{pkg_name}
-%endif
-
 %package devel
 Summary:        The hipRAND development package
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       rocrand%{pkg_suffix}-devel
 Requires:       rocm-filesystem%{pkg_suffix}
 Provides:       hiprand%{pkg_suffix}-devel = %{version}-%{release}
@@ -162,7 +142,7 @@ The hipRAND development package.
 %if %{with test}
 %package test
 Summary:        Tests for %{name}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
 
 %description test
@@ -235,15 +215,12 @@ chrpath -r %{pkg_prefix}/%{pkg_libdir} %{buildroot}%{pkg_prefix}/bin/test_hipran
 %check
 %if %{with test}
 %if %{with check}
-%if 0%{?suse_version}
-export LD_LIBRARY_PATH=$PWD/build/library:$LD_LIBRARY_PATH
-%endif
 
 %ctest
 %endif
 %endif
 
-%files -n %{pkg_name}
+%files
 %doc README.md
 %license LICENSE.md
 %if %{with debug}
@@ -267,108 +244,4 @@ export LD_LIBRARY_PATH=$PWD/build/library:$LD_LIBRARY_PATH
 %endif
 
 %changelog
-* Fri Nov 27 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Fri Oct 9 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Fri Aug 7 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Tue Jun 2 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- merge compat changes
-
-* Fri Apr 17 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Generate suse package names
-
-* Mon Feb 16 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Cleanup specfile
-
-* Sat Jan 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Fri Jan 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Mon Dec 22 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-5
-- Add --with compat
-
-* Wed Dec 10 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-4
-- Fix debug install
-
-* Thu Nov 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-3
-- Remove dir tags
-
-* Mon Nov 17 2025 Benjamin A. Beasley <code@musicinmybrain.net> - 7.1.0-2
-- Rebuilt for gtest 1.17.0
-
-* Fri Oct 31 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Mon Oct 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-2
-- Turn on -test for fedora
-
-* Sat Sep 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-6
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-5
-- Simplify file removal
-
-* Wed Jul 30 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-4
-- Remove -mtls-dialect cflag
-
-* Mon Jul 28 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-3
-- Remove debian dir
-
-* Thu Jul 24 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Tue Jul 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.2-1
-- Update to 6.4.2
-
-* Mon Jun 16 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-4
-- Remove suse check of ldconfig
-
-* Mon May 12 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-3
-- Cleanup module build
-
-* Sun Apr 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-2
-- Improve testing on suse
-
-* Sat Apr 19 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Fri Apr 4 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-6
-- Use correct spdx license
-- cleanup
-
-* Tue Feb 11 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-5
-- Remove split building
-- Fix SLE 15.6
-
-* Mon Jan 20 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-4
-- multithread compress
-
-* Fri Jan 17 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Wed Jan 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- build requires gcc-c++
-
-* Tue Dec 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Sun Nov 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
-
-
+%autochangelog
