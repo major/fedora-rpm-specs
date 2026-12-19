@@ -22,6 +22,9 @@ License:	Apache-2.0
 URL:		https://github.com/elasticsearch/elasticsearch-py
 Source0:	%{url}/archive/v%{version}/%{srcname}-py-%{version}.tar.gz
 
+# Downstream patch: don’t require or test orjson in serializer tests
+Patch:          elasticsearch-py-9.5.1-tests-no-orjson.patch
+
 BuildArch:	noarch
 
 BuildRequires:	python3-devel
@@ -42,11 +45,12 @@ Summary:    Documentation for Python Elasticsearch
 %{summary}
 
 %prep
-%autosetup -n %{srcname}-py-%{version}
+%autosetup -n %{srcname}-py-%{version} -p1
 
 # missing test dependencies
 sed -i '/unasync/d' pyproject.toml
 sed -i '/mapbox-vector-tile/d' pyproject.toml
+sed -i '/orjson/d' pyproject.toml
 sed -i '/simsimd/d' pyproject.toml
 sed -i '/pyright/d' pyproject.toml
 sed -i '/sentence_transformers/d' pyproject.toml

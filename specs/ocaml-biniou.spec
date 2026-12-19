@@ -3,7 +3,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-biniou
 Version:        1.2.2
-Release:        21%{?dist}
+Release:        22%{?dist}
 Summary:        Safe and fast binary data format
 
 License:        BSD-3-Clause
@@ -75,6 +75,9 @@ sed -i '/bdump/d' .ofiles
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.2.2-22
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1.2.2-21
 - OCaml 5.5.1 rebuild
 

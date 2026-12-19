@@ -1,5 +1,5 @@
 Name:           tmt
-Version:        1.81.0
+Version:        1.82.0
 Release:        %autorelease
 Summary:        Test Management Tool
 

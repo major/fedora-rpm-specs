@@ -7,7 +7,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-ounit
 Version:        2.2.7
-Release:        23%{?dist}
+Release:        24%{?dist}
 Summary:        Unit test framework for OCaml
 
 License:        MIT
@@ -97,6 +97,9 @@ files for developing applications that use %{name}-lwt.
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 2.2.7-24
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 2.2.7-23
 - OCaml 5.5.1 rebuild
 

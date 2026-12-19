@@ -9,7 +9,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-%{libname}
 Version:        1.4.0
-Release:        21%{?dist}
+Release:        22%{?dist}
 Summary:        A streaming XML codec
 
 License:        ISC
@@ -75,6 +75,9 @@ grep expected invalid-err.log >/dev/null
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.4.0-22
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1.4.0-21
 - OCaml 5.5.1 rebuild
 

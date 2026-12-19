@@ -1,11 +1,8 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %global giturl  https://github.com/ACoquereau/psmt2-frontend
 
 Name:           ocaml-psmt2-frontend
 Version:        0.4.0
-Release:        33%{?dist}
+Release:        34%{?dist}
 Summary:        Parser and typechecker for an extension of SMT-LIB 2
 
 License:        Apache-2.0
@@ -15,6 +12,9 @@ Source:         %{giturl}/archive/%{version}/psmt2-frontend-%{version}.tar.gz
 # Update conf.py for Sphinx 6.x
 # https://github.com/ACoquereau/psmt2-frontend/pull/24
 Patch:          %{name}-sphinx6.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  make
@@ -70,6 +70,9 @@ EOF
 %doc docs/sphinx
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.4.0-34
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.4.0-33
 - OCaml 5.5.1 rebuild
 

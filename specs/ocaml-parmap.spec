@@ -1,17 +1,17 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %global giturl  https://github.com/rdicosmo/parmap
 
 Name:           ocaml-parmap
 Version:        1.2.5
-Release:        24%{?dist}
+Release:        25%{?dist}
 Summary:        OCaml library for exploiting multicore architectures
 
 License:        LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 URL:            https://rdicosmo.github.io/parmap/
 VCS:            git:%{giturl}.git
 Source:         %{giturl}/archive/%{version}/parmap-%{version}.tar.gz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  ocaml >= 4.03.0
@@ -51,6 +51,9 @@ developing applications that use %{name}.
 %files devel -f .ofiles-devel
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.2.5-25
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1.2.5-24
 - OCaml 5.5.1 rebuild
 

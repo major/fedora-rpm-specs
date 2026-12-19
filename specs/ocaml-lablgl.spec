@@ -4,7 +4,7 @@ ExcludeArch: %{ix86}
 Name:           ocaml-lablgl
 Epoch:          1
 Version:        1.07
-Release:        24%{?dist}
+Release:        25%{?dist}
 Summary:        LablGL is an OpenGL interface for Objective Caml
 License:        BSD-3-Clause
 
@@ -146,6 +146,9 @@ popd
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1:1.07-25
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1:1.07-24
 - OCaml 5.5.1 rebuild
 

@@ -8,10 +8,13 @@
 Summary: TPM Emulator
 Name:           swtpm
 Version:        0.10.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        BSD-3-Clause
 Url:            https://github.com/stefanberger/swtpm
 Source0:        https://github.com/stefanberger/swtpm/archive/v%{version}/%{name}-%{version}.tar.gz
+# Fixes test failure in systemd test suite
+Patch0:         https://github.com/stefanberger/swtpm/commit/8ce135177021f330522c0ab13a108b6b545ba70a.patch
+
 BuildRequires: make
 BuildRequires:  git-core
 BuildRequires:  automake
@@ -200,6 +203,9 @@ fi
 %{_libexecdir}/installed-tests/swtpm/
 
 %changelog
+* Fri Dec 18 2026 Luca Boccassi <luca.boccassi@gmail.com> - 0.10.2-2
+- Backport swtpm_setup fix for stale errno at end of directory
+
 * Wed Aug 19 2026 Stefan Berger <stefanb@linux.ibm.com> - 0.10.2-1
 - Update to v0.10.2 release
 

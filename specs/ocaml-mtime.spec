@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 Name:           ocaml-mtime
 Version:        2.2.0
 Release:        %autorelease
@@ -12,6 +9,9 @@ VCS:            git:https://erratique.ch/repos/mtime.git
 Source:         %{url}/releases/mtime-%{version}.tbz
 # Remove js_of_ocaml dependency in the tests, since Fedora does not have it
 Patch:          %{name}-js-of-ocaml.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    topkg
 BuildOption(build): --dev-pkg false

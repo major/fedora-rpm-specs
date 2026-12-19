@@ -5,7 +5,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-sqlite
 Version:        5.4.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        OCaml library for accessing SQLite3 databases
 License:        MIT
 
@@ -50,6 +50,9 @@ developing applications that use %{name}.
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 5.4.2-2
+- OCaml 5.5.2 rebuild
+
 * Thu Sep 17 2026 Jerry James <loganjerry@gmail.com> - 5.4.2-1
 - Version 5.4.2
 

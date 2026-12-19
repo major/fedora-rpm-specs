@@ -1,8 +1,10 @@
+%global mingw_build_ucrt64 1
+
 %?mingw_package_header
 
 Name:		mingw-portablexdr
 Version:	4.9.1
-Release:	40%{?dist}
+Release:	41%{?dist}
 Summary:	MinGW Windows PortableXDR / RPC Library
 
 # Automatically converted from old format: LGPLv2+ - review is highly recommended.
@@ -19,6 +21,10 @@ BuildRequires:	mingw32-binutils
 BuildRequires:	mingw64-filesystem >= 95
 BuildRequires:	mingw64-gcc
 BuildRequires:	mingw64-binutils
+
+BuildRequires:	ucrt64-filesystem >= 95
+BuildRequires:	ucrt64-gcc
+BuildRequires:	ucrt64-binutils
 
 BuildRequires:  gcc
 BuildRequires:  git
@@ -58,6 +64,19 @@ Summary:       MinGW Windows PortableXDR XDR / RPC library, static version
 
 %description -n mingw64-portablexdr-static
 MinGW Windows PortableXDR XDR / RPC library, static version.
+
+# Ucrt64
+%package -n ucrt64-portablexdr
+Summary:        Ucrt Windows PortableXDR / RPC Library
+
+%description -n ucrt64-portablexdr
+Ucrt Windows PortableXDR XDR / RPC library.
+
+%package -n ucrt64-portablexdr-static
+Summary:       Ucrt Windows PortableXDR XDR / RPC library, static version
+
+%description -n ucrt64-portablexdr-static
+Ucrt Windows PortableXDR XDR / RPC library, static version.
 
 
 %?mingw_debug_package
@@ -104,8 +123,22 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 %files -n mingw64-portablexdr-static
 %{mingw64_libdir}/libportablexdr.a
 
+# Win64
+%files -n ucrt64-portablexdr
+%license COPYING.LIB
+%{ucrt64_bindir}/portable-rpcgen.exe
+%{ucrt64_bindir}/libportablexdr-0.dll
+%{ucrt64_libdir}/libportablexdr.dll.a
+%{ucrt64_includedir}/rpc
+
+%files -n ucrt64-portablexdr-static
+%{ucrt64_libdir}/libportablexdr.a
+
 
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 4.9.1-41
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.9.1-40
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

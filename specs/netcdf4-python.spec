@@ -1,5 +1,5 @@
 Name:           netcdf4-python
-Version:        1.7.5
+Version:        1.7.6
 Release:        %autorelease
 Summary:        Python/numpy interface to netCDF
 

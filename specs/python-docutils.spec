@@ -1,5 +1,5 @@
 Name:           python-docutils
-Version:        0.23
+Version:        0.23.1
 Release:        %autorelease
 Summary:        System for processing plaintext documentation
 

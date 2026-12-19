@@ -1,11 +1,8 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %global giturl  https://github.com/garrigue/lablgtk
 
 Name:           ocaml-lablgtk
 Version:        2.18.14
-Release:        9%{?dist}
+Release:        10%{?dist}
 
 Summary:        Objective Caml interface to gtk+
 
@@ -22,6 +19,9 @@ Source:         %{giturl}/archive/%{version}/lablgtk-%{version}.tar.gz
 Patch:          %{name}-svgz.patch
 # Adapt to new paths to Unix library in OCaml 5.1.0
 Patch:          %{name}-unix.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildRequires:  help2man
 BuildRequires:  make
@@ -148,6 +148,9 @@ sed -i '/propcc/d;/varcc/d' .ofiles
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 2.18.14-10
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 2.18.14-9
 - OCaml 5.5.1 rebuild
 

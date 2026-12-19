@@ -1,11 +1,8 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %global giturl  https://github.com/garrigue/lablgtk
 
 Name:           ocaml-lablgtk3
 Version:        3.1.5
-Release:        14%{?dist}
+Release:        15%{?dist}
 Summary:        OCaml interface to gtk3
 
 License:        LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
@@ -15,6 +12,9 @@ Source:         %{giturl}/archive/%{version}/lablgtk3-%{version}.tar.gz
 
 # Fix path handling with dune 3.24
 Patch:          %{giturl}/pull/195.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildOption(install): -s
@@ -177,6 +177,9 @@ cp -p gdk_pixbuf_mlsource3.1 lablgladecc3.1 %{buildroot}%{_mandir}/man1
 %files sourceview3-devel -f .ofiles-lablgtk3-sourceview3-devel
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 3.1.5-15
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 3.1.5-14
 - Bump release and rebuild
 

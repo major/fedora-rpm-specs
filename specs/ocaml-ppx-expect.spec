@@ -12,9 +12,9 @@ VCS:            git:%{url}.git
 Source:         %{url}/archive/v%{version}/ppx_expect-%{version}.tar.gz
 
 # OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
+ExcludeArch:    %{ix86}
 
-BuildSystem: dune
+BuildSystem:    dune
 BuildRequires:  ocaml >= 5.1.0
 BuildRequires:  ocaml-base-devel >= 0.17
 BuildRequires:  ocaml-dune >= 3.11.0

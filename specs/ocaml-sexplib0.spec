@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %ifnarch %{ocaml_native_compiler}
 %global debug_package %{nil}
 %endif
@@ -14,6 +11,9 @@ License:        MIT
 URL:            https://github.com/janestreet/sexplib0
 VCS:            git:%{url}.git
 Source:         %{url}/archive/v%{version}/sexplib0-%{version}.tar.gz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  ocaml >= 4.14.0

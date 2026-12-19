@@ -176,7 +176,6 @@ BuildRequires:  ninja-build
 %endif
 %endif
 
-Provides:       rocrand%{pkg_suffix} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
 
 # Only x86_64 works right now:

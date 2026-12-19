@@ -3,7 +3,7 @@ ExcludeArch: %{ix86}
 
 Name:           virt-top
 Version:        1.1.3
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Utility like top(1) for displaying virtualization stats
 License:        GPL-2.0-or-later
 
@@ -117,6 +117,9 @@ install -m 0644 processcsv.py.1 $RPM_BUILD_ROOT%{_mandir}/man1/
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.1.3-6
+- OCaml 5.5.2 rebuild
+
 * Tue Nov 03 2026 Jakub Jelen <jjelen@redhat.com> - 1.1.3-5
 - Verify upstream source signatures with openpgpverify
 

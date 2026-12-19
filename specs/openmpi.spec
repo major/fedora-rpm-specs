@@ -30,11 +30,7 @@
 %endif
 
 %ifarch x86_64
-%if 0%{?rhel} >= 10
-%bcond_with psm2
-%else
 %bcond_without psm2
-%endif
 %else
 %bcond_with psm2
 %endif

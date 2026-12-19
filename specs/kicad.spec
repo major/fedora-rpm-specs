@@ -1,26 +1,24 @@
+# Comment out candidate for final releases.  Also, update the Release
+# field to 1%{?dist}.  I'm not automating that so bumpspec can still
+# be used.
 %global candidate rc1
+%global vertag %{version}%{?candidate:-%{candidate}}
 
 Name:           kicad
 Version:        11.0.0
-Release:        0.2.%{candidate}%{?dist}
+Release:        0.3.%{candidate}%{?dist}
 Epoch:          1
 Summary:        EDA software suite for creation of schematic diagrams and PCBs
 
 License:        GPL-3.0-or-later
 URL:            https://www.kicad.org
 
-#Source0:        https://gitlab.com/kicad/code/kicad/-/archive/%%{version}/kicad-%%{version}.tar.gz
-#Source1:        https://gitlab.com/kicad/services/kicad-doc/-/archive/%%{version}/kicad-doc-%%{version}.tar.gz
-#Source2:        https://gitlab.com/kicad/libraries/kicad-templates/-/archive/%%{version}/kicad-templates-%%{version}.tar.gz
-#Source3:        https://gitlab.com/kicad/libraries/kicad-symbols/-/archive/%%{version}/kicad-symbols-%%{version}.tar.gz
-#Source4:        https://gitlab.com/kicad/libraries/kicad-footprints/-/archive/%%{version}/kicad-footprints-%%{version}.tar.gz
-#Source5:        https://gitlab.com/kicad/libraries/kicad-packages3D/-/archive/%%{version}/kicad-packages3D-%%{version}.tar.gz
-Source0:        https://gitlab.com/kicad/code/kicad/-/archive/%{version}-%{candidate}/kicad-%{version}-%{candidate}.tar.gz
-Source1:        https://gitlab.com/kicad/services/kicad-doc/-/archive/%{version}-%{candidate}/kicad-doc-%{version}-%{candidate}.tar.gz
-Source2:        https://gitlab.com/kicad/libraries/kicad-templates/-/archive/%{version}-%{candidate}/kicad-templates-%{version}-%{candidate}.tar.gz
-Source3:        https://gitlab.com/kicad/libraries/kicad-symbols/-/archive/%{version}-%{candidate}/kicad-symbols-%{version}-%{candidate}.tar.gz
-Source4:        https://gitlab.com/kicad/libraries/kicad-footprints/-/archive/%{version}-%{candidate}/kicad-footprints-%{version}-%{candidate}.tar.gz
-Source5:        https://gitlab.com/kicad/libraries/kicad-packages3D/-/archive/%{version}-%{candidate}/kicad-packages3D-%{version}-%{candidate}.tar.gz
+Source0:        https://gitlab.com/kicad/code/kicad/-/archive/%{vertag}/kicad-%{vertag}.tar.gz
+Source1:        https://gitlab.com/kicad/services/kicad-doc/-/archive/%{vertag}/kicad-doc-%{vertag}.tar.gz
+Source2:        https://gitlab.com/kicad/libraries/kicad-templates/-/archive/%{vertag}/kicad-templates-%{vertag}.tar.gz
+Source3:        https://gitlab.com/kicad/libraries/kicad-symbols/-/archive/%{vertag}/kicad-symbols-%{vertag}.tar.gz
+Source4:        https://gitlab.com/kicad/libraries/kicad-footprints/-/archive/%{vertag}/kicad-footprints-%{vertag}.tar.gz
+Source5:        https://gitlab.com/kicad/libraries/kicad-packages3D/-/archive/%{vertag}/kicad-packages3D-%{vertag}.tar.gz
 
 # https://gitlab.com/kicad/code/kicad/-/issues/237
 ExclusiveArch:  x86_64 aarch64 ppc64le
@@ -72,8 +70,6 @@ Requires:       electronics-menu
 Requires:       libngspice
 Requires:       ngspice-codemodel
 
-Suggests:       kicad
-
 %description
 KiCad is EDA software to design electronic schematic
 diagrams and printed circuit board artwork of up to
@@ -83,7 +79,7 @@ diagrams and printed circuit board artwork of up to
 Summary:        3D Models for KiCad
 License:        CC-BY-SA-4.0
 BuildArch:      noarch
-Requires:       kicad >= %{epoch}:11.0.0
+Requires:       %{name} >= %{epoch}:%{version}
 
 %description    packages3d
 3D Models for KiCad.
@@ -98,31 +94,14 @@ Documentation for KiCad.
 
 
 %prep
-# The rc source tar has a root directory that includes the -rcN
-# name component, so we have to account for that.
-%setup -n %{name}-%{version}-%{candidate} -q
+%setup -q -n %{name}-%{vertag} -a 1 -a 2 -a 3 -a 4 -a 5
 
-# The doc repo will create a tar with -rcN in the root dir name.  We
-# rename the dir to remove the -rcN portion.  The remaining tars need
-# similar adjustments.
-%setup -n kicad-%{version}-%{candidate} -q -D -T -a 1
-mv kicad-doc-%{version}-%{candidate} kicad-doc-%{version}
+%if 0%{?candidate:1}
+for dir in doc templates symbols footprints packages3D; do
+    mv %{name}-${dir}-%{vertag} %{name}-${dir}-%{version}
+done
+%endif
 
-%setup -n kicad-%{version}-%{candidate} -q -D -T -a 2
-mv kicad-templates-%{version}-%{candidate} kicad-templates-%{version}
-
-%setup -n kicad-%{version}-%{candidate} -q -D -T -a 3
-mv kicad-symbols-%{version}-%{candidate} kicad-symbols-%{version}
-
-%setup -n kicad-%{version}-%{candidate} -q -D -T -a 4
-mv kicad-footprints-%{version}-%{candidate} kicad-footprints-%{version}
-
-%setup -n kicad-%{version}-%{candidate} -q -D -T -a 5
-mv kicad-packages3D-%{version}-%{candidate} kicad-packages3D-%{version}
-
-# Once we get beyond the rc stage, we will be able to replace the above
-# with:
-#%%setup -q -a 1 -a 2 -a 3 -a 4 -a 5
 
 %build
 
@@ -256,6 +235,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
 
 
 %changelog
+* Fri Dec 18 2026 Steven A. Falco <stevenfalco@gmail.com> - 1:11.0.0-0.3.rc1
+- Simplify rc handling
+
 * Thu Dec 17 2026 Steven A. Falco <stevenfalco@gmail.com> - 1:11.0.0-0.2.rc1
 - Switch to wxGTK3.4-devel
 

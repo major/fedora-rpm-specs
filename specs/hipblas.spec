@@ -48,12 +48,6 @@
 %global skip_install_rpath ON
 %endif
 
-%if 0%{?suse_version}
-%global pkg_name lib%{pkg_library_name}%{pkg_library_version}%{pkg_suffix}
-%else
-%global pkg_name %{NAME}
-%endif
-
 %global toolchain rocm
 # hipcc does not support some clang flags
 %global build_cxxflags %(echo %{optflags} | sed -e 's/-fstack-protector-strong/-Xarch_host -fstack-protector-strong/' -e 's/-fcf-protection/-Xarch_host -fcf-protection/' -e 's/-mtls-dialect=gnu2//')
@@ -92,7 +86,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        %autorelease
 %endif
 Summary:        ROCm BLAS marshaling library
 License:        MIT
@@ -103,11 +97,7 @@ Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{up
 BuildRequires:  chrpath
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
-%if 0%{?suse_version}
-BuildRequires:  gcc-fortran
-%else
 BuildRequires:  gcc-gfortran
-%endif
 BuildRequires:  hipblas-common%{pkg_suffix}-devel
 BuildRequires:  rocblas%{pkg_suffix}-devel
 BuildRequires:  rocm-cmake%{pkg_suffix}
@@ -121,10 +111,6 @@ BuildRequires:  rocsolver%{pkg_suffix}-devel
 
 %if %{with test}
 BuildRequires:  gtest-devel
-%if 0%{?suse_version}
-BuildRequires:  cblas-devel
-BuildRequires:  lapack-devel
-%else
 # On RHEL, this error
 #        ld.lld: error: undefined symbol: _gfortran_transfer_character_write
 #        >>> referenced by xerbla.f.o:(xerbla_) in archive /usr/lib64/libblas64.a
@@ -133,7 +119,6 @@ BuildRequires:  lapack-devel
 BuildRequires:  blas-static
 BuildRequires:  lapack-static
 BuildRequires:  python3-pyyaml
-%endif
 %endif
 
 Provides:       hipblas%{pkg_suffix} = %{version}-%{release}
@@ -154,21 +139,10 @@ application. hipBLAS exports an interface that does not require
 the client to change, regardless of the chosen backend. Currently,
 hipBLAS supports rocBLAS and cuBLAS as backends.
 
-%if 0%{?suse_version}
-%package -n %{pkg_name}
-Summary:        Shared libraries for %{name}
-
-%description -n %{pkg_name}
-%{summary}
-
-%ldconfig_scriptlets -n %{pkg_name}
-%endif
-
 %package devel
 Summary:        Libraries and headers for %{name}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       hipblas-common%{pkg_suffix}-devel
-Requires:       rocm-filesystem%{pkg_suffix}
 
 %description devel
 %{summary}
@@ -177,7 +151,6 @@ Requires:       rocm-filesystem%{pkg_suffix}
 %package test
 Summary:        Tests for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-Requires:       rocm-filesystem%{pkg_suffix}
 
 %description test
 %{summary}
@@ -234,7 +207,7 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/hipblas/LICENSE.md
 chrpath -r %{pkg_prefix}/%{pkg_libdir} %{buildroot}%{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}.*
 %endif
 
-%files  -n %{pkg_name}
+%files
 %license LICENSE.md
 %doc README.md
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}{,.*}
@@ -250,109 +223,4 @@ chrpath -r %{pkg_prefix}/%{pkg_libdir} %{buildroot}%{pkg_prefix}/%{pkg_libdir}/l
 %endif
 
 %changelog
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sat Oct 10 2026 Tom Rix <Tom.Rix@amd.com> 10.1.0-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> 10.0.0-1
-- Update to 10.0
-
-* Sat Aug 8 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-8
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Sun Jul 5 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-7
-- fix tests
-
-* Fri Jun 26 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-6
-- merge compat changes
-
-* Mon Apr 20 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-5
-- Generate SUSE package name
-
-* Sat Mar 7 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Change --with gitcommit to preview
-
-* Tue Feb 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Fix --with test
-
-* Tue Feb 17 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Cleanup specfile
-
-* Sat Jan 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Fri Jan 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Mon Dec 22 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-5
-- Add --with compat
-
-* Thu Nov 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-4
-- Remove dir tags
-
-* Wed Nov 19 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-3
-- hipblas cmake looks for hipblas-common
-
-* Thu Nov 13 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Better handling of shared library on openSUSE
-
-* Fri Oct 31 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Sat Oct 11 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.2-1
-- Update to 7.0.2
-
-* Sat Sep 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-6
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-5
-- Simplify file removal
-
-* Wed Jul 30 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-4
-- Remove -mtls-dialect cflag
-
-* Thu Jul 24 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Sun Jun 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-2
-- Remove SUSE check of ldconfig
-
-* Thu May 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.1-1
-- Update to 6.4.1
-
-* Tue May 13 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-3
-- Cleanup module build
-
-* Tue Apr 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.0-2
-- Rebuild against newer hipblas-common
-
-* Sat Apr 19 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Fri Feb 14 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-5
-- remove multi build
-- Fix SLE 15.6
-
-* Mon Jan 20 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-4
-- multhread compress
-
-* Fri Jan 17 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Wed Jan 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- build requires gcc-c++
-
-* Tue Dec 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Sun Nov 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
-
+%autochangelog

@@ -1,3 +1,6 @@
+# Limit compilation parallelism to avoid OOM on Koji builders.
+%global _smp_tasksize_proc 6144
+
 # We hard-code the ABI version here, even though it can be derived from the
 # package version, as a reminder of the need to rebuild dependent packages on
 # every update. See additional notes near the downstream ABI versioning patch.

@@ -19,9 +19,6 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 #
-%global rocm_release 7.2
-%global rocm_patch 0
-%global rocm_version %{rocm_release}.%{rocm_patch}
 %global upstreamname TransferBench
 
 %global toolchain rocm
@@ -40,13 +37,13 @@
 %global _gpu_list "gfx1100"
 
 Name:       rocm-transferbench
-Version:    %{rocm_version}
-Release:    4%{?dist}
+Version:    1.71.02
+Release:    %autorelease
 Summary:    Benchmark copies between AMD GPUs
 
 License:    MIT
 URL:        https://github.com/ROCm/%{upstreamname}
-Source0:    %{url}/archive/rocm-%{version}.tar.gz#/%{upstreamname}-%{version}.tar.gz
+Source0:    %{url}/archive/refs/tags/v%{version}.tar.gz
 
 ExclusiveArch: x86_64
 
@@ -60,20 +57,24 @@ BuildRequires: rocm-hip-devel
 BuildRequires: rocm-runtime-devel
 BuildRequires: rocm-rpm-macros
 
+# runtime dlopens libibverbs.so
+Requires:      libibverbs
+
 %description
 TransferBench is a benchmark for simultaneous copies between
 user-specified CPU and GPU devices.
 
 %prep
-%autosetup -p1 -n %{upstreamname}-rocm-%{version}
+%autosetup -n %{upstreamname}-%{version} -p1
 
 %build
 %cmake \
-    -DGPU_TARGETS=%{gpu_list} \
     -DBUILD_SHARED_LIBS=ON \
-    -DCMAKE_BUILD_TYPE=${bt} \
-    -DCMAKE_CXX_COMPILER=%rocmllvm_bindir/clang++ \
+    -DCMAKE_BUILD_TYPE=${build_type} \
     -DCMAKE_C_COMPILER=%rocmllvm_bindir/clang \
+    -DCMAKE_CXX_COMPILER=%rocmllvm_bindir/clang++ \
+    -DCMAKE_VERBOSE_MAKEFILE=ON \
+    -DGPU_TARGETS=%{gpu_list} \
     -DROCM_PATH=/usr \
 
 %cmake_build
@@ -88,17 +89,5 @@ rm -f %{buildroot}%{_prefix}/share/doc/transferbench/LICENSE.md
 %{_bindir}/TransferBench
 
 %changelog
-* Mon Nov 30 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Rebuild for 10.2
+%autochangelog
 
-* Thu Sep 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Rebuild for 10.0
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Thu Jan 29 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Thu Nov 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Initial package

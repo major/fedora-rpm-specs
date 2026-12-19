@@ -1,19 +1,19 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %ifnarch %{ocaml_native_compiler}
 %global debug_package %{nil}
 %endif
 
 Name:           prooftree
 Version:        0.14
-Release:        14%{?dist}
+Release:        15%{?dist}
 Summary:        Proof tree visualization for Proof General
 
 License:        GPL-3.0-or-later
 URL:            https://askra.de/software/prooftree
 VCS:            git:%{url}.git
 Source:         %{url}/releases/%{name}-%{version}.tar.gz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildRequires:  make
 BuildRequires:  ocaml
@@ -63,6 +63,9 @@ sed -i 's/-I \$(LABLGTKDIR)/& -I +unix/' Makefile.in
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.14-15
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.14-14
 - OCaml 5.5.1 rebuild
 

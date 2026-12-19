@@ -1,10 +1,8 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
+%global ocamlver 505
 %global giturl  https://github.com/ocaml/merlin
 
 Name:           ocaml-merlin
-Version:        5.9
+Version:        5.9.1
 Release:        %autorelease
 Summary:        Context sensitive completion for OCaml
 
@@ -20,10 +18,13 @@ Summary:        Context sensitive completion for OCaml
 License:        MIT AND QPL-1.0 AND LGPL-2.1-only WITH OCaml-LGPL-linking-exception
 URL:            https://ocaml.github.io/merlin/
 VCS:            git:%{giturl}.git
-Source:         %{giturl}/archive/v%{version}/merlin-%{version}.tar.gz
+Source:         %{giturl}/archive/v%{version}-%{ocamlver}.tar.gz
 
 # Fix the tests to work with /usr/lib64 as well as /usr/lib
 Patch:          0001-Use-usr-lib64-for-Fedora.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildOption(build): @install
@@ -119,7 +120,7 @@ Requires:       vim-filesystem
 This package contains the Vim interface to merlin.
 
 %prep
-%autosetup -n merlin-%{version} -p1
+%autosetup -n merlin-%{version}-%{ocamlver} -p1
 
 %install -a
 # Reinstall vim files to Fedora default location
@@ -135,6 +136,9 @@ mkdir -p %{buildroot}%{_emacs_sitestartdir}
 mv merlin-loaddefs.el %{buildroot}%{_emacs_sitestartdir}
 %_emacs_bytecompile *.el
 cd -
+
+%check -p
+export PATH=$PATH:%{buildroot}%{_bindir}
 
 %files
 %doc featuremap.* CHANGES.md README.md

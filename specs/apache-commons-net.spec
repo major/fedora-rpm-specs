@@ -9,7 +9,11 @@ ExclusiveArch:  %{java_arches} noarch
 
 Source0:        https://archive.apache.org/dist/commons/net/source/commons-net-%{version}-src.tar.gz
 Source1:        https://downloads.apache.org/commons/net/source/commons-net-%{version}-src.tar.gz.asc
-Source2:        https://downloads.apache.org/commons/KEYS
+# Upstream's KEYS file, converted by GnuPG (sqv cannot read the v3 keys in it):
+#   curl -fsSL -O https://downloads.apache.org/commons/KEYS
+#   GNUPGHOME="$(mktemp -d)" sh -c 'gpg --batch --import KEYS; gpg --batch --export --output KEYS.pgp'
+#   rm KEYS
+Source2:        KEYS.pgp
 
 BuildRequires:  maven-local-openjdk25
 BuildRequires:  mvn(commons-io:commons-io)
@@ -22,7 +26,7 @@ BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-engine)
 BuildRequires:  mvn(org.junit.jupiter:junit-jupiter-params)
 BuildRequires:  mvn(org.junit.vintage:junit-vintage-engine)
 # for signature verification
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 # TODO Remove in Fedora 46
 Obsoletes:      %{name}-javadoc < 3.11.1-11
 
@@ -35,7 +39,7 @@ fundamental protocol access, not higher-level abstractions.
 
 %prep
 %autosetup -p1 -C
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 
 %pom_remove_plugin :exec-maven-plugin
 

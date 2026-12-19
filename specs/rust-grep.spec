@@ -5,7 +5,7 @@
 %global crate grep
 
 Name:           rust-grep
-Version:        0.4.1
+Version:        0.4.2
 Release:        %autorelease
 Summary:        Fast line oriented regex searching as a library
 

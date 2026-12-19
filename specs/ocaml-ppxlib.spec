@@ -2,7 +2,7 @@
 
 Name:           ocaml-ppxlib
 Epoch:          1
-Version:        0.38.0
+Version:        0.39.0
 Release:        %autorelease
 Summary:        Base library and tools for ppx rewriters
 
@@ -10,8 +10,6 @@ License:        MIT
 URL:            https://ocaml-ppx.github.io/ppxlib/
 VCS:            git:%{giturl}.git
 Source:         %{giturl}/archive/%{version}/ppxlib-%{version}.tar.gz
-# Fedora does not have, and does not need, stdlib-shims
-Patch:          %{name}-stdlib-shims.patch
 
 BuildSystem:    dune
 # Do not build, install, or test the benchmark suite

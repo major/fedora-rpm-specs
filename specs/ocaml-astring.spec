@@ -1,23 +1,23 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %ifnarch %{ocaml_native_compiler}
 %global debug_package %{nil}
 %endif
 
 Name:           ocaml-astring
 Version:        0.8.5
-Release:        38%{?dist}
+Release:        39%{?dist}
 Summary:        Alternative String module for OCaml
 
 License:        ISC
 URL:            https://erratique.ch/software/astring
-VCS:            git:https://erratique.ch/repos/astring/.git
+VCS:            git:https://erratique.ch/repos/astring.git
 Source:         https://github.com/dbuenzli/astring/archive/v%{version}/astring-%{version}.tar.gz
 
 # Adapt to changed behavior of Char.compare in OCaml 5.
-# This affects x86_64, but not bytecode-only architectures.
+# This affects native architectures, but not bytecode-only architectures.
 Patch:          %{name}-ocaml5.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    topkg
 BuildOption(build): --tests true
@@ -78,6 +78,9 @@ done
 %files devel -f .ofiles-devel
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.8.5-39
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.8.5-38
 - Bump and rebuild
 

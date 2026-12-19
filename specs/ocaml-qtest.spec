@@ -1,9 +1,6 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 Name:           ocaml-qtest
 Version:        2.11.2
-Release:        33%{?dist}
+Release:        34%{?dist}
 Summary:        Inline (Unit) Tests for OCaml
 
 License:        GPL-3.0-or-later
@@ -12,6 +9,9 @@ VCS:            git:%{url}.git
 Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 # Remove references to the bytes library for OCaml 5.0 compatibility
 Patch:          %{name}-ocaml5.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  ocaml >= 4.03.0
@@ -73,6 +73,9 @@ asciidoc README.adoc
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 2.11.2-34
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 2.11.2-33
 - OCaml 5.5.1 rebuild
 

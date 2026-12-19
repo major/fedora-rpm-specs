@@ -3,7 +3,6 @@
 %bcond_with bootstrap
 
 %global sources_gpg 1
-%global sources_gpg_sign 0x7f0f63951535b4d12d3fa55dece58d3984d688d7
 
 %global sname oslo.config
 %global pypi_name oslo-config
@@ -25,14 +24,14 @@ Source0:    https://tarballs.openstack.org/%{sname}/oslo_config-%{version}.tar.g
 # Required for tarball sources verification
 %if 0%{?sources_gpg} == 1
 Source101:        https://tarballs.openstack.org/%{sname}/oslo_config-%{version}.tar.gz.asc
-Source102:        https://releases.openstack.org/_static/%{sources_gpg_sign}.txt
 %endif
 
 BuildArch:  noarch
 
 # Required for tarball sources verification
 %if 0%{?sources_gpg} == 1
-BuildRequires:  gpgverify
+BuildRequires: openpgpverify
+BuildRequires: openstack-release-keyring
 %endif
 
 %global _description %{expand:
@@ -70,7 +69,7 @@ Documentation for the openstack oslo-config library.
 %prep
 # Required for tarball sources verification
 %if 0%{?sources_gpg} == 1
-%{gpgverify}  --keyring=%{SOURCE102} --signature=%{SOURCE101} --data=%{SOURCE0}
+%{openpgpverify} --keyring=%{openstack_release_keyring} --signature=%{SOURCE101} --data=%{SOURCE0}
 %endif
 %autosetup -n oslo_config-%{version} -S git
 # Remove shebang from non executable file, it's used by the oslo-config-validator binary.

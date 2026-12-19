@@ -1,19 +1,19 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %ifnarch %{ocaml_native_compiler}
 %global debug_package %{nil}
 %endif
 
 Name:           ocaml-rresult
 Version:        0.7.0
-Release:        30%{?dist}
+Release:        31%{?dist}
 Summary:        Result value combinators for OCaml
 
 License:        ISC
 URL:            https://erratique.ch/software/rresult
 VCS:            git:https://erratique.ch/repos/rresult.git
 Source:         %{url}/releases/rresult-%{version}.tbz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    topkg
 BuildOption(build): --dev-pkg false
@@ -59,6 +59,9 @@ files for developing applications that use %{name}.
 %endif
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.7.0-31
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.7.0-30
 - OCaml 5.5.1 rebuild
 

@@ -1,5 +1,5 @@
 Name:           astyle
-Version:        3.6.29
+Version:        3.6.30
 Release:        1%{?dist}
 Summary:        Source code formatter for C-like programming languages
 
@@ -90,6 +90,9 @@ popd
 
 
 %changelog
+* Thu Dec 17 2026 Dan Horák <dan[at]danny.cz> - 3.6.30-1
+- updated to 3.6.30 (rhbz#2497803)
+
 * Mon Dec 14 2026 Dan Horák <dan[at]danny.cz> - 3.6.29-1
 - updated to 3.6.29 (rhbz#2497803)
 

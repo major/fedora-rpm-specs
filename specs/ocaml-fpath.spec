@@ -4,7 +4,7 @@
 
 Name:           ocaml-fpath
 Version:        0.7.3
-Release:        34%{?dist}
+Release:        35%{?dist}
 Summary:        File paths for OCaml
 
 License:        ISC
@@ -67,6 +67,9 @@ done
 %files devel -f .ofiles-devel
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.7.3-35
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.7.3-34
 - OCaml 5.5.1 rebuild
 

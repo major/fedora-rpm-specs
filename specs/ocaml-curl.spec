@@ -4,8 +4,8 @@ ExcludeArch: %{ix86}
 %global giturl  https://github.com/ygrek/ocurl
 
 Name:           ocaml-curl
-Version:        0.10.0
-Release:        9%{?dist}
+Version:        0.10.1
+Release:        1%{?dist}
 Summary:        OCaml Curl library (ocurl)
 License:        MIT
 
@@ -66,12 +66,12 @@ developing applications that use LWT with %{name}.
 %autosetup -p1 -n ocurl-%{version}
 
 
-%files -f .ofiles-curl -f .ofiles-ocurl
+%files -f .ofiles-curl
 %doc CHANGES.txt README.md
 %license COPYING
 
 
-%files devel -f .ofiles-curl-devel -f .ofiles-ocurl-devel
+%files devel -f .ofiles-curl-devel
 %doc examples
 
 
@@ -82,6 +82,9 @@ developing applications that use LWT with %{name}.
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.10.1-1
+- Version 0.10.1
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.10.0-9
 - OCaml 5.5.1 rebuild
 

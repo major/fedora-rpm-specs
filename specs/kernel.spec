@@ -166,13 +166,13 @@ Summary: The Linux kernel
 %define specrpmversion 7.4.0
 %define specversion 7.4.0
 %define patchversion 7.4
-%define pkgrelease 0.rc7.261217gdb76e4b3b62c.56
+%define pkgrelease 0.rc7.261218g93204efc930b.57
 %define kversion 7
-%define tarfile_release 7.4-rc7-58-gdb76e4b3b62c
+%define tarfile_release 7.4-rc7-260-g93204efc930b
 # This is needed to do merge window version magic
 %define patchlevel 4
 # The Release tag, including the configurable %%{?dist} tag
-%define specrelease 0.rc7.261217gdb76e4b3b62c.56%{?buildid}%{?dist}
+%define specrelease 0.rc7.261218g93204efc930b.57%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 7.4.0
 
@@ -3952,12 +3952,10 @@ fi\
 %define kernel_variant_posttrans(v:u:) \
 %{expand:%%posttrans %{?-v:%{-v*}-}%{!?-u*:core}%{?-u*:uki-%{-u*}}}\
 %if 0%{!?fedora:1}\
-%if !%{with_automotive}\
 if [ -x %{_sbindir}/weak-modules ]\
 then\
     %{_sbindir}/weak-modules --add-kernel %{KVERREL}%{?-v:+%{-v*}} || exit 0\
 fi\
-%endif\
 %endif\
 rm -f %{_localstatedir}/lib/rpm-state/%{name}/installing_core_%{KVERREL}%{?-v:+%{-v*}}\
 /bin/kernel-install add %{KVERREL}%{?-v:+%{-v*}} /lib/modules/%{KVERREL}%{?-v:+%{-v*}}/vmlinuz%{?-u:-%{-u*}.efi} || exit 0\
@@ -4066,12 +4064,10 @@ entry_type=""\
 }\
 /bin/kernel-install remove %{KVERREL}%{?-v:+%{-v*}} $entry_type || exit 0\
 %if 0%{!?fedora:1}\
-%if !%{with_automotive}\
 if [ -x %{_sbindir}/weak-modules ]\
 then\
     %{_sbindir}/weak-modules --remove-kernel %{KVERREL}%{?-v:+%{-v*}} || exit 0\
 fi\
-%endif\
 %endif\
 %end\
 %{nil}
@@ -4455,8 +4451,8 @@ fi\
 %dir /lib/modules/%{KVERREL}%{?3:+%{3}}/kernel\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/build\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/source\
-/lib/modules/%{KVERREL}%{?3:+%{3}}/updates\
-/lib/modules/%{KVERREL}%{?3:+%{3}}/weak-updates\
+%dir /lib/modules/%{KVERREL}%{?3:+%{3}}/updates\
+%dir /lib/modules/%{KVERREL}%{?3:+%{3}}/weak-updates\
 /lib/modules/%{KVERREL}%{?3:+%{3}}/systemtap\
 %{_datadir}/doc/kernel-keys/%{KVERREL}%{?3:+%{3}}\
 %if %{1}\
@@ -4580,9 +4576,16 @@ fi\
 #
 #
 %changelog
-* Thu Dec 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.db76e4b3b62c.56]
+* Fri Dec 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.93204efc930b.57]
 - Reapply "drm/pagemap: Guard HPAGE_PMD_ORDER use with CONFIG_ARCH_ENABLE_THP_MIGRATION" (Oleksii Baranov)
 - sched: move stack_canary to the start of the randomizable region (Scott Weaver)
+
+* Fri Dec 18 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.93204efc930b.56]
+- redhat: re-enable weak-modules for automotive (Eric Chanudet)
+- redhat: declare updates/weak-updates as %%dir in kernel-modules-core (Eric Chanudet)
+- redhat/configs: automotive: Disable CONFIG_SPMI (Mattijs Korpershoek)
+- redhat/configs: automotive: Set CONFIG_NVMEM_RCAR_EFUSE=m (Mattijs Korpershoek)
+- Linux v7.4.0-0.rc7.93204efc930b
 
 * Thu Dec 17 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.4.0-0.rc7.db76e4b3b62c.55]
 - Linux v7.4.0-0.rc7.db76e4b3b62c

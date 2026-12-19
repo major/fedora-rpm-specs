@@ -165,8 +165,8 @@ Source204:	nettle-4.0-hobble-to-configure.patch
 %endif
 
 %if %{with leancrypto}
-Provides:	bundled(leancrypto) = 1.6.0
-Source300:	leancrypto-1.6.0.tar.gz
+Provides:	bundled(leancrypto) = 1.9.1
+Source300:	leancrypto-1.9.1.tar.gz
 %endif
 
 # Wildcard bundling exception https://fedorahosted.org/fpc/ticket/174
@@ -374,13 +374,25 @@ meson setup -Dprefix="$PWD/install" -Dlibdir="$PWD/install/lib" \
         -Ddefault_library=static \
         -Dascon=disabled -Dascon_keccak=disabled \
         -Dbike_5=disabled -Dbike_3=disabled -Dbike_1=disabled \
-        -Dkyber_x25519=disabled -Ddilithium_ed25519=disabled \
+        -Dkyber_x25519=disabled -Dkyber_x448=disabled -Dkyber_512=disabled \
+        -Ddilithium_ed25519=disabled -Ddilithium_ed448=disabled \
         -Dx509_parser=disabled -Dx509_generator=disabled \
+        -Dx509_csr_parser=disabled -Dx509_csr_generator=disabled \
         -Dpkcs7_parser=disabled -Dpkcs7_generator=disabled \
+        -Dpkcs8_parser=disabled -Dpkcs8_generator=disabled \
         -Dsha2-256=disabled \
         -Daes_gcm=disabled -Daes_cbc=disabled -Daes_ctr=disabled -Daes_xts=disabled \
         -Dchacha20=disabled -Dchacha20poly1305=disabled -Dchacha20_drng=disabled \
-        -Ddrbg_hash=disabled -Ddrbg_hmac=disabled \
+        -Ddrbg_hash=disabled -Ddrbg_hmac=disabled -Ddrbg_ctr=disabled \
+        -Dsntrup_1277=disabled -Dsntrup_1013=disabled -Dsntrup_953=disabled \
+        -Dsntrup_857=disabled -Dsntrup_761=disabled \
+        -Ded25519=disabled -Dx25519=disabled -Ded448=disabled -Dx448=disabled \
+        -Dsphincs_shake_128s=disabled -Dsphincs_shake_128f=disabled \
+        -Dsphincs_shake_192s=disabled -Dsphincs_shake_192f=disabled \
+        -Dsphincs_shake_256s=disabled -Dsphincs_shake_256f=disabled \
+        -Dsphincs_keygen=disabled \
+        -Dsphincs_siggen=disabled -Dsphincs_sigver=disabled \
+        -Dhqc_128=disabled -Dhqc_192=disabled -Dhqc_256=disabled \
         -Dhash_crypt=disabled \
         -Dhmac=disabled -Dhkdf=disabled \
         -Dkdf_ctr=disabled -Dkdf_fb=disabled -Dkdf_dpi=disabled \
@@ -580,6 +592,13 @@ rm -f $RPM_BUILD_ROOT%{mingw64_libdir}/ncrypt.dll*
 %endif
 
 %check
+%if %{with leancrypto} && %{with tests}
+# `--suite regression` skips heavy `performance` tests
+pushd bundled_leancrypto
+meson test -C _build --print-errorlogs --no-rebuild --suite regression
+popd
+%endif
+
 %if %{with tests}
 pushd native_build
 make check %{?_smp_mflags} GNUTLS_SYSTEM_PRIORITY_FILE=/dev/null || { cat tests/test-suite.log tests/cert-tests/test-suite.log tests/slow/test-suite.log src/gl/tests/test-suite.log; exit 1; }

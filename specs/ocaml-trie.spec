@@ -1,19 +1,19 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %ifnarch %{ocaml_native_compiler}
 %global debug_package %{nil}
 %endif
 
 Name:           ocaml-trie
 Version:        1.0.0
-Release:        37%{?dist}
+Release:        38%{?dist}
 Summary:        Strict impure trie tree
 
 License:        MIT
 URL:            https://github.com/kandu/trie
 VCS:            git:%{url}.git
 Source:         %{url}/archive/%{version}/trie-%{version}.tar.gz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  ocaml >= 4.02
@@ -39,6 +39,9 @@ developing applications that use %{name}.
 %files devel -f .ofiles-devel
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.0.0-38
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1.0.0-37
 - OCaml 5.5.1 rebuild
 

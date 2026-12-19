@@ -1,5 +1,5 @@
 Name:           python-typer
-Version:        0.29.4
+Version:        0.29.5
 Release:        %autorelease
 Summary:        Build great CLIs; easy to code; based on Python type hints
 

@@ -2,7 +2,7 @@
 %global giturl  https://github.com/mirage/optint
 
 Name:           ocaml-%{srcname}
-Version:        0.3.0
+Version:        0.3.1
 Release:        %autorelease
 Summary:        Efficient integer types on 64-bit architectures
 

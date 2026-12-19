@@ -1,10 +1,11 @@
 %global api_version_major 2
 %global api_version_minor 0
-%global api_version_patch 14
+%global api_version_patch 15
 %global api_version %{api_version_major}.%{api_version_minor}.%{api_version_patch}
+%global plugin_api_version 107
 
 Name: janus
-Version: 1.4.5
+Version: 1.4.6
 Release: %autorelease
 Summary: An open source WebRTC server designed and developed by Meetecho
 
@@ -13,6 +14,9 @@ URL: https://janus.conf.meetecho.com/
 Source0: https://github.com/meetecho/%{name}-gateway/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1: %{name}.service
 Source2: %{name}.sysusers
+
+Provides: %{name}(plugin-abi) = %{plugin_api_version}
+Provides: %{name}(plugin-abi)%{?_isa} = %{plugin_api_version}
 
 # Fedora-specific; not upstreamable: enforce Fedora system-wide crypto-policies
 # by default for OpenSSL DTLS (PROFILE=SYSTEM) and GnuTLS HTTPS (@SYSTEM).
@@ -310,7 +314,9 @@ autoreconf -vfi
 %make_build
 
 %check
+grep -Eq '^#define[[:space:]]+JANUS_PLUGIN_API_VERSION[[:space:]]+%{plugin_api_version}[[:space:]]*$' src/plugins/plugin.h
 %make_build check
+%{buildroot}%{_bindir}/%{name} --version
 
 
 %install

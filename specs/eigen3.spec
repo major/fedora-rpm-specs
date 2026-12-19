@@ -26,7 +26,7 @@ Release:        4%{?dist}
 Summary:        A lightweight C++ template library for vector and matrix math
 
 License:        Apache-2.0 AND MPL-2.0 AND BSD-3-Clause AND Minpack
-URL:            http://eigen.tuxfamily.org/index.php?title=Main_Page
+URL:            https://libeigen.gitlab.io
 Source0:        https://gitlab.com/libeigen/eigen/-/archive/%{version}/eigen-%{version}.tar.bz2
 # For mingw, read the comment in the file for details
 Source1:        mingw_TryRunResults.cmake

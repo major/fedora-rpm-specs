@@ -100,7 +100,7 @@ Name:           ffmpeg
 %global pkg_name %{name}%{?pkg_suffix}
 
 Version:        9.0.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A complete solution to record, convert and stream audio and video
 License:        GPL-3.0-or-later
 URL:            https://ffmpeg.org/
@@ -982,6 +982,9 @@ rm -rf %{buildroot}%{_datadir}
 
 
 %changelog
+* Fri Dec 18 2026 Richard Shaw <hobbes1069@gmail.com> - 9.0.3-2
+- Rebuild for codec2 1.3.0.
+
 * Wed Dec 02 2026 Dominik Mierzejewski <dominik@greysector.net> - 9.0.3-1
 - update to 9.0.3 (resolves rhbz#2577545)
 - drop merged patch

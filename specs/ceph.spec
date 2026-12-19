@@ -20,10 +20,11 @@
 # please read this for explanation of bcond syntax:
 # https://rpm-software-management.github.io/rpm/manual/conditionalbuilds.html
 #################################################################################
-%bcond_with system_boost
 %bcond_with make_check
 %bcond_with cmake_verbose_logging
 %bcond_without ceph_test_package
+%bcond_with system_boost
+%bcond_without ld_mold
 %ifarch s390
 %bcond_with tcmalloc
 %else
@@ -35,11 +36,15 @@
 %else
 %bcond_with rbd_rwl_cache
 %endif
-%if 0%{?fedora} || 0%{?rhel}
-%ifarch s390x %{arm64} riscv64
+%if 0%{?fedora} || 0%{?rhel} || 0%{?openEuler}
+%if 0%{?openEuler}
+%bcond_with system_pmdk
+%else
+%ifarch s390x aarch64
 %bcond_with system_pmdk
 %else
 %bcond_without system_pmdk
+%endif
 %endif
 %bcond_without selinux
 %bcond_without amqp_endpoint
@@ -105,8 +110,6 @@
 %bcond_without system_arrow
 %bcond_without system_utf8proc
 %else
-# for centos 8, utf8proc-devel comes from the subversion-devel module which isn't available in EPEL8
-# this is tracked in https://bugzilla.redhat.com/2152265
 %bcond_with system_arrow
 %bcond_with system_utf8proc
 %endif
@@ -122,7 +125,7 @@
 # not x86_64
 %bcond_with system_qat
 %endif
-%if 0%{?fedora} || 0%{?suse_version} || 0%{?rhel}
+%if 0%{?fedora} || 0%{?suse_version} || 0%{?rhel} || 0%{?openEuler}
 %global weak_deps 1
 %endif
 %if %{with selinux}
@@ -151,9 +154,13 @@
 
 %{!?_udevrulesdir: %global _udevrulesdir /lib/udev/rules.d}
 %{!?tmpfiles_create: %global tmpfiles_create systemd-tmpfiles --create}
-%{!?python3_pkgversion: %global python3_pkgversion 3}
 %{!?python3_version_nodots: %global python3_version_nodots 3}
 %{!?python3_version: %global python3_version 3}
+%global c_ares_min_version 1.28.0
+%if 0%{?rhel} && 0%{?rhel} < 10
+%{!?gts_version: %global gts_version 13}
+%endif
+
 %define _lto_cflags %{nil}
 
 %if ! 0%{?suse_version}
@@ -161,6 +168,13 @@
 %global _source_payload w7T%{_smp_build_ncpus}.xzdio
 %global _binary_payload w7T%{_smp_build_ncpus}.xzdio
 %endif
+
+%define smp_limit_mem_per_job() %( \
+  kb_per_job=%1 \
+  kb_total=$(head -3 /proc/meminfo | sed -n 's/MemAvailable:\\s*\\(.*\\) kB.*/\\1/p') \
+  jobs=$(( $kb_total / $kb_per_job )) \
+  [ $jobs -lt 1 ] && jobs=1 \
+  echo $jobs )
 
 # $1==1: fresh install; $1==0: removal. Skip try-restart on upgrade ($1>1).
 %define ceph_mgr_module_scripts() \
@@ -183,7 +197,7 @@ fi
 # SUSE distros still use limit_build in the place of _smp_tasksize_proc, please
 # be sure to update it (in the build section, below) as well when changing this
 # number.
-%global _smp_tasksize_proc 3000
+%global _smp_ncpus_max %{smp_limit_mem_per_job 3000000}
 %endif
 %endif
 
@@ -196,8 +210,8 @@ fi
 # main package definition
 #################################################################################
 Name:		ceph
-Version:	21.2.0
-Release:	5%{?dist}
+Version:	21.2.1
+Release:	1%{?dist}
 %if 0%{?fedora} || 0%{?rhel}
 Epoch:		2
 %endif
@@ -245,7 +259,7 @@ Patch:		0068-add-riscv-support.patch
 ExcludeArch:	i686 armv7hl
 %if 0%{?suse_version}
 # _insert_obs_source_lines_here
-ExclusiveArch:	x86_64 aarch64 ppc64le s390x
+ExclusiveArch:	x86_64 aarch64 ppc64le s390x riscv64
 %endif
 #################################################################################
 # dependencies that apply across all distro families
@@ -255,11 +269,6 @@ Requires:	ceph-mds = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-mon = %{_epoch_prefix}%{version}-%{release}
 Requires(post):	binutils
-%if 0%{?suse_version}
-Requires(pre):	/usr/sbin/useradd
-Requires(pre):	/usr/sbin/groupadd
-%endif
-
 %if 0%{with cephfs_java}
 BuildRequires:	java-devel
 BuildRequires:	jpackage-utils
@@ -272,15 +281,12 @@ BuildRequires:	selinux-policy-devel
 BuildRequires:	gperf
 BuildRequires:	cmake > 3.5
 BuildRequires:	pkgconfig(fuse3)
-BuildRequires:	grpc-devel
-BuildRequires:	gcc-c++
-BuildRequires:	libzstd-devel
-%if 0%{?fedora} || 0%{?rhel}
-BuildRequires:	libatomic
-%endif
-%bcond_without ld_mold
+BuildRequires:	pkgconfig(grpc++)
 %if 0%{with ld_mold}
 BuildRequires:	mold
+%endif
+%if 0%{?fedora} || 0%{?rhel} == 9 || 0%{?openEuler}
+BuildRequires:	libatomic
 %endif
 %if 0%{with tcmalloc}
 # libprofiler did not build on ppc64le until 2.7.90
@@ -292,57 +298,60 @@ BuildRequires:	gperftools-devel >= 2.4
 %endif
 %endif
 BuildRequires:	libaio-devel
-BuildRequires:	libblkid-devel >= 2.17
-BuildRequires:	cryptsetup-devel
-BuildRequires:	libnbd-devel
-BuildRequires:	libcurl-devel
-BuildRequires:	libcap-devel
-BuildRequires:	libcap-ng-devel
-#BuildRequires:	fmt-devel >= 6.2.1
-#%if ( 0%%{?fedora} || 0%%{?rhel} >= 10 )
-#BuildRequires:	rocksdb-devel
-#Requires:	rocksdb
-#%endif
 BuildRequires:	liburing-devel
+BuildRequires:	pkgconfig(blkid) >= 2.17
+BuildRequires:	pkgconfig(libcryptsetup)
+BuildRequires:	pkgconfig(libnbd)
+BuildRequires:	pkgconfig(libcurl)
+BuildRequires:	pkgconfig(libcap)
+BuildRequires:	pkgconfig(libcap-ng)
+BuildRequires:	pkgconfig(fmt) >= 6.2.1
 BuildRequires:	pkgconfig(libudev)
-BuildRequires:	libnl3-devel
-BuildRequires:	liboath-devel
+BuildRequires:	pkgconfig(nss)
+BuildRequires:	pkgconfig(libkeyutils)
+BuildRequires:	pkgconfig(openssl)
+BuildRequires:	pkgconfig(ldap)
+BuildRequires:	pkgconfig(libibverbs)
+BuildRequires:	pkgconfig(librdmacm)
+BuildRequires:	pkgconfig(liblz4) >= 1.7
+BuildRequires:	pkgconfig(libnl-3.0)
+BuildRequires:	pkgconfig(liboath)
 BuildRequires:	libtool
-BuildRequires:	libxml2-devel
-BuildRequires:	ncurses-devel
+BuildRequires:	pkgconfig(libxml-2.0)
 BuildRequires:	make
-BuildRequires:	libicu-devel
+BuildRequires:	pkgconfig(ncurses)
+BuildRequires:	pkgconfig(icu-uc)
 BuildRequires:	patch
 BuildRequires:	perl
 BuildRequires:	pkgconfig
 BuildRequires:	procps
-BuildRequires:	python%{python3_pkgversion}
-BuildRequires:	python%{python3_pkgversion}-devel
-BuildRequires:	python%{python3_pkgversion}-setuptools
-BuildRequires:	python%{python3_pkgversion}-Cython
-BuildRequires:	python%{python3_pkgversion}-pip
-BuildRequires:	python%{python3_pkgversion}-wheel
-BuildRequires:	snappy-devel
-BuildRequires:	sqlite-devel
+BuildRequires:	python%{python3_version}
+BuildRequires:	python%{python3_version}-devel
+BuildRequires:	python%{python3_version}-setuptools
+BuildRequires:	python%{python3_version}-Cython
+BuildRequires:	python%{python3_version}-pip
+BuildRequires:	python%{python3_version}-wheel
+BuildRequires:	pkgconfig(snappy)
+BuildRequires:	pkgconfig(sqlite3)
 BuildRequires:	sudo
 BuildRequires:	pkgconfig(udev)
 %ifarch %{valgrind_arches}
-BuildRequires:	valgrind-devel
+BuildRequires:	pkgconfig(valgrind)
 %endif
 BuildRequires:	which
 BuildRequires:	xfsprogs-devel
 BuildRequires:	xmlstarlet
 BuildRequires:	nasm
-BuildRequires:	lua-devel
-BuildRequires:	lmdb-devel
+BuildRequires:	pkgconfig(lua)
+BuildRequires:	pkgconfig(lmdb)
 %if 0%{with crimson} || 0%{with jaeger}
-BuildRequires:	yaml-cpp-devel >= 0.6
+BuildRequires:	pkgconfig(yaml-cpp) >= 0.6
 %endif
 %if 0%{with amqp_endpoint}
-BuildRequires:	librabbitmq-devel
+BuildRequires:	pkgconfig(librabbitmq)
 %endif
 %if 0%{with kafka_endpoint}
-BuildRequires:	librdkafka-devel
+BuildRequires:	pkgconfig(rdkafka) >= 1.1.0
 %endif
 %if 0%{with lua_packages}
 Requires:	lua-devel
@@ -351,32 +360,29 @@ Requires:	%{luarocks_package_name}
 %if 0%{with make_check}
 BuildRequires:	hostname
 BuildRequires:	jq
-BuildRequires:	libuuid-devel
-BuildRequires:	python%{python3_pkgversion}-bcrypt
-BuildRequires:	python%{python3_pkgversion}-requests
-BuildRequires:	python%{python3_pkgversion}-dateutil
-BuildRequires:	python%{python3_pkgversion}-coverage
-BuildRequires:	python%{python3_pkgversion}-pyOpenSSL
-BuildRequires:	socat
-BuildRequires:	python%{python3_pkgversion}-asyncssh
-BuildRequires:	python%{python3_pkgversion}-natsort
+BuildRequires:	pkgconfig(libuuid)
+BuildRequires:  python3dist(bcrypt)
+BuildRequires:  python3dist(requests)
+BuildRequires:  python3dist(python-dateutil)
+BuildRequires:  python3dist(coverage)
+BuildRequires:  python3dist(pyopenssl)
+BuildRequires:  socat
+BuildRequires:  python3dist(asyncssh)
+BuildRequires:  python3dist(natsort)
 %endif
 %if 0%{?suse_version}
 BuildRequires:	libthrift-devel >= 0.13.0
 %else
 BuildRequires:	thrift0.25-devel
 %endif
-BuildRequires:	re2-devel
+BuildRequires:	pkgconfig(re2)
 %if 0%{with jaeger}
 BuildRequires:	bison
 BuildRequires:	flex
-%if 0%{?fedora} || 0%{?rhel}
-BuildRequires:	json-devel
-%endif
 %if 0%{?suse_version}
-BuildRequires:	nlohmann_json-devel
+BuildRequires:	pkgconfig(nlohmann_json)
 %endif
-BuildRequires:	libevent-devel
+BuildRequires:	pkgconfig(libevent)
 %endif
 %if 0%{with system_pmdk}
 %if 0%{?suse_version}
@@ -385,28 +391,26 @@ BuildRequires:	libndctl-devel >= 63
 BuildRequires:	ndctl-devel >= 63
 BuildRequires:	daxctl-devel >= 63
 %endif
-BuildRequires:	libpmem-devel
-BuildRequires:	libpmemobj-devel >= 1.8
+BuildRequires:	pkgconfig(libpmem)
+BuildRequires:	pkgconfig(libpmemobj) >= 1.8
 %endif
 %if 0%{with system_arrow}
 BuildRequires:	libarrow-devel
 BuildRequires:	parquet-libs-devel
-%else
-BuildRequires: xsimd-devel
-%endif
 %if 0%{with system_utf8proc}
 BuildRequires:	utf8proc-devel
 %endif
+%endif
 %if 0%{with system_qat}
-BuildRequires:  qatlib-devel
-BuildRequires:  qatzip-devel
+BuildRequires:  pkgconfig(qatlib)
+BuildRequires:  pkgconfig(qatzip)
 %endif
 %if 0%{with crimson}
 BuildRequires:	c-ares-devel
-BuildRequires:	gnutls-devel
-BuildRequires:	hwloc-devel
+BuildRequires:	pkgconfig(gnutls)
+BuildRequires:	pkgconfig(hwloc)
 BuildRequires:	libpciaccess-devel
-BuildRequires:	lksctp-tools-devel
+BuildRequires:	pkgconfig(libsctp)
 BuildRequires:	ragel
 BuildRequires:	systemtap-sdt-devel
 BuildRequires:	libubsan
@@ -414,6 +418,9 @@ BuildRequires:	libasan
 BuildRequires:	protobuf3-devel
 BuildRequires:	protobuf3-compiler
 %endif
+BuildRequires:  python3dist(prettytable)
+BuildRequires:  python3dist(pyyaml)
+BuildRequires:  python3dist(sphinx)
 #################################################################################
 # distro-conditional dependencies
 #################################################################################
@@ -425,64 +432,44 @@ PreReq:		%fillup_prereq
 BuildRequires:	fdupes
 BuildRequires:	memory-constraints
 BuildRequires:	net-tools
-BuildRequires:	libbz2-devel
-BuildRequires:	mozilla-nss-devel
-BuildRequires:	keyutils-devel
-BuildRequires:	libopenssl-devel
+BuildRequires:	pkgconfig(bzip2)
 BuildRequires:	ninja
-BuildRequires:	openldap2-devel
 #BuildRequires:	krb5
 #BuildRequires:	krb5-devel
 BuildRequires:	cunit-devel
-BuildRequires:	python%{python3_pkgversion}-PrettyTable
-BuildRequires:	python%{python3_pkgversion}-PyYAML
-BuildRequires:	python%{python3_pkgversion}-Sphinx
-BuildRequires:	rdma-core-devel
-BuildRequires:	liblz4-devel >= 1.7
 # for prometheus-alerts
 BuildRequires:	golang-github-prometheus-prometheus
 BuildRequires:	jsonnet
 %endif
-%if 0%{?fedora} || 0%{?rhel}
+%if 0%{?fedora} || 0%{?rhel} || 0%{?openEuler}
 Requires:	systemd
 %if 0%{with system_boost}
 BuildRequires:	boost-random
-BuildRequires:	boost-url
 %endif
-BuildRequires:	nss-devel
-BuildRequires:	keyutils-libs-devel
 BuildRequires:	libatomic
-BuildRequires:	libibverbs-devel
-BuildRequires:	librdmacm-devel
 BuildRequires:	ninja-build
-BuildRequires:	openldap-devel
 BuildRequires:	numactl-devel
 #BuildRequires:	krb5-devel
-BuildRequires:	openssl-devel
 BuildRequires:	CUnit-devel
-BuildRequires:	python%{python3_pkgversion}-devel
-BuildRequires:	python%{python3_pkgversion}-prettytable
-BuildRequires:	python%{python3_pkgversion}-pyyaml
-BuildRequires:	python%{python3_pkgversion}-sphinx
-BuildRequires:	lz4-devel >= 1.7
+BuildRequires:	python%{python3_version}-devel
 %endif
 # distro-conditional make check dependencies
 %if 0%{with make_check}
 BuildRequires:	golang
-%if 0%{?fedora} || 0%{?rhel}
+BuildRequires:	pkgconfig(xmlsec1)
+BuildRequires:	pkgconfig(xmlsec1-openssl)
+BuildRequires:	python3dist(cherrypy)
+BuildRequires:	python3dist(routes)
+%if 0%{?fedora} || 0%{?rhel} || 0%{?openEuler}
 BuildRequires:	/usr/bin/promtool
 BuildRequires:	libtool-ltdl-devel
 BuildRequires:	xmlsec1
-BuildRequires:	xmlsec1-devel
 %ifarch x86_64
 BuildRequires:	xmlsec1-nss
 %endif
 BuildRequires:	xmlsec1-openssl
-BuildRequires:	xmlsec1-openssl-devel
-BuildRequires:	python%{python3_pkgversion}-cherrypy
-BuildRequires:	python%{python3_pkgversion}-routes
-BuildRequires:	python%{python3_pkgversion}-scipy
-BuildRequires:	python%{python3_pkgversion}-pyOpenSSL
+BuildRequires:	python3dist(scipy)
+BuildRequires:	python3dist(pyopenssl)
 %endif
 BuildRequires:	jsonnet
 %if 0%{?suse_version}
@@ -490,46 +477,34 @@ BuildRequires:	golang-github-prometheus-prometheus
 BuildRequires:	libxmlsec1-1
 BuildRequires:	libxmlsec1-nss1
 BuildRequires:	libxmlsec1-openssl1
-BuildRequires:	python%{python3_pkgversion}-CherryPy
-BuildRequires:	python%{python3_pkgversion}-Routes
-BuildRequires:	python%{python3_pkgversion}-numpy-devel
-BuildRequires:	xmlsec1-devel
-BuildRequires:	xmlsec1-openssl-devel
+BuildRequires:	python%{python3_version}-numpy-devel
 %endif
 %endif
 # lttng and babeltrace for rbd-replay-prep
 %if %{with lttng}
-%if 0%{?fedora} || 0%{?rhel}
 BuildRequires:	lttng-ust-devel
 BuildRequires:	libbabeltrace-devel
 %endif
-%if 0%{?suse_version}
-BuildRequires:	lttng-ust-devel
-BuildRequires:	babeltrace-devel
-%endif
-%endif
-%if 0%{?suse_version}
-BuildRequires:	libexpat-devel
-%endif
-%if 0%{?fedora} || 0%{?rhel}
-BuildRequires:	expat-devel
-%endif
+BuildRequires:	pkgconfig(expat)
 #hardened-cc1
 %if 0%{?fedora} || 0%{?rhel}
 BuildRequires:	redhat-rpm-config
 %endif
-%if 0%{with crimson}
-%if 0%{?fedora} || 0%{?rhel}
-BuildRequires:	cryptopp-devel
+%if 0%{?openEuler}
+BuildRequires:	openEuler-rpm-config
 %endif
+%if 0%{with crimson}
+# EPEL9's cryptopp-devel ships its pkgconfig file as cryptopp.pc (providing
+# pkgconfig(cryptopp)), while el10 and SUSE's cryptopp/libcryptopp-devel
+# provide pkgconfig(libcryptopp); accept either.
+BuildRequires:	(pkgconfig(libcryptopp) or pkgconfig(cryptopp))
 %if 0%{?suse_version}
-BuildRequires:	libcryptopp-devel
 BuildRequires:	libnuma-devel
 %endif
 %endif
 BuildRequires:	python-rpm-macros
 # Catch2 v3 is catch in Fedora and EPEL. Crazy
-BuildRequires: catch-devel
+BuildRequires:	catch-devel
 
 %description
 Ceph is a massively scalable, open-source, distributed storage system that runs
@@ -559,13 +534,6 @@ Requires:	logrotate
 Requires:	psmisc
 Requires:	util-linux
 Requires:	which
-%if 0%{?rhel} && 0%{?rhel} < 8
-# The following is necessary due to tracker 36508 and can be removed once the
-# associated upstream bugs are resolved.
-%if 0%{with tcmalloc}
-Requires:	gperftools-libs >= 2.6.1
-%endif
-%endif
 %if 0%{?weak_deps}
 Recommends:	chrony
 Recommends:	nvme-cli
@@ -582,7 +550,7 @@ Base is the package that includes all the files shared amongst ceph servers
 Summary:	Utility to bootstrap Ceph clusters
 BuildArch:	noarch
 Requires:	lvm2
-Requires:	python%{python3_pkgversion}
+Requires:	python%{python3_version}
 Requires:	openssh-server
 Requires:	which
 %if 0%{?weak_deps}
@@ -598,27 +566,14 @@ Recommends:	podman >= 2.0.2
 %if 0%{with cephadm_bundling}
 %if 0%{without cephadm_pip_deps}
 # Zipapp built from system RPMs at build time; bundled zipapp is self-contained at runtime.
-# SUSE and RHEL/Fedora use different PyPI RPM names (Jinja2/PyYAML vs jinja2/pyyaml).
-%if 0%{?suse_version}
-BuildRequires:	python%{python3_pkgversion}-Jinja2 >= 2.10
-BuildRequires:	python%{python3_pkgversion}-PyYAML
-%else
-BuildRequires:	python%{python3_pkgversion}-jinja2 >= 2.10
-BuildRequires:	python%{python3_pkgversion}-pyyaml
-%endif
-%dnl suse/else: rpm bundle, distinct RPM names only (not duplicate stanzas)
+BuildRequires:	python3dist(jinja2) >= 2.10
+BuildRequires:	python3dist(pyyaml)
 %endif
 %dnl end without cephadm_pip_deps (CEPHADM_BUNDLED_DEPENDENCIES=rpm)
 %else
 # Unbundled cephadm: host must provide yaml and jinja2 at runtime.
-%if 0%{?suse_version}
-Requires:	python%{python3_pkgversion}-Jinja2 >= 2.10
-Requires:	python%{python3_pkgversion}-PyYAML
-%else
-Requires:	python%{python3_pkgversion}-jinja2 >= 2.10
-Requires:	python%{python3_pkgversion}-pyyaml
-%endif
-%dnl suse/else: unbundled cephadm (CEPHADM_BUNDLED_DEPENDENCIES=none)
+Requires:	python3dist(jinja2) >= 2.10
+Requires:	python3dist(pyyaml)
 %endif
 %dnl end with cephadm_bundling
 %description -n cephadm
@@ -633,18 +588,13 @@ Group:		System/Filesystems
 Requires:	librbd1 = %{_epoch_prefix}%{version}-%{release}
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 Requires:	libcephfs2 = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-rados = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-rbd = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-cephfs = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-rgw = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-ceph-argparse = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-ceph-common = %{_epoch_prefix}%{version}-%{release}
-%if 0%{?fedora} || 0%{?rhel}
-Requires:	python%{python3_pkgversion}-prettytable
-%endif
-%if 0%{?suse_version}
-Requires:	python%{python3_pkgversion}-PrettyTable
-%endif
+Requires:	python%{python3_version}-rados = %{_epoch_prefix}%{version}-%{release}
+Requires:	python%{python3_version}-rbd = %{_epoch_prefix}%{version}-%{release}
+Requires:	python%{python3_version}-cephfs = %{_epoch_prefix}%{version}-%{release}
+Requires:	python%{python3_version}-rgw = %{_epoch_prefix}%{version}-%{release}
+Requires:	python%{python3_version}-ceph-argparse = %{_epoch_prefix}%{version}-%{release}
+Requires:	python%{python3_version}-ceph-common = %{_epoch_prefix}%{version}-%{release}
+Requires:	python3dist(prettytable)
 %if 0%{with libradosstriper}
 Requires:	libradosstriper1 = %{_epoch_prefix}%{version}-%{release}
 %endif
@@ -652,8 +602,6 @@ Requires:	libradosstriper1 = %{_epoch_prefix}%{version}-%{release}
 %if 0%{?suse_version}
 Requires(pre):	pwdutils
 %endif
-Provides:	group(ceph)
-Provides:	user(ceph)
 %description common
 Common utilities to mount and interact with a ceph storage cluster.
 Comprised of files that are common to Ceph clients and servers.
@@ -744,26 +692,19 @@ Requires:	ceph-mgr-smb = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-grafana-dashboards = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-prometheus-alerts = %{_epoch_prefix}%{version}-%{release}
 %if 0%{?fedora} || 0%{?rhel}
-Requires:	python%{python3_pkgversion}-grpcio
-Requires:	python%{python3_pkgversion}-grpcio-tools
-Requires:	python%{python3_pkgversion}-jmespath
-Requires:	python%{python3_pkgversion}-xmltodict
+Requires:	python3dist(grpcio)
+Requires:	python3dist(grpcio-tools)
+Requires:	python3dist(jmespath)
+Requires:	python3dist(xmltodict)
 %endif
-%if 0%{?fedora} || 0%{?rhel}
-Requires:	python%{python3_pkgversion}-cherrypy
-Requires:	python%{python3_pkgversion}-routes
+Requires:	python3dist(cherrypy)
+Requires:	python3dist(routes)
 %if 0%{?weak_deps}
-Recommends:	python%{python3_pkgversion}-saml
+Recommends:	python3dist(python3-saml)
 %if 0%{?fedora}
-Recommends:	python%{python3_pkgversion}-grpcio
-Recommends:	python%{python3_pkgversion}-grpcio-tools
+Recommends:	python3dist(grpcio)
+Recommends:	python3dist(grpcio-tools)
 %endif
-%endif
-%endif
-%if 0%{?suse_version}
-Requires:	python%{python3_pkgversion}-CherryPy
-Requires:	python%{python3_pkgversion}-Routes
-Recommends:	python%{python3_pkgversion}-python3-saml
 %endif
 %description mgr-dashboard
 ceph-mgr-dashboard is a manager module, providing a web-based application
@@ -778,11 +719,11 @@ BuildArch:	noarch
 Group:		System/Filesystems
 %endif
 Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-numpy
-%if 0%{?fedora} || 0%{?suse_version} || 0%{?rhel} >= 10
-Requires:	python%{python3_pkgversion}-scikit-learn
+Requires:	python3dist(numpy)
+%if 0%{?fedora} || 0%{?suse_version} || 0%{?openEuler}
+Requires:	python3dist(scikit-learn)
 %endif
-Requires:	python3-scipy
+Requires:	python3dist(scipy)
 %description mgr-diskprediction-local
 ceph-mgr-diskprediction-local is a ceph-mgr module that tries to predict
 disk failures using local algorithms and machine-learning databases.
@@ -793,15 +734,10 @@ BuildArch:	noarch
 %if 0%{?suse_version}
 Group:		System/Filesystems
 %endif
-Requires:	python%{python3_pkgversion}-prettytable
-Requires:	python%{python3_pkgversion}-requests
-Requires:	python%{python3_pkgversion}-dateutil
-%if 0%{?fedora} || 0%{?rhel}
-Requires:	python%{python3_pkgversion}-pyyaml
-%endif
-%if 0%{?suse_version}
-Requires:	python%{python3_pkgversion}-PyYAML
-%endif
+Requires:	python3dist(prettytable)
+Requires:	python3dist(requests)
+Requires:	python3dist(python-dateutil)
+Requires:	python3dist(pyyaml)
 %if 0%{?weak_deps}
 Recommends:	ceph-mgr-rook = %{_epoch_prefix}%{version}-%{release}
 %endif
@@ -849,8 +785,8 @@ Group:		System/Filesystems
 %endif
 Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-mgr-nfs = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-kubernetes
-Requires:	python%{python3_pkgversion}-jsonpatch
+Requires:	python3dist(kubernetes)
+Requires:	python3dist(jsonpatch)
 %description mgr-rook
 ceph-mgr-rook is a ceph-mgr module for orchestration functions using
 a Rook backend.
@@ -862,7 +798,7 @@ Summary:	Ceph Manager module to orchestrate ceph-events to kubernetes' events AP
 Group:		System/Filesystems
 %endif
 Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-kubernetes
+Requires:	python3dist(kubernetes)
 %description mgr-k8sevents
 ceph-mgr-k8sevents is a ceph-mgr module that sends every ceph-events
 to kubernetes' events API
@@ -874,18 +810,20 @@ BuildArch:	noarch
 Group:		System/Filesystems
 %endif
 Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-asyncssh
-Requires:	python%{python3_pkgversion}-natsort
+Requires:	ceph-mgr-nfs = %{_epoch_prefix}%{version}-%{release}
+Requires:	ceph-mgr-smb = %{_epoch_prefix}%{version}-%{release}
+Requires:	python3dist(asyncssh)
+Requires:	python3dist(bcrypt)
+Requires:	python3dist(natsort)
+Requires:	python3dist(pyopenssl)
 Requires:	cephadm = %{_epoch_prefix}%{version}-%{release}
+Requires:	python3dist(cherrypy)
+Requires:	python3dist(jinja2)
 %if 0%{?suse_version}
 Requires:	openssh
-Requires:	python%{python3_pkgversion}-CherryPy
-Requires:	python%{python3_pkgversion}-Jinja2
 %endif
-%if 0%{?rhel} || 0%{?fedora}
+%if 0%{?rhel} || 0%{?fedora} || 0%{?openEuler}
 Requires:	openssh-clients
-Requires:	python%{python3_pkgversion}-cherrypy
-Requires:	python%{python3_pkgversion}-jinja2
 %endif
 %description mgr-cephadm
 ceph-mgr-cephadm is a ceph-mgr module for orchestration functions using
@@ -922,7 +860,7 @@ Group:          System/Filesystems
 %endif
 Requires:       ceph-mgr = %{_epoch_prefix}%{version}-%{release}
 %if 0%{?weak_deps}
-Recommends:     python%{python3_pkgversion}-influxdb
+Recommends:     python3dist(influxdb)
 %endif
 Obsoletes:      ceph-mgr-modules-core < %{_epoch_prefix}%{version}-%{release}
 %description mgr-influx
@@ -1020,7 +958,7 @@ Summary:        Ceph Manager module for OSD performance counter queries
 Group:          System/Filesystems
 %endif
 Requires:       ceph-mgr = %{_epoch_prefix}%{version}-%{release}
-Requires:       python%{python3_pkgversion}-prettytable
+Requires:       python3dist(prettytable)
 Obsoletes:      ceph-mgr-modules-core < %{_epoch_prefix}%{version}-%{release}
 %description mgr-osd-perf-query
 ceph-mgr-osd-perf-query is a ceph-mgr module that exposes OSD
@@ -1046,12 +984,7 @@ Group:          System/Filesystems
 %endif
 Requires:       ceph-mgr = %{_epoch_prefix}%{version}-%{release}
 Obsoletes:      ceph-mgr-modules-core < %{_epoch_prefix}%{version}-%{release}
-%if 0%{?fedora} || 0%{?rhel} >= 8 || 0%{?openEuler}
-Requires:       python%{python3_pkgversion}-cherrypy
-%endif
-%if 0%{?suse_version}
-Requires:       python%{python3_pkgversion}-CherryPy
-%endif
+Requires:       python3dist(cherrypy)
 %description mgr-prometheus
 ceph-mgr-prometheus is a ceph-mgr module that exposes cluster metrics
 in Prometheus exposition format.
@@ -1146,7 +1079,7 @@ Summary:	Ceph fuse-based client
 Group:		System/Filesystems
 %endif
 Requires:	fuse3
-Requires:	python%{python3_pkgversion}
+Requires:	python%{python3_version}
 %description fuse
 FUSE based client for Ceph distributed network file system
 
@@ -1223,7 +1156,7 @@ Requires:	ceph-selinux = %{_epoch_prefix}%{version}-%{release}
 %endif
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 Requires:	librgw2 = %{_epoch_prefix}%{version}-%{release}
-%if 0%{?rhel} || 0%{?fedora}
+%if 0%{?rhel} || 0%{?fedora} || 0%{?openEuler}
 Requires:	mailcap
 %endif
 %if 0%{?weak_deps}
@@ -1238,7 +1171,7 @@ service as well as the OpenStack Object Storage ("Swift") API.
 %package -n cephfs-top
 Summary:	top(1) like utility for Ceph Filesystem
 BuildArch:	noarch
-Requires:	python%{python3_pkgversion}-rados
+Requires:	python%{python3_version}-rados
 %description -n cephfs-top
 This package provides a top(1) like utility to display Ceph Filesystem metrics
 in realtime.
@@ -1266,7 +1199,6 @@ Group:		System/Filesystems
 Requires:	ceph-base = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-osd-classic = %{_epoch_prefix}%{version}-%{release}
 %if 0%{with crimson}
-Requires:	protobuf3
 Requires:	ceph-osd-crimson = %{_epoch_prefix}%{version}-%{release}
 %endif
 Requires:	sudo
@@ -1289,11 +1221,6 @@ Requires:	ceph-osd = %{_epoch_prefix}%{version}-%{release}
 Obsoletes:	ceph-osd < %{_epoch_prefix}%{version}-%{release}
 Requires(posttrans):	%{_sbindir}/update-alternatives
 Requires(preun):	%{_sbindir}/update-alternatives
-# libcares.so.2 doesn't carry the version, and only EL crosses 1.28 between a
-# rolling builder and a frozen older minor, so pin the c-ares floor there.
-%if 0%{?rhel} >= 10
-Requires:	c-ares%{?_isa} >= 1.28.0
-%endif
 %description osd-classic
 classic-osd is the object storage daemon for the Ceph distributed file
 system.  It is responsible for storing objects on a local file system
@@ -1308,9 +1235,14 @@ Group:		System/Filesystems
 Requires:	ceph-osd = %{_epoch_prefix}%{version}-%{release}
 Obsoletes:	ceph-osd < %{_epoch_prefix}%{version}-%{release}
 Requires:	binutils
-Requires:	protobuf3
-Requires(posttrans):	%{_sbindir}/update-alternatives
-Requires(preun):	%{_sbindir}/update-alternatives
+# libcares.so.2 doesn't carry the version, and only EL crosses 1.28 between a
+# rolling builder and a frozen older minor, so pin the c-ares floor there.
+%if 0%{?rhel} >= 10
+Requires:	c-ares%{?_isa} >= %{c_ares_min_version}
+%endif
+Requires:	protobuf
+Requires(posttrans): %{_sbindir}/update-alternatives
+Requires(preun): %{_sbindir}/update-alternatives
 %description osd-crimson
 crimson-osd is the object storage daemon for the Ceph distributed file
 system.  It is responsible for storing objects on a local file system
@@ -1330,8 +1262,8 @@ Requires:	lvm2
 Requires:	parted
 Requires:	util-linux
 Requires:	xfsprogs
-Requires:	python%{python3_pkgversion}-setuptools
-Requires:	python%{python3_pkgversion}-ceph-common = %{_epoch_prefix}%{version}-%{release}
+Requires:	python%{python3_version}-setuptools
+Requires:	python%{python3_version}-ceph-common = %{_epoch_prefix}%{version}-%{release}
 %description volume
 This package contains a tool to deploy OSD with different devices like
 lvm or physical disks, and trying to follow a predictable, and robust
@@ -1342,7 +1274,7 @@ Summary:	RADOS distributed object store client library
 %if 0%{?suse_version}
 Group:		System/Libraries
 %endif
-%if 0%{?rhel} || 0%{?fedora}
+%if 0%{?rhel} || 0%{?fedora} || 0%{?openEuler}
 Obsoletes:	ceph-libs < %{_epoch_prefix}%{version}-%{release}
 %endif
 %description -n librados2
@@ -1398,31 +1330,31 @@ Obsoletes:	librgw2-devel < %{_epoch_prefix}%{version}-%{release}
 This package contains libraries and headers needed to develop programs
 that use RADOS gateway client library.
 
-%package -n python%{python3_pkgversion}-rgw
+%package -n python%{python3_version}-rgw
 Summary:	Python 3 libraries for the RADOS gateway
 %if 0%{?suse_version}
 Group:		Development/Libraries/Python
 %endif
 Requires:	librgw2 = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-rados = %{_epoch_prefix}%{version}-%{release}
-%{?python_provide:%python_provide python%{python3_pkgversion}-rgw}
+Requires:	python%{python3_version}-rados = %{_epoch_prefix}%{version}-%{release}
+%{?python_provide:%python_provide python%{python3_version}-rgw}
 Provides:	python-rgw = %{_epoch_prefix}%{version}-%{release}
 Obsoletes:	python-rgw < %{_epoch_prefix}%{version}-%{release}
-%description -n python%{python3_pkgversion}-rgw
+%description -n python%{python3_version}-rgw
 This package contains Python 3 libraries for interacting with Ceph RADOS
 gateway.
 
-%package -n python%{python3_pkgversion}-rados
+%package -n python%{python3_version}-rados
 Summary:	Python 3 libraries for the RADOS object store
 %if 0%{?suse_version}
 Group:		Development/Libraries/Python
 %endif
-Requires:	python%{python3_pkgversion}
+Requires:	python%{python3_version}
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
-%{?python_provide:%python_provide python%{python3_pkgversion}-rados}
+%{?python_provide:%python_provide python%{python3_version}-rados}
 Provides:	python-rados = %{_epoch_prefix}%{version}-%{release}
 Obsoletes:	python-rados < %{_epoch_prefix}%{version}-%{release}
-%description -n python%{python3_pkgversion}-rados
+%description -n python%{python3_version}-rados
 This package contains Python 3 libraries for interacting with Ceph RADOS
 object store.
 
@@ -1513,17 +1445,17 @@ Obsoletes:	librbd1-devel < %{_epoch_prefix}%{version}-%{release}
 This package contains libraries and headers needed to develop programs
 that use RADOS block device.
 
-%package -n python%{python3_pkgversion}-rbd
+%package -n python%{python3_version}-rbd
 Summary:	Python 3 libraries for the RADOS block device
 %if 0%{?suse_version}
 Group:		Development/Libraries/Python
 %endif
 Requires:	librbd1 = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-rados = %{_epoch_prefix}%{version}-%{release}
-%{?python_provide:%python_provide python%{python3_pkgversion}-rbd}
+Requires:	python%{python3_version}-rados = %{_epoch_prefix}%{version}-%{release}
+%{?python_provide:%python_provide python%{python3_version}-rbd}
 Provides:	python-rbd = %{_epoch_prefix}%{version}-%{release}
 Obsoletes:	python-rbd < %{_epoch_prefix}%{version}-%{release}
-%description -n python%{python3_pkgversion}-rbd
+%description -n python%{python3_version}-rbd
 This package contains Python 3 libraries for interacting with Ceph RADOS
 block device.
 
@@ -1533,7 +1465,7 @@ Summary:	Ceph distributed file system client library
 Group:		System/Libraries
 %endif
 Obsoletes:	libcephfs1 < %{_epoch_prefix}%{version}-%{release}
-%if 0%{?rhel} || 0%{?fedora}
+%if 0%{?rhel} || 0%{?fedora} || 0%{?openEuler}
 Obsoletes:	ceph-libs < %{_epoch_prefix}%{version}-%{release}
 Obsoletes:	ceph-libcephfs < %{_epoch_prefix}%{version}-%{release}
 %endif
@@ -1579,58 +1511,55 @@ Obsoletes:	libcephfs2-devel < %{_epoch_prefix}%{version}-%{release}
 This package contains libraries and headers needed to develop programs
 that use Ceph distributed file system.
 
-%package -n python%{python3_pkgversion}-cephfs
+%package -n python%{python3_version}-cephfs
 Summary:	Python 3 libraries for Ceph distributed file system
 %if 0%{?suse_version}
 Group:		Development/Libraries/Python
 %endif
 Requires:	libcephfs2 = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-rados = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-ceph-argparse = %{_epoch_prefix}%{version}-%{release}
-%{?python_provide:%python_provide python%{python3_pkgversion}-cephfs}
+Requires:	python%{python3_version}-rados = %{_epoch_prefix}%{version}-%{release}
+Requires:	python%{python3_version}-ceph-argparse = %{_epoch_prefix}%{version}-%{release}
+%{?python_provide:%python_provide python%{python3_version}-cephfs}
 Provides:	python-cephfs = %{_epoch_prefix}%{version}-%{release}
 Obsoletes:	python-cephfs < %{_epoch_prefix}%{version}-%{release}
-%description -n python%{python3_pkgversion}-cephfs
+%description -n python%{python3_version}-cephfs
 This package contains Python 3 libraries for interacting with Ceph distributed
 file system.
 
-%package -n python%{python3_pkgversion}-ceph-argparse
+%package -n python%{python3_version}-ceph-argparse
 Summary:	Python 3 utility libraries for Ceph CLI
 %if 0%{?suse_version}
 Group:		Development/Libraries/Python
 %endif
-%{?python_provide:%python_provide python%{python3_pkgversion}-ceph-argparse}
-%description -n python%{python3_pkgversion}-ceph-argparse
+%{?python_provide:%python_provide python%{python3_version}-ceph-argparse}
+%description -n python%{python3_version}-ceph-argparse
 This package contains types and routines for Python 3 used by the Ceph CLI as
 well as the RESTful interface. These have to do with querying the daemons for
 command-description information, validating user command input against those
 descriptions, and submitting the command to the appropriate daemon.
 
-%package -n python%{python3_pkgversion}-ceph-common
+%package -n python%{python3_version}-ceph-common
 Summary:	Python 3 utility libraries for Ceph
-%if 0%{?fedora} || 0%{?rhel}
-Requires:	python%{python3_pkgversion}-pyyaml
+Requires:	python3dist(pyyaml)
+%if 0%{?fedora} || 0%{?rhel} || 0%{?openEuler}
 %if %{with pypkg}
-Recommends:	python%{python3_pkgversion}-ceph-smb-ctl
+Recommends:	python3-ceph-smb-ctl
 %endif
-%endif
-%if 0%{?suse_version}
-Requires:	python%{python3_pkgversion}-PyYAML
 %endif
 %if 0%{?suse_version}
 Group:		Development/Libraries/Python
 %endif
-%{?python_provide:%python_provide python%{python3_pkgversion}-ceph-common}
-%description -n python%{python3_pkgversion}-ceph-common
+%{?python_provide:%python_provide python%{python3_version}-ceph-common}
+%description -n python%{python3_version}-ceph-common
 This package contains data structures, classes and functions used by Ceph.
 It also contains utilities used for the cephadm orchestrator.
 
 %if 0%{with cephfs_shell}
 %package -n cephfs-shell
 Summary:	Interactive shell for Ceph file system
-Requires:	python%{python3_pkgversion}-cmd2
-Requires:	python%{python3_pkgversion}-colorama
-Requires:	python%{python3_pkgversion}-cephfs
+Requires:	python%{python3_version}-cmd2
+Requires:	python%{python3_version}-colorama
+Requires:	python%{python3_version}-cephfs
 %description -n cephfs-shell
 This package contains an interactive tool that allows accessing a Ceph
 file system without mounting it  by providing a nice pseudo-shell which
@@ -1647,8 +1576,6 @@ Requires:	ceph-common = %{_epoch_prefix}%{version}-%{release}
 Requires:	xmlstarlet
 Requires:	jq
 Requires:	socat
-BuildRequires:	gtest-devel
-BuildRequires:	gmock-devel
 %description -n ceph-test
 This package contains Ceph benchmarks and test tools.
 %endif
@@ -1762,20 +1689,20 @@ Group:		System/Monitoring
 This package provides a Ceph hardware monitoring agent.
 
 %if %{with pypkg}
-%package -n python%{python3_pkgversion}-ceph-smb-ctl
+%package -n python%{python3_version}-ceph-smb-ctl
 Summary:	Ceph SMB Service Remote-Control Client
 BuildArch:	noarch
 %if 0%{?suse_version}
 Group:		System/Filesystems
 %endif
-Requires:	python%{python3_pkgversion}-ceph-common = %{_epoch_prefix}%{version}-%{release}
-Requires:	python%{python3_pkgversion}-grpcio
-Requires:	python%{python3_pkgversion}-grpcio-reflection
-%description -n python%{python3_pkgversion}-ceph-smb-ctl
+Requires:	python%{python3_version}-ceph-common = %{_epoch_prefix}%{version}-%{release}
+Requires:	python%{python3_version}-grpcio
+Requires:	python%{python3_version}-grpcio-reflection
+%description -n python%{python3_version}-ceph-smb-ctl
 This package provides a tool to interact with Ceph's SMB Service Remote-Control
 gRPC API as a client.
 %endif
-%dnl end package python%{python3_pkgversion}-ceph-smb-ctl
+%dnl end package python%{python3_version}-ceph-smb-ctl
 
 #################################################################################
 # common
@@ -2133,12 +2060,20 @@ if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl preset ceph.target ceph-crash.service >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel}
+%if 0%{?fedora} || 0%{?rhel} || 0%{?openEuler}
 %systemd_post ceph.target ceph-crash.service
 %endif
 if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl start ceph.target ceph-crash.service >/dev/null 2>&1 || :
 fi
+
+%preun base
+%if 0%{?suse_version}
+%service_del_preun ceph.target ceph-crash.service
+%endif
+%if 0%{?fedora} || 0%{?rhel} || 0%{?openEuler}
+%systemd_preun ceph.target ceph-crash.service
+%endif
 
 %postun base
 %{?ldconfig}
@@ -2152,14 +2087,6 @@ fi
 %config(noreplace) %attr(0600,cephadm,cephadm) %{_sharedstatedir}/cephadm/.ssh/authorized_keys
 %{_sysusersdir}/cephadm.conf
 
-%preun common
-%if 0%{?suse_version}
-%service_del_preun ceph.target ceph-crash.service
-%endif
-%if 0%{?fedora} || 0%{?rhel}
-%systemd_preun ceph.target ceph-crash.service
-%endif
-
 %files common
 %dir %{_docdir}/ceph
 %doc %{_docdir}/ceph/sample.ceph.conf
@@ -2168,6 +2095,7 @@ fi
 %{_bindir}/ceph-authtool
 %{_bindir}/ceph-conf
 %{_bindir}/ceph-dencoder
+%{_bindir}/ceph-diff-sorted
 %{_bindir}/ceph-rbdnamer
 %{_bindir}/ceph-syn
 %{_bindir}/cephfs-data-scan
@@ -2184,6 +2112,8 @@ fi
 %{_bindir}/rgw-gap-list
 %{_bindir}/rgw-gap-list-comparator
 %{_bindir}/rgw-orphan-list
+%{_bindir}/rgw-policy-check
+%{_bindir}/rgw-policy-test
 %{_bindir}/rgw-restore-bucket-index
 %{_bindir}/mount.ceph
 %if 0%{?suse_version} && 0%{?suse_version} < 1550
@@ -2215,6 +2145,9 @@ fi
 %{_mandir}/man8/rbd-replay-prep.8*
 %{_mandir}/man8/rgw-orphan-list.8*
 %{_mandir}/man8/rgw-gap-list.8*
+%{_mandir}/man8/rgw-restore-bucket-index.8*
+%{_mandir}/man8/rgw-policy-check.8*
+%{_mandir}/man8/rgw-policy-test.8*
 %{_mandir}/man8/rgw-restore-bucket-index.8*
 %dir %{_datadir}/ceph/
 %{_datadir}/ceph/known_hosts_drop.ceph.com
@@ -2275,7 +2208,7 @@ if [ $1 -eq 1 ] ; then
   /usr/bin/systemctl preset ceph-mds@.service ceph-mds.target >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel}
+%if 0%{?fedora} || 0%{?rhel} || 0%{?openEuler}
 %systemd_post ceph-mds@.service ceph-mds.target
 %endif
 if [ $1 -eq 1 ] ; then
@@ -2515,7 +2448,7 @@ fi
 %if 0%{?suse_version}
 %service_del_preun ceph-mon@.service ceph-mon.target
 %endif
-%if 0%{?fedora} || 0%{?rhel}
+%if 0%{?fedora} || 0%{?rhel} || 0%{?openEuler}
 %systemd_preun ceph-mon@.service ceph-mon.target
 %endif
 
@@ -2556,7 +2489,7 @@ if [ $1 -eq 1 ] ; then
   /usr/bin/systemctl preset cephfs-mirror@.service cephfs-mirror.target >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel}
+%if 0%{?fedora} || 0%{?rhel} || 0%{?openEuler}
 %systemd_post cephfs-mirror@.service cephfs-mirror.target
 %endif
 if [ $1 -eq 1 ] ; then
@@ -2602,11 +2535,11 @@ fi
 %post -n rbd-mirror
 %if 0%{?suse_version}
 if [ $1 -eq 1 ] ; then
-  /usr/bin/systemctl preset ceph-rbd-mirror@.service ceph-rbd-mirror.target >/dev/null 2>&1 || :
+  /usr/bin/systemctl preset ceph-rbd-mirror@\*.service ceph-rbd-mirror.target >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel}
-%systemd_post ceph-rbd-mirror@.service ceph-rbd-mirror.target
+%if 0%{?fedora} || 0%{?rhel} || 0%{?openEuler}
+%systemd_post ceph-rbd-mirror@\*.service ceph-rbd-mirror.target
 %endif
 if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl start ceph-rbd-mirror.target >/dev/null 2>&1 || :
@@ -2682,16 +2615,11 @@ fi
 %{_libexecdir}/rbd-nbd/rbd-nbd_quiesce
 
 %files radosgw
-%{_bindir}/ceph-diff-sorted
 %{_bindir}/radosgw
 %{_bindir}/radosgw-token
 %{_bindir}/radosgw-es
 %{_bindir}/radosgw-object-expirer
-%{_bindir}/rgw-policy-check
-%{_bindir}/rgw-policy-test
 %{_mandir}/man8/radosgw.8*
-%{_mandir}/man8/rgw-policy-check.8*
-%{_mandir}/man8/rgw-policy-test.8*
 %dir %{_localstatedir}/lib/ceph/radosgw
 %{_unitdir}/ceph-radosgw@.service
 %{_unitdir}/ceph-radosgw.target
@@ -2896,7 +2824,7 @@ fi
 %{_includedir}/rados/cls_flags.hpp
 %{_includedir}/rados/cls_traits.hpp
 
-%files -n python%{python3_pkgversion}-rados
+%files -n python%{python3_version}-rados
 %{python3_sitearch}/rados.cpython*.so
 %{python3_sitearch}/rados-*.dist-info
 
@@ -2961,11 +2889,11 @@ fi
 %{_libdir}/librgw_rados_tp.so
 %endif
 
-%files -n python%{python3_pkgversion}-rgw
+%files -n python%{python3_version}-rgw
 %{python3_sitearch}/rgw.cpython*.so
 %{python3_sitearch}/rgw-*.dist-info
 
-%files -n python%{python3_pkgversion}-rbd
+%files -n python%{python3_version}-rbd
 %{python3_sitearch}/rbd.cpython*.so
 %{python3_sitearch}/rbd-*.dist-info
 
@@ -2978,9 +2906,7 @@ fi
 %files -n libcephfs-proxy2
 %{_libdir}/libcephfs_proxy.so.*
 
-%post -n libcephfs-proxy2 -p /sbin/ldconfig
-
-%postun -n libcephfs-proxy2 -p /sbin/ldconfig
+%ldconfig_scriptlets libcephfs-proxy2
 
 %files -n libcephfs-daemon
 %{_sbindir}/libcephfsd
@@ -3000,17 +2926,17 @@ fi
 %{_libdir}/libcephfs_proxy.so
 %{_libdir}/pkgconfig/cephfs.pc
 
-%files -n python%{python3_pkgversion}-cephfs
+%files -n python%{python3_version}-cephfs
 %{python3_sitearch}/cephfs.cpython*.so
 %{python3_sitearch}/cephfs-*.dist-info
 
-%files -n python%{python3_pkgversion}-ceph-argparse
+%files -n python%{python3_version}-ceph-argparse
 %{python3_sitelib}/ceph_argparse.py
 %{python3_sitelib}/__pycache__/ceph_argparse.cpython*.py*
 %{python3_sitelib}/ceph_daemon.py
 %{python3_sitelib}/__pycache__/ceph_daemon.cpython*.py*
 
-%files -n python%{python3_pkgversion}-ceph-common
+%files -n python%{python3_version}-ceph-common
 %{python3_sitelib}/ceph
 %{python3_sitelib}/ceph-*.%{?with_pypkg:dist}%{!?with_pypkg:egg}-info
 
@@ -3208,11 +3134,14 @@ exit 0
 %{python3_sitelib}/ceph_node_proxy-*
 
 %if %{with pypkg}
-%files -n python%{python3_pkgversion}-ceph-smb-ctl
+%files -n python%{python3_version}-ceph-smb-ctl
 %{_bindir}/ceph-smb-ctl
 %endif
 
 %changelog
+* Wed Dec 16 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:21.2.1-1
+- ceph-21.2.1 GA
+
 * Tue Dec 1 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:21.2.0-5
 - rebuild with thrift0.25
 
@@ -3265,177 +3194,4 @@ exit 0
 
 * Mon Jul 20 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:21.1.0-1
 - ceph-21.1.0 RC0
-
-* Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2:20.2.2-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Mon Jun 22 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.2-2
-- Ceph 20.2.2 GA, f45-side-build-141772
- 
-* Tue Jun 16 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.2-1
-- Ceph 20.2.2 GA, f45-side-build-141058
- 
-* Mon Jun 15 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.1-6
-- Ceph 20.2.1, rebuild with liborc, libarrow w/ protobuf3
- 
-* Fri Jun 12 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 2:20.2.1-5
-- Rebuilt for openssl 4.0
-
-* Mon Jun 08 2026 František Zatloukal <fzatlouk@redhat.com> - 2:20.2.1-4
-- Rebuilt for icu 78.3
-
-* Thu Jun 04 2026 Python Maint <python-maint@redhat.com> - 2:20.2.1-3
-- Rebuilt for Python 3.15
-
-* Tue Apr 28 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.1-2
-- Ceph 20.2.1, enable LTO
-
-* Mon Apr 6 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.1-1
-- Ceph 20.2.1 GA
-
-* Tue Mar 17 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.0-10
-- Requires: fuse -> fuse3
-
-* Tue Feb 17 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.0-9
-- ceph-20.2.0, rebuild with libarrow-23.0.1, cmake-4-isms, lua-5.5
-
-* Wed Jan 28 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.0-8
-- ceph-20.2.0, rebuild with libarrow-23.0.0, side tag f44-build-side-127546
-
-* Wed Jan 28 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.0-7
-- ceph-20.2.0, rhbz#2433903
-
-* Fri Jan 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2:20.2.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Fri Jan 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2:20.2.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Wed Dec 10 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.0-4
-- ceph-20.2.0, disable crimson, core team says it's not ready
-
-* Fri Dec 5 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.0-3
-- ceph-20.2.0, rhbz#2419150
-
-* Thu Dec 4 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.0-2
-- ceph-20.2.0, enable crimson
-
-* Tue Nov 18 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.2.0-1
-- ceph-20.2.0 GA
-
-* Tue Nov  4 2025 Tom Callaway <spot@fedoraproject.org> - 2:20.1.1-4
-- rebuild for new fuse3
-
-* Fri Oct 24 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.1.1-2
-- ceph-20.1.1 RC, rebuild with libarrow-22.0.0, side tag f44-build-side-121464
-
-* Thu Oct 16 2025 Gordon Messmer <gordon.messmer[at]gmail.com> - 2:20.1.1-3
-- Use rpm's native resource tunable to limit parallelism. BZ#2404624
-
-* Tue Oct 7 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.1.1-1
-- ceph-20.1.1 RC
-
-* Tue Sep 23 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.1.0-6
-- ceph-20.1.0 RC, rhbz#2396036 (gmock, gtest again)
-
-* Fri Sep 19 2025 Python Maint <python-maint@redhat.com> - 2:20.1.0-5
-- Rebuilt for Python 3.14.0rc3 bytecode
-
-* Tue Sep 16 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.1.0-4
-- ceph-20.1.0 RC, rhbz#2395703 (gmock, gtest again)
-
-* Fri Sep 12 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.1.0-3
-- ceph-20.1.0 RC, rhbz#2394758 (gmock, gtest)
-
-* Tue Sep 9 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.1.0-2
-- ceph-20.1.0 RC, rhbz#2394363
-
-* Mon Sep 8 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:20.1.0-1
-- ceph-20.1.0 RC
-
-* Mon Apr 28 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.2-5
-- ceph-19.2.2, build in side tag f43-build-side-110906
-
-* Wed Apr 16 2025 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 2:19.2.2-4
-- Add sysusers.d config file to allow rpm to create users/groups automatically
-
-* Mon Apr 14 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.2-3
-- ceph-19.2.2, rhbz#2359214 again
-
-* Sat Apr 12 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.2-2
-- ceph-19.2.2, rhbz#2359214
-
-* Thu Apr 10 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.2-1
-- ceph-19.2.2 GA
-
-* Thu Mar 13 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.1-7
-- rebuild with libarrow-19.0.1 (and liborc-2.1.1)
-
-* Fri Mar 7 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.1-6
-- cephadm dependencies
-
-* Sat Mar 1 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.1-5
-- rebuild w/ cmake-4
-
-* Mon Feb 17 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.1-4
-- ceph-19.2.1, rebuild w/ libarrow 19, liborc 2.1, f43-build-side-105129
-
-* Sat Feb  8 2025 Zbigniew Jedrzejewski-Szmek <zbyszek@in.waw.pl> - 2:19.2.1-3
-- Add sysusers.d config file to allow rpm to create users/groups automatically
-
-* Fri Feb 7 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.1-2
-- ceph-19.2.1, rebuild w/ libarrow 19, liborc 2.1, f43-build-side-105129
-
-* Thu Feb 6 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.1-1
-- ceph-19.2.1 GA
-
-* Fri Jan 24 2025 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.0-10
-- hack around cmake -std=gnu99 w/ userspace-rcu
-- use system version of gmock and gtest to avoid bundled brain damage
-  that creates but does not install gmock and gtest shlibs rhbz#2341687
-
-* Thu Jan 16 2025 Fedora Release Engineering <releng@fedoraproject.org> - 2:19.2.0-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Fri Dec 20 2024 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.0-8
-- remove openssl-engine
-
-* Sun Dec 08 2024 Pete Walter <pwalter@fedoraproject.org> - 2:19.2.0-7
-- Rebuild for ICU 76
-
-* Tue Nov 26 2024 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.0-6
-- build in f42-build-side-100844 again
-
-* Fri Nov 22 2024 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.0-5
-- build in f42-build-side-100844
-
-* Mon Nov 18 2024 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.0-4
-- and back; ceph-19.2.0 scikit_learn -> scikit-learn  rhbz#2327036
-
-* Wed Nov 13 2024 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.0-3
-- ceph-19.2.0 scikit-learn -> scikit_learn  rhbz#2325990
-
-* Fri Oct 25 2024 Orion Poplawski <orion@nwra.com> - 2:19.2.0-2
-- Rebuild for yaml-cpp 0.8
-
-* Fri Sep 20 2024 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.2.0-1
-- ceph-19.2.0 GA
-
-* Fri Aug 23 2024 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.1.1-0.1
-- ceph-19.1.1 RC
-
-* Fri Jul 26 2024 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.1.0-0.5
-- possible fix for ppc64le build, see rhbz 2297744
-
-* Wed Jul 17 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2:19.1.0-0.4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_41_Mass_Rebuild
-
-* Fri Jul 12 2024 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.1.0-0.3
-- install libtacopie.so
-
-* Thu Jul 11 2024 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.1.0-0.2
-- install libcpp_redis.so
-
-* Tue Jul 9 2024 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:19.1.0-0.1
-- ceph-19.1.0 RC
 

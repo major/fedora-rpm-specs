@@ -11,7 +11,7 @@ Release:        %autorelease
 Summary:        A lexer generator for Go that is similar to Lex/Flex
 # Automatically converted from old format: GPLv3 - review is highly recommended.
 License:        GPL-3.0-only
-URL:            http://www-cs-students.stanford.edu/~blynn/nex/
+URL:            https://crypto.stanford.edu/~blynn/nex/
 Source0:        https://github.com/blynn/nex/archive/%{commit}/%{name}-%{commit}.tar.gz
 
 BuildRequires:  compiler(go-compiler)

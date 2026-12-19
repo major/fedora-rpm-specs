@@ -1,5 +1,5 @@
 Name:           python-virt-firmware
-Version:        26.12
+Version:        26.12.1
 Release:        %autorelease
 Summary:        Tools for virtual machine firmware volumes
 

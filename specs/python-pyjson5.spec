@@ -1,5 +1,5 @@
 Name:           python-pyjson5
-Version:        2.0.1
+Version:        2.1.0
 Release:        %autorelease
 Summary:        JSON5 serializer and parser for Python 3 written in Cython
 

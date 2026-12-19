@@ -1,10 +1,10 @@
 %global debug_package %{nil}
-%global rocqver 9.3.0
+%global rocqver 9.3.1
 %global giturl  https://github.com/zenon-prover/zenon
 
 Name:		zenon
 Version:	0.8.5
-Release:	45%{?dist}
+Release:	46%{?dist}
 Summary:	Automated theorem prover for first-order classical logic
 License:	BSD-3-Clause
 URL:		http://zenon-prover.org/
@@ -92,6 +92,9 @@ fi
 %{_mandir}/man5/zenon-format.5*
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.8.5-46
+- OCaml 5.5.2 and rocq 9.3.1 rebuild
+
 * Sat Sep 26 2026 Jerry James <loganjerry@gmail.com> - 0.8.5-45
 - Rebuild for rocq 9.3.0
 

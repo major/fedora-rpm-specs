@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 # Upstream uses a + character in the version, which RPM does not support.
 # We transform the + into a period.  See
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Versioning/#_upstream_uses_invalid_characters_in_the_version
@@ -9,7 +6,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-mccs
 Version:        %{basever}.%{extraver}
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        Multi Criteria CUDF Solver with OCaml bindings
 
 %global libname %{gsub %name ^ocaml-(.*)$ %1}
@@ -26,6 +23,9 @@ Source:         https://github.com/AltGr/ocaml-mccs/archive/%{basever}+%{extrave
 
 # Link against the system glpk library
 Patch:          ocaml-mccs-1.1-glpk.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  ocaml
@@ -71,6 +71,9 @@ sed -i 's,clibs,../clibs,' src/glpk/dune
 %files devel -f .ofiles-devel
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.1.%{extraver}-11
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1.1.19-10
 - OCaml 5.5.1 rebuild
 

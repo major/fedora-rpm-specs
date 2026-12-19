@@ -132,7 +132,6 @@ Requires:     mesa-va-drivers
 %endif
 Requires:     rocm-filesystem%{pkg_suffix}
 Requires:     rocm-hip%{pkg_suffix}
-Provides:     rocjpeg%{pkg_suffix} = %{version}-%{release}
 
 # Only x86_64 works right now:
 ExclusiveArch:  x86_64
@@ -145,8 +144,6 @@ on your GPU.
 %package devel
 Summary: The development package for %{name}
 Requires:     %{name}%{?_isa} = %{version}-%{release}
-Requires:     rocm-filesystem%{pkg_suffix}
-Provides:     rocjpeg%{pkg_suffix}-devel = %{version}-%{release}
 
 %description devel
 %{summary}.

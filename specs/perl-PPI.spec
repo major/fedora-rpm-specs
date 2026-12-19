@@ -6,7 +6,7 @@
 %endif
 
 Name:           perl-PPI
-Version:        1.293
+Version:        1.294
 Release:        1%{?dist}
 Summary:        Parse, Analyze and Manipulate Perl
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -18,7 +18,7 @@ BuildRequires:  coreutils
 BuildRequires:  make
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
-BuildRequires:  perl(ExtUtils::MakeMaker) > 6.75
+BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
 BuildRequires:  perl(Task::Weaken)
 BuildRequires:  perl(warnings)
 BuildRequires:  sed
@@ -33,7 +33,7 @@ BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(if)
 BuildRequires:  perl(List::Util) >= 1.33
 BuildRequires:  perl(overload)
-BuildRequires:  perl(Params::Util) >= 1.00
+BuildRequires:  perl(Params::SomeUtil) >= 1.08
 BuildRequires:  perl(Safe::Isa)
 BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(Storable) >= 2.17
@@ -102,6 +102,14 @@ make test
 %{_mandir}/man3/PPI*.3*
 
 %changelog
+* Fri Dec 18 2026 Paul Howarth <paul@city-fan.org> - 1.294-1
+- Update to 1.294
+  - Switch from Params::Util to Params::SomeUtil, fixing a bug where blessed
+    arrayrefs were misparsed as source code instead of being rejected
+    (CPAN RT#75561)
+  - Report an unknown object or reference passed to PPI::Document->new as such,
+    instead of an earlier error or "Unknown error parsing Perl document"
+
 * Wed Dec 16 2026 Paul Howarth <paul@city-fan.org> - 1.293-1
 - Update to 1.293
   - Fail parse on references to undef or to another reference again, as before

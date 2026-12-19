@@ -9,7 +9,7 @@
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:           mingw-filesystem
-Version:        152
+Version:        153
 Release:        1%{?dist}
 Summary:        MinGW cross compiler base filesystem and environment
 
@@ -381,6 +381,9 @@ echo ".so man1/pkgconf.1" > %{buildroot}%{_mandir}/man1/x86_64-w64-mingw32ucrt-p
 %dir %{_prefix}/lib/debug/%{_prefix}/x86_64-w64-mingw32ucrt
 
 %changelog
+* Fri Dec 18 2026 Sandro Mani <manisandro@gmail.com> - 153-1
+- Fix ucrt64_pkg_name for mingw-in-native package scenario
+
 * Wed Jul 29 2026 Sandro Mani <manisandro@gmail.com> - 152-1
 - Fix setting CMAKE_RC_COMPILER (#2507374)
 

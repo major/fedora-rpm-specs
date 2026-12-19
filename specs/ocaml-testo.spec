@@ -9,6 +9,8 @@ License:        ISC
 URL:            https://testocaml.net/
 VCS:            git:%{giturl}.git
 Source:         %{giturl}/archive/%{version}/testo-%{version}.tar.gz
+# Adapt to changes in alcotest 1.10
+Patch:          %{name}-alcotest-1.10.patch
 
 # OCaml packages not built on i686 since OCaml 5 / Fedora 39.
 ExcludeArch:    %{ix86}
@@ -51,7 +53,7 @@ The %{name}-devel package contains libraries and signature files for
 developing applications that use %{name}.
 
 %prep
-%autosetup -n testo-%{version}
+%autosetup -n testo-%{version} -p1
 
 %files -f .ofiles
 %doc CHANGES.md README.md

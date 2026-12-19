@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %global giturl  https://github.com/ocaml-ppx/ppx_deriving
 
 Name:           ocaml-ppx-deriving
@@ -12,6 +9,9 @@ License:        MIT
 URL:            https://ocaml-ppx.github.io/ppx_deriving/
 VCS:            git:%{giturl}.git
 Source:         %{giturl}/releases/download/%{version}/ppx_deriving-%{version}.tbz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  ocaml >= 4.08.0

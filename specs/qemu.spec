@@ -411,7 +411,7 @@ Name: qemu
 Version: 11.2.0
 
 # Set for release candidate builds
-%global rcver rc1
+#global rcver rc1
 %if 0%{?rcver:1}
 %global rcstr -%{rcver}
 Release: %autorelease -p -e %{rcver}

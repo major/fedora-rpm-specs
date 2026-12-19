@@ -2,7 +2,7 @@
 %global giturl  https://github.com/robur-coop/bstr
 
 Name:           ocaml-%{srcname}
-Version:        0.1.1
+Version:        0.1.3
 Release:        %autorelease
 Summary:        Synthetic library for OCaml bigstrings
 

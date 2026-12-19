@@ -3,9 +3,6 @@
 # of this package.  DO NOT UPDATE to a newer version until a newer alt-ergo-free
 # is also available.
 
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %ifnarch %{ocaml_native_compiler}
 %global debug_package %{nil}
 %endif
@@ -13,7 +10,7 @@ ExcludeArch: %{ix86}
 Name:           ocaml-ocplib-simplex
 Epoch:          1
 Version:        0.4.1
-Release:        19%{?dist}
+Release:        20%{?dist}
 Summary:        Simplex algorithm for solving systems of linear inequalities
 
 License:        LGPL-2.1-only WITH OCaml-LGPL-linking-exception
@@ -28,6 +25,9 @@ Patch:          %{name}-destdir.patch
 Patch:          %{name}-autoconf.patch
 # Adapt to ocaml-num 1.6
 Patch:          %{name}-num.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildRequires:  autoconf
 BuildRequires:  make
@@ -87,6 +87,9 @@ make local-tests
 %doc extra/simplex_invariants.txt
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1:0.4.1-20
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1:0.4.1-19
 - OCaml 5.5.1 rebuild
 

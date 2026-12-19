@@ -2,11 +2,11 @@
 %undefine _auto_set_build_flags
 
 Name:           frama-c
-Version:        33.0
+Version:        34.0
 Release:        %autorelease
 Summary:        Framework for source code analysis of C software
 
-%global pkgversion %{version}-Arsenic
+%global pkgversion %{version}-Selenium
 
 # Licensing breakdown in source file frama-c.licensing
 License:        LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-2.0-only WITH OCaml-LGPL-linking-exception AND GPL-2.0-or-later AND CC0-1.0 AND CC-BY-SA-4.0 AND BSD-3-Clause AND QPL-1.0-INRIA-2004 WITH QPL-1.0-INRIA-2004-exception
@@ -35,9 +35,6 @@ Source18:       com.%{name}.%{name}-gui.metainfo.xml
 Source19:       acsl.el
 Source20:       frama-c.licensing
 
-# Do not require the bytes library for OCaml 5.x
-Patch:          %{name}-bytes.patch
-
 # Expose use of math library symbols to RPM
 Patch:          %{name}-mathlib.patch
 
@@ -45,6 +42,7 @@ Patch:          %{name}-mathlib.patch
 ExclusiveArch:  %{ocaml_native_compiler}
 
 BuildSystem:    dune
+BuildRequires:  alt-ergo
 BuildRequires:  clang
 BuildRequires:  desktop-file-utils
 BuildRequires:  doxygen
@@ -52,16 +50,14 @@ BuildRequires:  emacs-nw
 BuildRequires:  graphviz
 BuildRequires:  libappstream-glib
 BuildRequires:  make
-BuildRequires:  ocaml >= 4.14.0
+BuildRequires:  ocaml >= 5.2.0
 BuildRequires:  ocaml-apron-devel
-BuildRequires:  ocaml-dune > 3.13.0
+BuildRequires:  ocaml-dune > 3.15.0
 BuildRequires:  ocaml-dune-configurator-devel
-BuildRequires:  ocaml-dune-site-devel > 3.13.0
-BuildRequires:  ocaml-lablgtk3-devel >= 3.1.0
+BuildRequires:  ocaml-dune-site-devel > 3.15.0
 BuildRequires:  ocaml-menhir >= 20181006
-BuildRequires:  ocaml-mlmpfr-devel
 BuildRequires:  ocaml-ocamlgraph-devel >= 2.2.0
-BuildRequires:  ocaml-ppx-deriving-devel
+BuildRequires:  ocaml-ppx-deriving-devel >= 6.0.2
 BuildRequires:  ocaml-ppx-deriving-yaml-devel >= 0.2.0
 BuildRequires:  ocaml-ppx-deriving-yojson-devel
 BuildRequires:  ocaml-ppx-inline-test-devel
@@ -74,6 +70,7 @@ BuildRequires:  ocaml-zarith-devel >= 1.13
 BuildRequires:  ocaml-zip-devel
 BuildRequires:  ocaml-zmq-devel
 BuildRequires:  python3-devel
+BuildRequires:  time
 BuildRequires:  unix2dos
 BuildRequires:  why3
 
@@ -145,9 +142,9 @@ sed -ri 's/^CP[[:blank:]]+=.*/& -p/' share/Makefile.common
 # Do not use env
 %py3_shebang_fix share/analysis-scripts
 %py3_shebang_fix share/machdeps/make_machdep
-%py3_shebang_fix src/plugins/e-acsl/examples/ensuresec/push-alerts
+%py3_shebang_fix plugins/e-acsl/examples/ensuresec/push-alerts
 %py3_shebang_fix tests/libc
-%py3_shebang_fix tests/syntax/cpp-command.t
+%py3_shebang_fix tests/syntax/cram-filter.py
 
 %install -a
 # Two of the man pages are duplicates, so make one a link to the other.
@@ -194,12 +191,15 @@ rm -fr %{buildroot}%{_docdir}/frama-c{,-{dive,e-acsl,instantiate,loop-analysis,m
 find %{buildroot}%{ocamldir} -name opam -empty -delete
 
 # Rename documentation files so we can have them all
-cp -p src/plugins/dive/README.md README.dive.md
-cp -p src/plugins/e-acsl/README README.e-acsl
-cp -p src/plugins/instantiate/README.md README.instantiate.md
-cp -p src/plugins/loop_analysis/README.org README.loop-analysis.org
-cp -p src/plugins/markdown-report/README.md README.markdown-report.md
-cp -p src/plugins/nonterm/README.md README.nonterm.md
+cp -p plugins/README.md README.plugins.md
+cp -p plugins/alias/README.md README.alias.md
+cp -p plugins/dive/README.md README.dive.md
+cp -p plugins/e-acsl/README README.e-acsl
+cp -p plugins/instantiate/README.md README.instantiate.md
+cp -p plugins/loop_analysis/README.org README.loop-analysis.org
+cp -p plugins/markdown-report/README.md README.markdown-report.md
+cp -p plugins/nonterm/README.md README.nonterm.md
+cp -p plugins/region/README.md README.region.md
 
 # Unbundle flamegraph
 rm -f %{buildroot}%{ocamldir}/frama-c/lib/analysis-scripts/flamegraph.pl
@@ -233,7 +233,7 @@ fi
 %{ocamldir}/crowbar_utils/
 %{ocamldir}/frama-c*
 %{ocamldir}/qed/
-%{ocamldir}/stublibs/dllframa_c_kernel_stubs.so
+%{ocamldir}/stublibs/dllfclib_stubs.so
 %{ocamldir}/stublibs/dllwp_stubs.so
 %{bash_completions_dir}/frama-c
 %{zsh_completions_dir}/_frama-c
@@ -247,8 +247,9 @@ fi
 %{_mandir}/man1/frama-c-gui.1*
 
 %files doc
-%doc README.dive.md README.e-acsl README.instantiate.md
+%doc README.alias.md README.dive.md README.e-acsl README.instantiate.md
 %doc README.loop-analysis.org README.markdown-report.md README.nonterm.md
+%doc README.plugins.md README.region.md
 %doc doc/manuals/acsl-implementation-%{pkgversion}.pdf
 %doc doc/manuals/aorai-manual-%{pkgversion}.pdf
 %doc doc/manuals/e-acsl-implementation-%{pkgversion}.pdf

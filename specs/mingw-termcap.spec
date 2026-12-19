@@ -5,6 +5,8 @@
 # ncurses.  So here we are using the GNU termcap library which is
 # regretably GPL'd.
 
+%global mingw_build_ucrt64 1
+
 %?mingw_package_header
 
 %global mingw_build_win32 1
@@ -12,7 +14,7 @@
 
 Name:           mingw-termcap
 Version:        1.3.1
-Release:        41%{?dist}
+Release:        42%{?dist}
 Summary:        MinGW terminal feature database
 
 License:        GPL-2.0-or-later
@@ -31,6 +33,10 @@ BuildRequires:  mingw32-binutils
 BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-binutils
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-binutils
 
 BuildRequires:  autoconf
 
@@ -88,6 +94,27 @@ Requires:       mingw64-termcap = %{version}-%{release}
 %description -n mingw64-termcap-static
 Static version of the cross compiled termcap library.
 
+# Ucrt64
+%package -n ucrt64-termcap
+Summary:        Ucrt terminal feature database
+
+%description -n ucrt64-termcap
+This is the GNU termcap library -- a library of C functions that
+enable programs to send control strings to terminals in a way
+independent of the terminal type.  The GNU termcap library does not
+place an arbitrary limit on the size of termcap entries, unlike most
+other termcap libraries.
+
+This package contains libraries and development tools for the Ucrt
+cross-compiled version.
+
+%package -n ucrt64-termcap-static
+Summary:        Static version of the cross compiled termcap library
+Requires:       ucrt64-termcap = %{version}-%{release}
+
+%description -n ucrt64-termcap-static
+Static version of the cross compiled termcap library.
+
 
 %?mingw_debug_package
 
@@ -117,6 +144,12 @@ pushd build_win64
   -o libtermcap-0.dll \
   termcap.o tparam.o version.o
 popd
+pushd build_ucrt64
+%{ucrt64_cc} -shared \
+  -Wl,--out-implib,libtermcap.dll.a \
+  -o libtermcap-0.dll \
+  termcap.o tparam.o version.o
+popd
 
 
 %install
@@ -130,6 +163,10 @@ make install -C build_win64 \
   prefix=$RPM_BUILD_ROOT%{mingw64_prefix} \
   exec_prefix=$RPM_BUILD_ROOT%{mingw64_prefix} \
   oldincludedir=
+make install -C build_ucrt64 \
+  prefix=$RPM_BUILD_ROOT%{ucrt64_prefix} \
+  exec_prefix=$RPM_BUILD_ROOT%{ucrt64_prefix} \
+  oldincludedir=
 
 # Move the shared library to the correct locations.
 mkdir -p $RPM_BUILD_ROOT%{mingw32_bindir}
@@ -140,12 +177,19 @@ mkdir -p $RPM_BUILD_ROOT%{mingw64_bindir}
 install -m 0755 build_win64/libtermcap-0.dll $RPM_BUILD_ROOT%{mingw64_bindir}
 install -m 0755 build_win64/libtermcap.dll.a $RPM_BUILD_ROOT%{mingw64_libdir}
 
+mkdir -p $RPM_BUILD_ROOT%{ucrt64_bindir}
+install -m 0755 build_win64/libtermcap-0.dll $RPM_BUILD_ROOT%{ucrt64_bindir}
+install -m 0755 build_win64/libtermcap.dll.a $RPM_BUILD_ROOT%{ucrt64_libdir}
+
 # Move the info files to the correct location.
 mkdir -p $RPM_BUILD_ROOT%{mingw32_infodir}
 mv $RPM_BUILD_ROOT%{mingw32_prefix}/info/* $RPM_BUILD_ROOT%{mingw32_infodir}
 
 mkdir -p $RPM_BUILD_ROOT%{mingw64_infodir}
 mv $RPM_BUILD_ROOT%{mingw64_prefix}/info/* $RPM_BUILD_ROOT%{mingw64_infodir}
+
+mkdir -p $RPM_BUILD_ROOT%{ucrt64_infodir}
+mv $RPM_BUILD_ROOT%{ucrt64_prefix}/info/* $RPM_BUILD_ROOT%{ucrt64_infodir}
 
 
 
@@ -171,8 +215,21 @@ mv $RPM_BUILD_ROOT%{mingw64_prefix}/info/* $RPM_BUILD_ROOT%{mingw64_infodir}
 %files -n mingw64-termcap-static
 %{mingw64_libdir}/libtermcap.a
 
+%files -n ucrt64-termcap
+%doc COPYING
+%{ucrt64_bindir}/libtermcap-0.dll
+%{ucrt64_libdir}/libtermcap.dll.a
+%{ucrt64_includedir}/termcap.h
+%{ucrt64_infodir}/*
+
+%files -n ucrt64-termcap-static
+%{ucrt64_libdir}/libtermcap.a
+
 
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 1.3.1-42
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.3.1-41
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

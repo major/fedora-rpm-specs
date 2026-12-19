@@ -3,7 +3,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocamlify
 Version:        0.1.0
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        Include files in OCaml code
 
 License:        LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
@@ -44,6 +44,9 @@ help2man $RPM_BUILD_ROOT%{_bindir}/ocamlify \
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.1.0-10
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.1.0-9
 - OCaml 5.5.1 rebuild
 

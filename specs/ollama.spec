@@ -21,7 +21,7 @@ ExcludeArch:    ppc64le s390x
 %else
 %bcond rocm 0
 %global backend_config \\\
-	-DOLLAMA_LLAMA_BACKENDS=vulkan \\\
+	-DOLLAMA_LLAMA_BACKENDS=vulkan
 %endif
 
 %bcond vulkan 1
@@ -36,6 +36,7 @@ ExcludeArch:    ppc64le s390x
 
 %global cmake_config \\\
 	%{backend_config} \\\
+	-DGGML_VULKAN_SHADERC_SYSTEM=ON \\\
 	-DCMAKE_INSTALL_RPATH=%{_prefix}/lib/ollama/ \\\
 	-DCMAKE_SKIP_INSTALL_RPATH=ON \\\
 	-DCMAKE_SKIP_RPATH=ON
@@ -45,7 +46,7 @@ ExcludeArch:    ppc64le s390x
 %if %{with next}
 Version:                0.32.8
 %else
-Version:                0.40.18
+Version:                0.40.24
 %endif
 
 %gometa -L -f
@@ -66,11 +67,15 @@ Source10:       ollama.service
 Source11:       ollama.sysusers
 %endif
 # From LLAMA_CPP_VERSION
-%global llama_cpp_version b12651
+%global llama_cpp_version b13448
 Source20:       https://github.com/ggerganov/llama.cpp/archive/%{llama_cpp_version}.tar.gz#/llama.cpp-%{llama_cpp_version}.tar.gz
 
 Patch1:         0001-ollama-download-env-variables.patch
 Patch2:         0001-ollama-no-rpaths.patch
+# bundled llama.cpp: HIP: build gfx9-generic as GCN5
+Patch100:       llama-cpp-hip-gfx9-generic.patch
+# bundled llama.cpp: Vulkan: link system shaderc/SPIRV-Tools
+Patch101:       llama-cpp-vulkan-system-shaderc.patch
 
 BuildRequires:  go-vendor-tools
 BuildRequires:  fdupes
@@ -98,7 +103,8 @@ BuildRequires:  rocm-rpm-macros
 %endif
 
 %if %{with vulkan}
-BuildRequires:  glslc
+BuildRequires:  pkgconfig(shaderc)
+BuildRequires:  pkgconfig(SPIRV-Tools-shared)
 BuildRequires:  spirv-headers-devel
 BuildRequires:  vulkan-loader-devel
 %endif
@@ -149,7 +155,7 @@ Summary:        The Vulkan backend for ollama
 %prep
 %goprep -A
 %setup -q -T -D -a1 %{forgesetupargs}
-%autopatch -p1
+%autopatch -p1 -M 99
 
 tar xzf %{SOURCE20} -C ./llama/ --strip-components=1
 # we are bundling because ollama patches llama.cpp to workaround problems
@@ -167,6 +173,8 @@ for p in compat/0*.patch; do
     echo "Applying $p..."
     patch -p1 < "$p" 
 done
+# bundled llama.cpp fixes on top of ollama patches
+%autopatch -p1 -m 100
 cd ..
 # Force the llama.cpp source dir
 sed -i '/compat\/compat.cmake/a set(FETCHCONTENT_SOURCE_DIR_LLAMA_CPP "${CMAKE_SOURCE_DIR}/llama" CACHE PATH "" FORCE)' cmake/local.cmake

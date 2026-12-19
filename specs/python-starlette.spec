@@ -1,5 +1,5 @@
 Name:           python-starlette
-Version:        1.10.0
+Version:        1.11.1
 Release:        %autorelease
 Summary:        The little ASGI library that shines
 
@@ -13,6 +13,8 @@ BuildOption(generate_buildrequires): --extras full
 BuildOption(install): --assert-license starlette
 
 BuildArch:      noarch
+
+BuildRequires:  tomcli
 
 # The “dev” dependency group pins exact versions and contains many unwanted
 # dependencies, e.g. linters and typecheckers (see
@@ -56,6 +58,16 @@ Summary:        %{summary}
 %pyproject_extras_subpkg --name python3-starlette full
 
 
+%prep -a
+# Since uv-dynamic-versioning does not support an environment variable override
+# similar to SETUPTOOLS_SCM_PRETEND_VERSION, the simplest thing we can do is to
+# set the fallback-version in pyproject.toml. The alternative would be to add a
+# BuildRequires on git-core, BuildOption(prep): -S git, and then make a git tag
+# named v%%{version} in %%prep. The following is simpler and lighter-weight.
+tomcli set pyproject.toml str tool.uv-dynamic-versioning.fallback-version \
+    '%{version}'
+
+
 %check -a
 %pyproject_verify_license
 
@@ -69,6 +81,7 @@ ignore="${ignore-} --ignore=tests/middleware/test_opentelemetry.py"
 
 %files -n python3-starlette -f %{pyproject_files}
 %doc README.md
+%doc THREAT_MODEL.md
 
 
 %changelog

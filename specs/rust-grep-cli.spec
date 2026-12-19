@@ -5,7 +5,7 @@
 %global crate grep-cli
 
 Name:           rust-grep-cli
-Version:        0.1.12
+Version:        0.1.13
 Release:        %autorelease
 Summary:        Utilities for search oriented command line applications
 

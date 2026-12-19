@@ -101,7 +101,7 @@ install -Dpm 0644 _rustup -t %{buildroot}/%{zsh_completions_dir}
     --skip suite::cli_exact::check_updates
     --skip suite::cli_self_upd::
     --skip suite::cli_ui::rustup_ui_doc_text_tests
-    --skip suite::known_tuples::gen_known_tuples
+    --skip suite::known_target_tuples::gen_known_target_tuples
 }
 %endif
 

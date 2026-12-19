@@ -268,6 +268,8 @@ BuildRequires:  rocthrust-devel
 BuildRequires:  roctracer-devel
 
 Requires:       amdsmi
+# for torch.compile
+Requires:       python3dist(triton)
 
 %endif
 
@@ -277,6 +279,8 @@ BuildRequires:  google-benchmark-devel
 
 Requires:       python3dist(dill)
 Requires:       python3dist(yaml)
+Requires:       gcc-c++
+Requires:       python3-devel
 
 Obsoletes:      caffe  = 1.0^git20200212.9b89154
 

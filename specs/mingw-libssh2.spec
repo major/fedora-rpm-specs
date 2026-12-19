@@ -1,8 +1,10 @@
+%global mingw_build_ucrt64 1
+
 %?mingw_package_header
 
 Name:           mingw-libssh2
 Version:        1.11.1
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        MinGW Windows library implementation of the SSH2 protocol
 
 License:        BSD-3-Clause
@@ -27,6 +29,12 @@ BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-binutils
 BuildRequires:  mingw64-openssl
 BuildRequires:  mingw64-zlib
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-binutils
+BuildRequires:  ucrt64-openssl
+BuildRequires:  ucrt64-zlib
 
 
 %description
@@ -72,6 +80,24 @@ Requires:       mingw64-libssh2 = %{version}-%{release}
 %description -n mingw64-libssh2-static
 Static version of the MinGW Windows SSH2 library.
 
+# Ucrt64
+%package -n ucrt64-libssh2
+Summary:        Ucrt Windows library implementation of the SSH2 protocol
+Requires:       pkgconfig
+
+%description -n ucrt64-libssh2
+libssh2 is a library implementing the SSH2 protocol as defined by
+Internet Drafts: SECSH-TRANS(22), SECSH-USERAUTH(25),
+SECSH-CONNECTION(23), SECSH-ARCH(20), SECSH-FILEXFER(06)*,
+SECSH-DHGEX(04), and SECSH-NUMBERS(10).
+
+%package -n ucrt64-libssh2-static
+Summary:        Static version of the Ucrt Windows SSH2 library
+Requires:       ucrt64-libssh2 = %{version}-%{release}
+
+%description -n ucrt64-libssh2-static
+Static version of the Ucrt Windows SSH2 library.
+
 
 %?mingw_debug_package
 
@@ -95,6 +121,7 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 # Remove man pages which duplicate native Fedora.
 rm -r $RPM_BUILD_ROOT%{mingw32_mandir}/man3
 rm -r $RPM_BUILD_ROOT%{mingw64_mandir}/man3
+rm -r $RPM_BUILD_ROOT%{ucrt64_mandir}/man3
 
 
 # Win32
@@ -123,8 +150,24 @@ rm -r $RPM_BUILD_ROOT%{mingw64_mandir}/man3
 %files -n mingw64-libssh2-static
 %{mingw64_libdir}/libssh2.a
 
+# Ucrt64
+%files -n ucrt64-libssh2
+%doc COPYING
+%{ucrt64_bindir}/libssh2-1.dll
+%{ucrt64_libdir}/libssh2.dll.a
+%{ucrt64_libdir}/pkgconfig/libssh2.pc
+%{ucrt64_includedir}/libssh2.h
+%{ucrt64_includedir}/libssh2_publickey.h
+%{ucrt64_includedir}/libssh2_sftp.h
+
+%files -n ucrt64-libssh2-static
+%{ucrt64_libdir}/libssh2.a
+
 
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 1.11.1-6
+- Enable ucrt64 package build
+
 * Sat Oct 31 2026 Jakub Jelen <jjelen@redhat.com> - 1.11.1-5
 - Verify upstream source signatures with openpgpverify
 

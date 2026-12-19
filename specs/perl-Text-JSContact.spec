@@ -1,5 +1,5 @@
 Name:           perl-Text-JSContact
-Version:        0.07
+Version:        0.08
 Release:        1%{?dist}
 Summary:        Convert between vCard and JSContact
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -21,7 +21,7 @@ BuildRequires:  perl(feature)
 BuildRequires:  perl(JSON)
 BuildRequires:  perl(MIME::Base64)
 BuildRequires:  perl(Scalar::Util)
-BuildRequires:  perl(Text::VCardFast) >= 0.06
+BuildRequires:  perl(Text::VCardFast) >= 0.13
 # Tests:
 BuildRequires:  perl(Digest::SHA)
 BuildRequires:  perl(HTTP::Request)
@@ -30,7 +30,7 @@ BuildRequires:  perl(lib)
 BuildRequires:  perl(LWP::UserAgent)
 BuildRequires:  perl(Storable)
 BuildRequires:  perl(Test::More)
-Requires:       perl(Text::VCardFast) >= 0.06
+Requires:       perl(Text::VCardFast) >= 0.13
 
 # Remove under-specified dependencies
 %global __requires_exclude %{?__requires_exclude:%{__requires_exclude}|}^perl\\((Text::VCardFast)\\)$
@@ -86,6 +86,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Wed Dec 16 2026 Michal Josef Špaček <mspacek@redhat.com> - 0.08-1
+- 0.08 bump
+
 * Thu Nov 12 2026 Michal Josef Špaček <mspacek@redhat.com> - 0.07-1
 - 0.07 bump
 

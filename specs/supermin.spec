@@ -38,7 +38,7 @@ ExcludeArch: %{ix86}
 Summary:       Tool for creating supermin appliances
 Name:          supermin
 Version:       5.3.5
-Release:       13%{?dist}
+Release:       14%{?dist}
 License:       GPL-2.0-or-later
 
 ExclusiveArch: %{kernel_arches}
@@ -211,6 +211,9 @@ make check || {
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 5.3.5-14
+- OCaml 5.5.2 rebuild
+
 * Tue Nov 03 2026 Jakub Jelen <jjelen@redhat.com> - 5.3.5-13
 - Verify upstream source signatures with openpgpverify
 

@@ -3,12 +3,13 @@
 # with alcotest.  We build only the base alcotest package to break the circular
 # dependency.
 %bcond async 0
+%bcond lwt 0
 
 %global srcname alcotest
 %global giturl  https://github.com/mirage/alcotest
 
 Name:           ocaml-%{srcname}
-Version:        1.9.1
+Version:        1.10.2
 Release:        %autorelease
 Summary:        Lightweight and colorful test framework for OCaml
 
@@ -16,31 +17,28 @@ License:        ISC
 URL:            https://mirage.github.io/alcotest/
 VCS:            git:%{giturl}.git
 Source:         %{giturl}/archive/%{version}/%{srcname}-%{version}.tar.gz
-# We neither need nor want the stdlib-shims or ocaml-syntax-shims packages in
-# Fedora.  They are forward compatibility packages for older OCaml
-# installations.  Patch them out instead.  Upstream does not want this patch
-# until stdlib-shims and ocaml-syntax-shims are obsolete.
-Patch:          0001-Drop-the-stdlib-shims-subpackage.patch
 
 # OCaml packages not built on i686 since OCaml 5 / Fedora 39.
 ExcludeArch:    %{ix86}
 
-BuildRequires:  ocaml >= 4.08.0
+BuildRequires:  ocaml >= 4.14
 BuildRequires:  ocaml-astring-devel
 BuildRequires:  ocaml-cmdliner-devel >= 1.2.0
-BuildRequires:  ocaml-dune >= 3.0
+BuildRequires:  ocaml-dune >= 3.17
 BuildRequires:  ocaml-fmt-devel >= 0.8.7
 BuildRequires:  ocaml-re-devel >= 1.7.2
-BuildRequires:  ocaml-uutf-devel >= 1.0.1
 
 %if %{with async}
-BuildRequires:  js-of-ocaml-compiler-devel >= 3.11.0
 BuildRequires:  ocaml-async-devel >= 0.16.0
 BuildRequires:  ocaml-async-kernel-devel
 BuildRequires:  ocaml-async-unix-devel >= 0.16.0
 BuildRequires:  ocaml-base-devel
 BuildRequires:  ocaml-core-devel >= 0.16.0
 BuildRequires:  ocaml-core-unix-devel >= 0.16.0
+BuildRequires:  ocaml-ppx-jane-devel
+%endif
+
+%if %{with lwt}
 BuildRequires:  ocaml-logs-devel
 BuildRequires:  ocaml-lwt-devel
 %endif
@@ -68,8 +66,13 @@ Requires:       ocaml-re-devel%{?_isa}
 Requires:       ocaml-uutf-devel%{?_isa}
 
 %if %{with async}
-Requires:       ocaml-async-devel
-Requires:       ocaml-lwt-devel
+Requires:       ocaml-async-devel%{?_isa}
+Requires:       ocaml-lwt-devel%{?_isa}
+%endif
+
+%if %{with lwt}
+Requires:       ocaml-logs-devel%{?_isa}
+Requires:       ocaml-lwt-devel%{?_isa}
 %endif
 
 %description    devel

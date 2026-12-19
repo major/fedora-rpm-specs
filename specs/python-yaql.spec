@@ -4,7 +4,7 @@
 %global with_docs 0
 
 Name:           python-%{pypi_name}
-Version:        3.3.0
+Version:        4.0.0
 Release:        %autorelease
 Summary:        Yet Another Query Language
 

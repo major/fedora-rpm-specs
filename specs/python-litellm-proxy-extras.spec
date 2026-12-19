@@ -1,5 +1,5 @@
 Name:           python-litellm-proxy-extras
-Version:        0.4.128
+Version:        0.4.129
 Release:        %autorelease
 Summary:        Additional files for the LiteLLM Proxy
 

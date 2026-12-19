@@ -1,5 +1,4 @@
 %global sources_gpg 1
-%global sources_gpg_sign 0x7f0f63951535b4d12d3fa55dece58d3984d688d7
 
 %global with_doc 1
 %global sname sushy
@@ -21,7 +20,6 @@ Source0:       http://tarballs.openstack.org/%{sname}/%{sname}-%{version}.tar.gz
 # Required for tarball sources verification
 %if 0%{?sources_gpg} == 1
 Source101:     http://tarballs.openstack.org/%{sname}/%{sname}-%{version}.tar.gz.asc
-Source102:     https://releases.openstack.org/_static/%{sources_gpg_sign}.txt
 %endif
 BuildRequires: git-core
 BuildRequires: python3-devel
@@ -31,6 +29,7 @@ BuildArch:     noarch
 # Required for tarball sources verification
 %if 0%{?sources_gpg} == 1
 BuildRequires: openpgpverify
+BuildRequires: openstack-release-keyring
 %endif
 
 
@@ -60,7 +59,7 @@ Summary:       %{summary}
 
 %prep
 %if 0%{?sources_gpg} == 1
-%{openpgpverify}  --keyring=%{SOURCE102} --signature=%{SOURCE101} --data=%{SOURCE0}
+%{openpgpverify}  --keyring=%{openstack_release_keyring} --signature=%{SOURCE101} --data=%{SOURCE0}
 %endif
 %autosetup -n %{sname}-%{version} -S git
 

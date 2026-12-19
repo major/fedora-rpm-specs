@@ -115,7 +115,6 @@ BuildRequires:  gtest-devel
 BuildRequires:  doxygen
 %endif
 
-Provides:       hiprand%{pkg_suffix} = %{version}-%{release}
 Requires:       rocrand%{pkg_suffix}
 Requires:       rocm-filesystem%{pkg_suffix}
 
@@ -133,8 +132,6 @@ backend. Currently, hipRAND supports either rocRAND or cuRAND.
 Summary:        The hipRAND development package
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       rocrand%{pkg_suffix}-devel
-Requires:       rocm-filesystem%{pkg_suffix}
-Provides:       hiprand%{pkg_suffix}-devel = %{version}-%{release}
 
 %description devel
 The hipRAND development package.
@@ -143,7 +140,6 @@ The hipRAND development package.
 %package test
 Summary:        Tests for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-Requires:       rocm-filesystem%{pkg_suffix}
 
 %description test
 %{summary}

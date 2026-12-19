@@ -127,8 +127,6 @@ rocDecode API, you can access the video decoding features available on your GPU.
 %package devel
 Summary: The rocDecode development package
 Requires:     %{name}%{?_isa} = %{version}-%{release}
-Requires:     rocm-filesystem%{pkg_suffix}
-Provides:     rocdecode%{pkg_suffix}-devel = %{version}-%{release}
 
 %description devel
 The rocDecode development package.

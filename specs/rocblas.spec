@@ -253,7 +253,6 @@ BuildRequires:  blas-devel
 BuildRequires:  ninja-build
 %endif
 
-Provides:       rocblas%{pkg_suffix} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
 Requires:       rocm-hip%{pkg_suffix}
 
@@ -268,7 +267,6 @@ programming language and optimized for AMD GPUs.
 %package devel
 Summary:        Libraries and headers for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-Requires:       rocm-filesystem%{pkg_suffix}
 %if %{without compat}
 Requires:       cmake(hip)
 %endif

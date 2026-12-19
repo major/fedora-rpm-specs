@@ -23,7 +23,7 @@
 %global ver_minor    6
 
 Name:           php-%{pk_vendor}-%{pk_project}%{ver_major}
-Version:        14.6.3
+Version:        14.6.4
 Release:        1%{?dist}
 Summary:        PHP code coverage information, version %{ver_major}
 
@@ -61,8 +61,8 @@ BuildRequires:  php-mbstring
 BuildRequires:  php-tokenizer
 BuildRequires:  php-xmlwriter
 # From composer.json, "require-dev": {
-#        "phpunit/phpunit": "^13.5.2"
-BuildRequires:  phpunit13 >=  13.5.2
+#        "phpunit/phpunit": "^13.5.4"
+BuildRequires:  phpunit13 >=  13.5.4
 BuildRequires:  php-xdebug
 %endif
 
@@ -202,6 +202,9 @@ exit $ret
 
 
 %changelog
+* Fri Dec 18 2026 Remi Collet <remi@remirepo.net> - 14.6.4-1
+- update to 14.6.4
+
 * Wed Dec 16 2026 Remi Collet <remi@remirepo.net> - 14.6.3-1
 - update to 14.6.3
 - raise dependency on sebastian/complexity 6.0.1

@@ -1,6 +1,6 @@
 Name:           sigil
-Version:        2.8.6
-Release:        2%{?dist}
+Version:        2.8.7
+Release:        1%{?dist}
 Summary:        WYSIWYG ebook editor
 # Automatically converted from old format: GPL-3.0-or-later AND Apache-2.0 - review is highly recommended.
 License:        GPL-3.0-or-later AND Apache-2.0
@@ -12,8 +12,6 @@ Patch2:         %{name}-0.9.3-global-plugin-support.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1632199
 # port to minizip 2.x for F-30+
 Patch3:         %{name}-1.9.20-minizip2.patch
-# link liblexborcss statically
-Patch4:         %{name}-2.8.6-lexbor-static.patch
 
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -155,6 +153,9 @@ appstream-util validate-relax --nonet \
 
 
 %changelog
+* Fri Dec 18 2026 Fedora Release Monitoring <release-monitoring@fedoraproject.org> - 2.8.7-1
+- Update to 2.8.7 (rhbz#2602923)
+
 * Tue Nov 10 2026 Dan Horák <dan[at]danny.cz> - 2.8.6-2
 - liblexborcss needs to be built statically
 

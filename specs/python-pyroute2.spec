@@ -6,7 +6,7 @@ protocols, such as Generic Netlink, RTNL, TaskStats, NFNetlink,\
 IPQ.
 
 Name: python-%{srcname}
-Version: 0.9.6
+Version: 0.9.8
 Release: %autorelease
 Summary: Pure Python netlink library
 License: GPL-2.0-or-later OR Apache-2.0
@@ -15,29 +15,30 @@ URL: https://github.com/svinota/%{srcname}
 BuildArch: noarch
 Source0: %{pypi_source pyroute2}
 
+BuildSystem:    pyproject
+BuildOption(install):  -l pyroute2
+
+BuildRequires: python%{python3_pkgversion}-devel
+BuildRequires: python%{python3_pkgversion}-setuptools
+# tests
+BuildRequires: python3-pytest-asyncio
+
+%install -a
+# rpmlint: non-executable-script - these ship a #!/usr/bin/env python shebang
+sed -i '1s|^#!.*|#!/usr/bin/python3|' \
+    %{buildroot}%{python3_sitelib}/%{srcname}/config/test_platform.py \
+    %{buildroot}%{python3_sitelib}/%{srcname}/netlink/diag/ss2.py
+chmod 0755 %{buildroot}%{python3_sitelib}/%{srcname}/config/test_platform.py
+chmod 0755 %{buildroot}%{python3_sitelib}/%{srcname}/netlink/diag/ss2.py
+
+
 %description %{_description}
 
 
 %package -n python%{python3_pkgversion}-%{srcname}
 Summary: %{summary}
-BuildRequires: python%{python3_pkgversion}-devel
-BuildRequires: python%{python3_pkgversion}-setuptools
-
 %description -n python%{python3_pkgversion}-%{srcname} %{_description}
 
-%prep
-%autosetup -n %{srcname}-%{version}
-
-%generate_buildrequires
-%pyproject_buildrequires
-
-%build
-%pyproject_verify_license
-%pyproject_wheel
-
-%install
-%pyproject_install
-%pyproject_save_files pyroute2
 
 %files -n python%{python3_pkgversion}-%{srcname} -f %{pyproject_files}
 %{_bindir}/ss2

@@ -1,6 +1,6 @@
 Name:           python-pwntools
-Version:        4.15.0
-Release:        5%{?dist}
+Version:        4.15.1
+Release:        1%{?dist}
 Summary:        A CTF framework and exploit development library
 URL:            https://github.com/Gallopsled/pwntools/
 VCS:            https://github.com/Gallopsled/pwntools/
@@ -15,8 +15,7 @@ License:        MIT AND BSD-2-Clause AND GPL-2.0-or-later
 %global srcname pwntools
 
 
-# Source0:      https://github.com/Gallopsled/%%{srcname}/archive/%%{srcname}-%%{version}.tar.gz
-Source0:        https://github.com/Gallopsled/%{srcname}/archive/refs/tags/%{version}.tar.gz#/%{srcname}-%{version}.tar.gz
+Source0:        https://github.com/Gallopsled/%{srcname}/archive/refs/tags/%{version}.tar.gz
 
 BuildArch:      noarch
 BuildRequires:  python%{python3_pkgversion}-devel
@@ -156,6 +155,9 @@ export PYTHONPATH="${PYTHONPATH:-%{buildroot}%{python3_sitearch}:%{buildroot}%{p
 # %%license LICENSE-pwntools.txt
 
 %changelog
+* Fri Dec 18 2026 W. Michael Petullo <mike@flyn.org> - 4.15.1-1
+- Update to 4.15.1 (rhbz#2574953)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.15.0-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

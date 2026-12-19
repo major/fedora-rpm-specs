@@ -5,7 +5,7 @@
 %global crate grep-regex
 
 Name:           rust-grep-regex
-Version:        0.1.14
+Version:        0.1.15
 Release:        %autorelease
 Summary:        Use Rust's regex library with the 'grep' crate
 

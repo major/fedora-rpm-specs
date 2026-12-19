@@ -19,13 +19,26 @@ URL:            https://github.com/libsdl-org/SDL_image
 
 Source0:        %{url}/releases/download/release-%{version}/%{name}-%{version}.tar.gz
 
+# Disable unwanted dependencies for RHEL
+%if 0%{?rhel}
+%bcond avif 0
+%bcond jxl 0
+%else
+%bcond avif 1
+%bcond jxl 1
+%endif
+
 BuildRequires:  cmake
+%if %{with avif}
 BuildRequires:  cmake(libavif)
+%endif
 BuildRequires:  cmake(libjpeg-turbo)
 BuildRequires:  cmake(webp)
 BuildRequires:  cmake(sdl3) >= 3.4
 BuildRequires:  gcc
+%if %{with jxl}
 BuildRequires:  libjxl-devel
+%endif
 BuildRequires:  libpng-devel
 BuildRequires:  libpng-static
 BuildRequires:  libtiff-devel
@@ -42,9 +55,14 @@ Simple DirectMedia Layer (SDL) is a cross-platform multimedia library designed
 to provide fast access to the graphics frame buffer and audio device.
 
 This is a simple library to load images of various formats as SDL surfaces.
+%if !0%{?rhel}
 It can load BMP, GIF, JPEG, LBM, PCX, PNG, PNM (PPM/PGM/PBM), QOI, TGA, XCF,
 XPM, and simple SVG format images. It can also load AVIF, JPEG-XL, TIFF, and
 WebP images.
+%else
+It can load BMP, GIF, JPEG, LBM, PCX, PNG, PNM (PPM/PGM/PBM), QOI, TGA, XCF,
+XPM, and simple SVG format images. It can also load TIFF and WebP images.
+%endif
 
 %package devel
 Summary:        Development files for %{name}
@@ -70,9 +88,15 @@ functionality of the installed %{name} package.
 %cmake \
   -DSDLIMAGE_ANI=ON \
   -DSDLIMAGE_ANI_SAVE=ON \
+%if %{with avif}
   -DSDLIMAGE_AVIF=ON \
   -DSDLIMAGE_AVIF_SAVE=ON \
   -DSDLIMAGE_AVIF_SHARED=ON \
+%else
+  -DSDLIMAGE_AVIF=OFF \
+  -DSDLIMAGE_AVIF_SAVE=OFF \
+  -DSDLIMAGE_AVIF_SHARED=OFF \
+%endif
   -DSDLIMAGE_BACKEND_STB=OFF \
   -DSDLIMAGE_BMP=ON \
   -DSDLIMAGE_BMP_SAVE=ON \
@@ -84,7 +108,11 @@ functionality of the installed %{name} package.
   -DSDLIMAGE_INSTALL_MAN=ON \
   -DSDLIMAGE_JPG=ON \
   -DSDLIMAGE_JPG_SAVE=ON \
+%if %{with jxl}
   -DSDLIMAGE_JXL=ON \
+%else
+  -DSDLIMAGE_JXL=OFF \
+%endif
   -DSDLIMAGE_LBM=ON \
   -DSDLIMAGE_PCX=ON \
   -DSDLIMAGE_PNG=ON \

@@ -29,8 +29,6 @@ Source19:       distro-template.swidtag
 Source31:       20-fedora-defaults.conf
 Source32:       75-eln.preset
 
-Source50:       branding.css
-
 BuildArch:      noarch
 
 BuildRequires:  redhat-rpm-config > 121-1
@@ -333,9 +331,6 @@ install -d %{buildroot}%{_sysconfdir}/yum.repos.d
 install -Dm0644 %{SOURCE8} -t %{buildroot}%{_datadir}/dnf5/repos.d/
 %endif
 
-# Install Cockpit (and Anaconda WebUI) theming
-install -Dm0644 %{SOURCE50} -t %{buildroot}%{_sysconfdir}/cockpit/branding/
-
 
 %files
 %license licenses/LICENSE licenses/Fedora-Legal-README.txt
@@ -357,9 +352,6 @@ install -Dm0644 %{SOURCE50} -t %{buildroot}%{_sysconfdir}/cockpit/branding/
 %{_swidtagdir}/org.fedoraproject.Fedora-ELN-%{rhel_dist_version}.swidtag
 %dir %{_sysconfdir}/swid
 %{_sysconfdir}/swid/swidtags.d
-%dir %{_sysconfdir}/cockpit
-%dir %{_sysconfdir}/cockpit/branding
-%{_sysconfdir}/cockpit/branding/branding.css
 %{_prefix}/share/dnf5/libdnf.conf.d/20-fedora-defaults.conf
 %dir %{_datadir}/dnf5/vendors.d
 %{_datadir}/dnf5/vendors.d/allow-cmdline.conf

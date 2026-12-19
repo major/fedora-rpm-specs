@@ -48,12 +48,6 @@
 %global pkg_module default
 %endif
 
-%if 0%{?suse_version}
-%global pkg_name lib%{pkg_library_name}%{pkg_library_version}%{pkg_suffix}
-%else
-%global pkg_name %{NAME}
-%endif
-
 %global toolchain rocm
 # hipcc does not support some clang flags
 # build_cxxflags does not honor CMAKE_BUILD_TYPE, strip out -g
@@ -102,7 +96,7 @@
 %global _gpu_list gfx1100
 
 # Use ninja if it is available
-%if 0%{?fedora} || 0%{?suse_version}
+%if 0%{?fedora}
 %bcond_without ninja
 %else
 %bcond_with ninja
@@ -128,7 +122,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        2%{?dist}
+Release:        %autorelease
 %endif
 Summary:        Next generation LAPACK implementation for ROCm platform
 
@@ -169,56 +163,24 @@ BuildRequires:  pkgconfig(libzstd)
 
 %if %{with test}
 
-%if 0%{?suse_version}
-BuildRequires:  gcc-fortran
-BuildRequires:  gtest
-BuildRequires:  blas-devel-static
-BuildRequires:  lapack-devel-static
-
-# Problem on Tumbleweed 
-# CMake Error at /usr/lib64/cmake/lapack-3.12.0/lapack-targets.cmake:98 (message):
-#  The imported target "blas" references the file
-#
-#     "/usr/lib64/libblas.so.3.12.0"
-
-%else
 BuildRequires:  gcc-gfortran
 BuildRequires:  gtest-devel
 BuildRequires:  blas-static
 BuildRequires:  lapack-static
-%endif
 
 %endif
 
 %if %{with ninja}
-%if 0%{?fedora}
 BuildRequires:  ninja-build
 %endif
-%if 0%{?suse_version}
-BuildRequires:  ninja
-%define __builder ninja
-%endif
-%endif
-
-Provides:       rocsolver%{pkg_suffix} = %{version}-%{release}
 
 %description
 rocSOLVER is a work-in-progress implementation of a subset
 of LAPACK functionality on the ROCm platform.
 
-%if 0%{?suse_version}
-%package -n %{pkg_name}
-Summary:        Shared libraries for %{name}
-
-%description -n %{pkg_name}
-%{summary}
-
-%ldconfig_scriptlets -n %{pkg_name}
-%endif
-
 %package devel
 Summary: Libraries and headers for %{name}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 %{summary}
@@ -226,7 +188,7 @@ Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
 %if %{with test}
 %package test
 Summary:        Tests for %{name}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description test
 %{summary}
@@ -338,7 +300,7 @@ fi
 # Extra license
 rm -f %{buildroot}%{pkg_prefix}/share/doc/rocsolver/LICENSE.md
 
-%files  -n %{pkg_name}
+%files
 %license LICENSE.md
 %doc README.md
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}{,.*}
@@ -355,118 +317,4 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/rocsolver/LICENSE.md
 %endif
 
 %changelog
-* Sun Dec 13 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
-- Disable device debugging
-
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sat Oct 10 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Sat Aug 8 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Thu Jun 25 2026 František Zatloukal <fzatlouk@redhat.com> - 7.2.0-6
-- Rebuilt for fmt/spdlog
-
-* Tue Apr 21 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-5
-- Generate suse package name
-
-* Sat Mar 28 2026 Bernhard Wiedemann <bwiedemann@suse.de> - 7.2.0-4
-- Don't fail build on 1-core-VM
-
-* Fri Mar 6 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Change --with gitcommit to preview
-
-* Mon Feb 16 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Fix whitespace
-
-* Sat Jan 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Thu Jan 8 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.1-3
-- Disable lto to fix test building
-
-* Mon Dec 22 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-2
-- Add --with compat
-
-* Thu Nov 27 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.1-1
-- Update to 7.1.1
-
-* Thu Nov 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-3
-- Remove dir tags
-
-* Tue Nov 11 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Better handling of shared library on opensuse
-
-* Thu Oct 30 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Sat Oct 11 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.2-1
-- Update to 7.0.2
-
-* Sat Sep 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-5
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-4
-- Simplify removal of files
-
-* Wed Aug 6 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-3
-- Default build type RelWithDebInfo
-
-* Wed Jul 30 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-2
-- Remove -mtls-dialect cflag
-
-* Tue Jul 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.2-1
-- Update to 6.4.2
-- Rebase patch1
-- Fix some tabs to spaces in the specfile for consistent formatting
-
-* Thu Jun 12 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-3
-- Add hip jobs
-- Remove suse if check for ldconfig
-- Add export compilation database option
-
-* Tue May 13 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-2
-- Cleanup module build
-
-* Fri Apr 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Thu Apr 10 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-7
-- Reenable ninja
-
-* Sun Apr 6 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-6
-- Document RFE to remove fmt dependency
-
-* Thu Feb 13 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-5
-- Remove multibuild
-- Fix SLE 15.6
-
-* Tue Jan 21 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-4
-- multithread compress
-
-* Sat Jan 18 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Tue Jan 14 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- build requires gcc-c++
-
-* Tue Dec 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Sun Nov 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
+%autochangelog

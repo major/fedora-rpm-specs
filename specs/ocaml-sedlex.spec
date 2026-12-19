@@ -2,8 +2,8 @@
 ExcludeArch: %{ix86}
 
 Name:           ocaml-sedlex
-Version:        3.7
-Release:        8%{?dist}
+Version:        3.8.1
+Release:        1%{?dist}
 Summary:        Unicode-friendly lexer generator
 
 License:        MIT
@@ -17,6 +17,7 @@ Patch:          %{name}-no-curl.patch
 BuildSystem:    dune
 BuildRequires:  ocaml
 BuildRequires:  ocaml-dune
+BuildRequires:  ocaml-menhir
 BuildRequires:  ocaml-ppxlib-devel
 BuildRequires:  ocaml-ppx-expect-devel
 BuildRequires:  ocaml-gen-devel
@@ -43,12 +44,12 @@ files for developing applications that use %{name}.
 %prep
 %autosetup -p1 -n sedlex-%{version}
 
-# Upstream's regression test is written for Unicode 16.0.0.  Our Unicode files
+# Upstream's regression test is written for Unicode 18.0.0.  Our Unicode files
 # may be from a more recent version of the standard.  The test has a good
 # chance of succeeding anyway, so we cross our fingers and give it a try.
 # If the regression test fails, we'll have to try another approach.
 univer=$(sed -n 's/.*PropList-\([.[:digit:]]*\)\.txt/\1/p' %{_datadir}/unicode/ucd/PropList.txt)
-sed -i "s/16\\.0\\.0/$univer/" examples/regressions.ml examples/unicode_old.ml \
+sed -i "s/18\\.0\\.0/$univer/" examples/regressions.ml examples/unicode_old.ml \
   src/generator/data/base_url src/syntax/unicode.ml
 
 
@@ -63,6 +64,10 @@ sed -i "s/16\\.0\\.0/$univer/" examples/regressions.ml examples/unicode_old.ml \
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 3.8.1-1
+- OCaml 5.5.2 rebuild
+- Version 3.8.1
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 3.7-8
 - OCaml 5.5.1 rebuild
 

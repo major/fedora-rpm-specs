@@ -10,7 +10,7 @@ Summary:        Simple package build system for OCaml
 
 %forgemeta
 
-Release:        3%{?dist}
+Release:        4%{?dist}
 License:        BSD-2-Clause
 URL:            https://github.com/ocaml-obuild/obuild
 VCS:            git:%{url}.git
@@ -66,6 +66,9 @@ help2man \
 
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 0.3.0-4
+- OCaml 5.5.2 rebuild
+
 * Thu Sep 17 2026 Jerry James <loganjerry@gmail.com> - 0.3.0-3
 - Version 0.3.0
 

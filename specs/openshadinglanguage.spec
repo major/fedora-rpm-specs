@@ -1,6 +1,3 @@
-# Required for the plugin directory name, see https://github.com/OpenImageIO/oiio/issues/2583
-%global oiio_major_minor_ver %(rpm -q --queryformat='%%{version}' OpenImageIO-devel | cut -d . -f 1-2)
-%bcond  qt5     0
 %bcond  qt6     1
 
 %dnl %global llvm_compat __
@@ -9,11 +6,11 @@
 #global snapdate YYYYMMDD
 
 Name:           openshadinglanguage
-Version:        1.15.9.0%{?commit:~%{snapdate}git%{sub %{commit} 1 7}}
+Version:        1.16.2.0%{?commit:~%{snapdate}git%{sub %{commit} 1 7}}
 # This is based on the first two components of the version, so we could produce
 # it automatically, but we rewrite it manually here as a reminder, to reduce
 # the likelihood of undetected SONAME version bumps.
-%global so_version 1.15
+%global so_version 1.16
 Release:        %autorelease
 Summary:        Advanced shading language for production GI renderers
 
@@ -74,6 +71,7 @@ License:        %{shrink:
 #   - src/doc/docs.css
 SourceLicense:  %{shrink:
                 %{license} AND
+                Pixar AND
                 BSD-2-Clause AND
                 (BSD-2-Clause OR LicenseRef-Fedora-Public-Domain)
                 }
@@ -88,29 +86,27 @@ Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
 BuildRequires:  bison >= 2.7
 BuildRequires:  clang%{?llvm_compat}-devel
-BuildRequires:  cmake >= 3.12
-BuildRequires:	config(ccache)
+BuildRequires:  cmake >= 3.23
 BuildRequires:  flex >= 2.5.35
-BuildRequires:  gcc-c++ >= 6.1
-BuildRequires:  llvm%{?llvm_compat}-devel
-# Needed for OSL pointclound functions
+BuildRequires:  gcc
+BuildRequires:  gcc-c++ >= 9.3
+BuildRequires:  help2man
+BuildRequires:  llvm%{?llvm_compat}-devel >= 14
+# Needed for OSL pointcloud functions
 BuildRequires:  partio-devel
 BuildRequires:  cmake(Imath) >= 3.1
-BuildRequires:  cmake(OpenImageIO) > 3.0
-BuildRequires:  pkgconfig(pugixml)
+BuildRequires:  cmake(OpenImageIO) >= 3.0
+# Query the installed OIIO version for its plugin directory in %%install.
+BuildRequires:  pkgconfig(OpenImageIO) >= 3.0
+BuildRequires:  pkgconfig(pugixml) >= 1.8
+BuildRequires:  pkgconfig(zlib)
 # -static required by policy for a header-only library
 BuildRequires:  robin-map-static
 
 # For osltoy
-%if %{with qt5}
-BuildRequires:  pkgconfig(Qt5) >= 5.6
-%endif
 %if %{with qt6}
-BuildRequires:  pkgconfig(Qt6) >= 6.0
+BuildRequires:  pkgconfig(Qt6Widgets) >= 6.0
 %endif
-BuildRequires:  pkgconfig(zlib)
-
-BuildRequires:  help2man
 
 # 64 bit only
 ExcludeArch:    %{ix86} %{arm}
@@ -136,7 +132,7 @@ License:        BSD-3-Clause AND Apache-2.0
 BuildArch:      noarch
 
 Requires:       %{name} = %{version}-%{release}
-Requires:       %{name}-common-headers
+Requires:       %{name}-common-headers = %{version}-%{release}
 
 %description example-shaders-source %{common_description}
 
@@ -150,7 +146,6 @@ Summary:        OSL standard library and auxiliary headers
 # outside the “overall” license.
 License:        BSD-3-Clause AND Apache-2.0
 BuildArch:      noarch
-Requires:       %{name} = %{version}-%{release}
 
 %description common-headers %{common_description}
 
@@ -173,6 +168,8 @@ This is a plugin to access OSL from OpenImageIO.
 
 %package        libs
 Summary:        OpenShadingLanguage's libraries
+# The shader compiler library needs stdosl.h, including in consumers such as Blender.
+Requires:       %{name}-common-headers = %{version}-%{release}
 
 %description    libs %{common_description}
 
@@ -183,6 +180,11 @@ Summary:        Development files for %{name}
 # doesn’t contain documentation, so nothing is CC-BY-4.0.
 License:        BSD-3-Clause AND Apache-2.0 AND LicenseRef-Fedora-Public-Domain
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
+# Exported CMake targets reference tools (including oslc) in the main package.
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+# Public OSL headers expose OpenImageIO and Imath types.
+Requires:       OpenImageIO-devel%{?_isa}
+Requires:       imath-devel%{?_isa}
 
 %description    devel %{common_description}
 
@@ -195,8 +197,11 @@ Summary:        %{summary}
 # See the comment above the base package’s License field. This subpackage
 # doesn’t contain documentation, so nothing is CC-BY-4.0.
 License:        BSD-3-Clause AND Apache-2.0 AND LicenseRef-Fedora-Public-Domain
-BuildRequires:  cmake(pybind11)
-BuildRequires:  pkgconfig(python3)
+# Keep both backends available for upstream's OpenImageIO-dependent auto selection.
+# OpenImageIO 3.2+ defaults to nanobind; older versions default to pybind11.
+BuildRequires:  cmake(pybind11) >= 2.7
+BuildRequires:  python3-devel
+BuildRequires:  python3dist(nanobind) >= 2.8
 BuildRequires:  python3dist(numpy)
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
@@ -210,7 +215,7 @@ Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 %endif
 
 # Use python3 binary instead of unversioned python
-sed -i -e "s|COMMAND python|COMMAND python3|" $(find . -iname CMakeLists.txt)
+find . -name CMakeLists.txt -type f -exec sed -i -E 's/(COMMAND[[:space:]]+)python\b/\1python3/g' {} +
 
 # Fix all Python shebangs recursively in .
 %py3_shebang_fix .
@@ -220,11 +225,11 @@ sed -i -e "s|COMMAND python|COMMAND python3|" $(find . -iname CMakeLists.txt)
 # files bearing them aren’t installed.
 #
 # Pixar (https://github.com/spdx/license-list-XML/issues/2225):
-rm -v docs/build_install/windows/build_osl.py
+rm -fv docs/build_install/windows/build_osl.py
 # BSD-2-Clause
-rm -v src/doc/markdeep.min.js
+rm -fv src/doc/markdeep.min.js
 # BSD-2-Clause OR LicenseRef-Fedora-Public-Domain:
-rm -v src/doc/docs.css
+rm -fv src/doc/docs.css
 
 # Make sure we didn’t miss any bundled and pre-minified JavaScript
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/JavaScript/#_compilationminification
@@ -235,9 +240,9 @@ find . -type f -name '*.min.js' -print -delete
    -DCMAKE_CXX_STANDARD=17 \
    -DCMAKE_INSTALL_DOCDIR:PATH=%{_docdir}/%{name} \
    -DCMAKE_SKIP_RPATH=TRUE \
-   -DCMAKE_SKIP_INSTALL_RPATH=YES \
+   -DUSE_QT:BOOL=%{with qt6} \
    -DLLVM_STATIC=0 \
-   -DLLVM_CONFIG=$(which llvm-config%{?llvm_compat:-%{llvm_compat}}) \
+   -DLLVM_CONFIG=$(command -v llvm-config%{?llvm_compat:-%{llvm_compat}}) \
    -DOSL_SHADER_INSTALL_DIR:PATH=%{_datadir}/%{name}/shaders/ \
    -Dpartio_DIR=%{_prefix} \
    -DPARTIO_INCLUDE_DIR=%{_includedir} \
@@ -248,7 +253,11 @@ find . -type f -name '*.min.js' -print -delete
 %cmake_build
 
 mkdir -p %{_vpath_builddir}/man/man1
-for cmd in oslc oslinfo osltoy testrender testshade testshade_dso
+commands=(oslc oslinfo testrender testshade testshade_dso)
+%if %{with qt6}
+commands+=(osltoy)
+%endif
+for cmd in "${commands[@]}"
 do
   cmdpath="%{_vpath_builddir}/bin/${cmd}"
   summary="$(
@@ -267,17 +276,23 @@ done
 %install
 %cmake_install
 
-# Move the OpenImageIO plugin into its default search path
-# and generate a symlink for compatibility
-mkdir %{buildroot}%{_libdir}/OpenImageIO-%{oiio_major_minor_ver}
-mv %{buildroot}%{_libdir}/osl.imageio.so %{buildroot}%{_libdir}/OpenImageIO-%{oiio_major_minor_ver}/
-ln -s %{_libdir}/OpenImageIO-%{oiio_major_minor_ver}/osl.imageio.so \
-    %{buildroot}%{_libdir}/osl.imageio.so
+# Determine the default plugin search path only after BuildRequires are installed.
+# See https://github.com/OpenImageIO/oiio/issues/2583
+oiio_version=$(pkg-config --modversion OpenImageIO)
+oiio_major_minor_ver=$(echo "$oiio_version" | cut -d . -f 1-2)
+oiio_plugin_dir="OpenImageIO-${oiio_major_minor_ver}"
+
+mkdir -p "%{buildroot}%{_libdir}/${oiio_plugin_dir}"
+mv "%{buildroot}%{_libdir}/osl.imageio.so" \
+    "%{buildroot}%{_libdir}/${oiio_plugin_dir}/"
+# Retain the compatibility symlink with a relative target.
+ln -s "${oiio_plugin_dir}/osl.imageio.so" \
+    "%{buildroot}%{_libdir}/osl.imageio.so"
 
 # Install manual files
 install -t '%{buildroot}%{_mandir}/man1' -D -p -m 0644 \
     %{_vpath_builddir}/man/man1/*.1
-    
+
 # Remove unneeded files
 rm -fr %{buildroot}%{_prefix}/build-scripts
 rm -fr %{buildroot}%{_prefix}/cmake/llvm_macros.cmake
@@ -286,7 +301,7 @@ rm -fr %{buildroot}%{_prefix}/cmake/llvm_macros.cmake
 %doc CHANGES.md README.md
 %{_bindir}/oslc
 %{_bindir}/oslinfo
-%if %{with qt5} || %{with qt6}
+%if %{with qt6}
 %{_bindir}/osltoy
 %endif
 %{_bindir}/testrender
@@ -295,7 +310,7 @@ rm -fr %{buildroot}%{_prefix}/cmake/llvm_macros.cmake
 
 %{_mandir}/man1/oslc.1*
 %{_mandir}/man1/oslinfo.1*
-%if %{with qt5} || %{with qt6}
+%if %{with qt6}
 %{_mandir}/man1/osltoy.1*
 %endif
 %{_mandir}/man1/testrender.1*
@@ -307,16 +322,17 @@ rm -fr %{buildroot}%{_prefix}/cmake/llvm_macros.cmake
 %{_datadir}/%{name}/shaders/*.oso
 
 %files common-headers
+%license LICENSE.md THIRD-PARTY.md
 %dir %{_datadir}/%{name}
 %dir %{_datadir}/%{name}/shaders
 %{_datadir}/%{name}/shaders/*.h
 
 %files -n OpenImageIO-plugin-osl
 %license LICENSE.md
-%dir %{_libdir}/OpenImageIO-%{oiio_major_minor_ver}/
-%{_libdir}/OpenImageIO-%{oiio_major_minor_ver}/osl.imageio.so
+%dir %{_libdir}/OpenImageIO-*/
+%{_libdir}/OpenImageIO-*/osl.imageio.so
 %{_libdir}/osl.imageio.so
-   
+
 %files libs
 %license LICENSE.md THIRD-PARTY.md
 %doc CHANGES.md README.md

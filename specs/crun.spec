@@ -22,6 +22,14 @@
 
 %endif
 
+# openpgpverify (Sequoia sqv) is in Fedora and RHEL 11+ (ELN); older RHEL
+# releases verify the sources with GnuPG.
+%if %{defined fedora} || 0%{?rhel} > 10
+%global openpgpverify_support 1
+%else
+%global openpgpverify %{gpgverify}
+%endif
+
 Summary: OCI runtime written in C
 Name: crun
 %if %{defined copr_build}
@@ -33,7 +41,7 @@ Epoch: 102
 # If that's what you're reading, Version must be 0, and will be updated by Packit for
 # copr and koji builds.
 # If you're reading this on dist-git, the version is automatically filled in by Packit.
-Version: 1.31
+Version: 1.32
 Release: %autorelease
 URL: https://github.com/containers/%{name}
 Source0: %{url}/releases/download/%{version}/%{name}-%{version}.tar.zst
@@ -53,7 +61,11 @@ BuildRequires: autoconf
 BuildRequires: automake
 BuildRequires: gcc
 %if !%{defined copr_build}
+%if %{defined openpgpverify_support}
 BuildRequires: openpgpverify
+%else
+BuildRequires: gnupg2
+%endif
 %endif
 BuildRequires: git-core
 BuildRequires: gperf

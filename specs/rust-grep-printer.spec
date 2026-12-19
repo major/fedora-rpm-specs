@@ -5,7 +5,7 @@
 %global crate grep-printer
 
 Name:           rust-grep-printer
-Version:        0.3.1
+Version:        0.3.2
 Release:        %autorelease
 Summary:        Implementation of the grep crate's Sink trait
 

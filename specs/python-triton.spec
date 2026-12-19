@@ -52,7 +52,7 @@
 
 Name:           python-%{pypi_name}
 Version:        %{pypi_version}
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        A language and compiler for custom Deep Learning operations
 
 License:        MIT AND Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause
@@ -117,6 +117,8 @@ also with higher flexibility than other existing DSLs. }
 %package -n     python3-%{pypi_name}
 Summary:        %{summary}
 
+Requires:  gcc
+Requires:  python3-devel
 Requires:  rocm-hip-devel
 Requires:  rocm-lld
 Requires:  rocm-runtime-devel
@@ -256,6 +258,9 @@ cd python
 %{python3_sitearch}/%{pypi_name}*
 
 %changelog
+* Fri Dec 18 2026 Tom  Rix <Tom.Rix@amd.com> - 3.7.0-8
+- Add some requires
+
 * Tue Dec 8 2026 Tom Rix <Tom.Rix@amd.com> - 3.7.0-7
 - Remove only the hip headers
 

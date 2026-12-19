@@ -4,8 +4,8 @@ ExcludeArch: %{ix86}
 %global giturl  https://github.com/ocsigen/lwt
 
 Name:           ocaml-lwt
-Version:        6.1.2
-Release:        3%{?dist}
+Version:        6.1.4
+Release:        1%{?dist}
 Summary:        OCaml lightweight thread library
 
 # The project as a whole is MIT.  The following files are BSD-2-Clause:
@@ -28,6 +28,7 @@ BuildRequires:  ocaml-dune >= 3.18
 BuildRequires:  ocaml-dune-configurator-devel
 BuildRequires:  ocaml-cppo >= 1.1.0
 BuildRequires:  ocaml-ocplib-endian-devel
+BuildRequires:  ocaml-ppx_devtools-devel
 
 # lwt_react dependencies.
 BuildRequires:  ocaml-react-devel >= 1.0.0
@@ -39,9 +40,6 @@ BuildRequires:  ocaml-ppx-let-devel >= 0.17.1
 # optional dependencies.
 BuildRequires:  libev-devel
 
-# This can be removed when F43 reaches EOL
-Obsoletes:      ocaml-lwt-luv < 5.7.0
-
 
 %description
 Lwt is a lightweight thread library for Objective Caml.  This library
@@ -52,9 +50,6 @@ Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       ocaml-ocplib-endian-devel%{?_isa}
 Requires:       libev-devel%{?_isa}
-
-# This can be removed when F43 reaches EOL
-Obsoletes:      ocaml-lwt-luv-devel < 5.7.0
 
 %description    devel
 The %{name}-devel package contains libraries and signature files for
@@ -185,6 +180,9 @@ rm -rf %{buildroot}%{ocamldir}/lwt_ppx__ppx_let_tests
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 6.1.4-1
+- Version 6.1.4
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 6.1.2-3
 - OCaml 5.5.1 rebuild
 

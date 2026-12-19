@@ -48,12 +48,6 @@
 %global skip_install_rpath ON
 %endif
 
-%if 0%{?suse_version}
-%global pkg_name %{NAME}-libs
-%else
-%global pkg_name %{NAME}
-%endif
-
 %global toolchain rocm
 # hipcc does not support some clang flags
 %global build_cxxflags %(echo %{optflags} | sed -e 's/-fstack-protector-strong/-Xarch_host -fstack-protector-strong/' -e 's/-fcf-protection/-Xarch_host -fcf-protection/' -e 's/-mtls-dialect=gnu2//')
@@ -89,7 +83,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        %autorelease
 %endif
 Summary:        ROCm SOLVER marshaling library
 License:        MIT
@@ -100,11 +94,7 @@ Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{up
 BuildRequires:  chrpath
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
-%if 0%{?suse_version}
-BuildRequires:  gcc-fortran
-%else
 BuildRequires:  gcc-gfortran
-%endif
 BuildRequires:  patchelf
 BuildRequires:  rocblas%{pkg_suffix}-devel
 BuildRequires:  rocm-cmake%{pkg_suffix}
@@ -123,14 +113,8 @@ BuildRequires:  suitesparse-devel
 %if %{with test}
 BuildRequires:  gtest-devel
 BuildRequires:  hipsparse%{pkg_suffix}-devel
-%if 0%{?suse_version}
-BuildRequires:  blas-devel
-BuildRequires:  cblas-devel
-BuildRequires:  lapack-devel
-%else
 BuildRequires:  blas-static
 BuildRequires:  lapack-static
-%endif
 %endif
 
 %if 0%{?fedora}
@@ -147,7 +131,6 @@ BuildRequires:  lapack-static
 BuildRequires:  flexiblas-devel
 %endif
 
-Provides:       hipsolver%{pkg_suffix} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
 Requires:       rocm-hip%{pkg_suffix}
 Requires:       rocblas%{pkg_suffix}
@@ -165,21 +148,9 @@ interface that does not require the client to change, regardless
 of the chosen backend. Currently, hipSOLVER supports rocSOLVER
 and cuSOLVER as backends.
 
-%if 0%{?suse_version}
-%package -n %{pkg_name}
-Summary:        Runtime for %{name}
-
-%description -n %{pkg_name}
-%summary
-
-%ldconfig_scriptlets -n %{pkg_name}
-%endif
-
 %package devel
 Summary:        Libraries and headers for %{name}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
-Requires:       rocm-filesystem%{pkg_suffix}
-Provides:       hipsolver%{pkg_suffix}-devel = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 %{summary}
@@ -187,8 +158,7 @@ Provides:       hipsolver%{pkg_suffix}-devel = %{version}-%{release}
 %if %{with test}
 %package test
 Summary:        Tests for %{name}
-Requires:       rocm-filesystem%{pkg_suffix}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description test
 %{summary}
@@ -236,7 +206,7 @@ patchelf --remove-needed libm.so.6 %{buildroot}%{pkg_prefix}/%{pkg_libdir}/lib%{
 # E: unused-direct-shlib-dependency .../libhipsolver_fortran.so.1.0 /lib64/libgcc_s.so.1
 patchelf --remove-needed libgcc_s.so.1 %{buildroot}%{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}_fortran.so.%{pkg_library_version}.*
 
-%files -n %{pkg_name}
+%files
 %doc README.md
 %license LICENSE.md
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}{,.*}
@@ -255,102 +225,4 @@ patchelf --remove-needed libgcc_s.so.1 %{buildroot}%{pkg_prefix}/%{pkg_libdir}/l
 %endif
 
 %changelog
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sat Oct 10 2026 Tom Rix <Tom.Rix@amd.com> 10.1.0-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Wed Aug 19 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-2
-- Fix RHEL build
-
-* Sat Aug 8 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Fri Jun 26 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-5
-- merge compat changes
-
-* Wed Apr 22 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Generate suse package names
-
-* Fri Apr 10 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Change --with gitcommit to preview
-
-* Wed Feb 18 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Cleanup specfile
-
-* Sat Jan 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Fri Jan 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Tue Dec 23 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-4
-- Add --with compat
-
-* Thu Nov 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-3
-- Remove dir tags
-
-* Mon Nov 17 2025 Benjamin A. Beasley <code@musicinmybrain.net> - 7.1.0-2
-- Rebuilt for gtest 1.17.0
-
-* Fri Oct 31 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.0.1
-
-* Mon Oct 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-2
-- Turn on -test for fedora
-
-* Sun Sep 21 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-4
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-3
-- Simplify file removal
-
-* Wed Jul 30 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-2
-- Remove -mtls-dialect cflag
-
-* Thu Jul 24 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.2-1
-- Update to 6.4.2
-
-* Thu Jul 24 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Mon Jun 16 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-3
-- Remove suse check of ldconfig
-
-* Wed May 14 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-2
-- Cleanup module build
-
-* Sun Apr 20 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Sat Apr 5 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-6
-- suitesparse-devel is optional
-
-* Fri Feb 14 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-5
-- remove multi build
-- Fix SLE 15.6
-
-* Thu Jan 23 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-4
-- multithread compress
-
-* Fri Jan 17 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-3
-- build requires gcc-c++
-
-* Fri Jan 17 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Tue Dec 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Sun Nov 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
+%autochangelog

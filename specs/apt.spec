@@ -13,7 +13,7 @@
 %bcond_with check_integration
 
 Name:           apt
-Version:        3.3.8
+Version:        3.3.9
 Release:        1%{?dist}
 Summary:        Command-line package manager for Debian packages
 
@@ -23,21 +23,23 @@ Source0:        https://salsa.debian.org/apt-team/%{name}/-/archive/%{version}/%
 Patch:          apt_include_cstdint.patch
 Patch:          apt-2.9.27-cstdint.patch
 Patch:          apt-3.3.5-cmake3.patch
-
+Patch:          apt-3.3.9-json-c-int64-overflow.patch
+Patch:          apt-3.3.9-json-c-0.14.patch
+BuildRequires:  cmake >= 3.4
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
-BuildRequires:  cmake >= 3.4
+BuildRequires:  json-c-devel
 BuildRequires:  ninja-build
 BuildRequires:  openssl-devel
 BuildRequires:  pkgconfig(gnutls) >= 3.4.6
 BuildRequires:  pkgconfig(libgcrypt)
-BuildRequires:  pkgconfig(liblzma)
-BuildRequires:  pkgconfig(zlib)
 BuildRequires:  pkgconfig(liblz4)
-BuildRequires:  pkgconfig(libzstd)
+BuildRequires:  pkgconfig(liblzma)
 BuildRequires:  pkgconfig(libseccomp)
 BuildRequires:  pkgconfig(libudev)
 BuildRequires:  pkgconfig(libxxhash)
+BuildRequires:  pkgconfig(libzstd)
+BuildRequires:  pkgconfig(zlib)
 %{?el9:BuildRequires: gcc-toolset-15}
 %{?el9:BuildRequires: gcc-toolset-15-gcc-plugin-annobin}
 
@@ -330,6 +332,9 @@ exit 0
 %doc %{_docdir}/%{name}-utils
 
 %changelog
+* Sat Dec 05 2026 Terje Røsten <terjeros@gmail.com> - 3.3.9-1
+- 3.3.9
+
 * Wed Nov 18 2026 Terje Røsten <terjeros@gmail.com> - 3.3.8-1
 - 3.3.8
 

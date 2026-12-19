@@ -19,6 +19,11 @@ Source:         https://github.com/systemd/mkosi/archive/v%{version}/%{name}-%{v
 Patch:          0001-Revert-dnf-Only-read-repositories-and-variables-from.patch
 Patch:          0002-dnf-restrict-dnf5-reposdir-varsdir-to-sandbox-tree-a.patch
 Patch:          0003-tests-add-unit-and-integration-tests-for-mkosi-initr.patch
+
+# https://github.com/systemd/mkosi/pull/4540
+Patch:          https://github.com/systemd/mkosi/commit/6c32c93c97d032c0f579f74d780c7f7f014ee1f4.patch
+Patch:          https://github.com/systemd/mkosi/commit/2d9e9de8f296ad92a9bfec7f13306db1a1a3f972.patch
+
 %endif
 
 BuildArch:      noarch

@@ -35,7 +35,7 @@ Summary:       Access and modify virtual machine disk images
 Name:          libguestfs
 Epoch:         1
 Version:       1.61.7
-Release:       2%{?dist}
+Release:       3%{?dist}
 License:       LGPL-2.1-or-later
 
 # Build only for architectures that have a kernel
@@ -1037,6 +1037,9 @@ rm ocaml/html/.gitignore
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1:1.61.7-3
+- OCaml 5.5.2 rebuild
+
 * Mon Dec 14 2026 Richard W.M. Jones <rich@annexia.org> - 1:1.61.7-2
 - Fix PHP build on Rawhide (RHBZ#2595460)
 

@@ -16,7 +16,7 @@
 Summary:       Tools to access and modify virtual machine disk images
 Name:          guestfs-tools
 Version:       1.57.7
-Release:       1%{?dist}
+Release:       2%{?dist}
 License:       GPL-2.0-or-later AND LGPL-2.0-or-later
 
 # Build only for architectures that have a kernel
@@ -388,6 +388,9 @@ end
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.57.7-2
+- OCaml 5.5.2 rebuild
+
 * Tue Dec 01 2026 Richard W.M. Jones <rich@annexia.org> - 1.57.7-1
 - New upstream development version 1.57.7
 

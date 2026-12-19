@@ -7,7 +7,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-ppx-derivers
 Version:        1.2.1
-Release:        48%{?dist}
+Release:        49%{?dist}
 Summary:        Deriving plugin registry
 
 License:        BSD-3-Clause
@@ -50,6 +50,9 @@ developing applications that use %{name}.
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.2.1-49
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1.2.1-48
 - OCaml 5.5.1 rebuild
 

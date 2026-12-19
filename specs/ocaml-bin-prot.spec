@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 Name:           ocaml-bin-prot
 Version:        0.17.0
 Epoch:          1
@@ -15,6 +12,9 @@ VCS:            git:%{url}.git
 Source:         %{url}/archive/v%{version}/bin_prot-%{version}.tar.gz
 # Adapt to pathname changes in dune 3.24
 Patch:          %{name}-dune-3.24.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  ocaml >= 5.1.0

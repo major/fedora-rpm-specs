@@ -4,7 +4,7 @@
 
 Name:           ocaml-mew
 Version:        0.1.0
-Release:        39%{?dist}
+Release:        40%{?dist}
 Summary:        Modal Editing Witch
 
 License:        MIT
@@ -52,6 +52,9 @@ developing applications that use %{name}.
 %files devel -f .ofiles-devel
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.1.0-40
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.1.0-39
 - OCaml 5.5.1 rebuild
 

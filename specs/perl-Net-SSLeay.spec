@@ -11,13 +11,12 @@
 %endif
 
 Name:		perl-Net-SSLeay
-Version:	1.96
-Release:	5%{?dist}
+Version:	1.98
+Release:	1%{?dist}
 Summary:	Perl extension for using OpenSSL
 License:	Artistic-2.0
 URL:		https://metacpan.org/release/Net-SSLeay
 Source0:	https://cpan.metacpan.org/modules/by-module/Net/Net-SSLeay-%{version}.tar.gz
-Patch0:		https://patch-diff.githubusercontent.com/raw/radiator-software/p5-net-ssleay/pull/553.patch
 Patch10:	Net-SSLeay-1.90-pkgconfig.patch
 # =========== Module Build ===========================
 BuildRequires:	coreutils
@@ -40,13 +39,11 @@ BuildRequires:	perl(Symbol)
 BuildRequires:	perl(Text::Wrap)
 BuildRequires:	perl(utf8)
 # =========== Module Runtime =========================
-BuildRequires:	perl(AutoLoader)
 BuildRequires:	perl(Carp)
 BuildRequires:	perl(Errno)
 BuildRequires:	perl(Exporter)
 BuildRequires:	perl(MIME::Base64)
 BuildRequires:	perl(Socket)
-BuildRequires:	perl(vars)
 BuildRequires:	perl(XSLoader)
 # =========== Test Suite =============================
 BuildRequires:	perl(base)
@@ -54,7 +51,6 @@ BuildRequires:	perl(Config)
 BuildRequires:	perl(Cwd)
 BuildRequires:	perl(File::Spec)
 BuildRequires:	perl(FindBin)
-BuildRequires:	perl(HTTP::Tiny)
 BuildRequires:	perl(IO::Handle)
 BuildRequires:	perl(IO::Socket::INET)
 BuildRequires:	perl(lib)
@@ -69,13 +65,13 @@ BuildRequires:	perl(warnings)
 # =========== Optional Tests =========================
 %if %{with perl_Net_SSLeay_enables_optional_test}
 BuildRequires:	perl(Crypt::OpenSSL::Bignum)
+BuildRequires:	perl(HTTP::Tiny)
 # Test::Kwalitee 1.00 not used
 BuildRequires:	perl(Test::Pod) >= 1.41
 # Test::Pod::Coverage 1.00 not used
 %endif
 # =========== Module Dependencies ====================
 Requires:	perl(MIME::Base64)
-Requires:	perl(XSLoader)
 
 # Don't "provide" private Perl libs or the redundant unversioned perl(Net::SSLeay) provide
 %global __provides_exclude ^(perl\\(Net::SSLeay\\)$|SSLeay\\.so)
@@ -89,10 +85,6 @@ so you can write servers or clients for more complicated applications.
 
 %prep
 %setup -q -n Net-SSLeay-%{version}
-
-# OpenSSL4 compatibility
-# https://github.com/radiator-software/p5-net-ssleay/pull/553
-%patch -P0 -p1
 
 # Get libraries to link against from pkg-config
 # https://github.com/radiator-software/p5-net-ssleay/pull/127
@@ -138,6 +130,20 @@ make test
 %{_mandir}/man3/Net::SSLeay::Handle.3*
 
 %changelog
+* Fri Dec 18 2026 Paul Howarth <paul@city-fan.org> - 1.98-1
+- Update to 1.98
+  Summary of major changes since version 1.96:
+  - The remediation of CVE-2026-92292, a medium-severity injection
+    vulnerability in all prior versions of Net::SSLeay::Handle
+  - Official support for all stable releases of OpenSSL 4.0 and 4.1 and
+    LibreSSL 4.3 and 4.4
+  - The exposure of libssl's get0_verified_chain function, which returns the
+    peer's verified certificate chain
+  - A fix for a memory leak in Net::SSLeay::Handle that is triggered when the
+    handle is not explicitly closed
+  - The elimination of all discarded qualifier compiler warnings when building
+    against any supported version of OpenSSL or LibreSSL
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.96-5
 - Perl 5.44 rebuild
 

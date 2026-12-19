@@ -1,5 +1,5 @@
 Name:           frei0r-plugins
-Version:        3.9.0
+Version:        3.9.1
 Release:        %autorelease
 Summary:        Frei0r - a minimalist plugin API for video effects
 

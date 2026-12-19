@@ -97,8 +97,6 @@ applications to launch compute kernels directly to the graphics hardware.
 %package devel
 Summary: ROCm Runtime development files
 Requires: %{name}%{?_isa} = %{version}-%{release}
-Requires: rocm-filesystem%{pkg_suffix}
-Provides:  rocm-runtime%{pkg_suffix}-devel = %{version}-%{release}
 
 %description devel
 ROCm Runtime development files
@@ -107,7 +105,6 @@ ROCm Runtime development files
 %package static
 Summary: ROCm Runtime hsakmt development files
 Requires: %{name}-devel%{?_isa} = %{version}-%{release}
-Provides:  rocm-runtime%{pkg_suffix}-static = %{version}-%{release}
 
 %description static
 %{summary}
@@ -117,7 +114,6 @@ Provides:  rocm-runtime%{pkg_suffix}-static = %{version}-%{release}
 %package -n kfdtest
 Summary: Test suite for ROCm's KFD kernel module
 Requires: %{name}%{?_isa} = %{version}-%{release}
-Requires: rocm-filesystem%{pkg_suffix}
 
 %description -n kfdtest
 This package includes ROCm's KFD kernel module test suite (kfdtest), the list of

@@ -12,7 +12,7 @@
 
 %global goipath         github.com/osbuild/osbuild-composer
 
-Version:        183
+Version:        186
 
 %gometa
 
@@ -70,27 +70,27 @@ Provides: bundled(golang(github.com/GoogleCloudPlatform/opentelemetry-operations
 Provides: bundled(golang(github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric)) = 0.53.0
 Provides: bundled(golang(github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping)) = 0.53.0
 Provides: bundled(golang(github.com/apapsch/go-jsonmerge/v2)) = 2.0.0
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2)) = 1.47.1
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2)) = 1.49.1
 Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream)) = 1.7.14
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/config)) = 1.33.6
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/credentials)) = 1.20.6
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/feature/ec2/imds)) = 1.20.1
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/config)) = 1.33.30
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/credentials)) = 1.21.11
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/feature/ec2/imds)) = 1.20.13
 Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager)) = 0.3.1
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/internal/configsources)) = 1.5.4
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/internal/endpoints/v2)) = 2.8.4
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/internal/v4a)) = 1.5.4
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/autoscaling)) = 1.78.1
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/ec2)) = 1.338.1
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding)) = 1.13.19
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/internal/configsources)) = 1.5.16
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/internal/endpoints/v2)) = 2.8.16
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/internal/v4a)) = 1.5.16
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/autoscaling)) = 1.83.1
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/ec2)) = 1.354.0
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding)) = 1.13.28
 Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/internal/checksum)) = 1.9.23
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/internal/presigned-url)) = 1.14.4
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/internal/presigned-url)) = 1.14.16
 Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/internal/s3shared)) = 1.19.31
 Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/s3)) = 1.105.0
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/signin)) = 1.10.1
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/sso)) = 1.38.1
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/ssooidc)) = 1.43.1
-Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/sts)) = 1.51.1
-Provides: bundled(golang(github.com/aws/smithy-go)) = 1.28.2
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/signin)) = 1.15.0
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/sso)) = 1.40.0
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/ssooidc)) = 1.45.0
+Provides: bundled(golang(github.com/aws/aws-sdk-go-v2/service/sts)) = 1.56.1
+Provides: bundled(golang(github.com/aws/smithy-go)) = 1.30.0
 Provides: bundled(golang(github.com/aymerick/douceur)) = 0.2.0
 Provides: bundled(golang(github.com/beorn7/perks)) = 1.0.1
 Provides: bundled(golang(github.com/cenkalti/backoff/v4)) = 4.3.0
@@ -101,24 +101,23 @@ Provides: bundled(golang(github.com/containers/libtrust)) = c1716e8
 Provides: bundled(golang(github.com/containers/ocicrypt)) = 1.2.1
 Provides: bundled(golang(github.com/containers/storage)) = 1.59.1
 Provides: bundled(golang(github.com/coreos/go-semver)) = 0.3.1
-Provides: bundled(golang(github.com/coreos/go-systemd/v22)) = 22.7.0
+Provides: bundled(golang(github.com/coreos/go-systemd/v22)) = 22.8.0
 Provides: bundled(golang(github.com/docker/docker)) = 28.3.2+incompatible
 Provides: bundled(golang(github.com/dougm/pretty)) = add1dbc
 Provides: bundled(golang(github.com/dprotaso/go-yit)) = 9ba8df1
 Provides: bundled(golang(github.com/envoyproxy/go-control-plane/envoy)) = 1.37.0
 Provides: bundled(golang(github.com/envoyproxy/protoc-gen-validate)) = 1.3.3
 Provides: bundled(golang(github.com/felixge/httpsnoop)) = 1.0.4
-Provides: bundled(golang(github.com/getkin/kin-openapi)) = 0.133.0
-Provides: bundled(golang(github.com/getsentry/sentry-go)) = 0.49.0
+Provides: bundled(golang(github.com/getkin/kin-openapi)) = 0.153.0
+Provides: bundled(golang(github.com/getsentry/sentry-go)) = 0.50.0
 Provides: bundled(golang(github.com/getsentry/sentry-go/echo)) = 0.43.0
-Provides: bundled(golang(github.com/getsentry/sentry-go/logrus)) = 0.49.0
+Provides: bundled(golang(github.com/getsentry/sentry-go/logrus)) = 0.50.0
 Provides: bundled(golang(github.com/go-jose/go-jose/v4)) = 4.1.4
 Provides: bundled(golang(github.com/go-logr/logr)) = 1.4.3
 Provides: bundled(golang(github.com/go-logr/stdr)) = 1.2.2
-Provides: bundled(golang(github.com/go-openapi/jsonpointer)) = 0.21.1
-Provides: bundled(golang(github.com/go-openapi/swag)) = 0.23.1
-Provides: bundled(golang(github.com/go-test/deep)) = 1.1.1
-Provides: bundled(golang(github.com/gobwas/glob)) = 1.0.0
+Provides: bundled(golang(github.com/go-openapi/jsonpointer)) = 0.23.1
+Provides: bundled(golang(github.com/go-openapi/swag/jsonname)) = 0.26.0
+Provides: bundled(golang(github.com/gobwas/glob)) = 1.1.0
 Provides: bundled(golang(github.com/godbus/dbus/v5)) = 5.1.0
 Provides: bundled(golang(github.com/golang-jwt/jwt/v4)) = 4.5.2
 Provides: bundled(golang(github.com/golang-jwt/jwt/v5)) = 5.3.1
@@ -134,9 +133,8 @@ Provides: bundled(golang(github.com/hashicorp/go-retryablehttp)) = 0.7.8
 Provides: bundled(golang(github.com/hashicorp/go-version)) = 1.9.0
 Provides: bundled(golang(github.com/jackc/pgpassfile)) = 1.0.0
 Provides: bundled(golang(github.com/jackc/pgservicefile)) = 5a60cdf
-Provides: bundled(golang(github.com/jackc/pgx/v5)) = 5.11.0
-Provides: bundled(golang(github.com/jackc/puddle/v2)) = 2.2.2
-Provides: bundled(golang(github.com/josharian/intern)) = 1.0.0
+Provides: bundled(golang(github.com/jackc/pgx/v5)) = 5.13.0
+Provides: bundled(golang(github.com/jackc/puddle/v2)) = 2.2.3
 Provides: bundled(golang(github.com/json-iterator/go)) = 1.1.12
 Provides: bundled(golang(github.com/julienschmidt/httprouter)) = 1.3.0
 Provides: bundled(golang(github.com/kolo/xmlrpc)) = a4b6fa1
@@ -144,49 +142,44 @@ Provides: bundled(golang(github.com/kr/text)) = 0.2.0
 Provides: bundled(golang(github.com/kylelemons/godebug)) = 1.1.0
 Provides: bundled(golang(github.com/labstack/echo/v4)) = 4.16.0
 Provides: bundled(golang(github.com/labstack/gommon)) = 0.5.0
-Provides: bundled(golang(github.com/mailru/easyjson)) = 0.9.0
 Provides: bundled(golang(github.com/mattn/go-colorable)) = 0.1.15
 Provides: bundled(golang(github.com/mattn/go-isatty)) = 0.0.22
 Provides: bundled(golang(github.com/microcosm-cc/bluemonday)) = 1.0.27
 Provides: bundled(golang(github.com/modern-go/concurrent)) = bacd9c7
 Provides: bundled(golang(github.com/modern-go/reflect2)) = 1.0.2
-Provides: bundled(golang(github.com/mohae/deepcopy)) = c48cc78
 Provides: bundled(golang(github.com/munnerz/goautoneg)) = a7dc8b6
-Provides: bundled(golang(github.com/oapi-codegen/oapi-codegen/v2)) = 2.6.0
-Provides: bundled(golang(github.com/oapi-codegen/runtime)) = 1.7.0
-Provides: bundled(golang(github.com/oasdiff/yaml)) = f31be36
-Provides: bundled(golang(github.com/oasdiff/yaml3)) = d218240
+Provides: bundled(golang(github.com/oapi-codegen/oapi-codegen/v2)) = 2.8.2
+Provides: bundled(golang(github.com/oapi-codegen/runtime)) = 1.8.0
 Provides: bundled(golang(github.com/onsi/ginkgo/v2)) = 2.23.4
 Provides: bundled(golang(github.com/onsi/gomega)) = 1.37.0
 Provides: bundled(golang(github.com/opencontainers/go-digest)) = 1.0.0
 Provides: bundled(golang(github.com/opencontainers/image-spec)) = 1.1.1
-Provides: bundled(golang(github.com/openshift-online/ocm-sdk-go)) = 0.1.517
+Provides: bundled(golang(github.com/openshift-online/ocm-sdk-go)) = 0.1.522
 Provides: bundled(golang(github.com/oracle/oci-go-sdk/v54)) = 54.0.0
-Provides: bundled(golang(github.com/osbuild/blueprint)) = 1.34.0
-Provides: bundled(golang(github.com/osbuild/image-builder)) = 44d5db5
+Provides: bundled(golang(github.com/osbuild/blueprint)) = 1.36.0
+Provides: bundled(golang(github.com/osbuild/image-builder)) = 5cd2bda
 Provides: bundled(golang(github.com/osbuild/osbuild-composer/pkg/splunk_logger)) = 0239db5
-Provides: bundled(golang(github.com/perimeterx/marshmallow)) = 1.1.5
 Provides: bundled(golang(github.com/pkg/browser)) = 5ac0b6a
 Provides: bundled(golang(github.com/planetscale/vtprotobuf)) = 0393e58
 Provides: bundled(golang(github.com/prometheus/client_golang)) = 1.24.1
 Provides: bundled(golang(github.com/prometheus/client_model)) = 0.6.2
 Provides: bundled(golang(github.com/prometheus/common)) = 0.70.1
 Provides: bundled(golang(github.com/prometheus/procfs)) = 0.21.1
+Provides: bundled(golang(github.com/santhosh-tekuri/jsonschema/v6)) = 6.0.3
 Provides: bundled(golang(github.com/segmentio/ksuid)) = 1.0.4
 Provides: bundled(golang(github.com/sirupsen/logrus)) = 1.10.2
 Provides: bundled(golang(github.com/skratchdot/open-golang)) = eef8423
 Provides: bundled(golang(github.com/sony/gobreaker)) = dd874f9
-Provides: bundled(golang(github.com/speakeasy-api/jsonpath)) = 0.6.0
-Provides: bundled(golang(github.com/speakeasy-api/openapi-overlay)) = 0.10.2
+Provides: bundled(golang(github.com/speakeasy-api/jsonpath)) = 0.6.3
+Provides: bundled(golang(github.com/speakeasy-api/openapi)) = 1.24.0
 Provides: bundled(golang(github.com/spiffe/go-spiffe/v2)) = 2.7.0
 Provides: bundled(golang(github.com/stretchr/testify)) = 1.12.1
-Provides: bundled(golang(github.com/supakeen/yamlplus)) = 1.1.0
+Provides: bundled(golang(github.com/supakeen/yamlplus)) = 1.2.1
 Provides: bundled(golang(github.com/ubccr/kerby)) = 412be7b
 Provides: bundled(golang(github.com/valyala/bytebufferpool)) = 1.0.0
 Provides: bundled(golang(github.com/valyala/fasttemplate)) = 1.2.2
 Provides: bundled(golang(github.com/vmware-labs/yaml-jsonpath)) = 0.3.2
 Provides: bundled(golang(github.com/vmware/govmomi)) = 0.52.0
-Provides: bundled(golang(github.com/woodsbury/decimal128)) = 1.3.0
 Provides: bundled(golang(go.opentelemetry.io/auto/sdk)) = 1.2.1
 Provides: bundled(golang(go.opentelemetry.io/contrib/detectors/gcp)) = 1.44.0
 Provides: bundled(golang(go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc)) = 0.67.0
@@ -196,7 +189,8 @@ Provides: bundled(golang(go.opentelemetry.io/otel/metric)) = 1.44.0
 Provides: bundled(golang(go.opentelemetry.io/otel/sdk)) = 1.44.0
 Provides: bundled(golang(go.opentelemetry.io/otel/sdk/metric)) = 1.44.0
 Provides: bundled(golang(go.opentelemetry.io/otel/trace)) = 1.44.0
-Provides: bundled(golang(go.yaml.in/yaml/v3)) = 3.0.5
+Provides: bundled(golang(go.yaml.in/yaml/v3)) = 3.0.6
+Provides: bundled(golang(go.yaml.in/yaml/v4)) = 4.0.0
 Provides: bundled(golang(golang.org/x/crypto)) = 0.55.0
 Provides: bundled(golang(golang.org/x/exp)) = 7d7fa50
 Provides: bundled(golang(golang.org/x/mod)) = 0.38.0
@@ -214,7 +208,6 @@ Provides: bundled(golang(google.golang.org/genproto/googleapis/rpc)) = 08b0e42
 Provides: bundled(golang(google.golang.org/grpc)) = 1.83.2
 Provides: bundled(golang(google.golang.org/protobuf)) = 1.36.12
 Provides: bundled(golang(gopkg.in/ini.v1)) = 1.67.3
-Provides: bundled(golang(gopkg.in/yaml.v2)) = 2.4.0
 Provides: bundled(golang(gopkg.in/yaml.v3)) = 3.0.1
 # BUNDLE_END
 %endif
@@ -612,6 +605,76 @@ Integration tests to be run on a pristine-dedicated system to test the osbuild-c
 %endif
 
 %changelog
+* Fri Dec 18 2026 Packit <hello@packit.dev> - 186-1
+Changes with 186
+----------------
+  - CI: Bump RHEL runners to 9.10 and 10.4, bump GA (HMS-11642) (#5321)
+    - Author: Tomáš Koscielniak, Reviewers: Anna Vítová, Sanne Raymaekers
+  - Update dependencies 2026-12-14 (#5333)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou, Anna Vítová
+  - Update snapshots to 20261213 (#5332)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou, Anna Vítová
+  - Update snapshots to 20261214 (#5335)
+    - Author: SchutzBot, Reviewers: Simon de Vlieger, Tomáš Koscielniak
+  - cloudapi/v2: add gce-3p image type (#5328)
+    - Author: src-up, Reviewers: Achilleas Koutsou, Loris Fauster
+  - cloudapi/v2: add sector_size disk customization (RHEL-304165) (#5302)
+    - Author: Harald, Reviewers: Brian C. Lane, Sanne Raymaekers
+  - cloudapi/v2: build compressed ami-nvidia-xz for aws-nvidia (HMS-11680) (#5330)
+    - Author: Loris Fauster, Reviewers: Anna Vítová, Sanne Raymaekers
+  - internal: remove unused/legacy code (#5338)
+    - Author: Anna Vítová, Reviewers: Simon de Vlieger, Tomáš Koscielniak
+  - osbuild-worker: fix repository configuration URL comparison (#5334)
+    - Author: Sanne Raymaekers, Reviewers: Brian C. Lane, Gianluca Zuccarelli
+  - templates/packer: allow configuration of RH CA (#5336)
+    - Author: Sanne Raymaekers, Reviewers: Achilleas Koutsou, Brian C. Lane
+  - templates/packer: update vector gpg key (#5331)
+    - Author: Sanne Raymaekers, Reviewers: Achilleas Koutsou, Katarína Sieklová
+
+— Somewhere on the Internet, 2026-12-18
+
+* Wed Dec 09 2026 Packit <hello@packit.dev> - 185-1
+Changes with 185
+----------------
+  - Update dependencies 2026-11-16 (#5309)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou, Simon de Vlieger
+  - Update dependencies 2026-11-30 (#5318)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou, Simon de Vlieger
+  - Update dependencies 2026-12-07 (#5326)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou, Sanne Raymaekers
+  - Update snapshots to 20261124 (#5316)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou, Anna Vítová
+  - Update snapshots to 20261206 (#5324)
+    - Author: SchutzBot, Reviewers: Achilleas Koutsou, Anna Vítová
+  - chore(deps): update dependency ubuntu to v26 (#5325)
+    - Author: red-hat-konflux, Reviewers: Achilleas Koutsou, Sanne Raymaekers
+  - chore(deps): update image-builder to latest (#5312)
+    - Author: src-up, Reviewers: Achilleas Koutsou, Sanne Raymaekers
+  - chore(deps): update konflux references (#5308)
+    - Author: red-hat-konflux, Reviewers: Sanne Raymaekers, Simon de Vlieger
+  - chore(deps): update konflux references (#5323)
+    - Author: red-hat-konflux, Reviewers: Achilleas Koutsou, Anna Vítová
+  - cloudapi/v2: Expose kickstart field under installer (HMS-11657) (#5315)
+    - Author: Klara Simickova, Reviewers: Brian C. Lane, Katarína Sieklová
+  - cloudapi/v2: Expose uid for the User type (HMS-11582) (#5299)
+    - Author: Klara Simickova, Reviewers: Gianluca Zuccarelli, Sanne Raymaekers
+  - go.mod: bump github.com/getkin/kin-openapi to v0.153.0 (HMS-11298, HMS-11290) (#5300)
+    - Author: Achilleas Koutsou, Reviewers: Brian C. Lane, Simon de Vlieger
+  - internal/cloudapi/v2: handle populated local_deps for golang >=1.27 (#5319)
+    - Author: Florian Schüller, Reviewers: Katarína Sieklová, Sanne Raymaekers
+  - osbuild-worker: support basic auth for specific content URLs (#5311)
+    - Author: Sanne Raymaekers, Reviewers: Achilleas Koutsou, Simon de Vlieger
+  - schutzbot: GA rpm build: pin 9.8 mock releasever (#5307)
+    - Author: Anna Vítová, Reviewers: Achilleas Koutsou, Sanne Raymaekers
+  - templates/packer: support credentials for packages.redhat.com (#5327)
+    - Author: Sanne Raymaekers, Reviewers: Achilleas Koutsou, Gianluca Zuccarelli
+  - tests: Replace GCP runners with AWS (#5305)
+    - Author: Anna Vítová, Reviewers: Brian C. Lane, Sanne Raymaekers
+  - workflows: Remove coverity (#5310)
+    - Author: Brian C. Lane, Reviewers: Achilleas Koutsou, Simon de Vlieger
+
+— Somewhere on the Internet, 2026-12-09
+
 * Wed Oct 14 2026 Packit <hello@packit.dev> - 183-1
 Changes with 183
 ----------------

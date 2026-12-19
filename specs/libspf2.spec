@@ -1,46 +1,50 @@
-# NOTE THAT THE TEST SUITE IS CURRENTLY BROKEN
-# USE rpmbuild --with checks TO SEE THIS FOR YOURSELF
-
 # While the library and perlmod each have different versions, there is
 # only one release number for both the library and the perlmod, as
 # both are in the same source code.
 
 %global git 4915c308
 
-# Use rpmbuild --with checks to try running the broken test suite (disabled by default)
-%{!?_without_checks:	%{!?_with_checks: %global _without_checks --without-checks}}
-%{?_with_checks:	%global enable_checks 1}
-%{?_without_checks:	%global enable_checks 0}
+Name:               libspf2
+Version:            1.2.11
+Release:            24.20210922git%{git}%{?dist}
+Summary:            An implementation of the SPF specification
+License:            BSD-2-Clause OR LGPL-2.1-or-later
+Url:                https://www.libspf2.net/
 
-Name:		libspf2
-Version:	1.2.11
-Release:	22.20210922git%{git}%{?dist}
-Summary:	An implementation of the SPF specification
-License:	BSD-2-Clause OR LGPL-2.1-or-later
-Url:		http://www.libspf2.org/
-
-#Source0:	http://www.libspf2.org/spf/libspf2-%{version}.tar.gz
 # Upstream source tree at https://github.com/shevek/libspf2/
-# git archive --format tar --prefix libspf2-1.2.10-0e23f41e/ HEAD | xz -c > libspf2-1.2.10-0e23f41e.tar.xz
-Source0:	libspf2-%{version}-%{git}.tar.xz
-Patch1:	0001-remove-libreplace-unneeded-on-Linux.patch
-Patch2:	0002-add-include-string-for-memset.patch
-Patch3:	CVE-2023-42118-and-other-fixes.patch
+# git archive --format=tar --prefix=libspf2-1.2.11-4915c308/ 4915c308 | xz -c > libspf2-1.2.11-4915c308.tar.xz
+Source0:            libspf2-%{version}-%{git}.tar.xz
+Patch1:             0001-remove-libreplace-unneeded-on-Linux.patch
+Patch2:             0002-add-include-string-for-memset.patch
+Patch3:             CVE-2023-42118-and-other-fixes.patch
+Patch4:             libspf2-test-harness.patch
+Patch5:             libspf2-offline-dns.patch
+Patch6:             libspf2-runtime-fixes.patch
+Patch7:             libspf2-test-expectations.patch
+Patch8:             libspf2-build-warnings.patch
+Patch9:             libspf2-modernize-build.patch
+Patch10:            libspf2-response-error-bounds.patch
 
-BuildRequires:	gcc
-BuildRequires:	automake autoconf libtool
-BuildRequires:	doxygen, graphviz
+BuildRequires:      gcc
+BuildRequires:      automake autoconf libtool
+BuildRequires:      doxygen, graphviz
 # For perl bindings (Makefile.PL claims Mail::SPF is needed, but it isn't)
-BuildRequires:	perl-devel
-BuildRequires:	perl-generators
-BuildRequires:	perl(ExtUtils::MakeMaker)
-# For perl test suite
-BuildRequires:	perl(Test::Pod), perl(String::Escape)
-BuildRequires: make
+BuildRequires:      perl-devel
+BuildRequires:      perl-generators
+BuildRequires:      perl(ExtUtils::MakeMaker)
+# Regression harness and Perl tests
+BuildRequires:      perl(Test::More)
+BuildRequires:      perl(File::Temp)
+BuildRequires:      perl(IPC::Open2)
+BuildRequires:      perl(Text::ParseWords)
+BuildRequires:      perl(Getopt::Long)
+BuildRequires:      perl(Test::Pod), perl(String::Escape)
+BuildRequires:      perl(blib)
+BuildRequires:      make
 # POD Coverage is non-existent, causes test suite to fail
-BuildConflicts:	perl(Test::Pod::Coverage)
-# Perl module fails the standard test suite
-BuildConflicts:	perl(Mail::SPF::Test)
+BuildConflicts:     perl(Test::Pod::Coverage)
+# Skip the optional RFC 4408 Perl suite pending compatibility testing.
+BuildConflicts:     perl(Mail::SPF::Test)
 
 %description
 libspf2 is an implementation of the SPF (Sender Policy Framework)
@@ -55,8 +59,8 @@ A lot of effort has been put into making it secure by design, and a
 great deal of effort has been put into the regression tests.
 
 %package devel
-Summary:	Development tools needed to build programs that use libspf2
-Requires:	%{name}%{?_isa} = %{version}-%{release}
+Summary:            Development tools needed to build programs that use libspf2
+Requires:           %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 The libspf2-devel package contains the header files necessary for
@@ -69,18 +73,18 @@ you should install libspf2-devel.
 API documentation is in the separate libspf2-apidocs package.
 
 %package apidocs
-Summary:	API documentation for the libspf2 library
-Requires:	%{name} = %{version}-%{release}
-BuildArch: noarch
+Summary:            API documentation for the libspf2 library
+Requires:           %{name} = %{version}-%{release}
+BuildArch:          noarch
 
 %description apidocs
 The libspf2-apidocs package contains the API documentation for creating
 applications that use the libspf2 (Sender Policy Framework) library.
 
 %package -n perl-Mail-SPF_XS
-Summary:	An XS implementation of Mail::SPF
-License:	GPL-1.0-or-later OR Artistic-1.0-Perl
-Requires:	%{name}%{?_isa} = %{version}-%{release}
+Summary:            An XS implementation of Mail::SPF
+License:            GPL-1.0-or-later OR Artistic-1.0-Perl
+Requires:           %{name}%{?_isa} = %{version}-%{release}
 
 %description -n perl-Mail-SPF_XS
 This is an interface to the C library libspf2 for the purpose of
@@ -88,11 +92,11 @@ testing. While it can be used as an SPF implementation, you can also
 use Mail::SPF, which is a little more perlish.
 
 %package progs
-Summary:	Programs for making SPF queries using libspf2
-Requires:	%{name}%{?_isa} = %{version}-%{release}
-Requires(post): /usr/sbin/alternatives
-Requires(preun): /usr/sbin/alternatives
-Requires(postun): /usr/sbin/alternatives, /usr/bin/readlink
+Summary:            Programs for making SPF queries using libspf2
+Requires:           %{name}%{?_isa} = %{version}-%{release}
+Requires(post):     /usr/sbin/alternatives
+Requires(preun):    /usr/sbin/alternatives
+Requires(postun):   /usr/sbin/alternatives, /usr/bin/readlink
 
 %description progs
 Programs for making SPF queries and checking their results using libspf2.
@@ -102,6 +106,13 @@ Programs for making SPF queries and checking their results using libspf2.
 %patch -P1 -p1
 %patch -P2 -p1
 %patch -P3 -p1
+%patch -P4 -p1
+%patch -P5 -p1
+%patch -P6 -p1
+%patch -P7 -p1
+%patch -P8 -p1
+%patch -P9 -p1
+%patch -P10 -p1
 
 
 %build
@@ -128,11 +139,11 @@ sed -i -e 's/\(SHORT_NAMES[[:space:]]*=[[:space:]]*\)NO/\1YES/' Doxyfile
 
 %install
 make \
-	DESTDIR=%{buildroot} \
-	PERL_INSTALL_ROOT=$(grep DESTDIR perl/Makefile &> /dev/null && echo "" || echo %{buildroot}) \
-	INSTALLDIRS=vendor \
-	INSTALL="install -p" \
-	install
+    DESTDIR=%{buildroot} \
+    PERL_INSTALL_ROOT=$(grep DESTDIR perl/Makefile &> /dev/null && echo "" || echo %{buildroot}) \
+    INSTALLDIRS=vendor \
+    INSTALL="install -p" \
+    install
 
 # Clean up after impure perl installation
 find %{buildroot} \( -name perllocal.pod -o -name .packlist \) -delete
@@ -144,38 +155,36 @@ chmod -R u+w %{buildroot}/*
 rm -f %{buildroot}%{_bindir}/spf*_static
 
 # Rename binaries that will be accessed via alternatives
-mv -f %{buildroot}%{_bindir}/spfquery	%{buildroot}%{_bindir}/spfquery.libspf2
-mv -f %{buildroot}%{_bindir}/spfd	%{buildroot}%{_bindir}/spfd.libspf2
+mv -f %{buildroot}%{_bindir}/spfquery   %{buildroot}%{_bindir}/spfquery.libspf2
+mv -f %{buildroot}%{_bindir}/spfd   %{buildroot}%{_bindir}/spfd.libspf2
 
 # Remove libtool archive and static
 rm -rf %{buildroot}%{_libdir}/*.a
 rm -rf %{buildroot}%{_libdir}/*.la
 
 %check
-%if %{enable_checks}
 make -C tests check
-LD_PRELOAD=$(pwd)/src/libspf2/.libs/libspf2.so make -C perl test
-%endif
+LD_LIBRARY_PATH="$PWD/src/libspf2/.libs" make -C perl test
 
 %ldconfig_scriptlets
 
 %post progs
 /usr/sbin/alternatives --install %{_bindir}/spfquery spf %{_bindir}/spfquery.libspf2 20 \
-	--slave %{_bindir}/spfd spf-daemon %{_bindir}/spfd.libspf2
+    --slave %{_bindir}/spfd spf-daemon %{_bindir}/spfd.libspf2
 exit 0
 
 %preun progs
 if [ $1 = 0 ]; then
-	/usr/sbin/alternatives --remove spf %{_bindir}/spfquery.libspf2
+    /usr/sbin/alternatives --remove spf %{_bindir}/spfquery.libspf2
 fi
 exit 0
 
 %postun progs
 if [ "$1" -ge "1" ]; then
-	spf=`readlink /etc/alternatives/spf`
-	if [ "$spf" == "%{_bindir}/spfquery.libspf2" ]; then
-		/usr/sbin/alternatives --set spf %{_bindir}/spfquery.libspf2
-	fi
+    spf=`readlink /etc/alternatives/spf`
+    if [ "$spf" == "%{_bindir}/spfquery.libspf2" ]; then
+        /usr/sbin/alternatives --set spf %{_bindir}/spfquery.libspf2
+    fi
 fi
 exit 0
 
@@ -203,6 +212,17 @@ exit 0
 %{_mandir}/man3/Mail::SPF_XS.3pm*
 
 %changelog
+* Sat Dec 19 2026 Bojan Smojver <bojan@rexursive.com> - 1.2.11-24.20210922git4915c308
+- Bound formatted SPF response error messages before appending context
+- Add a regression test for truncated error messages
+
+* Sat Dec 19 2026 Bojan Smojver <bojan@rexursive.com> - 1.2.11-23.20210922git4915c308
+- Restore and enable offline regression tests and Perl checks
+- Fix macro expansion, local policy and secondary MX handling
+- Reject incomplete and invalid SPF macro escapes
+- Fix Perl XS linkage and compiler warnings
+- Update Autotools and Doxygen configuration and clean up the spec
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.2.11-22.20210922git4915c308
 - Perl 5.44 rebuild
 

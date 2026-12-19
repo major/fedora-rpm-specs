@@ -7,6 +7,10 @@ License:        Apache-2.0
 URL:            https://github.com/fonttools/ufoLib2
 Source:         %{pypi_source ufolib2}
 
+# Drop vulnerable orjson dependency
+# https://github.com/fonttools/ufoLib2/pull/483/changes
+Patch:          https://github.com/fonttools/ufoLib2/pull/483.patch
+
 BuildSystem:    pyproject
 BuildOption(generate_buildrequires): --extras lxml,converters,json,msgpack
 BuildOption(install): --assert-license ufoLib2

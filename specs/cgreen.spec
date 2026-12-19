@@ -1,5 +1,5 @@
 Name:           cgreen
-Version:        1.7.0
+Version:        1.7.2
 Release:        %autorelease
 Summary:        Modern unit test and mocking framework for C and C++
 License:        ISC
@@ -12,6 +12,7 @@ BuildRequires:  cmake
 BuildRequires:  gcc-c++
 BuildRequires:  libxml2-devel
 BuildRequires:  perl-interpreter
+
 
 %description
 A modern, portable, cross-language unit testing and mocking framework for C
@@ -64,6 +65,7 @@ export CMAKE_POLICY_VERSION_MINIMUM=3.5
 %files devel
 %doc doc/cgreen-guide-en-docinfo.html
 %{_libdir}/libcgreen.so
+%{_libdir}/pkgconfig/cgreen.pc
 %{_includedir}/cgreen
 %{_libdir}/cmake/cgreen
 

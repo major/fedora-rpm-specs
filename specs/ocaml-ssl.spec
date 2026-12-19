@@ -1,28 +1,22 @@
 # OCaml packages not built on i686 since OCaml 5 / Fedora 39.
 ExcludeArch: %{ix86}
 
-%global forgeurl https://github.com/savonet/ocaml-ssl
-#global tag    x.y.z
-%global commit ffc634d9adc8ebf5c6cc6cd5002233c4ab233798
-Version:       0.7.0
-%forgemeta
-
 Name:           ocaml-ssl
-Release:        21%{?dist}
+Version:        0.8.1
+Release:        1%{?dist}
 Summary:        SSL bindings for OCaml
 License:        LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 
-URL:            %{forgeurl}
-VCS:            git:%{forgeurl}.git
-Source0:        %{forgesource}
+URL:            https://github.com/savonet/ocaml-ssl
+VCS:            git:%{url}.git
+Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildSystem:    dune
-BuildRequires:  ocaml >= 4.03.0
+BuildRequires:  ocaml >= 4.14
 BuildRequires:  ocaml-alcotest-devel
-BuildRequires:  ocaml-dune >= 2.7
+BuildRequires:  ocaml-dune >= 3.23
 BuildRequires:  ocaml-dune-configurator-devel
-BuildRequires:  %{_bindir}/openssl
-BuildRequires:  openssl-devel >= 1.0.2
+BuildRequires:  openssl-devel >= 1.1.0
 
 
 %description
@@ -41,7 +35,7 @@ developing applications that use %{name}.
 
 
 %prep
-%forgeautosetup
+%autosetup
 
 
 %files -f .ofiles
@@ -55,6 +49,9 @@ developing applications that use %{name}.
 
 
 %changelog
+* Thu Nov 19 2026 Jerry James  <loganjerry@gmail.com> - 0.8.1-1
+- Version 0.8.1
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.7.0-21
 - OCaml 5.5.1 rebuild
 

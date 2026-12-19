@@ -170,7 +170,7 @@ which use "%{name}" crate with gen_revert feature.
 %prep
 %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 
-%autosetup -n %{name}-%{version_no_tilde} %{!?rhel:-p1}
+%autosetup -n %{name}-%{version_no_tilde} %{!?rhel:-p1}%{?rhel:-a3 -N}
 
 pushd rust
 %if 0%{?rhel}

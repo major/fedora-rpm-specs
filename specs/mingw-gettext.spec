@@ -1,8 +1,10 @@
+%global mingw_build_ucrt64 1
+
 %{?mingw_package_header}
 
 Name:      mingw-gettext
 Version:   1.0
-Release:   2%{?dist}
+Release:   3%{?dist}
 Summary:   GNU libraries and utilities for producing multi-lingual messages
 
 License:   GPL-2.0-or-later AND LGPL-2.0-or-later
@@ -25,6 +27,13 @@ BuildRequires: mingw64-gcc-c++
 BuildRequires: mingw64-binutils
 BuildRequires: mingw64-win-iconv
 BuildRequires: mingw64-termcap
+
+BuildRequires: ucrt64-filesystem >= 95
+BuildRequires: ucrt64-gcc
+BuildRequires: ucrt64-gcc-c++
+BuildRequires: ucrt64-binutils
+BuildRequires: ucrt64-win-iconv
+BuildRequires: ucrt64-termcap
 
 # Possible extra BRs.  These are used if available, but
 # not required just for building.
@@ -66,6 +75,20 @@ Requires:       mingw64-gettext = %{version}-%{release}
 %description -n mingw64-gettext-static
 Static version of the MinGW Windows Gettext library.
 
+# Ucrt64
+%package -n ucrt64-gettext
+Summary:         GNU libraries and utilities for producing multi-lingual messages
+
+%description -n ucrt64-gettext
+Ucrt Windows Gettext library
+
+%package -n ucrt64-gettext-static
+Summary:        Static version of the Ucrt Windows Gettext library
+Requires:       ucrt64-gettext = %{version}-%{release}
+
+%description -n ucrt64-gettext-static
+Static version of the Ucrt Windows Gettext library.
+
 
 %{?mingw_debug_package}
 
@@ -94,6 +117,9 @@ rm -f %{buildroot}%{mingw32_libdir}/charset.alias
 rm -f %{buildroot}%{mingw64_datadir}/locale/locale.alias
 rm -f %{buildroot}%{mingw64_libdir}/charset.alias
 
+rm -f %{buildroot}%{ucrt64_datadir}/locale/locale.alias
+rm -f %{buildroot}%{ucrt64_libdir}/charset.alias
+
 # Remove documentation - already available in base gettext-devel.
 rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw32_docdir}
@@ -103,9 +129,14 @@ rm -rf %{buildroot}%{mingw64_mandir}
 rm -rf %{buildroot}%{mingw64_docdir}
 rm -rf %{buildroot}%{mingw64_infodir}
 
+rm -rf %{buildroot}%{ucrt64_mandir}
+rm -rf %{buildroot}%{ucrt64_docdir}
+rm -rf %{buildroot}%{ucrt64_infodir}
+
 # Drop some useless tools
 rm -rf %{buildroot}%{mingw32_libdir}/gettext
 rm -rf %{buildroot}%{mingw64_libdir}/gettext
+rm -rf %{buildroot}%{ucrt64_libdir}/gettext
 
 # Drop all .la files and .a files
 find %{buildroot} -name "*.la" -delete
@@ -113,10 +144,13 @@ rm %{buildroot}%{mingw32_libdir}/libgettextlib.a
 rm %{buildroot}%{mingw32_libdir}/libgettextsrc.a
 rm %{buildroot}%{mingw64_libdir}/libgettextlib.a
 rm %{buildroot}%{mingw64_libdir}/libgettextsrc.a
+rm %{buildroot}%{ucrt64_libdir}/libgettextlib.a
+rm %{buildroot}%{ucrt64_libdir}/libgettextsrc.a
 
 # Drop javaversion.class since it's a binary blob (RHBZ#2294881)
 rm %{buildroot}%{mingw32_datadir}/gettext/javaversion.class
 rm %{buildroot}%{mingw64_datadir}/gettext/javaversion.class
+rm %{buildroot}%{ucrt64_datadir}/gettext/javaversion.class
 
 %mingw_find_lang %{name} --all-name
 
@@ -221,8 +255,61 @@ rm %{buildroot}%{mingw64_datadir}/gettext/javaversion.class
 %{mingw64_libdir}/libintl.a
 %{mingw64_libdir}/libtextstyle.a
 
+# Ucrt64
+%files -n ucrt64-gettext -f ucrt64-%{name}.lang
+%license COPYING
+%{ucrt64_bindir}/autopoint
+%{ucrt64_bindir}/envsubst.exe
+%{ucrt64_bindir}/gettext.exe
+%{ucrt64_bindir}/gettext.sh
+%{ucrt64_bindir}/gettextize
+%{ucrt64_bindir}/libasprintf-0.dll
+%{ucrt64_bindir}/libgettextlib-1-0.dll
+%{ucrt64_bindir}/libgettextpo-0.dll
+%{ucrt64_bindir}/libgettextsrc-1-0.dll
+%{ucrt64_bindir}/libintl-8.dll
+%{ucrt64_bindir}/libtextstyle-0.dll
+%{ucrt64_bindir}/msg*.exe
+%{ucrt64_bindir}/ngettext.exe
+%{ucrt64_bindir}/po-fetch
+%{ucrt64_bindir}/printf_gettext.exe
+%{ucrt64_bindir}/printf_ngettext.exe
+%{ucrt64_bindir}/recode-sr-latin.exe
+%{ucrt64_bindir}/spit
+%{ucrt64_bindir}/xgettext.exe
+%{ucrt64_includedir}/autosprintf.h
+%{ucrt64_includedir}/gettext-po.h
+%{ucrt64_includedir}/libintl.h
+%{ucrt64_includedir}/textstyle.h
+%{ucrt64_includedir}/textstyle/version.h
+%{ucrt64_includedir}/textstyle/woe32dll.h
+%{ucrt64_libdir}/libasprintf.dll.a
+%{ucrt64_libdir}/libgettextlib.dll.a
+%{ucrt64_libdir}/libgettextpo.dll.a
+%{ucrt64_libdir}/libgettextsrc.dll.a
+%{ucrt64_libdir}/libintl.dll.a
+%{ucrt64_libdir}/libtextstyle.dll.a
+%dir %{ucrt64_libexecdir}/gettext/
+%{ucrt64_libexecdir}/gettext/cldr-plurals.exe
+%{ucrt64_libexecdir}/gettext/hostname.exe
+%{ucrt64_libexecdir}/gettext/project-id
+%{ucrt64_libexecdir}/gettext/urlget.exe
+%{ucrt64_libexecdir}/gettext/user-email
+%{ucrt64_datadir}/gettext/
+%{ucrt64_datadir}/gettext-%{version}/
+%{ucrt64_datadir}/aclocal/nls.m4
+
+%files -n ucrt64-gettext-static
+%{ucrt64_libdir}/libasprintf.a
+%{ucrt64_libdir}/libgettextpo.a
+%{ucrt64_libdir}/libintl.a
+%{ucrt64_libdir}/libtextstyle.a
+
 
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 1.0-3
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

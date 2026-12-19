@@ -12,8 +12,11 @@ Source0:        %{pypi_source}
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
+BuildSystem:    pyproject
+BuildOption(install):  %{dir_name}
 #tests
-BuildRequires:  python3-pytest
+BuildOption(generate_buildrequires): -x dev
+
 
 %global _description\
 An OrderedSet is a custom MutableSet that remembers its order, so that every\
@@ -29,29 +32,12 @@ Summary:        %{summary}
 
 Python 3 version.
 
-%generate_buildrequires
-%pyproject_buildrequires
-
-%prep
-%autosetup -n %{srcname}-%{version}
-
-%build
-%pyproject_wheel
-
-%install
-%pyproject_install
-
-%check
+%check -a
 %pytest
 
-%files -n python3-%{srcname}
+%files -n python3-%{srcname} -f %{pyproject_files}
 %license MIT-LICENSE
 %doc README.md
-%dir %{python3_sitelib}/%{dir_name}
-%{python3_sitelib}/%{dir_name}/*.py
-%{python3_sitelib}/%{dir_name}/__pycache__
-%{python3_sitelib}/%{dir_name}/py.typed
-%{python3_sitelib}/*.dist-info
 
 %changelog
 %autochangelog

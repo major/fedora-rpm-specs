@@ -1,7 +1,7 @@
 Summary: Utilities for managing ext2, ext3, and ext4 file systems
 Name: e2fsprogs
 Version: 1.47.4
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 # License tags based on COPYING file distinctions for various components
 # Automatically converted from old format: GPLv2 - review is highly recommended.
@@ -13,6 +13,8 @@ Source1: https://www.kernel.org/pub/linux/kernel/people/tytso/%{name}/v%{version
 # Also verified fingerprint matches on https://www.kernel.org/doc/wot/tytso.html
 # note that the GPG key linked off his MIT page is likely old, and is *not* the
 # same as the above key ( http://web.mit.edu/tytso/www/home.html )
+# The key(s) that sign releases, from keyservers:
+#   sq --home=none network keyserver search 3AB057B7E78D945C8C5591FBD36F769BC11804F0 --output tytso-key.asc --overwrite
 Source2: tytso-key.asc
 
 Url: http://e2fsprogs.sourceforge.net/
@@ -49,7 +51,8 @@ BuildRequires: systemd
 BuildRequires: make
 
 # For gpg verifying the source tarball
-BuildRequires: gnupg2 xz
+BuildRequires: xz
+BuildRequires: openpgpverify
 
 Patch 0:	0001-remove-local-PATH.patch
 
@@ -178,7 +181,7 @@ which means that it can only be done on file systems that are on a lvm
 managed device with some free space available in respective volume group.
 
 %prep
-xzcat '%{SOURCE0}' | %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data=-
+xzcat '%{SOURCE0}' | %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data=-
 %setup -q
 
 %patch -P0 -p1
@@ -350,6 +353,9 @@ make PRINT_FAILED=yes fullcheck
 %{_udevdir}/96-e2scrub.rules
 
 %changelog
+* Fri Nov 06 2026 Jakub Jelen <jjelen@redhat.com> - 1.47.4-3
+- Verify upstream source signatures with openpgpverify
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.47.4-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

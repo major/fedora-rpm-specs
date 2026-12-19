@@ -8,12 +8,15 @@
 Name:           ntfs-3g
 Epoch:          2
 Version:        2026.12.17
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Linux NTFS userspace driver
 License:        GPL-2.0-or-later
 URL:            https://github.com/tuxera/ntfs-3g
 Source0:        http://tuxera.com/opensource/%{name}_ntfsprogs-%{version}%{?subver}.tgz
 Patch0:         ntfs-3g_ntfsprogs-2011.10.9-RC-ntfsck-unsupported-return-0.patch
+# https://github.com/tuxera/ntfs-3g/issues/247
+# https://bugzilla.redhat.com/show_bug.cgi?id=2486080
+Patch1:         https://github.com/spotaws/ntfs-3g/commit/901cfc7ceaaf1f6ca253aaf1a3701a5fa52391a1.patch
 
 BuildRequires:  make
 # ntfs-3g BuildRequires
@@ -196,6 +199,9 @@ rm -rf %{buildroot}%{_defaultdocdir}/%{name}/README
 %exclude %{_mandir}/man8/ntfs-3g*
 
 %changelog
+* Fri Dec 18 2026 Tom Callaway <spot@fedoraproject.org> - 2:2026.12.17-2
+- work around issue where dm names outside the ASCII set could not mount (bz2486080)
+
 * Thu Dec 17 2026 Tom Callaway <spot@fedoraproject.org> - 2:2026.12.17-1
 - update to 2026.12.17
 

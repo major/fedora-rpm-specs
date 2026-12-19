@@ -1,8 +1,10 @@
+%global mingw_build_ucrt64 1
+
 %{?mingw_package_header}
 
 Name:		mingw-libffi
 Version:	3.8.0
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	A portable foreign function interface library for MinGW
 
 License:	MIT
@@ -20,6 +22,10 @@ BuildRequires:	mingw32-gcc
 BuildRequires:	mingw64-filesystem >= 95
 BuildRequires:	mingw64-binutils
 BuildRequires:	mingw64-gcc
+
+BuildRequires:	ucrt64-filesystem >= 95
+BuildRequires:	ucrt64-binutils
+BuildRequires:	ucrt64-gcc
 
 
 %description
@@ -56,6 +62,21 @@ Summary:       A portable foreign function interface static library for MinGW
 Foreign function interface static library for MinGW.
 
 
+# Ucrt64
+%package -n ucrt64-libffi
+Summary:	A portable foreign function interface library for Ucrt
+
+%description -n ucrt64-libffi
+Foreign function interface library for Ucrt.
+
+# Win64 static
+%package -n ucrt64-libffi-static
+Summary:       A portable foreign function interface static library for Ucrt
+
+%description -n ucrt64-libffi-static
+Foreign function interface static library for Ucrt.
+
+
 %{?mingw_debug_package}
 
 
@@ -72,8 +93,10 @@ Foreign function interface static library for MinGW.
 
 rm -rf %{buildroot}%{mingw32_infodir}
 rm -rf %{buildroot}%{mingw64_infodir}
+rm -rf %{buildroot}%{ucrt64_infodir}
 rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{ucrt64_mandir}
 
 # Drop all .la files
 find %{buildroot} -name "*.la" -delete
@@ -101,8 +124,22 @@ find %{buildroot} -name "*.la" -delete
 %files -n mingw64-libffi-static
 %{mingw64_libdir}/libffi.a
 
+%files -n ucrt64-libffi
+%license LICENSE
+%{ucrt64_bindir}/libffi-8.dll
+%{ucrt64_includedir}/ffi.h
+%{ucrt64_includedir}/ffitarget.h
+%{ucrt64_libdir}/libffi.dll.a
+%{ucrt64_libdir}/pkgconfig/libffi.pc
+
+%files -n ucrt64-libffi-static
+%{ucrt64_libdir}/libffi.a
+
 
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 3.8.0-2
+- Enable ucrt64 package build
+
 * Fri Sep 18 2026 Sandro Mani <manisandro@gmail.com> - 3.8.0-1
 - Update to 3.8.0
 

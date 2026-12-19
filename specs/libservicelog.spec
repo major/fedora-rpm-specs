@@ -1,6 +1,6 @@
 Name:          libservicelog
-Version:       1.1.19
-Release:       18%{?dist}
+Version:       1.1.20
+Release:       1%{?dist}
 Summary:       Servicelog Database and Library
 
 #v29_notify_gram.c v29_notify_gram.h are GPLv2+
@@ -86,6 +86,9 @@ make check || true
 
 
 %changelog
+* Fri Dec 18 2026 Than Ngo <than@redhat.com> - 1.1.20-1
+- Update to 1.1.20
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.19-18
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

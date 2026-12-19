@@ -1,6 +1,6 @@
 Summary: Chat with your friends on Signal
 Name: flare-im
-Version: 0.22.8
+Version: 0.23.1
 Release: %autorelease
 URL: https://gitlab.com/schmiddi-on-mobile/flare
 Source0: https://gitlab.com/schmiddi-on-mobile/flare/-/archive/%{version}/flare-%{version}.tar.bz2
@@ -26,7 +26,7 @@ BuildRequires: pkgconfig(libadwaita-1)
 BuildRequires: pkgconfig(libspelling-1)
 BuildRequires: pkgconfig(gtksourceview-5)
 # required by spqr crate
-BuildRequires: protobuf-compiler
+BuildRequires: protobuf-devel
 BuildRequires: rust
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch: %{ix86}

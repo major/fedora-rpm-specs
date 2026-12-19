@@ -1,19 +1,19 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 # This package is needed to build ppx_jane, but its tests require ppx_jane.
 # Break the dependency cycle here.
 %bcond test 0
 
 Name:           ocaml-cinaps
 Version:        0.15.1
-Release:        32%{?dist}
+Release:        33%{?dist}
 Summary:        Trivial Metaprogramming tool using the OCaml toplevel
 
 License:        MIT
 URL:            https://github.com/ocaml-ppx/cinaps
 VCS:            git:%{url}.git
 Source:         %{url}/archive/v%{version}/cinaps-%{version}.tar.gz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  help2man
@@ -68,6 +68,9 @@ help2man -N --version-string=%{version} \
 %files devel -f .ofiles-devel
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.15.1-33
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.15.1-32
 - Bump and rebuild
 

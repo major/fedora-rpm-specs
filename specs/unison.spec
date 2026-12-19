@@ -12,7 +12,7 @@ ExcludeArch:    %{ix86}
 
 Name:           unison
 Version:        2.54.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        File Synchronizer
 
 %global         forgeurl https://github.com/bcpierce00/%{name}/
@@ -142,6 +142,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name}-gui.me
 %endif
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 2.54.0-5
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 2.54.0-4
 - OCaml 5.5.1 rebuild
 

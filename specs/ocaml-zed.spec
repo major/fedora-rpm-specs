@@ -7,7 +7,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-zed
 Version:        3.2.3
-Release:        25%{?dist}
+Release:        26%{?dist}
 Summary:        Abstract engine for text editing in OCaml
 
 License:        BSD-3-Clause
@@ -60,6 +60,9 @@ developing applications that use %{name}.
 %files devel -f .ofiles-devel
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 3.2.3-26
+- OCaml 5.5.2 rebuild
+
 * Fri Sep 18 2026 Jerry James <loganjerry@gmail.com> - 3.2.3-25
 - Rebuild for ocaml-uucp and ocaml-uuseg 18.0.0
 

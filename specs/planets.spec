@@ -4,7 +4,7 @@
 
 Name: planets
 Version:  0.1.13
-Release:  55%{?dist}
+Release:  56%{?dist}
 Summary: A celestial simulator  
 
 License: GPL-2.0-or-later
@@ -81,6 +81,9 @@ install -p -m 644 planets.png \
 %{_mandir}/man1/planets.1.gz
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.1.13-56
+- OCaml 5.5.2 rebuild
+
 * Wed Sep 16 2026 Richard W.M. Jones <rjones@redhat.com> - 0.1.13-55
 - OCaml 5.5.1 rebuild
 

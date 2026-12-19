@@ -1,5 +1,5 @@
 Name:           acpica-tools
-Version:        20260930
+Version:        20261217
 Release:        1%{?dist}
 Summary:        ACPICA tools for the development and debug of ACPI tables
 
@@ -194,6 +194,9 @@ fi
 
 
 %changelog
+* Fri Dec 18 2026 Gwyn Ciesla <gwync@protonmail.com> - 20261217-1
+- 20261217
+
 * Wed Sep 30 2026 Gwyn Ciesla <gwync@protonmail.com> - 20260930-1
 - 20260930
 

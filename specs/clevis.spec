@@ -6,7 +6,7 @@
 %global dracut_prio 50
 
 Name:           clevis
-Version:        25
+Version:        26
 Release:        %autorelease
 Summary:        Automated decryption framework
 
@@ -16,9 +16,11 @@ Source0:        https://github.com/latchset/%{name}/releases/download/v%{version
 Source1:        clevis.sysusers
 
 Patch0001:      0001-include-setgroups-and-set-library-as-shared-mod.patch
+Patch0002:      0002-tpm2-hw-test-skip-if-tpm-not-usable.patch
 
 BuildRequires:  git-core
 BuildRequires:  gcc
+BuildRequires:  gcc-c++
 BuildRequires:  meson
 BuildRequires:  asciidoc
 BuildRequires:  ninja-build
@@ -51,7 +53,7 @@ BuildRequires:  pcsc-lite
 BuildRequires:  opensc
 BuildRequires:  socat
 BuildRequires:  lsof
-
+BuildRequires:  libcurl-devel
 
 Requires:       tpm2-tools >= 4.0.0
 Requires:       coreutils
@@ -169,18 +171,21 @@ desktop-file-validate \
 %license COPYING
 %{_datadir}/bash-completion/
 %{_bindir}/%{name}-decrypt-tang
+%{_bindir}/%{name}-decrypt-tang-pqc
 %{_bindir}/%{name}-decrypt-tpm2
 %{_bindir}/%{name}-decrypt-sss
 %{_bindir}/%{name}-decrypt-null
 %{_bindir}/%{name}-decrypt-file
 %{_bindir}/%{name}-decrypt
 %{_bindir}/%{name}-encrypt-tang
+%{_bindir}/%{name}-encrypt-tang-pqc
 %{_bindir}/%{name}-encrypt-tpm2
 %{_bindir}/%{name}-encrypt-sss
 %{_bindir}/%{name}-encrypt-null
 %{_bindir}/%{name}-encrypt-file
 %{_bindir}/%{name}
 %{_mandir}/man1/%{name}-encrypt-tang.1*
+%{_mandir}/man1/%{name}-encrypt-tang-pqc.1*
 %{_mandir}/man1/%{name}-encrypt-tpm2.1*
 %{_mandir}/man1/%{name}-encrypt-sss.1*
 %{_mandir}/man1/%{name}-encrypt-file.1*
@@ -221,6 +226,8 @@ desktop-file-validate \
 %{_prefix}/lib/dracut/modules.d/%{dracut_prio}%{name}-pin-sss/module-setup.sh
 %dir %{_prefix}/lib/dracut/modules.d/%{dracut_prio}%{name}-pin-tang
 %{_prefix}/lib/dracut/modules.d/%{dracut_prio}%{name}-pin-tang/module-setup.sh
+%dir %{_prefix}/lib/dracut/modules.d/%{dracut_prio}%{name}-pin-tang-pqc
+%{_prefix}/lib/dracut/modules.d/%{dracut_prio}%{name}-pin-tang-pqc/module-setup.sh
 %dir %{_prefix}/lib/dracut/modules.d/%{dracut_prio}%{name}-pin-tpm2
 %{_prefix}/lib/dracut/modules.d/%{dracut_prio}%{name}-pin-tpm2/module-setup.sh
 %dir %{_prefix}/lib/dracut/modules.d/%{dracut_prio}%{name}-pin-file

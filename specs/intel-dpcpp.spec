@@ -1,11 +1,11 @@
 %global dpcpp_major 7
 %global dpcpp_minor 2
-%global dpcpp_patch 0
+%global dpcpp_patch 1
 %global llvm_major 23
 %global sycl_major 9
 %global llvm_version_suffix dpcpp%{dpcpp_major}
 #date of the v%%{version} tag commit
-%global sycl_compiler_version 20261014
+%global sycl_compiler_version 20261215
 
 # Private prefix: DPC++ ships its own clang/llvm that must not clash with the
 # system toolchain. The clang driver locates SYCL headers, device libraries
@@ -41,6 +41,15 @@
 %global emhash_commit 5e131ba09a5290823fe71099d9c35eb5df5345b6
 %global ocl_headers_version 2025.07.22
 
+# Koji's distcore identifies the EPEL 10 minor buildroot.
+# We only need to vendor 10.3 for now, 10.4 compiles
+%global vendor_opencl_headers 0
+%if 0%{?rhel} == 10
+%if "%{?distcore}" == ".el10_3"
+%global vendor_opencl_headers 1
+%endif
+%endif
+
 Name:           intel-dpcpp
 Version:        %{dpcpp_major}.%{dpcpp_minor}.%{dpcpp_patch}
 Release:        %autorelease
@@ -48,12 +57,16 @@ Summary:        Intel oneAPI DPC++/SYCL LLVM-based compiler
 
 # LLVM: Apache-2.0 WITH LLVM-exception; vendored bits: MIT (vc-intrinsics,
 # emhash)
-License:        Apache-2.0 WITH LLVM-exception AND MIT AND NCSA%{?rhel: AND Apache-2.0}
+%if %{vendor_opencl_headers}
+License:        Apache-2.0 WITH LLVM-exception AND MIT AND NCSA AND Apache-2.0
+%else
+License:        Apache-2.0 WITH LLVM-exception AND MIT AND NCSA
+%endif
 URL:            https://github.com/intel/llvm
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/llvm-%{version}.tar.gz
 Source10:       https://github.com/intel/vc-intrinsics/archive/%{vc_intrinsics_commit}/vc-intrinsics-%{vc_intrinsics_commit}.tar.gz
 Source11:       https://github.com/ktprime/emhash/archive/%{emhash_commit}/emhash-%{emhash_commit}.tar.gz
-%if 0%{?rhel}
+%if %{vendor_opencl_headers}
 Source13:       https://github.com/KhronosGroup/OpenCL-Headers/archive/v%{ocl_headers_version}/OpenCL-Headers-%{ocl_headers_version}.tar.gz
 %endif
 
@@ -62,6 +75,7 @@ Patch4:         llvm-0001-version-symbols-of-shared-libs.patch
 Patch5:         sycl-0003-fix-ambiguous-ipc-put-calls-with-gcc-16.patch
 Patch6:         sycl-0004-unittests-sfinae-incomplete-not-error.patch
 Patch7:         sycl-0005-load-sycl-jit-from-libsycl-dir.patch
+Patch8:         sycl-0006-fix-invoke-simd-on-aarch64.patch
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -95,7 +109,7 @@ BuildRequires:  parallel-hashmap-devel
 Provides:       bundled(llvm-project) = %{llvm_major}
 Provides:       bundled(vc-intrinsics)
 Provides:       bundled(emhash)
-%if 0%{?rhel}
+%if %{vendor_opencl_headers}
 Provides:       bundled(opencl-headers) = %{ocl_headers_version}
 %endif
 
@@ -206,7 +220,7 @@ Headers, CMake config and pkg-config files for the XPTI framework.
 mkdir -p vendor/{vc-intrinsics,emhash}
 tar -xzf %{SOURCE10} -C vendor/vc-intrinsics --strip-components=1
 tar -xzf %{SOURCE11} -C vendor/emhash --strip-components=1
-%if 0%{?rhel}
+%if %{vendor_opencl_headers}
 mkdir -p vendor/opencl-headers
 tar -xzf %{SOURCE13} -C vendor/opencl-headers --strip-components=1
 cp -p vendor/opencl-headers/LICENSE LICENSE.opencl-headers
@@ -250,7 +264,7 @@ export ASMFLAGS="-fcf-protection"
     -DPRE_RELEASE=0 \
     -DUR_STATIC_LOADER=ON \
     -DUR_USE_EXTERNAL_UMF=ON \
-%if 0%{?rhel}
+%if %{vendor_opencl_headers}
     -DOpenCL_INCLUDE_DIR=$PWD/vendor/opencl-headers \
 %endif
     -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
@@ -430,7 +444,7 @@ LIT_FILTER_OUT+='|esimd|invoke_simd|basic_tests/(interop-level-zero-2020|generic
 %files runtime
 %license llvm/LICENSE.TXT
 %license LICENSE.emhash
-%if 0%{?rhel}
+%if %{vendor_opencl_headers}
 %license LICENSE.opencl-headers
 %endif
 %{_libdir}/libsycl.so.%{sycl_major}

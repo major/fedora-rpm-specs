@@ -22,7 +22,7 @@
 %bcond latex_tests 1
 
 Name:       python-sphinx
-%global     general_version 9.1.0
+%global     general_version 9.2.0
 #global     prerel ...
 %global     upstream_version %{general_version}%{?prerel}
 Version:    %{general_version}%{?prerel:~%{prerel}}
@@ -40,20 +40,6 @@ Source:     %{pypi_source sphinx %{upstream_version}}
 # Allow extra themes to exist. We pull in python3-sphinx-theme-alabaster
 # which causes that test to fail.
 Patch:      sphinx-test_theming.patch
-
-# Fix for test_stemmer failing with Python 3.15+, merged upstream
-Patch:      https://github.com/sphinx-doc/sphinx/pull/14474.patch
-
-# Fix test_gettext_literalblock_additional failure with pytest-xdist:
-# the test used testroot='root' which lacks literalblock.txt
-Patch:      https://github.com/sphinx-doc/sphinx/pull/14507.patch
-
-# Fix tests for Python 3.16 (and Python 3.15.1+, 3.14.8+)
-# https://github.com/sphinx-doc/sphinx/commit/378a332a8f sans CHANGES.rst
-Patch:      378a332a8f.patch
-
-# Tests: adapt HTML escaping to pygments v2.21.0 change-in-behaviour
-Patch:      https://github.com/sphinx-doc/sphinx/commit/b04a21012.patch
 
 # Make the first party extensions optional
 # This removes the runtime dependencies on:
@@ -371,9 +357,6 @@ This package contains documentation in the HTML format.
 %if 0%{?rhel}
 sed -i -e '/pytest-xdist/d' pyproject.toml
 %endif
-
-# sphinx 9.1.0 requires pytest >= 9, which we don't have in Fedora yet
-sed -i '/"pytest>=/ s/>=[^",]*//' pyproject.toml
 
 # docutils moves faster than sphinx
 %pyproject_patch_dependency docutils:drop_upper

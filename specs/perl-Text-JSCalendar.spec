@@ -1,6 +1,6 @@
 Name:           perl-Text-JSCalendar
-Version:        0.11
-Release:        2%{?dist}
+Version:        0.13
+Release:        1%{?dist}
 Summary:        Convert between iCalendar and JSCalendar
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/dist/Text-JSCalendar
@@ -36,7 +36,7 @@ BuildRequires:  perl(JSON::XS)
 BuildRequires:  perl(MIME::Base64)
 BuildRequires:  perl(MIME::Types)
 BuildRequires:  perl(Text::LevenshteinXS) >= 0.03
-BuildRequires:  perl(Text::VCardFast) >= 0.06
+BuildRequires:  perl(Text::VCardFast) >= 0.13
 # Tests:
 BuildRequires:  perl(Encode)
 BuildRequires:  perl(HTTP::Request)
@@ -50,7 +50,7 @@ Requires:       perl(Data::ICal::TimeZone) >= 1.23
 Requires:       perl(DateTime::Format::ICal) >= 0.09
 Requires:       perl(DateTime::Format::ISO8601) >= 0.08
 Requires:       perl(Text::LevenshteinXS) >= 0.03
-Requires:       perl(Text::VCardFast) >= 0.06
+Requires:       perl(Text::VCardFast) >= 0.13
 
 # Remove under-specified dependencies
 %global __requires_exclude %{?__requires_exclude:%{__requires_exclude}|}^perl\\((Data::ICal::TimeZone|DateTime::Format::(ICal|ISO8601)|Text::(LevenshteinXS|VCardFast))\\)$
@@ -109,6 +109,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Fri Dec 18 2026 Michal Josef Špaček <mspacek@redhat.com> - 0.13-1
+- 0.13 bump
+
 * Fri Nov 20 2026 Michal Josef Špaček <mspacek@redhat.com> - 0.11-2
 - Fix dependencies
 

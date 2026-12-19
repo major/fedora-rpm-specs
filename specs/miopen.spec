@@ -44,11 +44,6 @@
 %global pkg_suffix %{nil}
 %global pkg_module default
 %endif
-%if 0%{?suse_version}
-%global miopen_name libMIOpen1%{pkg_suffix}
-%else
-%global miopen_name miopen%{pkg_suffix}
-%endif
 
 %global toolchain rocm
 
@@ -57,17 +52,10 @@
 %global build_cxxflags %(echo %{optflags} | sed -e 's/-fstack-protector-strong/-Xarch_host -fstack-protector-strong/' -e 's/-fcf-protection/-Xarch_host -fcf-protection/' -e 's/-g / /' -e 's/-mtls-dialect=gnu2//')
 
 %bcond_with debug
-%if 0%{?suse_version}
-%if %{without debug}
-%global build_type RELEASE
-%global build_cxxflags %(echo %{optflags} | sed -e 's/-g\\( \\|$\\)/ /')
-%endif
-%else
 %if %{with debug}
 %global build_type DEBUG
 %else
 %global build_type RelWithDebInfo
-%endif
 %endif
 
 # For testing
@@ -113,15 +101,15 @@
 %global cmake_generator %{nil}
 %endif
 
-Name:           %{miopen_name}
+Name:           miopen%{pkg_suffix}
 Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        2%{?dist}
+Release:        %autorelease
 %endif
 Summary:        AMD's Machine Intelligence Library
-License:        MIT AND BSD-2-Clause AND Apache-2.0 AND %{?fedora:LicenseRef-Fedora-Public-Domain}%{?suse_version:SUSE-Public-Domain}
+License:        MIT AND BSD-2-Clause AND Apache-2.0 AND LicenseRef-Fedora-Public-Domain
 # The base license is MIT with a couple of exceptions
 # BSD-2-Clause
 #   driver/mloSoftmaxHost.hpp
@@ -141,17 +129,20 @@ Source1:        %{url}/releases/download/%{pkg_src}/ctest.tar.gz#/ctest-%{versio
 # So we do not thrash memory
 Patch1:         0001-miopen-add-link-and-compile-pools.patch
 
+BuildRequires:  boost-devel
 BuildRequires:  cmake
-BuildRequires:  pkgconfig(eigen3)
 BuildRequires:  gcc-c++
-%if 0%{?fedora} || 0%{?suse_version}
+%if 0%{?fedora}
 BuildRequires:  fdupes
 %endif
 BuildRequires:  fplus-devel
 BuildRequires:  frugally-deep-devel
 BuildRequires:  half-devel
+BuildRequires:  pkgconfig(bzip2)
+BuildRequires:  pkgconfig(eigen3)
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(nlohmann_json)
+BuildRequires:  pkgconfig(sqlite3)
 BuildRequires:  hipblas%{pkg_suffix}-devel
 BuildRequires:  rocblas%{pkg_suffix}-devel
 BuildRequires:  rocm-cmake%{pkg_suffix}
@@ -162,47 +153,19 @@ BuildRequires:  rocm-runtime%{pkg_suffix}-devel
 BuildRequires:  rocm-rpm-macros%{pkg_suffix}
 BuildRequires:  rocrand%{pkg_suffix}-devel
 BuildRequires:  roctracer%{pkg_suffix}-devel
-BuildRequires:  pkgconfig(sqlite3)
 BuildRequires:  zlib-devel
 
-%if 0%{?suse_version}
-BuildRequires:  libbz2-devel
-BuildRequires:  libzstd-devel-static
-%if 0%{?suse_version} < 1600
-BuildRequires:  libboost_filesystem1_75_0-devel
-BuildRequires:  libboost_system1_75_0-devel
-%else
-BuildRequires:  libboost_filesystem-devel
-%endif
-%else
-BuildRequires:  boost-devel
-BuildRequires:  pkgconfig(bzip2)
-%endif
-
 %if %{with test}
-%if 0%{?suse_version}
-BuildRequires:  gmock
-BuildRequires:  gtest
-%else
 BuildRequires:  gmock-devel
 BuildRequires:  gtest-devel
-%endif
 %endif
 
 %if %{with ninja}
-%if 0%{?fedora} || 0%{?rhel}
 BuildRequires:  ninja-build
-%endif
-%if 0%{?suse_version}
-BuildRequires:  ninja
-%define __builder ninja
-%endif
 %endif
 
 BuildRequires:  gmock-devel
 BuildRequires:  gtest-devel
-
-Provides:       miopen%{pkg_suffix} = %{version}-%{release}
 
 # MIOpen compiles on the fly, so it needs ROCm devel at runtime
 # This rpmlint
@@ -231,7 +194,6 @@ AMD's library for high performance machine learning primitives.
 %package devel
 Summary: Libraries and headers for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-Provides:       miopen%{pkg_suffix}-devel = %{version}-%{release}
 
 %description devel
 %{summary}
@@ -324,8 +286,6 @@ fi
 LINK_MEM=32
 LINK_JOBS=`eval "expr 1 + ${MEM_GB} / ${LINK_MEM}"`
 
-%{?suse_version:%{?build_cxxflags:CXXFLAGS="%{build_cxxflags}"}}
-
 %cmake %{cmake_generator} \
        -DCMAKE_C_COMPILER=%rocmllvm_bindir/amdclang \
        -DCMAKE_CXX_COMPILER=%rocmllvm_bindir/amdclang++ \
@@ -358,22 +318,14 @@ LINK_JOBS=`eval "expr 1 + ${MEM_GB} / ${LINK_MEM}"`
 %cmake_build
 
 %if %{with test}
-%if 0%{?suse_version}
-%cmake_build tests
-%else
 %cmake_build -t tests
-%endif
 %endif
 
 %if %{with test}
 %if %{with check}
 %check
 find . -name 'libMIOpen.so.1'
-%if 0%{?suse_version}
-export LD_LIBRARY_PATH=${PWD}/%{__builddir}/lib:$LD_LIBRARY_PATH
-%else
 export LD_LIBRARY_PATH=${PWD}/%{_vpath_builddir}/lib:$LD_LIBRARY_PATH
-%endif
 %ctest
 %endif
 %endif
@@ -384,13 +336,8 @@ export LD_LIBRARY_PATH=${PWD}/%{_vpath_builddir}/lib:$LD_LIBRARY_PATH
 # Extra license
 rm -f %{buildroot}%{pkg_prefix}/share/doc/miopen-hip/LICENSE.md
 
-%if 0%{?fedora} || 0%{?suse_version}
+%if 0%{?fedora}
 %fdupes %{buildroot}%{pkg_prefix}
-%endif
-
-%if 0%{?suse_version}
-%post -p /sbin/ldconfig
-%postun -p /sbin/ldconfig
 %endif
 
 %files
@@ -410,126 +357,4 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/miopen-hip/LICENSE.md
 %endif
 
 %changelog
-* Mon Dec 14 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
-- Disable device debugging
-
-* Sun Nov 29 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sun Oct 11 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Mon Sep 21 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Sun Aug 9 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Thu Apr 16 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.1-2
-- Change --with gitcommit to preview
-
-* Tue Mar 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.1-1
-- Update to 7.2.1
-
-* Tue Feb 17 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Cleanup specfile
-
-* Tue Feb 10 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Fri Jan 30 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.0-6
-- requires gcc-c++
-
-* Fri Jan 16 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.0-5
-- Rebuild for boost 1.90
-
-* Mon Jan 12 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.0-4
-- Fix --with check
-
-* Tue Dec 23 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-3
-- Add --with compat
-
-* Sat Nov 22 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Remove dir tags
-
-* Sat Nov 1 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Sun Sep 21 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Thu Aug 28 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-10
-- Add Fedora copyright
-
-* Sun Aug 10 2025 Egbert Eich <eich@suse.com> - 6.4.0-9
-- Fix build for older SUSE enterprise versions.
-- Add calls to ldconfig for SUSE.
-- Replace an unknown license string at SUSE.
-- Fix buildinfo and compiler flags handling for SUSE.
-
-* Fri Aug 8 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-8
-- Uses hip and rocrand devel at runtime.
-- Cleanup dupes
-
-* Wed Jul 30 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-7
-- Remove -mtls-dialect cflag
-
-* Thu Jul 24 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Fri Jun 6 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-5
-- Improving testing on suse
-
-* Mon May 12 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-4
-- Cleanup module build
-
-* Fri May 9 2025 Tim Flink <tflink@fedoraproject.org> - 6.4.0-3
-- use ninja-build for epel builds
-
-* Thu May 1 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-2
-- Fix dir ownerships
-
-* Fri Apr 18 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Thu Apr 17 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-6
-- Merge suse/fedora changes
-
-* Tue Apr 15 2025 Christian Goll <cgoll@suse.com> - 6.3.2-5
-- Explicit boost dependency and shared lib for 15.6
-
-* Tue Apr 15 2025 Christian Goll <cgoll@suse.com> - 6.3.2-4
-- Fix 15.6 build
-
-* Thu Apr 10 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-3
-- Reenable ninja
-
-* Sun Feb 16 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-2
-- Remove multi build
-
-* Wed Jan 29 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.2-1
-- Update to 6.3.2
-
-* Tue Jan 28 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.1-4
-- multithread compress
-
-* Fri Jan 17 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Wed Jan 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.1-2
-- build requires gcc-c++
-
-* Mon Dec 23 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.1-1
-- Update to 6.3.1
-
-* Wed Dec 11 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Mon Dec 2 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-5
-- Build on TW
-- Use manual release and changelog
-
-
+%autochangelog

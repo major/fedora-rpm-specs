@@ -19,16 +19,16 @@
 # After 40-smbclient.ini, see https://jira.mongodb.org/browse/PHPC-658
 %global ini_name          50-%{pecl_name}.ini
 
-%global upstream_version  2.5.10
+%global upstream_version  2.6.0
 #global upstream_prever   RC1
 #global upstream_lower    ~rc1
 
 # Required versions from config.m4
-%global minimal_libmongo  2.5.10
+%global minimal_libmongo  2.6.0
 %global minimal_libcrypt  1.21.3
 
 # Build dependencies
-%global system_libmongo   2.5
+%global system_libmongo   2.6
 %global system_libcrypt   1.21
 
 # Github forge
@@ -41,7 +41,7 @@ Name:           php-pecl-%{pecl_name}2
 Summary:        MongoDB driver for PHP version 2
 License:        Apache-2.0
 Version:        %{upstream_version}%{?upstream_lower}
-Release:        2%{?dist}
+Release:        1%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 Source0:        %{forgesource}
@@ -49,7 +49,7 @@ Source0:        %{forgesource}
 ExcludeArch:    %{ix86}
 
 BuildRequires:  gcc
-BuildRequires:  php-devel >= 8.1
+BuildRequires: (php-devel >= 8.2 with php-devel < 8.7)
 BuildRequires:  php-json
 BuildRequires:  pkgconfig(bson2)          >= %{system_libmongo}
 BuildRequires:  pkgconfig(mongoc2)        >= %{system_libmongo}
@@ -166,6 +166,9 @@ TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{pecl_name}.so" \
 
 
 %changelog
+* Fri Dec 18 2026 Remi Collet <remi@remirepo.net> - 2.6.0-1
+- update to 2.6.0
+
 * Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 2.5.10-2
 - Rebuild for https://fedoraproject.org/wiki/Changes/php86
 

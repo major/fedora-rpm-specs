@@ -5,7 +5,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-xmlrpc-light
 Version:        0.6.1
-Release:        92%{?dist}
+Release:        93%{?dist}
 Summary:        OCaml library for writing XML-RPC clients and servers
 License:        LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception
 
@@ -90,6 +90,9 @@ mkdir -p $OCAMLFIND_DESTDIR
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.6.1-93
+- OCaml 5.5.2 rebuild
+
 * Wed Sep 16 2026 Richard W.M. Jones <rjones@redhat.com> - 0.6.1-92
 - OCaml 5.5.1 rebuild
 

@@ -6,7 +6,7 @@
 %undefine _debugsource_packages
 
 Name:           igt-gpu-tools
-Version:        2.6
+Version:        2.7
 Release:        %autorelease
 Summary:        Test suite and tools for DRM drivers
 
@@ -56,13 +56,13 @@ Summary:        Test suite and tools for DRM drivers
 License:        (MIT AND ISC) AND (GPL-1.0-or-later WITH Linux-syscall-note) AND (GPL-2.0-only OR MIT) AND (GPL-2.0-only WITH Linux-syscall-note OR MIT) AND GPL-2.0-or-later WITH Linux-syscall-note AND HPND-sell-variant AND ICU AND ISC AND (MIT AND LGPL-3.0-or-later) AND X11
 URL:            https://gitlab.freedesktop.org/drm/igt-gpu-tools
 
+Patch1:         0001-meson-use-add_project_link_arguments-for-lazy-resol.patch
+
 %if 0%{?gitdate}
 Source0:        igt-gpu-tools-%{gitdate}.tar.bz2
 %else
 Source0:        https://www.x.org/archive/individual/app/%{name}-%{version}.tar.xz
 %endif
-
-Patch0:         amd_basic-fix-riscv64-pause.patch
 
 %global provobs_version 2.99.917-42.20180618
 Provides:       xorg-x11-drv-intel-devel = %{provobs_version}
@@ -88,6 +88,7 @@ BuildRequires:  pkgconfig(libkmod)
 BuildRequires:  pkgconfig(liboping)
 BuildRequires:  pkgconfig(libproc2)
 BuildRequires:  pkgconfig(libudev)
+BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(pciaccess) >= 0.10
 BuildRequires:  pkgconfig(pixman-1)
 BuildRequires:  pkgconfig(valgrind)
@@ -121,6 +122,7 @@ Documentation for igt-gpu-tools
 
 %package devel
 Summary:        Development files for igt-gpu-tools
+Requires:       %{name} = %{version}-%{release}
 
 %description devel
 Development files for compiling against certain tools provided by
@@ -128,12 +130,6 @@ igt-gpu-tools, such as i915-perf.
 
 %prep
 %autosetup -p1
-# Panthor lacks big-endian support and has no Meson toggle.
-# Strip it from the build files entirely for s390x and ppc64:
-%ifarch s390x ppc64 ppc64le
-sed -i -e "/panthor/d" lib/meson.build
-sed -i -e "/panthor/d" tests/meson.build
-%endif
 
 %build
 %if 0%{?rhel}
@@ -157,12 +153,12 @@ sed -i -e "/panthor/d" tests/meson.build
 #   causes some of igt's symbols to be resolved in the wrong order, resulting in
 #   certain runtime function resolvers (e.g. __attribute__((ifunc))) attempting
 #   to call functions which have not been resolved yet - causing everything to
-#   segfault. Because of this, we specify "-Dc_link_args=-z lazy" to force lazy
-#   symbol resolution.
+#   segfault. Because of this, we force lazy symbol resolution via
+#   add_project_link_arguments() in Patch1. Passing -Dc_args/-Dc_link_args on
+#   the command line would replace the distro CFLAGS/LDFLAGS and drop -g and
+#   the hardened linker flags.
 %meson \
-        -Dc_args="-Wno-array-bounds" \
         -Db_ndebug=false \
-        -Dc_link_args="-z lazy" \
         -Doverlay=disabled \
         -Dlibunwind=%{with_libunwind}
 %meson_build

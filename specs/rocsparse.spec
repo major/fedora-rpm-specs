@@ -167,7 +167,6 @@ BuildRequires:  rocblas%{pkg_suffix}-devel
 BuildRequires:  ninja-build
 %endif
 
-Provides:       rocsparse%{pkg_suffix} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
 Requires:       rocm-hip%{pkg_suffix}
 Requires:       rocblas%{pkg_suffix}
@@ -186,7 +185,6 @@ latest discrete GPUs.
 %package devel
 Summary:        Libraries and headers for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-Requires:       rocm-filesystem%{pkg_suffix}
 
 %description devel
 %{summary}
@@ -195,7 +193,6 @@ Requires:       rocm-filesystem%{pkg_suffix}
 %package test
 Summary:        Tests for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-Requires:       rocm-filesystem%{pkg_suffix}
 
 %description test
 %{summary}

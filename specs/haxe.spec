@@ -6,7 +6,7 @@ ExcludeArch: %{ix86}
 
 Name:           haxe
 Version:        4.3.7
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        Multi-target universal programming language
 
 # As described in https://haxe.org/foundation/open-source.html:
@@ -125,6 +125,9 @@ popd
 %{_datadir}/%{name}/
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 4.3.7-10
+- OCaml 5.5.2 rebuild
+
 * Wed Sep 16 2026 Richard W.M. Jones <rjones@redhat.com> - 4.3.7-9
 - OCaml 5.5.1 rebuild
 

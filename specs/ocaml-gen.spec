@@ -6,7 +6,7 @@
 
 Name:           ocaml-gen
 Version:        1.1
-Release:        22%{?dist}
+Release:        23%{?dist}
 Summary:        Simple, efficient iterators for OCaml
 
 License:        BSD-2-Clause
@@ -56,6 +56,9 @@ developing applications that use %{name}.
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.1-23
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1.1-22
 - OCaml 5.5.1 rebuild
 

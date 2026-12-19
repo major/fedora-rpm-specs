@@ -1,5 +1,7 @@
+%bcond_without tests
+
 Name:           modulejail
-Version:        1.6.3
+Version:        1.6.4
 Release:        %{autorelease}
 Summary:        Shrink Linux kernel-module attack surface
 
@@ -23,6 +25,13 @@ Source2:        https://github.com/jnuyens.gpg
 
 BuildArch:      noarch
 BuildRequires:  openpgpverify
+%if %{with tests}
+BuildRequires:  curl
+BuildRequires:  diffutils
+BuildRequires:  gawk
+BuildRequires:  jq
+BuildRequires:  mandoc
+%endif
 Requires:       coreutils
 Requires:       findutils
 Requires:       gawk
@@ -53,18 +62,27 @@ blacklist file.}
 %build
 sed -i 's/__VERSION__/%{version}/' man/modulejail.8.in
 sed -i "s/__DATE__/$(date -u -d @${SOURCE_DATE_EPOCH} +%Y-%m-%d)/" man/modulejail.8.in
-# Updates are shipped via dnf
-sed -i 's/^UPDATE_CHECK_DEFAULT=1$/UPDATE_CHECK_DEFAULT=0/' modulejail
 
 
 %install
 install -Dm755 modulejail   %{buildroot}%{_bindir}/modulejail
+# Updates are shipped via dnf
+sed -i 's/^UPDATE_CHECK_DEFAULT=1$/UPDATE_CHECK_DEFAULT=0/' %{buildroot}%{_bindir}/modulejail
 install -Dm644 man/modulejail.8.in %{buildroot}%{_mandir}/man8/modulejail.8
 # Stage the dracut strip hook so the package owns it (see gh #19 and
 # docs/DEFENSE-IN-DEPTH.md). It keeps the blacklist out of rebuilt
 # initramfs images; dracut picks it up on the next kernel install.
 ./modulejail --install-initramfs-hook --initramfs-builder dracut --destdir %{buildroot}
 
+
+%check
+%if %{with tests}
+# 1.6.3: a preexisting hook can cause a false failure.
+# Fixed upstream in 1.6.4; remove this exclusion when taking the fix:
+# https://github.com/jnuyens/modulejail/commit/e1d1dfd1fa9421c2a3be4d11bee286fc7fe15524
+rm -f tests/cases/install-initramfs-hook-dracut-dry-run.sh
+sh tests/run-fixtures.sh --only-host-local
+%endif
 
 %files
 %license LICENSE

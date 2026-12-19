@@ -137,8 +137,13 @@ BuildRequires:  clang%{?llvm_compat}-devel >= 17
 BuildRequires:  llvm%{?llvm_compat}-devel
 %endif
 
-# System libraries
+# Linker: use the default system linker on aarch64 to investigate missing BTI
+# and GNU property notes reported by annocheck.
+%ifnarch aarch64
 BuildRequires:  mold
+%endif
+
+# System libraries
 BuildRequires:  pkgconfig(blosc)
 BuildRequires:  pkgconfig(eigen3)
 BuildRequires:  pkgconfig(epoxy) >= 1.5.10
@@ -293,7 +298,8 @@ BuildRequires:  cmake(meshoptimizer)
 BuildRequires:  metis-devel
 BuildRequires:  opensubdiv-devel >= 3.4.4
 %if %{with openshading}
-# Use oslc compiler
+# Blender invokes the OSL shader compiler during the build.
+BuildRequires:  %{_bindir}/oslc
 BuildRequires:  OpenImageIO-plugin-osl
 BuildRequires:  openshadinglanguage-common-headers >= 1.13.4
 BuildRequires:  pkgconfig(oslcomp) >= 1.13.4
@@ -456,6 +462,12 @@ export HIP_PATH HIP_CLANG_PATH
     -DCMAKE_SKIP_RPATH=ON \
     -DPYTHON_VERSION=%{python3_version} \
     -DWITH_COMPILER_CCACHE=OFF \
+%ifarch aarch64
+    -DWITH_LINKER_MOLD=OFF \
+    -DWITH_LINKER_LLD=OFF \
+%else
+    -DWITH_LINKER_MOLD=ON \
+%endif
     -DWITH_CLANG=%{with clang} \
     -DWITH_CYCLES=%{cyclesflag} \
     -DWITH_EMBREE=%{with embree} \

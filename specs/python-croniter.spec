@@ -2,7 +2,7 @@
 %global pypi_name croniter
 
 Name:           python-%{pypi_name}
-Version:        7.0.0
+Version:        8.0.0
 Release:        %autorelease
 Summary:        Iteration for datetime object with cron like format
 

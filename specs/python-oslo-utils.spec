@@ -135,6 +135,7 @@ mv %{buildroot}%{python3_sitelib}/oslo_utils/locale %{buildroot}%{_datadir}/loca
 
 
 %check
+%pyproject_verify_license
 %if 0%{?fedora} || 0%{?epel} || 0%{?eln}
 # eventlet is not yet supported on python 3.13 and it's not used in openstack clients
 rm oslo_utils/tests/test_eventletutils.py

@@ -5,7 +5,7 @@
 %global giturl  https://github.com/ocurrent/ocaml-version
 
 Name:           ocaml-version
-Version:        4.1.4
+Version:        4.1.6
 Release:        %autorelease
 Summary:        Manipulate, parse and generate OCaml compiler version strings
 

@@ -7,7 +7,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-camomile
 Version:        2.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Unicode library for OCaml
 
 # LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception: the project as a whole
@@ -94,6 +94,9 @@ sed -i '\@%{_datadir}@d' .ofiles
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 2.1.0-2
+- OCaml 5.5.2 rebuild
+
 * Thu Sep 17 2026 Jerry James <loganjerry@gmail.com> - 2.1.0-1
 - Version 2.1.0
 - Drop upstreamed dune 3.24 patch

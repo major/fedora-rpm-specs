@@ -3,7 +3,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-ocamlnet
 Version:        4.1.9
-Release:        36%{?dist}
+Release:        37%{?dist}
 Summary:        Network protocols for OCaml
 License:        BSD-3-Clause
 
@@ -268,6 +268,9 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/ocaml/rpc-generator/dummy.mli
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 4.1.9-37
+- OCaml 5.5.2 rebuild
+
 * Wed Sep 16 2026 Richard W.M. Jones <rjones@redhat.com> - 4.1.9-36
 - Add patch for nettle v4 support (RHBZ#2535189)
 

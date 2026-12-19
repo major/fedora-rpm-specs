@@ -55,7 +55,7 @@
 
 Name:           nbdkit
 Version:        1.49.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        NBD server
 
 License:        BSD-3-Clause
@@ -1586,6 +1586,9 @@ fi
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.49.6-2
+- OCaml 5.5.2 rebuild
+
 * Tue Dec 08 2026 Richard W.M. Jones <rjones@redhat.com> - 1.49.6-1
 - New upstream development version 1.49.6
 

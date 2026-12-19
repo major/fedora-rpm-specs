@@ -19,7 +19,7 @@ ExcludeArch: %{ix86}
 Name:    kalzium
 Summary: Periodic Table of Elements
 Version: 26.12.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 License: GPL-2.0-or-later
 URL:     https://invent.kde.org/education/kalzium
@@ -151,6 +151,9 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.kalzium_c
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 26.12.0-2
+- OCaml 5.5.2 rebuild
+
 * Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
 - 26.12.0
 

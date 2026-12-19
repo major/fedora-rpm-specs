@@ -9,7 +9,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-result
 Version:        1.5
-Release:        36%{?dist}
+Release:        37%{?dist}
 Summary:        Compat result type
 
 License:        BSD-3-Clause
@@ -45,6 +45,9 @@ files for developing applications that use %{name}.
 %license LICENSE.md
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.5-37
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 1.5-36
 - OCaml 5.5.1 rebuild
 

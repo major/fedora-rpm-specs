@@ -49,12 +49,6 @@
 %global skip_install_rpath ON
 %endif
 
-%if 0%{?suse_version}
-%global pkg_name %{NAME}-libs
-%else
-%global pkg_name %{NAME}
-%endif
-
 %global toolchain rocm
 # hipcc does not support some clang flags
 %global build_cxxflags %(echo %{optflags} | sed -e 's/-fstack-protector-strong/-Xarch_host -fstack-protector-strong/' -e 's/-fcf-protection/-Xarch_host -fcf-protection/' -e 's/-mtls-dialect=gnu2//')
@@ -83,7 +77,7 @@
 %global _gpu_list gfx1100
 
 # Use ninja if it is available
-%if 0%{?fedora} || 0%{?suse_version}
+%if 0%{?fedora}
 %bcond_without ninja
 %else
 %bcond_with ninja
@@ -100,7 +94,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        1%{?dist}
+Release:        %autorelease
 %endif
 
 Summary:        Next generation library for iterative sparse solvers for ROCm platform
@@ -125,30 +119,14 @@ BuildRequires:  rocrand%{pkg_suffix}-devel
 BuildRequires:  rocsparse%{pkg_suffix}-devel
 
 %if %{with test}
-%if 0%{?suse_version}
-BuildRequires:  gtest
-%else
 BuildRequires:  gtest-devel
-%endif
 %endif
 
 %if %{with ninja}
-%if 0%{?fedora}
 BuildRequires:  ninja-build
 %endif
-%if 0%{?suse_version}
-BuildRequires:  ninja
-%define __builder ninja
-%endif
-%endif
 
-Provides:       rocalution%{pkg_suffix} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
-
-%if 0%{?suse_version}
-# Got the name wrong
-Obsoletes:      libalution1 <= 6.4.1
-%endif
 
 # Only x86_64 works right now:
 ExclusiveArch:  x86_64
@@ -167,20 +145,9 @@ Host
 * HIP: Designed for ROCm-compatible devices
 * MPI: Designed for multi-node clusters and multi-GPU setups
 
-%if 0%{?suse_version}
-%package -n %{pkg_name}
-Summary:        Runtime for %{name}
-
-%description -n %{pkg_name}
-%summary
-
-%ldconfig_scriptlets -n %{pkg_name}
-%endif
-
 %package devel
 Summary: Libraries and headers for %{name}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
-Provides:       rocalution%{pkg_suffix}-devel = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
 
 %description devel
@@ -189,7 +156,7 @@ Requires:       rocm-filesystem%{pkg_suffix}
 %if %{with test}
 %package test
 Summary:        Tests for %{name}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
 
 %description test
@@ -198,12 +165,6 @@ Requires:       rocm-filesystem%{pkg_suffix}
 
 %prep
 %autosetup -p3 -n %{upstreamname}
-
-%if 0%{?suse_version}
-# On TW
-# /usr/include/gtest/internal/gtest-port.h:273:2: error: C++ versions less than C++17 are not supported.
-sed -i -e 's@set(CMAKE_CXX_STANDARD 14)@set(CMAKE_CXX_STANDARD 17)@' clients/CMakeLists.txt
-%endif
 
 # rocalution.x86_64: E: undefined-non-weak-symbol /usr/lib64/librocalution_hip.so.1.0.0 _ZNK10rocalution10BaseVectorIdE5CheckEv	(/usr/lib64/librocalution_hip.so.1.0.0)
 # Need to add -lrocalution to link
@@ -257,7 +218,7 @@ chrpath -r %{pkg_prefix}/%{pkg_libdir} %{buildroot}%{pkg_prefix}/%{pkg_libdir}/l
 chrpath -r %{pkg_prefix}/%{pkg_libdir} %{buildroot}%{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}_hip.so.%{pkg_library_version}.*
 %endif
 
-%files -n %{pkg_name}
+%files
 %license LICENSE.md
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}{,.*}
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}_hip.so.%{pkg_library_version}{,.*}
@@ -275,99 +236,4 @@ chrpath -r %{pkg_prefix}/%{pkg_libdir} %{buildroot}%{pkg_prefix}/%{pkg_libdir}/l
 %endif
 
 %changelog
-* Sat Nov 28 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Sat Oct 10 2026 Tom Rix <Tom.Rix@amd.com> 10.1.0-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> 10.0.0-1
-- Update to 10.0
-
-* Sat Aug 8 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Sat Jun 20 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- merge compat changes
-
-* Tue Apr 21 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Generate suse package name
-
-* Mon Feb 16 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Cleanup specfile
-
-* Thu Jan 29 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Mon Dec 22 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-3
-- Add --with compat
-
-* Thu Nov 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Remove dir tags
-
-* Fri Oct 31 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Sat Sep 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Wed Aug 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-9
-- Add Fedora copyright
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-8
-- Simplify removal of files
-
-* Thu Aug 14 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-7
-- Build -with test on SUSE
-
-* Wed Aug 6 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-6
-- Default build type RelWithDebInfo
-
-* Wed Jul 30 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-5
-- Remove -mtls-dialect cflag
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.1-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Sun Jun 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-3
-- Remove suse check for ldconfig
-
-* Wed Jun 11 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.1-2
-- Fix suse name
-
-* Thu May 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.1-1
-- Update to 6.4.1
-
-* Fri May 16 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-2
-- Cleanup module build
-
-* Sat Apr 19 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Thu Apr 10 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-6
-- Reenable ninja
-
-* Thu Feb 13 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-5
-- Remove multi build
-- Fix SLE 15.6
-
-* Mon Jan 20 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-4
-- multithread compress
-
-* Sat Jan 18 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.0-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Wed Jan 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- build requires gcc-c++
-
-* Tue Dec 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Sun Nov 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
+%autochangelog

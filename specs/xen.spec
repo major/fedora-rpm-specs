@@ -51,7 +51,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.22.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 # Automatically converted from old format: GPLv2+ and LGPLv2+ and BSD - review is highly recommended.
 License: GPL-2.0-or-later AND LicenseRef-Callaway-LGPLv2+ AND LicenseRef-Callaway-BSD
 URL:     http://xen.org/
@@ -818,6 +818,9 @@ fi
 %{_libexecdir}/xen/tests/*
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 4.22.1-2
+- OCaml 5.5.2 rebuild
+
 * Tue Dec 01 2026 Michael Young <m.a.young@durham.ac.uk> - 4.22.1-1
 - update to xen 4.22.1
   remove patches now included or superceded upstream

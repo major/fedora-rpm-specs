@@ -1,5 +1,5 @@
 Name:           anaconda-webui
-Version:        94
+Version:        95
 Release:        1%{?dist}
 Summary:        Anaconda installer Web interface
 License:        LGPL-2.1-or-later AND MIT
@@ -72,7 +72,7 @@ Provides: bundled(npm(stackframe)) = 1.3.4
 Provides: bundled(npm(stacktrace-gps)) = 3.1.2
 Provides: bundled(npm(stacktrace-js)) = 2.0.2
 Provides: bundled(npm(subscription-manager-cockpit)) = 0.1.0
-Provides: bundled(npm(tabbable)) = 6.5.2
+Provides: bundled(npm(tabbable)) = 6.5.3
 Provides: bundled(npm(throttle-debounce)) = 5.0.2
 Provides: bundled(npm(tslib)) = 2.9.1
 
@@ -176,6 +176,18 @@ desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{buildroot}%{_d
 
 # The changelog is automatically generated and merged
 %changelog
+* Fri Dec 18 2026 Packit <hello@packit.dev> - 95-1
+- accounts: allow form labels to wrap (Resolves: rhbz#2599154)
+- storage: keep unlock dialog open until existing systems are found (Resolves: rhbz#2588717)
+- storage: do not submit the unlock dialog while it is in progress (Resolves: rhbz#2588717)
+- storage: rescan devices when closing the storage editor with the X button (Resolves: rhbz#2542151)
+- storage: find new devices after iSCSI login instead of full rescan
+- storage: Add FCoE target configuration to the WebUI
+- storage: find new devices after FCoE discovery instead of full rescan
+- storage: hide the layout choice when only one scheme is available
+- storage: group the partitioning scheme preview by disk
+- networking: adjust networking iframe styling
+
 * Wed Dec 09 2026 Packit <hello@packit.dev> - 94-1
 - Select the installer browser through an opener package
   https://fedoraproject.org/wiki/Changes/Anaconda_WebUI_Opener

@@ -46,12 +46,6 @@
 %global pkg_suffix %{nil}
 %endif
 
-%if 0%{?suse_version}
-%global pkg_name lib%{pkg_library_name}%{pkg_library_version}%{pkg_suffix}
-%else
-%global pkg_name %{NAME}
-%endif
-
 %global toolchain rocm
 
 # hipcc does not support some clang flags
@@ -92,7 +86,7 @@
 %global __strip %rocmllvm_bindir/llvm-strip
 
 # Use ninja if it is available
-%if 0%{?fedora} || 0%{?suse_version}
+%if 0%{?fedora}
 %bcond_without ninja
 %else
 %bcond_with ninja
@@ -104,16 +98,12 @@
 %global cmake_generator %{nil}
 %endif
 
-%if 0%{?fedora} || 0%{?suse_version}
+%if 0%{?fedora} || 0%{?rhel} > 9
 %global system_sqlite ON
 %else
-%if 0%{?rhel} < 10
 # rhel 9's sqlite is too old, fetch whatever rocfft bundles
 # assumes --enable-network
 %global system_sqlite OFF
-%else
-%global system_sqlite ON
-%endif
 %endif
 
 %global cmake_config \\\
@@ -144,7 +134,7 @@ Version:        %{rocm_version}
 %if %{with preview}
 Release:        0%{?dist}
 %else
-Release:        2%{?dist}
+Release:        %autorelease
 %endif
 Summary:        ROCm Fast Fourier Transforms (FFT) library
 License:        MIT AND BSD-3-Clause
@@ -167,16 +157,11 @@ BuildRequires:  rocm-rpm-macros%{pkg_suffix}
 BuildRequires:  rocm-runtime%{pkg_suffix}-devel
 
 %if %{with test}
-BuildRequires:  rocrand%{pkg_suffix}-devel
 BuildRequires:  fftw-devel
 BuildRequires:  boost-devel
-BuildRequires:  hiprand%{pkg_suffix}-devel
-
-%if 0%{?suse_version}
-BuildRequires:  gtest
-%else
 BuildRequires:  gtest-devel
-%endif
+BuildRequires:  hiprand%{pkg_suffix}-devel
+BuildRequires:  rocrand%{pkg_suffix}-devel
 
 # rocfft-test compiles some things and requires rocm-hip-devel
 Requires:  rocm-hip%{pkg_suffix}-devel
@@ -184,24 +169,13 @@ Requires:  rocm-hip%{pkg_suffix}-devel
 %endif
 
 %if %{with doc}
-%if 0%{?suse_version}
-BuildRequires:  %{python_module Sphinx}
-%else
 BuildRequires:  python3dist(sphinx)
-%endif
 %endif
 
 %if %{with ninja}
-%if 0%{?fedora}
 BuildRequires:  ninja-build
 %endif
-%if 0%{?suse_version}
-BuildRequires:  ninja
-%define __builder ninja
-%endif
-%endif
 
-Provides:       rocfft%{pkg_suffix} = %{version}-%{release}
 Requires:       rocm-filesystem%{pkg_suffix}
 Requires:       rocm-runtime%{pkg_suffix}
 
@@ -211,20 +185,9 @@ ExclusiveArch:  x86_64
 %description
 A library for computing Fast Fourier Transforms (FFT), part of ROCm.
 
-%if 0%{?suse_version}
-%package -n %{pkg_name}
-Summary:        Shared libraries for %{name}
-
-%description -n %{pkg_name}
-%{summary}
-
-%ldconfig_scriptlets -n %{pkg_name}
-%endif
-
 %package devel
 Summary:        The rocFFT development package
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
-Requires:       rocm-filesystem%{pkg_suffix}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       rocm-hip%{pkg_suffix}-devel
 
 %description devel
@@ -233,8 +196,7 @@ The rocFFT development package.
 %if %{with test}
 %package test
 Summary:        Tests for %{name}
-Requires:       %{pkg_name}%{?_isa} = %{version}-%{release}
-Requires:       rocm-filesystem%{pkg_suffix}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description test
 %{summary}
@@ -277,15 +239,11 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/rocfft/LICENSE.md
 %check
 %if %{with test}
 %if %{with check}
-%if 0%{?suse_version}
-%{__builddir}/clients/staging/rocfft-test
-%else
 %{_vpath_builddir}/clients/staging/rocfft-test
 %endif
 %endif
-%endif
 
-%files -n %{pkg_name}
+%files
 %doc README.md
 %license LICENSE.md
 %{pkg_prefix}/%{pkg_libdir}/lib%{pkg_library_name}.so.%{pkg_library_version}{,.*}
@@ -301,159 +259,4 @@ rm -f %{buildroot}%{pkg_prefix}/share/doc/rocfft/LICENSE.md
 %endif
 
 %changelog
-* Tue Dec 15 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-2
-- Remove device debugging
-
-* Fri Nov 27 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
-- Update to 10.2
-
-* Fri Oct 9 2026 Tom Rix <Tom.Rix@amd.com> - 10.1.0-1
-- Update to 10.1
-
-* Sun Sep 20 2026 Tom Rix <Tom.Rix@amd.com> - 10.0.0-1
-- Update to 10.0
-
-* Wed Aug 19 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-2
-- Fix build on RHEL
-
-* Fri Aug 7 2026 Tom Rix <Tom.Rix@amd.com> - 7.14.0-1
-- Update to 7.14
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.2.0-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Wed Jun 3 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-8
-- merge compat changes
-
-* Wed May 27 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-7
-- Explicitly license smoke tests 0BSD
-- Smoke test not part of srpm so remove from license tag
-
-* Mon Apr 20 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-6
-- Generate suse package name
-
-* Tue Apr 14 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-5
-- Fix fedora sqlite
-
-* Wed Apr 8 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-4
-- Build on rhel 9
-
-* Fri Mar 6 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-3
-- Change --with gitcommit to preview
-
-* Fri Feb 13 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-2
-- Update license
-
-* Sat Jan 24 2026 Tom Rix <Tom.Rix@amd.com> - 7.2.0-1
-- Update to 7.2.0
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.1.0-7
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Mon Jan 5 2026 Tom Rix <Tom.Rix@amd.com> - 7.1.0-6
-- Remove omp tests
-
-* Wed Dec 17 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-5
-- Add -with compat
-- Remove -with generic
-
-* Wed Nov 19 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-4
-- Remove dir tags
-
-* Wed Nov 12 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-3
-- Rebuild for gfx1036
-
-* Wed Nov 5 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-2
-- Remove sqlite version check
-
-* Thu Oct 30 2025 Tom Rix <Tom.Rix@amd.com> - 7.1.0-1
-- Update to 7.1.0
-
-* Sun Oct 26 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.2-2
-- better handling of shared library on opensuse
-
-* Fri Oct 10 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.2-1
-- Update to 7.0.2
-
-* Mon Oct 6 2025 Tim Flink <tflink@fedoraproject.org> - 7.0.1-9
-- require rocm-omp-devel for test subpackage
-- re-enable omp tests for test subpackage builds
-
-* Thu Sep 25 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-8
-- require a new rocm-runtime
-
-* Tue Sep 23 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-7
-- Rebuild
-
-* Sat Sep 20 2025 Tom Rix <Tom.Rix@amd.com> - 7.0.1-1
-- Update to 7.0.1
-
-* Mon Aug 25 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-6
-- Simplify file removal
-
-* Fri Aug 15 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-5
-- Remove buildrequires hipcc-libomp-devel
-
-* Fri Aug 8 2025 Egbert Eich <eich@suse.com> - 6.4.2-4
-- Adjust python dependency for SUSE.
-
-* Mon Jul 28 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.2-3
-- Remove experimental gfx950
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 6.4.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Tue Jul 22 2025 Jeremy Newton <alexjnewt at hotmail dot com> - 6.4.2-1
-- Update to 6.4.2
-
-* Tue Jun 10 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-6
-- Remove suse check for using ldconfig
-
-* Mon May 12 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-5
-- Fix gfx950 mock build
-
-* Sun May 11 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-4
-- Add experimental gfx950
-
-* Sun Apr 27 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-3
-- Improve testing on suse
-
-* Sat Apr 26 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-2
-- Add generic gpus
-
-* Sat Apr 19 2025 Tom Rix <Tom.Rix@amd.com> - 6.4.0-1
-- Update to 6.4.0
-
-* Sun Apr 13 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-10
-- Remove global rocfft_version
-
-* Thu Apr 10 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-9
-- Reenable ninja
-
-* Fri Apr 4 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-8
-- Work around old gcc for rhel 9
-
-* Thu Apr 3 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-7
-- Remove sqlite version check for ol9
-
-* Fri Feb 14 2025 Christoph Junghans <junghans@votca.org> - 6.3.0-6
-- Add missing dep on rocm-hic-devel
-
-* Wed Feb 12 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-5
-- Fix provides
-
-* Tue Feb 11 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-4
-- Remove multi build
-- Fix SLE 15.6
-
-* Mon Jan 20 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-3
-- multithread compress
-
-* Tue Jan 14 2025 Tom Rix <Tom.Rix@amd.com> - 6.3.0-2
-- build requires gcc-c++
-
-* Sun Dec 8 2024 Tom Rix <Tom.Rix@amd.com> - 6.3.0-1
-- Update to 6.3
-
-* Sun Nov 10 2024 Tom Rix <Tom.Rix@amd.com> - 6.2.1-1
-- Stub for tumbleweed
+%autochangelog

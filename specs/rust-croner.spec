@@ -5,7 +5,7 @@
 %global crate croner
 
 Name:           rust-croner
-Version:        4.0.0
+Version:        4.0.3
 Release:        %autorelease
 Summary:        Rust library designed for parsing and evaluating cron patterns
 
@@ -13,8 +13,10 @@ License:        MIT
 URL:            https://crates.io/crates/croner
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * relax chrono-tz dependency from 0.10.4 to >=0.10,<0.13
+# * relax chrono-tz dependency from 0.10.4 to 0.10.3:
+#   https://bugzilla.redhat.com/show_bug.cgi?id=2379669
 # * drop criterion dependency
+# * allow rstest through 0.29: https://github.com/Hexagon/croner-rust/pull/104
 Patch:          croner-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

@@ -1,6 +1,6 @@
 Name:           perl-Template-Toolkit
 Version:        3.107
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Template processing system
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            http://www.template-toolkit.org/
@@ -46,8 +46,10 @@ BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(Text::Wrap)
 # Tests:
 BuildRequires:  perl(Carp)
+BuildRequires:  perl(CPAN::Meta::YAML)
 BuildRequires:  perl(File::Copy)
 BuildRequires:  perl(File::Spec::Functions)
+BuildRequires:  perl(Hash::Util::FieldHash)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Tie::Array)
 BuildRequires:  perl(Tie::Hash)
@@ -125,6 +127,9 @@ make test
 
 
 %changelog
+* Fri Dec 18 2026 Xavier Bachelot <xavier@bachelot.org> - 3.107-2
+- Add missing test dependencies
+
 * Thu Dec 17 2026 Tom Callaway <spot@fedoraproject.org> - 3.107-1
 - update to 3.107
 

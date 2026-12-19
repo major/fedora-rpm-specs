@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 Name:           ocaml-ppx-cold
 Version:        0.17.0
 Release:        %autorelease
@@ -10,6 +7,9 @@ License:        MIT
 URL:            https://github.com/janestreet/ppx_cold
 VCS:            git:%{url}.git
 Source:         %{url}/archive/v%{version}/ppx_cold-%{version}.tar.gz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildRequires:  ocaml >= 5.1.0

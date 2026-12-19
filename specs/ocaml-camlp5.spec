@@ -8,8 +8,8 @@ ExcludeArch: %{ix86}
 %global giturl  https://github.com/camlp5/camlp5
 
 Name:           ocaml-camlp5
-Version:        8.05.02
-Release:        3%{?dist}
+Version:        8.05.04
+Release:        1%{?dist}
 Summary:        Preprocessor and pretty printer for OCaml
 
 License:        BSD-3-Clause
@@ -114,6 +114,9 @@ make -C test all
 
 
 %changelog
+* Wed Dec 02 2026 Jerry James <loganjerry@gmail.com> - 8.05.04-1
+- Version 8.05.04
+
 * Wed Sep 16 2026 Richard W.M. Jones <rjones@redhat.com> - 8.05.02-3
 - OCaml 5.5.1 rebuild
 

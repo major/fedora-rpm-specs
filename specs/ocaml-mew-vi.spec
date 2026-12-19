@@ -4,7 +4,7 @@
 
 Name:           ocaml-mew-vi
 Version:        0.5.0
-Release:        39%{?dist}
+Release:        40%{?dist}
 Summary:        Modal Editing Witch, VI interpreter
 
 License:        MIT
@@ -48,6 +48,9 @@ developing applications that use %{name}.
 %files devel -f .ofiles-devel
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 0.5.0-40
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.5.0-39
 - OCaml 5.5.1 rebuild
 

@@ -229,6 +229,15 @@ Provides: bundled(python3dist(zipp)) = 3.23
 # Remove the default -O2 flag, our flags are applied in %%build/%%install
 %global __global_compiler_flags %(echo '%{__global_compiler_flags}' | sed 's/-O[[:digit:]]//')
 
+# Timeout for tests in seconds, passed as --timeout argument, used for each test separately
+%ifarch riscv64
+# slow arch, 135 minutes
+%global test_timeout 8100
+%else
+# normal arches, 45 minutes
+%global test_timeout 2700
+%endif
+
 # Changing the shebangs of the test files confuses the tests which count with a specific data offset
 # We can't remove the executable bit, the files are run directly in other tests
 %global __brp_mangle_shebangs_exclude_from ^%{pylibdir}/test/archivetestdata/exe_with_.*$
@@ -1545,23 +1554,26 @@ CheckPython() {
   LD_LIBRARY_PATH=$ConfDir $ConfDir/python -m test.pythoninfo
 
   # Run the upstream test suite
-  # --timeout=2700: kill test running for longer than 45 minutes
   # test_check_probes is failing since it was introduced in 3.12.0rc1,
   # the test is skipped until it is fixed in upstream.
   # see: https://github.com/python/cpython/issues/104280#issuecomment-1669249980
   # test.test_ssl.ThreadedTests.test_sendfile times out on i686:
   # reported in https://github.com/python/cpython/issues/140368
   LD_LIBRARY_PATH=$ConfDir $ConfDir/python -m test.regrtest \
-    -wW --slowest %{_smp_mflags} \
-    %ifarch riscv64
-    --timeout=8100 \
-    %else
-    --timeout=2700 \
-    %endif
+    -wW --slowest %{_smp_mflags} --timeout=%{test_timeout} \
     -i test_check_probes \
     %ifarch %{ix86}
     -i test_sendfile \
     %endif
+
+  # Re-run the hashlib/hmac/ssl related tests with FIPS mode forced on.
+  # i686 fails all over and since we really care about FIPS mainly on RHEL,
+  # we do not need to deal with i686 failures.
+  %ifnarch %{ix86}
+  OPENSSL_FORCE_FIPS_MODE=1 LD_LIBRARY_PATH=$ConfDir $ConfDir/python -m test.regrtest \
+    -wW --slowest %{_smp_mflags} --timeout=%{test_timeout} \
+    test_hashlib test_hmac test_ssl
+  %endif
 
   echo FINISHED: CHECKING OF PYTHON FOR CONFIGURATION: $ConfName
 

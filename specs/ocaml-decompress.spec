@@ -17,8 +17,8 @@ ExcludeArch:    %{ix86}
 BuildSystem:    dune
 BuildRequires:  ocaml >= 4.07.0
 BuildRequires:  ocaml-checkseum-devel >= 0.2.0
-BuildRequires:  ocaml-dune >= 2.8.0
 BuildRequires:  ocaml-cmdliner-devel >= 1.1.0
+BuildRequires:  ocaml-dune >= 2.8.0
 BuildRequires:  ocaml-optint-devel >= 0.1.0
 
 # Test dependencies

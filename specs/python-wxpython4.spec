@@ -1,19 +1,9 @@
-%global pkgname wxpython4
-%global srcname wxPython
 %bcond_without tests
-%global sum New implementation of wxPython, a GUI toolkit for Python
-%global desc \
-wxPython4 is a is a new implementation of wxPython focused on improving speed,\
-maintainability and extensibility. Just like "Classic" wxPython it wraps the\
-wxWidgets C++ toolkit and provides access to the user interface portions of the\
-wx API, enabling Python applications to have a GUI on Windows, Macs or Unix\
-systems with a native look and feel and requiring very little (if any) platform\
-specific code.
 
 Name:           python-wxpython4
-Version:        4.2.5
-Release:        5%{?dist}
-Summary:        %{sum}
+Version:        4.4.0
+Release:        1%{?dist}
+Summary:        New implementation of wxPython, a GUI toolkit for Python
 # wxPython is licensed under the wxWidgets license.  The only exception is
 # the pubsub code in wx/lib/pubsub which is BSD licensed.  Note: wxPython
 # includes a bundled copy of wxWidgets in ext/wxWidgets which has a few
@@ -22,58 +12,55 @@ Summary:        %{sum}
 # and the doxygen build scripts.
 License:        LGPL-2.0-or-later WITH WxWindows-exception-3.1 AND BSD-2-Clause
 URL:            https://www.wxpython.org/
-Source0:        https://files.pythonhosted.org/packages/source/w/%{srcname}/wxpython-%{version}.tar.gz
-Patch:          fix-ftbfs-doxygen-1.15.0.patch
-Patch:          fix-ftbfs-doxygen-1.18.0.patch
+Source0:        https://files.pythonhosted.org/packages/source/w/wxPython/wxpython-%{version}.tar.gz
+# Fix FTBFS w/ doxygen 1.18.0
+Patch:          https://github.com/wxWidgets/Phoenix/commit/44d99ec2ece963f8aa4fd15a302886fc767deff6.patch
+# Fix test issues (3)
+Patch:          https://github.com/wxWidgets/Phoenix/commit/553a062e4b6c38a7a4ede08f20f7b1c31f676ec9.patch
+Patch:          https://github.com/wxWidgets/Phoenix/commit/1f86716fdbc408c4ee9caae1d7aa48a95b81ffeb.patch
+Patch:          https://github.com/wxWidgets/Phoenix/commit/d82e2dfd8cbe31299bd600865ba25430be28a98b.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  doxygen
+BuildRequires:  python3-devel
 BuildRequires:  waf
-BuildRequires:  wxGTK-devel
+BuildRequires:  wxGTK3.4-devel
 # For tests
 %if %{with tests}
 BuildRequires:  glibc-langpack-en
 BuildRequires:  mesa-dri-drivers
 BuildRequires:  xorg-x11-server-Xvfb
-BuildRequires:  python3-numpy
-BuildRequires:  python3-pytest
-BuildRequires:  python3-pytest-forked
-BuildRequires:  python3-pytest-timeout
-BuildRequires:  python3-pytest-xdist
 BuildRequires:  vulkan-loader
 %endif
 
-%description %{desc}
+%global _description %{expand:
+wxPython4 is a is a new implementation of wxPython focused on improving speed,
+maintainability and extensibility. Just like "Classic" wxPython it wraps the
+wxWidgets C++ toolkit and provides access to the user interface portions of
+the wx API, enabling Python applications to have a GUI on Windows, Macs or
+Unix systems with a native look and feel and requiring very little (if any)
+platform specific code.}
 
-%package -n python3-%{pkgname}
-Summary:        %{sum}
-%{?python_provide:%python_provide python3-%{pkgname}}
-BuildRequires:  python3-cython
-BuildRequires:  python3-devel
-BuildRequires:  python3-pillow
-BuildRequires:  python3-requests
-BuildRequires:  python3-setuptools
-BuildRequires:  python3-six
-BuildRequires:  python3dist(sip) >= 6.8.5
+%description %_description
+
+%package -n python3-wxpython4
+Summary:        %{summary}
 Requires:       python3-pillow
-Requires:       python3-six
 
-%description -n python3-%{pkgname} %{desc}
+%description -n python3-wxpython4 %_description
 
-%package -n python3-%{pkgname}-media
-Summary:        %{sum} (media module)
-%{?python_provide:%python_provide python3-%{pkgname}-media}
-Requires:       python3-%{pkgname}%{?_isa} = %{version}-%{release}
+%package -n python3-wxpython4-media
+Summary:        %{summary} (media module)
+Requires:       python3-wxpython4%{?_isa} = %{version}-%{release}
 
-%description -n python3-%{pkgname}-media %{desc}
+%description -n python3-wxpython4-media %_description
 This package provides the wx.media module.
 
-%package -n python3-%{pkgname}-webview
-Summary:        %{sum} (webview module)
-%{?python_provide:%python_provide python3-%{pkgname}-webview}
-Requires:       python3-%{pkgname}%{?_isa} = %{version}-%{release}
+%package -n python3-wxpython4-webview
+Summary:        %{summary} (webview module)
+Requires:       python3-wxpython4%{?_isa} = %{version}-%{release}
 
-%description -n python3-%{pkgname}-webview %{desc}
+%description -n python3-wxpython4-webview %_description
 This package provides the wx.html2 module.
 
 %package        doc
@@ -119,36 +106,47 @@ for file in demo/TestTable.txt docs/sphinx/_downloads/i18nwxapp/locale/I18Nwxapp
     mv $file.new $file
 done
 
+
+%generate_buildrequires
+%pyproject_buildrequires -g test
+
+
 %build
-DOXYGEN=`which doxygen` WAF=`which waf` %{__python3} -u build.py dox touch etg --nodoc sip build_py --use_syswx --gtk3
+export DOXYGEN=`which doxygen`
+export WAF=`which waf`
+export WXPYTHON_BUILD_ARGS=--use_syswx
+%pyproject_wheel
 
 
 %install
-%{__python3} build.py install_py --destdir=%{buildroot} --extra_setup=--prefix=%{_prefix}
+%pyproject_install
 rm -f %{buildroot}%{_bindir}/*
 # Remove locale files (they are provided by wxWidgets)
 rm -rf %{buildroot}%{python3_sitearch}/wx/locale
 
+
 %check
 %if %{with tests}
-SKIP_TESTS="'not (test_frameRestore or test_newIdRef03)'"
-xvfb-run -a %{__python3} build.py test --pytest_timeout=60 --extra_pytest="-k $SKIP_TESTS" --verbose || true
+export WXPY_TEST_XVFB=1
+%global __pytest /usr/bin/xvfb-run -a %{python3} -m pytest
+%pytest -rs
 %endif
 
 
-%files -n python3-%{pkgname}
+%files -n python3-wxpython4
 %license license/*
-%{python3_sitearch}/*
+%{python3_sitearch}/wx/
+%{python3_sitearch}/wx*-%{version}.dist-info/
 %exclude %{python3_sitearch}/wx/*html2*
 %exclude %{python3_sitearch}/wx/__pycache__/*html2*
 %exclude %{python3_sitearch}/wx/*media*
 %exclude %{python3_sitearch}/wx/__pycache__/*media*
 
-%files -n python3-%{pkgname}-media
+%files -n python3-wxpython4-media
 %{python3_sitearch}/wx/*media*
 %{python3_sitearch}/wx/__pycache__/*media*
 
-%files -n python3-%{pkgname}-webview
+%files -n python3-wxpython4-webview
 %{python3_sitearch}/wx/*html2*
 %{python3_sitearch}/wx/__pycache__/*html2*
 
@@ -158,6 +156,9 @@ xvfb-run -a %{__python3} build.py test --pytest_timeout=60 --extra_pytest="-k $S
 
 
 %changelog
+* Thu Dec 17 2026 Scott Talbert <swt@techie.net> - 4.4.0-1
+- Update to new upstream release 4.4.0 (#2599214)
+
 * Mon Oct 05 2026 Scott Talbert <swt@techie.net> - 4.2.5-5
 - Fix FTBFS with doxygen 1.18.0
 

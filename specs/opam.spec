@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %global giturl  https://github.com/ocaml/opam
 %global testurl https://github.com/ocaml/opam-repository
 
@@ -34,6 +31,12 @@ Source16:       %{testurl}/archive/f372039d.tar.gz
 # - access the Internet
 # - use the git file protocol (removed in git 2.38)
 Patch:          %{name}-disable-tests.patch
+# Adapt to changes in dune 3.25
+# Based on https://github.com/ocaml/opam/pull/7247
+Patch:          %{name}-dune.patch
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildRequires:  diffutils
 BuildRequires:  gcc-c++

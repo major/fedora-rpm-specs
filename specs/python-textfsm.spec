@@ -8,7 +8,7 @@ devices.}
 
 
 Name:           python-%{pypi_name}
-Version:        2.1.1
+Version:        2.1.2
 Release:        %autorelease
 Summary:        Python module for parsing semi-structured text into python tables
 
@@ -33,6 +33,9 @@ Summary:        %{summary}
 
 %prep
 %autosetup -n %{pypi_name}-%{version} -p1
+
+# rpmlint E: non-executable-script
+sed -i '1{\@^#!@d}' textfsm/*.py
 
 
 %generate_buildrequires

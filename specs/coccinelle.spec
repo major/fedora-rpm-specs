@@ -23,7 +23,7 @@ Version:       1.3.3
 %endif
 
 Name:           coccinelle
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Semantic patching for Linux (spatch)
 
 License:        GPL-2.0-only
@@ -287,6 +287,9 @@ $spatch --sp-file %{SOURCE2} %{SOURCE1}
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.3.3-3
+- OCaml 5.5.2 rebuild
+
 * Wed Sep 16 2026 Richard W.M. Jones <rjones@redhat.com> - 1.3.3-2
 - OCaml 5.5.1 rebuild
 

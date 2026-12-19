@@ -5,7 +5,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-omake
 Version:        0.10.7
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        Build system with automated dependency analysis
 
 # License breakdown:
@@ -145,6 +145,9 @@ chmod 0644 $RPM_BUILD_ROOT%{_mandir}/man1/omake.1
 
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 0.10.7-12
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.10.7-11
 - OCaml 5.5.1 rebuild
 

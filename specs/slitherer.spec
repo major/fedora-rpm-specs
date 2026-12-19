@@ -1,13 +1,14 @@
 %global qt_minver 6.8
 
-%global commit 3ff2c1bd56c11368c43451b5e9cedbcbde4ecb5d
+%global commit 879312ebca11dec2099faad449104bf33d96158d
 %global shortcommit %{sub %{commit} 1 7}
-%global commitdate 20261117
+%global commitdate 20261218
+%global commitnum %{commitdate}.1
 
 
 Name:           slitherer
-Version:        0~git%{commitdate}.%{shortcommit}
-Release:        6%{?dist}
+Version:        0~git%{commitnum}.%{shortcommit}
+Release:        2%{?dist}
 Summary:        Simple QtWebView based runner for web applications
 
 License:        MPL-2.0 and BSD-3-Clause
@@ -36,8 +37,10 @@ Requires:      qt6-qtwebengine%{?_isa} >= 6.140.0-2
 Summary:        Simple QtWebView based runner for Anaconda installer Web UI
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       anaconda-webui
+%if 0%{?fedora} && 0%{?fedora} < 46
 # Only Fedora Workstation and the netinstall ISO don't want this by default
 Supplements:    (anaconda-webui unless (fedora-release-identity-workstation or fedora-release-identity-basic or fedora-release-identity-server))
+%endif
 # Cf. https://fedoraproject.org/wiki/Changes/Anaconda_WebUI_Opener
 Provides:       anaconda-webui-opener
 Conflicts:      anaconda-webui-opener
@@ -79,9 +82,19 @@ fi
 export SLITHERER_DESKTOP_ID="liveinst"
 export SLITHERER_WINDOW_ICON_NAME="org.fedoraproject.AnacondaInstaller"
 
-exec slitherer-anaconda "$@"
+# For overriding variables persistently
+if [ -f "/etc/sysconfig/slitherer-anaconda" ]; then
+    source "/etc/sysconfig/slitherer-anaconda"
+fi
+
+SLITHERER_VIEW_MODE_ARGS="${SLITHERER_VIEW_MODE_ARGS:---windowed --no-decorations}"
+
+exec slitherer-anaconda ${SLITHERER_VIEW_MODE_ARGS} "$@"
 ANACONDA_EOF
 chmod +x %{buildroot}%{_bindir}/anaconda-webui-opener
+
+mkdir -p %{buildroot}%{_sysconfdir}/sysconfig
+touch %{buildroot}%{_sysconfdir}/sysconfig/%{name}-anaconda
 
 
 %files
@@ -92,9 +105,20 @@ chmod +x %{buildroot}%{_bindir}/anaconda-webui-opener
 %files -n anaconda-webui-opener-slitherer
 %{_bindir}/%{name}-anaconda
 %{_bindir}/anaconda-webui-opener
+%ghost %config(noreplace) %{_sysconfdir}/sysconfig/%{name}-anaconda
 
 
 %changelog
+* Fri Dec 18 2026 Neal Gompa <ngompa@fedoraproject.org> - 0~git20261218.1.879312e-2
+- Fix launch script to get view mode args properly
+
+* Fri Dec 18 2026 Neal Gompa <ngompa@fedoraproject.org> - 0~git20261218.1.879312e-1
+- Bump to new git snapshot
+- Default slitherer to frameless windowed mode (rhbz#2600127)
+
+* Fri Dec 18 2026 Neal Gompa <ngompa@fedoraproject.org> - 0~git20261117.3ff2c1b-7
+- Disable fedora-release conditional Supplements for F46+
+
 * Fri Dec 11 2026 Neal Gompa <ngompa@fedoraproject.org> - 0~git20261117.3ff2c1b-6
 - Fix the anaconda-webui-opener script to avoid crashing when running as root
 

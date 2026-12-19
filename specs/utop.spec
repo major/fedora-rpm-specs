@@ -5,7 +5,7 @@
 %global giturl  https://github.com/ocaml-community/utop
 
 Name:           utop
-Version:        2.17.0
+Version:        2.18.0
 Release:        %autorelease
 Summary:        Improved toplevel for OCaml
 
@@ -13,8 +13,6 @@ License:        BSD-3-Clause
 URL:            https://ocaml-community.github.io/utop/
 VCS:            git:%{giturl}.git
 Source:         %{giturl}/archive/%{version}/%{name}-%{version}.tar.gz
-# Upstream patch to fix the version number
-Patch:          %{name}-version.patch
 
 # OCaml packages not built on i686 since OCaml 5 / Fedora 39.
 ExcludeArch:    %{ix86}
@@ -69,6 +67,11 @@ OCaml.
 
 %prep
 %autosetup -p1
+
+# Set the version number
+sed -i.orig 's/%%%%VERSION%%%%/%{version}/' src/lib/uTop.ml
+touch -r src/lib/uTop.ml.orig src/lib/uTop.ml
+rm src/lib/uTop.ml.orig
 
 %build -a
 cd src/top

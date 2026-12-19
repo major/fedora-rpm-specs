@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %ifnarch %{ocaml_native_compiler}
 %global debug_package %{nil}
 %endif
@@ -14,6 +11,9 @@ License:        ISC
 URL:            https://erratique.ch/software/fmt
 VCS:            git:https://erratique.ch/repos/fmt.git
 Source:         %{url}/releases/fmt-%{version}.tbz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    topkg
 BuildOption(build): --dev-pkg false

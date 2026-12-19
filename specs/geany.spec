@@ -5,7 +5,7 @@
 
 Name:      geany
 Version:   2.1
-Release:   5%{?dist}
+Release:   6%{?dist}
 Summary:   A fast and lightweight IDE using GTK3
 
 # Automatically converted from old format: GPLv2+ and MIT - review is highly recommended.
@@ -30,6 +30,8 @@ Provides: bundled(lexilla) = 5.4.2
 Recommends: xterm
 
 Obsoletes: geany-themes
+
+Patch0: 4695-fix-cve-2026-132756.patch
 
 %description
 Geany is a small and fast integrated development environment with basic
@@ -157,6 +159,9 @@ EOF
 %{_libdir}/pkgconfig/geany.pc
 
 %changelog
+* Fri Dec 18 2026 Dominic Hopf <dmaphy@fedoraproject.org> - 2.1-6
+- introduce 4695-fix-cve-2026-132756.patch (RHBZ#2599079)
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.1-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

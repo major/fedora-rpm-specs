@@ -9,7 +9,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-yojson
 Version:        3.0.0
-Release:        14%{?dist}
+Release:        15%{?dist}
 Summary:        An optimized parsing and printing library for the JSON format
 
 License:        BSD-3-Clause
@@ -112,6 +112,9 @@ files for developing applications that use %{name}-five.
 %endif
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 3.0.0-15
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 3.0.0-14
 - Bump release and rebuild
 

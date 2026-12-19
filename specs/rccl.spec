@@ -122,7 +122,6 @@ BuildRequires:  gtest-devel
 %endif
 
 Requires:       %{name}-data = %{version}-%{release}
-Provides:       rccl%{pkg_suffix} = %{version}-%{release}
 
 # Only x86_64 works right now:
 ExclusiveArch:  x86_64
@@ -147,7 +146,6 @@ larger operations or aggregated through the API.
 %package devel
 Summary:        Headers and libraries for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-Provides:       rccl%{pkg_suffix}-devel = %{version}-%{release}
 
 %description devel
 Headers and libraries for %{name}

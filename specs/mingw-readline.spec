@@ -1,8 +1,10 @@
+%global mingw_build_ucrt64 1
+
 %{?mingw_package_header}
 
 Name:           mingw-readline
 Version:        8.3
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        MinGW port of readline for editing typed command lines
 
 License:        GPL-2.0-or-later
@@ -27,6 +29,11 @@ BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-binutils
 BuildRequires:  mingw64-termcap
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-binutils
+BuildRequires:  ucrt64-termcap
 
 
 %description
@@ -82,6 +89,27 @@ Requires:       mingw64-readline = %{version}-%{release}
 %description -n mingw64-readline-static
 Static version of the cross compiled readline library.
 
+# Ucrt64
+%package -n ucrt64-readline
+Summary:        Ucrt port of readline for editing typed command lines
+
+%description -n ucrt64-readline
+The Readline library provides a set of functions that allow users to
+edit command lines. Both Emacs and vi editing modes are available. The
+Readline library includes additional functions for maintaining a list
+of previously-entered command lines for recalling or editing those
+lines, and for performing csh-like history expansion on previous
+commands.
+
+This is a port of the library and development tools to Windows.
+
+%package -n ucrt64-readline-static
+Summary:        Static version of the cross compiled readline library
+Requires:       ucrt64-readline = %{version}-%{release}
+
+%description -n ucrt64-readline-static
+Static version of the cross compiled readline library.
+
 
 %{?mingw_debug_package}
 
@@ -93,6 +121,7 @@ Static version of the cross compiled readline library.
 %build
 export MINGW32_CFLAGS="%{mingw32_cflags} -D_POSIX -D__USE_MINGW_ALARM=1"
 export MINGW64_CFLAGS="%{mingw64_cflags} -D_POSIX -D__USE_MINGW_ALARM=1"
+export UCRT64_CFLAGS="%{ucrt64_cflags} -D_POSIX -D__USE_MINGW_ALARM=1"
 %mingw_configure --enable-shared
 %mingw_make SHLIB_LIBS=-ltermcap
 
@@ -107,12 +136,17 @@ rm -rf %{buildroot}%{mingw32_infodir}
 rm -rf %{buildroot}%{mingw64_mandir}
 rm -rf %{buildroot}%{mingw64_infodir}
 
+rm -rf %{buildroot}%{ucrt64_mandir}
+rm -rf %{buildroot}%{ucrt64_infodir}
+
 rm -rf %{buildroot}%{mingw32_docdir}
 rm -rf %{buildroot}%{mingw64_docdir}
+rm -rf %{buildroot}%{ucrt64_docdir}
 
 # The examples also duplicate the native package so they can be removed as well
 rm -f %{buildroot}%{mingw32_datadir}/readline/*.c
 rm -f %{buildroot}%{mingw64_datadir}/readline/*.c
+rm -f %{buildroot}%{ucrt64_datadir}/readline/*.c
 
 
 # Win32
@@ -145,8 +179,26 @@ rm -f %{buildroot}%{mingw64_datadir}/readline/*.c
 %{mingw64_libdir}/libhistory.a
 %{mingw64_libdir}/libreadline.a
 
+# Ucrt64
+%files -n ucrt64-readline
+%license COPYING
+%{ucrt64_bindir}/libreadline8.dll
+%{ucrt64_bindir}/libhistory8.dll
+%{ucrt64_libdir}/libreadline.dll.a
+%{ucrt64_libdir}/libhistory.dll.a
+%{ucrt64_libdir}/pkgconfig/history.pc
+%{ucrt64_libdir}/pkgconfig/readline.pc
+%{ucrt64_includedir}/readline/
+
+%files -n ucrt64-readline-static
+%{ucrt64_libdir}/libhistory.a
+%{ucrt64_libdir}/libreadline.a
+
 
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 8.3-5
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 8.3-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

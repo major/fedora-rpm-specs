@@ -10,7 +10,7 @@
 
 Name:           hivex
 Version:        1.3.26
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Read and write Windows Registry binary hive files
 
 License:        LGPL-2.1-only AND LGPL-2.0-or-later AND GPL-2.0-or-later
@@ -319,6 +319,9 @@ fi
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.3.26-2
+- OCaml 5.5.2 rebuild
+
 * Mon Nov 30 2026 Richard W.M. Jones <rjones@redhat.com> - 1.3.26-1
 - New upstream version 1.3.26
 

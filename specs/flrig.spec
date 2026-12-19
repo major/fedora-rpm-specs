@@ -2,7 +2,7 @@
 %global alpha 0
 
 Name:           flrig
-Version:        2.0.12
+Version:        2.0.13
 Release:        1%{?dist}
 Summary:        Transceiver control program
 
@@ -15,9 +15,12 @@ Source0:        https://www.w1hkj.org/files/%{name}/%{name}-%{version}.tar.gz
 %endif
 Source100:      flrig.appdata.xml
 Source101:      flrig.png
+Source102:      flrig-src_CMakelists.txt
 
 Patch0:         flrig-headers.patch
+Patch1:         flrig-fltk-config.patch
 
+BuildRequires:  cmake
 BuildRequires:  gcc gcc-c++ make
 BuildRequires:  fltk-devel >= 1.3.0
 %if 0%{?rhel}
@@ -45,19 +48,17 @@ available for the transceiver in use.
 
 %prep
 %autosetup -p1
+install -m 0644 %{S:102} src/CMakeLists.txt
 
 
 %build
-%if 0%{?fedora}
-export CXXFLAGS="-std=c++17 $RPM_OPT_FLAGS"
-%endif
 %{?rhel:export LDFLAGS="-lfltk"}
-%configure
-%make_build
+%cmake
+%cmake_build
 
 
 %install
-%make_install
+%cmake_install
 
 # Install icon file manually as provided XPM icon does not work in all desktop environments.
 install -D %{SOURCE101} %{buildroot}%{_datadir}/icons/hicolor/64x64/apps/flrig.png
@@ -82,6 +83,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.appdata
 
 
 %changelog
+* Fri Dec 18 2026 Richard Shaw <hobbes1069@gmail.com> - 2.0.13-1
+- Update to 2.0.13.
+
 * Fri Jul 31 2026 Richard Shaw <hobbes1069@gmail.com> - 2.0.12-1
 - Update to 2.0.12.
 

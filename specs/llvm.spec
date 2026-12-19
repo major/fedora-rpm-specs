@@ -610,6 +610,7 @@ Patch107: 0001-22-polly-shared-libs.patch
 
 #region libclc patches
 Patch2217: 207264.patch
+Patch2311: 252460.patch
 #endregion libclc patches
 
 #region RHEL patches
@@ -1419,7 +1420,6 @@ Summary: An open source implementation of the OpenCL 1.1 library requirements
 
 License: Apache-2.0 WITH LLVM-exception OR NCSA OR MIT
 URL: https://libclc.llvm.org
-Obsoletes: %{pkg_name_libclc}-devel < 23
 
 %description -n %{pkg_name_libclc}
 libclc is an open source, BSD licensed implementation of the library
@@ -1448,12 +1448,24 @@ libclc currently only supports the PTX target, but support for more
 targets is welcome.
 
 %package        -n %{pkg_name_libclc}-spirv
-Summary:        Spirv subset of %{name}
+Summary:        Spirv subset of %{pkg_name_libclc}
 
 %description    -n %{pkg_name_libclc}-spirv
 The %{pkg_name_libclc}-spirv package contains the spirv32-unknown-unknown/libclc.spv and
 spirv64-unknown-unknown/libclc.spv files only, which are the subset required for upstream
 Mesa OpenCL support with RustiCL.
+
+%if %{maj_ver} >= 23
+%package        -n %{pkg_name_libclc}-devel
+Summary:        Development files for %{pkg_name_libclc}
+Requires:       %{pkg_name_libclc}%{?_isa} = %{version}-%{release}
+
+Conflicts: libclc22-devel
+
+%description    -n %{pkg_name_libclc}-devel
+The %{pkg_name_libclc}-devel package contains the package config file to find
+the files in %{pkg_name_libclc}-spirv.
+%endif
 
 %endif
 #endregion libclc packages
@@ -4021,6 +4033,15 @@ fi
 %{_prefix}/lib/clang/%{maj_ver}/lib/spirv32-unknown-unknown/libclc.a
 %{_prefix}/lib/clang/%{maj_ver}/lib/spirv64-unknown-unknown/libclc.spv
 %{_prefix}/lib/clang/%{maj_ver}/lib/spirv64-unknown-unknown/libclc.a
+
+%if %{maj_ver} >= 23
+%files -n %{pkg_name_libclc}-devel
+%license libclc/LICENSE.TXT
+%doc libclc/README.md libclc/CREDITS.TXT
+%{expand_datas %{expand:
+  pkgconfig/libclc.pc
+}}
+%endif
 %endif
 #endregion libclc files
 

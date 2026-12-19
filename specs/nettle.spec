@@ -11,14 +11,10 @@
 %global hogweed_so_ver_old 5
 %endif
 
-# * In RHEL nettle is included in the gnutls FIPS module boundary,
-#   and HMAC is calculated there with its own tool.
 # * In RHEL gmp is statically linked to ensure zeroization of CSP.
 %if %{defined rhel}
-%bcond_with fipshmac
 %bcond_without bundle_gmp
 %else
-%bcond_without fipshmac
 %bcond_with bundle_gmp
 %endif
 
@@ -56,9 +52,6 @@ BuildRequires:  gmp-devel
 %endif
 BuildRequires:  m4
 BuildRequires:	libtool, automake, autoconf, gettext-devel
-%if %{with fipshmac}
-BuildRequires:  fipscheck
-%endif
 BuildRequires:  openpgpverify
 
 %package devel
@@ -143,28 +136,6 @@ autoconf
 popd
 %endif
 
-%if %{with fipshmac}
-%define fipshmac() \
-	fipshmac -d $RPM_BUILD_ROOT%{_libdir} $RPM_BUILD_ROOT%{_libdir}/%1.* \
-	file=`basename $RPM_BUILD_ROOT%{_libdir}/%1.*.hmac` && \
-	mv $RPM_BUILD_ROOT%{_libdir}/$file $RPM_BUILD_ROOT%{_libdir}/.$file && \
-	ln -s .$file $RPM_BUILD_ROOT%{_libdir}/.%1.hmac
-
-%if 0%{?bootstrap}
-%define bootstrap_fips 1
-%endif
-
-%define __spec_install_post \
-	%{?__debug_package:%{__debug_install_post}} \
-	%{__arch_install_post} \
-	%{__os_install_post} \
-	%fipshmac libnettle.so.%{nettle_so_ver} \
-	%fipshmac libhogweed.so.%{hogweed_so_ver} \
-	%{?bootstrap_fips:%fipshmac libnettle.so.%{nettle_so_ver_old}} \
-	%{?bootstrap_fips:%fipshmac libhogweed.so.%{hogweed_so_ver_old}} \
-%{nil}
-%endif
-
 
 %install
 %if 0%{?bootstrap}
@@ -206,10 +177,6 @@ make check
 %{_libdir}/libnettle.so.%{nettle_so_ver_old}.*
 %{_libdir}/libhogweed.so.%{hogweed_so_ver_old}
 %{_libdir}/libhogweed.so.%{hogweed_so_ver_old}.*
-%endif
-%if %{with fipshmac}
-%{_libdir}/.libhogweed.so.*.hmac
-%{_libdir}/.libnettle.so.*.hmac
 %endif
 
 %files devel

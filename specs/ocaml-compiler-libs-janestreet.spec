@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 %ifarch %{ocaml_native_compiler}
 %undefine _debugsource_packages
 %else
@@ -9,8 +6,11 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-compiler-libs-janestreet
 Version:        0.17.0
-Release:        14%{?dist}
+Release:        15%{?dist}
 Summary:        OCaml compiler libraries repackaged
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 License:        MIT
 URL:            https://github.com/janestreet/ocaml-compiler-libs
@@ -44,6 +44,9 @@ signature files for developing applications that use
 %files devel -f .ofiles-devel
 
 %changelog
+* Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 0.17.0-15
+- OCaml 5.5.2 rebuild
+
 * Tue Sep 15 2026 Richard W.M. Jones <rjones@redhat.com> - 0.17.0-14
 - OCaml 5.5.1 rebuild
 

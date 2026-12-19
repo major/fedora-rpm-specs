@@ -12,12 +12,17 @@ Source0: https://github.com/cornelisnetworks/opa-psm2/archive/refs/tags/PSM2_%{v
 
 # The Omni-Path product is supported on x86_64 only:
 ExclusiveArch: x86_64
+# kmod ships kmod.pc since v32 (March 2024). EL10 has it backported into its
+# kmod 31, EL9's kmod 31 does not have it.
+%if 0%{?fedora} || 0%{?rhel} >= 10
+%global has_kmod_pc 1
+%endif
 BuildRequires: libuuid-devel
 BuildRequires: numactl-devel
 BuildRequires: systemd
 BuildRequires: gcc
 BuildRequires: make
-BuildRequires: pkgconfig(kmod)
+%{?has_kmod_pc:BuildRequires: pkgconfig(kmod)}
 BuildRequires: pkgconfig(udev)
 Obsoletes: hfi1-psm < 1.0.0
 
@@ -73,7 +78,7 @@ Support for MPIs linked with PSM versions < 2
 %{make_build} WERROR=
 
 %install
-%make_install
+%make_install %{!?has_kmod_pc:LIBPSM2_COMPAT_CONF_DIR=%{_prefix}/lib}
 rm -f %{buildroot}%{_libdir}/*.a
 
 %ldconfig_scriptlets

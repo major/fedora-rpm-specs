@@ -1,5 +1,5 @@
 # Set the version and release here
-%global condor_version 26.1.0
+%global condor_version 26.2.2
 %global condor_release 1
 
 # set uw_build to 0 for downstream (Fedora or EPEL)
@@ -134,10 +134,6 @@ BuildRequires: gcc14-c++
 %endif
 
 %if 0%{?suse_version}
-%if %{suse_version} == 1500
-BuildRequires: gcc12
-BuildRequires: gcc12-c++
-%endif
 %if %{suse_version} == 1600
 BuildRequires: gcc15
 BuildRequires: gcc15-c++
@@ -558,10 +554,6 @@ find src -perm /a+x -type f -name "*.[Cch]" -exec chmod a-x {} \;
 %build
 
 %if 0%{?suse_version}
-%if %{suse_version} == 1500
-export CC=/usr/bin/gcc-12
-export CXX=/usr/bin/g++-12
-%endif
 %if %{suse_version} == 1600
 export CC=/usr/bin/gcc-15
 export CXX=/usr/bin/g++-15
@@ -1369,6 +1361,36 @@ fi
 # configuration
 
 %changelog
+* Fri Dec 18 2026 Tim Theisen <tim@cs.wisc.edu> - 26.2.2-1
+- Update to latest upstream 26.2.2
+- Fixes for security issues
+- https://htcondor.org/security/vulnerabilities/HTCONDOR-2026-0003.html
+- https://htcondor.org/security/vulnerabilities/HTCONDOR-2026-0004.html
+- https://htcondor.org/security/vulnerabilities/HTCONDOR-2026-0005.html
+- https://htcondor.org/security/vulnerabilities/HTCONDOR-2026-0006.html
+- https://htcondor.org/security/vulnerabilities/HTCONDOR-2026-0007.html
+- https://htcondor.org/security/vulnerabilities/HTCONDOR-2026-0008.html
+- Add organized output submit commands to put job results in directories
+- Better detection and isolation of GPUs
+- Improved handling of mixed mode networking (IPv4 and IPv6)
+- The job ad now contains attributes to monitor memory request and usage
+- The job ad now accurately reports CPUsUsage while the job is running
+- Improved batch grid universe to specify the number of CPUs and machines
+- Incremental improvements to HTCondor annexes
+- Removed the deprecated legacy DAGMan file parser
+- Improved kernel tuning for cgroup v2 systems
+- Improved GPU utilization reporting
+- Fix bug calculating TransferOutQueued
+- Fix bug where late materialization jobs submitted on hold started idle
+- Improved handling of Ctrl+C by condor_watch_q
+- Fix bug where lower priority jobs were not scheduled with slots available
+- Fix recent bug where the HOLD_IF_DISK_EXCEEDED policy never evicted jobs
+- Fix condor_watch_q bug to show the correct job state after a checkpoint
+- Fix condor_shadow job history rotation to not lose epoch records
+- Fix condor_userprio bug to not show bogus resource usage when none exists
+- Fix a bug that could cause the schedd to exit when $$() expansion fails
+- HTCondor now closes files as the job owner to work better with Lustre
+
 * Fri Dec 11 2026 Tim Theisen <tim@cs.wisc.edu> - 26.1.0-1
 - Update to latest upstream 26.1.0
 - Add htcondor cluster tool to profile jobs and identify problems

@@ -45,7 +45,7 @@ ExclusiveArch: x86_64
 Name:          virt-v2v
 Epoch:         1
 Version:       2.13.11
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       Convert a virtual machine to run on KVM
 
 License:       GPL-2.0-or-later AND LGPL-2.0-or-later
@@ -370,6 +370,9 @@ done
 
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1:2.13.11-2
+- OCaml 5.5.2 rebuild
+
 * Tue Dec 01 2026 Richard W.M. Jones <rich@annexia.org> - 1:2.13.11-1
 - New upstream development version 2.13.11
 

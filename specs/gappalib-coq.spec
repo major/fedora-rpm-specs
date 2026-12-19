@@ -3,7 +3,7 @@
 # install the package and run "remake check" manually before committing.
 
 %global gappadir %{ocamldir}/coq/user-contrib/Gappa
-%global rocqver 9.3.0
+%global rocqver 9.3.1
 
 Name:           gappalib-coq
 Version:        1.11.0

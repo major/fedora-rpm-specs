@@ -44,13 +44,16 @@
 %endif
 %define build_ovmf 0
 %define build_aarch64 0
+%define build_riscv64 0
 %ifarch x86_64
   %define build_ovmf 1
 %endif
 %ifarch aarch64
   %define build_aarch64 1
 %endif
-%define build_riscv64 0
+%ifarch riscv64
+  %define build_riscv64 1
+%endif
 %define build_loongarch64 0
 %else
 %define build_ovmf 1
@@ -281,6 +284,51 @@ BuildArch:      noarch
 EFI Shell for aa64
 
 
+%if %{build_riscv64}
+%package riscv64
+Summary:        RISC-V Virtual Machine Firmware
+BuildArch:      noarch
+License:        Apache-2.0 AND (BSD-2-Clause OR GPL-2.0-or-later) AND BSD-2-Clause-Patent AND LicenseRef-Fedora-Public-Domain
+Recommends:     edk2-shell-riscv64
+
+# need libvirt version with qcow2 support
+Conflicts:  libvirt-daemon-driver-qemu < 9.7.0
+
+%description riscv64
+EFI Development Kit II
+RISC-V UEFI Firmware
+%endif
+
+
+%package shell-riscv64
+Summary:        EFI Shell for riscv64
+BuildArch:      noarch
+
+%description shell-riscv64
+EFI Shell for riscv64
+
+
+%if %{build_loongarch64}
+%package loongarch64
+Summary:        loongarch Virtual Machine Firmware
+BuildArch:      noarch
+License:        Apache-2.0 AND (BSD-2-Clause OR GPL-2.0-or-later) AND BSD-2-Clause-Patent AND LicenseRef-Fedora-Public-Domain
+Recommends:     edk2-shell-loongarch64
+
+%description loongarch64
+EFI Development Kit II
+loongarch UEFI Firmware
+%endif
+
+
+%package shell-loongarch64
+Summary:        EFI Shell for loongarch64
+BuildArch:      noarch
+
+%description shell-loongarch64
+EFI Shell for loongarch64
+
+
 %package tools
 Summary:        EFI Development Kit II Tools
 License:        BSD-2-Clause-Patent AND LicenseRef-Fedora-Public-Domain
@@ -319,36 +367,6 @@ BuildArch:      noarch
 EFI Development Kit II
 Open Virtual Machine Firmware (experimental builds)
 
-%package riscv64
-Summary:        RISC-V Virtual Machine Firmware
-BuildArch:      noarch
-License:        Apache-2.0 AND (BSD-2-Clause OR GPL-2.0-or-later) AND BSD-2-Clause-Patent AND LicenseRef-Fedora-Public-Domain
-Recommends:     shell-riscv64
-
-# need libvirt version with qcow2 support
-Conflicts:  libvirt-daemon-driver-qemu < 9.7.0
-
-%description riscv64
-EFI Development Kit II
-RISC-V UEFI Firmware
-
-%package shell-riscv64
-Summary:        EFI Shell for riscv64
-BuildArch:      noarch
-
-%description shell-riscv64
-EFI Shell for riscv64
-
-%package loongarch64
-Summary:        loongarch Virtual Machine Firmware
-BuildArch:      noarch
-License:        Apache-2.0 AND (BSD-2-Clause OR GPL-2.0-or-later) AND BSD-2-Clause-Patent AND LicenseRef-Fedora-Public-Domain
-Recommends:     shell-loongarch64
-
-%description loongarch64
-EFI Development Kit II
-loongarch UEFI Firmware
-
 %package ext4
 Summary:        Ext4 filesystem driver
 License:        Apache-2.0 AND BSD-2-Clause-Patent
@@ -356,13 +374,6 @@ BuildArch:      noarch
 %description ext4
 EFI Development Kit II
 Ext4 filesystem driver
-
-%package shell-loongarch64
-Summary:        EFI Shell for loongarch64
-BuildArch:      noarch
-
-%description shell-loongarch64
-EFI Shell for loongarch64
 
 %package tools-python
 Summary:        EFI Development Kit II Tools
@@ -591,8 +602,12 @@ done
 %endif
 
 %if %{build_riscv64}
+%if %{defined rhel}
+./edk2-build.py --config edk2-build.%{rhelcfg} %{?silent} --release-date "$RELEASE_DATE" -m riscv
+%else
 ./edk2-build.py --config edk2-build.fedora %{?silent} --release-date "$RELEASE_DATE" -m riscv
 ./edk2-build.py --config edk2-build.fedora.platforms %{?silent} -m riscv
+%endif
 for raw in */riscv/*.raw; do
     qcow2="${raw%.raw}.qcow2"
     qemu-img convert -f raw -O qcow2 -o cluster_size=4096 -S 4096 "$raw" "$qcow2"
@@ -883,6 +898,27 @@ if test "$1" == "0" -a -d /boot/efi/EFI/BOOT; then
 fi
 %endif
 
+%if %{build_riscv64}
+%files riscv64
+%common_files
+%dir %{_datadir}/%{name}/riscv
+%{_datadir}/%{name}/riscv/*.fd
+%{_datadir}/%{name}/riscv/*.qcow2
+%{_datadir}/qemu/firmware/50-edk2-riscv-qcow2.json
+%files shell-riscv64
+%{_datadir}/%{name}/riscv/Shell.efi
+%endif
+
+%if %{build_loongarch64}
+%files loongarch64
+%common_files
+%dir %{_datadir}/%{name}/loongarch64
+%{_datadir}/%{name}/loongarch64/*.fd
+%{_datadir}/qemu/firmware/50-edk2-loongarch64.json
+%files shell-loongarch64
+%{_datadir}/%{name}/loongarch64/Shell.efi
+%endif
+
 %files tools
 %license License.txt
 %license License-History.txt
@@ -923,29 +959,6 @@ fi
 %dir %{_datadir}/%{name}/xen
 %{_datadir}/%{name}/xen/*.fd
 %endif
-
-%if %{build_riscv64}
-%files riscv64
-%common_files
-%dir %{_datadir}/%{name}/riscv
-%{_datadir}/%{name}/riscv/*.fd
-%{_datadir}/%{name}/riscv/*.qcow2
-%{_datadir}/qemu/firmware/50-edk2-riscv-qcow2.json
-%endif
-
-%files shell-riscv64
-%{_datadir}/%{name}/riscv/Shell.efi
-
-%if %{build_loongarch64}
-%files loongarch64
-%common_files
-%dir %{_datadir}/%{name}/loongarch64
-%{_datadir}/%{name}/loongarch64/*.fd
-%{_datadir}/qemu/firmware/50-edk2-loongarch64.json
-%endif
-
-%files shell-loongarch64
-%{_datadir}/%{name}/loongarch64/Shell.efi
 
 %files ext4
 %common_files

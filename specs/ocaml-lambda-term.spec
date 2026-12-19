@@ -3,7 +3,7 @@ ExcludeArch: %{ix86}
 
 Name:           ocaml-lambda-term
 Version:        3.4.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Terminal manipulation library for OCaml
 
 License:        BSD-3-Clause
@@ -51,11 +51,13 @@ developing applications that use %{name}.
 %autosetup -n lambda-term-%{version}
 
 %install -a
-mkdir -p %{buildroot}%{_datadir}/lambda-term
-mv %{buildroot}%{_datadir}/lambda-term{rc,-inputrc} %{buildroot}%{_datadir}/lambda-term
-sed -e 's,%{_datadir}/lambda-termrc,%{_datadir}/lambda-term,' \
-    -e '\,%{_datadir}/lambda-term-inputrc,d' \
-    -i .ofiles
+mkdir -p %{buildroot}%{_mandir}/man{1,5}
+cp -p man/lambda-term-actions.1 %{buildroot}%{_mandir}/man1
+cp -p man/lambda-term-inputrc.5 %{buildroot}%{_mandir}/man5
+
+# Adapt to Fedora compressing man pages. This will break if Fedora ever
+# changes compression types for man pages.
+sed -i 's/\.1/&.gz/;s/\.5/&.gz/' %{buildroot}%{ocamldir}/lambda-term/dune-package
 
 %files -f .ofiles
 %license LICENSE
@@ -65,6 +67,10 @@ sed -e 's,%{_datadir}/lambda-termrc,%{_datadir}/lambda-term,' \
 %license LICENSE
 
 %changelog
+* Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 3.4.1-4
+- OCaml 5.5.2 rebuild
+- Install the files that dune-package claims are installed
+
 * Fri Sep 18 2026 Jerry James <loganjerry@gmail.com> - 3.4.1-3
 - Rebuild for ocaml-uucp 18.0.0
 

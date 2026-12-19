@@ -6,7 +6,7 @@
 #
 # Please, preserve the changelog entries
 #
-%global gh_commit    fe695ec993e0a55c3abdda10a9364eb31c6f1bf0
+%global gh_commit    516eb092b620059d42965d114507ae069ab968d3
 %global gh_short     %(c=%{gh_commit}; echo ${c:0:7})
 %global gh_owner     bovigo
 %global gh_project   vfsStream
@@ -15,11 +15,10 @@
 %global with_tests   %{?_without_tests:0}%{!?_without_tests:1}
 
 Name:           php-%{pk_owner}-%{pk_project}
-Version:        1.6.12
-Release:        6%{?dist}
+Version:        1.6.13
+Release:        1%{?dist}
 Summary:        PHP stream wrapper for a virtual file system
 
-# Automatically converted from old format: BSD-3-Clause - review is highly recommended.
 License:        BSD-3-Clause
 URL:            https://github.com/%{gh_owner}/%{gh_project}
 Source0:        https://github.com/%{gh_owner}/%{gh_project}/archive/%{gh_commit}/%{name}-%{version}-%{gh_short}.tar.gz
@@ -92,7 +91,7 @@ require_once '%{_datadir}/php/Yoast/PHPUnitPolyfills2/autoload.php';
 EOF
 
 ret=0
-for cmd in php php81 php82 php83 php84; do
+for cmd in php php83 php84 php85 php86; do
   if which $cmd; then
     VER=$($cmd -r 'echo PHP_VERSION_ID;')
     $cmd %{_bindir}/phpunit9 \
@@ -115,6 +114,9 @@ exit $ret
 
 
 %changelog
+* Fri Dec 18 2026 Remi Collet <remi@remirepo.net> - 1.6.13-1
+- update to 1.6.13
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.6.12-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

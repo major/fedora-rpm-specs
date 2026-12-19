@@ -1,6 +1,3 @@
-# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
-ExcludeArch: %{ix86}
-
 Name:           ocaml-atd
 Version:        4.2.0
 Release:        %autorelease
@@ -10,6 +7,9 @@ License:        BSD-3-Clause
 URL:            https://github.com/ahrefs/atd
 VCS:            git:%{url}.git
 Source:         %{url}/releases/download/%{version}/atd-%{version}.tbz
+
+# OCaml packages not built on i686 since OCaml 5 / Fedora 39.
+ExcludeArch:    %{ix86}
 
 BuildSystem:    dune
 BuildOption(install): -s
