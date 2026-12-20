@@ -105,6 +105,12 @@ Patch1:         %{name}-hiprt-log-level-upstream.patch
 # Compatibility with Manifold 4.0.0, which removed MeshGL::tolerance.
 Patch2:         %{name}-manifold-4.0-compat.patch
 
+# Cycles: HIP: Make runtime dynamic loading optional
+Patch3:         https://github.com/blender/blender/commit/eaa661c7072480bb2577bb8dd7de41d049e0e14f.patch
+
+# Recognize the versioned system HIP runtime when checking HIPRT availability.
+Patch4:         %{name}-hiprt-versioned-runtime.patch
+
 # versions.cmake pins the libraries used for Blender's official precompiled
 # dependency bundle. Those pins are tested versions, not general minimums for
 # system libraries. Version constraints below are limited to requirements that
@@ -408,13 +414,6 @@ BuildRequires:  pkgconfig(vpl)
 %endif
 
 Requires:       hicolor-icon-theme
-# OIDN selects its optional HIP backend through its own Supplements.
-%if %{with hip} && %{with hiprt}
-# Cycles' Linux HIPRT availability check loads libamdhip64.so.
-# Blender disables HIPRT if the unversioned library is unavailable.
-# Recommend the development symlink only when the HIP runtime is selected.
-Recommends:     (rocm-hip-devel%{?_isa} if rocm-hip%{?_isa})
-%endif
 Requires:       rsms-inter-fonts
 Requires:       shared-mime-info
 Provides:       blender(ABI) = %{blender_api}
@@ -482,6 +481,9 @@ export HIP_PATH HIP_CLANG_PATH
     -DWITH_CYCLES_PATH_GUIDING=%{with opgl} \
     -DWITH_DRACO=%{with draco} \
     -DWITH_CPU_CHECK=OFF \
+%if %{with hip}
+    -DWITH_HIP_DYNLOAD=OFF \
+%endif
     -DWITH_INSTALL_PORTABLE=OFF \
     -DWITH_JOLT=%{with jolt} \
     -DWITH_KTX=%{with ktx} \

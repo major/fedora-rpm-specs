@@ -1,24 +1,23 @@
 %bcond_without tests
 
 Name:           python-griffelib
-Version:        2.2.0
+Version:        2.4.1
 Release:        %autorelease
 Summary:        Python library to extract the structure and signatures of Python programs
 
-License:        MIT and ISC
+License:        MIT AND ISC
 URL:            https://github.com/mkdocstrings/griffe
 Source:         %{pypi_source griffelib}
 
-Patch0: 0001-tests-skip-tests-when-running-without-dependencies.patch
+BuildSystem:    pyproject
+BuildOption(install):  -l griffe
+# extras "faster" requires packages not yet in fedora
+BuildOption(generate_buildrequires): --extras pypi -g dev
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
-# To pass the git related tests
+# Upstream test suite (tests/test_git.py) shells out to git
 BuildRequires:  git-core
-
-%if %{with tests}
-BuildRequires:  python3-pytest
-%endif
 
 
 %global _description %{expand:
@@ -36,36 +35,15 @@ Summary:        %{summary}
 
 %pyproject_extras_subpkg -n python3-griffelib pypi
 
-
-%prep
-%autosetup -p3 -n griffelib-%{version}
-
-
-%generate_buildrequires
-%pyproject_buildrequires -x pypi -g dev
-
-
-%build
-%pyproject_wheel
-
-
-%install
-%pyproject_install
-%pyproject_save_files -l griffe
-
-
-%check
-%pyproject_check_import
+%check -a
 %if %{with tests}
-%pytest -v
+%pytest
 %endif
-
 
 %files -n python3-griffelib -f %{pyproject_files}
 %license LICENSE
 %doc CHANGELOG.md
 %doc README.md
-
 
 %changelog
 %autochangelog

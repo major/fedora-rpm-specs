@@ -20,7 +20,7 @@
 
 Name:		blis
 Version:	2.1
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	BLAS-like Library Instantiation Software Framework
 License:	BSD-3-Clause
 URL:		https://github.com/flame/blis
@@ -30,6 +30,7 @@ Source0:	https://github.com/flame/blis/archive/%commit/%name-%shortcommit.tar.gz
 Source0:	https://github.com/flame/blis/archive/%version/%name-%version.tar.gz
 %endif
 Patch1:         blis-arm64-fix.patch
+Patch2:         blis-gcc-17.patch
 BuildRequires:	perl
 BuildRequires:	binutils gcc
 BuildRequires:	python3-devel gcc-gfortran chrpath
@@ -131,6 +132,7 @@ BLIS architecture macros.
 %prep
 %setup -q %{?commit: -n %name-%commit}
 %patch -p1 -P1
+%patch -p1 -P2
 
 %build
 case %_arch in
@@ -377,6 +379,9 @@ export LD_LIBRARY_PATH=`pwd`/serial/lib
 %{macrosdir}/macros.blis-srpm
 
 %changelog
+* Sat Dec 19 2026  <loveshack@fedoraproject.org> - 2.1-2
+- Fix Haswell asm (#2603246)
+
 * Wed Sep 23 2026 Dave Love <loveshack@fedoraproject.org> - 2.1-1
 - Update to v2.1
 - Drop gcc patch

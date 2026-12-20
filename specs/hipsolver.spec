@@ -91,6 +91,10 @@ URL:            https://github.com/ROCm/rocm-libraries
 
 Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{upstreamname}-%{version}.tar.gz
 
+# Disable the external-LAPACK (geev) dependency: rocSOLVER does not implement
+# geev yet, and RHEL ships no system LAPACK for find_package(LAPACK) to find.
+Patch1:         0001-hipsolver-no-lapack-devel.patch
+
 BuildRequires:  chrpath
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -165,7 +169,7 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 %endif
 
 %prep
-%autosetup -p3 -n %{upstreamname}
+%autosetup -p1 -n %{upstreamname}
 
 %build
 %cmake \
@@ -185,8 +189,7 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
     -DROCM_SYMLINK_LIBS=OFF \
     -DHIP_PLATFORM=amd \
     -DAMDGPU_TARGETS=%{rocm_gpu_list_default} \
-    -DBUILD_CLIENTS_TESTS=%{build_test} \
-    -DHIPSOLVER_INTERNAL_LAPACK_BUILD=OFF
+    -DBUILD_CLIENTS_TESTS=%{build_test}
 
 %cmake_build
 

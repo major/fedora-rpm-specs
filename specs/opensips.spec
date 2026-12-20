@@ -1,10 +1,10 @@
-%global git_commit ca1549c1350a455aa73a420fbecaba53d7d451dd
+%global git_commit 2a2921b47d34e4c6f507bb3536b4680f9357337d
 
 %global EXCLUDE_MODULES cachedb_cassandra cachedb_dynamodb %{!?_with_oracle:db_oracle} event_sqs example launch_darkly opentelemetry osp rtp.io sngtc tls_wolfssl
 
 Summary:  Open Source SIP Server
 Name:     opensips
-Version:  4.0.3
+Version:  4.0.4
 Release:  %autorelease
 License:  GPL-2.0-or-later
 Source0:  https://github.com/%{name}/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
@@ -20,6 +20,8 @@ Patch: opensips-0005-Fix-uninitialized-variable-warnings-in-SQL-API-funct.patch
 Patch: opensips-0006-Fix-uninitialized-va_list-warning-on-ppc64le-and-i68.patch
 Patch: opensips-0007-Fix-C90-style-declaration-warnings-in-snmpstats-modu.patch
 Patch: opensips-0008-Fix-build-with-OpenSSL-3.x-replace-direct-ASN1_STRIN.patch
+Patch: opensips-0009-cachedb_mongodb-avoid-deprecated-bson_append_array_b.patch
+Patch: opensips-0010-jabber-xmpp-avoid-deprecated-expat-XML_GetCurrentByt.patch
 
 URL:      https://opensips.org
 

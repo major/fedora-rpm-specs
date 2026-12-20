@@ -5,7 +5,7 @@
 %global crate gengo-language
 
 Name:           rust-gengo-language
-Version:        0.15.1
+Version:        0.15.2
 Release:        %autorelease
 Summary:        Get the language distribution stats of your repository
 
@@ -13,9 +13,8 @@ License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/gengo-language
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * Allow older rstest 0.26–0.27,
-#   https://bugzilla.redhat.com/show_bug.cgi?id=2529211, and newer rstest 0.29,
-#   https://github.com/spenserblack/gengo/commit/f0f99dbfa3c999b70b45be1e4b72fef2e46921fb
+# * Allow older rstest 0.26–0.28 for now,
+#   https://bugzilla.redhat.com/show_bug.cgi?id=2529211
 Patch:          gengo-language-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24

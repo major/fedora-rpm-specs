@@ -13,7 +13,7 @@
 
 %global _lto_cflags %{nil}
 
-%global subversion .1
+%global subversion .7
 
 Name:          giac
 Summary:       Computer Algebra System, Symbolic calculus, Geometry
@@ -46,7 +46,7 @@ Patch1:        %{name}-iszero.patch
 Patch2:        %{name}-config.patch
 
 # Use Fedora compiler flags
-Patch3:        %{name}-1.9.0-fix_micropy_compiler_flags.patch
+Patch3:        %{name}-2.1.0-fix_micropy_compiler_flags.patch
 
 # Adapt to cocoalib 0.99700
 Patch4:        %{name}-cocoalib.patch
@@ -58,11 +58,13 @@ Patch5:        %{name}-fix_graphe_file.patch
 Patch6:        %{name}-pari2.19.patch
 
 # https://xcas.univ-grenoble-alpes.fr/forum/viewtopic.php?f=3&t=2895
-Patch7:        %{name}-undefine_GLIBCXX_ASSERTIONS.patch
+#Patch7:        %%{name}-undefine_GLIBCXX_ASSERTIONS.patch
 
 # 'mkjs' is not correctly compiled 
 # https://xcas.univ-grenoble-alpes.fr/forum/viewtopic.php?f=4&t=2930
 Patch8:        %{name}-faking_mkjs.patch
+
+Patch9:        %{name}-define_BUILD_KHICAS.patch
 
 # See https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:   %{ix86}

@@ -1,5 +1,5 @@
 Name:           python-eccodes
-Version:        2.48.0
+Version:        2.50.1
 Release:        1%{?dist}
 Summary:        Python interface to the ecCodes GRIB and BUFR decoder/encoder
 License:        Apache-2.0
@@ -106,6 +106,10 @@ rm -rf %sphinx_doc_path/.doctrees
 
 
 %changelog
+* Sat Dec 19 2026 Jos de Kloe <josdekloe@gmail.com> 2.50.1-1
+- move to upstream release 2.50.1 (no code changes at all, just
+  a new version and updated supported python versions in the meta data)
+
 * Sun Sep 06 2026 Jos de Kloe <josdekloe@gmail.com> 2.48.0-1
 - move to upstream release 2.48.0
 

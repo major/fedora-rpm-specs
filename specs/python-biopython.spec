@@ -3,7 +3,7 @@
 %global module %{pypi_name}
 
 Name:             python-%{pypi_name}
-Version:          1.88
+Version:          1.89
 Release:          %autorelease
 Summary:          Python tools for computational molecular biology
 Source:           %{pypi_source}

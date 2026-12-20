@@ -9,7 +9,7 @@
 
 Name: koji
 Version: 1.37.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 # the included arch lib from yum's rpmUtils is GPLv2+
 License: LGPL-2.1-only AND GPL-2.0-or-later
 Summary: Build system tools
@@ -207,7 +207,7 @@ koji-web is a web UI to the Koji system.
 # to the wheel we will produce.
 sed -e '/util\/koji/g' -e '/koji_cli_plugins/g' -i setup.py
 
-%if 0%{?rhel} >= 10
+%if 0%{?fedora} > 42 || 0%{?rhel} >= 10
 # Create a sysusers.d config file
 cat >koji.sysusers.conf <<EOF
 u kojibuilder - - /builddir /bin/bash
@@ -258,7 +258,7 @@ for fn in $extra_dirs ; do
     %py_byte_compile %{__python3} %{buildroot}$fn
 done
 
-%if 0%{?rhel} >= 10
+%if 0%{?fedora} > 42 || 0%{?rhel} >= 10
 install -m0644 -D koji.sysusers.conf %{buildroot}%{_sysusersdir}/koji.conf
 %endif
 
@@ -345,7 +345,7 @@ PYTHONPATH=.:plugins/hub/.:plugins/builder/.:plugins/cli/.:cli/.:www/lib
 %dir /etc/kojid
 %config(noreplace) /etc/kojid/kojid.conf
 %attr(-,kojibuilder,kojibuilder) /etc/mock/koji
-%if 0%{?rhel} >= 10
+%if 0%{?fedora} > 42 || 0%{?rhel} >= 10
 %{_sysusersdir}/koji.conf
 %else
 
@@ -389,6 +389,9 @@ PYTHONPATH=.:plugins/hub/.:plugins/builder/.:plugins/cli/.:cli/.:www/lib
 %systemd_postun kojira.service
 
 %changelog
+* Sat Dec 19 2026 Kevin Fenzi <kevin@scrye.com> - 1.37.0-2
+- Fix broken conditional for koji-builder sysusers on fedora. Fixes rhbz#2602632
+
 * Thu Dec 17 2026 Kevin Fenzi <kevin@scrye.com> - 1.37.0-1
 - Update to 1.37.0. Fixes rhbz#2602238
 

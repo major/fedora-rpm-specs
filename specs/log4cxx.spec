@@ -1,13 +1,17 @@
-%global sover 15
+%global sover 16
 
 Name: log4cxx
-Version: 1.8.0
+Version: 2.0.0
 Release: %autorelease
 Summary: A port to C++ of the Log4j project
 
 License: Apache-2.0
 URL: http://logging.apache.org/log4cxx/index.html
 Source0: http://www.apache.org/dist/logging/log4cxx/%{version}/apache-%{name}-%{version}.tar.gz
+# Fix FTBFS with GCC 17 (rhbz#2603305)
+Patch0: log4cxx-include-sstream.patch
+# toFileSize() wraps values >= 4GB on 32-bit platforms instead of rejecting them
+Patch1: log4cxx-filesize-overflow-32bit.patch
 
 BuildRequires: apr-devel
 BuildRequires: apr-util-devel
@@ -39,7 +43,7 @@ Documentation for %{name}.
 
 
 %prep
-%autosetup -n apache-%{name}-%{version}
+%autosetup -n apache-%{name}-%{version} -p1
 
 %build
 %cmake -DBUILD_SITE=ON

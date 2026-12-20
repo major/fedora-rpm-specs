@@ -1,15 +1,6 @@
 %global pypi_name torchvision
 
-%bcond_with gitcommit
-%if %{with gitcommit}
-# The ToT
-%global commit0 2c4665ffbb64f03f5d18016d3398af4ac4da5f03
-%global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
-%global date0 20240326 
-%global pypi_version 0.19.0a0
-%else
 %global pypi_version 0.28.0
-%endif
 
 # check takes too long, make optional
 %bcond_with test
@@ -18,21 +9,13 @@
 %global toolchain gcc
 
 Name:           python-%{pypi_name}
-%if %{with gitcommit}
-Version:        %{pypi_version}^git%{date0}.%{shortcommit0}
-%else
 Version:        %{pypi_version}
-%endif
 Release:        %autorelease
 Summary:        Image and video datasets for torch deep learning
 
 License:        BSD-3-Clause AND BSD-2-Clause AND MIT
 URL:            https://github.com/pytorch/vision
-%if %{with gitcommit}
-Source0:        %{url}/archive/%{commit0}/vision-%{shortcommit0}.tar.gz
-%else
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/vision-v%{version}.tar.gz
-%endif
 # get the hip version, step on the cuda version
 Patch1:         0001-A-better-cuda-version.patch
 # Fix build with FFmpeg 8
@@ -91,11 +74,7 @@ The torchvision package consists of popular datasets, model architectures,
 and common image transformations for computer vision.
 
 %prep
-%if %{with gitcommit}
-%autosetup -p1 -n vision-%{commit0}
-%else
 %autosetup -p1 -n vision-%{version}
-%endif
 
 # Need some debug info
 sed -i -e 's@extra_compile_args["cxx"].append("-g0")@extra_compile_args["cxx"].append("-g")@' setup.py

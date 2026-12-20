@@ -5,7 +5,7 @@ framework. It makes real-world web application development and deployment more\
 fun, more predictable, and more productive.
 
 %global forgeurl https://github.com/Pylons/pyramid
-%global commit 42cfb874a7a3ba8278f97bc0603930be7eac89de
+%global tag 2.2a1
 %forgemeta
 
 Name:           python-%{modname}

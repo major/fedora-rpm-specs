@@ -6,7 +6,7 @@
 
 Name:           perl-Tk
 Version:        804.036
-Release:        26%{?dist}
+Release:        27%{?dist}
 Summary:        Perl Graphical User Interface ToolKit
 
 License:        (GPL-1.0-or-later OR Artistic-1.0-Perl) AND SWL
@@ -33,6 +33,8 @@ Patch7:         perl-Tk-Avoid-using-incompatible-pointer-type-for-old_warn.patch
 # Avoid using incompatible pointer type in function 'GetTextIndex'
 # https://github.com/eserte/perl-tk/issues/103
 Patch8:         perl-Tk-Fix-incompatible-pointer-type-in-function-GetTextIndex.patch
+# https://github.com/eserte/perl-tk/commit/3a13aed7a07cd82347695b9595234f629803aef3
+Patch9:         perl-Tk-804.036-fix_precedence.patch
 
 # Versions before this have Unicode issues
 BuildRequires:  make
@@ -187,6 +189,7 @@ perl -pi -e \
 %patch -P 6 -p1
 %patch -P 7 -p1
 %patch -P 8 -p1
+%patch -P 9 -p1
 
 # Help generators to recognize Perl scripts
 for F in t/*.t; do
@@ -276,6 +279,9 @@ chmod +x %{buildroot}%{_libexecdir}/%{name}/test
 %{_libexecdir}/%{name}
 
 %changelog
+* Sat Dec 19 2026 Xavier Bachelot <xavier@bachelot.org> - 804.036-27
+- Add upstream patch to fix precedence warning (RHBZ#2586022)
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 804.036-26
 - Perl 5.44 rebuild
 

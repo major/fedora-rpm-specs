@@ -153,6 +153,7 @@ Source19: run-wayland-compositor
 # Fedora specific patches
 Patch221: firefox-nss-addon-hack.patch
 Patch224: %{name}-GLIBCXX-fix-for-GCC-12.patch
+Patch225: %{name}-fix_gcc-17.patch
 
 # Build patches
 Patch229: mozilla-2034301.patch
@@ -336,6 +337,7 @@ tar -xf %{SOURCE5}
 
 %patch -P 221 -p 1 -b .firefox-nss-addon-hack
 %patch -P 224 -p 1 -b .glibcxx
+%patch -P 225 -p 1 -b .gcc17
 %patch -P 229 -p 1 -b .incom-pointer
 
 %ifarch s390x

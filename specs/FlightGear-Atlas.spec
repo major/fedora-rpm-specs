@@ -3,7 +3,7 @@
 Name:           FlightGear-Atlas
 Summary:        Flightgear map tools
 Version:        0.5.0
-Release:        0.102%{snapshot}%{?dist}
+Release:        0.103%{snapshot}%{?dist}
 
 # The README claims that Atlas is distributed under GPL version 2.0 or later,
 # and COPYING contains the text of GPL 2.0.  However, the source files have
@@ -74,6 +74,9 @@ install -m 0644 src/data/airplane_image.png \
 %{_datadir}/flightgear/Atlas
 
 %changelog
+* Sat Dec 19 2026 Fabrice Bellet <fabrice@bellet.info> - 0.5.0-0.103.cvs20141002
+- rebuild with newer SimGear
+
 * Tue Aug 18 2026 Fabrice Bellet <fabrice@bellet.info> - 0.5.0-0.102.cvs20141002
 - rebuild with newer SimGear
 

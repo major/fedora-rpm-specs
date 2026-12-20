@@ -1,5 +1,5 @@
 Name:           systemd-boot
-Version:        263~rc2
+Version:        263
 Release:        %autorelease
 Summary:        UEFI boot manager
 

@@ -10,7 +10,7 @@ library for analyzing traces using SQL and a web-based UI to visualize and
 explore multi-GB traces.}
 
 Name:           perfetto
-Version:        59.1
+Version:        60.0
 Release:        %autorelease
 Summary:        System profiling, app tracing and trace analysis
 
@@ -28,8 +28,6 @@ Source5:        perfetto-traced-probes.service
 Patch1:         perfetto-system-gtest.patch
 # versioned SONAME; bump it when abi-compliance-checker reports a break.
 Patch2:         perfetto-versioned-soname.patch
-# order consumers of proto source_sets after the generated headers
-Patch3:         perfetto-proto-gen-header-deps.patch
 # traced_relay:lib exposes generated ipc headers; make those deps public
 Patch4:         perfetto-traced-relay-gen-deps.patch
 

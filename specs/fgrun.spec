@@ -1,7 +1,7 @@
 Name:           fgrun
 Summary:        Graphical front-end for launching FlightGear flight simulator
 Version:        2016.3.1
-Release:        74%{?dist}
+Release:        75%{?dist}
 # GPL-2.0-or-later: everything except the following
 # LGPL-2.0-or-later: src/Fl_Table*
 # CC-BY-SA-3.0: the icon (Source10)
@@ -98,6 +98,9 @@ install -m 0644 %{SOURCE15} \
 %{_datadir}/icons/hicolor/*/apps/*
 
 %changelog
+* Sat Dec 19 2026 Fabrice Bellet <fabrice@bellet.info> - 2016.3.1-75
+- rebuild with newer SimGear
+
 * Tue Aug 18 2026 Fabrice Bellet <fabrice@bellet.info> - 2016.3.1-74
 - rebuild with newer SimGear
 

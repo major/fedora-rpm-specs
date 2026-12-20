@@ -1,7 +1,7 @@
 %global pypi_name pymdown-extensions
 
 Name:           python-%{pypi_name}
-Version:        12.3
+Version:        14.0
 Release:        %autorelease
 Summary:        Extension pack for Python Markdown
 
@@ -34,7 +34,7 @@ Markdown.
 # EL10 only has markdown 3.5
 # https://issues.redhat.com/browse/RHEL-74397
 %if 0%{?el10}
-sed -i 's/"Markdown>=3.6"/"Markdown>=3.5"/' pyproject.toml
+sed -i 's/"Markdown>=3.11.0"/"Markdown>=3.5"/' pyproject.toml
 %endif
 
 %generate_buildrequires

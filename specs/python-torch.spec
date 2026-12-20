@@ -3,23 +3,10 @@
 # Where the src comes from
 %global forgeurl https://github.com/pytorch/pytorch
 
-# So pre releases can be tried
-%bcond_with gitcommit
-%if %{with gitcommit}
-# v2.12.0 (really v2.12)
-%global commit0 0d62256a2b23365f8e1604297eb23a6545102aa8
-%global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
-%global date0 20260511
-%global pypi_version 2.12.0
-%global flatbuffers_version 24.12.23
-%global miniz_version 3.0.2
-%global pybind11_version 3.0.1
-%else
 %global pypi_version 2.14.1
 %global flatbuffers_version 24.12.23
 %global miniz_version 3.0.2
 %global pybind11_version 3.0.1
-%endif
 
 # For -test subpackage
 # suitable only for local testing
@@ -64,27 +51,13 @@
 %endif
 
 Name:           python-%{pypi_name}
-%if %{with gitcommit}
-Version:        %{pypi_version}^git%{date0}.%{shortcommit0}
-%else
 Version:        %{pypi_version}
-%endif
 Release:        %autorelease
 Summary:        PyTorch AI/ML framework
 # See license.txt for license details
 License:        BSD-3-Clause AND BSD-2-Clause AND 0BSD AND Apache-2.0 AND MIT AND BSL-1.0 AND GPL-3.0-or-later AND Zlib
 
 URL:            https://pytorch.org/
-%if %{with gitcommit}
-Source0:        %{forgeurl}/archive/%{commit0}/pytorch-%{shortcommit0}.tar.gz
-Source1000:     pyproject.toml
-Source1001:     inject.py
-
-# Problems with python 3.15
-Patch1: 0001-Fix-functools.reduce-polyfill-signature-mismatch-on-.patch
-Patch2: 0001-Fix-struct.pack-polyfill-signature-mismatch-on-Pytho.patch
-
-%else
 Source0:        %{forgeurl}/releases/download/v%{version}/pytorch-v%{version}.tar.gz
 
 Patch1:         0001-pytorch-xnnpack.patch
@@ -92,12 +65,6 @@ Patch2:         0001-pytorch-gloo.patch
 Patch3:         0001-pytorch-fmt.patch
 
 Source1001:     inject.py
-
-# Problems with python 3.15
-# Patch1: 0001-Fix-functools.reduce-polyfill-signature-mismatch-on-.patch
-# Patch2: 0001-Fix-struct.pack-polyfill-signature-mismatch-on-Pytho.patch
-
-%endif
 Source1:        https://github.com/google/flatbuffers/archive/refs/tags/v%{flatbuffers_version}.tar.gz
 Source2:        https://github.com/pybind/pybind11/archive/refs/tags/v%{pybind11_version}.tar.gz
 
@@ -124,11 +91,7 @@ Source70:       https://github.com/yhirose/cpp-httplib/archive/%{hl_commit}/cpp-
 %endif
 
 %if %{without kineto}
-%if %{with gitcommit}
-%global ki_commit b2103f78d13fde4937af010c0ef8e24313568bc5
-%else
 %global ki_commit 15f4784a3471d4db8b31720d528f2f57cd2b1f40
-%endif
 %global ki_scommit %(c=%{ki_commit}; echo ${c:0:7})
 Source80:       https://github.com/pytorch/kineto/archive/%{ki_commit}/kineto-%{ki_scommit}.tar.gz
 %endif
@@ -335,18 +298,10 @@ Requires:       python3-%{pypi_name}%{?_isa} = %{version}-%{release}
 
 %prep
 
-%if %{with gitcommit}
-%autosetup -p1 -n pytorch-%{commit0}
-# Overwrite with a git checkout of the pyproject.toml
-cp %{SOURCE1000} .
-
-%else
 %autosetup -p1 -n pytorch-v%{version}
 
 # GitHub release tarballs identify the version as an alpha, so replace that
 echo "%{pypi_version}" > version.txt
-
-%endif
 
 %if %{without setuptools}
 mkdir -p extra-python

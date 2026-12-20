@@ -6,7 +6,7 @@
 
 Name:               libspf2
 Version:            1.2.11
-Release:            24.20210922git%{git}%{?dist}
+Release:            26.20210922git%{git}%{?dist}
 Summary:            An implementation of the SPF specification
 License:            BSD-2-Clause OR LGPL-2.1-or-later
 Url:                https://www.libspf2.net/
@@ -24,6 +24,13 @@ Patch7:             libspf2-test-expectations.patch
 Patch8:             libspf2-build-warnings.patch
 Patch9:             libspf2-modernize-build.patch
 Patch10:            libspf2-response-error-bounds.patch
+Patch11:            libspf2-spfd-datagram-bounds.patch
+Patch12:            libspf2-dns-budget.patch
+Patch13:            libspf2-cidr-bounds.patch
+Patch14:            libspf2-rcpt-domain.patch
+Patch15:            libspf2-spfd-options.patch
+Patch16:            libspf2-sanitize-explanation.patch
+Patch17:            libspf2-dns-lookup-failure.patch
 
 BuildRequires:      gcc
 BuildRequires:      automake autoconf libtool
@@ -41,6 +48,7 @@ BuildRequires:      perl(Getopt::Long)
 BuildRequires:      perl(Test::Pod), perl(String::Escape)
 BuildRequires:      perl(blib)
 BuildRequires:      make
+BuildRequires:      python3
 # POD Coverage is non-existent, causes test suite to fail
 BuildConflicts:     perl(Test::Pod::Coverage)
 # Skip the optional RFC 4408 Perl suite pending compatibility testing.
@@ -113,6 +121,13 @@ Programs for making SPF queries and checking their results using libspf2.
 %patch -P8 -p1
 %patch -P9 -p1
 %patch -P10 -p1
+%patch -P11 -p1
+%patch -P12 -p1
+%patch -P13 -p1
+%patch -P14 -p1
+%patch -P15 -p1
+%patch -P16 -p1
+%patch -P17 -p1
 
 
 %build
@@ -212,6 +227,18 @@ exit 0
 %{_mandir}/man3/Mail::SPF_XS.3pm*
 
 %changelog
+* Sun Dec 20 2026 Bojan Smojver <bojan@rexursive.com> - 1.2.11-26.20210922git4915c308
+- Fix the spfd UDP regression test on Python 3.6 for EPEL 8
+
+* Sat Dec 19 2026 Bojan Smojver <bojan@rexursive.com> - 1.2.11-25.20210922git4915c308
+- Reject malformed UDP datagrams and bound spfd response lengths
+- Enforce the DNS term limit across nested SPF includes and redirects
+- Validate IPv4 and IPv6 CIDR lengths before integer conversion
+- Reject SPF syntax in recipient domains before secondary MX checks
+- Reject unsupported spfd privilege and socket permission options
+- Remove control characters from SPF explanations and enable spfd sanitization
+- Handle DNS backend allocation failures without aborting
+
 * Sat Dec 19 2026 Bojan Smojver <bojan@rexursive.com> - 1.2.11-24.20210922git4915c308
 - Bound formatted SPF response error messages before appending context
 - Add a regression test for truncated error messages

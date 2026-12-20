@@ -2,20 +2,21 @@
 %bcond network_tests 0
 
 Name:           perl-Net-DNS-Paranoid
-Version:        0.09
-Release:        7%{?dist}
+Version:        0.12
+Release:        1%{?dist}
 Summary:        Paranoid DNS resolver
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/dist/Net-DNS-Paranoid/
 Source0:        https://cpan.metacpan.org/authors/id/T/TO/TOKUHIROM/Net-DNS-Paranoid-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  perl-interpreter perl-generators coreutils
-BuildRequires:  perl(:VERSION) >= 5.8.8
+BuildRequires:  perl(:VERSION) >= 5.24.0
 BuildRequires:  perl(Class::Accessor::Lite) >= 0.05
 BuildRequires:  perl(Module::Build::Tiny) >= 0.035
 BuildRequires:  perl(Net::DNS) >= 0.68
 # version req isn't added by RPM auto-dep
 Requires:       perl(Net::DNS) >= 0.68
+BuildRequires:  perl(Socket) >= 1.97
 BuildRequires:  perl(Test::More) >= 0.98
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
@@ -56,6 +57,9 @@ rm t/01_simple.t
 %{_mandir}/man3/Net::DNS::Paranoid*
 
 %changelog
+* Sat Dec 19 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.12-1
+- new upstream release
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.09-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

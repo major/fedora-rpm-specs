@@ -11,32 +11,11 @@
 
 %global __cmake_in_source_build 1
 
-# So pre releases can be tried
-%bcond_with gitcommit
-%if %{with gitcommit}
-# release/3.7.x 6/12/26
-%global commit0 5d6048aa0a324e090ada215b609ea76620133845
-
-# from cmake/llvm-hash
-%global commit1 ac5dc54d509169d387fcfd495d71853d81c46484
-
 %global pypi_version 3.7.0
-%else
-
-%global pypi_version 3.7.0
-
-# The sdist does not contain enough to do the build
-# Fetch top of release/3.1.x at 12/31/24
-%global commit0 cf34004b8a67d290a962da166f5aa2fc66751326
-%global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
 
 # Do no use the prebuilt llvm
 # This commit should come from trition/cmake/llvm-hash.txt
 %global commit1 ac5dc54d509169d387fcfd495d71853d81c46484
-%endif
-
-%global shortcommit0 %(c=%{commit0}; echo ${c:0:7})
-%global shortcommit1 %(c=%{commit1}; echo ${c:0:7})
 
 # The llvm build has its LLVM_PARALLEL_COMPILE|LINK_JOBS switches
 # Triton uses the envionment variable MAX_JOBS for both.
@@ -52,7 +31,7 @@
 
 Name:           python-%{pypi_name}
 Version:        %{pypi_version}
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        A language and compiler for custom Deep Learning operations
 
 License:        MIT AND Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause
@@ -64,14 +43,6 @@ Source0:        https://github.com/triton-lang/triton/archive/refs/tags/v%{versi
 %if %{without local}
 Source1:        https://github.com/llvm/llvm-project/archive/%{commit1}.tar.gz
 Source2:        https://github.com/pybind/pybind11/archive/refs/tags/v2.11.1.tar.gz
-%endif
-
-%if %{without gitcommit}
-# Can not download things
-# Can not use git on a tarball
-# Patch1:         0001-Prepare-triton-setup-for-fedora.patch
-%else
-# Patch1:         0001-triton-3.3-prepare-for-fedora.patch
 %endif
 
 # GPUs really only work on x86_64
@@ -258,6 +229,9 @@ cd python
 %{python3_sitearch}/%{pypi_name}*
 
 %changelog
+* Fri Dec 19 2026 Tom Rix <Tom.Rix@amd.com> - 3.7.0-9
+- remove gitcommit
+
 * Fri Dec 18 2026 Tom  Rix <Tom.Rix@amd.com> - 3.7.0-8
 - Add some requires
 

@@ -6,7 +6,7 @@
 ###
 
 Name: darktable
-Version: 5.6.1
+Version: 5.6.2
 Release: %autorelease
 
 Summary: Utility to organize and develop raw images
@@ -68,6 +68,7 @@ BuildRequires: cmake(Imath) >= 3.1.0
 %if (%{defined fedora} && 0%{?fedora} > 43)
 BuildRequires: libarchive-devel >= 3.8.5
 BuildRequires: onnxruntime-devel >= 1.18
+Suggests: onnxruntime
 %endif
 BuildRequires: openjpeg2-devel
 BuildRequires: osm-gps-map-devel >= 1.0

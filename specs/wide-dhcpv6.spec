@@ -3,7 +3,7 @@
 #
 
 %global ubuntu_release 23
-%global my_release 3
+%global my_release 4
 %global _hardened_build 1
 
 Name:           wide-dhcpv6
@@ -15,7 +15,7 @@ License:        LicenseRef-Callaway-BSD AND GPL-2.0-or-later
 Summary:        DHCP Client and Server for IPv6
 Version:        20080615
 Url:            https://launchpad.net/ubuntu/+source/%{name}/%{version}-%{ubuntu_release}
-Release:        %{ubuntu_release}.%{my_release}%{dist}.10
+Release:        %{ubuntu_release}.%{my_release}%{dist}
 Source0:        http://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
 Source1:        CHANGELOG-LINUX
 Source2:        COPYRIGHT
@@ -48,6 +48,7 @@ Patch20:	wide-dhcpv6-0020-Adding-option-to-randomize-interface-id.patch
 Patch21:	wide-dhcpv6-0021-Make-sla-len-config-optional.patch
 Patch22:	wide-dhcpv6-0022-Make-sla-id-config-optional.patch
 Patch23:	wide-dhcpv6-0023-fix-the-parallel-build-fix.patch
+Patch24:	wide-dhcpv6-0024-fix-cve-2026-154831-buffer-overflow-in-dhcp6relay.patch
 Patch99:	wide-dhcpv6-fedora-c99.patch
 Requires(preun): systemd
 Requires(postun): systemd
@@ -89,6 +90,7 @@ This package contains the server, relay and client.
 %patch -P21 -p1
 %patch -P22 -p1
 %patch -P23 -p1
+%patch -P24 -p1
 %patch -P99 -p1
 
 
@@ -138,6 +140,9 @@ fi
 %{_unitdir}/*
 
 %changelog
+* Sun Dec 20 2026 dave@bevhost.com 20080615-23.4
+- Fix CVE-2026-154831 Stack-based Buffer Overflow via copy_option() in dhcp6relay
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 20080615-23.3.10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -2,13 +2,13 @@
 
 Name: gtengine
 Summary: Library for computations in mathematics, graphics, image analysis, and physics
-Version: 7.2
+Version: 8.4
 Release: %autorelease
 Epoch: 1
-# Automatically converted from old format: Boost - review is highly recommended.
-License: BSL-1.0
+License: BSL-1.0 AND MIT
 URL: http://www.geometrictools.com
 Source0: https://github.com/davideberly/GeometricTools/archive/GTE-version-%{version}/GeometricTools-GTE-version-%{version}.tar.gz
+Patch0:  gtengine-fix_gcc17.patch
 
 BuildRequires: pkgconfig(gl)
 BuildRequires: pkgconfig(xext)
@@ -49,7 +49,7 @@ This package contains samples files for
 testing that use %{name}.
 
 %prep
-%autosetup -n GeometricTools-GTE-version-%{version}
+%autosetup -n GeometricTools-GTE-version-%{version} -p1
 
 # Remove -Werror flags (rhbz#1923590)
 find . -type f \( -name "CMakeLists.txt" \) -exec sed -i 's| -Werror||g' '{}' \;
@@ -59,53 +59,40 @@ sed -i 's|GTE_VERSION_MINOR 1|GTE_VERSION_MINOR 2|g' -i GTE/CMakeLists.txt
 %build
 
 %if %{with debug}
-%cmake -S GTE -DCMAKE_BUILD_TYPE:STRING=Debug -DBUILD_RELEASE_LIB:BOOL=ON -DBUILD_SHARED_LIB:BOOL=ON
+%cmake -S GTE -DCMAKE_BUILD_TYPE:STRING=Debug -DBUILD_RELEASE_LIB:BOOL=ON -DBUILD_SHARED_LIB:BOOL=ON \
+              -DGTE_BUILD_SAMPLES:BOOL=TRUE -DCMAKE_SKIP_RPATH:BOOL=ON -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON
 %else
-%cmake -S GTE -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_RELEASE_LIB:BOOL=ON -DBUILD_SHARED_LIB:BOOL=ON
+%cmake -S GTE -DCMAKE_BUILD_TYPE:STRING=Release -DBUILD_RELEASE_LIB:BOOL=ON -DBUILD_SHARED_LIB:BOOL=ON \
+              -DGTE_BUILD_SAMPLES:BOOL=TRUE -DCMAKE_SKIP_RPATH:BOOL=ON -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON
 %endif
 %cmake_build
-
-pushd GTE
-%if %{with debug}
-%cmake -S Samples -DCMAKE_SKIP_RPATH:BOOL=ON -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON -DCMAKE_BUILD_TYPE:STRING=Debug \
- -DBUILD_RELEASE_LIB:BOOL=ON -DBUILD_SHARED_LIB:BOOL=ON
-%else
-%cmake -S Samples -DCMAKE_SKIP_RPATH:BOOL=ON -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON -DCMAKE_BUILD_TYPE:STRING=Release \
- -DBUILD_RELEASE_LIB:BOOL=ON -DBUILD_SHARED_LIB:BOOL=ON
-%endif
-%cmake_build
-popd
 
 %install
 echo 'Manual installation...'
 
 mkdir -p $RPM_BUILD_ROOT%{_libdir}/pkgconfig
-install -pm 755 GTE/lib/ReleaseShared/* $RPM_BUILD_ROOT%{_libdir}/
+install -pm 755 %_vpath_builddir/ReleaseShared/lib*/* $RPM_BUILD_ROOT%{_libdir}/
 
 ln -sf libgtapplications.so.%{version} $RPM_BUILD_ROOT%{_libdir}/libgtapplications.so
 ln -sf libgtgraphics.so.%{version} $RPM_BUILD_ROOT%{_libdir}/libgtgraphics.so
 ln -sf libgtmathematicsgpu.so.%{version} $RPM_BUILD_ROOT%{_libdir}/libgtmathematicsgpu.so
-ln -sf libgtapplications.so.%{version} $RPM_BUILD_ROOT%{_libdir}/libgtapplications.so.7
-ln -sf libgtgraphics.so.%{version} $RPM_BUILD_ROOT%{_libdir}/libgtgraphics.so.7
-ln -sf libgtmathematicsgpu.so.%{version} $RPM_BUILD_ROOT%{_libdir}/libgtmathematicsgpu.so.7
 
 mkdir -p $RPM_BUILD_ROOT%{_includedir}/GTE
 cp -a GTE/Applications $RPM_BUILD_ROOT%{_includedir}/GTE/
 cp -a GTE/Graphics $RPM_BUILD_ROOT%{_includedir}/GTE/
 cp -a GTE/Mathematics $RPM_BUILD_ROOT%{_includedir}/GTE/
-find $RPM_BUILD_ROOT%{_includedir}/GTE -type f -name "*.cpp" -exec rm -f '{}' \;
-
-mkdir -p $RPM_BUILD_ROOT%{_includedir}/GTL
-cp -a GTL/Mathematics $RPM_BUILD_ROOT%{_includedir}/GTL/
-cp -a GTL/Utility $RPM_BUILD_ROOT%{_includedir}/GTL/
-find $RPM_BUILD_ROOT%{_includedir}/GTL -type f -name "*.vcxproj" -exec rm -f '{}' \;
-find $RPM_BUILD_ROOT%{_includedir}/GTL -type f -name "*.sln" -exec rm -f '{}' \;
+cp -a GTE/MathematicsGPU $RPM_BUILD_ROOT%{_includedir}/GTE/
+cp -a GTE/Tools $RPM_BUILD_ROOT%{_includedir}/GTE/
 
 ## Install GTL files
-mkdir -p $RPM_BUILD_ROOT%{_libexecdir}/%{name}
-cp -a GTE/Samples $RPM_BUILD_ROOT%{_libexecdir}/%{name}/
+mkdir -p $RPM_BUILD_ROOT%{_libexecdir}/%{name}/Samples
+cp -a %_vpath_builddir/ReleaseShared/bin/* $RPM_BUILD_ROOT%{_libexecdir}/%{name}/Samples/
 
 # Remove unused files
+find $RPM_BUILD_ROOT%{_includedir}/GTE -type f -name "*.cpp" -exec rm -f '{}' \;
+find $RPM_BUILD_ROOT%{_includedir}/GTE -maxdepth 1 -type d -name "cmake" -exec rm -rf '{}' \;
+find $RPM_BUILD_ROOT%{_includedir}/GTE -type f -name "*.txt" -exec rm -f '{}' \;
+find $RPM_BUILD_ROOT%{_includedir}/GTE -type f -name "cmake-*" -exec rm -f '{}' \;
 find $RPM_BUILD_ROOT%{_libexecdir}/%{name}/Samples -type f -name "*.h" -exec rm -f '{}' \;
 find $RPM_BUILD_ROOT%{_libexecdir}/%{name}/Samples -type f -name "*.cpp" -exec rm -f '{}' \;
 find $RPM_BUILD_ROOT%{_libexecdir}/%{name}/Samples -type f -name "*.filters" -exec rm -f '{}' \;
@@ -142,19 +129,17 @@ Libs.private: -lpthread
 EOF
 
 %files
-%license LICENSE
+%license LICENSE*
 %doc README.md
 %{_libdir}/libgt*.so.%{version}
-%{_libdir}/libgt*.so.7
+%{_libdir}/libgt*.so.8
 
 %files devel
 %{_includedir}/GTE/
-%{_includedir}/GTL/
 %{_libdir}/libgt*.so
 %{_libdir}/pkgconfig/gtengine.pc
 
 %files samples
-%doc GTE/*InstallationRelease.pdf GTL/Documentation/GTLUtility.pdf
 %{_libexecdir}/%{name}/
 
 %changelog

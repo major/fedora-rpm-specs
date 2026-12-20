@@ -1,11 +1,12 @@
 Name:           crystal-rpm-macros
-Version:        0.3.0
+Version:        0.4.0
 Release:        %autorelease
 Summary:        RPM macros and dependency generators for Crystal packaging
 
 License:        GPL-3.0-or-later
 URL:            https://forge.fedoraproject.org/crystal/crystal-rpm-macros
 Source0:        %{url}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Patch0:         0001-test-macros-isolate-env.patch
 
 BuildArch:      noarch
 BuildRequires:  python3-devel

@@ -27,7 +27,7 @@ ExcludeArch:    %{ix86}
 %endif
 
 Name:       libindi
-Version:    2.2.6
+Version:    2.2.6.1
 Release:    %autorelease
 Summary:    Instrument Neutral Distributed Interface
 
@@ -40,10 +40,6 @@ License:    GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.0-or-later and BSD
 URL:        http://www.indilib.org
 Source:     https://github.com/indilib/indi/archive/v%{version}/indi-%{version}.tar.gz
 
-# Upstream uses a pinned gtest version for tests
-# this patch will re-add the ability to use system's provided libs
-# the patch has been submitted to upstream #2574
-Patch:      indi_system_gtest.patch
 
 BuildRequires: cmake
 BuildRequires: libev-devel

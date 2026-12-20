@@ -1,6 +1,6 @@
 Name:           urlwatch
-Version:        2.29
-Release:        6%{?dist}
+Version:        2.30
+Release:        1%{?dist}
 Summary:        A tool for monitoring webpages for updates
 
 License:        LicenseRef-Callaway-BSD
@@ -60,7 +60,8 @@ popd
 
 %check
 # test_filter_documentation requires jq and pdftotext which are not packaged in Fedora
-%pytest lib/urlwatch/tests -k "not test_filter_documentation"
+# test_browser_job_ignores_http_error and test_browser_job_throws_http_error skipped as require playwright which is not packaged in Fedora
+%pytest lib/urlwatch/tests -k "not test_filter_documentation and not test_browser_job_ignores_http_error and not test_browser_job_throws_http_error"
 
 %files
 %doc CHANGELOG.md README.md build/html/*
@@ -72,6 +73,9 @@ popd
 %{python3_sitelib}/%{name}*.dist-info
 
 %changelog
+* Sat Dec 19 2026 Federico Pellegrin <fede@evolware.org> - 2.30-1
+- Bump to 2.30
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.29-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -4,8 +4,11 @@
 
 %global crate rattler_conda_version
 
+# compile and run tests only on supported architectures
+%global unsupported_arches %{ix86}
+
 Name:           rust-rattler_conda_version
-Version:        0.3.1
+Version:        0.4.0
 Release:        %autorelease
 Summary:        Conda version parsing, comparison, and matching
 
@@ -13,14 +16,12 @@ License:        BSD-3-Clause
 URL:            https://crates.io/crates/rattler_conda_version
 Source:         %{crates_source}
 # * Include missing license file from upstream repository
-Source2:        https://raw.githubusercontent.com/conda/rattler/%{crate}-v%{version}/LICENSE
+Source2:        https://raw.githubusercontent.com/conda/rattler/refs/heads/main/LICENSE
 # Manually created patch for downstream crate metadata changes
 # * allow rstest >= 0.26, < 0.30
 Patch:          rattler_conda_version-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
-
-ExcludeArch: %{ix86}
 
 %global _description %{expand:
 Conda version parsing, comparison, and matching.}
@@ -75,16 +76,20 @@ cp -p %{SOURCE2} LICENSE
 %cargo_generate_buildrequires
 
 %build
+%ifnarch %{unsupported_arches}
 %cargo_build
+%endif
 
 %install
 %cargo_install
 
 %if %{with check}
+%ifnarch %{unsupported_arches}
 %check
 # * Skip test_parse_all: requires workspace test-data files not included in the
 #   published crate archive
 %cargo_test -- -- --exact --skip version::parse::test::test_parse_all
+%endif
 %endif
 
 %changelog
