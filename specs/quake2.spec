@@ -1,5 +1,5 @@
 Name:           quake2
-Version:        8.70
+Version:        8.80
 Release:        1%{?dist}
 Summary:        Quake II (Yamagi version)
 
@@ -79,9 +79,6 @@ of the extracted patch.
 
 
 %build
-# Use -std=gnu17 to work around build issues with C23 that gcc 15 defaults to
-%global optflags %optflags -std=gnu17
-
 %make_build \
     WITH_RPATH=no \
     WITH_SYSTEMWIDE=yes \
@@ -131,6 +128,9 @@ desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{SOURCE1}
 
 
 %changelog
+* Sun Dec 20 2026 Kalev Lember <kalevlember@gmail.com> - 8.80-1
+- Update to 8.80
+
 * Thu Dec 17 2026 Kalev Lember <kalevlember@gmail.com> - 8.70-1
 - Update to 8.70
 - Build with SDL3

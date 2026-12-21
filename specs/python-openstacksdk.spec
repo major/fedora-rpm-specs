@@ -1,3 +1,5 @@
+%global sources_gpg 1
+
 # Disable docs until bs4 package is available
 %global with_doc 0
 
@@ -15,12 +17,22 @@ Summary:        An SDK for building applications to work with OpenStack
 
 License:        Apache-2.0
 URL:            http://www.openstack.org/
-Source0:        https://pypi.io/packages/source/o/%{pypi_name}/%{pypi_name}-%{version}.tar.gz
+Source0:        http://tarballs.openstack.org/%{pypi_name}/%{pypi_name}-%{version}.tar.gz
+# Required for tarball sources verification
+%if 0%{?sources_gpg} == 1
+Source101:      http://tarballs.openstack.org/%{pypi_name}/%{pypi_name}-%{version}.tar.gz.asc
+%endif
+
 
 BuildArch:      noarch
 
 BuildRequires:  git-core
 BuildRequires:  python3-devel
+
+%if 0%{?sources_gpg} == 1
+BuildRequires: openpgpverify
+BuildRequires: openstack-release-keyring
+%endif
 
 
 %description
@@ -47,7 +59,12 @@ clouds - documentation.
 
 
 %prep
+%if 0%{?sources_gpg} == 1
+%{openpgpverify}  --keyring=%{openstack_release_keyring} --signature=%{SOURCE101} --data=%{SOURCE0}
+%endif
+
 %autosetup -n %{pypi_name}-%{version} -S git -p 1
+
 # This unit test requires python-prometheus, which is optional and not needed
 rm -f openstack/tests/unit/test_stats.py
 

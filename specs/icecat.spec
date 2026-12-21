@@ -17,9 +17,6 @@ ExcludeArch: %{ix86} %{arm}
 # Builds for debugging
 %global debug_build   0
 
-# Downgrade optimization
-%global less_optbuild 0
-
 # Disable LTO to work around rhbz#1883904
 %ifnarch x86_64
 %define _lto_cflags %{nil}
@@ -46,6 +43,10 @@ ExcludeArch: %{ix86} %{arm}
 %global build_with_pgo 0
 %global pgo_wayland    0
 %global launch_wayland_compositor 0
+# Downgrade optimization
+%global less_optbuild 1
+%else
+%global less_optbuild 0
 %endif
 ####################
 

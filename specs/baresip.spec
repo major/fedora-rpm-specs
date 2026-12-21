@@ -1,6 +1,6 @@
 Summary:        Modular SIP user-agent with audio and video support
 Name:           baresip
-Version:        4.13.0
+Version:        4.14.0
 Release:        1%{?dist}
 License:        BSD-3-Clause
 URL:            https://github.com/baresip/baresip
@@ -10,13 +10,17 @@ Source11:       https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/1e1d6921
 Source12:       https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/master/COPYING#/COPYING.adwaita-icon-theme
 Source13:       https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/master/COPYING_CCBYSA3#/COPYING_CCBYSA3.adwaita-icon-theme
 Source14:       https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/raw/master/COPYING_LGPL#/COPYING_LGPL.adwaita-icon-theme
-Patch0:         https://github.com/baresip/baresip/pull/3913.patch#/baresip-4.13.0-shutdown.patch
-Patch1:         https://github.com/baresip/baresip/pull/3914.patch#/baresip-4.13.0-ring-group.patch
-Patch2:         https://github.com/robert-scheck/baresip/commit/832ff694e31e082649620733edb4485b0bdef5ff.patch#/baresip-4.13.0-vu-meter.patch
+Patch0:         https://github.com/baresip/baresip/commit/c5f63b2b9405531704111a0a2d07925179c85ad9.patch#/baresip-4.14.0-shutdown.patch
+Patch1:         https://github.com/baresip/baresip/commit/e66258182e065368e3fbc7f7b19a4e449fae94d6.patch#/baresip-4.14.0-ring-group.patch
+Patch2:         https://github.com/baresip/baresip/commit/e993360f8a4b5fe5238f9363504371d16eebc179.patch#/baresip-4.14.0-vu-meter.patch
+Patch3:         https://github.com/baresip/baresip/pull/3931.patch#/baresip-4.14.0-gtk-free.patch
+Patch4:         https://github.com/baresip/baresip/pull/3932.patch#/baresip-4.14.0-gtk-wayland-deadlock.patch
+Patch5:         https://github.com/baresip/baresip/pull/3934.patch#/baresip-4.14.0-gtk-presence-leak.patch
+Patch6:         https://github.com/robert-scheck/baresip/commit/d10ae65185223356798675ea50b0d2d3b9bedf89.patch#/baresip-4.14.0-gtk-appindicator.patch
 BuildRequires:  cmake
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
-BuildRequires:  libre-devel >= 4.13.0
+BuildRequires:  libre-devel >= 4.14.0
 %if 0%{?fedora} || 0%{?rhel} >= 9
 BuildRequires:  openssl-devel
 Recommends:     %{name}-pipewire%{?_isa} = %{version}-%{release}
@@ -196,10 +200,12 @@ BuildRequires:  pkgconfig(gtk+-3.0) >= 3.0
 BuildRequires:  pkgconfig(glib-2.0) >= 2.32
 BuildRequires:  desktop-file-utils
 %if 0%{?fedora} || 0%{?rhel} >= 9
+BuildRequires:  libayatana-appindicator-gtk3-devel
 Requires:       adwaita-icon-theme >= 3.31.91-1
 Requires:       (gnome-shell-extension-appindicator if gnome-shell)
 %else
 License:        BSD-3-Clause AND (LGPL-3.0-or-later OR CC-BY-SA-3.0)
+BuildRequires:  libappindicator-gtk3-devel
 BuildRequires:  librsvg2
 BuildRequires:  %{_bindir}/gtk-encode-symbolic-svg
 Requires:       adwaita-icon-theme < 3.31.91-1
@@ -609,6 +615,13 @@ gtk-update-icon-cache --force %{_datadir}/icons/Adwaita &>/dev/null || :
 %{_libdir}/%{name}/modules/x11.so
 
 %changelog
+* Sun Dec 20 2026 Robert Scheck <robert@fedoraproject.org> 4.14.0-1
+- Upgrade to 4.14.0 (#2594234)
+- Add experimental patches to (hopefully) fix various GTK+ issues
+
+* Sun Dec 20 2026 Richard Shaw <hobbes1069@gmail.com> - 4.13.0-2
+- Rebuild for codec2 1.3.0.
+
 * Sun Dec 06 2026 Robert Scheck <robert@fedoraproject.org> 4.13.0-1
 - Upgrade to 4.13.0 (#2567163)
 - Add experimental patches to (hopefully) fix various GTK+ crashes

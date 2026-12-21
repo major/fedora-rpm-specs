@@ -1,8 +1,10 @@
+%global mingw_build_ucrt64 1
+
 %{?mingw_package_header}
 
 Name:       mingw-gmp
 Version:    6.3.0
-Release:    6%{?dist}
+Release:    7%{?dist}
 
 Summary:    Cross-compiled GNU arbitrary precision library
 # Automatically converted from old format: LGPLv3+ or GPLv2+ - review is highly recommended.
@@ -22,6 +24,10 @@ BuildRequires:  mingw32-gcc-c++
 BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-gcc-c++
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-gcc-c++
 
 BuildRequires:  git
 BuildRequires:  libtool
@@ -76,6 +82,24 @@ Install the gmp package if you need a fast arbitrary precision
 library.
 
 
+# Ucrt64
+%package -n ucrt64-gmp
+Summary: Cross-compiled GNU arbitrary precision library
+
+
+%description -n ucrt64-gmp
+The gmp package contains GNU MP, a library for arbitrary precision
+arithmetic, signed integers operations, rational numbers and floating
+point numbers. GNU MP is designed for speed, for both small and very
+large operands. GNU MP is fast because it uses fullwords as the basic
+arithmetic type, it uses fast algorithms, it carefully optimizes
+assembly code for many CPUs' most common inner loops, and it generally
+emphasizes speed over simplicity/elegance in its operations.
+
+Install the gmp package if you need a fast arbitrary precision
+library.
+
+
 %?mingw_debug_package
 
 
@@ -101,10 +125,12 @@ export LD_LIBRARY_PATH=`pwd`/.libs
 # Clean out files that should not be part of the rpm.
 rm -f $RPM_BUILD_ROOT%{mingw32_libdir}/lib{gmp,mp,gmpxx}.la
 rm -f $RPM_BUILD_ROOT%{mingw64_libdir}/lib{gmp,mp,gmpxx}.la
+rm -f $RPM_BUILD_ROOT%{ucrt64_libdir}/lib{gmp,mp,gmpxx}.la
 
 # Remove documentation which duplicates that found in the native package.
 rm -r $RPM_BUILD_ROOT/%{mingw32_prefix}/share
 rm -r $RPM_BUILD_ROOT/%{mingw64_prefix}/share
+rm -r $RPM_BUILD_ROOT/%{ucrt64_prefix}/share
 
 
 # Win32
@@ -135,7 +161,24 @@ rm -r $RPM_BUILD_ROOT/%{mingw64_prefix}/share
 %{mingw64_includedir}/gmpxx.h
 
 
+# Ucrt64
+%files -n ucrt64-gmp
+%license COPYING COPYING.LESSERv3 COPYINGv2 COPYINGv3
+%doc NEWS README
+%{ucrt64_bindir}/libgmp-10.dll
+%{ucrt64_bindir}/libgmpxx-4.dll
+%{ucrt64_libdir}/libgmp.dll.a
+%{ucrt64_libdir}/libgmpxx.dll.a
+%{ucrt64_libdir}/pkgconfig/gmp.pc
+%{ucrt64_libdir}/pkgconfig/gmpxx.pc
+%{ucrt64_includedir}/gmp.h
+%{ucrt64_includedir}/gmpxx.h
+
+
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 6.3.0-7
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 6.3.0-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

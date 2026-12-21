@@ -69,6 +69,11 @@ Patch0012:      https://raw.githubusercontent.com/WiVRn/WiVRn/refs/tags/%{tag0}/
 Patch0013:      https://raw.githubusercontent.com/WiVRn/WiVRn/refs/tags/%{tag0}/patches/monado/0013-st-oxr-enable-layer-flags-quirk-for-FS2020.patch
 
 
+# Fedora backported - Enable RISC-V support
+# https://gitlab.freedesktop.org/monado/monado/-/merge_requests/3024
+Patch0101:      monado-0001-Add-riscv64-architecture-support.patch
+
+
 BuildRequires:  boost-devel
 BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
@@ -206,6 +211,9 @@ pushd _deps/monado-src
 %patch -P0009 -p1
 %patch -P0010 -p1
 %patch -P0011 -p1
+%patch -P0012 -p1
+%patch -P0013 -p1
+%patch -P0101 -p1
 popd
 
 

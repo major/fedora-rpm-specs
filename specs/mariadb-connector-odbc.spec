@@ -4,17 +4,18 @@
 
 
 Name:           mariadb-connector-odbc
-Version:        3.2.10
+Version:        3.2.11
 Release:        1%{?with_debug:.debug}%{?dist}
 Summary:        The MariaDB Native Client library (ODBC driver)
 License:        LGPL-2.1-or-later
 Source:         https://archive.mariadb.org/connector-odbc-%{version}/%{name}-%{version}-src.tar.gz
 Source1:        10-mariadb.ini
+Patch1:         upstream_PR-77_typo-causing-FTBFS-on-several-arches.patch
 Url:            https://mariadb.org/en/
-# Online documentation can be found at: https://mariadb.com/kb/en/library/mariadb-connector-odbc/
+# Online documentation can be found at: https://mariadb.com/docs/connectors/mariadb-connector-odbc
 
 BuildRequires:  cmake unixODBC-devel gcc-c++
-BuildRequires:  mariadb-connector-c-devel >= 3.4.11
+BuildRequires:  mariadb-connector-c-devel >= 3.4.12
 
 %description
 MariaDB Connector/ODBC is a standardized, LGPL licensed database driver using
@@ -32,7 +33,7 @@ this connector easier.
 
 
 %prep
-%setup -q -n %{name}-%{version}-src
+%autosetup -p1 -n %{name}-%{version}-src
 
 sed -i -e "s|/usr/include/mariadb|$(pkg-config --variable=includedir libmariadb)|" CMakeLists.txt
 

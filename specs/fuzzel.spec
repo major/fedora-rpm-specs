@@ -1,5 +1,5 @@
 Name:           fuzzel
-Version:        1.15.0
+Version:        1.15.1
 Release:        %autorelease
 Summary:        App launcher and fuzzy finder for Wayland, inspired by rofi
 
@@ -12,6 +12,8 @@ Source2:        gpgkey-5BBD4992C116573F.asc
 
 BuildRequires:  gcc
 BuildRequires:  meson >= 0.58
+BuildRequires:  openpgpverify
+
 BuildRequires:  nanosvg-devel
 BuildRequires:  tllist-static
 BuildRequires:  pkgconfig(cairo)
@@ -33,6 +35,7 @@ rofi and dmenu.
 
 
 %prep
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -p1
 
 

@@ -1,6 +1,6 @@
 Name:           hmmer
-Version:        3.3.2
-Release:        13%{?dist}
+Version:        3.4
+Release:        1%{?dist}
 Summary:        Biosequence analysis using profile hidden Markov models
 
 # Automatically converted from old format: GPLv3 - review is highly recommended.
@@ -13,7 +13,6 @@ BuildRequires:  make
 # VMX only works for big endian in HMMER3
 # author says more arch will be supported in HMMER4 (no ETA)
 ExcludeArch:    aarch64 ppc64le s390x
-Patch0:         hmmer-3.3.2-chris.patch
 
 %description
 HMMER is used for searching sequence databases for sequence homologs, and for
@@ -37,7 +36,6 @@ This package includes documentation files for the hmmer software package.
 
 %prep
 %setup -q
-%patch -P0 -p1 -b .chris
 
 
 %build
@@ -84,6 +82,9 @@ make install DESTDIR=$RPM_BUILD_ROOT
 
 
 %changelog
+* Sun Dec 20 2026 Federico Pellegrin <fede@evolware.org> - 3.4-1
+- Bump to 3.4, remove upstreamed patches
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.3.2-13
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

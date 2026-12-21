@@ -25,7 +25,7 @@
 
 Name:           mingw-qt5-qtbase
 Version:        5.15.18
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Qt5 for Windows - QtBase component
 
 # See LGPL_EXCEPTIONS.txt, for exception details
@@ -120,6 +120,11 @@ Patch23:        CVE-2026-107157.patch
 # https://github.com/qt/qt5compat/commit/c0a495894d83a3c48055bd1e544f93147fc6ade1
 Patch24:        CVE-2026-101201.patch
 
+# Backport fixes for CVE-2026-105924, CVE-2026-105925, CVE-2026-116337
+# From Debian package
+Patch25:        CVE-2026-105924.patch
+Patch26:        CVE-2026-105925.patch
+Patch27:        CVE-2026-116337.patch
 
 # https://invent.kde.org/qt/qt/qtbase, kde/5.15 branch
 # git diff v5.15.15-lts-lgpl..HEAD | gzip > kde-5.15-rollup-$(date +%Y%m%d).patch.gz
@@ -836,6 +841,9 @@ ln -s %{mingw64_target}-qmake-qt5 %{buildroot}%{_bindir}/mingw64-qmake-qt5
 
 
 %changelog
+* Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 5.15.18-6
+- Backport fixes for CVE-2026-105924, CVE-2026-105925, CVE-2026-116337
+
 * Sat Oct 31 2026 Sandro Mani <manisandro@gmail.com> - 5.15.18-5
 - Backport fix for CVE-2026-107157, CVE-2026-101201
 

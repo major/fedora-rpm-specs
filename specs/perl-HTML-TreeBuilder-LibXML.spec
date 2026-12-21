@@ -1,6 +1,6 @@
 Name:           perl-HTML-TreeBuilder-LibXML
-Version:        0.28
-Release:        6%{?dist}
+Version:        0.29
+Release:        1%{?dist}
 Summary:        HTML::TreeBuilder and XPath compatible interface with libxml
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/HTML-TreeBuilder-LibXML
@@ -57,6 +57,9 @@ HTML::TreeBuilder::LibXML is drop-in-replacement for HTML::TreeBuilder::XPath.
 %{_mandir}/man3/HTML*
 
 %changelog
+* Sun Dec 20 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 0.29-1
+- Update to 0.29
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.28-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

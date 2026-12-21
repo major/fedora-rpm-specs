@@ -33,7 +33,7 @@ Epoch:     2
 %if 0%{?use_intermediate}
 Release:  %autorelease -p -s %{date}git%{shortcommit}
 %else
-Release:  %autorelease -b 100
+Release:  %autorelease
 %endif
 
 # BSD-3-Clause is the main license
@@ -81,8 +81,7 @@ BuildRequires: percolator
 BuildRequires: libappstream-glib
 BuildRequires: yaml-cpp-devel >= 0.8.0
 BuildRequires: libarrow-devel
-# Not available on Fedora
-#BuildRequires: libopentims-devel
+BuildRequires: libopentims-devel
 BuildRequires: libcurl-devel
 BuildRequires: libzip-devel
 BuildRequires: libzstd-devel
@@ -177,9 +176,8 @@ BuildRequires: python3-cython >= 3.1.0
 BuildRequires: python3-wheel
 BuildRequires: python3-biopython
 BuildRequires: python3-virtualenv
-# Not available on Fedora
-#BuildRequires: python3-opentims
-#BuildRequires: python3-py_build_cmake
+BuildRequires: python3-opentims
+BuildRequires: python3-py_build_cmake
 BuildRequires: python3-pandas
 BuildRequires: python3-pytest
 BuildRequires: auditwheel
@@ -279,7 +277,7 @@ cmake -Wno-dev -DCMAKE_CXX_COMPILER_VERSION:STRING=$(gcc -dumpversion) \
 %else
  -DOPENMS_64BIT_ARCHITECTURE:BOOL=OFF \
 %endif
- -DWITH_OPENTIMS:BOOL=OFF -DENABLE_OPENTIMS_TESTS:BOOL=OFF \
+ -DWITH_OPENTIMS:BOOL=ON -DENABLE_OPENTIMS_TESTS:BOOL=OFF \
  -DWITH_THERMO_RAW:BOOL=OFF -DOPENMS_THERMO_BRIDGE_ENABLE_VENDOR_DOWNLOAD:BOOL=OFF \
  -DFETCHCONTENT_UPDATES_DISCONNECTED_OPENMSTHERMOBRIDGE:BOOL=ON \
  -DWITH_HDF5:BOOL=ON \

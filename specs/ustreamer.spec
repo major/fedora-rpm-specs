@@ -1,3 +1,5 @@
+%global janus_plugin_abi 107
+
 Name: ustreamer
 Version: 6.67
 Release: %autorelease
@@ -21,11 +23,13 @@ BuildRequires: python3dist(installer)
 BuildRequires: python3dist(wheel)
 BuildRequires: python3dist(pip)
 BuildRequires: janus-devel
+BuildRequires: janus(plugin-abi) = %{janus_plugin_abi}
 BuildRequires: glib2-devel
 BuildRequires: jansson-devel
 BuildRequires: opus-devel
 BuildRequires: alsa-lib-devel
 BuildRequires: speexdsp-devel
+Requires: (janus(plugin-abi)%{?_isa} = %{janus_plugin_abi} if janus%{?_isa})
 
 %description
 ustreamer(µStreamer) is a lightweight and very quick server to stream MJPG video

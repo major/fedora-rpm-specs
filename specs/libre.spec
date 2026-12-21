@@ -1,6 +1,6 @@
 Summary:        Generic library for real-time communications
 Name:           libre
-Version:        4.13.0
+Version:        4.14.0
 Release:        1%{?dist}
 License:        BSD-3-Clause
 URL:            https://github.com/baresip/re
@@ -107,6 +107,9 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/%{name}.a
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
+* Sun Dec 20 2026 Robert Scheck <robert@fedoraproject.org> 4.14.0-1
+- Upgrade to 4.14.0 (#2595186)
+
 * Sun Dec 06 2026 Robert Scheck <robert@fedoraproject.org> 4.13.0-1
 - Upgrade to 4.13.0 (#2567158)
 

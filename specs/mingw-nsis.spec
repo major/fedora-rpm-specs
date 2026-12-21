@@ -15,6 +15,8 @@ Source0:        http://downloads.sourceforge.net/nsis/nsis-%{version}-src.tar.bz
 Patch0:         nsis-nsismenu.patch
 # Use RPM_OPT_FLAGS for the natively-built parts
 Patch1:         0001-Use-RPM_OPT_FLAGS-for-the-natively-built-parts.patch
+# Fix build with gcc17
+Patch2:         nsis-gcc17.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  python3

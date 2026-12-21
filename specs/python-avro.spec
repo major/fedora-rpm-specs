@@ -1,6 +1,6 @@
 Name:           python-avro
-Version:        1.12.0
-Release:        8%{?dist}
+Version:        1.12.2
+Release:        1%{?dist}
 Summary:        Python bindings for Apache Avro data serialization system
 
 
@@ -12,12 +12,8 @@ Patch0:         0001-remove-ipc-tests-as-they-require-internet-connection.diff
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3dist(wheel)
-BuildRequires:  python3dist(tox)
-BuildRequires:  python3dist(black)
 BuildRequires:  python3-setuptools
 BuildRequires:  python3-pytest
-BuildRequires:  python3dist(tox-current-env)
-BuildRequires:  python3dist(coverage)
 
 %global _description %{expand:
 Apache Avro is a data serialization system.
@@ -54,7 +50,7 @@ cd lang/py
 %check
 %pyproject_check_import
 cd lang/py
-%tox
+%{py3_test_envvars} %{python3} -m unittest discover --buffer
 
 
 %files -n python3-avro -f %{pyproject_files}
@@ -64,6 +60,9 @@ cd lang/py
 
 
 %changelog
+* Mon Dec 21 2026 Alex Manson <alex.manson@aiven.io> - 1.12.2-1
+- Update to 1.12.2
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.12.0-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

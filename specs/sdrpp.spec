@@ -4,7 +4,7 @@
 
 Name:           sdrpp
 Version:        1.2.1
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        SDRPlusPlus bloat-free SDR receiver software
 
 # Automatically converted from old format: GPLv3 and MIT and WTFPL and Public Domain - review is highly recommended.
@@ -182,6 +182,9 @@ appstream-util validate-relax \
 
 
 %changelog
+* Sun Dec 20 2026 Richard Shaw <hobbes1069@gmail.com> - 1.2.1-11
+- Rebuild for codec2 1.3.0.
+
 * Thu Oct 15 2026 Richard Shaw <hobbes1069@gmail.com> - 1.2.1-10
 - Rebuild for SoapySDR.
 

@@ -103,6 +103,7 @@ Obsoletes:     %{name}-doc < 0:20191117-3
 Patch0: %{name}-use_manual_installation.patch
 Patch1: %{name}-gcc14.patch
 Patch2: %{name}-fix_GCC15.patch
+Patch3: %{name}-fix-gcc17.patch
 
 %fontpkg -a
 
@@ -136,6 +137,7 @@ Data files of %{name}.
 %patch -P 0 -p1 -b .backup0
 %patch -P 1 -p1 -b .backup1
 %patch -P 2 -p1 -b .backup2
+%patch -P 3 -p1 -b .backup3
 
 %build
 %cmake -DCMAKE_BUILD_TYPE:STRING=Release -DCMAKE_VERBOSE_MAKEFILE:BOOL=TRUE \

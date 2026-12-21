@@ -4,8 +4,8 @@
 %global liftoff_ver 0.5.0
 
 Name:           wlroots
-Version:        0.20.2
-Release:        3%{?dist}
+Version:        0.20.3
+Release:        1%{?dist}
 Summary:        A modular Wayland compositor library
 
 %global tag     %{gsub %{version} ~ -}
@@ -114,6 +114,8 @@ Development files for %{name}.
 MESON_OPTIONS=(
     # Disable options requiring extra/unpackaged dependencies
     -Dexamples=false
+    # https://gitlab.freedesktop.org/wlroots/wlroots/-/wikis/Packaging-recommendations
+    -Dwerror=false
 )
 
 %{meson} "${MESON_OPTIONS[@]}"
@@ -143,6 +145,9 @@ install -pm0644 -D '%{SOURCE3}' '%{buildroot}/%{_pkgdocdir}/examples/meson.build
 
 
 %changelog
+* Tue Dec 15 2026 Aleksei Bavshin <alebastr@fedoraproject.org> - 0.20.3-1
+- Update to 0.20.3 (#2599498)
+
 * Fri Oct 23 2026 Jakub Jelen <jjelen@redhat.com> - 0.20.2-3
 - Verify upstream source signatures with openpgpverify
 

@@ -7,7 +7,7 @@
 %global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
 Name:           vdr-scraper2vdr
-Version:        1.1.4
+Version:        1.1.5
 #Release:        15.%%{gitdate}git%%{shortcommit0}%%{?dist}
 Release:        1%{?dist}
 Summary:        A client plugin which provides scraped metadata from EPGD to other plugins
@@ -16,8 +16,6 @@ URL:            https://github.com/horchi/scraper2vdr
 #Source0:        https://github.com/horchi/scraper2vdr/archive/%%{commit0}/%%{name}-%%{commit0}.tar.gz#/%%{name}-%%{shortcommit0}.tar.gz
 Source0:        https://github.com/horchi/scraper2vdr/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        %{name}.conf
-# https://www.vdr-portal.de/index.php?attachment/44795-scraper2vdr-serienposter-statt-banner-diff/
-Patch0:         scraper2vdr_serienposter_statt_banner.diff
 
 BuildRequires:  make
 BuildRequires:  gcc-c++
@@ -69,8 +67,17 @@ install -Dpm 644 %{SOURCE1} \
 %config(noreplace) %{vdr_configdir}/plugins/%{sname}/epg.dat
 
 %changelog
+* Sun Dec 20 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.1.5-1
+- Update to 1.1.5
+- change: series poster is delivered if its season has no poster (missing
+  pictures in the skindesigner lists)
+
 * Tue Nov 17 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.1.4-1
 - Update to 1.1.4
+- Added mutex to protect the scraper data (maps, series and movies) against
+  concurrent access of the update thread and the service calls
+- change: Dump of series/movies (SVDRP DSER/DMOV) now locks Channels/Schedules
+  only once
 
 * Wed Oct 07 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.1.3-23
 - Rebuilt for new VDR 2.8.3 API version 14

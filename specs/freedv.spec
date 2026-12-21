@@ -3,7 +3,7 @@
 
 Name:           freedv
 Version:        1.8.4
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        FreeDV Digital Voice
 License:        GPL-2.0-or-later
 
@@ -110,6 +110,9 @@ fi
 
 
 %changelog
+* Sun Dec 20 2026 Richard Shaw <hobbes1069@gmail.com> - 1.8.4-14
+- Rebuild for codec2 1.3.0.
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.8.4-13
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

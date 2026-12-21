@@ -8,7 +8,7 @@
 
 Name:		gnuradio
 Version:	3.10.12.0
-Release:	21%{?alphatag:.%{alphatag}}%{?dist}
+Release:	22%{?alphatag:.%{alphatag}}%{?dist}
 Summary:	Software defined radio framework
 
 License:	GPL-3.0-or-later
@@ -207,6 +207,9 @@ done
 %{_datadir}/gnuradio/examples
 
 %changelog
+* Sun Dec 20 2026 Richard Shaw <hobbes1069@gmail.com> - 3.10.12.0-22
+- Rebuild for codec2 1.3.0.
+
 * Thu Oct 15 2026 Richard Shaw <hobbes1069@gmail.com> - 3.10.12.0-21
 - Rebuild for SoapySDR 0.3.4.
 

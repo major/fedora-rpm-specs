@@ -1,5 +1,5 @@
 Name:           robotraconteur
-Version:        1.3.2
+Version:        1.4.0
 Release:        1%{?dist}
 Summary:        Robot Raconteur is a communication framework for Robotics and Automation
 
@@ -28,6 +28,7 @@ BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  swig
 BuildRequires:  fdupes
+BuildRequires:  redhat-rpm-config
 # Documentation
 BuildRequires:  doxygen
 BuildRequires:  python3dist(sphinx)
@@ -87,6 +88,7 @@ Documentation for the Robot Raconteur Python Core Library
 %autosetup -n RobotRaconteur-%{version}-Source -p1
 
 %build
+%constrain_build -m 3072
 %cmake \
    -DBUILD_GEN=ON \
    -DBUILD_PYTHON=OFF \
@@ -163,6 +165,10 @@ export LD_LIBRARY_PATH=%{_builddir}/%{?buildsubdir}/%{_vpath_builddir}/out/lib:$
 %{_docdir}/python3-robotraconteur-doc/
 
 %changelog
+* Sun Dec 20 2026 John Wason <wason@wasontech.com> - 1.4.0-1
+- Update to upstream version 1.4.0
+- Limit build parallelism by memory to avoid OOM at the x86_64 LTO link
+
 * Wed Dec 02 2026 John Wason <wason@wasontech.com> - 1.3.2-1
 - Update to upstream version 1.3.2 (security release)
 - Fixes GHSA-g7rc-vx3r-pq9j, GHSA-cvfj-hx99-4hxj, GHSA-c363-wvv4-g7pw,

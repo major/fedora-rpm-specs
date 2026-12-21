@@ -1,7 +1,7 @@
 %bcond check    1
 
 Name:           bear
-Version:        4.2.4
+Version:        4.3.1
 Release:        %autorelease
 Summary:        Tool that generates a compilation database for clang tooling
 
@@ -24,7 +24,8 @@ License:        %{shrink:
 URL:            https://github.com/rizsotto/%{name}
 Source:         %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 # Manually created patch for downstream workspace metadata changes
-# * Relax mockall dependency to >0.11.4,<0.15.0
+# * Relax dependencies to the versions available in Fedora
+# * Remove Windows-specific dependencies
 Patch:          bear-fix-metadata.diff
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval

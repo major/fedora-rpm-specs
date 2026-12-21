@@ -134,6 +134,7 @@ rm -rf doc/build/html/.{doctrees,buildinfo} doc/build/html/objects.inv
 %pyproject_install
 
 %check
+%pyproject_verify_license
 %if 0%{?with_tests}
 %tox -e %{default_toxenv}
 %endif

@@ -1,6 +1,6 @@
 Summary: RADIUS protocol client library
 Name: radcli
-Version: 2.0.3
+Version: 2.0.4
 Release: %autorelease
 
 #Breakdown of licenses. Under MIT license:

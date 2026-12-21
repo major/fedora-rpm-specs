@@ -1,5 +1,4 @@
 %global sources_gpg 1
-%global sources_gpg_sign 0x7f0f63951535b4d12d3fa55dece58d3984d688d7
 %global pypi_name oslo.utils
 %global pkg_name oslo-utils
 %global with_doc 1
@@ -12,7 +11,7 @@ The OpenStack Oslo Utility library.
 
 
 Name:           python-oslo-utils
-Version:        10.3.0
+Version:        10.4.0
 Release:        %autorelease
 Summary:        OpenStack Oslo Utility library
 
@@ -22,13 +21,13 @@ Source0:        https://tarballs.openstack.org/%{pypi_name}/oslo_utils-%{version
 # Required for tarball sources verification
 %if 0%{?sources_gpg} == 1
 Source101:        https://tarballs.openstack.org/%{pypi_name}/oslo_utils-%{version}.tar.gz.asc
-Source102:        https://releases.openstack.org/_static/%{sources_gpg_sign}.txt
 %endif
 BuildArch:      noarch
 
 # Required for tarball sources verification
 %if 0%{?sources_gpg} == 1
 BuildRequires:  openpgpverify
+BuildRequires:  openstack-release-keyring
 %endif
 
 BuildRequires:  git-core
@@ -82,7 +81,7 @@ Translation files for Oslo utils library
 %prep
 # Required for tarball sources verification
 %if 0%{?sources_gpg} == 1
-%{openpgpverify}  --keyring=%{SOURCE102} --signature=%{SOURCE101} --data=%{SOURCE0}
+%{openpgpverify}  --keyring=%{openstack_release_keyring} --signature=%{SOURCE101} --data=%{SOURCE0}
 %endif
 %autosetup -n oslo_utils-%{version} -S git
 

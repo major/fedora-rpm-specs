@@ -92,7 +92,7 @@
 
 # Other plugins
 # S3 storage engine
-#   https://mariadb.com/kb/en/s3-storage-engine/
+#   https://mariadb.com/docs/server/server-usage/storage-engines/s3-storage-engine
 %if 0%{?fedora}
 %bcond_without cracklib
 %bcond_without connect
@@ -107,14 +107,13 @@
 %endif
 
 # Mroonga engine
-#   https://mariadb.com/kb/en/mariadb/about-mroonga/
-#   Current version in MariaDB, 7.07, only supports the x86_64
-#   Mroonga upstream warns about using 32-bit package: http://mroonga.org/docs/install.html
+#   https://mariadb.com/docs/server/server-usage/storage-engines/mroonga
 # RocksDB engine
-#   https://mariadb.com/kb/en/library/about-myrocks-for-mariadb/
-#   RocksDB engine is available only for x86_64
-#   RocksDB may be built with jemalloc, if specified in CMake
-%ifarch x86_64
+#   https://mariadb.com/docs/server/server-usage/storage-engines/myrocks
+#   Built on 64-bit little-endian arches: x86_64 and aarch64 (both shipped
+#   by upstream), ppc64le. Not on i686 (32-bit), s390x (big-endian; Mroonga
+#   refuses to build there), riscv64 (untested by upstream).
+%ifarch x86_64 aarch64 ppc64le
 %if 0%{?fedora}
 %bcond_without mroonga
 %bcond_without rocksdb
@@ -129,7 +128,7 @@
 
 # MariaDB 10.0 and later requires pcre >= 10.34, otherwise we need to use
 # the bundled library, since the package cannot be build with older version
-#   https://mariadb.com/kb/en/pcre/
+#   https://mariadb.com/docs/server/reference/sql-functions/string-functions/regular-expressions-functions/pcre
 %bcond bundled_pcre 0
 %if %{with bundled_pcre}
 %global pcre_bundled_version 10.45
@@ -725,7 +724,7 @@ PAM authentication server-side plugin for MariaDB.
 Summary:          Sphinx storage engine for MariaDB
 Requires:         %{pkgname}-server%{?_isa} = %{sameevr}
 BuildRequires:    sphinx libsphinxclient-devel
-Requires:         sphinx libsphinxclient
+Requires:         sphinx libsphinxclient%{?_isa}
 
 %virtual_conflicts_and_provides_arched sphinx-engine
 
@@ -884,6 +883,7 @@ rm -r zlib libmariadb/external/zlib
 rm -r win libmariadb/win
 rm -r extra/wolfssl
 rm -r storage/columnstore
+rm -r storage/duckdb
 rm -r debian
 
 %if %{with bundled_fmt}
@@ -1212,12 +1212,6 @@ rm -r %{buildroot}%{_datadir}/%{majorname}/policy/apparmor
 rm -r %{buildroot}%{_unitdir}/%{daemon_name}.service.d
 rm -r %{buildroot}%{_datadir}/%{majorname}/mariadb.service.d
 %endif
-%if %{without test}
-%if %{with pam}
-rm -r %{buildroot}%{_libdir}/%{majorname}/plugin/test_pam_modules
-rm %{buildroot}/suite/plugins/pam/mariadb_mtr
-%endif
-%endif
 
 # Disable plugins
 %if %{with gssapi}
@@ -1450,7 +1444,7 @@ done
 # Allow ports needed for the replication:
 # https://fedoraproject.org/wiki/SELinux/IndependentPolicy#Port_Labeling
 if [ $1 -eq 1 ]; then
-  # https://mariadb.com/kb/en/library/configuring-mariadb-galera-cluster/#network-ports
+    # https://mariadb.com/docs/galera-cluster/galera-management/configuration/configuring-mariadb-galera-cluster#network-ports
   #   Galera Replication Port
   semanage port -a -t mysqld_port_t -p tcp 4567 >/dev/null 2>&1 || :
   semanage port -a -t mysqld_port_t -p udp 4567 >/dev/null 2>&1 || :
@@ -1584,7 +1578,7 @@ fi
 %{_datadir}/%{majorname}/wsrep.cnf
 %{_datadir}/%{majorname}/wsrep_notify
 %attr(0640,root,root) %ghost %config(noreplace) %{_sysconfdir}/sysconfig/clustercheck
-%ghost %verify(not md5 size mode mtime) %{_sharedstatedir}/selinux/%{selinuxtype}/active/modules/200/%{majorname}-server-galera
+%ghost %attr(0644,root,root) %verify(not md5 size mode mtime) %{_sharedstatedir}/selinux/%{selinuxtype}/active/modules/200/%{majorname}-server-galera
 %{_datadir}/selinux/packages/%{selinuxtype}/%{majorname}-server-galera.cil
 %endif
 
@@ -1691,7 +1685,7 @@ fi
 %{_datadir}/%{majorname}/policy/selinux/mariadb.*
 
 # More on socket activation or extra port service at
-# https://mariadb.com/kb/en/systemd/
+# https://mariadb.com/docs/server/server-management/starting-and-stopping-mariadb/systemd
 %{_unitdir}/%{daemon_name}.service
 %{_unitdir}/mysql{,d}.service
 %{_unitdir}/%{daemon_name}@.service
@@ -1723,7 +1717,7 @@ fi
 %config(noreplace) %{_sysconfdir}/my.cnf.d/cracklib_password_check.cnf
 %{_libdir}/%{majorname}/plugin/cracklib_password_check.so
 %{_datadir}/selinux/packages/%{selinuxtype}/%{majorname}-plugin-cracklib-password-check.pp
-%ghost %verify(not md5 size mode mtime) %{_sharedstatedir}/selinux/%{selinuxtype}/active/modules/200/%{majorname}-plugin-cracklib-password-check
+%ghost %attr(0644,root,root) %verify(not md5 size mode mtime) %{_sharedstatedir}/selinux/%{selinuxtype}/active/modules/200/%{majorname}-plugin-cracklib-password-check
 %endif
 
 %if %{with backup}

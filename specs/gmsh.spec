@@ -9,7 +9,7 @@
 %endif
 %bcond_without mpich
 
-%global sover 4.15
+%global sover 5.0
 
 %if 0%{?fedora} >= 33 || 0%{?rhel} >= 9
 %bcond_without flexiblas
@@ -17,8 +17,8 @@
 
 Name:       gmsh
 Summary:    A three-dimensional finite element mesh generator
-Version:    4.15.2
-Release:    6%{?dist}
+Version:    5.0.0
+Release:    1%{?dist}
 # MPI not available on i686
 ExcludeArch: %{ix86}
 
@@ -43,8 +43,8 @@ Patch3:     gmsh_install.patch
 Patch4:     gmsh_unbundle_gl2ps.patch
 # Make gmm use superlu
 Patch5:     gmsh_gmm.patch
-# Use xdg-open instead of hardcoded gedit
-Patch6:     gmsh_xdgopen.patch
+# Don't install READMEs of unbundled libraries
+Patch6:     gmsh_unbundle.patch
 
 BuildRequires: ann-devel
 %if %{with flexiblas}
@@ -55,16 +55,15 @@ BuildRequires: blas-devel, lapack-devel
 BuildRequires: cgnslib-devel
 BuildRequires: cmake
 BuildRequires: desktop-file-utils
-BuildRequires: fltk-devel
 BuildRequires: gcc-c++
 BuildRequires: gcc-gfortran
 BuildRequires: gmm-devel
 BuildRequires: gmp-devel
 BuildRequires: hdf5-devel
+BuildRequires: libglvnd-devel
 BuildRequires: libjpeg-turbo-devel
 BuildRequires: liblbfgs-devel
 BuildRequires: libpng-devel
-BuildRequires: mathex-devel
 BuildRequires: med-devel
 BuildRequires: mesa-libGLU-devel
 BuildRequires: metis-devel
@@ -76,7 +75,9 @@ BuildRequires: opencascade-devel
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 BuildRequires: SuperLU-devel
+BuildRequires: tinyxml2-devel
 BuildRequires: voro++-devel
+BuildRequires: zipper-devel
 BuildRequires: zlib-devel
 BuildRequires: texinfo
 # For transforming icon
@@ -223,30 +224,13 @@ Development files for %{name} compiled against mpich.
 # Copy these outside the contrib folder
 cp contrib/Netgen/nglib_gmsh.h contrib/Netgen/nglib_gmsh.cpp src/mesh
 
-# Bamg: part of freefem++, modified source code
-# DiscreteIntegration: gmsh internal module
-# HighOrderMeshOptimizer: gmsh internal module
-# hxt: see contrib/hxt/CREDITS.txt
-# kbipack: Source not available on the net anymore
-# onelab: gmsh internal module
-# WinslowUntangler: gmsh internal module (?)
-(
-cd contrib;
-ls -1 | \
-    grep -v ^bamg$ | \
-    grep -v ^blossom$ | \
-    grep -v ^DiscreteIntegration$ | \
-    grep -v ^MeshOptimizer$ | \
-    grep -v ^HighOrderMeshOptimizer$ | \
-    grep -v ^QuadTri$ | \
-    grep -v ^hxt$ | \
-    grep -v ^kbipack$ | \
-    grep -v ^onelab$ | \
-    grep -v ^tinyobjloader$ | \
-    grep -v ^WinslowUntangler$ | \
-xargs rm -rf
-)
-
+# Delete bundled libraries which are packaged for Fedora and not modified
+rm -rf contrib/eigen
+rm -rf contrib/gmm
+rm -rf contrib/metis
+rm -rf contrib/Netgen
+rm -rf contrib/tinyxml2
+rm -rf contrib/voro++
 
 %build
 # mpeg not in fedora due to patent issues
@@ -349,7 +333,7 @@ rm -f %{buildroot}%{_defaultdocdir}/%{name}/LICENSE.txt
 %doc %{_defaultdocdir}/%{name}/CREDITS.txt
 %doc %{_defaultdocdir}/%{name}/README.txt
 %doc %{_defaultdocdir}/%{name}/CHANGELOG.txt
-%license LICENSE.txt
+%license %{_defaultdocdir}/%{name}/licenses/
 %{_mandir}/man1/gmsh.1.gz
 %{_datadir}/icons/hicolor/128x128/apps/%{name}.png
 %{_datadir}/applications/%{name}.desktop
@@ -417,6 +401,9 @@ rm -f %{buildroot}%{_defaultdocdir}/%{name}/LICENSE.txt
 
 
 %changelog
+* Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 5.0.0-1
+- Update to 5.0.0
+
 * Tue Oct 27 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 4.15.2-6
 - Rebuilt for mpich-5.0.2
 

@@ -1,6 +1,6 @@
 Name:       eureka
 Version:    2.1.0
-Release:    3%{?dist}
+Release:    4%{?dist}
 Summary:    A cross-platform map editor for the classic DOOM games
 
 License:    GPL-2.0-or-later
@@ -13,6 +13,9 @@ Source0:    https://github.com/ioan-chera/eureka-editor/archive/refs/tags/%{name
 # 2. The program converts endianness when reading files, but not when writing
 #    files, leading to malformed outputs on s390x.
 Patch2:     0002-endianness.patch
+# Fix build with gtest 1.18.0
+# Not needed upstream, coordinates are now floating point
+Patch3:     eureka-gtest-1.18.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  gtest-devel
@@ -83,6 +86,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 
 
 %changelog
+* Sun Dec 20 2026 Terje Rosten <terjeros@gmail.com> - 2.1.0-4
+- Fix build with gtest 1.18.0
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.1.0-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

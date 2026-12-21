@@ -6,7 +6,7 @@
 %endif
 
 Name:           perl-PPI
-Version:        1.294
+Version:        1.296
 Release:        1%{?dist}
 Summary:        Parse, Analyze and Manipulate Perl
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -102,6 +102,13 @@ make test
 %{_mandir}/man3/PPI*.3*
 
 %changelog
+* Sun Dec 20 2026 Paul Howarth <paul@city-fan.org> - 1.296-1
+- Update to 1.296
+  - Fix misparse of - after a term as a negative number, as in length($x)-1 or
+    1.5-2 (GH#43)
+  - Fix misparse of - after a module version as a subtraction, as in
+    use Sub::Exporter 0.979 -setup (GH#495)
+
 * Fri Dec 18 2026 Paul Howarth <paul@city-fan.org> - 1.294-1
 - Update to 1.294
   - Switch from Params::Util to Params::SomeUtil, fixing a bug where blessed

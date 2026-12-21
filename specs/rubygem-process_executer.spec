@@ -2,7 +2,7 @@
 %global gem_name process_executer
 
 Name: rubygem-%{gem_name}
-Version: 4.1.1
+Version: 4.1.5
 Release: %autorelease
 Summary: An API for executing commands in a sub process
 License: MIT
@@ -41,20 +41,19 @@ An API for executing commands in a sub process
 
 %prep
 %setup -q -n %{gem_name}-%{version}
-# From lib/process_executer.rb
-%gemspec_add_dep -g logger
 
 # unpack only the spec files from SOURCE1.
-tar zxf %{SOURCE1} %{gem_name}-%{version}/spec --strip-components 1
+tar zxf %{SOURCE1} --strip-components 1 \
+    --exclude='%{gem_name}-%{version}/spec/tasks' \
+    --exclude='%{gem_name}-%{version}/spec/process_executer_version_spec.rb' \
+    %{gem_name}-%{version}/spec
 
 # Skip coverage test formatter, not available and undesirable
 sed -i \
-    -e "s/require 'simplecov'//" \
-    -e "s/require 'simplecov-lcov'//" \
-    -e "s/require 'simplecov-rspec'//" \
-    -e "s/SimpleCov::RSpec.start.*//" \
-    spec/spec_helper.rb
-
+  -e "/^require 'simplecov/d" \
+  -e '/^if ci_build?/,/^end$/d' \
+  -e '/^SimpleCov::RSpec\.start/d' \
+  spec/spec_helper.rb
 
 %build
 # Create the gem as gem install only works on a gem file
@@ -72,29 +71,15 @@ cp -a .%{gem_dir}/* \
 
 
 %check
-rspec spec
+rspec -rspec_helper spec
 
 
 %files
 %dir %{gem_instdir}
-%exclude %{gem_instdir}/.markdownlint.yml
-%exclude %{gem_instdir}/.rubocop.yml
-%exclude %{gem_instdir}/.yardopts
 %exclude %{gem_instdir}/LICENSE.txt
 %exclude %{gem_instdir}/README.md
 %exclude %{gem_instdir}/CHANGELOG.md
-%exclude %{gem_instdir}/Gemfile
-%exclude %{gem_instdir}/Rakefile
-%exclude %{gem_instdir}/.rspec
-%exclude %{gem_instdir}/.commitlintrc.yml
-%exclude %{gem_instdir}/.husky/commit-msg
-%exclude %{gem_instdir}/package.json
-%exclude %{gem_instdir}/.release-please-manifest.json
-%exclude %{gem_instdir}/release-please-config.json
-%exclude %{gem_instdir}/process_spawn_test
-%exclude %{gem_instdir}/.editorconfig
-%exclude %{gem_instdir}/.vscode
-%{gem_instdir}/process_executer.gemspec
+%exclude %{gem_instdir}/.yardopts
 %{gem_libdir}
 %exclude %{gem_cache}
 %{gem_spec}

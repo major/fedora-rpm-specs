@@ -1,19 +1,52 @@
 Name:          hunspell-de
 Summary:       German hunspell dictionaries
-Version:       20240224
-Release:       6%{?dist}
+Version:       20261220
+Release:       1%{?dist}
 
 License:       GPL-2.0-only OR GPL-3.0-only
-URL:           https://cgit.freedesktop.org/libreoffice/dictionaries/tree/de
+URL:           https://github.com/LibreOffice/dictionaries/tree/master/de
 # ./make_source.sh
 Source0:       dict-de-%{version}.tar.xz
 BuildArch:     noarch
 
-Requires: hunspell-filesystem
-Supplements: (hunspell and langpacks-de)
+Requires:      hunspell-filesystem
+Supplements:   (hunspell and langpacks-de)
+# Legacy behaviour: hunspell-de installs all regional dictionaries
+Requires:      %{name}-AT = %{version}-%{release}
+Requires:      %{name}-BE = %{version}-%{release}
+Requires:      %{name}-CH = %{version}-%{release}
+Requires:      %{name}-DE = %{version}-%{release}
+Requires:      %{name}-LI = %{version}-%{release}
+Requires:      %{name}-LU = %{version}-%{release}
 
 %description
-German (Germany, Switzerland, etc.) hunspell dictionaries.
+German hunspell dictionaries.
+
+%define lang_subpkg(c:n:) \
+%define countrycode %{-c:%{-c*}}%{!-c:%{error:Country code not defined}} \
+%define countryname %{-n:%{-n*}}%{!-n:%{error:Country name not defined}} \
+\
+%package %{countrycode} \
+Summary:      German (%{countryname}) hunspell dictionary \
+BuildArch:    noarch \
+Requires:     hunspell-filesystem \
+Supplements:  (hunspell and langpacks-de) \
+\
+%description %{countrycode} \
+German (%{countryname}) hunspell dictionary.\
+\
+%files %{countrycode} \
+%%doc README_de_DE_frami.txt README_extension_owner.txt \
+%%license COPYING_GPLv2 COPYING_GPLv3 \
+%{_datadir}/hunspell/de_%{countrycode}.aff \
+%{_datadir}/hunspell/de_%{countrycode}.dic
+
+%lang_subpkg -c AT -n Austria
+%lang_subpkg -c BE -n Belgium
+%lang_subpkg -c CH -n Switzerland
+%lang_subpkg -c DE -n Germany
+%lang_subpkg -c LI -n Lichtenstein
+%lang_subpkg -c LU -n Luxemburg
 
 %prep
 %autosetup -p1 -n dict-de-%{version}
@@ -28,27 +61,23 @@ mkdir -p %{buildroot}%{_datadir}/hunspell
 
 install -pm 0644 de_AT_frami.aff %{buildroot}%{_datadir}/hunspell/de_AT.aff
 install -pm 0644 de_AT_frami.dic %{buildroot}%{_datadir}/hunspell/de_AT.dic
-
-install -pm 0644 de_CH_frami.aff %{buildroot}%{_datadir}/hunspell/de_CH.aff
-install -pm 0644 de_CH_frami.dic %{buildroot}%{_datadir}/hunspell/de_CH.dic
-install -pm 0644 de_DE_frami.aff %{buildroot}%{_datadir}/hunspell/de_LI.aff
-install -pm 0644 de_DE_frami.dic %{buildroot}%{_datadir}/hunspell/de_LI.dic
-
-install -pm 0644 de_DE_frami.aff %{buildroot}%{_datadir}/hunspell/de_DE.aff
-install -pm 0644 de_DE_frami.dic %{buildroot}%{_datadir}/hunspell/de_DE.dic
 install -pm 0644 de_DE_frami.aff %{buildroot}%{_datadir}/hunspell/de_BE.aff
 install -pm 0644 de_DE_frami.dic %{buildroot}%{_datadir}/hunspell/de_BE.dic
+install -pm 0644 de_CH_frami.aff %{buildroot}%{_datadir}/hunspell/de_CH.aff
+install -pm 0644 de_CH_frami.dic %{buildroot}%{_datadir}/hunspell/de_CH.dic
+install -pm 0644 de_DE_frami.aff %{buildroot}%{_datadir}/hunspell/de_DE.aff
+install -pm 0644 de_DE_frami.dic %{buildroot}%{_datadir}/hunspell/de_DE.dic
+install -pm 0644 de_DE_frami.aff %{buildroot}%{_datadir}/hunspell/de_LI.aff
+install -pm 0644 de_DE_frami.dic %{buildroot}%{_datadir}/hunspell/de_LI.dic
 install -pm 0644 de_DE_frami.aff %{buildroot}%{_datadir}/hunspell/de_LU.aff
 install -pm 0644 de_DE_frami.dic %{buildroot}%{_datadir}/hunspell/de_LU.dic
 
 
-%files
-%doc README_de_DE_frami.txt README_extension_owner.txt
-%license COPYING_GPLv2 COPYING_GPLv3
-%{_datadir}/hunspell/*
-
-
 %changelog
+* Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 20261220-1
+- Switch to new upstream URL
+- Add regional subpackages (#2574116)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 20240224-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

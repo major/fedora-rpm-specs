@@ -1,5 +1,5 @@
 Name:          atari800
-Version:       7.1.2
+Version:       7.3.1
 Release:       1%{?dist}
 Summary:       An emulator of 8-bit Atari personal computers
 
@@ -48,6 +48,12 @@ emulation, precise cycle-exact ANTIC/GTIA emulation and more.
 
 
 %changelog
+* Sun Dec 13 2026 Ján ONDREJ (SAL) <ondrejj(at)salstar.sk> - 7.3.1-1
+- Update to upstream.
+
+* Sun Sep 13 2026 Ján ONDREJ (SAL) <ondrejj(at)salstar.sk> - 7.2.1-1
+- Update to upstream.
+
 * Sun Jul 26 2026 Ján ONDREJ (SAL) <ondrejj(at)salstar.sk> - 7.1.2-1
 - Update to upstream.
 

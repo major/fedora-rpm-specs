@@ -59,10 +59,44 @@ BuildRequires:  zlib-devel
 BuildRequires:  po4a
 BuildRequires:  rubygem-asciidoctor
 
-Provides:       bundled(fmt) = 9.0.0
-Provides:       bundled(libdxflib) = 3.26.4
-Provides:       bundled(polyclipping) = 6.4.2
+# Bundled third-party libraries (audited against redhat-linux-build;
+# excludes build-time lemon and unused rtree, sentry-native, turtle)
+Provides:       bundled(3dxware_sdk) = 4
+Provides:       bundled(argparse) = 3.2.0
+Provides:       bundled(clipper2) = 3.0.0
+Provides:       bundled(compoundfilereader)
+Provides:       bundled(delaunator)
+Provides:       bundled(dynamic_bitset) = 1.3.3
+Provides:       bundled(eigen3) = 3.4.0
+Provides:       bundled(expected) = 1.1.0
+Provides:       bundled(fast_float) = 8.2.10
+Provides:       bundled(fmt) = 12.2.0
+Provides:       bundled(glad) = 2.0.8
+Provides:       bundled(gzip-hpp)
+Provides:       bundled(json) = 3.11.3
+Provides:       bundled(json-schema-validator) = 2.4.0
+Provides:       bundled(libcontext)
+Provides:       bundled(libdxflib) = 3.26.4.0
+Provides:       bundled(libemf2svg)
+Provides:       bundled(libpopcnt)
+Provides:       bundled(libuemf)
+Provides:       bundled(libwmf) = 0.2.15
+Provides:       bundled(magic_enum) = 0.9.8
+Provides:       bundled(markdown2html)
+Provides:       bundled(nanodbc) = 2.14.0
+Provides:       bundled(nanoflann) = 1.7.1
+Provides:       bundled(nanosvg)
+Provides:       bundled(pegtl) = 3.3.0
+Provides:       bundled(picosha2)
+Provides:       bundled(planegcs)
 Provides:       bundled(potrace) = 1.15
+Provides:       bundled(rapidcsv)
+Provides:       bundled(rectpack2d)
+Provides:       bundled(sundown) = 1.16.0
+Provides:       bundled(thread-pool) = 5.0.0
+Provides:       bundled(tinyspline_lib)
+Provides:       bundled(VulkanMemoryAllocator) = 3.1.0
+Provides:       bundled(zint) = 2.15.0.9
 
 %if %{undefined flatpak}
 Requires:       electronics-menu

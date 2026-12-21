@@ -1,5 +1,5 @@
 Name: fetch-crl
-Version: 3.0.25
+Version: 3.0.26
 Release: %autorelease
 Summary: Downloads Certificate Revocation Lists
 

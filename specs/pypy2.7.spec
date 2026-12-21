@@ -1,13 +1,15 @@
-# Note: When this is updated to 7.4,
-# the installation layout will change in a backwards-incompatible way.
-# That'll be a good time to rename this to pypy2.7 and adapt %%pypyprefix to be
-# %%{_libdir}/pypy%%{pyversion} (see e.g. pypy3.7 or pypy3.8 for inspiration).
-%global basever 7.3
-Name:           pypy
-Version:        %{basever}.23
+%global basever 8.1
 %global pyversion 2.7
-Release:        %autorelease
-Summary:        Python implementation with a Just-In-Time compiler
+Name:           pypy%{pyversion}
+Version:        %{basever}.1
+# The Python version is included in Release to workaround debuginfo conflicts
+# and make pypy versions with otherwise the same version-release always sorted
+# by Python version as well.
+# This potentially allows tags like Obsoletes: pypy < %%{version}-%%{release}.
+# https://bugzilla.redhat.com/2053880
+%global baserelease %{autorelease -n}
+Release:        %{baserelease}.%{pyversion}%{?dist}
+Summary:        Python %{pyversion} implementation with a Just-In-Time compiler
 
 # LGPL and another free license we'd need to ask spot about are present in some
 # java jars that we're not building with atm (in fact, we're deleting them
@@ -21,7 +23,8 @@ Summary:        Python implementation with a Just-In-Time compiler
 # Bundled pycparser is is BSD-3-Clause
 # Bundled pycparser.ply is BSD-3-Clause
 # Bundled bits from cryptography are Apache-2.0 OR BSD-3-Clause
-License:        MIT AND MIT-CMU AND Python-2.0.1 AND Unicode-3.0 AND BSD-3-Clause AND (Apache-2.0 OR BSD-3-Clause)
+# Some code is a copy of some parts of the Tcl/Tk header files, TCL
+License:        MIT AND MIT-CMU AND Python-2.0.1 AND Unicode-3.0 AND BSD-3-Clause AND (Apache-2.0 OR BSD-3-Clause) AND TCL
 URL:            https://www.pypy.org/
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
@@ -79,19 +82,6 @@ ExcludeArch:    %{ix86}
 #  [Timer] compile_c                      ---  273.9 s
 #  [Timer] ===========================================
 #  [Timer] Total:                         --- 3572.0 s
-#
-#
-# A build of pypy-stackless on i686 took about 87 mins:
-#  [Timer] Timings:
-#  [Timer] annotate                       ---  584.2 s
-#  [Timer] rtype_lltype                   ---  777.3 s
-#  [Timer] backendopt_lltype              ---  365.9 s
-#  [Timer] stackcheckinsertion_lltype     ---   39.3 s
-#  [Timer] database_c                     --- 1089.6 s
-#  [Timer] source_c                       --- 1868.6 s
-#  [Timer] compile_c                      ---  490.4 s
-#  [Timer] ===========================================
-#  [Timer] Total:                         --- 5215.3 s
 
 
 # We will build a "pypy" binary.
@@ -111,51 +101,44 @@ ExcludeArch:    %{ix86}
 # it on the other archs.  The resulting binary will typically be slower than
 # CPython for the latter case.
 
-%global src_name %{ver_name}-v%{version}-src
-
 %ifarch %{ix86} x86_64 %{arm} s390x %{power64} aarch64 riscv64
-%global with_jit 1
+%bcond jit 1
 %else
-%global with_jit 0
+%bcond jit 0
 %endif
-
-# Should we build a "pypy-stackless" binary?
-%global with_stackless 0
 
 # Should we build the emacs JIT-viewing mode?
-%if 0%{?rhel} == 6
-%global with_emacs 0
-%else
-%global with_emacs 1
-%endif
+%bcond emacs 1
 
 # Easy way to enable/disable verbose logging:
 %global verbose_logs 0
 
 # Easy way to turn off the selftests:
-%global run_selftests 1
+%bcond selftests 1
 
+# PyPy 2.7 does not support the CPython-like installation layout
+# that the PyPy 3 packages use (stdlib in %%{_libdir}/pypyX.Y, platlibdir, ...).
+# It only finds its stdlib as lib-python/2.7 and lib_pypy relative to the
+# real location of the executable. Hence, the entire tree lives in %%{pypyprefix}
+# and the executables in %%{_bindir} are symbolic links to it.
+# The prefix is intentionally not versioned by the PyPy version
+# to not move the installed paths with every upstream update.
 %global pypy_include_dir  %{pypyprefix}/include
-%global pypyprefix %{_libdir}/%{name}-%{basever}
+%global pypyprefix %{_libdir}/pypy%{pyversion}
 %global pylibver 2.7
 %global pymajorlibver 2
-%global ver_name  %{name}%{pymajorlibver}
 
 # We refer to this subdir of the source tree in a few places during the build:
 %global goal_dir pypy/goal
 
-%ifarch %{ix86} x86_64 %{arm}
-%global _package_note_linker gold
-%endif
-
 # Source and patches:
-Source0: https://downloads.python.org/pypy/pypy%{pyversion}-v%{version}-src.tar.bz2
+Source0: https://downloads.python.org/pypy/pypy%{pyversion}-v%{version}-src.tar.gz
 
 # Supply various useful RPM macros for building python modules against pypy:
 #  __pypy, pypy_sitelib, pypy_sitearch
-Source1: macros.%{name}
+Source1: macros.pypy
 #  __pypy2, pypy2_sitelib, pypy2_sitearch
-Source2: macros.%{name}%{pymajorlibver}
+Source2: macros.pypy%{pymajorlibver}
 
 # Patch for the bundled pip wheel for CVE-2023-5752
 # https://github.com/pypa/pip/pull/12119
@@ -267,12 +250,12 @@ Patch399: 399-cve-2023-24329.patch
 # pypy's can be rebuilt using itself, rather than with CPython; doing so
 # halves the build time.
 #
-# Turn it off with this boolean, to revert back to rebuilding using CPython
+# Turn it off with this bcond, to revert back to rebuilding using CPython
 # and avoid a cycle in the build-time dependency graph:
 
-%global use_self_when_building 1
-%if 0%{use_self_when_building}
-BuildRequires: pypy2
+%bcond build_using_pypy2 1
+%if %{with build_using_pypy2}
+BuildRequires: pypy2.7
 %global bootstrap_python_interp pypy2
 %else
 # exception to use Python 2: https://pagure.io/fesco/issue/2130
@@ -295,7 +278,7 @@ BuildRequires:  expat-devel
 BuildRequires:  (openssl-devel < 1:4 or openssl3-devel)
 BuildRequires:  (openssl-devel-engine < 1:4 or openssl3-devel-engine)
 BuildRequires:  gdbm-devel
-BuildRequires:  chrpath
+BuildRequires:  /usr/bin/patchelf
 
 BuildRequires:  python-rpm-macros
 
@@ -303,7 +286,7 @@ BuildRequires:  python-rpm-macros
 BuildRequires:  valgrind-devel
 %endif
 
-%if %{run_selftests}
+%if %{with selftests}
 # Used by the selftests, though not by the build:
 BuildRequires:  gc-devel
 
@@ -318,7 +301,7 @@ BuildRequires:  perl-interpreter
 BuildRequires:  execstack
 
 # For byte-compiling the JIT-viewing mode:
-%if %{with_emacs}
+%if %{with emacs}
 BuildRequires:  emacs
 %endif
 
@@ -334,18 +317,27 @@ BuildRequires: ca-certificates
 
 # Metadata for the core package (the JIT build):
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
-Provides: %{ver_name} = %{version}-%{release}
-Provides: %{ver_name}%{_isa} = %{version}-%{release}
-Provides: pypy%{pyversion} = %{version}-%{release}
-Provides: pypy%{pyversion}%{_isa} = %{version}-%{release}
-Provides: %{ver_name}(abi) = %{basever}
+# This package was renamed from pypy
+Provides: pypy = %{version}-%{release}
+Provides: pypy%{_isa} = %{version}-%{release}
+Obsoletes: pypy < 8~~
+Provides: pypy%{pymajorlibver} = %{version}-%{release}
+Provides: pypy%{pymajorlibver}%{_isa} = %{version}-%{release}
+Provides: pypy%{pymajorlibver}(abi) = %{basever}
+
+# This prevents ALL subpackages built from this spec to require
+# /usr/bin/pypy*. Granularity per subpackage is impossible.
+# It's intended for the libs package not to drag in the interpreter, see
+# https://bugzilla.redhat.com/show_bug.cgi?id=1547131
+# https://bugzilla.redhat.com/show_bug.cgi?id=1862082
+%global __requires_exclude ^/usr/bin/pypy
 
 %description
-PyPy's implementation of Python, featuring a Just-In-Time compiler on some CPU
-architectures, and various optimized implementations of the standard types
-(strings, dictionaries, etc)
+PyPy's implementation of Python %{pyversion}, featuring a Just-In-Time compiler
+on some CPU architectures, and various optimized implementations
+of the standard types (strings, dictionaries, etc.).
 
-%if 0%{with_jit}
+%if %{with jit}
 This build of PyPy has JIT-compilation enabled.
 %else
 This build of PyPy has JIT-compilation disabled, as it is not supported on this
@@ -354,7 +346,7 @@ CPU architecture.
 
 
 %package libs
-Summary:  Run-time libraries used by PyPy implementations of Python
+Summary:  Run-time libraries used by PyPy implementations of Python %{pyversion}
 
 %if %{without rpmwheels}
 # PyPy is MIT AND MIT-CMU AND Python-2.0.1 AND Unicode-3.0 AND BSD-3-Clause AND (Apache-2.0 OR BSD-3-Clause) (see the main package license)
@@ -386,12 +378,12 @@ Summary:  Run-time libraries used by PyPy implementations of Python
 #   certifi: MPL-2.0
 #   setuptools: MIT
 #   webencodings: BSD-3-Clause
-License: MIT AND MIT-CMU AND Python-2.0.1 AND Unicode-3.0 AND BSD-3-Clause AND (Apache-2.0 OR BSD-3-Clause) AND (BSD-2-Clause OR Apache-2.0) AND Apache-2.0 AND ISC AND LGPL-2.0-or-later AND MPL-2.0
+License: MIT AND MIT-CMU AND Python-2.0.1 AND Unicode-3.0 AND BSD-3-Clause AND (Apache-2.0 OR BSD-3-Clause) AND TCL AND (BSD-2-Clause OR Apache-2.0) AND Apache-2.0 AND ISC AND LGPL-2.0-or-later AND MPL-2.0
 %endif
 
 # We supply an emacs mode for the JIT viewer.
 # (This doesn't bring in all of emacs, just the directory structure)
-%if %{with_emacs}
+%if %{with emacs}
 Requires: emacs-filesystem%{?_emacs_version: >= %{_emacs_version}}
 %endif
 
@@ -433,6 +425,9 @@ Provides: bundled(python2dist(webencodings)) = 0.5.1
 Requires: ca-certificates
 %endif
 
+# Find the version in lib_pypy/cffi.dist-info/METADATA
+Provides: bundled(python2dist(cffi)) = 1.18.0~~dev0
+
 # Find the version in lib_pypy/cffi/_pycparser/__init__.py
 Provides: bundled(python2dist(pycparser)) = 2.23
 
@@ -442,38 +437,29 @@ Provides: bundled(python2dist(ply)) = 3.9
 # Find the version in lib_pypy/_cffi_ssl/cryptography/__about__.py
 Provides: bundled(python2dist(cryptography)) = 2.7
 
-Provides: %{ver_name}-libs = %{version}-%{release}
-Provides: %{ver_name}-libs%{_isa} = %{version}-%{release}
-Provides: pypy%{pyversion}-libs = %{version}-%{release}
-Provides: pypy%{pyversion}-libs%{_isa} = %{version}-%{release}
+# This package was renamed from pypy-libs
+Provides: pypy-libs = %{version}-%{release}
+Provides: pypy-libs%{_isa} = %{version}-%{release}
+Obsoletes: pypy-libs < 8~~
+Provides: pypy%{pymajorlibver}-libs = %{version}-%{release}
+Provides: pypy%{pymajorlibver}-libs%{_isa} = %{version}-%{release}
 
 %description libs
-Libraries required by the various PyPy implementations of Python.
+Libraries required by the various PyPy implementations of Python %{pyversion}.
 
 
 %package devel
-Summary:  Development tools for working with PyPy
+Summary:  Development tools for working with PyPy%{pyversion}
 Requires: %{name}%{?_isa} = %{version}-%{release}
-Provides: %{ver_name}-devel = %{version}-%{release}
-Provides: %{ver_name}-devel%{_isa} = %{version}-%{release}
-Provides: pypy%{pyversion}-devel = %{version}-%{release}
-Provides: pypy%{pyversion}-devel%{_isa} = %{version}-%{release}
+# This package was renamed from pypy-devel
+Provides: pypy-devel = %{version}-%{release}
+Provides: pypy-devel%{_isa} = %{version}-%{release}
+Obsoletes: pypy-devel < 8~~
+Provides: pypy%{pymajorlibver}-devel = %{version}-%{release}
+Provides: pypy%{pymajorlibver}-devel%{_isa} = %{version}-%{release}
 
 %description devel
-Header files for building C extension modules against PyPy
-
-
-%if 0%{with_stackless}
-%package stackless
-Summary:  Stackless Python interpreter built using PyPy
-Requires: %{name}-libs%{?_isa} = %{version}-%{release}
-Provides: %{ver_name}-stackless = %{version}-%{release}
-Provides: %{ver_name}-stackless%{_isa} = %{version}-%{release}
-Provides: pypy%{pyversion}-stackless = %{version}-%{release}
-Provides: pypy%{pyversion}-stackless%{_isa} = %{version}-%{release}
-%description stackless
-Build of PyPy with support for micro-threads for massive concurrency
-%endif
+Header files for building C extension modules against PyPy%{pyversion}.
 
 
 %prep
@@ -531,7 +517,7 @@ find lib-python/%{pylibver} -name "*.py" -exec \
     "{}" \
     \;
 
-%if ! 0%{use_self_when_building}
+%if %{without build_using_pypy2}
   # use the pycparser from PyPy even on CPython
   ln -s lib_pypy/cffi/_pycparser pycparser
 %endif
@@ -650,37 +636,53 @@ BuildPyPy() {
 }
 
 BuildPyPy \
-  %{name} \
-%if 0%{with_jit}
+  pypy \
+%if %{with jit}
   "-Ojit" \
 %else
   "-O2" \
 %endif
   %{nil}
 
-%if 0%{with_stackless}
-BuildPyPy \
-  %{name}-stackless \
-   "--stackless"
-%endif
-
-%if %{with_emacs}
+%if %{with emacs}
 %{_emacs_bytecompile} rpython/jit/tool/pypytrace-mode.el
 %endif
 
 
 %install
 
-mkdir -p %{buildroot}/%{_bindir}
-mkdir -p %{buildroot}/%{pypyprefix}
+# First, run the packaging script, it will prepare the installation tree in builddir
+%global installation_archive_name pypy%{pyversion}-%{version}
+%global packaging_builddir builddir
+%global packaged_prefix %{packaging_builddir}/%{installation_archive_name}
+# We will set an arbitrary downstream-only soname version, as it is required
+# See https://docs.fedoraproject.org/en-US/packaging-guidelines/#_downstream_so_name_versioning
+%global soname_version 0.1
 
-#%if 0%{with_stackless}
-#InstallPyPy %{name}-stackless
-#%endif
+%{bootstrap_python_interp} pypy/tool/release/package.py --archive-name '%{installation_archive_name}' --builddir '%{packaging_builddir}' --no-embedded-dependencies
 
+# Remove files we don't want:
+#   1. stray READMEs
+rm %{packaged_prefix}/README.rst
+rm %{packaged_prefix}/include/README
+#   2. the .debug executable and library
+#      since 5.10.0, the debug binaries are built and shipped, making the
+#      pypy package ~350 MiB. let's remove them here for now and TODO figure out why
+rm -f %{packaged_prefix}/bin/*.debug
+#   3. rpath
+patchelf --remove-rpath %{packaged_prefix}/bin/pypy
 
-# Run installing script,  archive-name  %{name}-%{basever} in %{buildroot}/%{_libdir} == %{pypyprefix}
-%{bootstrap_python_interp} pypy/tool/release/package.py --archive-name %{name}-%{basever} --builddir %{buildroot}/%{_libdir} --no-embedded-dependencies
+# Move libpypy-c.so to lib(64) and soname version it
+# https://docs.fedoraproject.org/en-US/packaging-guidelines/#_downstream_so_name_versioning
+mkdir -p %{buildroot}%{_libdir}
+mv %{packaged_prefix}/bin/libpypy-c.so %{buildroot}%{_libdir}/libpypy-c.so.%{soname_version}
+ln -s libpypy-c.so.%{soname_version} %{buildroot}%{_libdir}/libpypy-c.so
+patchelf --set-soname libpypy-c.so.%{soname_version} %{buildroot}%{_libdir}/libpypy-c.so.%{soname_version}
+patchelf --replace-needed libpypy-c.so libpypy-c.so.%{soname_version} %{packaged_prefix}/bin/pypy
+
+# Move the installation tree into the prefix
+mv %{packaged_prefix} %{buildroot}%{pypyprefix}
+
 
 # Remove shebang lines from .py files that aren't executable, and
 # remove executability from .py files that don't have a shebang line:
@@ -701,6 +703,9 @@ find \
 
 execstack --clear-execstack %{buildroot}/%{pypyprefix}/bin/pypy
 
+# The binary needs the shared library, which is not yet installed in the system
+export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
+
 # Bytecompile all of the .py files we ship, using our pypy binary, giving us
 # .pyc files for pypy.
 #
@@ -709,13 +714,15 @@ execstack --clear-execstack %{buildroot}/%{pypyprefix}/bin/pypy
 (%{py_byte_compile %{buildroot}%{pypyprefix}/bin/pypy %{buildroot}%{pypyprefix}}) || :
 
 
-%{buildroot}%{pypyprefix}/bin/%{name} -c 'import _tkinter'
-%{buildroot}%{pypyprefix}/bin/%{name} -c 'import Tkinter'
-%{buildroot}%{pypyprefix}/bin/%{name} -c 'import _sqlite3'
-%{buildroot}%{pypyprefix}/bin/%{name} -c 'import _curses'
-%{buildroot}%{pypyprefix}/bin/%{name} -c 'import curses'
-%{buildroot}%{pypyprefix}/bin/%{name} -c 'import syslog'
-%{buildroot}%{pypyprefix}/bin/%{name} -c 'from _sqlite3 import *'
+%{buildroot}%{pypyprefix}/bin/pypy -c 'import _tkinter'
+%{buildroot}%{pypyprefix}/bin/pypy -c 'import Tkinter'
+%{buildroot}%{pypyprefix}/bin/pypy -c 'import _sqlite3'
+%{buildroot}%{pypyprefix}/bin/pypy -c 'import _curses'
+%{buildroot}%{pypyprefix}/bin/pypy -c 'import curses'
+%{buildroot}%{pypyprefix}/bin/pypy -c 'import syslog'
+%{buildroot}%{pypyprefix}/bin/pypy -c 'from _sqlite3 import *'
+
+unset LD_LIBRARY_PATH
 
 
 # Header files for C extension modules.
@@ -727,7 +734,7 @@ execstack --clear-execstack %{buildroot}/%{pypyprefix}/bin/pypy
 
 # Capture the RPython source code files from the build within the debuginfo
 # package (rhbz#666975)
-%global pypy_debuginfo_dir /usr/src/debug/pypy-%{version}-src
+%global pypy_debuginfo_dir /usr/src/debug/pypy%{pyversion}-%{version}-src
 mkdir -p %{buildroot}%{pypy_debuginfo_dir}
 
 # copy over everything:
@@ -770,24 +777,17 @@ cp -a pypy %{buildroot}%{pypy_debuginfo_dir}
 # are acceptable.
 
 # Install the JIT trace mode for Emacs:
-%if %{with_emacs}
+%if %{with emacs}
 mkdir -p %{buildroot}/%{_emacs_sitelispdir}
 cp -a rpython/jit/tool/pypytrace-mode.el %{buildroot}/%{_emacs_sitelispdir}/%{name}trace-mode.el
 cp -a rpython/jit/tool/pypytrace-mode.elc %{buildroot}/%{_emacs_sitelispdir}/%{name}trace-mode.elc
 %endif
 
 # Create executables pypy, pypy2 and pypy2.7
-ln -sf %{pypyprefix}/bin/%{name} %{buildroot}%{_bindir}/%{name}%{pylibver}
-ln -sf %{_bindir}/%{name}%{pylibver} %{buildroot}%{_bindir}/%{name}%{pymajorlibver}
-ln -sf %{_bindir}/%{name}%{pymajorlibver} %{buildroot}%{_bindir}/%{name}
-
-# Move files to the right places and remove unnecessary files
-mv %{buildroot}/%{pypyprefix}/bin/libpypy-c.so %{buildroot}/%{_libdir}
-rm -rf %{buildroot}/%{_libdir}/%{name}-%{basever}.tar.bz2
-rm -rf %{buildroot}/%{pypyprefix}/README.rst
-rm -rf %{buildroot}/%{pypyprefix}/README.rst
-rm -rf %{buildroot}/%{pypy_include_dir}/README
-chrpath --delete %{buildroot}/%{pypyprefix}/bin/%{name}
+mkdir -p %{buildroot}%{_bindir}
+ln -sf %{pypyprefix}/bin/pypy %{buildroot}%{_bindir}/pypy%{pylibver}
+ln -sf %{_bindir}/pypy%{pylibver} %{buildroot}%{_bindir}/pypy%{pymajorlibver}
+ln -sf %{_bindir}/pypy%{pymajorlibver} %{buildroot}%{_bindir}/pypy
 
 # Install macros for rpm:
 mkdir -p %{buildroot}/%{_rpmconfigdir}/macros.d
@@ -796,11 +796,6 @@ install -m 644 %{SOURCE2} %{buildroot}/%{_rpmconfigdir}/macros.d
 
 # Remove build script from the package
 #rm %{buildroot}/%{pypyprefix}/lib_pypy/ctypes_config_cache/rebuild.py
-
-# since 5.10.0, the debug binaries are built and shipped, making the
-# pypy package ~350 MiB. let's remove them here for now and TODO figure out why
-rm -f %{buildroot}%{pypyprefix}/bin/pypy.debug
-rm -f %{buildroot}%{pypyprefix}/bin/libpypy-c.so.debug
 
 %if %{without rpmwheels}
 # Inject SBOM into the installed wheels
@@ -925,14 +920,10 @@ CheckPyPy() {
 #python pypy/test_all.py --pypy=pypy/goal/pypy --resultlog=pypyjit.log pypy/module/pypyjit/test
 #pypy/goal/pypy pypy/test_all.py --resultlog=pypyjit_new.log
 
-%if %{run_selftests}
-CheckPyPy %{name}-c
+%if %{with selftests}
+CheckPyPy pypy-c
 
-%if 0%{with_stackless}
-CheckPyPy %{name}-c-stackless
-%endif
-
-%endif # run_selftests
+%endif # with selftests
 
 # Because there's a bunch of binary subpackages and creating
 # /usr/share/doc/pypy3-this and /usr/share/doc/pypy3-that
@@ -945,35 +936,30 @@ CheckPyPy %{name}-c-stackless
 %dir %{pypyprefix}
 %dir %{pypyprefix}/lib-python
 %license %{pypyprefix}/LICENSE
-%{_libdir}/libpypy-c.so
+%license %{pypyprefix}/lib_pypy/_tkinter/license.terms
+%license %{pypyprefix}/lib_pypy/cffi.dist-info/LICENSE
+%{_libdir}/libpypy-c.so.%{soname_version}
 %{pypyprefix}/lib-python/%{pylibver}/
 %{pypyprefix}/lib_pypy/
 %{pypyprefix}/site-packages/
-%if %{with_emacs}
+%if %{with emacs}
 %{_emacs_sitelispdir}/%{name}trace-mode.el
 %{_emacs_sitelispdir}/%{name}trace-mode.elc
 %endif
 
 %files
 %doc README.rst
-%{_bindir}/%{name}
-%{_bindir}/%{name}%{pylibver}
-%{_bindir}/%{name}%{pymajorlibver}
+%{_bindir}/pypy
+%{_bindir}/pypy%{pylibver}
+%{_bindir}/pypy%{pymajorlibver}
 %{pypyprefix}/bin/
 
 %files devel
 %dir %{pypy_include_dir}
 %{pypy_include_dir}/*.h
-%{pypy_include_dir}/_numpypy
-%{_rpmconfigdir}/macros.d/macros.%{name}
-%{_rpmconfigdir}/macros.d/macros.%{name}%{pymajorlibver}
-
-%if 0%{with_stackless}
-%files stackless
-%doc README.rst
-%{_bindir}/%{name}-stackless
-%endif
-
+%{_libdir}/libpypy-c.so
+%{_rpmconfigdir}/macros.d/macros.pypy
+%{_rpmconfigdir}/macros.d/macros.pypy%{pymajorlibver}
 
 %changelog
 %autochangelog

@@ -1,6 +1,6 @@
 Name:          sailcut
-Version:       1.5.1
-Release:       4%{?dist}
+Version:       1.6.0
+Release:       1%{?dist}
 Summary:       A sail design and plotting software
 
 License:       GPL-2.0-only
@@ -19,6 +19,7 @@ BuildRequires: docbook-style-xsl
 BuildRequires: transfig
 BuildRequires: desktop-file-utils
 BuildRequires: shared-mime-info
+BuildRequires: /usr/bin/pandoc
 
 
 %description
@@ -63,6 +64,9 @@ install -p -D -m 644 icons/%{name}-file.svg %{buildroot}%{_datadir}/icons/hicolo
 
 
 %changelog
+* Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 1.6.0-1
+- Update to 1.6.0
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.1-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

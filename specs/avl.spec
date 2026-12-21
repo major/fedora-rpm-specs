@@ -1,6 +1,6 @@
 Name:           avl
 Version:        3.52
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Aerodynamic and flight-dynamic analysis of rigid aircrafts
 
 # Plotlib is LGPLv2+, the rest is GPLv2+
@@ -14,7 +14,7 @@ Source2:        LICENSE.LGPL
 BuildRequires:  gcc-gfortran
 BuildRequires:  libharu-devel
 BuildRequires:  libX11-devel
-BuildRequires:  openblas-devel
+BuildRequires:  flexiblas-devel
 BuildRequires:  make
 Requires:       xorg-x11-fonts-misc
 
@@ -36,7 +36,7 @@ cp %{SOURCE2} .
 %build
 %make_build -C plotlib gfortranDP CFLAGS="%{optflags} -DUNDERSCORE -DDBL_ARGS" FFLAGS="%{optflags}"
 %make_build -C eispack -f Makefile.gfortran FLG="%{optflags}"
-%make_build -C bin FFLAGS="%{optflags}"
+%make_build -C bin FFLAGS="%{optflags}" MLIBSYS="-lflexiblas"
 
 
 %install
@@ -50,6 +50,9 @@ install -Dpm 0755 bin/avl %{buildroot}%{_bindir}/avl
 
 
 %changelog
+* Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 3.52-5
+- BR: flexiblas-devel
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.52-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

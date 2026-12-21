@@ -14,6 +14,8 @@ Patch1:         libbatch_soversion.patch
 # Replace removed Python 2 C API macros with Python 3 equivalents
 # for compatibility with SWIG 4.5.0
 Patch2:         libbatch-swig45.patch
+# Fix build with gcc17
+Patch3:         libBatch-gcc17.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++

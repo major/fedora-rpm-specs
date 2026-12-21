@@ -4,7 +4,7 @@
 %global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
 Name:           vdr-skinflatplus
-Version:        1.3.3
+Version:        1.3.5
 Release:        1%{?dist}
 Summary:        A fast, modern and up-to-date skin for the Video Disk Recorder
 License:        GPL-2.0-or-later
@@ -74,8 +74,48 @@ test -d %{buildroot}%{vdr_libdir}/%{pname}/widgets/temperatures
 %config(noreplace) %{vdr_configdir}/themes/flatPlus-*.theme
 
 %changelog
+* Sun Dec 20 2026 Dirk Nehring <dnehring@gmx.net> - 1.3.5-1
+- Update to 1.3.5
+- displaymenu: Clamp the last recordings count to the recordings found.
+
+* Wed Dec 16 2026 Dirk Nehring <dnehring@gmx.net> - 1.3.4-1
+- Update to 1.3.4
+- Fix empty channel logo in TopBar when channel has no logo. Instead show the
+  generic tv/radio logo.
+- Implement path resolution cache in cImageCache to reduce disk access for
+  logos, icons, and posters.
+- Show audio tracks and subtitles marked 'qaa' as 'Original language' and update
+  related logic in display
+  tracks and audio components. 'qaa' is the ISO 639-2 code reserved for local
+  use that DVB uses for the original language.
+- Implement image cache preloading based on OSD dimensions. Preload when OSD
+  size is greater than 720x576 (SD).
+- (Re)evaluate whether a 'logo_background' exists in the logo path on every
+  theme change and on init.
+- Update MV_default settings file. Can be applied in the Plugins menu - General
+  settings.
+- Some internal optimizations.
+
 * Mon Nov 16 2026 Dirk Nehring <dnehring@gmx.net> - 1.3.3-1
 - Update to 1.3.3
+- Protect channel and menu list access with locks and avoid keeping cEvent
+  pointers beyond SetEvents().
+- Track progress bar state per display and redraw it only when it changes.
+- Typo in DrawMainMenuWidgetSystemUpdates() that prevented display of system
+  updates.
+- Prevent overlapping format icons in replay mode.
+- Show menu icons on more sub menus like Setup - OSD.
+- Show PES Format icon if no other info can be found for old pes recordings.
+- Log unknown stream types in InsertComponents().
+- Show a vps symbol for timers and remote timers in timer list.
+- Improve image cache lookup and replacement, allow zero-sized image requests,
+  and suppress expected missing channel-logo messages during preloading.
+- Justify event and recording descriptions without justifying additional
+  information.
+- Improve image cache logging and fix version extraction in the Makefile.
+- Migrate source files to C++ extensions.
+- Improve formatting and consistency in README.md.
+- Some internal optimizations.
 
 * Mon Sep 28 2026 Dirk Nehring <dnehring@gmx.net> - 1.3.2-1
 - Update to 1.3.2

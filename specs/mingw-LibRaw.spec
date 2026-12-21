@@ -4,7 +4,7 @@
 
 Name:          mingw-%{pkgname}
 Version:       0.22.3
-Release:       2%{?dist}
+Release:       3%{?dist}
 Summary:       Library for reading RAW files obtained from digital photo cameras
 
 # LibRaw base package is dual licensed (actually triple licensed LGPLv2+, CDDL, LibRaw Software License)
@@ -17,6 +17,8 @@ Source0:       http://www.libraw.org/data/%{pkgname}-%{version}.tar.gz
 Patch0:        https://github.com/LibRaw/LibRaw/commit/b41cbbd61951783e0440590dae55411a16185bdf.patch
 # Backport fix for CVE-2026-135177
 Patch1:        https://github.com/LibRaw/LibRaw/commit/38181ab0bab4346583dbb4cf3d8c98ace8470893.patch
+# Backport proposed fix for CVE-2026-135176
+Patch2:        https://github.com/LibRaw/LibRaw/pull/917.patch
 
 BuildRequires: make
 BuildRequires: autoconf automake libtool
@@ -148,6 +150,9 @@ rm -rf %{buildroot}%{mingw64_datadir}
 
 
 %changelog
+* Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 0.22.3-3
+- Backport proposed fix for CVE-2026-135176
+
 * Sun Dec 06 2026 Sandro Mani <manisandro@gmail.com> - 0.22.3-2
 - Backport fix for CVE-2026-135177
 

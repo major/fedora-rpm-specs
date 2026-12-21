@@ -1,7 +1,7 @@
 Summary:        Internationalization library for Perl, compatible with gettext
 Name:           perl-libintl-perl
-Version:        1.37
-Release:        3%{?dist}
+Version:        1.38
+Release:        1%{?dist}
 # gettext_xs/gettext_xs.pm:     GPL-3.0-or-later
 # gettext_xs/Makefile.PL:       LGPL-2.0-or-later
 # lib/Locale/gettext_xs.pod:    LGPL-2.0-or-later
@@ -105,6 +105,9 @@ rm .gitignore MANIFEST
 %{_mandir}/man?/*
 
 %changelog
+* Sun Dec 20 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 1.38-1
+- Update to 1.38
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.37-3
 - Perl 5.44 rebuild
 

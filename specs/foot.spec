@@ -3,8 +3,8 @@
 %global fcft_minver 3.3.1
 
 Name:           foot
-Version:        1.28.0
-Release:        2%{?dist}
+Version:        1.29.0
+Release:        1%{?dist}
 Summary:        Fast, lightweight and minimalistic Wayland terminal emulator
 
 # Main package license: MIT
@@ -148,6 +148,9 @@ desktop-file-validate \
 
 
 %changelog
+* Sun Dec 20 2026 Aleksei Bavshin <alebastr@fedoraproject.org> - 1.29.0-1
+- Update to 1.29.0 (#2603417)
+
 * Sat Oct 31 2026 Jakub Jelen <jjelen@redhat.com> - 1.28.0-2
 - Verify upstream source signatures with openpgpverify
 

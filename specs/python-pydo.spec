@@ -2,8 +2,8 @@
 
 Name: python-%{srcname}
 Summary: PyDo - DigitalOcean python library
-Version: 0.33.0
-Release: 5%{?dist}
+Version: 0.49.0
+Release: 1%{?dist}
 
 License: ASL 2.0
 
@@ -47,7 +47,10 @@ Summary: %{summary}
 
 %check
 %pyproject_check_import
-%pytest -rA --tb=short tests/mocked/.
+# Upstream test calls asyncio.get_event_loop() with no running loop, which
+# raises RuntimeError on Python 3.14+. Drop the deselect once fixed upstream.
+%pytest -rA --tb=short tests/mocked/. \
+    --deselect tests/mocked/test_insights_prom_form.py::test_async_post_prom_query_awaits_pipeline
 
 
 %files -n python3-%{srcname} -f %{pyproject_files}
@@ -56,6 +59,9 @@ Summary: %{summary}
 
 
 %changelog
+* Sun Dec 20 2026 Alex Manson <alex.manson@aiven.io> - 0.49.0-1
+- Update to 0.49.0
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.33.0-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

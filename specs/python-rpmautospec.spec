@@ -244,6 +244,7 @@ chmod 755 %{buildroot}%{_bindir}/rpmautospec
 touch -r %{S:1} %{buildroot}%{_bindir}/rpmautospec
 
 %check
+%pyproject_verify_license
 # Always run the import checks, even when other tests are disabled
 %pyproject_check_import %{!?with_extras:-e '*click*'}
 

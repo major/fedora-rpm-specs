@@ -4,7 +4,7 @@
 %global srcname Vulkan-Utility-Libraries
 
 Name:          mingw-%{pkgname}
-Version:       1.4.363.0
+Version:       1.4.370.0
 Release:       1%{?dist}
 Summary:       MinGW Windows %{pkgname}
 
@@ -64,6 +64,8 @@ MinGW Windows %{pkgname}.
 %{mingw32_bindir}/libVulkanSafeStruct.dll
 %{mingw32_libdir}/libVulkanSafeStruct.dll.a
 %{mingw32_libdir}/cmake/VulkanUtilityLibraries/
+%{mingw32_datadir}/vulkan/layers_settings_schema.json
+%{mingw32_datadir}/vulkan/validate_json_schema.py
 
 
 %files -n mingw64-%{pkgname}
@@ -74,9 +76,14 @@ MinGW Windows %{pkgname}.
 %{mingw64_bindir}/libVulkanSafeStruct.dll
 %{mingw64_libdir}/libVulkanSafeStruct.dll.a
 %{mingw64_libdir}/cmake/VulkanUtilityLibraries/
+%{mingw64_datadir}/vulkan/layers_settings_schema.json
+%{mingw64_datadir}/vulkan/validate_json_schema.py
 
 
 %changelog
+* Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 1.4.370.0-1
+- Update to 1.4.370.0
+
 * Sat Oct 17 2026 Sandro Mani <manisandro@gmail.com> - 1.4.363.0-1
 - Update to 1.4.363.0
 

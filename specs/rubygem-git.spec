@@ -2,7 +2,7 @@
 %global gem_name git
 
 Name: rubygem-%{gem_name}
-Version: 6.0.0
+Version: 6.1.1
 Release: %autorelease
 Summary: Ruby/Git is a Ruby library that can be used to manipulate Git repositories
 License: MIT
@@ -45,7 +45,9 @@ Documentation for %{name}.
 %autosetup -n %{gem_name}-%{version}
 
 # unpack only the test files from SOURCE1.
-tar zxf %{SOURCE1} ruby-git-%{version}/spec --strip-components 1
+tar zxf %{SOURCE1} --strip-components 1 \
+    --exclude='ruby-git-%{version}/spec/integration/tasks' \
+    ruby-git-%{version}/spec
 
 
 %build
@@ -64,14 +66,15 @@ cp -a .%{gem_dir}/* \
 
 
 %check
-# The following polutes home directoy so need to find a better way
-# git fails fatally if it cannot guess an email adress
-# as is the case inside mock.
 # The TEST_ENV_NUMBER=1 is just to disable the Fuubar formatter
-env TEST_ENV_NUMBER=1 COVERAGE=false rspec \
-           --exclude-pattern 'spec/{unit/github_workflows,unit/gemspec,integration/tasks/support/installed_gem_check}_spec.rb' \
-           -Ilib spec
 
+# Do not use $HOME for git
+export GIT_CONFIG_GLOBAL=$(mktemp)
+git config --global init.defaultBranch main
+
+env TEST_ENV_NUMBER=1 COVERAGE=false rspec \
+    --exclude-pattern 'spec/unit/{github_workflows,gemspec}_spec.rb' \
+    -Ilib spec
 
 %files
 %dir %{gem_instdir}

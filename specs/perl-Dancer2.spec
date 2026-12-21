@@ -1,11 +1,11 @@
 Name:           perl-Dancer2
-Version:        2.3.0
+Version:        2.3.1
 Release:        1%{?dist}
 Summary:        Lightweight yet powerful web application framework
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 
 URL:            https://metacpan.org/dist/Dancer2
-Source0:        https://cpan.metacpan.org/authors/id/C/CR/CROMEDOME/Dancer2-%{version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/B/BI/BIGPRESH/Dancer2-%{version}.tar.gz
 # https://anonscm.debian.org/cgit/pkg-perl/packages/libdancer2-perl.git/plain/debian/patches/no-phone-home.patch?id=cfa2426c2feb48bfb8b433a53449374273612f73
 Patch0:         no-phone-home.patch
 BuildArch:      noarch
@@ -179,8 +179,9 @@ make test
 %files
 %license LICENSE
 %doc AUTHORS Changes CONTRIBUTING.md
-%{perl_vendorlib}/*
-%{_mandir}/man3/*
+%{perl_vendorlib}/auto/share/dist/Dancer2
+%{perl_vendorlib}/Dancer2*
+%{_mandir}/man3/Dancer2*
 
 %package -n dancer2
 Summary:       Dancer2 command line interface
@@ -191,10 +192,14 @@ provides nice, easily-extendable CLI interface for it.
 
 %files -n dancer2
 %license LICENSE
-%{_mandir}/man1/*
-%{_bindir}/*
+%{_mandir}/man1/dancer2*
+%{_bindir}/dancer2*
 
 %changelog
+* Sun Dec 20 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 2.3.1-1
+- Update to 2.3.1
+- Tighten file listings
+
 * Wed Oct 28 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 2.3.0-1
 - Update to 2.3.0
 

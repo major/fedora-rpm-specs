@@ -1,6 +1,6 @@
 Name:    realmd
 Version: 0.17.1
-Release: 22%{?dist}
+Release: 23%{?dist}
 Summary: Kerberos realm enrollment service
 License: LGPL-2.1-or-later
 URL:     https://gitlab.freedesktop.org/realmd/realmd
@@ -46,6 +46,7 @@ Patch0037: 0020-Tests-realmd-testcase-set-8.patch
 Patch0038: 0001-service-protect-g_source_destroy-and-g_source_unref.patch
 Patch0039: 0002-service-use-hostname-to-connect-to-LDAP.patch
 Patch0040: 0003-man-page-update.patch
+Patch0041: 0004-service-add-use-start-tls-option.patch
 
 BuildRequires: make
 BuildRequires: gcc
@@ -132,6 +133,11 @@ make check
 %doc ChangeLog
 
 %changelog
+* Sun Dec 20 2026 Sumit Bose <sbose@redhat.com> - 0.17.1-23
+- Add use-start-tls option
+  Related: CVE-2026-3127
+  Resolves: rhbz#2599837
+
 * Wed Dec 16 2026 Sumit Bose <sbose@redhat.com> - 0.17.1-22
 - Fix for CVE-2026-3127
   Resolves: rhbz#2599837

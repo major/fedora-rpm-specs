@@ -11,7 +11,7 @@
 %endif
 
 Name:		perl-Net-SSLeay
-Version:	1.98
+Version:	2.00
 Release:	1%{?dist}
 Summary:	Perl extension for using OpenSSL
 License:	Artistic-2.0
@@ -130,6 +130,11 @@ make test
 %{_mandir}/man3/Net::SSLeay::Handle.3*
 
 %changelog
+* Sun Dec 20 2026 Paul Howarth <paul@city-fan.org> - 2.00-1
+- Update to 2.00
+  - New stable release that remediates CVE-2026-92292 in Net::SSLeay::Handle,
+    which was not fully remediated in version 1.98
+
 * Fri Dec 18 2026 Paul Howarth <paul@city-fan.org> - 1.98-1
 - Update to 1.98
   Summary of major changes since version 1.96:

@@ -1,10 +1,9 @@
 Name:           perl-HTML-Escape
-Version:        1.11
-Release:        18%{?dist}
+Version:        1.12
+Release:        1%{?dist}
 Summary:        Extremely fast HTML escape
-# Automatically converted from old format: GPL+ or Artistic - review is highly recommended.
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
-URL:            https://metacpan.org/release/HTML-Escape
+URL:            https://metacpan.org/dist/HTML-Escape
 Source0:        https://cpan.metacpan.org/authors/id/T/TO/TOKUHIROM/HTML-Escape-%{version}.tar.gz
 BuildRequires:  findutils
 # lib/HTML/ppport.h includes <limits.h>
@@ -12,15 +11,12 @@ BuildRequires:  gcc
 BuildRequires:  perl-interpreter
 BuildRequires:  perl-devel
 BuildRequires:  perl-generators
-# Devel::PPPort not used
 BuildRequires:  perl(ExtUtils::CBuilder)
 BuildRequires:  perl(File::Basename)
 BuildRequires:  perl(File::Copy)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Module::Build) >= 0.4005
-# Module::Build::Pluggable::PPPort not used
 BuildRequires:  perl(strict)
-# Test::Requires not used
 BuildRequires:  perl(utf8)
 BuildRequires:  perl(warnings)
 # Run-time:
@@ -60,6 +56,9 @@ htmlspecialchars.
 %{_mandir}/man3/*
 
 %changelog
+* Sun Dec 20 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 1.12-1
+- Update to 1.12
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.11-18
 - Perl 5.44 rebuild
 

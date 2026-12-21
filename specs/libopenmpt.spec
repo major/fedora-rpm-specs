@@ -1,6 +1,6 @@
 Name: libopenmpt
-Version: 0.8.10
-Release: 2%{?dist}
+Version: 0.8.11
+Release: 1%{?dist}
 
 %global tar_root %{name}-%{version}+release.autotools
 
@@ -98,6 +98,9 @@ chrpath --delete ${RPM_BUILD_ROOT}%{_bindir}/openmpt123
 
 
 %changelog
+* Sun Dec 20 2026 Michael Schwendt <mschwendt@fedoraproject.org> - 0.8.11-1
+- update to 0.8.11
+
 * Mon Nov 02 2026 Robert Scheck <robert@fedoraproject.org> - 0.8.10-2
 - fix incorrect RPM %%{?_isa} macro usage for EPEL builds
 

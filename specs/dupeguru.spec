@@ -1,7 +1,7 @@
 %global         forgeurl0 https://github.com/carlbyington2/dupeguru
 %global         version0  4.3.1
-%global         date      20261212
-%global         commit    beae798f0d4b939551cf208cff0c3eb262d2d9c8
+%global         date      20261220
+%global         commit    971874cc2e670ebb57e82f5f06bfd32d4c0ed56b
 %forgemeta
 
 Summary:        GUI tool to find duplicate files by content

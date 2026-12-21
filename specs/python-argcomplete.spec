@@ -10,7 +10,7 @@
 
 Name:          python-argcomplete
 Summary:       Bash tab completion for argparse
-Version:       3.9.1
+Version:       3.9.3
 Release:       %autorelease
 License:       Apache-2.0
 URL:           https://github.com/kislyuk/argcomplete
@@ -44,36 +44,42 @@ resources over the network).}
 
 %description %_description
 
+
 %package -n python3-argcomplete
 Summary:        %{summary}
 %description -n python3-argcomplete %_description
 
+
 %prep
 %autosetup -p1 -n argcomplete-%{version}
 # Remove useless BRs (aka linters)
-sed -i -r -e '/test = /s/"(coverage|ruff|mypy)"[, ]*//g' pyproject.toml
+%pyproject_patch_dependency coverage:ignore
+%pyproject_patch_dependency ruff:ignore
+%pyproject_patch_dependency mypy:ignore
 
 # https://github.com/kislyuk/argcomplete/issues/255
 # https://github.com/kislyuk/argcomplete/issues/256
 sed -i -e "1s|#!.*python.*|#!%{__python3}|" test/prog argcomplete/scripts/*
-sed -i -e "s|python |python3 |" test/test.py
 
 # Remove shebang from installed scripts
 sed -i '/^#!/d' argcomplete/scripts/*.py
 
+
 %generate_buildrequires
 %pyproject_buildrequires %{?with_check:-x test}
 
+
 %build
 %pyproject_wheel
+
 
 %install
 %pyproject_install
 %pyproject_save_files argcomplete
 
-
 # do not attempt to install to %%bash_completions_dir, see https://bugzilla.redhat.com/2211862
 install -Dp -m0644 argcomplete/bash_completion.d/_%{name} %{buildroot}%{_sysconfdir}/bash_completion.d/_%{name}
+
 
 %if %{with check}
 %check
@@ -93,12 +99,14 @@ export PIP_NO_BUILD_ISOLATION=0
 %endif
 %endif
 
+
 %files -n python3-argcomplete -f %{pyproject_files}
 %license LICENSE.rst
 %doc README.rst
 %{_bindir}/activate-global-python-argcomplete
 %{_bindir}/register-python-argcomplete
 %{_sysconfdir}/bash_completion.d/_%{name}
+
 
 %changelog
 %autochangelog

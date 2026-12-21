@@ -1,5 +1,5 @@
 Name:           python-genai-prices
-Version:        0.2.5
+Version:        0.4.0
 Release:        %autorelease
 Summary:        Calculate prices for calling LLM inference APIs
 
@@ -18,6 +18,8 @@ BuildRequires:  tomcli
 # tests
 BuildRequires:  python3-pytest
 BuildRequires:  python3-ruamel-yaml
+BuildRequires:  python3-time-machine
+BuildRequires:  python3-pyyaml
 
 %global _description %{expand:
 Calculate prices for calling LLM inference APIs.
@@ -42,6 +44,10 @@ tomcli set packages/python/pyproject.toml str \
 
 
 %check -a
+# The test suite imports the unpublished in-tree helper package "prices"
+# (sources in prices/src/prices). The data directory prices/ in the build
+# root otherwise shadows it as a namespace package.
+export PYTHONPATH="%{buildroot}%{python3_sitelib}:%{buildroot}%{python3_sitearch}:$PWD/prices/src"
 %pytest tests/ \
   --ignore-glob=tests/test_source_*.py \
   --ignore=tests/test_update_prices.py \

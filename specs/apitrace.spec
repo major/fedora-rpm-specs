@@ -11,7 +11,7 @@
 
 Name:           apitrace
 Version:        14.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Tools for tracing OpenGL
 
 License:        MIT
@@ -38,6 +38,8 @@ Patch0:         apitrace_nosubmodules.patch
 Patch1:         apitrace-gcc15.patch
 # Raise minimum cmake version, use GNUInstallDirs
 Patch2:         https://github.com/apitrace/apitrace/commit/6f8527625ad5cf636e04a65b035228da96d7e228.patch
+# Backport fix for CVE-2026-126050
+Patch3:         https://github.com/apitrace/apitrace/commit/3890c5a448addfd75ccbe1bd09e3075de6fb3395.patch
 
 BuildRequires:  brotli-devel
 BuildRequires:  cmake
@@ -149,6 +151,9 @@ chmod 0644 %{buildroot}%{_libdir}/%{name}/scripts/highlight.py
 
 
 %changelog
+* Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 14.0-3
+- Backport fix for CVE-2026-126050
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 14.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

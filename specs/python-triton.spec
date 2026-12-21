@@ -11,11 +11,10 @@
 
 %global __cmake_in_source_build 1
 
-%global pypi_version 3.7.0
+%global pypi_version 3.8.0
 
-# Do no use the prebuilt llvm
-# This commit should come from trition/cmake/llvm-hash.txt
-%global commit1 ac5dc54d509169d387fcfd495d71853d81c46484
+# From cmake/llvm-info.json
+%global commit1 5f07f818b51b786b0a87b4e514882600ecba112f
 
 # The llvm build has its LLVM_PARALLEL_COMPILE|LINK_JOBS switches
 # Triton uses the envionment variable MAX_JOBS for both.
@@ -31,7 +30,7 @@
 
 Name:           python-%{pypi_name}
 Version:        %{pypi_version}
-Release:        9%{?dist}
+Release:        %autorelease
 Summary:        A language and compiler for custom Deep Learning operations
 
 License:        MIT AND Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause
@@ -41,7 +40,7 @@ License:        MIT AND Apache-2.0 AND BSD-3-Clause AND BSD-2-Clause
 URL:            https://github.com/openai/triton/
 Source0:        https://github.com/triton-lang/triton/archive/refs/tags/v%{version}.tar.gz
 %if %{without local}
-Source1:        https://github.com/llvm/llvm-project/archive/%{commit1}.tar.gz
+Source1:        https://github.com/triton-lang/llvm-project/archive/%{commit1}.tar.gz
 Source2:        https://github.com/pybind/pybind11/archive/refs/tags/v2.11.1.tar.gz
 %endif
 
@@ -52,7 +51,9 @@ BuildRequires:  ccache
 BuildRequires:  chrpath
 BuildRequires:  clang
 BuildRequires:  cmake
+BuildRequires:  git-core
 BuildRequires:  ninja-build
+BuildRequires:  json-devel
 BuildRequires:  python3-devel
 BuildRequires:  python3dist(filelock)
 BuildRequires:  python3-nanobind-devel
@@ -157,7 +158,7 @@ cd llvm-project-%{commit1}
        -DLLVM_BUILD_TOOLS=ON \
        -DLLVM_ENABLE_ASSERTIONS=OFF \
        -DMLIR_ENABLE_BINDINGS_PYTHON=ON \
-       -DLLVM_ENABLE_PROJECTS="mlir;lld" \
+       -DLLVM_ENABLE_PROJECTS="clang;mlir;lld" \
        -DLLVM_INCLUDE_BENCHMARKS=OFF \
        -DLLVM_INSTALL_UTILS=ON \
        -DLLVM_TARGETS_TO_BUILD="host;NVPTX;AMDGPU" \
@@ -183,6 +184,7 @@ cd pybind11-2.11.1
 export PYBIND11_SYSPATH=$PWD/install
 cd ..
 
+export JSON_SYSPATH=/usr
 export PATH=$LLVM_SYSPATH/bin:$PATH
 
 %if %{with debug}
@@ -209,15 +211,6 @@ export TRITON_OFFLINE_BUILD=ON
 # empty files
 rm %{buildroot}%{python3_sitearch}/triton/compiler/make_launcher.py
 
-# Remove only the amd hip headers
-rm -rf %{buildroot}%{python3_sitearch}/triton/backends/amd/include/hip/*
-
-# ERROR   0002: file '/usr/lib64/python3.15/site-packages/triton/plugins/libMLIRDialectPlugin.so.23.0git'
-#  contains an invalid runpath
-chrpath -d %{buildroot}%{python3_sitearch}/triton/plugins/libMLIRDialectPlugin.so.%{llvm_version}.0git
-chrpath -d %{buildroot}%{python3_sitearch}/triton/plugins/libMLIRDialectPlugin.so
-chrpath -d %{buildroot}%{python3_sitearch}/triton/plugins/libTritonPluginsTestLib.so
-
 %check
 %if %{with test}
 # Unit tests download so are not suitable for mock
@@ -229,62 +222,4 @@ cd python
 %{python3_sitearch}/%{pypi_name}*
 
 %changelog
-* Fri Dec 19 2026 Tom Rix <Tom.Rix@amd.com> - 3.7.0-9
-- remove gitcommit
-
-* Fri Dec 18 2026 Tom  Rix <Tom.Rix@amd.com> - 3.7.0-8
-- Add some requires
-
-* Tue Dec 8 2026 Tom Rix <Tom.Rix@amd.com> - 3.7.0-7
-- Remove only the hip headers
-
-* Tue Dec 1 2026 Tom Rix <Tom.Rix@amd.com> - 3.7.0-6
-- Rebuild for ROCm 10.2
-
-* Wed Oct 14 2026 Tom Rix <Tom.Rix@amd.com> - 3.7.0-5
-- Rebuild for ROCm 10.1
-
-* Fri Sep 25 2026 Tom Rix <Tom.Rix@amd.com> - 3.7.0-4
-- Rebuild for ROCm 10.0
-
-* Wed Jul 22 2026 Python Maint <python-maint@redhat.com> - 3.7.0-3
-- Rebuilt for Python 3.15.0b4 ABI change
-
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.7.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Fri Jun 19 2026 Tom Rix <Tom.Rix@amd.com> 3.7.0-1
-- Update to 3.7
-
-* Wed Jun 03 2026 Python Maint <python-maint@redhat.com> - 3.1.0-11
-- Rebuilt for Python 3.15
-
-* Wed Mar 11 2026 Tom Rix <Tom.Rix@amd.com> - 3.1.0-10
-- Do no build benchmarks
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.0-9
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Fri Sep 19 2025 Python Maint <python-maint@redhat.com> - 3.1.0-8
-- Rebuilt for Python 3.14.0rc3 bytecode
-
-* Fri Aug 15 2025 Python Maint <python-maint@redhat.com> - 3.1.0-7
-- Rebuilt for Python 3.14.0rc2 bytecode
-
-* Fri Jul 25 2025 Tom Rix <Tom.Rix@amd.com> - 3.1.0-6
-- Use pyproject macros
-
-* Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.0-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
-
-* Tue Jun 03 2025 Python Maint <python-maint@redhat.com> - 3.1.0-4
-- Rebuilt for Python 3.14
-
-* Mon Jan 20 2025 Tom Rix <Tom.Rix@amd.com> - 3.1.0-3
-- gcc 15 include cstdint
-
-* Mon Jan 20 2025 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.0-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_42_Mass_Rebuild
-
-* Sat Jan 4 2025 Tom Rix <trix@redhat.com> 3.1.0-1
-- Inital release
+%autochangelog
