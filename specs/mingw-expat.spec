@@ -1,8 +1,9 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 Name:           mingw-expat
 Version:        2.11.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows port of expat XML parser library
 
 License:        MIT
@@ -22,6 +23,10 @@ BuildRequires:  mingw32-binutils
 BuildRequires:  mingw64-filesystem
 BuildRequires:  mingw64-gcc-c++
 BuildRequires:  mingw64-binutils
+
+BuildRequires:  ucrt64-filesystem
+BuildRequires:  ucrt64-gcc-c++
+BuildRequires:  ucrt64-binutils
 
 
 %description
@@ -70,6 +75,25 @@ Requires:       mingw64-expat = %{version}-%{release}
 %description -n mingw64-expat-static
 Static version of the MinGW Windows expat XML parser library.
 
+# Ucrt64
+%package -n ucrt64-expat
+Summary:        Ucrt Windows port of expat XML parser library
+
+%description -n ucrt64-expat
+This is expat, the C library for parsing XML, written by James Clark. Expat
+is a stream oriented XML parser. This means that you register handlers with
+the parser prior to starting the parse. These handlers are called when the
+parser discovers the associated structures in the document being parsed. A
+start tag is an example of the kind of structures for which you may
+register handlers.
+
+%package -n ucrt64-expat-static
+Summary:        Static version of the Ucrt Windows expat XML parser library
+Requires:       ucrt64-expat = %{version}-%{release}
+
+%description -n ucrt64-expat-static
+Static version of the Ucrt Windows expat XML parser library.
+
 
 %{?mingw_debug_package}
 
@@ -79,7 +103,7 @@ Static version of the MinGW Windows expat XML parser library.
 
 
 %build
-%mingw_configure
+%mingw_configure --without-docbook
 %mingw_make_build
 
 
@@ -92,8 +116,10 @@ find %{buildroot} -name "*.la" -delete
 # Remove documentation which duplicates that found in the native package.
 rm -r %{buildroot}%{mingw32_docdir}
 rm -r %{buildroot}%{mingw64_docdir}
+rm -r %{buildroot}%{ucrt64_docdir}
 rm -r %{buildroot}%{mingw32_mandir}
 rm -r %{buildroot}%{mingw64_mandir}
+rm -r %{buildroot}%{ucrt64_mandir}
 
 
 # Win32
@@ -126,8 +152,27 @@ rm -r %{buildroot}%{mingw64_mandir}
 %files -n mingw64-expat-static
 %{mingw64_libdir}/libexpat.a
 
+# Ucrt64
+%files -n ucrt64-expat
+%license COPYING
+%{ucrt64_bindir}/libexpat-1.dll
+%{ucrt64_bindir}/xmlwf.exe
+%{ucrt64_libdir}/libexpat.dll.a
+%{ucrt64_libdir}/pkgconfig/expat.pc
+%{ucrt64_libdir}/cmake/expat-%{version}/
+%{ucrt64_includedir}/expat.h
+%{ucrt64_includedir}/expat_config.h
+%{ucrt64_includedir}/expat_external.h
+
+%files -n ucrt64-expat-static
+%{ucrt64_libdir}/libexpat.a
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 2.11.0-2
+- Enable ucrt64 package build
+- Disable auto-detection of docbook
+
 * Sun Dec 06 2026 Sandro Mani <manisandro@gmail.com> - 2.11.0-1
 - Update to 2.11.0
 - Backport fix for CVE-2026-137992

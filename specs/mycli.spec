@@ -1,7 +1,7 @@
 %global         pypi_name mycli
 Summary:        Interactive CLI for MySQL Database with auto-completion and syntax highlighting
 Name:           mycli
-Version:        2.33.2
+Version:        2.33.3
 Release:        1%{?dist}
 # Automatically converted from old format: BSD - review is highly recommended.
 License:        LicenseRef-Callaway-BSD
@@ -79,6 +79,9 @@ syntax highlighting.
 %exclude %{python3_sitelib}/mycli_test
 
 %changelog
+* Mon Dec 21 2026 Terje Røsten <terjeros@gmail.com> - 2.33.3-1
+- 2.33.3
+
 * Sun Dec 13 2026 Terje Røsten <terjeros@gmail.com> - 2.33.2-1
 - 2.33.2
 

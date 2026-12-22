@@ -1,3 +1,4 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 # The reference qt5-qtbase version: qt5 angle modifications from this qt5-qtbase version are used
@@ -11,7 +12,7 @@
 
 Name:           mingw-angleproject
 Version:        3280
-Release:        17.git%{shortcommit}%{?dist}
+Release:        18.git%{shortcommit}%{?dist}
 Summary:        Almost Native Graphics Layer Engine
 
 # Automatically converted from old format: BSD - review is highly recommended.
@@ -40,6 +41,9 @@ BuildRequires:  mingw32-gcc-c++
 
 BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc-c++
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc-c++
 
 # Patches taken from Qt5
 # https://github.com/qt/qtbase/tree/v%%{qtrefver}/src/angle/patches
@@ -177,13 +181,49 @@ Requires:      mingw64-angleproject = %{version}-%{release}
 Static version of the mingw64-angleproject library.
 
 
+# Ucrt64
+%package -n ucrt64-angleproject
+Summary:        Almost Native Graphics Layer Engine for Win64
+
+%description -n ucrt64-angleproject
+ANGLE is a conformant implementation of the OpenGL ES 2.0 specification that
+is hardware‐accelerated via Direct3D. ANGLE v1.0.772 was certified compliant
+by passing the ES 2.0.3 conformance tests in October 2011. ANGLE also provides
+an implementation of the EGL 1.4 specification.
+
+ANGLE is used as the default WebGL backend for both Google Chrome and
+Mozilla Firefox on Windows platforms. Chrome uses ANGLE for all graphics
+rendering on Windows, including the accelerated Canvas2D implementation
+and the Native Client sandbox environment.
+
+Portions of the ANGLE shader compiler are used as a shader validator and
+translator by WebGL implementations across multiple platforms. It is used
+on Mac OS X, Linux, and in mobile variants of the browsers. Having one shader
+validator helps to ensure that a consistent set of GLSL ES shaders are
+accepted across browsers and platforms. The shader translator can be used
+to translate shaders to other shading languages, and to optionally apply
+shader modifications to work around bugs or quirks in the native graphics
+drivers. The translator targets Desktop GLSL, Direct3D HLSL, and even ESSL
+for native GLES2 platforms.
+
+
+%package -n ucrt64-angleproject-static
+Summary:       Static version of the ucrt32-angleproject library
+Requires:      ucrt64-angleproject = %{version}-%{release}
+
+%description -n ucrt64-angleproject-static
+Static version of the ucrt64-angleproject library.
+
+
 %prep
 %setup -q -n angle-%{shortcommit}
 # Install additional .def files
 cp -a %{SOURCE1} src/libGLESv2/libGLESv2_mingw32.def
 cp -a %{SOURCE2} src/libGLESv2/libGLESv2_mingw64.def
+cp -a %{SOURCE2} src/libGLESv2/libGLESv2_ucrt64.def
 cp -a %{SOURCE3} src/libEGL/libEGL_mingw32.def
 cp -a %{SOURCE4} src/libEGL/libEGL_mingw64.def
+cp -a %{SOURCE4} src/libEGL/libEGL_ucrt64.def
 
 %patch 0 -p4
 %patch 1 -p4
@@ -229,20 +269,29 @@ unset RPM_OPT_FLAGS
 COMMON_CXXFLAGS="-msse2 -DUNICODE -D_UNICODE -D_USE_MATH_DEFINES \
     -I../include -I../sysinclude -I../src -I../src/common/third_party/base"
 
-for target in win32 win64 ; do
+for target in win32 win64 ucrt64; do
     mkdir build_$target
     pushd build_$target
-        if [ "$target" = "win32" ] ; then
+    case $target in
+      win32)	 
             export CXX=%{mingw32_cxx}
             export AR=%{mingw32_ar}
             export CXXFLAGS="%{mingw32_cflags} $COMMON_CXXFLAGS"
             export LDFLAGS="%{mingw32_ldflags}"
-        else
+            ;;
+      win64)
             export CXX=%{mingw64_cxx}
             export AR=%{mingw64_ar}
             export CXXFLAGS="%{mingw64_cflags} $COMMON_CXXFLAGS"
             export LDFLAGS="%{mingw64_ldflags}"
-        fi
+            ;;
+      ucrt64)
+            export CXX=%{ucrt64_cxx}
+            export AR=%{ucrt64_ar}
+            export CXXFLAGS="%{ucrt64_cflags} $COMMON_CXXFLAGS"
+            export LDFLAGS="%{ucrt64_ldflags}"
+            ;;
+    esac
 
         V=1 gyp --build=Release -D use_ozone=0 -D use_x11=0 -D OS=win -D TARGET=$target -D MSVS_VERSION='' --depth . -I ../gyp/common.gypi ../src/angle.gyp
     popd
@@ -254,21 +303,27 @@ done
 # and gives libraries invalid filenames.. *sigh*
 install -Dpm 0755 build_win32/out/Release/src/libGLESv2.so %{buildroot}%{mingw32_bindir}/libGLESv2.dll
 install -Dpm 0755 build_win64/out/Release/src/libGLESv2.so %{buildroot}%{mingw64_bindir}/libGLESv2.dll
+install -Dpm 0755 build_win64/out/Release/src/libGLESv2.so %{buildroot}%{ucrt64_bindir}/libGLESv2.dll
 
 install -Dpm 0755 build_win32/out/Release/src/libEGL.so %{buildroot}%{mingw32_bindir}/libEGL.dll
 install -Dpm 0755 build_win64/out/Release/src/libEGL.so %{buildroot}%{mingw64_bindir}/libEGL.dll
+install -Dpm 0755 build_win64/out/Release/src/libEGL.so %{buildroot}%{ucrt64_bindir}/libEGL.dll
 
 install -Dpm 0644 build_win32/libGLESv2.dll.a %{buildroot}%{mingw32_libdir}/libGLESv2.dll.a
 install -Dpm 0644 build_win64/libGLESv2.dll.a %{buildroot}%{mingw64_libdir}/libGLESv2.dll.a
+install -Dpm 0644 build_win64/libGLESv2.dll.a %{buildroot}%{ucrt64_libdir}/libGLESv2.dll.a
 
 install -Dpm 0644 build_win32/libEGL.dll.a %{buildroot}%{mingw32_libdir}/libEGL.dll.a
 install -Dpm 0644 build_win64/libEGL.dll.a %{buildroot}%{mingw64_libdir}/libEGL.dll.a
+install -Dpm 0644 build_win64/libEGL.dll.a %{buildroot}%{ucrt64_libdir}/libEGL.dll.a
 
 install -Dpm 0644 build_win32/out/Release/src/libGLESv2_static.a %{buildroot}%{mingw32_libdir}/libGLESv2.a
 install -Dpm 0644 build_win64/out/Release/src/libGLESv2_static.a %{buildroot}%{mingw64_libdir}/libGLESv2.a
+install -Dpm 0644 build_win64/out/Release/src/libGLESv2_static.a %{buildroot}%{ucrt64_libdir}/libGLESv2.a
 
 install -Dpm 0644 build_win32/out/Release/src/libEGL_static.a %{buildroot}%{mingw32_libdir}/libEGL.a
 install -Dpm 0644 build_win64/out/Release/src/libEGL_static.a %{buildroot}%{mingw64_libdir}/libEGL.a
+install -Dpm 0644 build_win64/out/Release/src/libEGL_static.a %{buildroot}%{ucrt64_libdir}/libEGL.a
 
 
 mkdir -p %{buildroot}%{mingw32_includedir}
@@ -279,11 +334,17 @@ mkdir -p %{buildroot}%{mingw64_includedir}
 cp -a include/* %{buildroot}%{mingw64_includedir}/
 rm -rf %{buildroot}%{mingw64_includedir}/{platform,export.h}
 
+mkdir -p %{buildroot}%{ucrt64_includedir}
+cp -a include/* %{buildroot}%{ucrt64_includedir}/
+rm -rf %{buildroot}%{ucrt64_includedir}/{platform,export.h}
+
 # Drop khrplatform.h, it is shipped by mingw-headers
 rm -f %{buildroot}%{mingw32_includedir}/KHR/khrplatform.h
 rmdir %{buildroot}%{mingw32_includedir}/KHR/
 rm -f %{buildroot}%{mingw64_includedir}/KHR/khrplatform.h
 rmdir %{buildroot}%{mingw64_includedir}/KHR/
+rm -f %{buildroot}%{ucrt64_includedir}/KHR/khrplatform.h
+rmdir %{buildroot}%{ucrt64_includedir}/KHR/
 
 
 %files -n mingw32-angleproject
@@ -320,8 +381,28 @@ rmdir %{buildroot}%{mingw64_includedir}/KHR/
 %{mingw64_libdir}/libEGL.a
 %{mingw64_libdir}/libGLESv2.a
 
+%files -n ucrt64-angleproject
+%license LICENSE
+%{ucrt64_bindir}/libEGL.dll
+%{ucrt64_bindir}/libGLESv2.dll
+%{ucrt64_includedir}/EGL
+%{ucrt64_includedir}/GLES2
+%{ucrt64_includedir}/GLES3
+%{ucrt64_includedir}/GLSLANG
+%{ucrt64_includedir}/angle_gl.h
+%{ucrt64_includedir}/angle_windowsstore.h
+%{ucrt64_libdir}/libEGL.dll.a
+%{ucrt64_libdir}/libGLESv2.dll.a
+
+%files -n ucrt64-angleproject-static
+%{ucrt64_libdir}/libEGL.a
+%{ucrt64_libdir}/libGLESv2.a
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 3280-18.git57ea533
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3280-17.git57ea533
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

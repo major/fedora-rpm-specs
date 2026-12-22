@@ -1,17 +1,16 @@
 Name:           perl-utf8-all
-Version:        0.026
-Release:        2%{?dist}
+Version:        0.027
+Release:        1%{?dist}
 Summary:        Turn on Unicode everywhere
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/utf8-all
 Source0:        https://cpan.metacpan.org/authors/id/H/HA/HAYOBAAN/utf8-all-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  coreutils
-BuildRequires:  findutils
 BuildRequires:  make
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
-BuildRequires:  perl(ExtUtils::MakeMaker)
+BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 # Run-time:
@@ -43,6 +42,7 @@ BuildRequires:  perl(threads)
 BuildRequires:  perl(threads::shared)
 BuildRequires:  perl(version) >= 0.77
 # Dependencies:
+# (none)
 
 %description
 Pragma utf8 allows you to write your Perl encoded in UTF-8. That means UTF-8
@@ -57,24 +57,28 @@ have to set binmode $filehandle.
 %setup -q -n utf8-all-%{version}
 
 %build
-perl Makefile.PL INSTALLDIRS=vendor
-make %{?_smp_mflags}
+perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
+%{make_build}
 
 %install
-make pure_install DESTDIR=$RPM_BUILD_ROOT
-find $RPM_BUILD_ROOT -type f -name .packlist -delete
-%{_fixperms} -c $RPM_BUILD_ROOT
+%{make_install}
+%{_fixperms} -c %{buildroot}
 
 %check
 make test
 
 %files
 %license LICENSE
-%doc Changes README.mkdn
-%{perl_vendorlib}/*
-%{_mandir}/man3/*
+%doc Changes README.md
+%{perl_vendorlib}/utf8/
+%{_mandir}/man3/utf8::all.3*
 
 %changelog
+* Mon Dec 21 2026 Paul Howarth <paul@city-fan.org> - 0.027-1
+- 0.027 bump (rhbz#2603004)
+- Use %%{make_build} and %%{make_install}
+- Make %%files list more explicit
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.026-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

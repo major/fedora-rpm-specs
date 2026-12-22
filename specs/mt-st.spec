@@ -1,6 +1,6 @@
 Summary: Tool for controlling tape drives
 Name: mt-st
-Version: 1.9
+Version: 1.10
 Release: 1%{?dist}
 License: GPL-1.0-or-later
 URL: https://github.com/iustin/mt-st
@@ -33,8 +33,7 @@ make CFLAGS="%{build_cflags}" LDFLAGS="%{build_ldflags}"
 COMPLETIONDIR=%{buildroot}%{bash_completions_dir}
 %make_install EXEC_PREFIX=/usr COMPLETIONINSTALLDIR=$COMPLETIONDIR SBINDIR=%{buildroot}%{_bindir}
 install -D -p -m 0644 %{SOURCE1} %{buildroot}%{_unitdir}/stinit.service
-cd $COMPLETIONDIR
-mv mt-st mt
+( cd $COMPLETIONDIR; mv mt-st mt )
 
 
 %post
@@ -58,6 +57,9 @@ mv mt-st mt
 
 
 %changelog
+* Mon Dec 21 2026 Dan Horák <dan[at]danny.cz> - 1.10-1
+- rebased to 1.10 (rhbz#2603364)
+
 * Tue Nov 17 2026 Dan Horák <dan[at]danny.cz> - 1.9-1
 - rebased to 1.9 (rhbz#2573602)
 

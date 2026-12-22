@@ -1,5 +1,5 @@
 %global majorver 53
-%global releasever 53.2.0
+%global releasever 53.3.3
 %global desc %{expand: \
 The Compute Library is a collection of low-level machine learning functions
 optimized for Arm Cortex-A, Arm Neoverse and Arm Mali GPUs architectures.
@@ -8,7 +8,7 @@ The library provides superior performance to other open source alternatives
 and immediate support for new Arm technologies e.g. SVE2.}
 
 Name:		arm-compute-library
-Version:	53.2.0
+Version:	53.3.3
 Release:	%autorelease
 Summary:	ARM compute library
 
@@ -20,6 +20,7 @@ Source2:	arm_compute_graph.pc.in
 
 Patch0:		mathjax-doc.patch
 Patch1:		disable-doxygen-timestamp.patch
+Patch2:		gcc17.patch
 
 BuildRequires:	doxygen
 BuildRequires:	gcc-c++

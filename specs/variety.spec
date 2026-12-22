@@ -13,7 +13,7 @@ Name:           variety
 Version:        0.9.0
 Release:        0.3.beta1%{?dist}
 %else
-Version:        0.9.2
+Version:        0.9.3
 Release:        1%{?dist}
 %endif
 Summary:        Wallpaper changer that automatically downloads wallpapers
@@ -140,7 +140,6 @@ rm -rf %{buildroot}%{python3_sitelib}/po
 %find_lang %{name}
 
 %check
-%pyproject_verify_license
 desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 appstream-util validate-relax --nonet %{buildroot}/%{_metainfodir}/%{name}.appdata.xml
 #%%py3_check_import variety_lib.variety_build_settings
@@ -161,9 +160,11 @@ appstream-util validate-relax --nonet %{buildroot}/%{_metainfodir}/%{name}.appda
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Mon Dec 21 2026 Martin Gansser <martinkg@fedoraproject.org> - 0.9.3-1
+- Update to 0.9.3-1
+
 * Tue Oct 06 2026 Martin Gansser <martinkg@fedoraproject.org> - 0.9.2-1
 - Update to 0.9.2-1
-- Add python3dist(setuptools-gettext)
 
 * Tue Sep 01 2026 Martin Gansser <martinkg@fedoraproject.org> - 0.9.1-1
 - Update to 0.9.1-1

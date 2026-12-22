@@ -1,5 +1,5 @@
 Name:           perl-CPAN-Perl-Releases
-Version:        5.20261119
+Version:        5.20261220
 Release:        1%{?dist}
 Summary:        Mapping Perl releases on CPAN to the location of the tarballs
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -84,6 +84,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Mon Dec 21 2026 Jitka Plesnikova <jplesnik@redhat.com> - 5.20261220-1
+- 5.20261220 bump (rhbz#2603764)
+
 * Tue Nov 24 2026 Jitka Plesnikova <jplesnik@redhat.com> - 5.20261119-1
 - 5.20261119 bump (rhbz#2576592)
 

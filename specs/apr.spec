@@ -14,7 +14,7 @@
 Summary: Apache Portable Runtime library
 Name: apr
 Version: 1.7.6
-Release: 7%{?dist}
+Release: 8%{?dist}
 # Apache-2.0: everything
 # ISC: network_io/apr-1.4.6/network_io/unix/inet_?to?.c
 # BSD-4-Clause-UC:  strings/apr_snprintf.c, strings/apr_fnmatch.c,
@@ -58,6 +58,10 @@ C data structures and routines.
 # regenerate configure script etc.
 ./buildconf
 
+# libc also provides modf, so configure does not add -lm. libm must still
+# be DT_NEEDED so that it is relocated before libapr (rhbz#2603427).
+export ac_cv_search_modf=-lm
+
 %configure \
         --includedir=%{_includedir}/apr-%{aprver} \
         --with-installbuilddir=%{_libdir}/apr-%{aprver}/build \
@@ -98,11 +102,11 @@ for f in find_apr.m4 apr_common.m4; do
 done
 
 # Trim exported dependecies
-sed -ri '/^dependency_libs/{s,-l(uuid|crypt) ,,g}' \
+sed -ri "/^dependency_libs/{s,-l(uuid|crypt|m)( |'|$),\2,g}" \
       $RPM_BUILD_ROOT%{_libdir}/libapr*.la
-sed -ri '/^LIBS=/{s,-l(uuid|crypt) ,,g;s/  */ /g}' \
+sed -ri '/^LIBS=/{s,-l(uuid|crypt|m)( |"|$),\2,g;s/  */ /g}' \
       $RPM_BUILD_ROOT%{_bindir}/apr-%{aprver}-config
-sed -ri '/^Libs/{s,-l(uuid|crypt) ,,g}' \
+sed -ri '/^Libs/{s,-l(uuid|crypt|m)( |$),\2,g}' \
       $RPM_BUILD_ROOT%{_libdir}/pkgconfig/apr-%{aprver}.pc
 
 %ifarch %{multilib_arches}
@@ -124,6 +128,8 @@ for f in build/gen-build.py build/install.sh build/config.*; do
 done
 
 %check
+# libm must remain a direct dependency
+readelf -d $RPM_BUILD_ROOT%{_libdir}/libapr-%{aprver}.so | grep -q 'NEEDED.*\[libm\.so'
 grep ^cross_compiling=no $RPM_BUILD_ROOT%{_bindir}/apr-%{aprver}-config
 
 %if %{with tests}
@@ -154,6 +160,9 @@ popd
 %{_datadir}/aclocal/*.m4
 
 %changelog
+* Tue Dec 22 2026 Bojan Smojver <bojan@rexursive.com> - 1.7.6-8
+- link libapr against libm to fix IFUNC relocation crash (#2603427)
+
 * Mon Sep 28 2026 Joe Orton  <jorton@redhat.com> - 1.7.6-7
 - make .m4 files available in libdir/apr-1/build as well
 

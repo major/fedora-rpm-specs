@@ -231,7 +231,6 @@ BuildRequires: pipewire-devel
 BuildRequires: python3-devel
 BuildRequires: python3-setuptools
 BuildRequires: python3.11-devel
-BuildRequires: python3-orjson
 BuildRequires: python3-pyyaml
 BuildRequires: python3-psutil
 BuildRequires: python3-zstandard

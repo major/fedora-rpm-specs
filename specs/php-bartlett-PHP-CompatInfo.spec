@@ -12,7 +12,7 @@
 %global gh_owner          llaville
 %global gh_project        php-compatinfo
 
-%global upstream_version  7.2.8
+%global upstream_version  7.2.9
 #global upstream_prever   RC1
 
 Name:           php-bartlett-PHP-CompatInfo
@@ -33,11 +33,11 @@ Source9:        makesrc.sh
 Patch0:         %{name}-7.2.3-rpm.patch
 
 BuildArch:      noarch
-BuildRequires:  php(language) >= 8.1
+BuildRequires:  php(language) >= 8.2
 BuildRequires:  php-cli
 BuildRequires:  composer-generators
 
-Requires:       php(language) >= 8.1
+Requires:       php(language) >= 8.2
 Requires:       php-cli
 Requires:       php-dom
 Requires:       php-libxml
@@ -63,12 +63,12 @@ show content of dictionary references.
 rm bin/*rpm
 
 # hack for PHP 8.6
-if [ -f config/set/up-to-php86.php ]; then
-  : remove the hack
-  exit 1
-else
-  ln -s up-to-php85.php config/set/up-to-php86.php
-fi
+#if [ -f config/set/up-to-php86.php ]; then
+#  : remove the hack
+#  exit 1
+#else
+#  ln -s up-to-php85.php config/set/up-to-php86.php
+#fi
 
 # https://github.com/llaville/php-compatinfo-db/issues/112
 sed -e 's/touch/@touch/' -i vendor/bartlett/php-compatinfo-db/config/set/default.php
@@ -125,6 +125,9 @@ install -D -p -m 755 %{SOURCE1} \
 
 
 %changelog
+* Sun Dec 20 2026 Remi Collet <remi@remirepo.net> - 7.2.9-1
+- update to 7.2.9
+
 * Thu Dec 17 2026 Remi Collet <remi@remirepo.net> - 7.2.8-1
 - update to 7.2.8
 

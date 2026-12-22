@@ -54,8 +54,8 @@
 %global source_directory 1.49-development
 
 Name:           nbdkit
-Version:        1.49.6
-Release:        2%{?dist}
+Version:        1.49.7
+Release:        1%{?dist}
 Summary:        NBD server
 
 License:        BSD-3-Clause
@@ -1586,11 +1586,16 @@ fi
 
 
 %changelog
+* Mon Dec 21 2026 Richard W.M. Jones <rjones@redhat.com> - 1.49.7-1
+- New upstream development version 1.49.7
+  Fixes: CVE-2026-156659
+
 * Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.49.6-2
 - OCaml 5.5.2 rebuild
 
 * Tue Dec 08 2026 Richard W.M. Jones <rjones@redhat.com> - 1.49.6-1
 - New upstream development version 1.49.6
+  Fixes: CVE-2026-130888
 
 * Mon Nov 09 2026 Richard W.M. Jones <rjones@redhat.com> - 1.49.5-1
 - New upstream development version 1.49.5

@@ -25,7 +25,7 @@
 %global libaom_version	1.0.0
 %global dav1d_version	0.5.2
 
-%define homepage http://start.fedoraproject.org/
+%define homepage https://www.seamonkey-project.org/start/
 
 %define sources_subdir %{name}-%{version}
 
@@ -34,8 +34,8 @@
 
 Name:           seamonkey
 Summary:        Web browser, e-mail, news, IRC client, HTML editor
-Version:        2.53.24
-Release:        2%{?dist}
+Version:        2.53.25
+Release:        1%{?dist}
 URL:            http://www.seamonkey-project.org
 License:        MPL-2.0
 
@@ -62,10 +62,10 @@ Patch15:	seamonkey-2.53.17-mozilla-1442861.patch
 Patch16:	seamonkey-2.53.14-fix-1485179.patch
 Patch17:	seamonkey-2.53.8-mozilla-1661070-1.patch
 Patch18:	seamonkey-2.53.8-mozilla-1661070-2.patch
-Patch19:	seamonkey-2.53.22-system-av1.patch
+Patch19:	seamonkey-2.53.25-system-av1.patch
 Patch21:	seamonkey-2.53.22-media-document.patch
 Patch23:	seamonkey-2.53.9-revert-1593550.patch
-Patch24:	seamonkey-2.53.23-install_man.patch
+Patch24:	seamonkey-2.53.25-install_man.patch
 Patch25:	seamonkey-2.53.7-mailnews-useragent.patch
 Patch26:	seamonkey-2.53.13-userDisabled.patch
 Patch27:	seamonkey-2.53.8-ext-if-needed.patch
@@ -94,6 +94,8 @@ Patch62:	seamonkey-2.53.22-compat-version.patch
 Patch65:	seamonkey-2.53.17-fix-1406821.patch
 Patch66:	seamonkey-2.53.11-startupcache1.patch
 Patch69:	seamonkey-2.53.20-stylo_config.patch
+Patch70:	seamonkey-2.53.25-node_config.patch
+Patch71:	seamonkey-2.53.25-mozilla-2053518.patch
 
 %{?with_system_nspr:BuildRequires:      nspr-devel >= %{nspr_version}}
 %{?with_system_nss:BuildRequires:       nss-devel >= %{nss_version}}
@@ -226,6 +228,8 @@ cp %{SOURCE3} GNUmakefile
 %patch 65 -p1 -b .1406821
 %patch 66 -p1 -b .startupcache1
 %patch 69 -p1 -b .stylo_config
+%patch 70 -p1 -b .node_config
+%patch 71 -p1 -b .2053518
 
 %if %{without calendar}
 sed -i 's/MOZ_CALENDAR/UNDEF_MOZ_CALENDAR/' comm/suite/installer/package-manifest.in
@@ -327,7 +331,7 @@ pref("nglayout.enable_drag_images", false);
 pref("browser.startup.homepage", "data:text/plain,browser.startup.homepage=%{homepage}");
 
 /*  point user to the addons page at the first run   */
-pref("startup.homepage_override_url", "about:addons|http://www.seamonkey-project.org/releases/seamonkey%VERSION%/");
+pref("startup.homepage_override_url", "about:addons|http://www.seamonkey-project.org/releases/seamonkey%%VERSION%%/");
 pref("extensions.ui.lastCategory", "addons://list/extension");
 
 /*  use system dictionaries (hunspell)   */
@@ -507,8 +511,8 @@ mkdir -p $RPM_BUILD_ROOT%{_libdir}/mozilla/extensions/%{seamonkey_app_id}
 
 
 %changelog
-* Thu Sep 03 2026 Maxwell G <maxwell@gtmx.me> - 2.53.24-2
-- Rebuild with latest Rust compiler to enable SHSTK support
+* Mon Dec 21 2026 Dmitry Butskoy <Dmitry@Butskoy.name> 2.53.25-1
+- update to 2.53.25
 
 * Thu Jul 30 2026 Dmitry Butskoy <Dmitry@Butskoy.name> 2.53.24-1
 - update to 2.53.24

@@ -1,10 +1,11 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 %global pkgname imath
 
 Name:          mingw-%{pkgname}
 Version:       3.2.3
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       MinGW Windows %{pkgname} library
 
 License:       BSD-3-Clause
@@ -22,6 +23,9 @@ BuildRequires: mingw32-gcc-c++
 BuildRequires: mingw64-filesystem >= 95
 BuildRequires: mingw64-gcc-c++
 
+BuildRequires: ucrt64-filesystem >= 95
+BuildRequires: ucrt64-gcc-c++
+
 %description
 MinGW Windows %{pkgname} library.
 
@@ -37,6 +41,13 @@ Summary:       MinGW Windows %{pkgname} library
 Summary:       MinGW Windows %{pkgname} library
 
 %description -n mingw64-%{pkgname}
+%{summary}.
+
+
+%package -n ucrt64-%{pkgname}
+Summary:       Ucrt Windows %{pkgname} library
+
+%description -n ucrt64-%{pkgname}
 %{summary}.
 
 
@@ -72,8 +83,19 @@ Summary:       MinGW Windows %{pkgname} library
 %{mingw64_libdir}/cmake/Imath/
 %{mingw64_libdir}/pkgconfig/Imath.pc
 
+%files -n ucrt64-%{pkgname}
+%license LICENSE.md
+%{ucrt64_bindir}/libImath-3_2.dll
+%{ucrt64_includedir}/Imath/
+%{ucrt64_libdir}/libImath-3_2.dll.a
+%{ucrt64_libdir}/cmake/Imath/
+%{ucrt64_libdir}/pkgconfig/Imath.pc
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 3.2.3-2
+- Enable ucrt64 package build
+
 * Tue Aug 25 2026 Sandro Mani <manisandro@gmail.com> - 3.2.3-1
 - Update to 3.2.3
 

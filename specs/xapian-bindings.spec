@@ -3,7 +3,7 @@
 
 Name:          xapian-bindings
 Version:       1.4.32
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       Bindings for the Xapian Probabilistic Information Retrieval Library
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
@@ -77,6 +77,10 @@ files needed for developing TCL scripts which use Xapian
 sed -i 's/sphinx\.main/sphinx.cmd.build.main/g' $(grep -r 'sphinx\.main' -l)
 sed -i 's/import sphinx/import sphinx.cmd.build/g' $(grep -r 'import sphinx' -l)
 
+# ref: # https://github.com/xapian/xapian/commit/5d71e2c40def36aa0f448b3fe2338830770c6d83
+# swig 4.4 removes deprecated $function usage: replace with $action
+sed -i generic/except.i -e 's|\$function|$action|'
+
 %build
 export PYTHON3_LIB=%{python3_sitelib}
 export RUBY_LIB=%{ruby_vendorlibdir}
@@ -84,6 +88,16 @@ export RUBY_LIB_ARCH=%{ruby_vendorarchdir}
 export TCL_LIB=%{tcl_sitearch}
 
 %configure --with-python3 --with-ruby --with-tcl
+
+# Regenerate ruby binding code to with new swig,
+# Needed for ruby 4.1
+pushd ruby
+rm -f xapian_wrap.cc
+swig  \
+     $(xapian-config --swigflags) \
+     -I. -c++ -initname _xapian -ruby \
+     -o xapian_wrap.cc ruby.i
+popd
 
 # Regenerate Python's SWIG wrapper with system swig
 pushd python3
@@ -121,6 +135,10 @@ rm -rf %{buildroot}%{_datadir}/doc/%{name}
 %{tcl_sitearch}/xapian%{version}/
 
 %changelog
+* Wed Dec 16 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 1.4.32-2
+- Regenerate ruby source with swig 4.5 (needed for Ruby 4.1)
+- Backport upstream fix to support swig 4.5 (needed for Ruby code regeneration)
+
 * Sun Oct 11 2026 Christiano Anderson <chris@christiano.me> - 1.4.32-1
 - Update to 1.4.32
 

@@ -11,7 +11,7 @@
 %endif
 
 Name:           onednn
-Version:        3.14.2
+Version:        3.15
 Release:        %autorelease
 Summary:     The oneAPI Deep Neural Network Library
 
@@ -19,13 +19,6 @@ License:         Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MI
 URL:               https://github.com/uxlfoundation/oneDNN
 Source0:        %{url}/archive/v%{version}/onednn-%{version}.tar.gz
 Source1:        onednn-test.in
-
-# Workaround for an AltiVec bool clash from the bundled OpenCL headers that
-# breaks the examples build on ppc64le. Drop once OpenCL-Headers#321 lands and
-# third_party/opencl is updated.
-# https://github.com/uxlfoundation/oneDNN/issues/6312
-# https://github.com/KhronosGroup/OpenCL-Headers/issues/320
-Patch0:         0001-examples-work-around-AltiVec-bool-clash-from-OpenCL-.patch
 
 # This package only work in 64bit arches for now
 ExclusiveArch:  x86_64 aarch64 ppc64le s390x

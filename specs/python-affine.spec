@@ -39,6 +39,7 @@ Summary:        %{summary}
 %pyproject_save_files %{srcname}
 
 %check
+%pyproject_verify_license
 %{pytest} -v
 
 %files -n python3-%{srcname} -f %{pyproject_files}

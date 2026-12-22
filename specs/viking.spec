@@ -2,7 +2,7 @@ Name:           viking
 
 %global forgeurl https://github.com/viking-gps/viking
 %global version0 1.11
-%global commit ed92088990ec1345d74d565baa3716cc47baaa67
+%global commit c7a0af6a5d9b67ebbc8a310500e0ae06531d6b8a
 %forgemeta
 Version:        %forgeversion
 Release:        %autorelease

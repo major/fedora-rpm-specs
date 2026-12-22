@@ -38,6 +38,7 @@
 %endif
 
 Name:           rocm-validation-suite
+Epoch:          1
 Version:        1.8.0
 Release:        %autorelease
 Summary:        ROCm Validation Suite (rvs)

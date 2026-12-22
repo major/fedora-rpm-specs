@@ -1,10 +1,11 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 %global pkgname fribidi
 
 Name:          mingw-%{pkgname}
 Version:       1.0.18
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       MinGW Windows %{pkgname} library
 
 License:       LGPL-2.0-or-later
@@ -24,6 +25,9 @@ BuildRequires: mingw32-gcc
 
 BuildRequires: mingw64-filesystem >= 95
 BuildRequires: mingw64-gcc
+
+BuildRequires: ucrt64-filesystem >= 95
+BuildRequires: ucrt64-gcc
 
 
 %description
@@ -60,6 +64,21 @@ Requires:      mingw64-%{pkgname} = %{version}-%{release}
 Static version of the MinGW Windows %{pkgname} library.
 
 
+%package -n ucrt64-%{pkgname}
+Summary:       Ucrt Windows %{pkgname} library
+
+%description -n ucrt64-%{pkgname}
+Ucrt Windows %{pkgname} library.
+
+
+%package -n ucrt64-%{pkgname}-static
+Summary:       Static version of the Ucrt Windows %{pkgname} library
+Requires:      ucrt64-%{pkgname} = %{version}-%{release}
+
+%description -n ucrt64-%{pkgname}-static
+Static version of the Ucrt Windows %{pkgname} library.
+
+
 %{?mingw_debug_package}
 
 
@@ -77,6 +96,7 @@ Static version of the MinGW Windows %{pkgname} library.
 
 rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{ucrt64_mandir}
 
 
 %files -n mingw32-%{pkgname}
@@ -101,8 +121,22 @@ rm -rf %{buildroot}%{mingw64_mandir}
 %files -n mingw64-%{pkgname}-static
 %{mingw64_libdir}/libfribidi.a
 
+%files -n ucrt64-%{pkgname}
+%license COPYING
+%{ucrt64_bindir}/fribidi.exe
+%{ucrt64_bindir}/libfribidi-0.dll
+%{ucrt64_includedir}/fribidi
+%{ucrt64_libdir}/libfribidi.dll.a
+%{ucrt64_libdir}/pkgconfig/fribidi.pc
+
+%files -n ucrt64-%{pkgname}-static
+%{ucrt64_libdir}/libfribidi.a
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 1.0.18-2
+- Enable ucrt64 package build
+
 * Sat Nov 07 2026 Sandro Mani <manisandro@gmail.com> - 1.0.18-1
 - Update to 1.0.18
 

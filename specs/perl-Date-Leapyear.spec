@@ -1,16 +1,25 @@
 Name:           perl-Date-Leapyear
-Version:        1.72
-Release:        47%{?dist}
+Version:        1.76
+Release:        1%{?dist}
 Summary:        Is a particular year a leap year?
-# Automatically converted from old format: GPL+ or Artistic - review is highly recommended.
-License:        GPL-1.0-or-later OR Artistic-1.0-Perl
+License:        ASL 2.0
 URL:            https://metacpan.org/release/Date-Leapyear
-Source0:        https://cpan.metacpan.org/modules/by-module/Date/Date-Leapyear-%{version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/R/RB/RBOW/Date-Leapyear-%{version}.tar.gz
 BuildArch:      noarch
-BuildRequires: make
+
+BuildRequires:  coreutils
+BuildRequires:  make
 BuildRequires:  perl-generators
-BuildRequires:  perl(ExtUtils::MakeMaker)
+BuildRequires:  perl-interpreter
+BuildRequires:  perl(Carp)
+BuildRequires:  perl(DateTime)
+BuildRequires:  perl(Exporter)
+BuildRequires:  perl(ExtUtils::MakeMaker) >= 6.76
+BuildRequires:  perl(File::Spec)
+BuildRequires:  perl(strict)
 BuildRequires:  perl(Test::More)
+BuildRequires:  perl(Time::Piece)
+BuildRequires:  perl(warnings)
 
 %description
 Date::Leapyear exports one function - isleap - which returns 1 or 0 if a
@@ -20,28 +29,26 @@ year is leap, or not, respectively.
 %setup -q -n Date-Leapyear-%{version}
 
 %build
-%{__perl} Makefile.PL INSTALLDIRS=vendor
-make %{?_smp_mflags}
+perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
+%make_build
 
 %install
-rm -rf $RPM_BUILD_ROOT
-
-make pure_install PERL_INSTALL_ROOT=$RPM_BUILD_ROOT
-
-find $RPM_BUILD_ROOT -type f -name .packlist -exec rm -f {} \;
-find $RPM_BUILD_ROOT -depth -type d -exec rmdir {} 2>/dev/null \;
-
+%make_install
 %{_fixperms} $RPM_BUILD_ROOT/*
 
 %check
-#make test
+make test
 
 %files
-%doc LICENSE README
-%{perl_vendorlib}/*
-%{_mandir}/man3/*
+%license LICENSE
+%doc Changes README
+%{perl_vendorlib}/Date/
+%{_mandir}/man3/Date::Leapyear.3pm*
 
 %changelog
+* Mon Dec 21 2026 Xavier Bachelot <xavier@bachelot.org> - 1.76-1
+- Update to 1.76 (RHBZ#2603876)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.72-47
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

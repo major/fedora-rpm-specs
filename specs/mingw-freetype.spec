@@ -1,9 +1,10 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 Name:           mingw-freetype
 # NOTE See comment for Patch2 below
 Version:        2.15.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Free and portable font rendering engine
 
 License:        FTL OR GPL-2.0-or-later
@@ -38,6 +39,13 @@ BuildRequires:  mingw64-zlib
 BuildRequires:  mingw64-bzip2
 BuildRequires:  mingw64-libpng
 
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-binutils
+BuildRequires:  ucrt64-zlib
+BuildRequires:  ucrt64-bzip2
+BuildRequires:  ucrt64-libpng
+
 %description
 MinGW Windows Freetype library.
 
@@ -68,6 +76,20 @@ Requires:       mingw64-freetype = %{version}-%{release}
 
 %description -n mingw64-freetype-static
 Static version of the MinGW Windows Freetype library.
+
+# Ucrt64
+%package -n ucrt64-freetype
+Summary:        Free and portable font rendering engine
+
+%description -n ucrt64-freetype
+Ucrt Windows Freetype library.
+
+%package -n ucrt64-freetype-static
+Summary:        Static version of the Ucrt Windows Freetype library
+Requires:       ucrt64-freetype = %{version}-%{release}
+
+%description -n ucrt64-freetype-static
+Static version of the Ucrt Windows Freetype library.
 
 
 %{?mingw_debug_package}
@@ -104,7 +126,9 @@ Static version of the MinGW Windows Freetype library.
 find %{buildroot} -name "*.la" -delete
 
 # Remove redundent man pages
-rm -rf %{buildroot}%{mingw32_mandir} %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{mingw32_mandir}
+rm -rf %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{ucrt64_mandir}
 
 
 %files -n mingw32-freetype
@@ -131,8 +155,23 @@ rm -rf %{buildroot}%{mingw32_mandir} %{buildroot}%{mingw64_mandir}
 %files -n mingw64-freetype-static
 %{mingw64_libdir}/libfreetype.a
 
+%files -n ucrt64-freetype
+%license LICENSE.TXT
+%{ucrt64_bindir}/freetype-config
+%{ucrt64_bindir}/libfreetype-6.dll
+%{ucrt64_includedir}/freetype2
+%{ucrt64_libdir}/libfreetype.dll.a
+%{ucrt64_libdir}/pkgconfig/freetype2.pc
+%{ucrt64_datadir}/aclocal/freetype2.m4
+
+%files -n ucrt64-freetype-static
+%{ucrt64_libdir}/libfreetype.a
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 2.15.0-2
+- Enable ucrt64 package build
+
 * Fri Oct 23 2026 Sandro Mani <manisandro@gmail.com> - 2.15.0-1
 - Update to 2.15.0
 

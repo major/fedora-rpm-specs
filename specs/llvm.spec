@@ -597,6 +597,10 @@ Patch2212: 0001-SDAG-Freeze-condition-in-select-of-load-fold-208683.patch
 # Fix a vector miscompilation
 Patch2213: 0001-X86-Fix-EVEX-compression-for-VPMOV-2M-KMOV-with-tied.patch
 
+# Emit prefetcht0/1/2/nta on x86-64 even without SSE (e.g. kernel builds with -mno-sse).
+# https://github.com/llvm/llvm-project/pull/248194
+Patch2304: 248194.patch
+
 #region LLD patches
 Patch106: 0001-19-Always-build-shared-libs-for-LLD.patch
 Patch2214: 0001-ELF-Simplify-AArch64-relocateAlloc.-NFC.patch
@@ -651,6 +655,9 @@ Patch2309: 0001-PowerPC-Fix-stack-protector-indirect-tail-call-on-po.patch
 
 # Backport of https://github.com/llvm/llvm-project/pull/247127.
 Patch2310: 0001-compiler-rt-Map-ppc64le-powerpc64le.patch
+
+# Fix pwr10 miscompile of rustc https://github.com/llvm/llvm-project/pull/252493
+Patch2312: 0001-PowerPC-Avoid-narrowing-loads-for-pc-rel-got-address.patch
 
 %if 0%{?rhel} == 8
 %global python3_pkgversion 3.12

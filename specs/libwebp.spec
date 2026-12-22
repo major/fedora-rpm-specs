@@ -13,6 +13,7 @@
 %bcond_with java
 %endif
 
+%global mingw_build_ucrt64 1
 %if 0%{?rhel}
 %bcond_with mingw
 %else
@@ -21,7 +22,7 @@
 
 Name:          libwebp
 Version:       1.6.0
-Release:       4%{?dist}
+Release:       5%{?dist}
 URL:           http://webmproject.org/
 Summary:       Library and tools for the WebP graphics format
 # Additional IPR is licensed as well. See PATENTS file for details
@@ -64,6 +65,13 @@ BuildRequires:  mingw64-binutils
 BuildRequires:  mingw64-giflib
 BuildRequires:  mingw64-libpng
 BuildRequires:  mingw64-libjpeg
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-binutils
+BuildRequires:  ucrt64-giflib
+BuildRequires:  ucrt64-libpng
+BuildRequires:  ucrt64-libjpeg
 %endif
 
 
@@ -128,6 +136,14 @@ BuildArch:     noarch
 MinGW Windows %{name} library.
 
 
+%package -n ucrt64-%{name}
+Summary:       Ucrt Windows %{name} library
+BuildArch:     noarch
+
+%description -n ucrt64-%{name}
+Ucrt Windows %{name} library.
+
+
 %{?mingw_debug_package}
 %endif
 
@@ -180,6 +196,7 @@ jar cvf ../libwebp.jar com/google/webp/*.class
 %mingw_make_install
 rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{ucrt64_mandir}
 %endif
 
 find "%{buildroot}/%{_libdir}" -type f -name "*.la" -delete
@@ -289,10 +306,39 @@ cp swig/*.jar swig/*.so %{buildroot}/%{_libdir}/%{name}-java/
 %{mingw64_libdir}/libwebpdemux.dll.a
 %{mingw64_libdir}/libwebpmux.dll.a
 %{mingw64_libdir}/libsharpyuv.dll.a
+
+%files -n ucrt64-libwebp
+%license PATENTS COPYING
+%{ucrt64_bindir}/cwebp.exe
+%{ucrt64_bindir}/dwebp.exe
+%{ucrt64_bindir}/gif2webp.exe
+%{ucrt64_bindir}/img2webp.exe
+%{ucrt64_bindir}/webpinfo.exe
+%{ucrt64_bindir}/webpmux.exe
+%{ucrt64_bindir}/libwebp-7.dll
+%{ucrt64_bindir}/libwebpdecoder-3.dll
+%{ucrt64_bindir}/libwebpdemux-2.dll
+%{ucrt64_bindir}/libwebpmux-3.dll
+%{ucrt64_bindir}/libsharpyuv-0.dll
+%{ucrt64_includedir}/webp/
+%{ucrt64_libdir}/pkgconfig/libwebp.pc
+%{ucrt64_libdir}/pkgconfig/libwebpdecoder.pc
+%{ucrt64_libdir}/pkgconfig/libwebpdemux.pc
+%{ucrt64_libdir}/pkgconfig/libwebpmux.pc
+%{ucrt64_libdir}/pkgconfig/libsharpyuv.pc
+%{ucrt64_libdir}/cmake/WebP/
+%{ucrt64_libdir}/libwebp.dll.a
+%{ucrt64_libdir}/libwebpdecoder.dll.a
+%{ucrt64_libdir}/libwebpdemux.dll.a
+%{ucrt64_libdir}/libwebpmux.dll.a
+%{ucrt64_libdir}/libsharpyuv.dll.a
 %endif
 
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 1.6.0-5
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.6.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

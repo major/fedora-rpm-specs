@@ -1,7 +1,7 @@
 %bcond tests 1
 
 Name:           python-wcwidth
-Version:        0.9.5
+Version:        0.9.6
 Release:        %autorelease
 Summary:        Measures number of Terminal column cells of wide-character codes
 

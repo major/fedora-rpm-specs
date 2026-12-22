@@ -1,5 +1,5 @@
 Name:		intel-qpl
-Version:	1.9.0
+Version:	2.0.0
 Release:	%autorelease
 Summary:	Intel Query Processing Library
 
@@ -10,7 +10,7 @@ Source0:	%{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0:		qpl-accel.patch
 Patch1:		qpl-werror.patch
 Patch2:		qpl-tests.patch
-Patch3:		qpl-intel-cet.patch
+Patch3:		qpl-gcc17.patch
 
 BuildRequires:	cmake >= 3.1
 BuildRequires:	gcc-c++
@@ -56,11 +56,11 @@ sed -i -e 's|GTEST_INTERNAL_ATTRIBUTE_MAYBE_UNUSED|GTEST_ATTRIBUTE_UNUSED_|g' to
 
 %build
 %cmake \
-		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
-		-DDYNAMIC_LOADING_LIBACCEL_CONFIG=ON \
-		-DQPL_LIBRARY_TYPE=SHARED \
-		-DQPL_BUILD_TESTS=ON \
-		-DQPL_BUILD_EXAMPLES=OFF
+        -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+        -DDYNAMIC_LOADING_LIBACCEL_CONFIG=ON \
+        -DQPL_LIBRARY_TYPE=SHARED \
+        -DQPL_BUILD_TESTS=ON \
+        -DQPL_BUILD_EXAMPLES=OFF
 %cmake_build
 
 %install
@@ -73,7 +73,7 @@ sed -i -e 's|GTEST_INTERNAL_ATTRIBUTE_MAYBE_UNUSED|GTEST_ATTRIBUTE_UNUSED_|g' to
 %files
 %license LICENSE
 %doc README.md
-%{_libdir}/libqpl.so.1
+%{_libdir}/libqpl.so.2
 %{_libdir}/libqpl.so.%{version}
 
 %files devel

@@ -1,8 +1,9 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 Name:           mingw-SDL3
 Version:        3.4.22
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows port of SDL3 cross-platform multimedia library
 
 # Original SDL3 code is Zlib.
@@ -40,6 +41,10 @@ BuildRequires:  mingw32-gcc-c++
 BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-gcc-c++
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-gcc-c++
 
 %ifarch %{ix86}
 BuildRequires: nasm
@@ -101,6 +106,31 @@ Simple DirectMedia Layer (SDL) is a cross-platform multimedia library
 designed to provide fast access to the graphics frame buffer and audio
 device.
 
+# Ucrt64
+%package -n ucrt64-SDL3
+Summary:        Ucrt64 Windows port of SDL cross-platform multimedia library
+# Long ago forked hidraw customized for SDL
+Provides:       bundled(hidraw)
+# Modified version, adding extra arguments to some functions
+Provides:       bundled(miniz) = 1.15
+# Modified version, adding new types and extra arguments to some functions
+Provides:       bundled(stb_image) = 2.30
+
+%description -n ucrt64-SDL3
+Simple DirectMedia Layer (SDL) is a cross-platform multimedia library
+designed to provide fast access to the graphics frame buffer and audio
+device.
+
+# Ucrt64 (static)
+%package -n ucrt64-SDL3-static
+Summary:        Ucrt64 Windows port of SDL cross-platform multimedia library
+Requires:       ucrt64-SDL3 = %{version}-%{release}
+
+%description -n ucrt64-SDL3-static
+Simple DirectMedia Layer (SDL) is a cross-platform multimedia library
+designed to provide fast access to the graphics frame buffer and audio
+device.
+
 
 %{?mingw_debug_package}
 
@@ -120,6 +150,7 @@ device.
 
 rm -rf %{buildroot}%{mingw32_datadir}/licenses
 rm -rf %{buildroot}%{mingw64_datadir}/licenses
+rm -rf %{buildroot}%{ucrt64_datadir}/licenses
 
 
 # Win32
@@ -154,8 +185,27 @@ rm -rf %{buildroot}%{mingw64_datadir}/licenses
 %{mingw64_libdir}/libSDL3.a
 %{mingw64_libdir}/cmake/SDL3/*static*
 
+# Ucrt64
+%files -n ucrt64-SDL3
+%license LICENSE.txt
+%{ucrt64_bindir}/SDL3.dll
+%{ucrt64_libdir}/libSDL3.dll.a
+%{ucrt64_libdir}/libSDL3_test.a
+%{ucrt64_libdir}/cmake/SDL3/
+%exclude %{ucrt64_libdir}/cmake/SDL3/*static*
+%{ucrt64_libdir}/pkgconfig/sdl3.pc
+%{ucrt64_includedir}/SDL3
+
+# Ucrt64 (static)
+%files -n ucrt64-SDL3-static
+%{ucrt64_libdir}/libSDL3.a
+%{ucrt64_libdir}/cmake/SDL3/*static*
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 3.4.22-2
+- Enable ucrt64 package build
+
 * Wed Dec 02 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 3.4.22-1
 - Update to v3.4.22
 - Add Provides for bundled miniz and stb_image

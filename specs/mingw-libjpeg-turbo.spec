@@ -1,3 +1,4 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 # Build the programs like cjpeg, etc.
@@ -6,7 +7,7 @@
 
 Name:           mingw-libjpeg-turbo
 Version:        3.1.4.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MinGW Windows Libjpeg-turbo library
 
 License:        Zlib AND BSD-3-Clause AND MIT AND IJG
@@ -25,6 +26,11 @@ BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-gcc-c++
 BuildRequires:  mingw64-binutils
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-gcc-c++
+BuildRequires:  ucrt64-binutils
 
 BuildRequires:  nasm
 BuildRequires:  cmake
@@ -105,6 +111,41 @@ Requires:       mingw64-turbojpeg = %{version}-%{release}
 Static version of the MinGW Windows turbojpeg library.
 
 
+# Ucrt64
+%package -n ucrt64-libjpeg-turbo
+Summary:        Ucrt Windows Libjpeg-turbo library
+Obsoletes:      ucrt64-libjpeg < 8a-2%{?dist}
+Provides:       ucrt64-libjpeg = 8a-2%{?dist}
+
+%description -n ucrt64-libjpeg-turbo
+Ucrt Windows cross compiled Libjpeg-turbo library.
+
+
+%package -n ucrt64-libjpeg-turbo-static
+Summary:        Static version of the Ucrt Windows Libjpeg-turbo library
+Requires:       ucrt64-libjpeg-turbo = %{version}-%{release}
+Obsoletes:      ucrt64-libjpeg-static < 8a-2%{?dist}
+Provides:       ucrt64-libjpeg-static = 8a-2%{?dist}
+
+%description -n ucrt64-libjpeg-turbo-static
+Static version of the Ucrt Windows cross compiled Libjpeg-turbo library.
+
+
+%package -n ucrt64-turbojpeg
+Summary:        Ucrt Windows turbojpeg library
+
+%description -n ucrt64-turbojpeg
+Ucrt Windows cross compiled turbojpeg library.
+
+
+%package -n ucrt64-turbojpeg-static
+Summary:        Static version of the Ucrt Windows turbojpeg library
+Requires:       ucrt64-turbojpeg = %{version}-%{release}
+
+%description -n ucrt64-turbojpeg-static
+Static version of the Ucrt Windows turbojpeg library.
+
+
 %{?mingw_debug_package}
 
 
@@ -123,17 +164,21 @@ Static version of the MinGW Windows turbojpeg library.
 # Remove manual pages and docs which duplicate Fedora native.
 rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{ucrt64_mandir}
 rm -rf %{buildroot}%{mingw32_docdir}
 rm -rf %{buildroot}%{mingw64_docdir}
+rm -rf %{buildroot}%{ucrt64_docdir}
 
 # The CMake build system also installed some docs
 rm -rf %{buildroot}%{mingw32_prefix}/doc
 rm -rf %{buildroot}%{mingw64_prefix}/doc
+rm -rf %{buildroot}%{ucrt64_prefix}/doc
 
 # Remove win32 native binaries if wanted
 %if %build_programs == 0
 rm -f %{buildroot}%{mingw32_bindir}/*.exe
 rm -f %{buildroot}%{mingw64_bindir}/*.exe
+rm -f %{buildroot}%{ucrt64_bindir}/*.exe
 %endif
 
 # Fix perms
@@ -197,7 +242,39 @@ chmod -x README.md
 %{mingw64_libdir}/libturbojpeg.a
 
 
+# Ucrt64
+%files -n ucrt64-libjpeg-turbo
+%license LICENSE.md
+%doc README.* ChangeLog.md
+%if %build_programs
+%{ucrt64_bindir}/*.exe
+%endif
+%{ucrt64_bindir}/libjpeg-62.dll
+%{ucrt64_includedir}/jconfig.h
+%{ucrt64_includedir}/jerror.h
+%{ucrt64_includedir}/jmorecfg.h
+%{ucrt64_includedir}/jpeglib.h
+%{ucrt64_libdir}/cmake/libjpeg-turbo/
+%{ucrt64_libdir}/libjpeg.dll.a
+%{ucrt64_libdir}/pkgconfig/libjpeg.pc
+
+%files -n ucrt64-libjpeg-turbo-static
+%{ucrt64_libdir}/libjpeg.a
+
+%files -n ucrt64-turbojpeg
+%{ucrt64_bindir}/libturbojpeg.dll
+%{ucrt64_includedir}/turbojpeg.h
+%{ucrt64_libdir}/libturbojpeg.dll.a
+%{ucrt64_libdir}/pkgconfig/libturbojpeg.pc
+
+%files -n ucrt64-turbojpeg-static
+%{ucrt64_libdir}/libturbojpeg.a
+
+
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 3.1.4.1-3
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.1.4.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

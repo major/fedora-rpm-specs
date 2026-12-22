@@ -1,5 +1,5 @@
 Name:           perl-File-Path
-Version:        2.23
+Version:        2.24
 Release:        1%{?dist}
 Summary:        Create or remove directory trees
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -27,6 +27,7 @@ BuildRequires:  perl(Errno)
 BuildRequires:  perl(Fcntl)
 BuildRequires:  perl(File::Spec::Functions)
 BuildRequires:  perl(lib)
+BuildRequires:  perl(POSIX)
 BuildRequires:  perl(SelectSaver)
 # Test::More version from Test::Simple in META
 BuildRequires:  perl(Test::More) >= 0.44
@@ -95,6 +96,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Mon Dec 21 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.24-1
+- 2.24 bump (rhbz#2603425)
+
 * Tue Dec 15 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2.23-1
 - 2.23 bump (rhbz#2596977)
 - Fix CVE-2026-139841 (make_path applies chmod/owner by name after mkdir)

@@ -1,8 +1,9 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 Name:           mingw-libepoxy
 Version:        1.5.10
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        MinGW Windows libepoxy library
 
 License:        MIT
@@ -13,10 +14,13 @@ BuildArch:      noarch
 
 BuildRequires:  mingw32-filesystem
 BuildRequires:  mingw64-filesystem
+BuildRequires:  ucrt64-filesystem
 BuildRequires:  mingw32-gcc
 BuildRequires:  mingw64-gcc
+BuildRequires:  ucrt64-gcc
 BuildRequires:  mingw32-angleproject
 BuildRequires:  mingw64-angleproject
+BuildRequires:  ucrt64-angleproject
 
 BuildRequires:  gcc
 BuildRequires:  meson
@@ -46,6 +50,16 @@ Requires:       mingw64-angleproject
 Epoxy is a library for handling OpenGL function pointer management.
 
 This package contains the MinGW Windows cross compiled libepoxy library.
+
+
+%package -n ucrt64-libepoxy
+Summary:        Ucrt Windows libepoxy library
+Requires:       ucrt64-angleproject
+
+%description -n ucrt64-libepoxy
+Epoxy is a library for handling OpenGL function pointer management.
+
+This package contains the Ucrt Windows cross compiled libepoxy library.
 
 
 %{?mingw_debug_package}
@@ -78,7 +92,17 @@ This package contains the MinGW Windows cross compiled libepoxy library.
 %{mingw64_libdir}/pkgconfig/epoxy.pc
 %{mingw64_includedir}/epoxy/
 
+%files -n ucrt64-libepoxy
+%license COPYING
+%{ucrt64_bindir}/libepoxy-0.dll
+%{ucrt64_libdir}/libepoxy.dll.a
+%{ucrt64_libdir}/pkgconfig/epoxy.pc
+%{ucrt64_includedir}/epoxy/
+
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 1.5.10-12
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.10-11
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,8 +1,9 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 Name:           mingw-libpng
 Version:        1.6.59
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows Libpng library
 
 License:        Zlib
@@ -21,6 +22,11 @@ BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-binutils
 BuildRequires:  mingw64-zlib
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-binutils
+BuildRequires:  ucrt64-zlib
 
 
 %description
@@ -61,6 +67,23 @@ MinGW Windows Libpng library.
 
 This package contains static cross-compiled libraries.
 
+# Ucrt64
+%package -n ucrt64-libpng
+Summary:        Ucrt Windows Libpng library
+Requires:       pkgconfig
+
+%description -n ucrt64-libpng
+Ucrt Windows Libpng library.
+
+%package -n ucrt64-libpng-static
+Summary:        Static version of Ucrt Windows Libpng library
+Requires:       ucrt64-libpng = %{version}-%{release}
+
+%description -n ucrt64-libpng-static
+Ucrt Windows Libpng library.
+
+This package contains static cross-compiled libraries.
+
 
 %{?mingw_debug_package}
 
@@ -84,6 +107,7 @@ find %{buildroot} -name "*.la" -delete
 # native packages already.
 rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{ucrt64_mandir}
 
 
 # Win32
@@ -130,8 +154,33 @@ rm -rf %{buildroot}%{mingw64_mandir}
 %{mingw64_libdir}/libpng.a
 %{mingw64_libdir}/libpng16.a
 
+# Ucrt64
+%files -n ucrt64-libpng
+%license LICENSE
+%doc ANNOUNCE CHANGES README TODO
+%{ucrt64_bindir}/libpng-config
+%{ucrt64_bindir}/libpng16-16.dll
+%{ucrt64_bindir}/libpng16-config
+%{ucrt64_bindir}/png-fix-itxt.exe
+%{ucrt64_bindir}/pngfix.exe
+%{ucrt64_includedir}/libpng16
+%{ucrt64_includedir}/png.h
+%{ucrt64_includedir}/pngconf.h
+%{ucrt64_includedir}/pnglibconf.h
+%{ucrt64_libdir}/libpng.dll.a
+%{ucrt64_libdir}/libpng16.dll.a
+%{ucrt64_libdir}/pkgconfig/libpng.pc
+%{ucrt64_libdir}/pkgconfig/libpng16.pc
+
+%files -n ucrt64-libpng-static
+%{ucrt64_libdir}/libpng.a
+%{ucrt64_libdir}/libpng16.a
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 1.6.59-2
+- Enable ucrt64 package build
+
 * Sat Oct 17 2026 Sandro Mani <manisandro@gmail.com> - 1.6.59-1
 - Update to 1.6.59
 

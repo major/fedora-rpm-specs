@@ -1,5 +1,5 @@
 Name:           python-lxml
-Version:        6.1.3
+Version:        6.2.1
 Release:        %autorelease
 Summary:        XML processing library combining libxml2/libxslt with the ElementTree API
 

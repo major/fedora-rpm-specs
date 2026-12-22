@@ -1,9 +1,11 @@
+%global mingw_build_ucrt64 1
+
 %?mingw_package_header
 
 Summary:        MinGW Windows Internationalized Domain Name 2008 support library
 Name:           mingw-libidn2
 Version:        2.3.8
-Release:        4%{?dist}
+Release:        5%{?dist}
 License:        (GPL-2.0-or-later OR LGPL-3.0-or-later) AND GPL-3.0-or-later
 URL:            https://www.gnu.org/software/libidn/#libidn2
 
@@ -20,6 +22,10 @@ BuildRequires:  mingw32-binutils
 BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-binutils
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-binutils
 
 %if 0%{?fedora} || 0%{?rhel} >= 9
 BuildRequires:  openpgpverify
@@ -74,6 +80,23 @@ Requires:       mingw64-libidn2 = %{version}-%{release}
 %description -n mingw64-libidn2-static
 Static version of the MinGW Windows IDN 2008 library.
 
+# Ucrt64
+%package -n ucrt64-libidn2
+Summary:        Ucrt Windows IDN 2008 library the win64 target
+Requires:       pkgconfig
+
+%description -n ucrt64-libidn2
+Libidn2 is an implementation of the IDNA2008 specifications in RFC
+5890, 5891, 5892, 5893 and TR46 for internationalized domain names
+(IDN). It is a standalone library, without any dependency on libidn.
+
+%package -n ucrt64-libidn2-static
+Summary:        Static version of the Ucrt Windows IDN 2008 library
+Requires:       ucrt64-libidn2 = %{version}-%{release}
+
+%description -n ucrt64-libidn2-static
+Static version of the Ucrt Windows IDN 2008 library.
+
 %?mingw_debug_package
 
 %prep
@@ -90,12 +113,15 @@ Static version of the MinGW Windows IDN 2008 library.
 # Remove documentation which duplicates native Fedora package.
 rm -r $RPM_BUILD_ROOT%{mingw32_infodir}
 rm -r $RPM_BUILD_ROOT%{mingw64_infodir}
+rm -r $RPM_BUILD_ROOT%{ucrt64_infodir}
 rm -r $RPM_BUILD_ROOT%{mingw32_mandir}/man*
 rm -r $RPM_BUILD_ROOT%{mingw64_mandir}/man*
+rm -r $RPM_BUILD_ROOT%{ucrt64_mandir}/man*
 
 # The .def file isn't interesting for other libraries/applications
 rm -f $RPM_BUILD_ROOT%{mingw32_libdir}/libidn2-*.def
 rm -f $RPM_BUILD_ROOT%{mingw64_libdir}/libidn2-*.def
+rm -f $RPM_BUILD_ROOT%{ucrt64_libdir}/libidn2-*.def
 
 # The executables are not useful in this build
 rm -f $RPM_BUILD_ROOT%{mingw32_bindir}/lookup.exe
@@ -103,6 +129,9 @@ rm -f $RPM_BUILD_ROOT%{mingw32_bindir}/register.exe
 
 rm -f $RPM_BUILD_ROOT%{mingw64_bindir}/lookup.exe
 rm -f $RPM_BUILD_ROOT%{mingw64_bindir}/register.exe
+
+rm -f $RPM_BUILD_ROOT%{ucrt64_bindir}/lookup.exe
+rm -f $RPM_BUILD_ROOT%{ucrt64_bindir}/register.exe
 
 # Drop all .la files
 find $RPM_BUILD_ROOT -name "*.la" -delete
@@ -131,7 +160,22 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 %files -n mingw64-libidn2-static
 %{mingw64_libdir}/libidn2.a
 
+# Ucrt64
+%files -n ucrt64-libidn2
+%license COPYING COPYING.LESSERv3 COPYING.unicode COPYINGv2
+%{ucrt64_bindir}/idn2.exe
+%{ucrt64_bindir}/libidn2-0.dll
+%{ucrt64_libdir}/libidn2.dll.a
+%{ucrt64_libdir}/pkgconfig/libidn2.pc
+%{ucrt64_includedir}/idn2.h
+
+%files -n ucrt64-libidn2-static
+%{ucrt64_libdir}/libidn2.a
+
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 2.3.8-5
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.3.8-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

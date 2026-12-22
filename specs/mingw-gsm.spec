@@ -1,3 +1,4 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 # Breaks build as native ldflags end up in the cross command line
@@ -5,7 +6,7 @@
 
 Name:           mingw-gsm
 Version:        1.0.24
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Shared libraries for GSM speech compressor
 
 License:        MIT
@@ -28,6 +29,9 @@ BuildRequires:  mingw32-gcc
 
 BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
 
 %global srcver 1.0-pl24
 
@@ -127,6 +131,44 @@ excitation/long term prediction) coding at 13 kbit/s.
 This package are MinGW compiled gsm tools for the Win64 target.
 
 
+%package -n ucrt64-gsm
+Summary:        %{summary}
+
+%description -n ucrt64-gsm
+Contains runtime shared libraries for libgsm, an implementation of
+the European GSM 06.10 provisional standard for full-rate speech
+transcoding, prI-ETS 300 036, which uses RPE/LTP (residual pulse
+excitation/long term prediction) coding at 13 kbit/s.
+
+GSM 06.10 compresses frames of 162 13-bit samples (8 kHz sampling
+rate, i.e. a frame rate of 50 Hz) into 260 bits; for compatibility
+with typical UNIX applications, our implementation turns frames of 160
+16-bit linear samples into 33-byte frames (1650 Bytes/s).
+The quality of the algorithm is good enough for reliable speaker
+recognition; even music often survives transcoding in recognizable
+form (given the bandwidth limitations of 8 kHz sampling rate).
+
+The interfaces offered are a front end modelled after compress(1), and
+a library API.  Compression and decompression run faster than realtime
+on most SPARCstations.  The implementation has been verified against the
+ETSI standard test patterns.
+
+This package is Ucrt compiled gsm library for the Win64 target.
+
+
+%package -n ucrt64-gsm-tools
+Summary:        Tools for Free Lossless Audio Codec
+Requires:       ucrt64-gsm = %{version}-%{release}
+
+%description -n ucrt64-gsm-tools
+Contains command line utilities for libgsm, an implementation of
+the European GSM 06.10 provisional standard for full-rate speech
+transcoding, prI-ETS 300 036, which uses RPE/LTP (residual pulse
+excitation/long term prediction) coding at 13 kbit/s.
+
+This package are Ucrt compiled gsm tools for the Win64 target.
+
+
 %{?mingw_debug_package}
 
 
@@ -143,6 +185,7 @@ popd
 %build
 cp -a gsm-%{srcver} build_win32
 cp -a gsm-%{srcver} build_win64
+cp -a gsm-%{srcver} build_ucrt64
 
 pushd build_win32
 make %{?_smp_mflags} all \
@@ -160,6 +203,15 @@ make %{?_smp_mflags} all \
   RANLIB=%mingw64_ranlib \
   RPM_CFLAGS="%{mingw64_cflags}" \
   RPM_LDFLAGS="%{mingw64_ldflags}"
+popd
+
+pushd build_ucrt64
+make %{?_smp_mflags} all \
+  CC=%ucrt64_cc \
+  AR=%ucrt64_ar \
+  RANLIB=%ucrt64_ranlib \
+  RPM_CFLAGS="%{ucrt64_cflags}" \
+  RPM_LDFLAGS="%{ucrt64_ldflags}"
 popd
 
 
@@ -212,6 +264,30 @@ make install \
 ln -s gsm/gsm.h %{buildroot}%{mingw64_includedir}
 popd
 
+pushd build_ucrt64
+mkdir -p \
+  %{buildroot}%{ucrt64_bindir} \
+  %{buildroot}%{ucrt64_mandir}/man1 \
+  %{buildroot}%{ucrt64_mandir}/man3 \
+  %{buildroot}%{ucrt64_includedir}/gsm \
+  %{buildroot}%{ucrt64_libdir}
+
+make install \
+  CC=%ucrt64_cc \
+  AR=%ucrt64_ar \
+  RANLIB=%ucrt64_ranlib \
+  INSTALL_ROOT=%{buildroot}%{ucrt64_prefix} \
+  GSM_INSTALL_BIN=%{buildroot}%{ucrt64_bindir} \
+  GSM_INSTALL_INC=%{buildroot}%{ucrt64_includedir}/gsm \
+  GSM_INSTALL_LIB=%{buildroot}%{ucrt64_libdir} \
+  GSM_INSTALL_MAN=%{buildroot}%{ucrt64_mandir}/man3 \
+  TOAST_INSTALL_BIN=%{buildroot}%{ucrt64_bindir} \
+  TOAST_INSTALL_MAN=%{buildroot}%{ucrt64_mandir}/man1
+
+# some apps look for this in /usr/include
+ln -s gsm/gsm.h %{buildroot}%{ucrt64_includedir}
+popd
+
 
 %files -n mingw32-gsm
 %license gsm-%{srcver}/COPYRIGHT
@@ -241,8 +317,25 @@ popd
 %files -n mingw64-gsm-tools
 %{mingw64_bindir}/*.exe
 
+%files -n ucrt64-gsm
+%license gsm-%{srcver}/COPYRIGHT
+%doc gsm-%{srcver}/ChangeLog
+%doc gsm-%{srcver}/README
+%dir %{ucrt64_includedir}/gsm
+%exclude %{ucrt64_mandir}
+%{ucrt64_bindir}/libgsm-1.dll
+%{ucrt64_libdir}/libgsm.dll.a
+%{ucrt64_includedir}/gsm.h
+%{ucrt64_includedir}/gsm/gsm.h
+
+%files -n ucrt64-gsm-tools
+%{ucrt64_bindir}/*.exe
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 1.0.24-2
+- Enable ucrt64 package build
+
 * Wed Aug 05 2026 František Dvořák <valtri@civ.zcu.cz> - 1.0.24-1
 - Update to 1.0.24
 

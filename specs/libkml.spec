@@ -11,7 +11,7 @@
 
 Name:           libkml
 Version:        1.3.0
-Release:        62%{?dist}
+Release:        63%{?dist}
 Summary:        Reference implementation of OGC KML 2.2
 
 License:        BSD-3-Clause
@@ -42,6 +42,8 @@ Patch9:         libkml_mingw.patch
 Patch10:        libkml_cmakever.patch
 # Fix build with latest Boost
 Patch11:        libkml_boost.patch
+# Build example helper libs statically, fix link order (FTBFS with --as-needed)
+Patch12:        libkml_examples-static-libs.patch
 
 BuildRequires:  cmake
 BuildRequires:  curl-devel
@@ -287,6 +289,9 @@ export MINGW64_CMAKE_ARGS="\
 %endif
 
 %changelog
+* Thu Nov 26 2026 Marcin Juszkiewicz <mjuszkiewicz@redhat.com> - 1.3.0-63
+- Backport fix to build on RISC-V
+
 * Wed Sep 23 2026 Sandro Mani <manisandro@gmail.com> - 1.3.0-62
 - Rebuild (mingw-python)
 

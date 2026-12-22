@@ -2,8 +2,8 @@
 %bcond_without perl_DBD_SQLite_enables_optional_test
 
 Name:           perl-DBD-SQLite
-Version:        1.78
-Release:        4%{?dist}
+Version:        1.79
+Release:        1%{?dist}
 Summary:        SQLite DBI Driver
 # lib/DBD/SQLite.pm:        GPL-1.0-or-later OR Artistic-1.0-Perl
 # LICENSE:                  GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -158,6 +158,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Mon Dec 21 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.79-1
+- 1.79 bump (rhbz#2603827)
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.78-4
 - Perl 5.44 rebuild
 

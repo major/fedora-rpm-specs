@@ -1,5 +1,5 @@
 Name:           python-rope
-Version:        1.15.2
+Version:        1.16.0
 Release:        %autorelease
 Summary:        Python Code Refactoring Library
 

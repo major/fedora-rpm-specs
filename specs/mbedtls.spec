@@ -1,6 +1,6 @@
 Name: mbedtls
 Version: 3.6.8
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Light-weight cryptographic and SSL/TLS library
 License: Apache-2.0 OR GPL-2.0-or-later
 URL: https://www.trustedfirmware.org/projects/mbed-tls
@@ -43,10 +43,10 @@ sed -i 's|//\(#define MBEDTLS_THREADING_PTHREAD\)|\1|' include/mbedtls/mbedtls_c
 
 %build
 %if 0%{?fedora}
-export CFLAGS="%{optflags} -Wno-stringop-overflow -Wno-maybe-uninitialized -Wno-error=unterminated-string-initialization -fzero-init-padding-bits=unions"
+export CFLAGS="%{optflags} -Wno-stringop-overflow -Wno-maybe-uninitialized -Wno-error=unterminated-string-initialization -Wno-constant-logical-operand -fzero-init-padding-bits=unions"
 %endif
 
-%if 0%{?rhel} <= 10
+%if 0%{?rhel} && 0%{?rhel} <= 10
 export CFLAGS="%{optflags} -Wno-stringop-overflow -Wno-maybe-uninitialized"
 %endif
 
@@ -93,6 +93,9 @@ chmod 755 %{buildroot}%{_libdir}/*.so.*
 %doc apidoc/*
 
 %changelog
+* Mon Dec 21 2026 Bill Roberts <bill.roberts@arm.com> - 3.6.8-2
+- Fix building with GCC 17
+
 * Fri Dec 04 2026 Peter Robinson <pbrobinson@fedoraproject.org> - 3.6.8-1
 - Update to 3.6.8
 

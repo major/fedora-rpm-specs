@@ -15,7 +15,7 @@
 # https://github.com/containers/podman-tui
 %global goipath github.com/containers/podman-tui
 
-Version: 2.0.0
+Version: 2.1.0
 %gometa
 
 %global goname podman-tui
@@ -75,9 +75,6 @@ export GOFLAGS="-mod=vendor"
 %endif
 
 export BUILDTAGS="exclude_graphdriver_devicemapper exclude_graphdriver_btrfs btrfs_noversion containers_image_openpgp remote"
-%if 0%{?rhel}
-export BUILDTAGS="$BUILDTAGS libtrust_openssl"
-%endif
 
 export CGO_LDFLAGS="${CGO_LDFLAGS} -Wl,--allow-multiple-definition"
 %gobuild -o %{gobuilddir}/bin/%{goname} %{goipath}

@@ -17,7 +17,7 @@
 %undefine _strict_symbol_defs_build
 
 #global prever rc4
-%global baserelease 1
+%global baserelease 2
 %global mod_procfs_version 0.3
 %global mod_proxy_version 0.9.7
 %global mod_vroot_version 0.9.12
@@ -45,6 +45,7 @@ Source12:		http://github.com/Castaglia/proftpd-mod_procfs/archive/v%{mod_procfs_
 Patch1:			proftpd-1.3.8-shellbang.patch
 Patch2:			mod_proxy-certificate.patch
 Patch3:			proftpd-1.3.4rc1-mod_vroot-test.patch
+Patch10:		https://github.com/proftpd/proftpd/commit/d3c4b76d.patch
 Patch12:		https://github.com/Castaglia/proftpd-mod_proxy/commit/d16026d5.patch
 
 BuildRequires:		coreutils
@@ -229,6 +230,12 @@ mv contrib/README contrib/README.contrib
 
 # If we're running the full test suite, include the mod_vroot test
 %patch -P 3 -p1 -b .test_vroot
+
+# When an FTP upload is to an existing file, and "AllowOverwrite on" is in effect
+# as well as no relevant 'RANG' or 'REST' commands, the existing file _should_ be
+# truncated, and is not
+# https://github.com/proftpd/proftpd/issues/2592
+%patch -P10 -p1 -b .gh2592
 
 # ProFTPD modules use OpenSSL 4.x custom providers that collide with defaults, causing segfaults
 # https://github.com/proftpd/proftpd/issues/2484
@@ -475,6 +482,11 @@ fi
 %{_mandir}/man1/ftpwho.1*
 
 %changelog
+* Mon Dec 21 2026 Paul Howarth <paul@city-fan.org> - 1.3.9g-2
+- When an FTP upload is to an existing file, and "AllowOverwrite on" is in
+  effect as well as no relevant 'RANG' or 'REST' commands, the existing file
+  should be truncated, and is not (GH#2592)
+
 * Fri Dec 18 2026 Paul Howarth <paul@city-fan.org> - 1.3.9g-1
 - Update to 1.3.9g
   - ProFTPD modules used OpenSSL 4.x custom providers that collided with

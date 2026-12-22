@@ -3,10 +3,10 @@
 # Where the src comes from
 %global forgeurl https://github.com/pytorch/pytorch
 
-%global pypi_version 2.14.1
+%global pypi_version 2.15.0
 %global flatbuffers_version 24.12.23
 %global miniz_version 3.0.2
-%global pybind11_version 3.0.1
+%global pybind11_version 3.1.0
 
 # For -test subpackage
 # suitable only for local testing
@@ -14,6 +14,9 @@
 #   export LD_LIBRARY_PATH=/usr/lib64/python3.12/site-packages/torch/lib
 #   /usr/lib64/python3.12/site-packages/torch/bin/test_api, test_lazy
 %bcond_with test
+
+# 2.15+python 3.15 is ok
+%bcond_without dynamo
 
 %ifarch x86_64
 %bcond_without rocm
@@ -63,17 +66,24 @@ Source0:        %{forgeurl}/releases/download/v%{version}/pytorch-v%{version}.ta
 Patch1:         0001-pytorch-xnnpack.patch
 Patch2:         0001-pytorch-gloo.patch
 Patch3:         0001-pytorch-fmt.patch
+# Python 3.15 changed functools.reduce's signature; the dynamo polyfill for
+# it raises TypeError, so stop substituting it (use the stdlib function).
+Patch4:         0001-pytorch-fix-TypeError-Signature-mismatch.patch
+%if %{without dynamo}
+Patch5:         0001-pytorch-disable-dynamo.patch
+%endif
 
 Source1001:     inject.py
 Source1:        https://github.com/google/flatbuffers/archive/refs/tags/v%{flatbuffers_version}.tar.gz
 Source2:        https://github.com/pybind/pybind11/archive/refs/tags/v%{pybind11_version}.tar.gz
+# 2.15+ collecting the license files needs help
+Source10:       scikit-licensing.py
 
-# Developement on tensorpipe has stopped, repo made read only July 1, 2023, this is the last commit
-%global tp_commit 52791a2fd214b2a9dc5759d36725909c1daa7f2e
+%global tp_commit 2b4cd91092d335a697416b2a3cb398283246849d
 %global tp_scommit %(c=%{tp_commit}; echo ${c:0:7})
 Source20:       https://github.com/pytorch/tensorpipe/archive/%{tp_commit}/tensorpipe-%{tp_scommit}.tar.gz
-# The old libuv tensorpipe uses
-Source21:       https://github.com/libuv/libuv/archive/refs/tags/v1.41.0.tar.gz
+# The libuv tensorpipe uses
+Source21:       https://github.com/libuv/libuv/archive/refs/tags/v1.51.0.tar.gz
 # Developement afaik on libnop has stopped, this is the last commit
 %global nop_commit 910b55815be16109f04f4180e9adee14fb4ce281
 %global nop_scommit %(c=%{nop_commit}; echo ${c:0:7})
@@ -85,13 +95,13 @@ Source60:       https://github.com/open-telemetry/opentelemetry-cpp/archive/refs
 %endif
 
 %if %{without httplib}
-%global hl_commit bd95e67c234930cd6d6bb11309588c5462c63cec
+%global hl_commit 62d899feac3cf9215a55f2b43da250fdd98d2156
 %global hl_scommit %(c=%{hl_commit}; echo ${c:0:7})
 Source70:       https://github.com/yhirose/cpp-httplib/archive/%{hl_commit}/cpp-httplib-%{hl_scommit}.tar.gz
 %endif
 
 %if %{without kineto}
-%global ki_commit 15f4784a3471d4db8b31720d528f2f57cd2b1f40
+%global ki_commit 638a3ef3e93c94aaaa039bc4168f83a31946e279
 %global ki_scommit %(c=%{ki_commit}; echo ${c:0:7})
 Source80:       https://github.com/pytorch/kineto/archive/%{ki_commit}/kineto-%{ki_scommit}.tar.gz
 %endif
@@ -274,7 +284,7 @@ Provides:       bundled(tensorpipe)
 # Apache-2.0
 Provides:       bundled(libnop)
 # MIT AND CC-BY-4.0 AND ISC AND BSD-2-Clause
-Provides:       bundled(libuv) = 1.41.0
+Provides:       bundled(libuv) = 1.51.0
 %endif
 
 %description -n python3-%{pypi_name}
@@ -314,6 +324,19 @@ cd ..
 # Remove bundled egg-info
 rm -rf %{pypi_name}.egg-info
 
+# scikit-build-core (2.15's PEP 639 metadata) requires every [project]
+# license-files entry to match at least one file at wheel build time.
+# Stage the referenced files out NOW, while the release tarball is still
+# pristine: the vendor replacements below run before the third_party trim,
+# and their tarballs lack a few licensed files (the mslk/external/*
+# submodules, libuv/LICENSE-extra) — this is the only point where all
+# entries exist. (mock 2026-12-11: staging after the replacements left
+# 3 entries unmatched -> "Every pattern in project.license-files must
+# match at least one file" during metadata generation.)
+%{__python3} %{_sourcedir}/scikit-licensing.py stage
+
+# Replace the bundled copies with the pinned tarballs (same content as
+# in the release tarball)
 tar xf %{SOURCE1}
 rm -rf third_party/flatbuffers/*
 cp -r flatbuffers-%{flatbuffers_version}/* third_party/flatbuffers/
@@ -420,14 +443,10 @@ sed -i -e 's@list(APPEND Caffe2_DEPENDENCY_LIBS fmt::fmt-header-only)@#list(APPE
 sed -i -e 's@if(NOT TARGET fxdiv)@if(MSVC AND USE_XNNPACK)@' caffe2/CMakeLists.txt
 sed -i -e 's@TARGET_LINK_LIBRARIES(torch_cpu PRIVATE fxdiv)@#TARGET_LINK_LIBRARIES(torch_cpu PRIVATE fxdiv)@' caffe2/CMakeLists.txt
 
-# Disable the USE_MIMALLOC option, which is now default on AArch64
-# The comments in setup.py say that the env var is respected.
-# This seems to be wrong on AArch64, where the default is overriden to ON.
-# TODO: File an upstream bug about this misbehavior.
+# USE_MIMALLOC defaults to ON on AArch64 since 2.15; it is disabled via
+# `export USE_MIMALLOC=OFF` in %build (USE_* env vars are forwarded to CMake
+# by cmake/EnvVarForwarding.cmake).
 # TODO: Consider unbundling mimalloc since upstream says it's faster.
-%ifarch aarch64
-sed -i -e 's@set(USE_MIMALLOC ON)@set(USE_MIMALLOC OFF)@' CMakeLists.txt
-%endif
 
 # Release comes fully loaded with third party src
 # Remove what we can
@@ -475,10 +494,6 @@ mv third_party/mslk .
 mv third_party/googletest .
 %endif
 
-# Need at least the license files for scikit
-mv third_party/python-peachpy/LICENSE.rst python-peachpy.LICENSE.rst
-mv third_party/sleef/LICENSE.txt sleef.LICENSE.txt 
-
 # Remove everything
 rm -rf third_party/*
 # Put stuff back
@@ -515,15 +530,18 @@ mv mslk third_party
 mv googletest third_party
 %endif
 
-# Move license files back
-mkdir -p third_party/python-peachpy
-mv python-peachpy.LICENSE.rst third_party/python-peachpy/LICENSE.rst
-mkdir -p third_party/sleef
-mv sleef.LICENSE.txt third_party/sleef/LICENSE.txt 
+# Restore the staged license-files entries
+%{__python3} %{_sourcedir}/scikit-licensing.py restore
 
 #
-# Fake out pocketfft, and system header will be used
-mkdir third_party/pocketfft
+# Fake out pocketfft, and system header will be used.
+# mkdir -p (2.15.0): the pyproject license-files list names
+# third_party/pocketfft/LICENSE.md explicitly, so the stage/restore dance
+# above moves it out and back in — the restore's makedirs recreates this
+# directory before we get here. The restored LICENSE.md is inert (not
+# installed), and it must stay present for scikit-build-core's
+# license-files validation at wheel build time.
+mkdir -p third_party/pocketfft
 cp /usr/include/pocketfft_hdronly.h third_party/pocketfft/
 
 #
@@ -635,6 +653,7 @@ export USE_LITE_PROTO=OFF
 export USE_MAGMA=OFF
 export USE_MEM_EFF_ATTENTION=OFF
 export USE_MKLDNN=OFF
+export USE_MIMALLOC=OFF
 export USE_MPI=OFF
 export USE_MSLK=OFF
 export USE_NCCL=OFF
@@ -749,10 +768,6 @@ PYTHONPATH=$PWD/extra-python/%{python3_sitelib}:$PYTHONPATH \
  %{__python3} -m pip install --root %{buildroot} --prefix %{_prefix} --no-deps --disable-pip-version-check --progress-bar off --verbose --ignore-installed --no-warn-script-location --no-index --no-cache-dir --no-build-isolation .
 
 %endif
-
-%check
-# Not working yet
-# pyproject_check_import torch
 
 %files -n python3-%{pypi_name}
 %license LICENSE

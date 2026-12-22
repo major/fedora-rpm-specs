@@ -84,6 +84,8 @@ Source2: xorg.conf
 Patch: vtk-libharu.patch
 # Fix Integer Overflow on 32-bit in KissFFT
 Patch: vtk-CVE-2025-34297.patch
+# Fix for OpenCASCADE
+Patch: vtk-vtkX11Function_h.patch
 
 URL: https://vtk.org/
 

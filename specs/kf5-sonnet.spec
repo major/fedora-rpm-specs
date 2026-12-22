@@ -1,8 +1,11 @@
+# Since F46, aspell is no longer provided in fedora as it is dead upstream
+%bcond aspell %[0%{?fedora} && 0%{?fedora} < 46]
+
 %global framework sonnet
 
 Name:    kf5-%{framework}
 Version: 5.116.0
-Release: 6%{?dist}
+Release: 7%{?dist}
 Summary: KDE Frameworks 5 Tier 1 solution for spell checking
 
 License: BSD-3-Clause AND CC0-1.0 AND LGPL-2.0-or-later AND LGPL-2.1-or-later
@@ -23,7 +26,9 @@ BuildRequires:  qt5-qtbase-devel
 BuildRequires:  qt5-qtdeclarative-devel
 BuildRequires:  qt5-qttools-devel
 BuildRequires:  zlib-devel
+%if %{with aspell}
 BuildRequires:	pkgconfig(aspell)
+%endif
 BuildRequires:	pkgconfig(hunspell)
 BuildRequires:	hspell-devel
 BuildRequires:	pkgconfig(libvoikko)
@@ -49,16 +54,21 @@ Requires:       %{name}-core%{?_isa} = %{version}-%{release}
 %description    ui
 GUI part of the Sonnet framework provides widgets with spell checking support.
 
+%if %{with aspell}
 %package	aspell
 Summary:	aspell plugin for %{name}
 Requires:	%{name} = %{version}-%{release}
 %description	aspell
 The %{name}-aspell package contains the aspell spellchecking
 plugin for %{name}.
+%endif
 
 %package	hunspell
 Summary:	hunspell plugin for %{name}
 Requires:	%{name} = %{version}-%{release}
+%if ! %{with aspell}
+Obsoletes: %{name}-aspell < %{version}-%{release}
+%endif
 %description	hunspell
 The %{name}-hunspell package contains the hunspell spellchecking
 plugin for %{name}.
@@ -118,9 +128,11 @@ developing applications that use %{name}.
 %files ui -f sonnet5_qt.lang
 %{_kf5_libdir}/libKF5SonnetUi.so.*
 
+%if %{with aspell}
 %files aspell
 %dir %{_kf5_plugindir}/sonnet	
 %{_kf5_plugindir}/sonnet/sonnet_aspell.so
+%endif
 
 %files hunspell
 %dir %{_kf5_plugindir}/sonnet	
@@ -147,6 +159,9 @@ developing applications that use %{name}.
 
 
 %changelog
+* Mon Dec 21 2026 Steve Cossette <farchord@gmail.com> - 5.116.0-7
+- Disabled aspell
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 5.116.0-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

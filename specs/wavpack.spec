@@ -1,3 +1,4 @@
+%global mingw_build_ucrt64 1
 %if 0%{?fedora}
 %bcond_without mingw
 %else
@@ -33,6 +34,8 @@ BuildRequires: mingw32-filesystem >= 95
 BuildRequires: mingw32-gcc
 BuildRequires: mingw64-filesystem >= 95
 BuildRequires: mingw64-gcc
+BuildRequires: ucrt64-filesystem >= 95
+BuildRequires: ucrt64-gcc
 %endif
 
 %description
@@ -84,6 +87,25 @@ Requires:       mingw64-%{name} = %{version}-%{release}
 
 This package is MinGW compiled wavpack tools for the Win64 target.
 
+%package -n ucrt64-%{name}
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n ucrt64-%{name}
+%{common_description}
+
+This package is Ucrt compiled wavpack library for the Win64 target.
+
+%package -n ucrt64-%{name}-tools
+Summary:        %{summary} tools
+BuildArch:      noarch
+Requires:       ucrt64-%{name} = %{version}-%{release}
+
+%description -n ucrt64-%{name}-tools
+%{common_description}
+
+This package is Ucrt compiled wavpack tools for the Win64 target.
+
 %endif
 
 %{?mingw_debug_package}
@@ -116,11 +138,14 @@ rm -rf %{buildroot}/%{_docdir}/
 # remove libtool files
 rm -f %{buildroot}%{mingw32_libdir}/*.la
 rm -f %{buildroot}%{mingw64_libdir}/*.la
+rm -f %{buildroot}%{ucrt64_libdir}/*.la
 # remove documentation (it's in the native version)
 rm -rf %{buildroot}%{mingw32_docdir}
 rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw64_docdir}
 rm -rf %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{ucrt64_docdir}
+rm -rf %{buildroot}%{ucrt64_mandir}
 %endif
 
 %{?mingw_debug_install_post}
@@ -168,6 +193,19 @@ rm -rf %{buildroot}%{mingw64_mandir}
 
 %files -n mingw64-wavpack-tools
 %{mingw64_bindir}/*.exe
+
+%files -n ucrt64-wavpack
+%doc AUTHORS
+%license COPYING
+%dir %{ucrt64_includedir}/wavpack
+%{ucrt64_bindir}/libwavpack-1.dll
+%{ucrt64_includedir}/wavpack/*.h
+%{ucrt64_libdir}/cmake/WavPack/
+%{ucrt64_libdir}/libwavpack.dll.a
+%{ucrt64_libdir}/pkgconfig/*
+
+%files -n ucrt64-wavpack-tools
+%{ucrt64_bindir}/*.exe
 %endif
 
 %changelog

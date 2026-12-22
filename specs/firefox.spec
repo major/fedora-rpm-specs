@@ -189,14 +189,14 @@ ExcludeArch: i686
 
 Summary:        Mozilla Firefox Web browser
 Name:           firefox
-Version:        162.0
+Version:        162.0.2
 Release:        1%{?dist}
 URL:            https://www.mozilla.org/firefox/
 # Automatically converted from old format: MPLv1.1 or GPLv2+ or LGPLv2+ - review is highly recommended.
 License:        LicenseRef-Callaway-MPLv1.1 OR GPL-2.0-or-later OR LicenseRef-Callaway-LGPLv2+
 Source0:        https://archive.mozilla.org/pub/firefox/releases/%{version}%{?pre_version}/source/firefox-%{version}%{?pre_version}.source.tar.xz
 %if %{with langpacks}
-Source1:        firefox-langpacks-%{version}%{?pre_version}-20261204.tar.xz
+Source1:        firefox-langpacks-%{version}%{?pre_version}-20261221.tar.xz
 %endif
 Source2:        cbindgen-vendor.tar.xz
 Source3:        dump_syms-vendor.tar.xz
@@ -1189,6 +1189,9 @@ fi
 #---------------------------------------------------------------------
 
 %changelog
+* Mon Dec 21 2026 Martin Stransky <stransky@redhat.com> - 162.0.2-1
+- Update to latest upstream (162.0.2)
+
 * Fri Dec 04 2026 Martin Stransky <stransky@redhat.com> - 162.0-1
 - Update to latest upstream (162.0)
 

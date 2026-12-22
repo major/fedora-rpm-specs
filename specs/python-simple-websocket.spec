@@ -5,8 +5,8 @@
 %bcond doc_pdf 1
 
 Name:           python-simple-websocket
-Version:        1.1.0
-Release:        9%{?dist}
+Version:        1.2.1
+Release:        1%{?dist}
 Summary:        Simple WebSocket server and client for Python
 
 BuildArch:      noarch
@@ -85,6 +85,9 @@ PYTHONPATH="${PWD}/src" %make_build -C docs latex \
 
 
 %changelog
+* Mon Dec 21 2026 Sandro Mani <manisandro@gmail.com> - 1.2.1-1
+- Update to 1.2.1
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.0-9
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

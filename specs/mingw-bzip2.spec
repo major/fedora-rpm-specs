@@ -1,8 +1,9 @@
+%global mingw_build_ucrt64 1
 %?mingw_package_header
 
 Name:           mingw-bzip2
 Version:        1.0.8
-Release:        19%{?dist}
+Release:        20%{?dist}
 Summary:        MinGW port of bzip2 file compression utility
 
 # Automatically converted from old format: BSD - review is highly recommended.
@@ -24,10 +25,13 @@ Patch13:        bzip2-use-cdecl-calling-convention.patch
 BuildRequires: make
 BuildRequires:  mingw32-filesystem >= 95
 BuildRequires:  mingw64-filesystem >= 95
+BuildRequires:  ucrt64-filesystem >= 95
 BuildRequires:  mingw32-gcc
 BuildRequires:  mingw64-gcc
+BuildRequires:  ucrt64-gcc
 BuildRequires:  mingw32-binutils
 BuildRequires:  mingw64-binutils
+BuildRequires:  ucrt64-binutils
 BuildRequires:  autoconf, automake, libtool
 
 
@@ -90,6 +94,30 @@ Requires:       mingw64-bzip2 = %{version}-%{release}
 Static library for mingw64-bzip2 development.
 
 
+# Ucrt64
+%package -n ucrt64-bzip2
+Summary:        64 Bit version of bzip2 for Windows
+
+%description -n ucrt64-bzip2
+Bzip2 is a freely available, patent-free, high quality data compressor.
+Bzip2 compresses files to within 10 to 15 percent of the capabilities
+of the best techniques available.  However, bzip2 has the added benefit
+of being approximately two times faster at compression and six times
+faster at decompression than those techniques.  Bzip2 is not the
+fastest compression utility, but it does strike a balance between speed
+and compression capability.
+
+This package contains development tools and libraries for use when
+cross-compiling Windows software in Fedora.
+
+%package -n ucrt64-bzip2-static
+Summary:        Static library for ucrt64-bzip2 development
+Requires:       ucrt64-bzip2 = %{version}-%{release}
+
+%description -n ucrt64-bzip2-static
+Static library for ucrt64-bzip2 development.
+
+
 %?mingw_debug_package
 
 
@@ -113,7 +141,9 @@ sh ./autogen.sh
 
 # The binaries which are symlinks contain the full buildroot
 # name in the symlink, so replace those.
-for dir in $RPM_BUILD_ROOT%{mingw32_bindir} $RPM_BUILD_ROOT%{mingw64_bindir} ; do
+for dir in $RPM_BUILD_ROOT%{mingw32_bindir} \
+           $RPM_BUILD_ROOT%{mingw64_bindir} \
+           $RPM_BUILD_ROOT%{ucrt64_bindir}; do
 pushd $dir
 rm bzcmp.exe bzegrep.exe bzfgrep.exe bzless.exe
 ln -s bzdiff bzcmp
@@ -128,10 +158,12 @@ done
 # and located in the wrong place anyway.
 rm -r $RPM_BUILD_ROOT%{mingw32_mandir}/man1
 rm -r $RPM_BUILD_ROOT%{mingw64_mandir}/man1
+rm -r $RPM_BUILD_ROOT%{ucrt64_mandir}/man1
 
 # Remove libtool .la files.
 rm $RPM_BUILD_ROOT%{mingw32_libdir}/libbz2.la
 rm $RPM_BUILD_ROOT%{mingw64_libdir}/libbz2.la
+rm $RPM_BUILD_ROOT%{ucrt64_libdir}/libbz2.la
 
 # Win32
 %files -n mingw32-bzip2
@@ -177,8 +209,33 @@ rm $RPM_BUILD_ROOT%{mingw64_libdir}/libbz2.la
 %files -n mingw64-bzip2-static
 %{mingw64_libdir}/libbz2.a
 
+# Ucrt64
+%files -n ucrt64-bzip2
+%license COPYING
+%{ucrt64_bindir}/libbz2-1.dll
+%{ucrt64_bindir}/bunzip2.exe
+%{ucrt64_bindir}/bzcat.exe
+%{ucrt64_bindir}/bzcmp
+%{ucrt64_bindir}/bzdiff
+%{ucrt64_bindir}/bzegrep
+%{ucrt64_bindir}/bzfgrep
+%{ucrt64_bindir}/bzgrep
+%{ucrt64_bindir}/bzip2.exe
+%{ucrt64_bindir}/bzip2recover.exe
+%{ucrt64_bindir}/bzless
+%{ucrt64_bindir}/bzmore
+%{ucrt64_includedir}/bzlib.h
+%{ucrt64_libdir}/libbz2.dll.a
+%{ucrt64_libdir}/pkgconfig/bzip2.pc
+
+%files -n ucrt64-bzip2-static
+%{ucrt64_libdir}/libbz2.a
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 1.0.8-20
+- Enable ucrt64 package build
+
 * Sun Nov 08 2026 Marian Koncek <mkoncek@redhat.com> - 1.0.8-19
 - Use license macro for license files
 

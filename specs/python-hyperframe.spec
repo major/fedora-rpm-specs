@@ -8,7 +8,7 @@ used directly by hyper and a number of other projects to provide HTTP/2 frame
 decoding logic.}
 
 Name:           python-%{srcname}
-Version:        6.1.0
+Version:        6.2.0
 Release:        %autorelease
 Summary:        HTTP/2 framing layer for Python
 
@@ -16,7 +16,7 @@ License:        MIT
 URL:            https://github.com/python-hyper/hyperframe/
 Source0:        %url/archive/v%{version}/%{srcname}-%{version}.tar.gz
 
-Patch1:         0001-use-older-setuptools.patch
+Patch1:         0001-relax-build-requires.patch
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
@@ -45,13 +45,18 @@ This is the documentation package for %{name}.
 # Upstream uses tox to call pytest.  If we used it we'd have to patch out
 # pytest-xdist, pytest-cov, and coverage related pytest flags. Instead, we'll
 # just call pytest directly.
+# The source is a git-forge archive, so there is no git metadata to infer the
+# version from; setuptools_scm reads this variable instead.
+export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_HYPERFRAME=%{version}
 %pyproject_buildrequires
 
 %build
+# See %generate_buildrequires.
+export SETUPTOOLS_SCM_PRETEND_VERSION_FOR_HYPERFRAME=%{version}
 %pyproject_wheel
 
-# generate html docs
-PYTHON_PATH=${PWD}/build/lib sphinx-build docs/source html
+# generate html docs using the just-built package
+PYTHONPATH=${PWD}/build/lib sphinx-build docs/source html
 # remove the sphinx-build leftovers
 rm -rf html/.{doctrees,buildinfo}
 

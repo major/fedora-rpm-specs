@@ -2,52 +2,60 @@
 # signature for users of Estonian ID card.
 # Limited support is also available for ID Cards of Latvia and Finland.
 %global upstream_name qdigidoc4
-%global build_number 5402-2510
-
-# qdigidoc release URLs are troublesome, to download the tar.gz use the following command
-# spectool -g -s 0 qdigidoc.spec
 
 Name:           qdigidoc
-Version:        4.11.1
+Version:        4.11.2
 Release:        2%{?dist}
 Summary:        Estonian digital signature and encryption application
-# Automatically converted from old format: LGPLv2+ - review is highly recommended.
-License:        LicenseRef-Callaway-LGPLv2+
+# qdigidoc and bundled libcdoc: LGPL-2.1-or-later
+# bundled qtsingleapplication: BSD-3-Clause
+# embedded Roboto fonts: Apache-2.0
+License:        LGPL-2.1-or-later AND BSD-3-Clause AND Apache-2.0
 URL:            https://github.com/open-eid/DigiDoc4-Client
 Source0:        %{url}/releases/download/v%{version}/%{upstream_name}-%{version}.tar.gz
+# Configuration and trust lists that the build would otherwise download;
+# regenerate with ./update-sandbox-patch.sh <source archive>
 Patch0:         sandbox.patch
-Patch1:         cmake.patch
-Patch2:         openssl4-compat.patch
+# Fix build against OpenSSL 4
+# https://github.com/open-eid/libcdoc/pull/143
+# https://github.com/open-eid/DigiDoc4-Client/pull/1478
+Patch1:         openssl4-compat.patch
+# Make the KDE service menu work with Dolphin 6
+Patch2:         kde-servicemenu.patch
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 # Dependency flatbuffers already not available on x86
 ExcludeArch:    %{ix86}
 
 BuildRequires:  make
-BuildRequires:  cmake >= 3.5
+BuildRequires:  cmake >= 3.22
+BuildRequires:  gcc-c++
 BuildRequires:  desktop-file-utils
+BuildRequires:  appstream
 BuildRequires:  gettext
 BuildRequires:  libdigidocpp-devel >= 4.5.1
 BuildRequires:  flatbuffers-compiler
 BuildRequires:  openldap-devel
-BuildRequires:  pkgconfig(cups)
+BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  cmake(Qt6Network)
+BuildRequires:  cmake(Qt6PrintSupport)
+BuildRequires:  cmake(Qt6SvgWidgets)
+BuildRequires:  cmake(Qt6LinguistTools)
 BuildRequires:  pkgconfig(openssl)
-BuildRequires:  pkgconfig(Qt6Svg)
-BuildRequires:  pkgconfig(Qt6Core)
-BuildRequires:  pkgconfig(Qt6UiTools)
-BuildRequires:  pkgconfig(Qt6Designer)
 BuildRequires:  pkgconfig(flatbuffers)
 BuildRequires:  pkgconfig(libpcsclite) >= 1.7
-BuildRequires:  libappstream-glib
-BuildRequires:  qtsingleapplication-qt6-devel
+BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  pkgconfig(zlib)
 Requires:       hicolor-icon-theme
 # Dynamically loaded library
 Requires:       opensc%{?_isa}
 Requires:       pcsc-lite-ccid%{?_isa}
 
-Obsoletes:     qesteidutil <= 3.2.1
-Provides:      qesteidutil >= 4.0.0
-Provides:      digidoc = %{version}-%{release}
+Provides:       digidoc = %{version}-%{release}
+# Not packaged separately in Fedora, built statically from client/libcdoc
+Provides:       bundled(libcdoc) = 0.5.1
+# Compiled from common/qtsingleapplication instead of the system library
+Provides:       bundled(qtsingleapplication)
 
 %description
 DigiDoc4 Client is an application for digitally signing and encrypting
@@ -61,41 +69,64 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       nautilus-python
 
 %description    nautilus
-The %{name}-nautilus package contains the %{name} 
+The %{name}-nautilus package contains the %{name}
 extension for the nautilus file manager.
 
 %prep
-%autosetup -n %{upstream_name} -p1
+%autosetup -n %{upstream_name}-%{version} -p1
+# Make sure the patched-in files are used and nothing is downloaded
+test -f client/eu-lotl.xml -a -f common/config.json
 
 %build
-%cmake -DCMAKE_LIBRARY_PATH:PATH=%{_libdir}
+%cmake -DSERVICES_INSTALL_DIR=%{_datadir}/kio/servicemenus
 %cmake_build
 
 
 %install
 %cmake_install
 
-
-desktop-file-validate %{buildroot}/%{_datadir}/applications/ee.ria.qdigidoc4.desktop
-
 %find_lang nautilus-qdigidoc
+
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/ee.ria.qdigidoc4.desktop
+appstreamcli validate --no-net %{buildroot}%{_metainfodir}/ee.ria.qdigidoc4.metainfo.xml
+
 
 %files
 %doc README.md RELEASE-NOTES.md
 %license COPYING LICENSE.LGPL
-%{_bindir}/*
-%{_datadir}/applications/*.desktop
-%{_datadir}/metainfo/*.xml
-%{_datadir}/mime/packages/*.xml
+%{_bindir}/qdigidoc4
+%{_datadir}/applications/ee.ria.qdigidoc4.desktop
+%{_metainfodir}/ee.ria.qdigidoc4.metainfo.xml
+%{_datadir}/mime/packages/qdigidoc4.xml
 %{_datadir}/icons/hicolor/*/*/*.png
-%{_datadir}/icons/Yaru/*/*/*.png
+# Symlinks to the hicolor icons; directories co-owned with the Yaru theme
+%{_datadir}/icons/Yaru/
 %{_mandir}/man1/qdigidoc4.1*
-%{_datadir}/kservices5/*.desktop
+# Directories co-owned with kf6-filesystem
+%dir %{_datadir}/kio
+%dir %{_datadir}/kio/servicemenus
+%{_datadir}/kio/servicemenus/qdigidoc-signer.desktop
 
 %files nautilus -f nautilus-qdigidoc.lang
-%{_datadir}/nautilus-python/extensions/*
+%{_datadir}/nautilus-python/extensions/nautilus-qdigidoc.py
 
 %changelog
+* Mon Dec 21 2026 Dmitri Smirnov <dmitri@smirnov.ee> - 4.11.2-2
+- Drop cmake.patch, upstream uses the bundled trust lists when present
+- Drop unused TSL.qrc from sandbox.patch, add update-sandbox-patch.sh
+- Convert license to SPDX, declare bundled libcdoc and qtsingleapplication
+- Fix BuildRequires to match the Qt components used
+- Remove obsolete qesteidutil Obsoletes/Provides
+- Install KDE service menu where Dolphin 6 finds it
+- Validate AppStream metadata in %%check
+
+* Mon Dec 21 2026 Dmitri Smirnov <dmitri@smirnov.ee> - 4.11.2-1
+- Upstream release 4.11.2
+- Adjust to new top-level directory name in source tarball
+
+
 * Wed Oct 14 2026 Dmitri Smirnov <dmitri@smirnov.ee> - 4.11.1-2
 - Add a patch to fix build against openssl 4 (upstream patches submitted)
 
@@ -109,7 +140,7 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/ee.ria.qdigidoc4.des
 * Fri Jun 12 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 4.10.0-3
 - Rebuilt for openssl 4.0
 
-( Thu Jun 11 2026 Dmitri Smirnov <dmitri@smirnov.ee> 4.10.0-1
+* Thu Jun 11 2026 Dmitri Smirnov <dmitri@smirnov.ee> - 4.10.0-2
 - Switch to ecc keys to fix signing as recommended by upstream devs
 
 * Wed May 27 2026 Dmitri Smirnov <dmitri@smirnov.ee> 4.10.0-1

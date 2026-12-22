@@ -1,3 +1,4 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 # Header-only package
 %global debug_package %{nil}
@@ -7,7 +8,7 @@
 
 Name:          mingw-%{pkgname}
 Version:       3.20
-Release:       7%{?dist}
+Release:       8%{?dist}
 Summary:       MinGW Windows %{pkgname} library
 
 BuildArch:     noarch
@@ -27,6 +28,9 @@ BuildRequires: mingw32-gcc-c++
 BuildRequires: mingw64-filesystem
 BuildRequires: mingw64-gcc-c++
 
+BuildRequires: ucrt64-filesystem
+BuildRequires: ucrt64-gcc-c++
+
 
 %description
 MinGW Windows %{pkgname} library.
@@ -43,6 +47,13 @@ Summary:       MinGW Windows %{pkgname} library
 Summary:       MinGW Windows %{pkgname} library
 
 %description -n mingw64-%{pkgname}
+%{summary}.
+
+
+%package -n ucrt64-%{pkgname}
+Summary:       Ucrt Windows %{pkgname} library
+
+%description -n ucrt64-%{pkgname}
 %{summary}.
 
 
@@ -71,8 +82,17 @@ Summary:       MinGW Windows %{pkgname} library
 %{mingw64_libdir}/pkgconfig/DirectXMath.pc
 %{mingw64_datadir}/cmake/directxmath/
 
+%files -n ucrt64-%{pkgname}
+%license LICENSE
+%{ucrt64_includedir}/directxmath/
+%{ucrt64_libdir}/pkgconfig/DirectXMath.pc
+%{ucrt64_datadir}/cmake/directxmath/
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 3.20-8
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.20-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

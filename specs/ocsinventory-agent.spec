@@ -16,13 +16,13 @@
 %global debug_package %{nil}
 
 # Official release version
-%global official_version 2.10.5
+%global official_version 2.10.6
 
 Name:      ocsinventory-agent
 Summary:   Open Computer and Software Inventory Next Generation client
 
 Version:   %{official_version}
-Release:   3%{?dist}
+Release:   1%{?dist}
 
 Source0:   https://github.com/OCSInventory-NG/UnixAgent/releases/download/v%{official_version}/Ocsinventory-Unix-Agent-%{official_version}.tar.gz
 
@@ -319,6 +319,9 @@ find %{buildroot}%{perl_vendorlib}/Ocsinventory -type f \
 
 
 %changelog
+* Mon Dec 21 2026 Pat Riehecky - 2.10.6-1
+- Update to 2.10.6
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.10.5-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

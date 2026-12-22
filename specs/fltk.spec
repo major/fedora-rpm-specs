@@ -16,7 +16,7 @@
 
 Name:           fltk
 Version:        1.4.5
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        C++ user interface toolkit
 
 # see COPYING (or http://www.fltk.org/COPYING.php ) for exceptions details
@@ -32,6 +32,8 @@ Patch0:         fltk-cmake.patch
 Patch1:         fltk-1.4.4-fltk_config.patch
 # Fix cairo include
 Patch2:         fltk-cairo_h.patch
+# Patch for CVE-2026-116724 Fl_BMP_Image
+Patch3:         fltk-CVE-2026-116724.patch
 
 BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
@@ -366,6 +368,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/fluid.desktop
 
 
 %changelog
+* Mon Dec 21 2026 Richard Shaw <hobbes1069@gmail.com> - 1.4.5-3
+- Add patch to address CVE-2026-116724.
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.4.5-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,7 +1,7 @@
 Name:          hunspell-de
 Summary:       German hunspell dictionaries
 Version:       20261220
-Release:       1%{?dist}
+Release:       3%{?dist}
 
 License:       GPL-2.0-only OR GPL-3.0-only
 URL:           https://github.com/LibreOffice/dictionaries/tree/master/de
@@ -19,8 +19,13 @@ Requires:      %{name}-DE = %{version}-%{release}
 Requires:      %{name}-LI = %{version}-%{release}
 Requires:      %{name}-LU = %{version}-%{release}
 
+Obsoletes:      hunspell-de < 20261220-1
+
 %description
 German hunspell dictionaries.
+
+%files
+# metapackage, no files
 
 %define lang_subpkg(c:n:) \
 %define countrycode %{-c:%{-c*}}%{!-c:%{error:Country code not defined}} \
@@ -74,6 +79,12 @@ install -pm 0644 de_DE_frami.dic %{buildroot}%{_datadir}/hunspell/de_LU.dic
 
 
 %changelog
+* Mon Dec 21 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 20261220-3
+- Create metapackage
+
+* Mon Dec 21 2026 Sandro Mani <manisandro@gmail.com> - 20261220-2
+- Add Obsoletes:      hunspell-de < 20261220-1
+
 * Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 20261220-1
 - Switch to new upstream URL
 - Add regional subpackages (#2574116)

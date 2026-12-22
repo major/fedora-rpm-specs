@@ -1,10 +1,11 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 %global pkgname zstd
 
 Name:          mingw-%{pkgname}
 Version:       1.6.0
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       MinGW Windows %{pkgname} library
 
 BuildArch:     noarch
@@ -21,6 +22,9 @@ BuildRequires: mingw32-gcc-c++
 
 BuildRequires: mingw64-filesystem >= 95
 BuildRequires: mingw64-gcc-c++
+
+BuildRequires: ucrt64-filesystem >= 95
+BuildRequires: ucrt64-gcc-c++
 
 
 %description
@@ -41,6 +45,13 @@ Summary:       MinGW Windows %{pkgname} library
 %{summary}.
 
 
+%package -n ucrt64-%{pkgname}
+Summary:       Ucrt Windows %{pkgname} library
+
+%description -n ucrt64-%{pkgname}
+%{summary}.
+
+
 %{?mingw_debug_package}
 
 
@@ -51,6 +62,7 @@ Summary:       MinGW Windows %{pkgname} library
 %build
 MINGW32_CMAKE_ARGS="-DCMAKE_INSTALL_INCLUDEDIR=%{mingw32_includedir}/%{pkgname}" \
 MINGW64_CMAKE_ARGS="-DCMAKE_INSTALL_INCLUDEDIR=%{mingw64_includedir}/%{pkgname}" \
+UCRT64_CMAKE_ARGS="-DCMAKE_INSTALL_INCLUDEDIR=%{ucrt64_includedir}/%{pkgname}" \
 %mingw_cmake -DZSTD_BUILD_PROGRAMS=OFF -DZSTD_BUILD_STATIC=OFF ../build/cmake/
 %mingw_make_build
 
@@ -75,8 +87,19 @@ MINGW64_CMAKE_ARGS="-DCMAKE_INSTALL_INCLUDEDIR=%{mingw64_includedir}/%{pkgname}"
 %{mingw64_libdir}/pkgconfig/lib%{pkgname}.pc
 %{mingw64_includedir}/%{pkgname}/
 
+%files -n ucrt64-%{pkgname}
+%license COPYING
+%{ucrt64_bindir}/lib%{pkgname}.dll
+%{ucrt64_libdir}/lib%{pkgname}.dll.a
+%{ucrt64_libdir}/cmake/%{pkgname}/
+%{ucrt64_libdir}/pkgconfig/lib%{pkgname}.pc
+%{ucrt64_includedir}/%{pkgname}/
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 1.6.0-2
+- Enable ucrt64 package build
+
 * Thu Nov 26 2026 Sandro Mani <manisandro@gmail.com> - 1.6.0-1
 - Update to 1.6.0
 

@@ -22,7 +22,7 @@
 %global php_home     %{_datadir}/php
 
 Name:           php-%{pk_vendor}-%{pk_project}%{major}
-Version:        7.0.1
+Version:        7.0.2
 Release:        1%{?dist}
 Summary:        Diff implementation, version %{major}
 
@@ -32,7 +32,7 @@ URL:            https://github.com/%{gh_owner}/%{gh_project}
 Source0:        %{name}-%{version}.tgz
 Source1:        makesrc.sh
 # php-symfony* not available, only used for tests
-%global symfony_version 7.4.17
+%global symfony_version 7.4.27
 Source2:        https://github.com/symfony/process/archive/v%{symfony_version}/php-symfony-process-%{symfony_version}.tar.gz
 
 BuildArch:      noarch
@@ -40,9 +40,9 @@ BuildRequires:  php-fedora-autoloader-devel
 %if %{with tests}
 BuildRequires:  php(language) >= 8.3
 # from composer.json, "require-dev": {
-#        "phpunit/phpunit": "^12.5.33",
-#        "symfony/process": "^7.4.17"
-BuildRequires:  phpunit12  >= 12.5.33
+#        "phpunit/phpunit": "^12.5.50",
+#        "symfony/process": "^7.4.247"
+BuildRequires:  phpunit12  >= 12.5.50
 %endif
 
 # from composer.json
@@ -105,6 +105,9 @@ exit $ret
 
 
 %changelog
+* Mon Dec 21 2026 Remi Collet <remi@remirepo.net> - 7.0.2-1
+- update to 7.0.2
+
 * Wed Aug 26 2026 Remi Collet <remi@remirepo.net> - 7.0.1-1
 - update to 7.0.1
 

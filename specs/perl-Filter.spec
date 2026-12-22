@@ -7,7 +7,7 @@
 
 Name:           perl-Filter
 Epoch:          2
-Version:        1.66
+Version:        1.67
 Release:        1%{?dist}
 Summary:        Perl source filters
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -144,6 +144,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Mon Dec 21 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2:1.67-1
+- 1.67 bump (rhbz#2601839)
+
 * Thu Dec 03 2026 Jitka Plesnikova <jplesnik@redhat.com> - 2:1.66-1
 - 1.66 bump (rhbz#2590047)
 

@@ -1,9 +1,9 @@
-%global shortver 85
+%global shortver 86
 %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
 
 Name:		grass
-Version:	8.5.0
-Release:	4%{?dist}
+Version:	8.6.0
+Release:	1%{?dist}
 Summary:	GRASS GIS - Geographic Resources Analysis Support System
 
 %if 0%{?fedora} >= 33 || 0%{?rhel} >= 9
@@ -336,6 +336,9 @@ fi
 %{_libdir}/%{name}%{shortver}/include
 
 %changelog
+* Thu Dec 17 2026 Markus Neteler <neteler@mundialis.de> - 8.6.0-1
+- Update to GRASS 8.6.0 (BZ#2416357)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 8.5.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -249,6 +249,9 @@ rm %{buildroot}%{proton_datadir}/CMakeLists.txt
 %check
 
 %changelog
+* Wed Dec 16 2026 Hirotaka Wakabayashi <hiwkby@yahoo.com> - 0.41.1-2
+- Apply patch by astitcher
+
 * Wed Nov 11 2026 Hirotaka Wakabayashi <hiwkby@yahoo.com> - 0.41.1-1
 - Update to 0.41.1
 - Update proton.patch for python/proton/_events.py

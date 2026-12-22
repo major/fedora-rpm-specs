@@ -30,8 +30,6 @@ BuildRequires:  pkgconfig(wayland-client) >= 1.14
 BuildRequires:  pkgconfig(wayland-protocols) >= 1.39
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(hunspell)
-# FIXME: uim test fails "Didn't find our IM, can't parse outputs"
-# BuildRequires:  pkgconfig(uim)
 BuildRequires:  pkgconfig(dconf) >= 0.49
 BuildRequires:  /usr/bin/fzf
 BuildRequires:  /usr/bin/rst2man
@@ -43,6 +41,8 @@ BuildRequires:  libappstream-glib
 BuildRequires:  desktop-file-utils
 BuildRequires:  words
 BuildRequires:  systemd-rpm-macros
+
+Requires:  uim
 
 %description
 Stevia is an on screen keyboard (OSK) for Phosh.

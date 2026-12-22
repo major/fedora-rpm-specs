@@ -1,6 +1,6 @@
 # Fedora spec file for php-pecl-apcu
 #
-# SPDX-FileCopyrightText:  Copyright 2013-2025 Remi Collet
+# SPDX-FileCopyrightText:  Copyright 2013-2026 Remi Collet
 # SPDX-License-Identifier: CECILL-2.1
 # http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 #
@@ -18,13 +18,12 @@
 %global gh_vend    krakjoe
 %global gh_proj    %{pie_proj}
 %global forgeurl   https://github.com/%{gh_vend}/%{gh_proj}
-%global tag        v%{version}
 
 Name:           %{php_base}-pecl-apcu
 Summary:        APC User Cache
 License:        PHP-3.01
-Version:        5.1.28
-Release:        5%{?dist}
+Version:        5.2.0
+Release:        1%{?dist}
 %forgemeta
 URL:            %{forgeurl}
 
@@ -32,8 +31,6 @@ Source0:        %{forgesource}
 Source1:        %{pecl_name}.ini
 Source2:        %{pecl_name}-panel.conf
 Source3:        %{pecl_name}.conf.php
-
-Patch0:         php86.patch
 
 ExcludeArch:    %{ix86}
 
@@ -109,7 +106,6 @@ configuration, available on http://localhost/apcu-panel/
 
 %prep
 %forgesetup
-%patch -P0 -p1
 
 # Sanity check, really often broken
 extver=$(sed -n '/#define PHP_APCU_VERSION/{s/.* "//;s/".*$//;p}' php_apc.h)
@@ -151,14 +147,6 @@ install -D -m 644 -p %{SOURCE2} \
 install -D -m 644 -p %{SOURCE3} \
         %{buildroot}%{_sysconfdir}/apcu-panel/conf.php
 
-# Test & Documentation
-for i in $(grep 'role="test"' ../package.xml | sed -e 's/^.*name="//;s/".*$//')
-do install -Dpm 644 $i %{buildroot}%{pecl_testdir}/%{pecl_name}/$i
-done
-for i in $(grep 'role="doc"' ../package.xml | sed -e 's/^.*name="//;s/".*$//')
-do install -Dpm 644 $i %{buildroot}%{pecl_docdir}/%{pecl_name}/$i
-done
-
 
 %check
 %{__php} -n \
@@ -166,7 +154,6 @@ done
    -m | grep '^apcu$'
 
 # Upstream test suite
-TEST_PHP_EXECUTABLE=%{__php} \
 TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{pecl_name}.so" \
 %{__php} -n run-tests.php -q --show-diff
 
@@ -200,6 +187,9 @@ TEST_PHP_ARGS="-n -d extension=%{buildroot}%{php_extdir}/%{pecl_name}.so" \
 
 
 %changelog
+* Sun Dec 20 2026 Remi Collet <remi@remirepo.net> - 5.2.0-1
+- update to 5.2.0
+
 * Tue Dec 08 2026 Remi Collet <remi@remirepo.net> - 5.1.28-5
 - Rebuild for https://fedoraproject.org/wiki/Changes/php86
 - add upstream patches for PHP 8.6.0

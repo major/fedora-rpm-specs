@@ -2,7 +2,7 @@
 %global ibus_tables_dir %{_datadir}/ibus-table/tables
 %global ibus_icons_dir %{_datadir}/ibus-table/icons
 Name:           ibus-table-chinese
-Version:        1.8.15
+Version:        1.8.16
 Release:        %autorelease
 Summary:        Chinese input tables for IBus
 Summary(zh_CN): 中文码表输入法
@@ -312,9 +312,6 @@ make -C build-noarch install DESTDIR=%{buildroot}
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/metainfo
 cp metainfo/*.appdata.xml $RPM_BUILD_ROOT%{_datadir}/metainfo
 
-# We install document using doc 
-rm -fr %{buildroot}%{_docdir}/*
-
 %files
 %doc AUTHORS README ChangeLog COPYING
 
@@ -381,9 +378,13 @@ rm -fr %{buildroot}%{_docdir}/*
 
 %files wubi-haifeng
 %{_datadir}/metainfo/ibus-table-chinese-wubi-haifeng86.appdata.xml
-%doc tables/wubi-haifeng/COPYING tables/wubi-haifeng/README
+%{_datadir}/metainfo/ibus-table-chinese-wubi-haifeng98.appdata.xml
+%doc %{_docdir}/ibus-table-chinese/wubi-haifeng/COPYING
+%doc %{_docdir}/ibus-table-chinese/wubi-haifeng/README
 %{ibus_icons_dir}/wubi-haifeng86.*
+%{ibus_icons_dir}/wubi-haifeng98.*
 %{ibus_tables_dir}/wubi-haifeng86.db
+%{ibus_tables_dir}/wubi-haifeng98.db
 
 %files wubi-jidian
 %{_datadir}/metainfo/ibus-table-chinese-wubi-jidian86.appdata.xml

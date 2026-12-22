@@ -1,8 +1,9 @@
+%global mingw_build_ucrt64 1
 %?mingw_package_header
 
 Name:           mingw-pdcurses
 Version:        3.8
-Release:        17%{?dist}
+Release:        18%{?dist}
 Summary:        Curses library for MinGW
 
 License:        LicenseRef-Fedora-Public-Domain
@@ -21,6 +22,10 @@ BuildRequires:  mingw32-binutils
 BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-binutils
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-binutils
 
 # For applying patches.
 BuildRequires:  git
@@ -67,12 +72,27 @@ Note that ncurses is not available for MinGW / Windows.  Applications
 which need curses functionality can use this package, provided they
 don't use any of the extensions specific to ncurses.
 
+%package -n ucrt64-pdcurses
+Summary:        Curses library for Ucrt64
+
+%description -n ucrt64-pdcurses
+PDCurses is a public domain curses library for DOS, OS/2, Win32, X11
+and SDL, implementing most of the functions available in X/Open and
+System V R4 curses. It supports many compilers for these
+platforms. The X11 port lets you recompile existing text-mode curses
+programs to produce native X11 applications.
+
+Note that ncurses is not available for Ucrt / Windows.  Applications
+which need curses functionality can use this package, provided they
+don't use any of the extensions specific to ncurses.
+
 
 %prep
 %autosetup -S git_am -n PDCurses-%{version}
 
 cp -a wincon win32
 cp -a wincon win64
+cp -a wincon ucrt64
 
 %build
 pushd win32
@@ -90,6 +110,15 @@ make \
   LINK=%{mingw64_cc} \
   STRIP=%{mingw64_strip} \
   WINDRES=%{mingw64_windres} \
+  WIDE=Y UTF8=Y DLL=Y
+popd
+
+pushd ucrt64
+make \
+  CC=%{ucrt64_cc} \
+  LINK=%{ucrt64_cc} \
+  STRIP=%{ucrt64_strip} \
+  WINDRES=%{ucrt64_windres} \
   WIDE=Y UTF8=Y DLL=Y
 popd
 
@@ -112,6 +141,15 @@ install win64/pdcurses.a $RPM_BUILD_ROOT%{mingw64_libdir}/libpdcurses.dll.a
 install -m 0644 curses.h panel.h $RPM_BUILD_ROOT%{mingw64_includedir}
 
 
+mkdir -p $RPM_BUILD_ROOT%{ucrt64_bindir}
+mkdir -p $RPM_BUILD_ROOT%{ucrt64_libdir}
+mkdir -p $RPM_BUILD_ROOT%{ucrt64_includedir}
+
+install ucrt64/pdcurses.dll $RPM_BUILD_ROOT%{ucrt64_bindir}/pdcurses.dll
+install ucrt64/pdcurses.a $RPM_BUILD_ROOT%{ucrt64_libdir}/libpdcurses.dll.a
+install -m 0644 curses.h panel.h $RPM_BUILD_ROOT%{ucrt64_includedir}
+
+
 %files -n mingw32-pdcurses
 %{mingw32_bindir}/pdcurses.dll
 %{mingw32_libdir}/libpdcurses.dll.a
@@ -124,8 +162,17 @@ install -m 0644 curses.h panel.h $RPM_BUILD_ROOT%{mingw64_includedir}
 %{mingw64_includedir}/curses.h
 %{mingw64_includedir}/panel.h
 
+%files -n ucrt64-pdcurses
+%{ucrt64_bindir}/pdcurses.dll
+%{ucrt64_libdir}/libpdcurses.dll.a
+%{ucrt64_includedir}/curses.h
+%{ucrt64_includedir}/panel.h
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 3.8-18
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.8-17
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

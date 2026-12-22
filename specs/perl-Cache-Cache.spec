@@ -1,11 +1,11 @@
 Name:           perl-Cache-Cache
-Version:        1.08
-Release:        35%{?dist}
+Version:        2.00
+Release:        1%{?dist}
 Summary:        Generic cache interface and implementations
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Cache-Cache
 Source0:        https://cpan.metacpan.org/modules/by-module/Cache/Cache-Cache-%{version}.tar.gz
-Patch0:         Cache-Cache-1.08-Rewrite_from_SHA1_to_SHA.patch
+Patch0:         Cache-Cache-2.00-Rewrite_from_SHA1_to_SHA.patch
 BuildArch:      noarch
 # Build
 BuildRequires:  coreutils
@@ -26,7 +26,8 @@ BuildRequires:  perl(Storable)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(vars)
 # Test Suite
-# (no additional dependencies)
+BuildRequires:  perl(Cwd)
+BuildRequires:  perl(Test::More)
 # Dependencies
 # (no additional dependencies)
 
@@ -43,7 +44,7 @@ of the filesystem or shared memory.
 %setup -q -n Cache-Cache-%{version}
 
 # Bug #112967 for Cache-Cache: Digest::SHA1 -> Digest::SHA - https://rt.cpan.org/Public/Bug/Display.html?id=112967
-%patch -P0 -p1
+%patch -P0
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1
@@ -82,6 +83,20 @@ make test
 %{_mandir}/man3/Cache::SizeAwareSharedMemoryCache.3*
 
 %changelog
+* Mon Dec 21 2026 Paul Howarth <paul@city-fan.org> - 2.00-1
+- Update to 2.00 (rhbz#2603824)
+  - Security: FileCache no longer runs file names found in the cache tree as
+    shell commands (CVE-2026-151779)
+  - FileCache ignores files it didn't write, and never follows symlinks while
+    walking the cache tree
+  - Incompatible: FileCache's default directory_umask is now 077, not 000, and
+    FileCache refuses to use a cache directory that other users could write to;
+    a second account using the default cache_root will now get an exception, so
+    give each account its own cache_root, or share one deliberately with a
+    directory_umask like 002 (see the docs)
+  - Existing cache directories that are too permissive for the umask are
+    tightened in place on first use
+
 * Thu Oct  8 2026 Paul Howarth <paul@city-fan.org> - 1.08-35
 - Use %%{make_build} and %%{make_install}
 

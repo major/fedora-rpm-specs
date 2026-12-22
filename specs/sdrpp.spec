@@ -4,11 +4,12 @@
 
 Name:           sdrpp
 Version:        1.2.1
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        SDRPlusPlus bloat-free SDR receiver software
 
-# Automatically converted from old format: GPLv3 and MIT and WTFPL and Public Domain - review is highly recommended.
-License:        GPL-3.0-only AND LicenseRef-Callaway-MIT AND WTFPL AND LicenseRef-Callaway-Public-Domain
+# License clarification requested
+# https://github.com/AlexandreRouma/SDRPlusPlus/issues/1843
+License:        GPL-3.0-only AND MIT AND WTFPL AND Public-Domain
 URL:            https://github.com/AlexandreRouma/SDRPlusPlus/
 Source0:        https://github.com/AlexandreRouma/SDRPlusPlus/archive/%{commit}/%{name}-%{version}.tar.gz
 Source1:        org.sdrpp.SDRPlusPlus.metainfo.xml
@@ -182,6 +183,9 @@ appstream-util validate-relax \
 
 
 %changelog
+* Mon Dec 21 2026 Nicolas Chauvet <kwizart@gmail.com> - 1.2.1-12
+- Clarify existing license and request clarification
+
 * Sun Dec 20 2026 Richard Shaw <hobbes1069@gmail.com> - 1.2.1-11
 - Rebuild for codec2 1.3.0.
 

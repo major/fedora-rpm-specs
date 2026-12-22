@@ -1,8 +1,9 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 Name:           mingw-orc
 Version:        0.4.40
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Cross compiled Oil Run-time Compiler
 
 # Automatically converted from old format: BSD - review is highly recommended.
@@ -15,8 +16,10 @@ BuildArch:      noarch
 BuildRequires:  meson
 BuildRequires:  mingw32-filesystem
 BuildRequires:  mingw64-filesystem
+BuildRequires:  ucrt64-filesystem
 BuildRequires:  mingw32-gcc
 BuildRequires:  mingw64-gcc
+BuildRequires:  ucrt64-gcc
 
 %description
 Orc is a library and set of tools for compiling and executing
@@ -54,6 +57,21 @@ Requires:       mingw64-orc = %{version}-%{release}
 Requires:       pkgconfig
 
 %description -n mingw64-orc-compiler
+The Orc compiler, to produce optimized code.
+
+# Ucrt64
+%package -n ucrt64-orc
+Summary: %{summary}
+
+%description -n ucrt64-orc
+Cross compiled Oil Run-time Compiler.
+
+%package -n ucrt64-orc-compiler
+Summary:        Orc compiler
+Requires:       ucrt64-orc = %{version}-%{release}
+Requires:       pkgconfig
+
+%description -n ucrt64-orc-compiler
 The Orc compiler, to produce optimized code.
 
 %{?mingw_debug_package}
@@ -104,8 +122,27 @@ The Orc compiler, to produce optimized code.
 %files -n mingw64-orc-compiler
 %{mingw64_bindir}/orcc.exe
 
+# Ucrt64
+%files -n ucrt64-orc
+%license COPYING
+%doc README
+%{ucrt64_bindir}/liborc-0.4-0.dll
+%{ucrt64_bindir}/liborc-test-0.4-0.dll
+%{ucrt64_bindir}/orc-bugreport.exe
+%{ucrt64_includedir}/orc-0.4/
+%{ucrt64_libdir}/liborc-0.4.dll.a
+%{ucrt64_libdir}/liborc-test-0.4.dll.a
+%{ucrt64_libdir}/pkgconfig/orc-0.4.pc
+%{ucrt64_libdir}/pkgconfig/orc-test-0.4.pc
+
+%files -n ucrt64-orc-compiler
+%{ucrt64_bindir}/orcc.exe
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 0.4.40-6
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.40-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

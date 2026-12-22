@@ -1,7 +1,7 @@
 Name:           perl-Module-CoreList
 # Epoch to compete with perl.spec
 Epoch:          1
-Version:        5.20261119
+Version:        5.20261221
 Release:        1%{?dist}
 Summary:        What modules are shipped with versions of perl
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -105,6 +105,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Mon Dec 21 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1:5.20261221-1
+- 5.20261221 bump (rhbz#2603836)
+
 * Tue Nov 24 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1:5.20261119-1
 - 5.20261119 bump (rhbz#2577038)
 

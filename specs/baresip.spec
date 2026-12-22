@@ -1,7 +1,7 @@
 Summary:        Modular SIP user-agent with audio and video support
 Name:           baresip
 Version:        4.14.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        BSD-3-Clause
 URL:            https://github.com/baresip/baresip
 Source0:        https://github.com/baresip/baresip/archive/v%{version}/%{name}-%{version}.tar.gz
@@ -615,6 +615,9 @@ gtk-update-icon-cache --force %{_datadir}/icons/Adwaita &>/dev/null || :
 %{_libdir}/%{name}/modules/x11.so
 
 %changelog
+* Mon Dec 21 2026 Richard Shaw <hobbes1069@gmail.com> - 4.14.0-2
+- Rebuild for codec2 again to replace more recent Rawhide build.
+
 * Sun Dec 20 2026 Robert Scheck <robert@fedoraproject.org> 4.14.0-1
 - Upgrade to 4.14.0 (#2594234)
 - Add experimental patches to (hopefully) fix various GTK+ issues

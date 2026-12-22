@@ -1,5 +1,5 @@
 Name:           python-pydantic-graph
-Version:        2.82.0
+Version:        2.83.0
 Release:        %autorelease
 Summary:        Graph and state machine library
 

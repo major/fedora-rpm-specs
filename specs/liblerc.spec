@@ -1,8 +1,8 @@
-%bcond_without mingw
+%bcond mingw %[0%{?rhel} < 11]
 
 Name:           liblerc
 Version:        4.3.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Library for Limited Error Raster Compression
 
 License:        Apache-2.0
@@ -115,6 +115,9 @@ sed -i 's/\r$//' NOTICE README.md doc/MORE.md
 
 
 %changelog
+* Mon Dec 21 2026 Cole Robinson <crobinso@redhat.com> - 4.3.1-2
+- Disable mingw on RHEL
+
 * Thu Dec 10 2026 Sandro Mani <manisandro@gmail.com> - 4.3.1-1
 - Update to 4.3.1
 

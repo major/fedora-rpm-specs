@@ -279,9 +279,9 @@ BuildRequires: kf6-kio-devel
 BuildRequires: kf6-kwindowsystem-devel
 %endif
 
-%if 0%{?fedora} >= 46
+%if 0%{?fedora} >= 46 || 0%{?rhel} > 10
 BuildRequires: pkgconfig(liborcus-0.22)
-%elif 0%{?fedora} || 0%{?rhel} > 10
+%elif 0%{?fedora}
 BuildRequires: pkgconfig(liborcus-0.21)
 %else
 BuildRequires: pkgconfig(liborcus-0.20)

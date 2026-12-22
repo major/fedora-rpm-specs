@@ -2,14 +2,13 @@
 
 Name:           free42
 Epoch:          1
-Version:        3.3.12
+Version:        3.5.6
 Release:        %autorelease
-License:        GPL-2.0-only AND BSD-3-Clause
+License:        (GPL-2.0-only OR GPL-3.0-only) AND BSD-3-Clause AND MIT
 Summary:        42S Calculator Simulator
 URL:            https://www.thomasokken.com/free42/
 Source:         https://www.thomasokken.com/free42/upstream/free42-nologo-%{version}.tgz
-Patch0:         free42-makefile.patch
-Patch1:         free42-intel-lib-arches.patch
+Patch:          free42-makefile.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  gtk3-devel
@@ -18,6 +17,8 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
 BuildRequires:  make
 
+Provides:       bundled(decNumber) = 3.68
+# only a small subset is used in conjuction with decNumber
 Provides:       bundled(IntelRDFPMathLib) = 2.1
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
@@ -34,8 +35,8 @@ Free42 is a complete re-implementation of the 42S calculator and the
 cd gtk
 # inteldecimal F128_CFLAGS uses this instead of CFLAGS
 export CFLAGS_OPT="%{optflags}"
-# make fails when using %{?_smp_mflags}
-make BCD_MATH=1 AUDIO_ALSA=1
+# make fails when using %%{?_smp_mflags}
+make FP_DECNUM=1 AUDIO_ALSA=1
 
 cat <<EOF >%{app_id}.desktop
 [Desktop Entry]
@@ -77,7 +78,7 @@ cat <<EOF >%{app_id}.appdata.xml
 EOF
 
 %install
-install -D -p -m 755 gtk/free42dec %{buildroot}%{_bindir}/free42dec
+install -D -p -m 755 gtk/free42dec-decnum %{buildroot}%{_bindir}/free42dec
 install -D -p -m 644 gtk/icon-48x48.png %{buildroot}%{_datadir}/icons/hicolor/48x48/apps/%{name}.png
 install -D -p -m 644 gtk/icon-128x128.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/%{name}.png
 install -D -p -m 644 gtk/%{app_id}.desktop %{buildroot}%{_datadir}/applications/%{app_id}.desktop
@@ -89,7 +90,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{app_id}.appd
 
 %files
 %doc CREDITS HISTORY README
-%license COPYING gtk/IntelRDFPMathLib20U1/eula.txt
+%license GPLv2 GPLv3
 %{_bindir}/free42dec
 %{_datadir}/applications/%{app_id}.desktop
 %{_datadir}/icons/hicolor/*/*/%{name}.png

@@ -1,8 +1,8 @@
-%bcond_without mingw
+%bcond mingw %[0%{?rhel} < 11]
 
 Name:     inih
 Version:  63
-Release:  1%{?dist}
+Release:  2%{?dist}
 Summary:  Simple INI file parser library
 
 License:  BSD-3-Clause
@@ -63,10 +63,9 @@ BuildArch:     noarch
 
 %description -n mingw64-%{name}
 MinGW Windows %{name} library.
-%endif
-
 
 %{?mingw_debug_package}
+%endif
 
 
 %prep
@@ -87,9 +86,9 @@ MinGW Windows %{name} library.
 %meson_install
 %if %{with mingw}
 %mingw_ninja_install
-%endif
 
 %{?mingw_debug_install_post}
+%endif
 
 
 %files
@@ -133,6 +132,9 @@ MinGW Windows %{name} library.
 
 
 %changelog
+* Mon Dec 21 2026 Cole Robinson <crobinso@redhat.com> - 63-2
+- Disable mingw on RHEL
+
 * Mon Nov 02 2026 Sandro Mani <manisandro@gmail.com> - 63-1
 - Update to 63
 

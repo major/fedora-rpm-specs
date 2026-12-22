@@ -1,7 +1,13 @@
+%bcond mingw %[0%{?rhel} < 11]
+
+%if %{with mingw}
+%global mingw_build_ucrt64 1
+%endif
+
 Name:          giflib
 Summary:       A library and utilities for processing GIFs
 Version:       6.1.3
-Release:       3%{?dist}
+Release:       5%{?dist}
 
 License:       MIT
 URL:           http://www.sourceforge.net/projects/%{name}/
@@ -22,11 +28,16 @@ Patch4:        CVE-2026-26740.patch
 BuildRequires: cmake
 BuildRequires: gcc
 
+%if %{with mingw}
 BuildRequires: mingw32-filesystem
 BuildRequires: mingw32-gcc
 
 BuildRequires: mingw64-filesystem
 BuildRequires: mingw64-gcc
+
+BuildRequires: ucrt64-filesystem
+BuildRequires: ucrt64-gcc
+%endif
 
 
 %description
@@ -50,6 +61,7 @@ Requires:      %{name}%{?_isa} = %{version}-%{release}
 The giflib-utils package contains various programs for manipulating GIF
 format image files.
 
+%if %{with mingw}
 %package -n mingw32-%{name}
 Summary:       MinGW Windows %{name} library
 Obsoletes:     mingw32-%{name}-static
@@ -86,7 +98,25 @@ BuildArch:     noarch
 %{summary}.
 
 
+%package -n ucrt64-%{name}
+Summary:       Ucrt Windows %{name} library
+BuildArch:     noarch
+
+%description -n ucrt64-%{name}
+%{summary}.
+
+
+%package -n ucrt64-%{name}-tools
+Summary:       Tools for the Ucrt Windows %{name} library
+Requires:      ucrt64-%{name} = %{version}-%{release}
+BuildArch:     noarch
+
+%description -n ucrt64-%{name}-tools
+%{summary}.
+
+
 %{?mingw_debug_package}
+%endif
 
 
 %prep
@@ -98,19 +128,24 @@ cp -a %{SOURCE1} .
 %cmake
 %cmake_build
 
+%if %{with mingw}
 # MinGW build
 %mingw_cmake
 %mingw_make_build
+%endif
 
 
 %install
 %cmake_install
+%if %{with mingw}
 %mingw_make_install
 rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{ucrt64_mandir}
 
 
 %mingw_debug_install_post
+%endif
 
 
 %files
@@ -128,6 +163,7 @@ rm -rf %{buildroot}%{mingw64_mandir}
 %{_bindir}/gif*
 %{_mandir}/man1/*.1*
 
+%if %{with mingw}
 %files -n mingw32-%{name}
 %license COPYING
 %{mingw32_bindir}/libgif-7.dll
@@ -148,8 +184,25 @@ rm -rf %{buildroot}%{mingw64_mandir}
 %files -n mingw64-%{name}-tools
 %{mingw64_bindir}/*.exe
 
+%files -n ucrt64-%{name}
+%license COPYING
+%{ucrt64_bindir}/libgif-7.dll
+%{ucrt64_includedir}/gif_lib.h
+%{ucrt64_includedir}/gif_getarg.h
+%{ucrt64_libdir}/libgif.dll.a
+
+%files -n ucrt64-%{name}-tools
+%{ucrt64_bindir}/*.exe
+%endif
+
 
 %changelog
+* Mon Dec 21 2026 Cole Robinson <crobinso@redhat.com> - 6.1.3-5
+- Disable mingw on RHEL 11+
+
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 6.1.3-4
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 6.1.3-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

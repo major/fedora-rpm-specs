@@ -1,6 +1,6 @@
 Name:           perl-Class-XSAccessor
-Version:        1.19
-Release:        42%{?dist}
+Version:        1.20
+Release:        1%{?dist}
 Summary:        Generate fast XS accessors without run-time compilation
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Class-XSAccessor
@@ -23,9 +23,17 @@ BuildRequires:  perl(XSLoader)
 # Tests:
 BuildRequires:  perl(constant)
 BuildRequires:  perl(Data::Dumper)
+BuildRequires:  perl(Hash::Util)
+BuildRequires:  perl(overload)
+BuildRequires:  perl(Scalar::Util)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(threads)
+BuildRequires:  perl(Tie::Array)
+BuildRequires:  perl(Tie::Hash)
 BuildRequires:  perl(Time::HiRes)
+# Optional tests:
+BuildRequires:  perl(Hash::Util::FieldHash)
+BuildRequires:  perl(mro)
 # Dependencies:
 
 # Do not require private module
@@ -42,6 +50,8 @@ internal representation.
 %package tests
 Summary:        Tests for %{name}
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       perl(Hash::Util::FieldHash)
+Requires:       perl(mro)
 Requires:       perl-Test-Harness
 
 %description tests
@@ -79,7 +89,7 @@ export HARNESS_OPTIONS=j$(perl -e 'if ($ARGV[0] =~ /.*-j([0-9][0-9]*).*/) {print
 make test
 
 %files
-%doc Changes README
+%doc Changes README README.md
 %{perl_vendorarch}/auto/*
 %{perl_vendorarch}/Class*
 %{_mandir}/man3/Class::*
@@ -88,6 +98,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Mon Dec 21 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.20-1
+- 1.20 bump (rhbz#2603633)
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.19-42
 - Perl 5.44 rebuild
 

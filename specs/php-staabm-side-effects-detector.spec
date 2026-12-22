@@ -1,6 +1,6 @@
 # remirepo/fedora spec file for php-staabm-side-effects-detector
 #
-# SPDX-FileCopyrightText:  Copyright 2024 Remi Collet
+# SPDX-FileCopyrightText:  Copyright 2024-2026 Remi Collet
 # SPDX-License-Identifier: CECILL-2.1
 # http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 #
@@ -9,8 +9,6 @@
 
 %bcond_without       tests
 
-%global gh_commit    d8334211a140ce329c13726d4a715adbddd0a163
-%global gh_short     %(c=%{gh_commit}; echo ${c:0:7})
 %global gh_owner     staabm
 %global gh_project   side-effects-detector
 %global php_home     %{_datadir}/php
@@ -18,14 +16,14 @@
 %global ns_project   SideEffectsDetector
 
 Name:           php-%{gh_owner}-%{gh_project}
-Version:        1.0.5
-Release:        5%{?dist}
+Version:        1.0.6
+Release:        1%{?dist}
 Summary:        A static analysis tool to detect side effects in PHP code
 
 License:        MIT
 URL:            https://github.com/%{gh_owner}/%{gh_project}
 # git snapshot to get everything, despite .gitattributes
-Source0:        %{name}-%{version}-%{gh_short}.tgz
+Source0:        %{name}-%{version}.tgz
 Source1:        makesrc.sh
 
 BuildArch:      noarch
@@ -72,7 +70,7 @@ Autoloader: %{php_home}/%{ns_owner}/%{ns_project}/autoload.php
 
 
 %prep
-%setup -q -n %{gh_project}-%{gh_commit}
+%setup -q -n %{gh_project}-%{version}
 
 
 %build
@@ -95,7 +93,7 @@ require_once '%{buildroot}%{php_home}/%{ns_owner}/%{ns_project}/autoload.php';
 EOF
 
 ret=0
-for cmd in php php81 php82 php83 php84; do
+for cmd in php php83 php84 php85 php86; do
   if which $cmd; then
     $cmd %{_bindir}/phpunit9 --no-coverage || ret=1
   fi
@@ -115,6 +113,9 @@ exit $ret
 
 
 %changelog
+* Mon Dec 21 2026 Remi Collet <remi@remirepo.net> - 1.0.6-1
+- update to 1.0.6
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.5-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

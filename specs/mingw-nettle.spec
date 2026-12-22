@@ -1,8 +1,10 @@
+%global mingw_build_ucrt64 1
+
 %{?mingw_package_header}
 
 Name:           mingw-nettle
 Version:        3.10.2
-Release:        4%{?dist}
+Release:        5%{?dist}
 
 Summary: MinGW package for nettle cryptographic library
 # Automatically converted from old format: LGPLv3+ or GPLv2+ - review is highly recommended.
@@ -21,14 +23,19 @@ BuildArch:      noarch
 BuildRequires: make
 BuildRequires:  mingw32-filesystem >= 95
 BuildRequires:  mingw64-filesystem >= 95
+BuildRequires:  ucrt64-filesystem >= 95
 BuildRequires:  mingw32-gcc
 BuildRequires:  mingw64-gcc
+BuildRequires:  ucrt64-gcc
 BuildRequires:  mingw32-binutils
 BuildRequires:  mingw64-binutils
+BuildRequires:  ucrt64-binutils
 BuildRequires:  mingw32-gmp
 BuildRequires:  mingw64-gmp
+BuildRequires:  ucrt64-gmp
 BuildRequires:  mingw32-openssl
 BuildRequires:  mingw64-openssl
+BuildRequires:  ucrt64-openssl
 
 BuildRequires:  autoconf, automake
 BuildRequires:  gcc
@@ -67,6 +74,18 @@ languages (C++, Python, Pike, ...), in applications like LSH or GNUPG,
 or even in kernel space.
 
 
+# Ucrt64
+%package -n ucrt64-nettle
+Summary: Ucrt package for nettle cryptographic library
+
+
+%description -n ucrt64-nettle
+Nettle is a cryptographic library that is designed to fit easily in
+more or less any context: In crypto toolkits for object-oriented
+languages (C++, Python, Pike, ...), in applications like LSH or GNUPG,
+or even in kernel space.
+
+
 %?mingw_debug_package
 
 
@@ -88,10 +107,13 @@ autoreconf -ifv
 # Clean out files that should not be part of the rpm.
 rm -f $RPM_BUILD_ROOT%{mingw32_libdir}/libnettle.a
 rm -f $RPM_BUILD_ROOT%{mingw64_libdir}/libnettle.a
+rm -f $RPM_BUILD_ROOT%{ucrt64_libdir}/libnettle.a
 rm -f $RPM_BUILD_ROOT%{mingw32_libdir}/libhogweed.a
 rm -f $RPM_BUILD_ROOT%{mingw64_libdir}/libhogweed.a
+rm -f $RPM_BUILD_ROOT%{ucrt64_libdir}/libhogweed.a
 rm -rf $RPM_BUILD_ROOT%{mingw32_infodir}/
 rm -rf $RPM_BUILD_ROOT%{mingw64_infodir}/
+rm -rf $RPM_BUILD_ROOT%{ucrt64_infodir}/
 
 
 # Win32
@@ -131,8 +153,29 @@ rm -rf $RPM_BUILD_ROOT%{mingw64_infodir}/
 %dir %{mingw64_includedir}/nettle
 %{mingw64_includedir}/nettle/*.h
 
+# Ucrt64
+%files -n ucrt64-nettle
+%doc README
+%license COPYINGv2 COPYING.LESSERv3
+%{ucrt64_bindir}/nettle-hash.exe
+%{ucrt64_bindir}/nettle-lfib-stream.exe
+%{ucrt64_bindir}/nettle-pbkdf2.exe
+%{ucrt64_bindir}/pkcs1-conv.exe
+%{ucrt64_bindir}/sexp-conv.exe
+%{ucrt64_bindir}/libnettle-8.dll
+%{ucrt64_bindir}/libhogweed-6.dll
+%{ucrt64_libdir}/libnettle.dll.a
+%{ucrt64_libdir}/libhogweed.dll.a
+%{ucrt64_libdir}/pkgconfig/nettle.pc
+%{ucrt64_libdir}/pkgconfig/hogweed.pc
+%dir %{ucrt64_includedir}/nettle
+%{ucrt64_includedir}/nettle/*.h
+
 
 %changelog
+* Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 3.10.2-5
+- Enable ucrt64 package build
+
 * Thu Nov 05 2026 Jakub Jelen <jjelen@redhat.com> - 3.10.2-4
 - Verify upstream source signatures with openpgpverify
 

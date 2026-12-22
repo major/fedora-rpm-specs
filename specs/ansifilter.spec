@@ -1,5 +1,5 @@
 %global forgeurl https://gitlab.com/saalen/ansifilter
-Version:        2.24
+Version:        2.25
 %forgemeta
 
 %bcond_without  gui
@@ -22,9 +22,10 @@ Source0:        http://andre-simon.de/zip/%{name}-%{version}.tar.bz2
 Source1:        http://andre-simon.de/zip/%{name}-%{version}.tar.bz2.asc
 Source2:        ansifilter.gpg
 %if %{with gui}
-Source3:        ansifilter.desktop
-Source4:        http://www.andre-simon.de/img/af_icon.png
+Source3:        http://www.andre-simon.de/img/af_icon.png
 %endif
+# Upstream ships io.gitlab.saalen.ansifilter.desktop in the tarball since 2.25;
+# no separate Source needed for the desktop file.
 ExcludeArch:    %{ix86}
 
 BuildRequires:  desktop-file-utils
@@ -84,8 +85,10 @@ popd
     INSTALL_DATA="install -p -m644" \
     INSTALL_PROGRAM="install -p -m755" \
     DESTDIR=%{buildroot}
-desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{S:3}
-install -pDm644 %{S:4} %{buildroot}%{_datadir}/pixmaps/%{name}.png
+# Upstream 2.25 ships its own .desktop (io.gitlab.saalen.ansifilter.desktop)
+# installed via `make install-gui`.
+install -pDm644 %{S:3} %{buildroot}%{_datadir}/pixmaps/%{name}.png
+desktop-file-validate %{buildroot}%{_datadir}/applications/io.gitlab.saalen.ansifilter.desktop
 %endif
 
 # Use %%doc and %%license to handle docs.
@@ -108,7 +111,7 @@ bash src/ci_test.sh
 %doc ChangeLog.adoc README.adoc
 %license COPYING
 %{_bindir}/ansifilter-gui
-%{_datadir}/applications/%{name}.desktop
+%{_datadir}/applications/io.gitlab.saalen.ansifilter.desktop
 %{_datadir}/pixmaps/ansifilter.*
 %endif
 

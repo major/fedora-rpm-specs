@@ -1,8 +1,9 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 Name:           mingw-pixman
 Version:        0.46.4
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        MinGW Windows Pixman library
 
 License:        MIT
@@ -22,6 +23,11 @@ BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-binutils
 BuildRequires:  mingw64-libgomp
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-binutils
+BuildRequires:  ucrt64-libgomp
 
 BuildRequires:  gcc
 BuildRequires:  meson
@@ -58,6 +64,20 @@ Summary:        Static version of the cross compiled Pixman library
 Requires:       mingw64-pixman = %{version}-%{release}
 
 %description -n mingw64-pixman-static
+Static version of the cross compiled Pixman library.
+
+# Ucrt64
+%package -n ucrt64-pixman
+Summary:        Ucrt Windows Pixman library
+
+%description -n ucrt64-pixman
+Ucrt Windows Pixman library.
+
+%package -n ucrt64-pixman-static
+Summary:        Static version of the cross compiled Pixman library
+Requires:       ucrt64-pixman = %{version}-%{release}
+
+%description -n ucrt64-pixman-static
 Static version of the cross compiled Pixman library.
 
 
@@ -100,8 +120,22 @@ Static version of the cross compiled Pixman library.
 %files -n mingw64-pixman-static
 %{mingw64_libdir}/libpixman-1.a
 
+# Ucrt64
+%files -n ucrt64-pixman
+%license COPYING
+%{ucrt64_bindir}/libpixman-1-0.dll
+%{ucrt64_includedir}/pixman-1
+%{ucrt64_libdir}/libpixman-1.dll.a
+%{ucrt64_libdir}/pkgconfig/pixman-1.pc
+
+%files -n ucrt64-pixman-static
+%{ucrt64_libdir}/libpixman-1.a
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 0.46.4-4
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.46.4-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

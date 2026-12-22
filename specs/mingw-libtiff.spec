@@ -1,9 +1,10 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 Summary:        MinGW Windows port of the LibTIFF library
 Name:           mingw-libtiff
 Version:        4.7.2
-Release:        2%{?dist}
+Release:        3%{?dist}
 License:        libtiff
 URL:            http://www.simplesystems.org/libtiff/
 Source:         https://download.osgeo.org/libtiff/tiff-%{version}.tar.xz
@@ -24,6 +25,13 @@ BuildRequires:  mingw64-filesystem
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-gcc-c++
 BuildRequires:  mingw64-binutils
+
+BuildRequires:  ucrt64-zlib
+BuildRequires:  ucrt64-libjpeg-turbo
+BuildRequires:  ucrt64-filesystem
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-gcc-c++
+BuildRequires:  ucrt64-binutils
 
 
 %description
@@ -76,6 +84,26 @@ Requires:       mingw64-libtiff = %{version}-%{release}
 %description -n mingw64-libtiff-static
 Static version of the MinGW Windows LibTIFF library.
 
+# Ucrt64
+%package -n ucrt64-libtiff
+Summary:        Ucrt Windows port of the LibTIFF library
+
+%description -n ucrt64-libtiff
+The libtiff package contains a library of functions for manipulating
+TIFF (Tagged Image File Format) image format files.  TIFF is a widely
+used file format for bitmapped images.  TIFF files usually end in the
+.tif extension and they are often quite large.
+
+The libtiff package should be installed if you need to manipulate TIFF
+format image files.
+
+%package -n ucrt64-libtiff-static
+Summary:        Static version of the Ucrt Windows LibTIFF library
+Requires:       ucrt64-libtiff = %{version}-%{release}
+
+%description -n ucrt64-libtiff-static
+Static version of the Ucrt Windows LibTIFF library.
+
 
 %{?mingw_debug_package}
 
@@ -87,6 +115,7 @@ Static version of the MinGW Windows LibTIFF library.
 %build
 export MINGW32_CFLAGS="%{mingw32_cflags} -fno-strict-aliasing"
 export MINGW64_CFLAGS="%{mingw64_cflags} -fno-strict-aliasing"
+export UCRT64_CFLAGS="%{ucrt64_cflags} -fno-strict-aliasing"
 %mingw_configure --enable-static --enable-shared --enable-ld-version-script
 %mingw_make %{?_smp_mflags}
 
@@ -99,10 +128,13 @@ rm -rf %{buildroot}%{mingw32_datadir}/doc
 rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw64_datadir}/doc
 rm -rf %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{ucrt64_datadir}/doc
+rm -rf %{buildroot}%{ucrt64_mandir}
 
 # remove binaries
 rm -f %{buildroot}%{mingw32_bindir}/*.exe
 rm -f %{buildroot}%{mingw64_bindir}/*.exe
+rm -f %{buildroot}%{ucrt64_bindir}/*.exe
 
 # Drop all .la files
 find %{buildroot} -name "*.la" -delete
@@ -138,8 +170,26 @@ find %{buildroot} -name "*.la" -delete
 %{mingw64_libdir}/libtiff.a
 %{mingw64_libdir}/libtiffxx.a
 
+# Ucrt64
+%files -n ucrt64-libtiff
+%doc README.md RELEASE-DATE VERSION TODO ChangeLog
+%license LICENSE.md
+%{ucrt64_bindir}/libtiff-6.dll
+%{ucrt64_bindir}/libtiffxx-6.dll
+%{ucrt64_includedir}/*
+%{ucrt64_libdir}/libtiff.dll.a
+%{ucrt64_libdir}/libtiffxx.dll.a
+%{ucrt64_libdir}/pkgconfig/libtiff-4.pc
+
+%files -n ucrt64-libtiff-static
+%{ucrt64_libdir}/libtiff.a
+%{ucrt64_libdir}/libtiffxx.a
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 4.7.2-3
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.7.2-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

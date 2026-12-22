@@ -1,5 +1,5 @@
 Name:           perl-Crypt-OpenSSL-X509
-Version:        2.1.5
+Version:        2.1.6
 Release:        1%{?dist}
 Summary:        Perl interface to OpenSSL for X509
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -59,6 +59,9 @@ make test
 %{_mandir}/man3/Crypt::OpenSSL::X509.3pm*
 
 %changelog
+* Mon Dec 21 2026 Xavier Bachelot <xavier@bachelot.org> - 2.1.6-1
+- Update to 2.1.6 (RHBZ#2596477)
+
 * Mon Aug 10 2026 Xavier Bachelot <xavier@bachelot.org> - 2.1.5-1
 - Update to 2.1.5 (RHBZ#2512792)
 

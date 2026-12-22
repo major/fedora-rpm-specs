@@ -1,8 +1,9 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 Name:           mingw-jasper
 Version:        4.2.9
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MinGW Windows Jasper library
 
 License:        JasPer-2.0
@@ -28,6 +29,10 @@ BuildRequires:  mingw32-libjpeg
 BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-libjpeg
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-libjpeg
 
 
 %description
@@ -64,6 +69,21 @@ Requires:       mingw64-jasper = %{version}-%{release}
 Static version of the MinGW Windows Jasper library.
 
 
+%package -n ucrt64-jasper
+Summary:        Ucrt Windows Jasper library
+
+%description -n ucrt64-jasper
+Ucrt Windows Jasper library.
+
+
+%package -n ucrt64-jasper-static
+Summary:        Static version of the Ucrt Windows Jasper library
+Requires:       ucrt64-jasper = %{version}-%{release}
+
+%description -n ucrt64-jasper-static
+Static version of the Ucrt Windows Jasper library.
+
+
 %{?mingw_debug_package}
 
 
@@ -88,10 +108,13 @@ MINGW_BUILDDIR_SUFFIX=-shared %mingw_make_install
 # Remove documentation
 rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{ucrt64_mandir}
 rm -rf %{buildroot}%{mingw32_docdir}
 rm -rf %{buildroot}%{mingw64_docdir}
+rm -rf %{buildroot}%{ucrt64_docdir}
 rmdir %{buildroot}%{mingw32_datadir}
 rmdir %{buildroot}%{mingw64_datadir}
+rmdir %{buildroot}%{ucrt64_datadir}
 
 
 %files -n mingw32-jasper
@@ -120,8 +143,24 @@ rmdir %{buildroot}%{mingw64_datadir}
 %files -n mingw64-jasper-static
 %{mingw64_libdir}/libjasper.a
 
+%files -n ucrt64-jasper
+%license COPYRIGHT.txt LICENSE.txt
+%{ucrt64_bindir}/imgcmp.exe
+%{ucrt64_bindir}/imginfo.exe
+%{ucrt64_bindir}/jasper.exe
+%{ucrt64_bindir}/libjasper-7.dll
+%{ucrt64_libdir}/libjasper.dll.a
+%{ucrt64_libdir}/pkgconfig/jasper.pc
+%{ucrt64_includedir}/jasper/
+
+%files -n ucrt64-jasper-static
+%{ucrt64_libdir}/libjasper.a
+
 
 %changelog
+* Mon Dec 21 2026 Daniel P. Berrangé <berrange@redhat.com> - 4.2.9-3
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.2.9-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

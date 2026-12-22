@@ -1,6 +1,6 @@
 Name:           perl-Archive-Zip
-Version:        1.68
-Release:        19%{?dist}
+Version:        1.70
+Release:        1%{?dist}
 Summary:        Perl library for accessing Zip archives
 # lib/Archive/Zip/Member.pm:    (GPL-1.0-or-later OR Artistic-1.0-Perl) and Info-ZIP
 #                               (The _mapPermissionsToUnix() comments are
@@ -38,11 +38,15 @@ BuildRequires:  perl(FileHandle)
 BuildRequires:  perl(integer)
 BuildRequires:  perl(IO::File)
 BuildRequires:  perl(IO::Seekable)
+BuildRequires:  perl(overload)
 BuildRequires:  perl(Time::Local)
 BuildRequires:  perl(vars)
 # Tests
+BuildRequires:  perl(feature)
 BuildRequires:  perl(File::Spec::Unix)
 # IO::Scalar not used
+# Optional tests
+BuildRequires:  perl(IO::String)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Test::More) >= 0.88
 BuildRequires:  perl(utf8)
@@ -73,6 +77,7 @@ existing Zip files, or from existing directories, files, or strings.
 Summary:        Tests for %{name}
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
+Requires:       perl(IO::String)
 Requires:       perl-Test-Harness
 Requires:       unzip
 Requires:       zip
@@ -122,6 +127,7 @@ export HARNESS_OPTIONS=j$(perl -e 'if ($ARGV[0] =~ /.*-j([0-9][0-9]*).*/) {print
 make test
 
 %files
+%license LICENSE
 %doc Changes examples/
 %{_bindir}/crc32
 %{perl_vendorlib}/Archive/
@@ -131,6 +137,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Thu Dec 17 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.70-1
+- 1.70 bump (rhbz#2601520)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.68-19
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 
