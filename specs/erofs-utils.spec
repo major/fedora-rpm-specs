@@ -1,25 +1,25 @@
 %bcond curl     1
-%bcond deflate  %[ 0%{?fedora} >= 34 || 0%{?epel} >=  8 ]
+%bcond deflate  %[ 0%{?fedora} >= 34 || 0%{?epel} >= 8 ]
 %bcond fuse     1
 %bcond jsonc    1
 %bcond libnl3   1
 %bcond libxml2  1
-%bcond lz4      %[ 0%{?fedora} >= 34 || 0%{?rhel} >=  9 ]
+%bcond lz4      %[ 0%{?fedora} >= 34 || 0%{?rhel} >= 9 ]
 %bcond lzma     %[ 0%{?fedora} >= 36 || 0%{?rhel} >= 10 ]
 %bcond oci      %[ %{with curl} && %{with jsonc} ]
 %bcond openssl  1
 %bcond qpl      %[ 0%{?fedora} >= 41 && "%{_arch}" == "x86_64" ]
 %bcond s3       %[ %{with curl} && %{with libxml2} && %{with openssl} ]
 %bcond selinux  1
-%bcond ublk     %[ 0%{?fedora} >= 35 || 0%{?rhel} >=  9 ]
+%bcond ublk     %[ 0%{?fedora} >= 35 || 0%{?rhel} >= 9 ]
 %bcond uuid     1
-%bcond xxhash   %[ 0%{?fedora} || 0%{?epel} || 0%{?rhel} == 9 ]
+%bcond xxhash   %[ 0%{?fedora} || 0%{?epel} >= 10 || 0%{?rhel} < 10 ]
 %bcond zlib     1
 %bcond zstd     1
 
 Name:           erofs-utils
 Version:        1.9.4
-Release:        3%{?dist}
+Release:        4%{?dist}
 
 Summary:        Utilities for working with EROFS
 License:        GPL-2.0-only AND (BSD-2-Clause OR GPL-2.0-only) AND (BSD-2-Clause OR GPL-2.0-or-later) AND (GPL-2.0-or-later OR MIT) AND MIT AND Unlicense
@@ -47,7 +47,7 @@ BuildRequires:  make
 %{?with_zlib:BuildRequires:  pkgconfig(zlib)}
 %{?with_zstd:BuildRequires:  pkgconfig(libzstd) >= 1.4.0}
 
-Recommends:     erofs-fuse%{?_isa} = %{version}-%{release}
+%{?with_fuse:Recommends:     erofs-fuse%{?_isa} = %{version}-%{release}}
 
 %description
 EROFS stands for Enhanced Read-Only File System.  It aims to be a general
@@ -123,6 +123,9 @@ autoreconf -fi
 
 
 %changelog
+* Tue Dec 22 2026 David Michael <fedora.dm0@gmail.com> - 1.9.4-4
+- Rebuild for the intel-qpl API bump.
+
 * Fri Oct 30 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 1.9.4-3
 - Disable libdeflate on RHEL
 - Disable xxhash on RHEL 10+

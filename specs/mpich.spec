@@ -3,7 +3,7 @@
 
 Summary:        A high-performance implementation of MPI
 Name:           mpich
-Version:        5.0.2
+Version:        5.0.3
 Release:        %autorelease
 License:        mpich2
 URL:            https://www.mpich.org/

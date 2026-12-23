@@ -12,7 +12,7 @@ system. It is based on an open architecture where developers can add new
 plugins or exports modules.}
 
 Name:		glances	
-Version:	4.5.9
+Version:	4.5.10
 Release:	%autorelease
 Summary:	A cross-platform system monitoring tool
 
@@ -32,7 +32,10 @@ BuildRequires:	systemd-units
 BuildRequires:	python3-selenium
 %endif
 Requires:	python3-fastapi
-Requires:	python3-orjson
+# See: “Consider not depending on orjson due to security vulnerabilities,”
+# https://github.com/nicolargo/glances/issues/3934. Glances will use ujson as a
+# fallback from orjson, and if neither is available, then it will use the
+# standard library’s json module.
 Requires:	python3-uvicorn
 
 %description

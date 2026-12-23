@@ -7,7 +7,7 @@
 Name:           florist
 Epoch:          2
 Version:        %{upstream_version}
-Release:        17%{?dist}
+Release:        18%{?dist}
 Summary:        Open Source implementation of the POSIX Ada Bindings
 
 License:        GPL-2.0-or-later WITH GNAT-exception
@@ -139,6 +139,9 @@ sed --regexp-extended --in-place \
 ###############
 
 %changelog
+* Tue Dec 22 2026 Dennis van Raaij <dvraaij@fedoraproject.org> - 2:22.0.0-18
+- Rebuilt with GCC 17 prerelease.
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2:22.0.0-17
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 
@@ -255,7 +258,7 @@ sed --regexp-extended --in-place \
 - rebuild (gcc / gnat 5)
 
 * Sat Oct 11 2014 Pavel Zhukov <landgraf@fedoraproject.org> - 2011-16
-- Exclude arm 
+- Exclude arm
 
 * Sat Aug 16 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2011-15
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild

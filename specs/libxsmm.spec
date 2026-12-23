@@ -14,13 +14,12 @@
 %global optflags %optflags -std=gnu17
 
 Name:		libxsmm
-Version:	2.1.0
+Version:	2.1.1
 Release:	%autorelease
 Summary:	Small dense or sparse matrix multiplications and convolutions for x86_64
 License:	BSD-3-Clause
 URL:		https://github.com/libxsmm/libxsmm
 Source0:	https://github.com/libxsmm/libxsmm/archive/%{version}/%{name}-%{version}.tar.gz
-Patch:		install-docs.patch
 BuildRequires:	cmake
 BuildRequires:	gcc
 BuildRequires:	gcc-c++

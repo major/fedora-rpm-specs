@@ -5,7 +5,7 @@
 %global swipl_arch %{_target_cpu}-linux
 
 Name:           pl
-Version:        11.0.3
+Version:        11.0.4
 Release:        %autorelease
 Summary:        ISO/Edinburgh-style Prolog interpreter
 

@@ -16,6 +16,10 @@ Source0:       https://github.com/cp2k/cp2k/releases/download/v%{version}/cp2k-%
 # TODO: Use the options exposed in upstream https://github.com/cp2k/cp2k/pull/5602
 Patch:         drop-native.patch
 
+# Backport libxs_jit.F discovery fix for libxs 2.0
+# https://github.com/cp2k/cp2k/pull/6722
+Patch:         libxs-jit.patch
+
 # Drop 32bit architectures
 # Flaky MPI issues on s390x, and upstream do not officially support it yet
 # https://github.com/cp2k/cp2k/issues/3362
@@ -30,7 +34,7 @@ BuildRequires: ninja-build
 BuildRequires: python3-fypp
 # Project dependencies
 BuildRequires: flexiblas-devel
-BuildRequires: cmake(DBCSR)
+BuildRequires: cmake(dbcsr)
 BuildRequires: cmake(libint2)
 BuildRequires: pkgconfig(fftw3)
 %if %{with libxs}

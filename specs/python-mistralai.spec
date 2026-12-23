@@ -11,7 +11,7 @@ BuildSystem:    pyproject
 BuildOption(install):  --assert-license  mistralai
 # TOTO - full list of extras. start with low and enable more later
 #BuildOption(generate_buildrequires): -x agents,gcp,mcp,realtime,telemetry,workflow-payload-compression,workflow-payload-encryption,workflow-payload-offloading,workflow-payload-offloading-azure,workflow-payload-offloading-gcs,workflow-payload-offloading-s3,voice_agents
-BuildOption(generate_buildrequires): --extras gcp,realtime,workflow-payload-encryption
+BuildOption(generate_buildrequires): --extras gcp,realtime,workflow-payload-encryption,voice_agents
 # These modules need optional dependencies (extras) that are not packaged yet
 BuildOption(check): -e 'mistralai.extra.mcp*' -e 'mistralai.extra.run*' -e 'mistralai.extra.voice_agents*'
 

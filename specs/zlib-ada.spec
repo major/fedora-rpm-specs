@@ -10,7 +10,7 @@
 
 Name:           zlib-ada
 Version:        %{upstream_version}
-Release:        0.46.%{upstream_commit_date}git%{upstream_shortcommit}%{?dist}
+Release:        0.47.%{upstream_commit_date}git%{upstream_shortcommit}%{?dist}
 Summary:        Zlib for Ada
 Summary(sv):    Zlib för ada
 
@@ -169,6 +169,9 @@ gnatmake mtest.adb -largs -lz && ./mtest
 ###############
 
 %changelog
+* Tue Dec 22 2026 Dennis van Raaij <dvraaij@fedoraproject.org> - 1.4-0.47.20210811gitca39312
+- Rebuilt with GCC 17 prerelease.
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.4-0.46.20210811gitca39312
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

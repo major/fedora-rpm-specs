@@ -1,5 +1,5 @@
 Name:      schismtracker
-Version:   20261102
+Version:   20261217
 Release:   1%{?dist}
 Summary:   Sound module composer/player
 # Automatically converted from old format: GPLv2 - review is highly recommended.
@@ -13,7 +13,7 @@ Source0:   https://github.com/schismtracker/schismtracker/archive/%{version}.tar
 # fix Patch1
 #Patch1:      ppc-minmax.patch
 
-Patch2:      https://github.com/schismtracker/schismtracker/commit/1266154c18d9ec2016dff0cca96cc19ad0bd4c34.patch
+#Patch2:      https://github.com/schismtracker/schismtracker/commit/1266154c18d9ec2016dff0cca96cc19ad0bd4c34.patch
 
 Excludearch:   s390x
 Requires:      hicolor-icon-theme
@@ -41,10 +41,9 @@ is mostly text-based using SDL for graphical output.
 %setup -q
 mkdir auto
 
-%ifarch ppc64le
-#%%patch -P1 -p1
-%patch -P2 -p1
-%endif
+#%%ifarch ppc64le
+#%%patch -P2 -p1
+#%%endif
 
 %build
 autoreconf -i
@@ -77,6 +76,10 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/schism.desktop
 %{_datadir}/pixmaps/schism*.png
 
 %changelog
+* Tue Dec 22 2026 josef radinger <cheese@nosuchhost.net> - 20261217-1
+- bump version
+- disable patch2
+
 * Mon Nov 02 2026 josef radinger <cheese@nosuchhost.net> - 20261102-1
 - bump version
 - fix date in changelog

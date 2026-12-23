@@ -23,8 +23,8 @@
 #global pre rc2
 
 Name:          mingw-%{pkgname}
-Version:       3.14.10
-Release:       2%{?dist}
+Version:       3.14.11
+Release:       1%{?dist}
 Summary:       MinGW Windows %{pkgname}
 
 BuildArch:     noarch
@@ -37,19 +37,8 @@ Source2:       macros.mingw64-python3
 Source3:       mingw32_python3.attr
 Source4:       mingw64_python3.attr
 
-# Backport fix for CVE-2026-16052
-Patch:         https://github.com/python/cpython/commit/48964cf2f96fa2aa047c8d010fc5da37cb03409b.patch
-# Backport fix for CVE-2026-115559
-Patch:         https://github.com/python/cpython/commit/823087b4f5df6f6e6bf70bfd231fb5c5ecfc40b7.patch
-# Backport fix for CVE-2026-124249
-Patch:         https://github.com/python/cpython/commit/ac1d49f4fbb33941475c5aa3cb663ab39d64cb73.patch
-# Backport fix for CVE-2026-119170
-Patch:         https://github.com/python/cpython/commit/7d9da9208fc3dc126bebca6844dfe312afc43c34.patch
 # Backport proposed fix for CVE-2026-19552
 Patch:         https://github.com/python/cpython/pull/161575.patch
-# Backport fix for CVE-2026-115791
-Patch:         https://github.com/python/cpython/commit/8aa5d657e4d3f1a4cca5ff6c976e2e868e0a9056.patch
-
 
 # From https://packages.msys2.org/packages/mingw-w64-x86_64-python
 Patch:         0001-build-add-with-nt-threads-and-make-it-default-on-min.patch
@@ -79,6 +68,7 @@ Patch:         0024-ctypes-add-suppor-for-ctypes.pythonapi-under-MINGW.patch
 Patch:         0025-ctypes-find_library-c-should-return-None-with-ucrt.patch
 Patch:         0026-site-Customize-for-MINGW.patch
 Patch:         0027-site-Change-user-site-packages-path-to-include-the-e.patch
+Patch:         0028-python-config-output-Windows-paths-for-the-shell-var.patch
 Patch:         0029-python-config-use-the-Python-variant-of-python-confi.patch
 Patch:         0030-mingw-prefer-unix-sep-if-MSYSTEM-environment-variabl.patch
 Patch:         0031-build-Remove-MAXPATHLEN-default.patch
@@ -154,6 +144,11 @@ Patch:         0100-configure-define-_PYTHREAD_NAME_MAXLEN-for-MINGW.patch
 Patch:         0101-configure-allow-older-autoconf.patch
 Patch:         0102-tests-allow-sys.abiflags-to-exist.patch
 Patch:         0103-makesetup-make-sure-to-link-the-built-libpython.patch
+Patch:         0104-mimalloc-avoid-duplicate-process-initialization-on-M.patch
+Patch:         0105-build-fix-build-details.json-for-MinGW-cross-builds.patch
+Patch:         0106-3.14-gh-146207-Add-OpenSSL-4-support-146217-163379.patch
+Patch:         0107-test_poplib-work-around-ssl-error.patch
+Patch:         0108-remote-debugging-fix-section-names-on-MinGW.patch
 
 
 BuildRequires: make
@@ -443,6 +438,9 @@ chmod +x %{buildroot}%{_prefix}/%{mingw64_target}/bin/python3
 
 
 %changelog
+* Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 3.14.11-1
+- Update to 3.14.11
+
 * Sun Dec 06 2026 Sandro Mani <manisandro@gmail.com> - 3.14.10-2
 - Backport fix for CVE-2026-16052, CVE-2026-115559, CVE-2026-124249,
   CVE-2026-119170, CVE-2026-19552, CVE-2026-115791

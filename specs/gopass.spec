@@ -3,7 +3,7 @@
 
 # https://github.com/gopasspw/gopass
 %global goipath         github.com/gopasspw/gopass
-Version:                1.17.8
+Version:                1.18.2
 
 %gometa -L -f
 
@@ -34,7 +34,7 @@ Recommends:     (xclip if xorg-x11-server-Xorg else wl-clipboard)
 %description %{common_description}
 
 %prep
-%goprep -A
+%goprep -p1
 %setup -q -T -D -a1 %{forgesetupargs}
 
 %generate_buildrequires
@@ -60,7 +60,7 @@ install -Dp gopass.zsh                  %{buildroot}%{_datadir}/zsh/site-functio
 %if %{with check}
 git config --global user.email "%{name}-owner@fedoraproject.org"
 git config --global user.name "%{name} maintainer"
-%gocheck -d github.com/gopasspw/gopass/internal/config -d github.com/gopasspw/gopass/internal/store/leaf -d github.com/gopasspw/gopass/internal/updater -t github.com/gopasspw/gopass/internal/backend/crypto/age -d github.com/gopasspw/gopass/pkg/fsutil
+%gocheck
 %endif
 
 %files -f %{go_vendor_license_filelist}

@@ -1,6 +1,6 @@
 Summary: Tracks and displays system calls associated with a running process
 Name: strace
-Version: 7.3
+Version: 7.4
 Release: 1%{?dist}
 # The test suite is GPLv2+, the bundled headers are GPLv2 with Linux syscall
 # exception, all the rest is LGPLv2.1+.
@@ -157,8 +157,8 @@ received by a process.
 %setup -q
 echo -n %version-%release > .tarball-version
 echo -n 2026 > .year
-echo -n 2026-06-25 > doc/.strace.1.in.date
-echo -n 2025-07-02 > doc/.strace-log-merge.1.in.date
+echo -n 2026-12-20 > doc/.strace.1.in.date
+echo -n 2026-12-13 > doc/.strace-log-merge.1.in.date
 
 %build
 echo 'BEGIN OF BUILD ENVIRONMENT INFORMATION'
@@ -210,6 +210,9 @@ fi
 %{_mandir}/man1/*
 
 %changelog
+* Tue Dec 22 2026 Dmitry V. Levin <ldv@strace.io> - 7.4-1
+- v7.3 -> v7.4.
+
 * Thu Oct 22 2026 Dmitry V. Levin <ldv@strace.io> - 7.3-1
 - v7.2 -> v7.3.
 

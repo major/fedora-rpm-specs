@@ -1,5 +1,5 @@
 Name:           libslirp
-Version:        4.9.8
+Version:        4.9.9
 %global forgeurl https://gitlab.freedesktop.org/slirp/%{name}
 %global tag v%{version}
 %global archiveext tar.gz

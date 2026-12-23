@@ -1,21 +1,17 @@
 Name:           lame
-Version:        4.0
+Version:        4.1
 Release:        %autorelease
 Summary:        Free MP3 audio compressor
 License:        LGPL-2.0-or-later AND LGPL-2.1-or-later
-URL:            http://lame.sourceforge.net/
+URL:            https://lame.sourceforge.io/
 Source0:        https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
-Patch1:         %{name}-noexecstack.patch
-Patch2:         libmp3lame-symbols.patch
-Patch3:         frontend-utf8.patch
 
 BuildRequires:  gcc
 BuildRequires:  make
 BuildRequires:  ncurses-devel
+BuildRequires:  pkgconfig(gtk4) >= 4.10
 BuildRequires:  pkgconfig(libmpg123)
-%ifarch %{ix86}
-BuildRequires:  nasm
-%endif
+
 Requires:       %{name}-libs = %{version}-%{release}
 
 %description
@@ -36,6 +32,14 @@ Requires:       %{name}-libs = %{version}-%{release}
 %description    devel
 This package development files for %{name}.
 
+%package        gui
+Summary:        GTK frontend for %{name}
+Requires:       %{name}-libs = %{version}-%{release}
+Provides:       %{name}-mp3x = %{version}-%{release}
+
+%description    gui
+This package provides mp3x, the GTK4 frame-analyzer frontend for LAME.
+
 
 %prep
 %autosetup -p1
@@ -51,17 +55,14 @@ export ac_cv_header_xmmintrin_h=no
 %configure \
   --disable-dependency-tracking \
   --disable-static \
-%ifarch %{ix86}
-  --enable-nasm \
-%endif
-  --enable-mp3rtp
+  --enable-mp3rtp \
+  --enable-mp3x
 
 %make_build
 
 
 %install
 %make_install INSTALL="install -p"
-rm -f %{buildroot}%{_libdir}/*.la
 # Some apps still expect to find <lame.h>
 ln -sf lame/lame.h %{buildroot}%{_includedir}/lame.h
 rm -rf %{buildroot}%{_docdir}/%{name}
@@ -76,6 +77,7 @@ make test
 %{_bindir}/lame
 %{_bindir}/mp3rtp
 %{_mandir}/man1/lame.1*
+%{_mandir}/man1/mp3rtp.1*
 
 %files libs
 %doc ChangeLog
@@ -84,10 +86,15 @@ make test
 
 %files devel
 %doc API HACKING STYLEGUIDE
-%{_includedir}/lame
+%{_includedir}/lame/
 %{_includedir}/lame.h
 %{_libdir}/libmp3lame.so
 %{_libdir}/pkgconfig/lame.pc
+
+%files gui
+%doc frontend/README.mp3x-gtk4
+%{_bindir}/mp3x
+%{_mandir}/man1/mp3x.1*
 
 
 %changelog

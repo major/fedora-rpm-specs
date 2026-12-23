@@ -1,7 +1,7 @@
-%global modsecurity_config_version 3.0.18
+%global modsecurity_config_version 3.0.19
 
 Name:           nginx-mod-modsecurity
-Version:        1.0.5
+Version:        1.0.6
 Release:        %autorelease
 Summary:        ModSecurity v3 nginx connector
 

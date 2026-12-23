@@ -1,5 +1,5 @@
 Name:           python-genai-prices
-Version:        0.4.0
+Version:        0.4.1
 Release:        %autorelease
 Summary:        Calculate prices for calling LLM inference APIs
 

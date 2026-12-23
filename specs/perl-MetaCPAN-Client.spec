@@ -3,8 +3,8 @@
 # TODO: BR: perl(HTTP::Tiny::Mech) and perl(WWW::Mechanize::Cached) when available
 
 Name:		perl-MetaCPAN-Client
-Version:	2.044000
-Release:	2%{?dist}
+Version:	2.045000
+Release:	1%{?dist}
 Summary:	A comprehensive, DWIM-featured client to the MetaCPAN API
 License:	GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:		https://github.com/CPAN-API/metacpan-client
@@ -16,10 +16,9 @@ BuildRequires:	make
 BuildRequires:	perl-generators
 BuildRequires:	perl-interpreter
 BuildRequires:	perl(blib) >= 1.01
-BuildRequires:	perl(ExtUtils::MakeMaker) > 7.11
+BuildRequires:	perl(ExtUtils::MakeMaker) >= 6.76
 # Module
 BuildRequires:	perl(Carp)
-BuildRequires:	perl(Exporter)
 BuildRequires:	perl(HTTP::Tiny) >= 0.056
 BuildRequires:	perl(IO::Socket::SSL) >= 1.42
 BuildRequires:	perl(JSON::MaybeXS)
@@ -27,17 +26,19 @@ BuildRequires:	perl(JSON::PP)
 BuildRequires:	perl(Moo)
 BuildRequires:	perl(Moo::Role)
 BuildRequires:	perl(Net::SSLeay) >= 1.49
-BuildRequires:	perl(parent)
 BuildRequires:	perl(Ref::Util)
-BuildRequires:	perl(Safe::Isa)
 BuildRequires:	perl(strict)
-BuildRequires:	perl(Type::Tiny)
+BuildRequires:	perl(Type::Library)
+BuildRequires:	perl(Type::Utils)
 BuildRequires:	perl(Types::Standard)
 BuildRequires:	perl(URI::Escape)
 BuildRequires:	perl(warnings)
 # Test suite
 BuildRequires:	perl(base)
+BuildRequires:	perl(Exporter)
 BuildRequires:	perl(File::Spec)
+BuildRequires:	perl(IO::Handle)
+BuildRequires:	perl(IPC::Open3)
 %if %{with network_tests}
 BuildRequires:	perl(lib)
 BuildRequires:	perl(LWP::Protocol::https)
@@ -108,6 +109,17 @@ mv ./[a-z]*.t t/api/
 %{_mandir}/man3/MetaCPAN::Client::Types.3*
 
 %changelog
+* Mon Dec 21 2026 Paul Howarth <paul@city-fan.org> - 2.045000-1
+- Update to 2.045000
+  - Change base_url to https://api.metacpan.org/v1
+  - Deprecate domain option as it is used as an alias for base_url, but with a
+    worse name
+  - Allow $client->release('AUTHOR/Release-v1') to work
+  - Fix changes and contributors methods to use configured UA and base_url
+  - Fix tests to always use correct user agent
+  - Various internal clean-ups
+  - Packaging clean-ups
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.044000-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

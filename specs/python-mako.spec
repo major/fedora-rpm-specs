@@ -14,14 +14,16 @@ also maintaining close ties to Python calling and scoping semantics.}
 %bcond bootstrap 0
 %bcond tests %{without bootstrap}
 
+%define src_tag rel_%{gsub %{version} %. _}
+
 Name:		python-%{src_name}
-Version:	1.4.1
+Version:	1.4.3
 Release:	%autorelease
 Summary:	Mako template library for Python
 
 License:	MIT AND Python-2.0.1 AND BSD-3-Clause
 URL:		https://www.makotemplates.org
-Source:		https://github.com/sqlalchemy/mako/archive/rel_1_4_1/%{src_name}-%{version}.tar.gz
+Source:		https://github.com/sqlalchemy/mako/archive/%{src_tag}/%{src_name}-%{version}.tar.gz
 
 BuildArch:	noarch
 
@@ -42,7 +44,7 @@ Obsoletes:	python-mako-doc < 1.1.4-6
 %description -n python3-%{src_name} %{_description}
 
 %prep
-%autosetup -p1 -n %{src_name}-rel_1_4_1
+%autosetup -p1 -n %{src_name}-%{src_tag}
 # fedora doesnt ship lingua
 %pyproject_patch_dependency lingua:ignore
 %if %{defined rhel}

@@ -1,5 +1,5 @@
 Name:           vdr-epg-daemon
-Version:        1.4.31
+Version:        1.4.34
 Release:        1%{?dist}
 Summary:        A daemon to download EPG data from internet and manage it in a mysql database
 License:        GPL-1.0-or-later AND GPL-2.0-only AND LicenseRef-Callaway-BSD
@@ -125,6 +125,21 @@ mkdir -p %{buildroot}%{_libdir}/mariadb/plugin
 %{vdr_resdir}/epgd/
 
 %changelog
+* Tue Dec 22 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.34-1
+- Change: channelmap, new channels take the order of the central channel list
+- Change: updated project links in README
+
+* Tue Dec 22 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.33-1
+- Update to 1.4.33
+- Added: webif, central channel list with groups for all VDRs (needs epg2vdr >= 1.2.29)
+- Added: webif, import of channels from channelpedia
+- Added: webif, options per VDR to add, sort and delete channels by the central list
+- Change: increased DB-API to 9, all VDRs need epg2vdr >= 1.2.29
+- Change: databases of epgd older than 1.3.1 are no longer migrated
+
+* Tue Dec 22 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.32-1
+- Update to 1.4.32
+
 * Mon Dec 21 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.31-1
 - Update to 1.4.31
 

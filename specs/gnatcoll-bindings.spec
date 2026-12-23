@@ -7,7 +7,7 @@
 Name:           gnatcoll-bindings
 Epoch:          2
 Version:        %{upstream_version}
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        The GNAT Components Collection – bindings
 Summary(sv):    GNAT Components Collection – bindningar
 
@@ -709,6 +709,9 @@ done
 ###############
 
 %changelog
+* Tue Dec 22 2026 Dennis van Raaij <dvraaij@fedoraproject.org> - 2:26.0.0-5
+- Rebuilt with GCC 17 prerelease.
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2:26.0.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

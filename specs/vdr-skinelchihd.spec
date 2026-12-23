@@ -6,7 +6,7 @@
 %global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
 Name:           vdr-skinelchihd
-Version:        1.3.0
+Version:        1.3.1
 # Release:        0.8.%%{gitdate}git%%{shortcommit0}%%{?dist}
 Release:        3%{?dist}
 Summary:        A Elchi based skin with True Color support for the Video Disc Recorder
@@ -65,6 +65,9 @@ install -Dpm 644 %{SOURCE1} \
 %{vdr_vardir}/themes/ElchiHD-*.theme
 
 %changelog
+* Tue Dec 22 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.3.1-1
+- Update to 1.3.1
+
 * Wed Oct 07 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.3.0-3
 - Rebuilt for new VDR 2.8.3 API version 14
 

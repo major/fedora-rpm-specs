@@ -1,19 +1,19 @@
 %global srcname p1_acme
 
-%global idna_ver 7.1.0
+%global idna_ver 8.0.0
 %global jiffy_ver 1.1.1
 %global jose_ver 1.11.10
 %global yconf_ver 1.0.23
 
 Name:       erlang-%{srcname}
-Version:    1.0.31
+Version:    1.0.32
 Release:    %autorelease
 BuildArch:  noarch
 License:    Apache-2.0
 Summary:    ACME client library for Erlang
 URL:        https://github.com/processone/%{srcname}
 VCS:        git:%{url}.git
-Source0:    %{url}/archive/%{version}/%{srcname}-%{version}.tar.gz
+Source:     %{url}/archive/%{version}/%{srcname}-%{version}.tar.gz
 BuildRequires: erlang-idna >= %{idna_ver}
 BuildRequires: erlang-jiffy >= %{jiffy_ver}
 BuildRequires: erlang-jose >= %{jose_ver}

@@ -34,7 +34,7 @@ BuildRequires:  pkgconfig(libpng)
 BuildRequires:  pkgconfig(OpenImageIO) > 3.0
 BuildRequires:  pkgconfig(tbb)
 
-# Supported architectures with SIMD optimizations
+# Upstream only supports these architectures (rhbz#2461412)
 ExclusiveArch:  aarch64 x86_64
 
 %description
@@ -63,7 +63,7 @@ applications that use %{name}.
         -DCMAKE_CXX_FLAGS="%{optflags} -Wl,--as-needed" \
         -DCMAKE_INSTALL_LIBDIR=%{_libdir} \
         -DCMAKE_INSTALL_PREFIX=%{_prefix} \
-        -DCMAKE_SKIP_RPATH=ON \
+        -DCMAKE_SKIP_INSTALL_RPATH=ON \
         -DEMBREE_COMPACT_POLYS=ON \
         -DEMBREE_IGNORE_CMAKE_CXX_FLAGS=OFF \
 %if %{with ispc}
@@ -72,7 +72,7 @@ applications that use %{name}.
         -DEMBREE_MAX_ISA=NONE \
 %ifarch x86_64
         -DEMBREE_ISA_SSE2=ON \
-        -DEMBREE_ISA_SSE4=ON \
+        -DEMBREE_ISA_SSE42=ON \
         -DEMBREE_ISA_AVX=ON \
         -DEMBREE_ISA_AVX2=ON \
 %else
@@ -80,7 +80,7 @@ applications that use %{name}.
         -DEMBREE_ISA_NEON=ON \
 %endif
         -DEMBREE_TUTORIALS=ON \
-        -DEMBREE_TESTING=ON \
+        -DBUILD_TESTING=ON \
         -DEMBREE_STATIC_LIB=OFF
 %cmake_build
 

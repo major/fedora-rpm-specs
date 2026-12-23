@@ -2,13 +2,13 @@
 %global p1_utils_ver 1.0.29
 
 Name: erlang-%{srcname}
-Version: 1.1.61
+Version: 1.1.62
 Release: %autorelease
 License: Apache-2.0
 Summary: Fast Expat based Erlang XML parsing and manipulation library
 URL:     https://github.com/processone/%{srcname}
 VCS:     git:%{url}.git
-Source0: %{url}/archive/%{version}/%{srcname}-%{version}.tar.gz
+Source:	 %{url}/archive/%{version}/%{srcname}-%{version}.tar.gz
 Provides:  erlang-p1_xml = %{version}-%{release}
 Obsoletes: erlang-p1_xml < 1.1.11
 BuildRequires: erlang-edoc
@@ -26,9 +26,6 @@ suitable for large XML document, or infinite network XML stream like XMPP.
 This module can parse files much faster than built-in module xmerl. Depending
 on file complexity and size xml_stream:parse_element/1 can be 8-18 times faster
 than calling xmerl_scan:string/2.
-
-%install -a
-install -p -D -m 755 priv/lib/* --target-directory=$RPM_BUILD_ROOT%{_erllibdir}/%{srcname}-%{version}/priv/lib/
 
 %files
 %license LICENSE.txt

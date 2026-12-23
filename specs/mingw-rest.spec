@@ -1,15 +1,14 @@
 %{?mingw_package_header}
 
 Name:           mingw-rest
-Version:        0.9.1
-Release:        3%{?dist}
+Version:        0.10.2
+Release:        1%{?dist}
 Summary:        A library for access to RESTful web services
 
 # Automatically converted from old format: LGPLv2 - review is highly recommended.
 License:        LicenseRef-Callaway-LGPLv2
 URL:            https://wiki.gnome.org/Projects/Librest
-Source0:        http://download.gnome.org/sources/rest/0.8/rest-%{version}.tar.xz
-
+Source0:        https://download.gnome.org/sources/librest/0.10/librest-%{version}.tar.xz
 BuildArch:      noarch
 
 BuildRequires:  meson
@@ -95,7 +94,7 @@ this library is attempting to support.
 %{?mingw_debug_package}
 
 %prep
-%setup -q -n rest-%{version}
+%setup -q -n librest-%{version}
 
 %global meson_flags %{shrink: \
     -Dgtk_doc=false \
@@ -146,6 +145,9 @@ export MINGW_BUILDDIR_SUFFIX=shared
 %{mingw64_libdir}/librest-extras-1.0.a
 
 %changelog
+* Tue Dec 22 2026 Eduardo Lima <eblima@gmail.com> - 0.10.2-1
+- Update to 0.10.2
+
 * Wed Sep 16 2026 Sandro Mani <manisandro@gmail.com> - 0.9.1-3
 - Rebuild (mingw-libxml2)
 

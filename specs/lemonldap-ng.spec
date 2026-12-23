@@ -28,7 +28,7 @@
 #global pre_release beta1
 
 Name:           lemonldap-ng
-Version:        2.23.4
+Version:        2.24.0
 Release:        %{?pre_release:0.}1%{?pre_release:.%{pre_release}}%{?dist}
 Summary:        Web Single Sign On (SSO) and Access Management
 # Lemonldap-ng itself is GPLv2+
@@ -95,6 +95,7 @@ BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(GD::SecurityImage)
 BuildRequires:  perl(GSSAPI)
 BuildRequires:  perl(Hash::Merge::Simple)
+BuildRequires:  perl(Hash::Util::FieldHash)
 BuildRequires:  perl(HTML::Entities)
 BuildRequires:  perl(HTML::FormatText::WithLinks)
 BuildRequires:  perl(HTML::Template)
@@ -118,7 +119,7 @@ BuildRequires:  perl(MIME::Entity)
 BuildRequires:  perl(mod_perl2)
 BuildRequires:  perl(Mouse)
 BuildRequires:  perl(Mouse::Role)
-BuildRequires:  perl(Net::CIDR)
+BuildRequires:  perl(Net::CIDR) >= 0.20
 BuildRequires:  perl(Net::LDAP)
 BuildRequires:  perl(Net::LDAP::Control::PasswordPolicy)
 BuildRequires:  perl(Net::LDAP::Extension::SetPassword)
@@ -751,6 +752,9 @@ fi
 
 
 %changelog
+* Tue Dec 22 2026 Clement Oudot <clement.oudot@worteks.com> - 2.24.0-1
+- Update to 2.24.0
+
 * Thu Sep 24 2026 Clement Oudot <clement.oudot@worteks.com> - 2.23.4-1
 - Update to 2.23.4
 

@@ -10,7 +10,7 @@
 Name:           aunit
 Epoch:          2
 Version:        %{upstream_version}
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        A unit testing framework for Ada
 
 License:        GPL-3.0-or-later WITH GCC-exception-3.1
@@ -241,6 +241,9 @@ make -C test || { cat test/test.out.full >&2 ; false ; }
 ###############
 
 %changelog
+* Tue Dec 22 2026 Dennis van Raaij <dvraaij@fedoraproject.org> - 2:26.0.0-6
+- Rebuilt with GCC 17 prerelease.
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2:26.0.0-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

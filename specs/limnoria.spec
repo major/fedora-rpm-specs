@@ -1,7 +1,7 @@
-%global upstreamver 2026-05-08
+%global upstreamver 2026-12-19
 
 Name:           limnoria
-Version:        20260508
+Version:        20261219
 Release:        1%{?dist}
 Summary:        A modified version of Supybot (an IRC bot) with enhancements and bug fixes
 
@@ -108,6 +108,9 @@ export SOURCE_DATE_EPOCH
 %{_mandir}/man1/limnoria-reset-password.1.gz
 
 %changelog
+* Tue Dec 22 2026 Kevin Fenzi <kevin@scrye.com> - 20261219-1
+- Update to 2026-12-19. Fixes security related issue with searchvalues command
+
 * Wed Aug 05 2026 Kevin Fenzi <kevin@scrye.com> - 20260508-1
 - Update to 2026-05-08
 

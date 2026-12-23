@@ -22,6 +22,8 @@ Patch:		vyper-0005-fix-codegen-widen-ternary-arms-to-the-result-type-la.patch
 Patch:		vyper-0006-fix-parser-fix-source-spans-for-form-feeds-and-non-a.patch
 # Backported from upstream
 Patch:		vyper-0007-fix-codegen-check-create_from_blueprint-code_offset-.patch
+# Backported from upstream (CVE-2026-156154)
+Patch:		vyper-0008-fix-codegen-bound-abi-offset-pointers-by-the-buffer-.patch
 BuildRequires:	git
 BuildRequires:	python3-cached_property
 BuildRequires:	python3-eth-abi

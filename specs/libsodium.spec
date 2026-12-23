@@ -18,7 +18,7 @@
 
 
 Name:           libsodium
-Version:        1.0.22
+Version:        1.0.23
 Release:        2%{?dist}
 Summary:        The Sodium crypto library
 # Most source code is ISC, except:
@@ -197,6 +197,17 @@ make -C build_native check
 
 
 %changelog
+* Tue Dec 22 2026 Remi Collet <remi@remirepo.net> - 1.0.23-2
+- update to 1.0.23 with fixed tarball
+
+* Tue Dec 22 2026 Remi Collet <remi@remirepo.net> - 1.0.23-1
+- update to 1.0.23
+- see https://github.com/jedisct1/libsodium/issues/1574
+  release tarball directory has commas instead of dots as version seperators
+
+* Tue Dec 22 2026 Remi Collet <remi@remirepo.net> - 1.0.22-3
+- update to 1.0.22-final
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.22-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

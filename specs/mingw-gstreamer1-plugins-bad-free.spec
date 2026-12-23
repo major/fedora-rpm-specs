@@ -4,7 +4,7 @@
 %global         api_version     1.0
 
 Name:           mingw-gstreamer1-plugins-bad-free
-Version:        1.28.9
+Version:        1.28.10
 Release:        1%{?dist}
 Summary:        Cross compiled GStreamer1 plug-ins "bad"
 
@@ -601,6 +601,9 @@ rm -f %{buildroot}%{mingw64_libdir}/gstreamer-%{api_version}/*.dll.a
 
 
 %changelog
+* Tue Dec 22 2026 Sandro Mani <manisandro@gmail.com> - 1.28.10-1
+- Update to 1.28.10
+
 * Sat Nov 07 2026 Sandro Mani <manisandro@gmail.com> - 1.28.9-1
 - Update to 1.28.9
 

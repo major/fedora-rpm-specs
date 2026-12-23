@@ -1,3 +1,4 @@
+%global mingw_build_ucrt64 1
 %bcond mingw %[0%{?fedora} && !0%{?flatpak}]
 
 Summary:        Library for accessing USB devices
@@ -23,6 +24,8 @@ BuildRequires:  mingw32-filesystem >= 95
 BuildRequires:  mingw32-gcc-c++
 BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc-c++
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc-c++
 # mingw-libusbx was removed in F42
 Provides:       mingw-libusbx = %{version}-%{release}
 Obsoletes:      mingw-libusbx < %{version}-%{release}
@@ -86,6 +89,14 @@ Obsoletes:     mingw64-libusbx < %{version}-%{release}
 
 %description -n mingw64-%{name}
 MinGW Windows %{name} library.
+
+%package -n ucrt64-%{name}
+Summary:       Ucrt Windows %{name} library
+Provides:      ucrt64-libusbx = %{version}-%{release}
+Obsoletes:     ucrt64-libusbx < %{version}-%{release}
+
+%description -n ucrt64-%{name}
+Ucrt Windows %{name} library.
 %endif
 
 %prep
@@ -195,6 +206,14 @@ popd
 %{mingw64_includedir}/libusb-1.0
 %{mingw64_libdir}/*.dll.a
 %{mingw64_libdir}/pkgconfig/libusb-1.0.pc
+
+%files -n ucrt64-libusb1
+%license COPYING
+%doc AUTHORS README ChangeLog
+%{ucrt64_bindir}/libusb-1.0.dll
+%{ucrt64_includedir}/libusb-1.0
+%{ucrt64_libdir}/*.dll.a
+%{ucrt64_libdir}/pkgconfig/libusb-1.0.pc
 %endif
 
 %changelog

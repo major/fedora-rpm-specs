@@ -1,19 +1,17 @@
 %global qt_minver 6.11
 %global kf_minver 6.29
+%global ghvt_minver 1.1.0
 %global rdnn_name org.kde.%{name}
 
 Name:           kwi
-Version:        0.2.0
+Version:        0.3.0
 Release:        2%{?dist}
 Summary:        Modern and fast terminal for KDE Plasma and other desktops
 
-SourceLicense:  (LGPL-2.1-only OR LGPL-3.0-only) AND (GPL-2.0-only OR GPL-3.0-only) AND BSD-2-Clause AND CC-BY-SA-4.0 AND CC0-1.0
+SourceLicense:  (LGPL-2.1-only OR LGPL-3.0-only) AND (GPL-2.0-only OR GPL-3.0-only) AND BSD-2-Clause AND CC-BY-SA-4.0 AND CC0-1.0 AND MIT
 License:        (GPL-2.0-only OR GPL-3.0-only) AND BSD-2-Clause AND CC-BY-SA-4.0 AND CC0-1.0
 URL:            https://apps.kde.org/kwi/
 Source:         https://download.kde.org/stable/%{name}/%{version}/%{name}-%{version}.tar.xz
-
-# Backport fix to filename of kcfg file
-Patch0:         https://invent.kde.org/utilities/kwi/-/commit/b25547e28b29f62efe8ecad9d5b57ebfa717fd59.patch
 
 # ghostty-vt is written in Zig, so constrain to zig arches
 ExclusiveArch:  %{zig_arches}
@@ -23,6 +21,9 @@ BuildRequires:  extra-cmake-modules
 BuildRequires:  gcc-c++
 BuildRequires:  kf6-rpm-macros
 BuildRequires:  zig-rpm-macros
+
+BuildRequires:  cmake(ghostty-vt) >= %{ghvt_minver}
+
 BuildRequires:  cmake(Qt6Core) >= %{qt_minver}
 BuildRequires:  cmake(Qt6Gui) >= %{qt_minver}
 BuildRequires:  cmake(Qt6GuiPrivate) >= %{qt_minver}
@@ -80,22 +81,20 @@ Requires:       qt6qml(QtQuick.Layouts)
 Requires:       qt6qml(QtQuick.Templates)
 Requires:       qt6qml(QtQuick.Window)
 
-BuildRequires:  cmake(ghostty-vt) >= 1.0.2
-
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Requires:       hicolor-icon-theme
 
 %description
 %{summary}.
 
-
 %package libs
 Summary:        Libraries for Kwi
-License:        (LGPL-2.1-only OR LGPL-3.0-only) AND BSD-2-Clause AND CC-BY-SA-4.0 AND CC0-1.0
+License:        (LGPL-2.1-only OR LGPL-3.0-only) AND BSD-2-Clause AND CC-BY-SA-4.0 AND CC0-1.0 AND MIT
+# libghostty-vt symbol versioning doesn't include enum information
+Requires:       libghostty-vt%{?_isa} >= %{ghvt_minver}
 
 %description libs
 %{summary}.
-
 
 %package part
 Summary:        KPart for Kwi
@@ -151,6 +150,12 @@ rm %{buildroot}%{_libdir}/lib%{name}-terminal.so
 
 
 %changelog
+* Tue Dec 22 2026 Neal Gompa <ngompa@fedoraproject.org> - 0.3.0-2
+- Add versioned dependency on libghostty-vt
+
+* Tue Dec 22 2026 Steve Cossette <farchord@gmail.com> - 0.3.0-1
+- 0.3.0
+
 * Fri Dec 11 2026 Steve Cossette <farchord@gmail.com> - 0.2.0-2
 - Added qml runtime requirements
 

@@ -6,13 +6,15 @@
 
 Name:          mingw-tk
 Version:       9.0.5
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       MinGW Windows graphical toolkit for the Tcl scripting language
 
 License:       TCL
 URL:           http://tcl.sourceforge.net/
-Source0:       http://downloads.sourceforge.net/sourceforge/tcl/tk%{version}-src.tar.gz
 BuildArch:     noarch
+Source0:       http://downloads.sourceforge.net/sourceforge/tcl/tk%{version}-src.tar.gz
+# Drop X11 requires from pkg-config file
+Patch0:        tk-drop-x11-requires.patch
 
 BuildRequires: make
 
@@ -139,6 +141,9 @@ rm -rf %{buildroot}%{mingw64_mandir}/man1/ %{buildroot}%{mingw64_mandir}/man3/ %
 
 
 %changelog
+* Tue Dec 22 2026 Sandro Mani <manisandro@gmail.com> - 9.0.5-2
+- Add tk-drop-x11-requires.patch
+
 * Mon Dec 14 2026 Sandro Mani <manisandro@gmail.com> - 9.0.5-1
 - Update to 9.0.5
 

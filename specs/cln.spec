@@ -1,5 +1,5 @@
 Name:           cln
-Version:        1.3.7
+Version:        1.3.8
 Release:        1%{?dist}
 Summary:        Class Library for Numbers
 
@@ -30,17 +30,11 @@ syntax.
 This package is necessary if you wish to develop software based on
 the CLN library.
 
-%ifarch %{arm}
-%global XFLAGS %{optflags} -DNO_ASM
-%else
-%global XFLAGS %{optflags}
-%endif
-
 %prep
 %setup -q
 
 %build
-%configure --disable-static CXXFLAGS="%{XFLAGS}" CFLAGS="%{XFLAGS}"
+%configure --disable-static
 make %{?_smp_mflags}
 make pdf
 make html
@@ -55,10 +49,11 @@ make %{_smp_mflags} check
 %ldconfig_scriptlets
 
 %files
-%doc COPYING NEWS README TODO
+%license COPYING
+%doc NEWS README.md TODO
 %{_bindir}/pi
 %{_datadir}/man/man1/pi.1*
-%{_libdir}/libcln.so.*
+%{_libdir}/libcln.so.6{,.*}
 
 %files devel
 %doc doc/cln.pdf doc/cln.html
@@ -68,6 +63,9 @@ make %{_smp_mflags} check
 %{_infodir}/cln.info*
 
 %changelog
+* Tue Dec 22 2026 Ali Erdinc Koroglu <aekoroglu@fedoraproject.org> - 1.3.8-1
+- Update to 1.3.8 (rhbz#2597649)
+
 * Sat Aug 01 2026 Ali Erdinc Koroglu <aekoroglu@fedoraproject.org> - 1.3.7-1
 - Update to 1.3.7 (rhbz#2259544)
 

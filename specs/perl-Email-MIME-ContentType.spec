@@ -1,6 +1,6 @@
 Name:           perl-Email-MIME-ContentType
-Version:        1.028
-Release:        10%{?dist}
+Version:        1.029
+Release:        1%{?dist}
 Summary:        Parse a MIME Content-Type Header
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Email-MIME-ContentType
@@ -24,9 +24,14 @@ BuildRequires:  perl(warnings)
 # Test Suite
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::More) >= 0.96
+BuildRequires:  perl(Time::HiRes)
 # Extra Tests
+BuildRequires:  perl(blib)
+BuildRequires:  perl(IO::Handle)
+BuildRequires:  perl(IPC::Open3)
 BuildRequires:  perl(Test::Pod) >= 1.41
 # Dependencies
+# (none)
 
 %description
 This module is responsible for parsing email content type headers according
@@ -66,6 +71,26 @@ make test TEST_FILES="$(echo $(find xt/ -name '*.t'))"
 
 
 %changelog
+* Tue Dec 22 2026 Paul Howarth <paul@city-fan.org> - 1.029-1
+- Update to 1.029
+  - This release fixes a number of security problems reported by the CPAN
+    Security Group
+    - CVE-2026-120614: Checking whether a value is all token characters no
+      longer takes quadratic time; as a side effect, a value ending in a
+      newline is no longer taken as a token
+    - CVE-2026-120617: Parsing parameters no longer takes time quadratic in the
+      number of parameters
+    - CVE-2026-120618: Parsing a header with more than one boundary parameter,
+      or both plain and RFC 2231 forms of it, now warns; the last, or the
+      RFC 2231 form, is still used
+    - A value that is percent-encoded as a US-ASCII RFC 2231 extended value,
+      because it contains a character like DEL, is no longer wrongly quoted,
+      and no longer croaks when long
+    - The documentation of build_content_type said to set $STRICT to turn off
+      the pre-RFC 2231 form of parameters, but $STRICT was replaced by
+      $PRE_2231_FORM in 1.027; it now says to set $PRE_2231_FORM to false
+      (setting $STRICT has done nothing since 1.027)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.028-10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,4 +1,4 @@
-%global candidate rc4
+%global candidate rc5
 %if 0%{?rhel}
 %bcond_without toolsonly
 %else
@@ -10,7 +10,7 @@
 
 Name:     uboot-tools
 Version:  2027.01
-Release:  0.5%{?candidate:.%{candidate}}%{?dist}
+Release:  0.6%{?candidate:.%{candidate}}%{?dist}
 Epoch:    1
 Summary:  U-Boot utilities
 # Automatically converted from old format: GPLv2+ BSD LGPL-2.1+ LGPL-2.0+ - review is highly recommended.
@@ -36,8 +36,6 @@ Patch6:   uefi-enable-SetVariableRT-with-volotile-storage.patch
 Patch7:   uefi-enable-https-boot-by-default.patch
 # Fix some LTO builds
 Patch8:   Makefile-Move-PLATFORM_LIBS-outside-the-the-whole-ar.patch
-# Allow building with openssl 4
-Patch9:   fix-build-on-engine-less-OpenSSL-versions-configurations.patch
 
 # Device improvments
 # USB-PD improvements
@@ -52,6 +50,7 @@ Patch15:  JetsonTX2-Fix-upstream-device-tree-naming.patch
 Patch16:  Allwinner-fix-booting-on-a-number-of-devices.patch
 # RPi
 Patch21:  raspberrypi-Add-quirk-for-RPi5-2Gb-rev-1.0.patch
+Patch22:  Almost-complete-Raspberry-Pi-5-support.patch
 
 BuildRequires:  bc
 BuildRequires:  bison
@@ -311,6 +310,9 @@ install -p -m 0755 builds/tools/env/fw_printenv %{buildroot}%{_bindir}
 %endif
 
 %changelog
+* Wed Dec 23 2026 Peter Robinson <pbrobinson@fedoraproject.org> - 1:2027.01-0.6.rc5
+- Update to 2027.01 RC5
+
 * Tue Dec 08 2026 Peter Robinson <pbrobinson@fedoraproject.org> - 1:2027.01-0.5.rc4
 - Update to 2027.01 RC4
 - Build with OpenSSL 4

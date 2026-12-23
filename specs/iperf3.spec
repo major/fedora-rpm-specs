@@ -17,6 +17,7 @@ BuildRequires:  gcc
 BuildRequires:  lksctp-tools-devel
 BuildRequires:  openssl-devel
 BuildRequires:  make
+Provides: bundled(cjson) = 1.7.15
 
 %description
 Iperf is a tool to measure maximum TCP bandwidth, allowing the tuning of

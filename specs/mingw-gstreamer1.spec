@@ -3,7 +3,7 @@
 %global api_version 1.0
 
 Name:           mingw-gstreamer1
-Version:        1.28.9
+Version:        1.28.10
 Release:        1%{?dist}
 Summary:        MinGW Windows Streaming-Media Framework Runtime
 
@@ -182,6 +182,9 @@ rm -rf %{buildroot}%{mingw64_mandir}
 
 
 %changelog
+* Tue Dec 22 2026 Sandro Mani <manisandro@gmail.com> - 1.28.10-1
+- Update to 1.28.10
+
 * Sat Nov 07 2026 Sandro Mani <manisandro@gmail.com> - 1.28.9-1
 - Update to 1.28.9
 

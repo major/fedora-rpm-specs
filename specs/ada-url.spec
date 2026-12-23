@@ -1,11 +1,7 @@
-# WARNING: do not enable testing for release builds!
-# with ADA_TESTING, std_regex_provider will be enabled for testing purposes
-# It is not recommended to enable this flag and use std::regex under
-# production environments due to several security issues.
-%bcond_with check
+%bcond_without check
 
 Name:		ada-url
-Version:	3.4.4
+Version:	4.1.1
 
 %global forgeurl https://github.com/%{name}/ada
 %forgemeta
@@ -71,9 +67,6 @@ the %{name} package.
 %build
 %cmake \
   -DADA_TOOLS:BOOL=ON \
-%if %{with check}
-  -DADA_TESTING:BOOL=ON \
-%endif
   -DADA_USE_SIMDUTF:BOOL=ON
 %cmake_build
 
@@ -82,14 +75,22 @@ doxygen ./doxygen
 %install
 %cmake_install
 
-
 %check
+%if %{with check}
+# WARNING: never set ADA_TESTING in %%build. It enables the unsafe std::regex
+# provider in the library. The tests use a separate build that is not installed.
+%define _vpath_builddir %{_target_platform}-tests
+%cmake \
+  -DADA_TESTING:BOOL=ON \
+  -DADA_USE_SIMDUTF:BOOL=ON
+%cmake_build
 %ctest
+%endif
 
 %files
 %license LICENSE-MIT LICENSE-APACHE
 %doc README.md docs/cli.md
-%{_libdir}/libada.so.3*
+%{_libdir}/libada.so.4{,.*}
 
 %files tools
 %{_bindir}/adaparse

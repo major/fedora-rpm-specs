@@ -63,6 +63,7 @@ A simple, correct PEP517 package builder.
 %pyproject_save_files -l build
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %if %{with tests}
 # Upstream has integration tests that can be run with the --run-integration

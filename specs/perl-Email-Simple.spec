@@ -1,6 +1,6 @@
 Name:           perl-Email-Simple
-Version:        2.218
-Release:        10%{?dist}
+Version:        2.220
+Release:        1%{?dist}
 Summary:        Simple parsing of RFC2822 message format and headers
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/Email-Simple
@@ -54,6 +54,28 @@ make test
 %{_mandir}/man3/Email::Simple::Header.3*
 
 %changelog
+* Tue Dec 22 2026 Paul Howarth <paul@city-fan.org> - 2.220-1
+- Update to 2.220
+  - When folding a long header value, break lines only at spaces; breaking at a
+    tab turned it into a space, and breaking at the 0xA0 byte of a UTF-8
+    character corrupted the character
+
+* Tue Dec 22 2026 Paul Howarth <paul@city-fan.org> - 2.219-1
+- Update to 2.219
+  - This release fixes a number of security problems reported by the CPAN
+    Security Group
+    - CVE-2026-120599: header_set and header_raw_set no longer emit a bare CR
+      or a blank line from a header value, either of which could add header
+      fields or end the header
+    - CVE-2026-120600: A header may have at most
+      $Email::Simple::Header::MAX_FIELDS fields, by default 1000
+    - Finding the end of the header no longer copies the whole body, which
+      reduces memory use when Email::MIME parses nested parts (part of the fix
+      for CVE-2026-120610)
+    - A header value with line breaks, ending in a line break, and with a line
+      that needed indenting, was emitted with a second line break, ending the
+      header early and adding a blank line to the body
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.218-10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

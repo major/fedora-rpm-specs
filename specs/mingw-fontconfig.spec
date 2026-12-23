@@ -1,8 +1,9 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 Name:           mingw-fontconfig
 Version:        2.18.4
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows Fontconfig library
 
 License:        MIT
@@ -21,6 +22,7 @@ BuildRequires:  mingw32-binutils
 BuildRequires:  mingw32-expat
 BuildRequires:  mingw32-freetype
 BuildRequires:  mingw32-win-iconv
+BuildRequires:  mingw32-gettext
 
 BuildRequires:  mingw64-filesystem
 BuildRequires:  mingw64-gcc
@@ -28,6 +30,14 @@ BuildRequires:  mingw64-binutils
 BuildRequires:  mingw64-expat
 BuildRequires:  mingw64-freetype
 BuildRequires:  mingw64-win-iconv
+BuildRequires:  mingw64-gettext
+
+BuildRequires:  ucrt64-filesystem
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-binutils
+BuildRequires:  ucrt64-expat
+BuildRequires:  ucrt64-freetype
+BuildRequires:  ucrt64-win-iconv
 
 
 %description
@@ -50,6 +60,14 @@ Requires:       pkgconfig
 %description -n mingw64-fontconfig
 MinGW Windows Fontconfig library.
 
+# Ucrt64
+%package -n ucrt64-fontconfig
+Summary:        Ucrt Windows Fontconfig library
+Requires:       pkgconfig
+
+%description -n ucrt64-fontconfig
+Ucrt Windows Fontconfig library.
+
 
 %{?mingw_debug_package}
 
@@ -59,30 +77,38 @@ MinGW Windows Fontconfig library.
 
 
 %build
-%mingw_meson
+%mingw_meson -Ddoc=disabled
 
 
 %install
 %mingw_ninja_install
 
+%mingw_find_lang fontconfig
+%mingw_find_lang fontconfig-conf
+
+
 rm -f %{buildroot}/%{mingw32_libdir}/charset.alias
 rm -f %{buildroot}/%{mingw64_libdir}/charset.alias
+rm -f %{buildroot}/%{ucrt64_libdir}/charset.alias
 
 # Remove the .def file
 rm -f %{buildroot}%{mingw32_libdir}/fontconfig.def
 rm -f %{buildroot}%{mingw64_libdir}/fontconfig.def
+rm -f %{buildroot}%{ucrt64_libdir}/fontconfig.def
 
 # Remove duplicate manpages.
 rm -rf %{buildroot}%{mingw32_mandir}
 rm -rf %{buildroot}%{mingw64_mandir}
+rm -rf %{buildroot}%{ucrt64_mandir}
 
 # Remove the docs
 rm -rf %{buildroot}%{mingw32_datadir}/doc
 rm -rf %{buildroot}%{mingw64_datadir}/doc
+rm -rf %{buildroot}%{ucrt64_datadir}/doc
 
 
 # Win32
-%files -n mingw32-fontconfig
+%files -n mingw32-fontconfig -f mingw32-fontconfig.lang -f mingw32-fontconfig-conf.lang
 %license COPYING
 %{mingw32_bindir}/fc-cache.exe
 %{mingw32_bindir}/fc-cat.exe
@@ -107,7 +133,7 @@ rm -rf %{buildroot}%{mingw64_datadir}/doc
 %{mingw32_datadir}/xml/fontconfig/
 
 # Win64
-%files -n mingw64-fontconfig
+%files -n mingw64-fontconfig -f mingw64-fontconfig.lang -f mingw64-fontconfig-conf.lang
 %license COPYING
 %{mingw64_bindir}/fc-cache.exe
 %{mingw64_bindir}/fc-cat.exe
@@ -131,8 +157,37 @@ rm -rf %{buildroot}%{mingw64_datadir}/doc
 %{mingw64_datadir}/gettext/its/fontconfig.loc
 %{mingw64_datadir}/xml/fontconfig/
 
+# Ucrt64
+%files -n ucrt64-fontconfig -f ucrt64-fontconfig.lang -f ucrt64-fontconfig-conf.lang
+%license COPYING
+%{ucrt64_bindir}/fc-cache.exe
+%{ucrt64_bindir}/fc-cat.exe
+%{ucrt64_bindir}/fc-conflist.exe
+%{ucrt64_bindir}/fc-genconf.exe
+%{ucrt64_bindir}/fc-list.exe
+%{ucrt64_bindir}/fc-match.exe
+%{ucrt64_bindir}/fc-pattern.exe
+%{ucrt64_bindir}/fc-query.exe
+%{ucrt64_bindir}/fc-scan.exe
+%{ucrt64_bindir}/fc-validate.exe
+%{ucrt64_bindir}/libfontconfig-1.dll
+%{ucrt64_libdir}/libfontconfig.dll.a
+%{ucrt64_libdir}/pkgconfig/fontconfig.pc
+%{ucrt64_includedir}/fontconfig/
+%{ucrt64_sysconfdir}/fonts/
+%{ucrt64_datadir}/fontconfig/
+%dir %{ucrt64_datadir}/gettext
+%dir %{ucrt64_datadir}/gettext/its
+%{ucrt64_datadir}/gettext/its/fontconfig.its
+%{ucrt64_datadir}/gettext/its/fontconfig.loc
+%{ucrt64_datadir}/xml/fontconfig/
+
 
 %changelog
+* Tue Dec 22 2026 Daniel P. Berrangé <berrange@redhat.com> - 2.18.4-2
+- Enable translations
+- Enable ucrt64 package build
+
 * Thu Nov 26 2026 Sandro Mani <manisandro@gmail.com> - 2.18.4-1
 - Update to 2.18.4
 

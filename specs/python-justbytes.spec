@@ -6,8 +6,8 @@ Release:        %autorelease
 Summary:        Library for handling computation with address ranges in bytes
 
 License:        LGPL-2.1-or-later
-URL:            http://pypi.python.org/pypi/justbytes
-Source0:        https://pypi.io/packages/source/j/%{srcname}/%{srcname}-%{version}.tar.gz
+URL:            https://github.com/mulkieran/justbytes
+Source0:        %{url}/archive/v%{version}/%{srcname}-%{version}.tar.gz
 
 BuildArch:      noarch
 

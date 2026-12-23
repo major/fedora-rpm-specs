@@ -3,7 +3,7 @@
 
 # https://github.com/gopasspw/gopass-jsonapi
 %global goipath         github.com/gopasspw/gopass-jsonapi
-Version:                1.17.8
+Version:                1.18.0
 
 %gometa -L -f
 
@@ -22,8 +22,8 @@ Source0:        %{gosource}
 Source1:        %{archivename}-vendor.tar.bz2
 Source2:        go-vendor-tools.toml
 
-# https://github.com/gopasspw/gopass-jsonapi/pull/275
-Patch0:         fix-endianess.patch
+# https://github.com/gopasspw/gopass-jsonapi/commit/d3a39a345bde2a8e70a83416aaea525cdab77602
+Patch0:         fix-test.patch
 
 BuildRequires:  go-vendor-tools
 BuildRequires:  git-core

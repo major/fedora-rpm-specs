@@ -38,6 +38,14 @@
 %bcond vmaf 0
 %endif
 
+%ifarch ppc64le
+%if 0%{?rhel} > 10
+# workaround for power10 ICE
+# https://bugzilla.redhat.com/show_bug.cgi?id=2589107
+%global _pkg_extra_cflags "-mcpu=power9"
+%endif
+%endif
+
 %ifarch s390 s390x riscv64
 %bcond dc1394 0
 %bcond ffnvcodec 0

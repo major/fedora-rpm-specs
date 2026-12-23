@@ -1,5 +1,5 @@
 Name:           kaccounts-fedora
-Version:        0.3.1
+Version:        0.3.2
 Release:        1%{?dist}
 Summary:        Fedora account for KDE Online Accounts with automatic Kerberos login
 
@@ -99,6 +99,10 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.ka
 %{_kf6_datadir}/qlogging-categories6/kaccounts-fedora.categories
 
 %changelog
+* Tue Dec 22 2026 Packit <hello@packit.dev> - 0.3.2-1
+- Update to version 0.3.2
+- Resolves: rhbz#2605116
+
 * Wed Dec 16 2026 Onuralp SEZER <thunderbirdtr@fedoraproject.org> - 0.3.1-1
 - Do not open KWallet at login when there is no Fedora account (rhbz#2599795)
 

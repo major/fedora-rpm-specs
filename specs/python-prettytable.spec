@@ -48,7 +48,8 @@ a row range.
 %autosetup -n %{pypi_name}-%{version}
 sed -i -e '/^*!\//, 1d' src/prettytable/*.py
 %if %{without lf}
-sed -i -e 's/from pytest_lazy_fixtures import lf/lf = str/' tests/test_prettytable.py
+sed -e 's/from pytest_lazy_fixtures import lf/lf = str/' \
+    -i tests/test_prettytable.py tests/test_style.py
 %endif
 
 %generate_buildrequires

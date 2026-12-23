@@ -8,7 +8,7 @@
 
 Name:		gnuradio
 Version:	3.10.12.0
-Release:	22%{?alphatag:.%{alphatag}}%{?dist}
+Release:	23%{?alphatag:.%{alphatag}}%{?dist}
 Summary:	Software defined radio framework
 
 License:	GPL-3.0-or-later
@@ -51,7 +51,7 @@ BuildRequires:	python3-lxml
 BuildRequires:	python3-mako
 BuildRequires:	python3-qt5-devel
 BuildRequires:	python3-scipy
-BuildRequires:	python3-thrift
+BuildRequires:	python3dist(thrift)
 BuildRequires:	python3-zmq
 BuildRequires:	python3-jsonschema
 BuildRequires:	qwt-qt5-devel
@@ -207,6 +207,10 @@ done
 %{_datadir}/gnuradio/examples
 
 %changelog
+* Tue Dec 22 2026 Jaroslav Škarvada <jskarvad@redhat.com> - 3.10.12.0-23
+- Required the latest python-thrift version
+  Resolves: rhbz#2603745
+
 * Sun Dec 20 2026 Richard Shaw <hobbes1069@gmail.com> - 3.10.12.0-22
 - Rebuild for codec2 1.3.0.
 

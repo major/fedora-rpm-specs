@@ -17,6 +17,8 @@ Source0:       https://www.kernel.org/pub/software/utils/%{name}/%{name}-%{versi
 # Replace removed Python 2 C API macros with Python 3 equivalents
 # for compatibility with SWIG 4.5.0
 Patch0:        dtc-swig45.patch
+# Fix tests compatibility with GCC 17
+Patch1:        dtc-gcc17.patch
 
 BuildRequires: gcc
 BuildRequires: meson

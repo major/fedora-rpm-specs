@@ -11,7 +11,7 @@ Name:           guayadeque
 Version:        0.7.6
 Release:        0.1.beta9.git%{shortcommit0}%{?dist}
 %else
-Version:        1.1.1
+Version:        1.2.0
 Release:        1%{?dist}
 %endif
 Summary:        Music player
@@ -191,13 +191,13 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.metainf
 %license LICENSE PACKAGE-LICENSING
 %{_bindir}/%{name}
 %{_datadir}/%{name}/*.conf
-%{_datadir}/%{name}/*.xml
 %dir %{_datadir}/%{name}
 %exclude %{_datadir}/locale/*/LC_MESSAGES/%{name}.mo
 %{_datadir}/applications/%{metadata_name}.desktop
 %{_datadir}/icons/hicolor/64x64/apps/%{name}.png
 %{_datadir}/metainfo/%{metadata_name}.metainfo.xml
-%{_datadir}/%{name}/Radios/FrenchRadioStations.xml
+%{_datadir}/%{name}/UserFiles/FrenchRadioStations.xml
+%{_datadir}/%{name}/UserFiles/*.txt
 %{_datadir}/%{name}/projectm-presets/
 
 %files wiki
@@ -205,6 +205,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.metainf
 
 
 %changelog
+* Tue Dec 22 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.2.0-1
+- Update to 1.2.0-1
+
 * Wed Nov 11 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.1.1-1
 - Update to 1.1.1-1
 

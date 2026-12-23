@@ -1,12 +1,12 @@
 Summary: Text file format converters
 Name: dos2unix
-Version: 7.5.7
-Release: 1%{?dist}
+Version: 7.5.8
+Release: 2%{?dist}
 License: BSD-3-Clause
 URL: https://waterlander.net/dos2unix/
 Source: https://waterlander.net/dos2unix/files/%{name}-%{version}.tar.gz
 Source: https://waterlander.net/dos2unix/files/%{name}-%{version}.tar.gz.asc
-Source: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x38C1F572B12725BE#./38C1F572B12725BE.asc
+Source: https://waterlander.net/waterlander-pgp-2026.asc
 
 BuildRequires: gcc
 BuildRequires: gettext
@@ -14,8 +14,7 @@ BuildRequires: make
 # perl modules, required for tests
 BuildRequires: perl-Test-Harness
 BuildRequires: perl-Test-Simple
-# for gpg signature verification
-BuildRequires: gnupg2
+BuildRequires: openpgpverify
 
 Provides: unix2dos = %{version}-%{release}
 Obsoletes: unix2dos < 5.1-1
@@ -25,7 +24,7 @@ Convert text files with DOS or Mac line endings to Unix line endings and
 vice versa.
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup
 
 %build
@@ -53,6 +52,14 @@ make test
 %{_mandir}/man1/*.1*
 
 %changelog
+* Tue Dec 22 2026 Than Ngo <than@redhat.com> - 7.5.8-2
+- Fix rhbz#2569326, source signature does not verify with openpgpverify
+
+* Tue Dec 22 2026 Than Ngo <than@redhat.com> - 7.5.8-1
+- rhbz#2595787, Update to 7.5.8
+  * Fix possible metadata updates on an user chosen path
+  * Fix: Validated input pathname could be swapped before opening
+
 * Tue Oct 06 2026 Than Ngo <than@redhat.com> - 7.5.7-1
 - Fix rhbz#2525289, update to 7.5.7
 

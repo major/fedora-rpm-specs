@@ -6,7 +6,7 @@
 %endif
 
 Name:           perl-TimeDate
-Version:        2.38
+Version:        2.40
 Epoch:          1
 Release:        1%{?dist}
 Summary:        A Perl module for time and date manipulation
@@ -30,8 +30,10 @@ BuildRequires:  perl(POSIX)
 BuildRequires:  perl(Time::Local)
 BuildRequires:  perl(utf8)
 # Tests:
+BuildRequires:  perl(File::Path)
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(File::Temp)
+BuildRequires:  perl(FindBin)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(Time::HiRes)
 BuildRequires:  tzdata
@@ -40,6 +42,10 @@ BuildRequires:  tzdata
 BuildRequires:  perl(Pod::Checker)
 %endif
 Requires:       tzdata
+
+# Remove private modules
+%global __provides_exclude_from %{?__provides_exclude_from:%__provides_exclude_from|}^%{_libexecdir}
+%global __requires_exclude %{?__requires_exclude:%__requires_exclude|}^perl\\(TimeDatePlatform\\)$
 
 %description
 This module includes a number of smaller modules suited for
@@ -116,6 +122,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Tue Dec 22 2026 Michal Josef Špaček <mspacek@redhat.com> - 1:2.40-1
+- 2.40 bump
+
 * Mon Dec 14 2026 Michal Josef Špaček <mspacek@redhat.com> - 1:2.38-1
 - 2.38 bump
 

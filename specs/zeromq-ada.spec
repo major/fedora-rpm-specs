@@ -15,7 +15,7 @@
 
 Name:           zeromq-ada
 Version:        %{upstream_version}^git%{upstream_commit_date}.%{upstream_shortcommit}
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Ada binding for ZeroMQ
 
 License:        MIT
@@ -234,6 +234,9 @@ bin/test_all
 ###############
 
 %changelog
+* Tue Dec 22 2026 Dennis van Raaij <dvraaij@fedoraproject.org> - 4.1.5^git20251117.c9a0e98-5
+- Rebuilt with GCC 17 prerelease.
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.1.5^git20251117.c9a0e98-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

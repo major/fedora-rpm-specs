@@ -1,9 +1,9 @@
-%define rsyslog_statedir %{_sharedstatedir}/rsyslog
-%define rsyslog_pkidir %{_sysconfdir}/pki/rsyslog
-%define rsyslog_docdir %{_docdir}/rsyslog
-%define qpid_proton_v 0.40.0
+%global rsyslog_statedir %{_sharedstatedir}/rsyslog
+%global rsyslog_pkidir %{_sysconfdir}/pki/rsyslog
+%global rsyslog_docdir %{_docdir}/rsyslog
+%global qpid_proton_v 0.41.1
 # The following packages are not enabled on rhel:
-#   hiredis, libdbi, mongodb, rabbitmq, impstats_push
+#   hiredis, libdbi, mongodb, rabbitmq, impstats_push, clickhouse
 # The omamqp1 plugin is built differently as qpid-proton is not available on rhel
 %if 0%{?rhel}
 %bcond_with hiredis
@@ -11,17 +11,18 @@
 %bcond_with mongodb
 %bcond_with rabbitmq
 %bcond_with impstats_push
+%bcond_with clickhouse
 %else
 %bcond_without hiredis
 %bcond_without libdbi
 %bcond_without mongodb
 %bcond_without rabbitmq
 %bcond_without impstats_push
+%bcond_without clickhouse
 %endif
 
 # Add options to not build with features listed below,
 # the default is to build with them.
-%bcond_without clickhouse
 %bcond_without imdocker
 %bcond_without improg
 %bcond_without gnutls
@@ -38,22 +39,22 @@
 
 Summary: Enhanced system logging and kernel message trapping daemon
 Name: rsyslog
-Version: 8.2610.0
+Version: 8.2612.1
 Release: %autorelease
-License: GPL-3.0-or-later AND Apache-2.0
-URL: http://www.rsyslog.com/
-Source0: http://www.rsyslog.com/files/download/rsyslog/%{name}-%{version}.tar.gz
+License: Apache-2.0 AND BSD-3-Clause AND GPL-3.0-or-later AND LGPL-3.0-or-later
+URL: https://www.rsyslog.com/
+Source0: https://www.rsyslog.com/files/download/rsyslog/%{name}-%{version}.tar.gz
 Source1: rsyslog.conf
 Source2: rsyslog.sysconfig
 Source3: rsyslog.log
 Source4: rsyslog.service
 # Add qpid-proton as another source, enable omamqp1 module in a
-# separatae sub-package with it statically linked(see rhbz#1713427)
+# separate sub-package with it statically linked(see rhbz#1713427)
 Source5: https://archive.apache.org/dist/qpid/proton/%{qpid_proton_v}/qpid-proton-%{qpid_proton_v}.tar.gz
 
-Patch1: 0001-Use-OpenSSL-accessors-for-opaque-structs.patch
-# omfile: apply symlink policy to legacy selector actions (upstream c179bd99a)
-Patch2: 0002-omfile-apply-symlink-policy-to-legacy-selector-actio.patch
+# template options: handle values containing NUL bytes (GHSA-qr2x-3mj6-4rwf,
+# CVE-2026-146712, rhbz#2595476) - upstream fix, not yet in a release
+Patch1: 0002-template-options-handle-values-containing-NUL-bytes.patch
 
 BuildRequires: make
 BuildRequires: gcc
@@ -63,7 +64,7 @@ BuildRequires: automake
 BuildRequires: bison
 BuildRequires: dos2unix
 BuildRequires: flex
-BuildRequires: libfastjson-devel >= 0.99.8
+BuildRequires: libfastjson-devel >= 0.99.9
 BuildRequires: libestr-devel >= 0.1.9
 BuildRequires: libtool
 BuildRequires: libuuid-devel
@@ -87,7 +88,7 @@ Provides: rsyslog-logrotate = %{version}-%{release}
 Requires: bash >= 2.0
 %{?systemd_ordering}
 
-Provides: syslog
+Provides: syslog = %{version}-%{release}
 Obsoletes: sysklogd < 1.5-11
 
 %package crypto
@@ -97,6 +98,8 @@ Requires: %name = %version-%release
 %package doc
 Summary: HTML documentation for rsyslog
 BuildArch: noarch
+BuildRequires: python3-sphinx
+BuildRequires: python3-furo
 
 %package elasticsearch
 Summary: ElasticSearch output module for rsyslog
@@ -157,7 +160,7 @@ BuildRequires: krb5-devel
 %package relp
 Summary: RELP protocol support for rsyslog
 Requires: %name = %version-%release
-BuildRequires: librelp-devel >= 1.2.16
+BuildRequires: librelp-devel >= 2.0.0
 %endif
 
 %if %{with gnutls}
@@ -170,7 +173,6 @@ BuildRequires: gnutls-devel
 %if %{with openssl}
 %package openssl
 Summary: TLS protocol support for rsyslog via OpenSSL library
-Group: System Environment/Daemons
 Requires: %name = %version-%release
 Requires: openssl-libs
 BuildRequires: openssl-devel
@@ -386,24 +388,23 @@ This module allows rsyslog to send messages to a RabbitMQ server.
 
 %prep
 # set up rsyslog sources
-%setup -q -D
-%patch 2 -p1
+%autosetup -p1
 
 %if %{with omamqp1}
 # Unpack qpid-proton
 %setup -q -D -T -b 5
-cd %{_builddir}/qpid-proton-%{qpid_proton_v}
-%patch 1 -p1
+pushd %{_builddir}/qpid-proton-%{qpid_proton_v} >/dev/null
+popd >/dev/null
 %endif
+
+# sphinxcontrib-mermaid is not available in Fedora; upstream's conf.py
+# supports building without it. The diagram sources are kept as code
+# blocks instead of being rendered as flowcharts.
+sed -i "/'sphinxcontrib.mermaid',/d" doc/source/conf.py
+find doc/source -name '*.rst' \
+	-exec sed -i 's/^\.\. mermaid::$/.. code-block::/' {} +
 
 %build
-%ifarch sparc64
-#sparc64 need big PIC
-export CFLAGS="$RPM_OPT_FLAGS -fPIC"
-%else
-export CFLAGS="$RPM_OPT_FLAGS -fpic"
-%endif
-
 %if %{with omamqp1}
 # build the proton first
 (
@@ -420,17 +421,9 @@ export CFLAGS="$RPM_OPT_FLAGS -fpic"
 		-DPython_FIND_STRATEGY=LOCATION \
 		-DPython_ROOT_DIR=/usr \
 		-DCMAKE_AR="/usr/bin/gcc-ar" -DCMAKE_NM="/usr/bin/gcc-nm" -DCMAKE_RANLIB="/usr/bin/gcc-ranlib"
-	make -j8
+	%make_build
 )
 %endif
-
-%ifarch sparc64
-#sparc64 need big PIE
-export CFLAGS="$RPM_OPT_FLAGS -fPIE"
-%else
-export CFLAGS="$RPM_OPT_FLAGS -fpie"
-%endif
-export LDFLAGS="-pie -Wl,-z,relro -Wl,-z,now"
 
 %if %{with hiredis}
 # the hiredis-devel package doesn't provide a pkg-config file
@@ -539,13 +532,17 @@ autoreconf -if
 	--disable-libgcrypt \
 	--enable-openssl_crypto_provider
 
-make V=1
+%make_build V=1
+
+# build the HTML documentation (same content as https://docs.rsyslog.com);
+# do not copy the .rst sources into the output
+sphinx-build -b html -D html_copy_source=0 -D html_show_sourcelink=0 doc/source doc/build/html
 
 %check
-make V=1 check
+%make_build V=1 check
 
 %install
-make V=1 DESTDIR=%{buildroot} install
+%make_install V=1
 
 install -d -m 755 %{buildroot}%{_sysconfdir}/sysconfig
 install -d -m 755 %{buildroot}%{_sysconfdir}/logrotate.d
@@ -571,12 +568,15 @@ install -p -m 644 plugins/ompgsql/createDB.sql %{buildroot}%{rsyslog_docdir}/pgs
 dos2unix tools/recover_qi.pl
 install -p -m 644 tools/recover_qi.pl %{buildroot}%{rsyslog_docdir}/recover_qi.pl
 install -p -m 644 contrib/mmkubernetes/*.rulebase %{buildroot}%{rsyslog_docdir}
-# extract documentation
-cp -r doc/* %{buildroot}%{rsyslog_docdir}/html
+# COPYING* files are shipped via %%license
+rm -f %{buildroot}%{rsyslog_docdir}/COPYING*
+# install the built HTML documentation
+cp -r doc/build/html/* %{buildroot}%{rsyslog_docdir}/html/
 # get rid of libtool libraries
 rm -f %{buildroot}%{_libdir}/rsyslog/*.la
-# imdiag and liboverride is only used for testing
+# imdiag, omtesting and liboverride are only used for testing
 rm -f %{buildroot}%{_libdir}/rsyslog/imdiag.so
+rm -f %{buildroot}%{_libdir}/rsyslog/omtesting.so
 rm -f %{buildroot}%{_libdir}/rsyslog/liboverride_gethostname.so
 rm -f %{buildroot}%{_libdir}/rsyslog/liboverride_getaddrinfo.so
 rm -f %{buildroot}%{_libdir}/rsyslog/liboverride_gethostname_nonfqdn.so
@@ -596,7 +596,6 @@ done
 %systemd_postun_with_restart rsyslog.service
 
 %files
-%{!?_licensedir:%global license %%doc}
 %license COPYING*
 %doc AUTHORS ChangeLog README.md
 %exclude %{rsyslog_docdir}/html
@@ -649,7 +648,6 @@ done
 %{_libdir}/rsyslog/ommail.so
 %{_libdir}/rsyslog/omprog.so
 %{_libdir}/rsyslog/omstdout.so
-%{_libdir}/rsyslog/omtesting.so
 %{_libdir}/rsyslog/omuxsock.so
 %{_libdir}/rsyslog/pmaixforwardedfrom.so
 %{_libdir}/rsyslog/pmcisconames.so
@@ -712,6 +710,7 @@ done
 %if %{with gssapi}
 %files gssapi
 %{_libdir}/rsyslog/lmgssutil.so
+%{_libdir}/rsyslog/lmnsd_gssapi.so
 %{_libdir}/rsyslog/imgssapi.so
 %{_libdir}/rsyslog/omgssapi.so
 %endif

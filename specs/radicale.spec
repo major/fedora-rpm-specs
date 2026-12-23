@@ -20,8 +20,8 @@
 
 %define radicale_major  3
 
-%define radicale_version  3.9.3
-%define radicale_release  2
+%define radicale_version  3.9.4
+%define radicale_release  1
 #define gitcommit 8e9fdf391acb79d3fb1cb6e6b8f882f8999192cf
 
 %define radicale_name  radicale
@@ -528,6 +528,9 @@ fi
 
 
 %changelog
+* Tue Dec 22 2026 Peter Bieringer <pb@bieringer.de> - 3.9.4-1
+- Update to 3.9.4
+
 * Sat Dec 05 2026 Peter Bieringer <pb@bieringer.de> - 3.9.3-2
 - Update to 3.9.3
 - Recommends: python3-cheroot >= 8.5.0, python3-hypercorn >= 0.17

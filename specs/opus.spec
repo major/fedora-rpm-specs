@@ -1,5 +1,6 @@
 #global candidate rc2
 
+%global mingw_build_ucrt64 1
 %if 0%{?fedora}
 %bcond_without mingw
 
@@ -32,6 +33,9 @@ BuildRequires: mingw32-gcc
 
 BuildRequires: mingw64-gcc
 BuildRequires: mingw64-filesystem
+
+BuildRequires: ucrt64-gcc
+BuildRequires: ucrt64-filesystem
 
 %if %{with tests}
 BuildRequires: wine
@@ -66,6 +70,14 @@ BuildArch: noarch
 
 %description -n mingw64-%{name}
 This package contains the MinGW compiled library of %{name}
+for Win64 target.
+
+%package -n ucrt64-%{name}
+Summary: Ucrt compiled %{name} library for Win64 target
+BuildArch: noarch
+
+%description -n ucrt64-%{name}
+This package contains the Ucrt compiled library of %{name}
 for Win64 target.
 
 %{?mingw_debug_package}
@@ -105,6 +117,7 @@ rm -rf %{buildroot}%{_datadir}/doc/opus
 %mingw_make_install DESTDIR=%{buildroot}
 rm %{buildroot}%{mingw32_libdir}/libopus.la
 rm %{buildroot}%{mingw64_libdir}/libopus.la
+rm %{buildroot}%{ucrt64_libdir}/libopus.la
 %mingw_debug_install_post
 %endif
 
@@ -149,6 +162,15 @@ make -C build_native check %{?_smp_mflags} V=1
 %{mingw64_libdir}/libopus.dll.a
 %{mingw64_libdir}/pkgconfig/opus.pc
 %{mingw64_datadir}/aclocal/opus.m4
+
+%files -n ucrt64-%{name}
+%license COPYING
+%dir %{ucrt64_includedir}/opus/
+%{ucrt64_bindir}/libopus-0.dll
+%{ucrt64_includedir}/opus/*.h
+%{ucrt64_libdir}/libopus.dll.a
+%{ucrt64_libdir}/pkgconfig/opus.pc
+%{ucrt64_datadir}/aclocal/opus.m4
 %endif
 
 %changelog

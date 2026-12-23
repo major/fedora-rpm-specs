@@ -2,13 +2,13 @@
 %global p1_utils_ver 1.0.29
 
 Name: erlang-%{srcname}
-Version: 1.1.26
+Version: 1.1.27
 Release: %autorelease
 License: Apache-2.0
 Summary: TLS / SSL native driver for Erlang / Elixir
 URL: https://github.com/processone/%{srcname}/
 VCS: git:%{url}.git
-Source0: %{url}/archive/%{version}/%{srcname}-%{version}.tar.gz
+Source: %{url}/archive/%{version}/%{srcname}-%{version}.tar.gz
 # Set the default cipher list to PROFILE=SYSTEM.
 # https://fedoraproject.org/wiki/Packaging:CryptoPolicies
 Patch: erlang-fast_tls-0001-Use-the-system-ciphers-by-default.patch
@@ -16,26 +16,13 @@ Provides:  erlang-p1_tls = %{version}-%{release}
 Obsoletes: erlang-p1_tls < 1.0.1
 BuildRequires: gcc
 BuildRequires: erlang-p1_utils >= %{p1_utils_ver}
-BuildRequires: erlang-rebar3
 BuildRequires: erlang-rebar3-pc
 BuildRequires: openssl-devel
+BuildSystem:   rebar3
 Requires: erlang-p1_utils >= %{p1_utils_ver}
 
 %description
 TLS / SSL native driver for Erlang / Elixir. This is used by ejabberd.
-
-%prep
-%autosetup -p1 -n %{srcname}-%{version}
-
-%build
-%{erlang3_compile}
-
-%install
-%{erlang3_install}
-install -p -D -m 755 priv/lib/* --target-directory=%{buildroot}%{erlang_appdir}/priv/lib/
-
-%check
-%{erlang3_test}
 
 %files
 %license LICENSE.txt

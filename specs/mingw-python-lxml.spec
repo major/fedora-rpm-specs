@@ -4,7 +4,7 @@
 
 Name:          mingw-python-%{pypi_name}
 Summary:       MinGW Windows Python %{pypi_name} library
-Version:       6.1.3
+Version:       6.2.1
 Release:       1%{?dist}
 BuildArch:     noarch
 
@@ -89,6 +89,9 @@ export MINGW64_CFLAGS="%{mingw64_cflags} -fpermissive"
 
 
 %changelog
+* Tue Dec 22 2026 Sandro Mani <manisandro@gmail.com> - 6.2.1-1
+- Update to 6.2.1
+
 * Fri Oct 16 2026 Sandro Mani <manisandro@gmail.com> - 6.1.3-1
 - Update to 6.1.3
 

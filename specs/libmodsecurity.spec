@@ -1,5 +1,5 @@
 Name: libmodsecurity
-Version: 3.0.18
+Version: 3.0.19
 Release: %autorelease
 Summary: A library that loads/interprets rules written in the ModSecurity SecRules
 

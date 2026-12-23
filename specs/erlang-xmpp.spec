@@ -1,14 +1,14 @@
 %global srcname xmpp
 
 %global ezlib_ver 1.0.16
-%global fast_tls_ver 1.1.26
-%global fast_xml_ver 1.1.61
-%global idna_ver 7.1.0
+%global fast_tls_ver 1.1.27
+%global fast_xml_ver 1.1.62
+%global idna_ver 8.0.0
 %global p1_utils_ver 1.0.29
 %global stringprep_ver 1.0.34
 
 Name:       erlang-%{srcname}
-Version:    1.13.5
+Version:    1.14.0
 Release:    %autorelease
 Summary:    Erlang/Elixir XMPP parsing and serialization library
 License:    Apache-2.0
@@ -35,9 +35,6 @@ Requires: erlang-stringprep >= %{stringprep_ver}
 %description
 XMPP is an Erlang XMPP parsing and serialization library, built on top of Fast
 XML.
-
-%install -a
-install -p -D -m 755 priv/lib/* --target-directory=%{buildroot}%{erlang_appdir}/priv/lib/
 
 %files
 %license LICENSE.txt

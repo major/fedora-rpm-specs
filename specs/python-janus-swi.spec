@@ -1,7 +1,7 @@
 # The 1.5.3 release has not been tagged on github
-%global commit  05ec6a237e8f27326c28f7ea4b67a31b89bfee21
+%global commit  d554b7d5d28db51c0acb87023ff9941ccfbdd997
 %global shortcommit %{sub %{commit} 1 7}
-%global gitdate 20261124
+%global gitdate 20261217
 %global giturl  https://github.com/SWI-Prolog/packages-swipy
 
 Name:           python-janus-swi

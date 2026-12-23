@@ -7,7 +7,7 @@
 %global crate gengo-bin
 
 Name:           rust-gengo-bin
-Version:        0.15.1
+Version:        0.15.2
 Release:        %autorelease
 Summary:        Get the language distribution stats of your repository
 

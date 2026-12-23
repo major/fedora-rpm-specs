@@ -18,7 +18,7 @@ Summary: A documentation system for C/C++
 Name:    doxygen
 Epoch:   2
 Version: 1.18.0
-Release: 2%{?dist}
+Release: 3%{?dist}
 # No version is specified.
 License: GPL-2.0-or-later
 Url: https://github.com/doxygen
@@ -29,6 +29,12 @@ Source1: doxywizard.desktop
 Source2: doxywizard-icons.tar.xz
 Source3: README.rpm-packaging
 Source4: doxygen-unbundler
+
+# Workaround for a regression in flex-2.7.9
+# <<EOF>> | rule makes m4 fail with "end of file in string
+# https://github.com/westes/flex/issues/906
+# Remove it once the bug in Flex has been fixed
+Patch: doxygen-workaround-flex-ftbfs.patch
 
 # upstream fixes
 
@@ -376,6 +382,9 @@ install -m755 -D --target-directory=%{buildroot}%{_rpmconfigdir}/redhat %{SOURCE
 %endif
 
 %changelog
+* Tue Dec 22 2026 Than Ngo <than@redhat.com> - 2:1.18.0-3
+- Workaround for a regression in flex-2.7.9
+
 * Tue Sep 29 2026 Than Ngo <than@redhat.com> - 2:1.18.0-2
 - Add a missing requirement in js-doxygen
 

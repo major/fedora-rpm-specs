@@ -7,7 +7,7 @@
 Name:           GtkAda3
 Epoch:          2
 Version:        %{upstream_version}
-Release:        5%{?dist}
+Release:        7%{?dist}
 Summary:        GTKada, an Ada binding to GTK+ 3
 Summary(sv):    GTKada, en adabindning till GTK+ 3
 
@@ -38,6 +38,9 @@ Patch:          %{name}-gps-plugin-remove-gtkada-rm.patch
 Patch:          gtkada-dialog-constraint_error.patch
 # Backport of upstream commit 26be71ad32cb5edd4c2bf5b45e92e2ae664eb957:
 Patch:          gtkada-canvas_view-implicit_conversion.patch
+# [Backport] Fix RM 3.10.2(13.1) violation enforced by GCC 17.
+# Based on upstream commit d0dd2e2aa9fd1e0cadc6275f10321ac6262e5fee.
+Patch:           %{name}-fix-violation-rm-3-10-2.patch
 
 BuildRequires:  gcc-gnat gprbuild make
 BuildRequires:  fedora-gnat-project-common
@@ -363,6 +366,12 @@ mkdir --parents %{buildroot}%{_licensedir}/%{name}
 ###############
 
 %changelog
+* Tue Dec 22 2026 Dennis van Raaij <dvraaij@fedoraproject.org> - 2:26.0.0-7
+- Fixed RM 3.10.2(13.1) violation enforced by GCC 17.
+
+* Tue Dec 22 2026 Dennis van Raaij <dvraaij@fedoraproject.org> - 2:26.0.0-6
+- Rebuilt with GCC 17 prerelease.
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2:26.0.0-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

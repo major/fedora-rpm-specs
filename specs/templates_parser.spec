@@ -6,7 +6,7 @@
 
 Name:           templates_parser
 Version:        %{upstream_version}
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        An Ada library for parsing templates
 
 License:        GPL-3.0-or-later WITH GCC-exception-3.1 OR GPL-3.0-or-later WITH GNAT-exception
@@ -210,6 +210,9 @@ sed --regexp-extended --in-place \
 ###############
 
 %changelog
+* Tue Dec 22 2026 Dennis van Raaij <dvraaij@fedoraproject.org> - 26.0.0-5
+- Rebuilt with GCC 17 prerelease.
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 26.0.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

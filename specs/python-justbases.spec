@@ -5,8 +5,8 @@ Release:    %autorelease
 Summary:    A small library for precise conversion between arbitrary bases
 
 License:    LGPL-2.1-or-later
-URL:        http://pypi.python.org/pypi/justbases
-Source0:    https://pypi.io/packages/source/j/%{srcname}/%{srcname}-%{version}.tar.gz
+URL:        https://github.com/mulkieran/justbases
+Source0:    %{url}/archive/v%{version}/%{srcname}-%{version}.tar.gz
 
 BuildArch:  noarch
 

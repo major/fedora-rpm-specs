@@ -79,7 +79,7 @@
 
 Name:           mesa
 Summary:        Mesa graphics libraries
-Version:        26.3.2
+Version:        26.3.3
 Release:        %autorelease
 License:        MIT AND BSD-3-Clause AND SGI-B-2.0
 URL:            https://mesa3d.org
@@ -140,10 +140,6 @@ Source401: 401-python3.11-build.inc
 BuildRequires:  pkgconfig(libdisplay-info)
 BuildRequires:  pkgconfig(wayland-protocols) >= 1.49
 %endif
-
-# meson: check TLSDESC support with a shared library
-# https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45593
-Patch0:         0001-meson-check-TLSDESC-support-with-a-shared-library.patch
 
 BuildRequires:  meson
 BuildRequires:  gcc

@@ -20,7 +20,7 @@
 %global libver 23
 
 Name:          mingw-%{pkgname}
-Version:       23.1.7
+Version:       23.1.8
 Release:       1%{?dist}
 Summary:       LLVM for MinGW
 # i686: ld: out of memory allocating 1174616688 bytes after a total of 1517842432 bytes
@@ -270,6 +270,9 @@ popd
 
 
 %changelog
+* Tue Dec 22 2026 Sandro Mani <manisandro@gmail.com> - 23.1.8-1
+- Update to 23.1.8
+
 * Sat Dec 05 2026 Sandro Mani <manisandro@gmail.com> - 23.1.7-1
 - Update to 23.1.7
 

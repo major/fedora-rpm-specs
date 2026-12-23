@@ -3,7 +3,7 @@
 %global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
 Name:           vdr-epg2vdr
-Version:        1.2.27
+Version:        1.2.31
 Release:        1%{?dist}
 Summary:        A plugin to retrieve EPG data from a mysql database into VDR
 
@@ -60,6 +60,21 @@ chmod 0755 %{buildroot}/%{vdr_plugindir}/libvdr-*.so.%{vdr_apiversion}
 %{vdr_libdir}/libvdr-%{sname}.so.%{vdr_apiversion}
 
 %changelog
+* Tue Dec 22 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.2.31-1
+- Update to 1.2.31
+- change: updated README (git link)
+
+* Tue Dec 22 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.2.30-1
+- Update to 1.2.30
+- added: compatibility VDR < 2.8.3
+
+* Tue Dec 22 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.2.29-1
+- Update to 1.2.29
+- added: Central channel list, add, update, sort and delete the channels of the
+  VDR (options in the webif)
+- added: SVDRP commands CHANNELSINIT and CHANNELS
+- change: Increased DB-API to 9, needs epgd >= 1.4.33
+
 * Mon Dec 14 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.2.27-1
 - Update to 1.2.27
 

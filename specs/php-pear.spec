@@ -24,15 +24,17 @@
 
 Summary: PHP Extension and Application Repository framework
 Name: php-pear
-Version: 1.10.18
-Release: 4%{?dist}
+Version: 1.10.19
+Release: 1%{?dist}
 Epoch: 1
 # BSD-2-Clause: PEAR, PEAR_Manpages, Archive_Tar, Console_Getopt
 # BSD-3-Clause: XML_Util
 # LGPL-3.0-or-later: Structures_Graph
 License: BSD-2-Clause AND BSD-3-Clause AND LGPL-3.0-or-later
 URL: http://pear.php.net/package/PEAR
-Source0: http://download.pear.php.net/package/PEAR-%{version}%{?pearprever}.tgz
+# From git clone of https://github.com/pear/pear-core
+# pear package package2.xml
+Source0: PEAR-%{version}%{?pearprever}.tgz
 # wget https://raw.githubusercontent.com/pear/pear-core/stable/install-pear.php
 Source1: install-pear.php
 Source3: cleanup.php
@@ -42,12 +44,10 @@ Source12: peardev.sh
 Source13: macros.pear
 # run "pear package" from git snapshot
 Source21: Archive_Tar-%{arctarver}.tgz
-Source22: http://pear.php.net/get/Console_Getopt-%{getoptver}.tgz
-Source23: http://pear.php.net/get/Structures_Graph-%{structver}.tgz
-Source24: http://pear.php.net/get/XML_Util-%{xmlutil}.tgz
-Source25: http://pear.php.net/get/PEAR_Manpages-%{manpages}.tgz
-
-Patch0:   169.patch
+Source22: Console_Getopt-%{getoptver}.tgz
+Source23: Structures_Graph-%{structver}.tgz
+Source24: XML_Util-%{xmlutil}.tgz
+Source25: PEAR_Manpages-%{manpages}.tgz
 
 BuildArch: noarch
 BuildRequires: php(language) > 5.4
@@ -221,7 +221,7 @@ install -m 644 -D macros.pear \
 
 # apply patches on installed PEAR tree
 pushd %{buildroot}%{peardir}
-  patch -p2 <%{PATCH0}
+  : none
 popd
 
 # Why this file here ?
@@ -335,6 +335,11 @@ fi
 
 
 %changelog
+* Tue Dec 22 2026 Remi Collet <remi@remirepo.net> - 1.10.19-1
+- update to 1.10.19
+- drop patch merged upstream
+- generate archive from git as pear.php.net is read-only
+
 * Tue Aug 25 2026 Remi Collet <remi@remirepo.net> - 1.10.18-4
 - update Archive_Tar to 1.6.1
 

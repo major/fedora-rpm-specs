@@ -2,11 +2,11 @@
 %bcond_with mysqldb
 
 Name:           python-%{pypi_name}
-Version:        2.2.5
-Release:        10%{?dist}
+Version:        2.3.2
+Release:        1%{?dist}
 Summary:        MySQL/mariaDB database connector for Python
 
-License:        GPL-2.0-only
+License:        GPL-2.0-or-later
 URL:            https://github.com/PyMySQL/mysqlclient
 Source0:        %{pypi_source}
 
@@ -24,7 +24,7 @@ Provides: python3-mysql = %{version}-%{release}
 Obsoletes: python3-mysql < 2.0.0-1
 
 BuildRequires:  python3-devel
-BuildRequires:  python3-setuptools
+BuildRequires:  pyproject-rpm-macros
 %if %{with mysqldb}
 BuildRequires:  python3-pytest
 %endif
@@ -35,23 +35,26 @@ the Python database API.
 
 %package -n python-%{pypi_name}-doc
 Summary:        Documentation for %{name}
+BuildArch:      noarch
 
 BuildRequires:  python3-sphinx
 BuildRequires:  python3-sphinx_rtd_theme
 %description -n python-%{pypi_name}-doc
 Documentation for %{name}.
 
+%generate_buildrequires
+%pyproject_buildrequires
+
 %prep
 %autosetup -n %{pypi_name}-%{version}
-rm -rf %{pypi_name}.egg-info
 
 %build
-%py3_build
+%pyproject_wheel
 PYTHONPATH=${PWD} sphinx-build-3 doc html
 rm -rf html/.{doctrees,buildinfo}
 
 %install
-%py3_install
+%pyproject_install
 
 %if %{with mysqldb}
 %check
@@ -62,13 +65,17 @@ PYTHONPATH=%{buildroot}%{python3_sitelib} pytest-%{python3_version} -v tests
 %doc README.md HISTORY.rst
 %license LICENSE
 %{python3_sitearch}/MySQLdb/
-%{python3_sitearch}/%{pypi_name}-%{version}-py*.egg-info/
+%{python3_sitearch}/%{pypi_name}-%{version}.dist-info/
 
 %files -n python-%{pypi_name}-doc
 %doc html
 %license LICENSE
 
 %changelog
+* Thu Dec 17 2026 Michal Schorm <mschorm@redhat.com> - 2.3.2-1
+- Rebase to 2.3.2 (rhbz#2325843)
+- Fixes SQL injection via 'set' query parameters (GHSA-m9c3-99x3-77g6)
+
 * Wed Jul 22 2026 Python Maint <python-maint@redhat.com> - 2.2.5-10
 - Rebuilt for Python 3.15.0b4 ABI change
 

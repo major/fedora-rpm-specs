@@ -4,7 +4,7 @@
 %global projectname guest-components
 
 Name:           trustee-guest-components
-Version:        0.22.0
+Version:        0.23.1
 Release:        %autorelease
 Summary:        Tools that run in confidential VMs, attest and get secrets from Trustee
 
@@ -25,6 +25,8 @@ Summary:        Tools that run in confidential VMs, attest and get secrets from 
 # MPL-2.0
 # Unicode-3.0
 # Unlicense OR MIT
+# Zlib
+
 
 # License lines above, but sorted and simplified
 License:        %{shrink:
@@ -32,7 +34,6 @@ License:        %{shrink:
   (Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT) AND
   (Apache-2.0 OR BSD-2-Clause OR MIT) AND
   (Apache-2.0 OR BSL-1.0) AND
-  (Apache-2.0 OR ISC OR MIT) AND
   BSD-3-Clause AND
   CDLA-Permissive-2.0 AND
   ISC AND
@@ -40,7 +41,8 @@ License:        %{shrink:
   (MIT OR Unlicense) AND
   MPL-2.0 AND
   Unicode-3.0 AND
-  Unicode-DFS-2016
+  Unicode-DFS-2016 AND
+  Zlib
 }
 
 
@@ -50,29 +52,31 @@ URL:            https://github.com/confidential-containers/guest-components
 Source:         https://github.com/confidential-containers/%{projectname}/archive/refs/tags/v%{version}/%{projectname}-%{version}.tar.gz
 
 # * Remove workspace members which are not built in Fedora
-Patch1:         0001-Fedora-Remove-workspace-members-which-are-not-built-.patch
-# * deps/crypto: use system openssl, remove pure-Rust crypto stack
-Patch2:         0002-Fedora-AA-deps-crypto-use-system-openssl-remove-pure.patch
-# * kbs_protocol: default to system openssl
-Patch3:         0003-Fedora-kbs_protocol-default-to-system-openssl.patch
-# * attester: pick attesters for Fedora, fix git-only deps
-Patch4:         0004-Fedora-attester-pick-attesters-for-Fedora-fix-git-on.patch
+Patch1:         0001-Fedora-Limit-workspace-to-trustee-attester-and-its-d.patch
+# * Enable the bin feature required by trustee-attester
+Patch2:         0002-Fedora-Enable-the-trustee-attester-binary-by-default.patch
+# * Select Fedora attesters and use registry kbs-types
+Patch3:         0003-Fedora-attester-pick-attesters-in-all-attesters.patch
 # * remove dependency ttrpc - not in Fedora
-Patch5:         0005-Fedora-remove-ttrpc-dependency.patch
-# * remove dependency jwt-simple - not in Fedora; replace with std::time
-Patch6:         0006-Fedora-remove-jwt-simple-replace-time-checks-with-st.patch
+Patch4:         0004-Fedora-remove-ttrpc-dependency.patch
 # * replace serde_json_canonicalizer with canon-json (Fedora ships canon-json)
-Patch7:         0007-Fedora-replace-serde_json_canonicalizer-with-canon-j.patch
+Patch5:         0005-Fedora-Replace-serde_json_canonicalizer-with-canon-j.patch
 # * remove dependency testcontainers - not in Fedora; Docker-based tests
-Patch8:         0008-Fedora-remove-testcontainers-dependency.patch
+Patch6:         0006-Fedora-remove-testcontainers-dependency.patch
 # * remove shadow-rs (2.0.0 not in Fedora); use CARGO_PKG_VERSION
-Patch9:         0009-Fedora-remove-shadow-rs-fall-back-to-CARGO_PKG_VERSI.patch
+Patch7:         0007-Fedora-remove-shadow-rs-fall-back-to-CARGO_PKG_VERSI.patch
 # * pin serde_with to 3.16.1 (Fedora ships 3.16.1; upstream requires 3.21.0)
-Patch10:        0010-Fedora-pin-serde_with-to-3.16.1.patch
-# * backport sev 7.1.0 API fixes (upstream PR#1743)
-Patch11:        0011-Fedora-backport-sev-7.1.0-API-fixes-upstream-PR-1743.patch
+Patch8:        0008-Fedora-Use-serde_with-3.16.1.patch
 # * pin serial_test to 3 (Fedora ships 3.4.0; upstream requires 4)
-Patch12:        0012-Fedora-pin-serial_test-to-3-Fedora-ships-3.4.0-upstr.patch
+Patch9:         0009-Fedora-user-serial_test-3.patch
+# * use sev 8 (Fedora ships 8; upstream requires 7.1)
+Patch10:        0010-Fedora-use-sev-8.patch
+# * use rstest 0.26 (Fedora ships 0.26; upstream requires 0.28)
+Patch11:        0011-Fedora-use-rstest-0.26.patch
+# * use iocuddle 0.1.0 (Fedora ships 0.1.0; upstream requires 0.4.0)
+Patch12:        0012-Fedora-use-iocuddle-0.1.0.patch
+# * Fix ResourceUri::new - strip leading `/`
+Patch13:        0013-resource-uri-Fix-leading-in-new.patch
 
 ExclusiveArch:  x86_64
 BuildRequires:  cargo-rpm-macros >= 24

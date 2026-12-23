@@ -11,18 +11,15 @@
 # OpenMPI is not available on i686
 %bcond openmpi %[ 0%{?__isa_bits} != 32 ]
 
-%global soversion 2.10
+%global soversion 2.11
 
 Name:          dbcsr
-Version:       2.10.0
+Version:       2.11.1
 Release:       %autorelease
 Summary:       Distributed Block Compressed Sparse Row matrix library
 License:       GPL-2.0-or-later
 URL:           https://cp2k.github.io/dbcsr/develop/
 Source0:       https://github.com/cp2k/dbcsr/releases/download/v%{version}/dbcsr-%{version}.tar.gz
-
-# Expose DBCSR C API to Fortran. Gcc complains about missing symbols otherwise
-Patch:         https://github.com/cp2k/dbcsr/pull/1027.patch
 
 BuildRequires: cmake
 BuildRequires: gcc-c++

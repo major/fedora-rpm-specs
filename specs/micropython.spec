@@ -25,7 +25,7 @@ Source0:        https://github.com/micropython/micropython/archive/v%{version}.t
 %global berkley_commit 0f3bb6947c2f57233916dccd7bb425d7bf86e5a6
 Source1:       https://github.com/pfalcon/berkeley-db-1.xx/archive/%{berkley_commit}/berkeley-db-1.xx-%{berkley_commit}.tar.gz
 
-%global mbedtls_commit 0bebf8b8c7f07abe3571ded48a11aa907a1ffb20
+%global mbedtls_commit 82e69999f91126589a28b70dd75b69fbcabe2711
 Source2:       https://github.com/Mbed-TLS/mbedtls/archive/%{mbedtls_commit}/mbedtls-%{mbedtls_commit}.tar.gz
 
 %global micropython_lib_commit ee4bb8ff139e24c42b739935fbd8ec7c4d061e02
@@ -52,7 +52,7 @@ BuildRequires:  openssl-devel
 %global cpython_version_tests 3.13
 BuildRequires:  %{_bindir}/python%{cpython_version_tests}
 
-Provides:       bundled(mbedtls) = 3.6.2
+Provides:       bundled(mbedtls) = 3.6.8
 Provides:       bundled(libdb) = 1.85
 Provides:       bundled(micropython-lib) = %{version}
 

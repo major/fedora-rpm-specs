@@ -6,7 +6,7 @@
 %global shard_name ameba
 
 Name:           crystal-%{shard_name}
-Version:        1.7.0
+Version:        1.7.1
 Release:        %autorelease
 Summary:        Static code analysis tool and linter for Crystal
 
@@ -17,7 +17,7 @@ Source0:        %{url}/archive/v%{version}/%{shard_name}-%{version}.tar.gz
 ExclusiveArch:  %{crystal_arches}
 
 BuildRequires:  crystal-rpm-macros
-BuildRequires:  crystal >= 1.21.0
+BuildRequires:  crystal >= 1.19.0
 # Required by compile-time `shards version` macro in src/ameba/version.cr
 BuildRequires:  shards
 

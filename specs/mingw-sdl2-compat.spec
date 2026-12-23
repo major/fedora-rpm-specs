@@ -1,3 +1,4 @@
+%global mingw_build_ucrt64 1
 %{?mingw_package_header}
 
 %global origname sdl2-compat
@@ -5,7 +6,7 @@
 
 Name:           mingw-%{origname}
 Version:        2.32.76
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows port of SDL 2.0 runtime compatibility library using SDL 3.0
 # License of SDL-2.0 headers
 License:        Zlib and Apache-2.0 and MIT and BSD-3-Clause
@@ -74,6 +75,29 @@ the scenes.
 If you are writing new code, please target SDL 3.0 directly and do not use
 this layer.
 
+%package -n ucrt64-%{origname}
+Summary:        Ucrt 64-bit Windows port of SDL 2.0 compatibility library using SDL 3.0
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-SDL3 >= %{sdl3_minver}
+# This replaces SDL2
+Obsoletes:      ucrt64-SDL2 < 2.30.11-2
+Conflicts:      ucrt64-SDL2 < 2.32.50~
+Provides:       ucrt64-SDL2 = %{version}
+# This dlopens SDL3 (?!), so manually depend on it
+Requires:       ucrt64-SDL3 >= %{sdl3_minver}
+
+%description -n ucrt64-%{origname}
+Simple DirectMedia Layer (SDL) is a cross-platform multimedia library
+designed to provide fast access to the graphics frame buffer and audio device.
+
+This code is a compatibility layer; it provides a binary-compatible API for
+Windows 64-bit programs written against SDL 2.0, but it uses SDL 3.0 behind
+the scenes.
+
+If you are writing new code, please target SDL 3.0 directly and do not use
+this layer.
+
 
 %{?mingw_debug_package}
 
@@ -93,10 +117,12 @@ this layer.
 # These don't make sense here
 rm -rf %{buildroot}%{mingw32_datadir}/licenses
 rm -rf %{buildroot}%{mingw64_datadir}/licenses
+rm -rf %{buildroot}%{ucrt64_datadir}/licenses
 
 # These exist in the native sdl2-compat package
 rm -rf %{buildroot}%{mingw32_datadir}/aclocal
 rm -rf %{buildroot}%{mingw64_datadir}/aclocal
+rm -rf %{buildroot}%{ucrt64_datadir}/aclocal
 
 
 %files -n mingw32-%{origname}
@@ -125,7 +151,23 @@ rm -rf %{buildroot}%{mingw64_datadir}/aclocal
 %{mingw64_includedir}/SDL2/
 
 
+%files -n ucrt64-%{origname}
+%license LICENSE.txt
+%doc README.md BUGS.md COMPATIBILITY.md
+%{ucrt64_bindir}/SDL2.dll
+%{ucrt64_bindir}/sdl2-config
+%{ucrt64_libdir}/libSDL2.dll.a
+%{ucrt64_libdir}/libSDL2main.a
+%{ucrt64_libdir}/libSDL2_test.a
+%{ucrt64_libdir}/pkgconfig/sdl2-compat.pc
+%{ucrt64_libdir}/cmake/SDL2/
+%{ucrt64_includedir}/SDL2/
+
+
 %changelog
+* Tue Dec 22 2026 Daniel P. Berrangé <berrange@redhat.com> - 2.32.76-2
+- Enable ucrt64 package build
+
 * Sat Dec 12 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 2.32.76-1
 - Update to v2.32.76
 

@@ -69,9 +69,9 @@
 
 # NOTE: thrift versions their libraries by package version, so each version
 # change is a SONAME change and dependencies need to be rebuilt
-Name:    thrift0.25
+Name:	thrift0.25
 Version: 0.25.0
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Software framework for cross-language services development
 
 # Parts of the source are used under the BSD and zlib licenses, but
@@ -82,7 +82,7 @@ Summary: Software framework for cross-language services development
 # ./lib/py/compat/win32/stdint.h is 2-clause BSD
 # ./compiler/cpp/src/md5.[ch] are zlib
 License: Apache-2.0 AND BSD-3-Clause AND Zlib
-URL:     https://thrift.apache.org/
+URL:	https://thrift.apache.org/
 
 Source0: https://archive.apache.org/dist/thrift/%{version}/thrift-%{version}.tar.gz
 
@@ -94,7 +94,8 @@ Patch: configure-java-prefix.patch
 # fix python install to not require pip (not in buildroot)
 Patch: no-pip-install.patch
 
-Obsoletes:	thrift <= %{version}-%{release}
+Provides:	thrift = %{version}-%{release}
+Obsoletes:	thrift < 0.25.0-1
 
 # BuildRequires for language-specific bindings are listed under these
 # subpackages, to facilitate enabling or disabling individual language
@@ -137,26 +138,29 @@ Summary:	Development files for Apache Thrift
 Requires:	%{name}%{?_isa} = %{version}-%{release}
 Requires:	pkgconfig
 Requires:	boost-devel
-Obsoletes:	thrift-devel <= %{version}-%{release}
+Obsoletes:	thrift-devel <= 0.25.0-1
+Provides:	thrift-devel = %{version}-%{release}
 
 %description devel
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
-%package        qt
-Summary:        Qt support for %{name}
-Requires:       %{name}%{?_isa} = %{version}-%{release}
-Obsoletes:	thrift-qt <= %{version}-%{release}
+%package qt
+Summary:	Qt support for %{name}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Obsoletes:	thrift-qt <= 0.25.0-1
+Provides:	thrift-qt = %{version}-%{release}%{?dist}
 
-%description    qt
+%description	qt
 The %{name}-qt package contains Qt bindings for %{name}.
 
-%package        glib
-Summary:        GLib support for %{name}
-Requires:       %{name}%{?_isa} = %{version}-%{release}
-Obsoletes:	thrift-glib <= %{version}-%{release}
+%package	glib
+Summary:	GLib support for %{name}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Obsoletes:	thrift-glib <= 0.25.0-1
+Provides:	thrift-glib = %{version}-%{release}
 
-%description    glib
+%description	glib
 The %{name}-qt package contains GLib bindings for %{name}.
 
 %package -n python3-%{name}
@@ -165,16 +169,18 @@ BuildRequires:	python3-devel
 BuildRequires:	python3-setuptools
 Requires:	%{name}%{?_isa} = %{version}-%{release}
 Requires:	python3
-Obsoletes:	python-%{name} < 0.10.0-1%{?dist}
-Obsoletes:	python2-%{name} < 0.10.0-14%{?dist}
-Obsoletes:	python3-thrift <= %{version}-%{release}
+Obsoletes:	python-thrift <= 0.25.0-1
+Obsoletes:	python2-thrift < 0.25.0-1
+Obsoletes:	python3-thrift < 0.25.0-1
+Provides:	python-thrift = %{version}-%{release}
+Provides:	python3-thrift = %{version}-%{release}
 
 %description -n python3-%{name}
 The python3-%{name} package contains Python bindings for %{name}.
 
 %package -n perl-%{name}
 Summary:	Perl support for %{name}
-Provides:	perl(Thrift) = %{version}-%{release}
+Provides:	perl(Thrift) = %{version}-%{release}%{?dist}
 BuildRequires:	perl(Bit::Vector)
 BuildRequires:	perl(Class::Accessor)
 BuildRequires:	perl(ExtUtils::MakeMaker)
@@ -194,10 +200,10 @@ Requires:	perl(utf8)
 Requires:	perl(warnings)
 # thrift improperly packages some components in files with names different
 # than the package they contain
-Provides:	perl(Thrift::Exception)
-Provides:	perl(Thrift::MessageType)
-Provides:	perl(Thrift::Type)
-Obsoletes:	perl-thrift <= %{version}-%{release}
+Provides:	perl(Thrift::Exception) = %{version}-%{release}
+Provides:	perl(Thrift::MessageType) = %{version}-%{release}
+Provides:	perl(Thrift::Type) = %{version}-%{release}
+Obsoletes:	perl-thrift <= 0.25.0-1
 BuildArch:	noarch
 
 %description -n perl-%{name}
@@ -207,7 +213,8 @@ The perl-%{name} package contains Perl bindings for %{name}.
 %package -n d-%{name}
 Summary:	D support for %{name}
 BuildRequires:	ldc
-Obsoletes:	d-thrift <= %{version}-%{release}
+Obsoletes:	d-thrift <= 0.25.0-1
+Provides:	d-thrift = %{version}-%{release}
 
 %description -n d-%{name}
 The d-%{name} package contains D bindings for %{name}.
@@ -223,7 +230,8 @@ Requires:	php(language) >= 5.3.0
 Requires:	php-date
 Requires:	php-json
 BuildRequires:	php-devel
-Obsoletes:	php-thrift <= %{version}-%{release}
+Obsoletes:	php-thrift <= 0.25.0-1
+Provides:	php-thrift = %{version}-%{release}
 
 %description -n php-%{name}
 The php-%{name} package contains PHP bindings for %{name}.
@@ -234,7 +242,8 @@ The php-%{name} package contains PHP bindings for %{name}.
 Summary:	API documentation for java-%{name}
 Requires:	lib%{name}-java = %{version}-%{release}
 BuildArch:	noarch
-Obsoletes:	libthrift-javadoc <= %{version}-%{release}
+Obsoletes:	libthrift-javadoc <= 0.25.0-1
+Provides:	libthrift-javadoc = %{version}-%{release}
 
 %description -n lib%{name}-javadoc 
 The lib%{name}-javadoc package contains API documentation for the
@@ -242,6 +251,7 @@ Java bindings for %{name}.
 
 %package -n lib%{name}-java
 Summary:	Java support for %{name}
+BuildArch:	noarch
 BuildRequires:	apache-commons-codec
 BuildRequires:	apache-commons-lang
 BuildRequires:	apache-commons-logging
@@ -261,8 +271,8 @@ Requires:	mvn(org.slf4j:slf4j-api)
 Requires:	mvn(commons-lang:commons-lang)
 Requires:	mvn(org.apache.httpcomponents:httpclient)
 Requires:	mvn(org.apache.httpcomponents:httpcore)
-Obsoletes:	libthrift-java <= %{version}-%{release}
-BuildArch:	noarch
+Obsoletes:	libthrift-java <= 0.25.0-1
+Provides:	libthrift-java = %{version}-%{release}
 
 %description -n lib%{name}-java
 The lib%{name}-java package contains Java bindings for %{name}.
@@ -274,7 +284,8 @@ Summary:	Ruby support for %{name}
 Requires:	%{name}%{?_isa} = %{version}-%{release}
 Requires:	ruby(release)
 BuildRequires:	ruby-devel
-Obsoletes:	ruby-thrift <= %{version}-%{release}
+Obsoletes:	ruby-thrift <= 0.25.0-1
+Provides:	ruby-thrift = %{version}-%{release}
 
 %description -n ruby-%{name}
 The ruby-%{name} package contains Ruby bindings for %{name}.
@@ -288,7 +299,8 @@ Requires:	erlang
 Requires:	erlang-jsx
 BuildRequires:	erlang
 BuildRequires:	erlang-rebar
-Obsoletes:	erlang-thrift <= %{version}-%{release}
+Obsoletes:	erlang-thrift <= 0.25.0-1
+Provides:	erlang-thrift = %{version}-%{release}
 
 %description -n erlang-%{name}
 The erlang-%{name} package contains Erlang bindings for %{name}.
@@ -458,6 +470,9 @@ find %{buildroot} -name \*.py -exec grep -q /usr/bin/env {} \; -print | xargs -r
 %endif
 
 %changelog
+* Tue Dec 22 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 0.25.0-3
+- fix Obsoletes: and Provides: rhbz#2604030
+
 * Thu Dec 3 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 0.25.0-2
 - missed one Obsoletes (the most important one!)
 

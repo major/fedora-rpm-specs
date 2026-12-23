@@ -1,6 +1,6 @@
 Name:           fcgi
-Version:        2.4.7
-Release:        3%{?dist}
+Version:        2.4.11
+Release:        1%{?dist}
 Summary:        FastCGI development kit
 
 License:        OML
@@ -68,8 +68,8 @@ rm -f doc/*.{1,3}
 # nothing to do, no tests are available
 
 %files
-%license LICENSE
-%doc README.md README.supervise
+%license LICENSE.md
+%doc README.md README.supervise.md
 %{_bindir}/cgi-fcgi
 %{_libdir}/libfcgi.so.*
 %{_libdir}/libfcgi++.so.*
@@ -85,6 +85,10 @@ rm -f doc/*.{1,3}
 %{_mandir}/man3/FCGI*.3*
 
 %changelog
+* Tue Dec 22 2026 Andrew Bauer <zonexpertconsulting@outlook.com> - 2.4.11-1
+- 2.4.11 release
+- Fixes RHBZ#2596600
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.4.7-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

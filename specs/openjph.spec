@@ -1,3 +1,4 @@
+%global mingw_build_ucrt64 1
 %global real_name OpenJPH
 %bcond mingw 1
 
@@ -24,6 +25,10 @@ BuildRequires:  mingw32-libtiff
 BuildRequires:  mingw64-filesystem
 BuildRequires:  mingw64-gcc-c++
 BuildRequires:  mingw64-libtiff
+
+BuildRequires:  ucrt64-filesystem
+BuildRequires:  ucrt64-gcc-c++
+BuildRequires:  ucrt64-libtiff
 %endif
 
 
@@ -82,6 +87,23 @@ Requires:      mingw64-lib%{name} = %{version}-%{release}
 BuildArch:     noarch
 
 %description -n mingw64-%{name}
+%{summary}.
+
+
+%package -n ucrt64-lib%{name}
+Summary:       Ucrt Windows %{name} library
+BuildArch:     noarch
+
+%description -n ucrt64-lib%{name}
+%{summary}.
+
+
+%package -n ucrt64-%{name}
+Summary:       Ucrt Windows %{name} tools
+Requires:      ucrt64-lib%{name} = %{version}-%{release}
+BuildArch:     noarch
+
+%description -n ucrt64-%{name}
 %{summary}.
 
 
@@ -153,6 +175,18 @@ BuildArch:     noarch
 %files -n mingw64-%{name}
 %{mingw64_bindir}/ojph_compress.exe
 %{mingw64_bindir}/ojph_expand.exe
+
+%files -n ucrt64-lib%{name}
+%license LICENSE
+%{ucrt64_bindir}/lib%{name}-0.32.dll
+%{ucrt64_libdir}/lib%{name}.dll.a
+%{ucrt64_libdir}/cmake/%{name}
+%{ucrt64_libdir}/pkgconfig/%{name}.pc
+%{ucrt64_includedir}/%{name}/
+
+%files -n ucrt64-%{name}
+%{ucrt64_bindir}/ojph_compress.exe
+%{ucrt64_bindir}/ojph_expand.exe
 %endif
 
 %changelog

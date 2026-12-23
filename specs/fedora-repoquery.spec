@@ -7,7 +7,7 @@
 %bcond tests 0
 
 Name:           fedora-repoquery
-Version:        1.0
+Version:        1.1
 Release:        %autorelease
 Summary:        Fedora release repos package query tool
 
@@ -32,7 +32,6 @@ BuildRequires:  ghc-fedora-releases-devel
 BuildRequires:  ghc-filepath-devel
 BuildRequires:  ghc-http-directory-devel
 BuildRequires:  ghc-optparse-applicative-devel
-BuildRequires:  ghc-regex-compat-devel
 BuildRequires:  ghc-safe-devel
 BuildRequires:  ghc-simple-cmd-devel
 BuildRequires:  ghc-simple-cmd-args-devel
@@ -76,12 +75,12 @@ The package provides a shorter alias symlink for fedora-repoquery: %{shortname}
 # Begin cabal-rpm install
 %ghc_bin_install
 
-set noclobber
+set -o noclobber
 mkdir -p %{buildroot}%{bash_completions_dir}
 mkdir -p %{buildroot}%{fish_completions_dir}
 mkdir -p %{buildroot}%{zsh_completions_dir}
 %{buildroot}%{_bindir}/%{name} --bash-completion-script %{name} | sed s/filenames/default/ > %{buildroot}%{bash_completions_dir}/%{name}
-%{buildroot}%{_bindir}/%{name} --fish-completion-script %{name} > %{buildroot}%{fish_completions_dir}/%{name}
+%{buildroot}%{_bindir}/%{name} --fish-completion-script %{name} > %{buildroot}%{fish_completions_dir}/%{name}.fish
 %{buildroot}%{_bindir}/%{name} --zsh-completion-script %{name} > %{buildroot}%{zsh_completions_dir}/_%{name}
 
 mkdir -p %{buildroot}%{_mandir}/man1/
@@ -107,7 +106,7 @@ PATH=%{buildroot}%{_bindir}:$PATH
 %doc ChangeLog.md README.md
 %{_bindir}/%{name}
 %{bash_completions_dir}/%{name}
-%{fish_completions_dir}/%{name}
+%{fish_completions_dir}/%{name}.fish
 %{zsh_completions_dir}/_%{name}
 %{_mandir}/man1/%{name}.1*
 # End cabal-rpm files

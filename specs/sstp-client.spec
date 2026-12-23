@@ -4,7 +4,7 @@
 %global commonname sstpc
 
 Name:           sstp-client
-Version:        1.0.21
+Version:        1.0.22
 Release:        1%{?dist}
 Summary:        Secure Socket Tunneling Protocol(SSTP) Client
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
@@ -99,6 +99,10 @@ rm -rf %{_localstatedir}/run/%{commonname}
 %{_libdir}/pkgconfig/sstp-client-1.0.pc
 
 %changelog
+* Tue Dec 22 2026 Marcin Zajaczkowski <mszpak ATT wp DOTT pl> - 1.0.22-1
+- Update to 1.0.22
+- Verify that the server certificate is issued for the server (CVE-2026-151695)
+
 * Sun Dec 06 2026 Marcin Zajaczkowski <mszpak ATT wp DOTT pl> - 1.0.21-1
 - Update to 1.0.21
 - Fix stack buffer overflow when parsing HTTP response (CVE-2026-138700, rhbz#2586058)
