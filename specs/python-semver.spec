@@ -2,12 +2,18 @@
 
 Name:           python-%{modname}
 Version:        3.0.4
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Python helper for Semantic Versioning
 
 License:        BSD-3-Clause
 URL:            https://github.com/python-semver/python-semver
 Source0:        %{pypi_source semver}
+# CVE-2026-140095: fixed upstream in 3.1.3, length limit from 3.2.0
+# https://github.com/python-semver/python-semver/commit/fbf1e8f21c050256579de9199e53b6807e49014a
+# https://github.com/python-semver/python-semver/commit/5b3305f29844931e4b04a32485a367650ad15305
+Patch0:         semver-3.0.4-CVE-2026-140095.patch
+# For EPEL 9: setuptools 53 cannot read metadata from pyproject.toml
+Patch1:         semver-3.0.4-setuptools-53.patch
 
 BuildArch:      noarch
 
@@ -41,7 +47,10 @@ Summary:        %{summary}
 %pyproject_save_files 'semver'
 
 %check
-%pytest
+# For EPEL 9: pytest 6 does not find .pytest.ini or know its pythonpath setting,
+# and fails on the copies of tests/*.py in docs/advanced
+export PYTHONPATH=%{buildroot}%{python3_sitelib}:tests
+%pytest -c .pytest.ini --ignore-glob='docs/advanced/*.py'
 
 %files -n python3-%{modname} -f %{pyproject_files}
 %license LICENSE.txt
@@ -49,6 +58,9 @@ Summary:        %{summary}
 %{_bindir}/pysemver
 
 %changelog
+* Wed Dec 23 2026 Ali Erdinc Koroglu <aekoroglu@fedoraproject.org> - 3.0.4-8
+- Fix CVE-2026-140095 (rhbz#2598467, rhbz#2598468)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.0.4-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

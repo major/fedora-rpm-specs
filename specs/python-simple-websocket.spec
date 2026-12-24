@@ -5,7 +5,7 @@
 %bcond doc_pdf 1
 
 Name:           python-simple-websocket
-Version:        1.2.1
+Version:        1.2.2
 Release:        1%{?dist}
 Summary:        Simple WebSocket server and client for Python
 
@@ -85,6 +85,9 @@ PYTHONPATH="${PWD}/src" %make_build -C docs latex \
 
 
 %changelog
+* Wed Dec 23 2026 Sandro Mani <manisandro@gmail.com> - 1.2.2-1
+- Update to 1.2.2
+
 * Mon Dec 21 2026 Sandro Mani <manisandro@gmail.com> - 1.2.1-1
 - Update to 1.2.1
 

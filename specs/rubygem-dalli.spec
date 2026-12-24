@@ -1,33 +1,30 @@
 %global gem_name dalli
 
-# Depends on Rails and its needed by Rails
-%bcond_with tests
-
 Name: rubygem-%{gem_name}
-Version: 3.2.0
-Release: 12%{?dist}
+Version: 5.5.1
+Release: 1%{?dist}
 Summary: High performance memcached client for Ruby
 License: MIT
 URL: https://github.com/petergoldstein/dalli
 Source0: https://rubygems.org/gems/%{gem_name}-%{version}.gem
 # Tests are not shipped with the gem, you may get them like so
-# git clone https://github.com/petergoldstein/dalli.git --no-checkout
-# git -C dalli archive -v -o dalli-3.2.0-tests.txz v3.2.0 test/
-Source1: %{gem_name}-%{version}-tests.txz
+# git clone https://github.com/petergoldstein/dalli.git && cd dalli
+# git archive -v -o dalli-5.5.1-tests.tar.gz v5.5.1 test/
+Source1: %{gem_name}-%{version}-tests.tar.gz
 
 BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
-%if %{with tests}
+BuildRequires: ruby
 BuildRequires: memcached
 BuildRequires: rubygem(minitest)
+BuildRequires: rubygem(minitest-mock)
+BuildRequires: rubygem(rack-session)
 BuildRequires: rubygem(connection_pool)
-%endif
-BuildRequires: ruby
 Requires:  rubygem(base64)
 BuildArch: noarch
 
 %description
-High performance memcached client for Ruby
+High performance memcached client for Ruby.
 
 
 %package doc
@@ -47,34 +44,44 @@ gem build ../%{gem_name}-%{version}.gemspec
 
 %install
 mkdir -p %{buildroot}%{gem_dir}
-cp -pa .%{gem_dir}/* \
+cp -a .%{gem_dir}/* \
         %{buildroot}%{gem_dir}/
 
 %check
-%if %{with tests}
-pushd .%{gem_instdir}
-# Symlink tests into place
-ln -s %{_builddir}/test .
+( cd .%{gem_instdir}
+# Move tests into place
+cp -a %{_builddir}/test .
 
 sed -i '/bundler/ s/^/#/' test/helper.rb
-ruby -Ilib:test -rdalli -e "Dir.glob('./test/test_*.rb').sort.each{ |x| require x }"
-popd
-%endif
+
+# This requires bundler which we don't want.
+sed -i "/it 'loads and works without the connection_pool gem when pooling is not used' do/a \\
+    skip" test/test_rack_session.rb
+
+# resolv-replace / socksify are not available in Fedora.
+mv test/test_gem_compatibility.rb{,.bak}
+
+ruby -Ilib -rdalli -e 'Dir.glob "./test/**/test_*.rb", &method(:require)'
+)
 
 %files
 %dir %{gem_instdir}
+%license %{gem_instdir}/LICENSE
 %{gem_libdir}
 %exclude %{gem_cache}
 %{gem_spec}
-%license %{gem_instdir}/LICENSE
 
 %files doc
 %doc %{gem_docdir}
-%doc %{gem_instdir}/README.md
-%doc %{gem_instdir}/History.md
+%doc %{gem_instdir}/CHANGELOG.md
 %{gem_instdir}/Gemfile
+%doc %{gem_instdir}/README.md
 
 %changelog
+* Fri Dec 18 2026 Vít Ondruch <vondruch@redhat.com> - 5.5.1-1
+- Update to Dalli 5.5.1.
+  Resolves: rhbz#2054436
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.2.0-12
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -19,6 +19,10 @@ License: GPL-2.0-only AND LGPL-2.1-only AND MIT
 URL: http://criu.org/
 Source0: https://github.com/checkpoint-restore/criu/archive/v%{version}/criu-%{version}.tar.gz
 
+# compel fails on ppc64le objects built with -mcpu=power10.
+# https://bugzilla.redhat.com/show_bug.cgi?id=2605442
+Patch0: 0001-Makefile-build-PIE-code-without-PC-relative-addressi.patch
+
 # Add protobuf-c as a dependency.
 # We use this patch because the protobuf-c package name
 # in RPM and DEB is different.
@@ -116,6 +120,7 @@ This script can help to workaround the so called "PID mismatch" problem.
 
 %prep
 %setup -q
+%patch -P 0 -p1
 %patch -P 99 -p1
 
 %build

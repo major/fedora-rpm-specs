@@ -6,7 +6,7 @@
 %global crate zbus-secret-service-keyring-store
 
 Name:           rust-zbus-secret-service-keyring-store
-Version:        1.0.1
+Version:        2.0.0
 Release:        %autorelease
 Summary:        ZBus Secret Service credential store for keyring
 
@@ -19,8 +19,8 @@ BuildRequires:  cargo-rpm-macros >= 24
 %global _description %{expand:
 Credential store for the keyring ecosystem (keyring-core) that uses the
 Secret Service API over D-Bus, implemented with the zbus-based
-secret-service crate. One of its crypto features must be enabled to
-choose the runtime and cryptography backend.}
+secret-service crate. One of its crypto features must be enabled to choose
+the cryptography backend.}
 
 %description %{_description}
 
@@ -75,52 +75,28 @@ use the "crypto-rust" feature of the "%{crate}" crate.
 %files       -n %{name}+crypto-rust-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+rt-async-io-crypto-openssl-devel
+%package     -n %{name}+rt-default-devel
 Summary:        %{summary}
 BuildArch:      noarch
 
-%description -n %{name}+rt-async-io-crypto-openssl-devel %{_description}
+%description -n %{name}+rt-default-devel %{_description}
 
 This package contains library source intended for building other packages which
-use the "rt-async-io-crypto-openssl" feature of the "%{crate}" crate.
+use the "rt-default" feature of the "%{crate}" crate.
 
-%files       -n %{name}+rt-async-io-crypto-openssl-devel
+%files       -n %{name}+rt-default-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+rt-async-io-crypto-rust-devel
+%package     -n %{name}+rt-tokio-devel
 Summary:        %{summary}
 BuildArch:      noarch
 
-%description -n %{name}+rt-async-io-crypto-rust-devel %{_description}
+%description -n %{name}+rt-tokio-devel %{_description}
 
 This package contains library source intended for building other packages which
-use the "rt-async-io-crypto-rust" feature of the "%{crate}" crate.
+use the "rt-tokio" feature of the "%{crate}" crate.
 
-%files       -n %{name}+rt-async-io-crypto-rust-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+rt-tokio-crypto-openssl-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+rt-tokio-crypto-openssl-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "rt-tokio-crypto-openssl" feature of the "%{crate}" crate.
-
-%files       -n %{name}+rt-tokio-crypto-openssl-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+rt-tokio-crypto-rust-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+rt-tokio-crypto-rust-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "rt-tokio-crypto-rust" feature of the "%{crate}" crate.
-
-%files       -n %{name}+rt-tokio-crypto-rust-devel
+%files       -n %{name}+rt-tokio-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep

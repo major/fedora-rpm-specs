@@ -5,7 +5,7 @@ Python bindings for the AWS Common Runtime}
 
 
 Name:           python-awscrt
-Version:        0.38.1
+Version:        0.38.3
 Release:        %autorelease
 
 Summary:        Python bindings for the AWS Common Runtime
@@ -24,6 +24,8 @@ Patch0:         skip-tests-requiring-network.patch
 Patch1:         skip-SHA1-in-test_crypto.patch
 # websockets test fail fix
 Patch2:         websockets.patch
+# https://github.com/awslabs/aws-crt-python/pull/792 
+Patch3:         fix-logging-level-parse.patch
 
 BuildRequires:  python%{python3_pkgversion}-devel
 

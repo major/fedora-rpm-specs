@@ -96,7 +96,7 @@ BuildRequires:  rocm-rpm-macros
 BuildRequires:  rocm-runtime-devel
 BuildRequires:  yaml-cpp-devel
 
-ExclusiveArch: x86_64
+ExclusiveArch:  x86_64
 
 # RVS vendors these sources (headers at build time / static libs linked in),
 # pinning each to the exact commit it was written and tested against. Advertise
@@ -104,9 +104,9 @@ ExclusiveArch: x86_64
 # actually contains. These are pinned *capabilities* (exact-match '='), not the
 # runtime shared-library packages -- RVS does not install those .so's.
 #   mxDataGenerator has no upstream version, so it is advertised unversioned.
-Provides:      mxdatagenerator
-Provides:      transferbench = 1.69.00
-Provides:      pciutils = 3.7.0
+Provides:       bundled(mxdatagenerator)
+Provides:       bundled(transferbench) = 1.69.00
+Provides:       bundled(pciutils) = 3.7.0
 
 %description
 The ROCm Validation Suite (RVS) is a system validation and
@@ -146,9 +146,9 @@ grep -n LIBPCI_TARGET rvslib/CMakeLists.txt
 sed -i '1i #!/bin/sh' rvs_os_helper.sh
 
 # fing amdclang++
-sed -i -e 's@"${ROCM_PATH}/lib/llvm/bin"@"/usr/lib64/rocm/llvm/bin"@' \
-       -e 's@/opt/rocm/core-${ROCM_MAJOR_VERSION}/lib/llvm@/usr/lib64/rocm/llvm@g' \
-       -e 's@/opt/rocm/lib/llvm@/usr/lib64/rocm/llvm@g' \
+sed -i -e 's@"${ROCM_PATH}/lib/llvm/bin"@"%rocmllvm_bindir"@' \
+       -e 's@/opt/rocm/core-${ROCM_MAJOR_VERSION}/lib/llvm@/%{_libdir}/rocm/llvm@g' \
+       -e 's@/opt/rocm/lib/llvm@/%{_libdir}/rocm/llvm@g' \
        cmake_modules/RVSPackagedRpath.cmake
 grep -n lib64 cmake_modules/RVSPackagedRpath.cmake
 
@@ -156,8 +156,8 @@ grep -n lib64 cmake_modules/RVSPackagedRpath.cmake
 sed -i 's@-fopenmp@-fopenmp=libgomp@g' rvslib/CMakeLists.txt rvs/CMakeLists.txt rvs/tests.cmake gpup.so/tests.cmake
 
 # Fix locations
-sed -i 's@set(ROCR_INC_DIR ${HSA_INC_DIR})@set(ROCR_INC_DIR "/usr/include")@' CMakeLists.txt
-sed -i 's@set(ROCR_LIB_DIR ${HSA_LIB_DIR})@set(ROCR_LIB_DIR "/usr/lib64")@' CMakeLists.txt
+sed -i 's@set(ROCR_INC_DIR ${HSA_INC_DIR})@set(ROCR_INC_DIR "%{_includedir}")@' CMakeLists.txt
+sed -i 's@set(ROCR_LIB_DIR ${HSA_LIB_DIR})@set(ROCR_LIB_DIR "%{_libdir}")@' CMakeLists.txt
 
 # Fix install
 sed -i 's@set(CMAKE_INSTALL_PREFIX "/opt/rocm/extras-${ROCM_MAJOR_VERSION}"@set(CMAKE_INSTALL_PREFIX "%{_prefix}"@' CMakeLists.txt
@@ -167,8 +167,8 @@ sed -i 's@set(CPACK_PACKAGING_INSTALL_PREFIX "/opt/rocm/extras-${ROCM_MAJOR_VERS
 sed -i '/add_library(${RVS_TARGET} SHARED/a target_link_libraries(${RVS_TARGET} -lhipblaslt -lhiprand -lrocrand -lrocblas -lyaml-cpp -lpci -lamd_smi -lamdhip64 -lhsa-runtime64 -lgomp)' rvslib/CMakeLists.txt
 
 %build
-export ROCM_PATH=/usr
-export HIPCC_PATH=/usr
+export ROCM_PATH=%{_prefix}
+export HIPCC_PATH=%{_prefix}
 %cmake -G Ninja \
        -DAMDGPU_TARGETS=%{rocm_gpu_list_default} \
        -DBUILD_TRANSFERBENCH_CLI=OFF \

@@ -7,7 +7,7 @@
 %global crate onefetch
 
 Name:           rust-onefetch
-Version:        3.4.0
+Version:        3.5.0
 Release:        %autorelease
 Summary:        Command-line Git information tool
 

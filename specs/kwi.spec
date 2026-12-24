@@ -5,7 +5,7 @@
 
 Name:           kwi
 Version:        0.3.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Modern and fast terminal for KDE Plasma and other desktops
 
 SourceLicense:  (LGPL-2.1-only OR LGPL-3.0-only) AND (GPL-2.0-only OR GPL-3.0-only) AND BSD-2-Clause AND CC-BY-SA-4.0 AND CC0-1.0 AND MIT
@@ -110,7 +110,7 @@ Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
 
 %conf
-%cmake_kf6 -DCMAKE_SKIP_RPATH:BOOL=ON
+%cmake_kf6
 
 
 %build
@@ -150,6 +150,9 @@ rm %{buildroot}%{_libdir}/lib%{name}-terminal.so
 
 
 %changelog
+* Wed Dec 23 2026 Neal Gompa <ngompa@fedoraproject.org> - 0.3.0-3
+- Drop unneeded extra option to cmake
+
 * Tue Dec 22 2026 Neal Gompa <ngompa@fedoraproject.org> - 0.3.0-2
 - Add versioned dependency on libghostty-vt
 

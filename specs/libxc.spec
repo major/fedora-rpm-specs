@@ -8,7 +8,7 @@
 
 Name:           libxc
 Summary:        Library of exchange and correlation functionals for density-functional theory
-Version:        7.2.1
+Version:        7.2.2
 Release:        1%{?dist}
 License:        MPL-2.0
 Source0:        https://gitlab.com/libxc/libxc/-/archive/%{version}/%{name}-%{version}.tar.gz
@@ -118,6 +118,9 @@ sed -i 's|includedir=${prefix}/include/|includedir=%{_libdir}/gfortran/modules|g
 %{python3_sitearch}/pylibxc/
 
 %changelog
+* Wed Dec 23 2026 Susi Lehtola <jussilehtola@fedoraproject.org> - 7.2.2-1
+- Update to 7.2.2.
+
 * Sun Dec 13 2026 Susi Lehtola <jussilehtola@fedoraproject.org> - 7.2.1-1
 - Update to 7.2.1.
 

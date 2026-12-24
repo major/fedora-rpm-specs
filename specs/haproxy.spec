@@ -2,7 +2,7 @@
 
 Summary:        Reliable, high-performance TCP/HTTP load-balancing reverse proxy
 Name:           haproxy
-Version:        3.4.9
+Version:        3.4.11
 Release:        1%{?dist}
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:            https://www.haproxy.org/
@@ -100,9 +100,9 @@ rm -f doc/{gpl,lgpl}.txt doc/%{name}.1 examples/%{name}.init
 %dir %{_sysconfdir}/logrotate.d/
 %config(noreplace) %{_sysconfdir}/logrotate.d/%{name}
 %config(noreplace) %{_sysconfdir}/sysconfig/%{name}
-%{_bindir}/halog
-%{_bindir}/iprange
-%{_bindir}/ip6range
+%{_sbindir}/halog
+%{_sbindir}/iprange
+%{_sbindir}/ip6range
 %{_sbindir}/%{name}
 %{_unitdir}/%{name}.service
 %{_sysusersdir}/%{name}.conf
@@ -111,6 +111,10 @@ rm -f doc/{gpl,lgpl}.txt doc/%{name}.1 examples/%{name}.init
 %dir %{_localstatedir}/lib/%{name}/
 
 %changelog
+* Thu Dec 24 2026 Robert Scheck <robert@fedoraproject.org> - 3.4.11-1
+- Upgrade to 3.4.11
+- Fix rebuilds for unmerged-bin (#2512932, thanks to Frederick Ding)
+
 * Sun Nov 29 2026 Robert Scheck <robert@fedoraproject.org> - 3.4.9-1
 - Upgrade to 3.4.9 (#2585176)
 

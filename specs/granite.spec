@@ -5,14 +5,15 @@ apps built for elementary.}
 
 Name:           granite
 Summary:        elementary companion library for GTK+ and GLib
-Version:        6.2.0
+Version:        6.3.0
 Release:        %autorelease
-License:        LGPL-3.0-or-later
+License:        LGPL-3.0-or-later AND LGPL-2.1-or-later AND GPL-3.0-or-later AND GPL-2.0-or-later
 
 URL:            https://github.com/elementary/granite
 Source0:        %{url}/archive/%{version}/granite-%{version}.tar.gz
 
 BuildRequires:  desktop-file-utils
+BuildRequires:  gcc
 BuildRequires:  gettext
 BuildRequires:  libappstream-glib
 BuildRequires:  meson >= 0.48.2
@@ -48,8 +49,11 @@ This package contains the development headers.
 %autosetup -n granite-%{version} -p1
 
 
-%build
+%conf
 %meson
+
+
+%build
 %meson_build
 
 

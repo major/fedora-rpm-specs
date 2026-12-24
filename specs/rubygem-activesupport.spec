@@ -5,7 +5,7 @@
 Name: rubygem-%{gem_name}
 Epoch: 1
 Version: 8.1.3.1
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: A support libraries and Ruby core extensions extracted from the Rails framework
 License: MIT
 URL: https://rubyonrails.org
@@ -30,6 +30,9 @@ Patch5: rubygem-activesupport-pr58601-json3-compat.patch
 # Permit Psych::Omap when loading a dumped OrderedHash in tests
 # https://github.com/rails/rails/pull/60266/
 Patch6: rubygem-activesupport-pr60266-permit-psych-omap.patch
+# Fix tests for Dalli 5+ compatibility.
+# https://github.com/rails/rails/pull/56753
+Patch7: rubygem-activesupport-8.1.4.1-Upgrade-to-Dalli-5.patch
 
 # Runtime dependency, lot of build failures in other packages.
 # https://fedoraproject.org/wiki/Changes/AllowRemovalOfTzdata
@@ -81,6 +84,7 @@ Documentation for %{name}.
 %patch 4 -p2
 %patch 5 -p2
 %patch 6 -p2
+%patch 7 -p2
 
 # lib/active_support/testing/method_call_assertions.rb
 # always needs minitest/mock
@@ -141,6 +145,10 @@ kill -INT $(cat $VALKEY_DIR/valkey.pid)
 %doc %{gem_instdir}/README.rdoc
 
 %changelog
+* Wed Dec 23 2026 Vít Ondruch <vondruch@redhat.com> - 1:8.1.3.1-4
+- Fix tests for Dalli 5+ compatibility.
+  Related: rhbz#2054436
+
 * Fri Dec 11 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 1:8.1.3.1-3
 - Backport upstream fix to permit Psych::Omap for psych 5.5.2
 

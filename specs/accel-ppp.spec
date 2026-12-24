@@ -2,7 +2,7 @@ Name:           accel-ppp
 Version:        1.15.0
 Release:        %autorelease
 Summary:        High-performance VPN and broadband protocol server
-License:        GPL-2.0-Only OR GPL-2.0-Or-Later OR MIT
+License:        GPL-2.0-only OR GPL-2.0-or-later OR MIT
 URL:            https://accel-ppp.org/
 Source:         https://github.com/accel-ppp/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
 Patch0:		0001-Add-Fedora-CPack-option.patch

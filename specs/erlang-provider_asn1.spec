@@ -8,23 +8,11 @@ License: MIT
 Summary: Compile ASN.1 with Rebar3
 URL: https://github.com/knusbaum/provider_asn1
 VCS: git:%{url}.git
-Source0: %{url}/archive/%{version}/%{srcname}-%{version}.tar.gz
-BuildRequires: erlang-rebar3
+Source: %{url}/archive/%{version}/%{srcname}-%{version}.tar.gz
+BuildSystem: rebar3
 
 %description
 %{summary}.
-
-%prep
-%autosetup -p1 -n %{srcname}-%{version}
-
-%build
-%{erlang3_compile}
-
-%install
-%{erlang3_install}
-
-%check
-%{erlang3_test}
 
 %files
 %license LICENSE

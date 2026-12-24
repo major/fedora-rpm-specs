@@ -1,5 +1,5 @@
 Name:           perl-Class-XSAccessor
-Version:        1.20
+Version:        1.23
 Release:        1%{?dist}
 Summary:        Generate fast XS accessors without run-time compilation
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -24,8 +24,10 @@ BuildRequires:  perl(XSLoader)
 BuildRequires:  perl(constant)
 BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(Hash::Util)
+BuildRequires:  perl(IPC::Open3)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(Scalar::Util)
+BuildRequires:  perl(Symbol)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(threads)
 BuildRequires:  perl(Tie::Array)
@@ -35,6 +37,7 @@ BuildRequires:  perl(Time::HiRes)
 BuildRequires:  perl(Hash::Util::FieldHash)
 BuildRequires:  perl(mro)
 # Dependencies:
+# (none)
 
 # Do not require private module
 %global __requires_exclude %{?__requires_exclude:__requires_exclude|}perl\\(Class::XSAccessor::Heavy\\)
@@ -98,6 +101,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Wed Dec 23 2026 Paul Howarth <paul@city-fan.org> - 1.23-1
+- 1.23 bump (rhbz#2604840)
+
 * Mon Dec 21 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.20-1
 - 1.20 bump (rhbz#2603633)
 

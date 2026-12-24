@@ -6,6 +6,7 @@ Summary:        Simple Plasma 6 widget to change Pipewire quantum and sample rat
 License:        GPL-3.0-or-later
 URL:            https://github.com/magillos/Pipewire-Settings-Widget-for-Plasma-6
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+Patch0:         enable-system-tray-by-default.patch
 
 BuildArch:      noarch
 
@@ -17,7 +18,7 @@ the KDE Plasma 6 Desktop Environment.
 
 
 %prep
-%autosetup -C
+%autosetup -C -p1
 
 %build
 # No build required

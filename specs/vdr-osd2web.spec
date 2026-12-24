@@ -6,7 +6,7 @@
 %global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
 Name:           vdr-%{sname}
-Version:        0.3.12
+Version:        0.3.19
 Release:        1%{?dist}
 Summary:        VDR skin interface for the browser
 License:        GPL-2.0-or-later
@@ -73,6 +73,9 @@ install -Dpm 755 scripts/startBrowser.sh %{buildroot}%{vdr_libdir}/bin/startBrow
 %{vdr_plugindir}/bin/startBrowser.sh
 
 %changelog
+* Wed Dec 23 2026 Martin Gansser <martinkg@fedoraproject.org> - 0.3.19-1
+- Update to 0.3.19
+
 * Fri Nov 27 2026 Martin Gansser <martinkg@fedoraproject.org> - 0.3.12-1
 - Update to 0.3.12
 

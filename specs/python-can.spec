@@ -1,25 +1,21 @@
 #global candidate rc0
 # Currently fails
-%define with_tests 0
+%bcond tests 0
 
 Name:      python-can
-Version:   4.6.1
+Version:   4.7.0
 Release:   %autorelease
 Summary:   Controller Area Network (CAN) support for Python
 License:   LGPL-3.0-only
 URL:       https://github.com/hardbyte/python-can
 Source0:   %{url}/archive/%{version}.tar.gz#/%{name}-%{version}%{?candidate:%{candidate}}.tar.gz
 
-# Allow wrapt 2.x
-# https://github.com/hardbyte/python-can/pull/1980
-Patch:     %{url}/pull/1980.patch
-
 BuildArch: noarch
 
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
 BuildRequires:  python3dist(msgpack)
-%if 0%{?with_tests}
+%if %{with tests}
 BuildRequires:  python3-nose
 BuildRequires:  python3-mock
 %endif
@@ -64,7 +60,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_save_files can
 
 %check
-%if %{with_tests}
+%if %{with tests}
 %{__python3} setup.py test
 %endif
 

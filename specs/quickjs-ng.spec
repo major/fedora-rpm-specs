@@ -7,7 +7,7 @@ Summary: Small and embeddable JavaScript engine
 # Unicode Character Database, subject to the Unicode License v3.
 License: MIT AND Unicode-3.0
 
-Version: 0.18.0
+Version: 0.19.0
 Release: 1%{?dist}
 
 URL: https://github.com/quickjs-ng/quickjs
@@ -24,11 +24,8 @@ Source1: Unicode-3.0.txt
 # test262 is licensed under BSD-3-Clause, with the exception of
 # 'ECMA TR-104.pdf' being subject to LicenseRef-ECMA-spec.
 # See: https://gitlab.com/fedora/legal/fedora-license-data/-/work_items/711
-%global test262_commit 5ef1e5723be95296f36afb0386676fed0205869c
+%global test262_commit e4fbf57745c6aae3d1f12f181ecef78b1665d812
 Source90: https://github.com/tc39/test262/archive/%{test262_commit}/test262-%{test262_commit}.tar.gz
-
-# Fix an endianness-affected test that works only on little-endian
-Patch90: qjsng-bigendian.patch
 %endif
 
 BuildRequires: cmake
@@ -151,6 +148,10 @@ cp -a docs/docs -t %{buildroot}%{_docdir}/%{name}/
 
 
 %changelog
+* Thu Dec 24 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.19.0-1
+- Update to v0.19.0
+- Drop Patch90 (test failing on big endian) - fixed upstream
+
 * Sun Nov 01 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.18.0-1
 - Update to v0.18.0
 

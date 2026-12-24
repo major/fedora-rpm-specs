@@ -5,7 +5,7 @@
 %global crate datatest-stable
 
 Name:           rust-datatest-stable
-Version:        0.3.3
+Version:        0.3.4
 Release:        %autorelease
 Summary:        Data-driven tests that work on stable Rust
 
@@ -13,15 +13,15 @@ License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/datatest-stable
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * Allow all fancy-regex releases between 0.13 and 0.17, inclusive: “Update
-#   fancy-regex dependency to 0.17”
+# * Allow all fancy-regex releases between 0.13 and 0.22, inclusive: “Update
+#   fancy-regex dependency to 0.22”
 #   https://github.com/nextest-rs/datatest-stable/pull/450
 # * Exclude some unnecessary files from the crate:
 #   https://github.com/nextest-rs/datatest-stable/pull/424. Excluding scripts/
 #   in particular avoids an unwanted dependency on bash.
+# * Allow walkdir v2 for now:
+#   https://bugzilla.redhat.com/show_bug.cgi?id=2592784
 Patch:          datatest-stable-fix-metadata.diff
-# * Update trybuild output for ui test for Rust 1.93
-Patch10:        https://github.com/nextest-rs/datatest-stable/pull/449.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -85,11 +85,12 @@ use the "include-dir" feature of the "%{crate}" crate.
 
 %if %{with check}
 %check
-# * Tests with run_example in their names require nextest (rust-cargo-nextest),
-#   which is not packaged.
+# * Tests with run_example or next3est in their names require nextest
+#   (rust-cargo-nextest), which is not packaged.
 %{cargo_test -f include-dir -- -- --exact %{shrink:
     --skip run_example
     --skip unix::run_example_with_colons
+    --skip failing_test_exits_nonzero_nextest
 }}
 %endif
 

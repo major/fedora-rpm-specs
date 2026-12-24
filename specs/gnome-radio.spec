@@ -1,11 +1,11 @@
 Name:           gnome-radio
-Version:        84.0.0
+Version:        85.0.1
 Release:        %autorelease
 Summary:        GNOME Radio
  
 License:        GPL-3.0-or-later
 URL:            http://gnomeradio.org
-Source0:        http://www.gnomeradio.org/src/%{name}-%{version}.tar.xz
+Source0:        http://www.aamot.org/software/radio/%{name}-%{version}.tar.xz
 
 BuildRequires:  autoconf
 BuildRequires:  automake

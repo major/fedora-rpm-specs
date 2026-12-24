@@ -1,4 +1,6 @@
+%if 0%{?fedora} || 0%{?rhel} >= 11
 %global mingw_build_ucrt64 1
+%endif
 
 %?mingw_package_header
 
@@ -23,9 +25,11 @@ BuildRequires:  mingw64-filesystem >= 95
 BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-binutils
 
+%if 0%{?mingw_build_ucrt64}
 BuildRequires:  ucrt64-filesystem >= 95
 BuildRequires:  ucrt64-gcc
 BuildRequires:  ucrt64-binutils
+%endif
 
 %if 0%{?fedora} || 0%{?rhel} >= 9
 BuildRequires:  openpgpverify
@@ -81,6 +85,7 @@ Requires:       mingw64-libidn2 = %{version}-%{release}
 Static version of the MinGW Windows IDN 2008 library.
 
 # Ucrt64
+%if 0%{?mingw_build_ucrt64}
 %package -n ucrt64-libidn2
 Summary:        Ucrt Windows IDN 2008 library the win64 target
 Requires:       pkgconfig
@@ -96,6 +101,7 @@ Requires:       ucrt64-libidn2 = %{version}-%{release}
 
 %description -n ucrt64-libidn2-static
 Static version of the Ucrt Windows IDN 2008 library.
+%endif
 
 %?mingw_debug_package
 
@@ -111,12 +117,12 @@ Static version of the Ucrt Windows IDN 2008 library.
 %mingw_make DESTDIR=$RPM_BUILD_ROOT install
 
 # Remove documentation which duplicates native Fedora package.
-rm -r $RPM_BUILD_ROOT%{mingw32_infodir}
-rm -r $RPM_BUILD_ROOT%{mingw64_infodir}
-rm -r $RPM_BUILD_ROOT%{ucrt64_infodir}
-rm -r $RPM_BUILD_ROOT%{mingw32_mandir}/man*
-rm -r $RPM_BUILD_ROOT%{mingw64_mandir}/man*
-rm -r $RPM_BUILD_ROOT%{ucrt64_mandir}/man*
+rm -rf $RPM_BUILD_ROOT%{mingw32_infodir}
+rm -rf $RPM_BUILD_ROOT%{mingw64_infodir}
+rm -rf $RPM_BUILD_ROOT%{ucrt64_infodir}
+rm -rf $RPM_BUILD_ROOT%{mingw32_mandir}/man*
+rm -rf $RPM_BUILD_ROOT%{mingw64_mandir}/man*
+rm -rf $RPM_BUILD_ROOT%{ucrt64_mandir}/man*
 
 # The .def file isn't interesting for other libraries/applications
 rm -f $RPM_BUILD_ROOT%{mingw32_libdir}/libidn2-*.def
@@ -161,6 +167,7 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 %{mingw64_libdir}/libidn2.a
 
 # Ucrt64
+%if 0%{?mingw_build_ucrt64}
 %files -n ucrt64-libidn2
 %license COPYING COPYING.LESSERv3 COPYING.unicode COPYINGv2
 %{ucrt64_bindir}/idn2.exe
@@ -171,6 +178,7 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 %files -n ucrt64-libidn2-static
 %{ucrt64_libdir}/libidn2.a
+%endif
 
 %changelog
 * Thu Dec 17 2026 Daniel P. Berrangé <berrange@redhat.com> - 2.3.8-5

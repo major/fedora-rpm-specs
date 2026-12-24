@@ -6,7 +6,7 @@
 
 Summary: Config files for KDE
 Name:    kde-settings
-Version: 44.0
+Version: 44.1
 Release: 1%{?dist}
 
 License: MIT
@@ -59,6 +59,13 @@ Requires: google-noto-sans-mono-fonts
 %description plasma
 %{summary}.
 
+
+%package mddm
+Summary: Configuration files for mddm
+Requires: mddm
+Requires: breeze-cursor-theme
+%description mddm
+%{summary}.
 
 %package sddm
 Summary: Configuration files for sddm
@@ -207,6 +214,10 @@ test -e %{_datadir}/wallpapers/Default || ls -l %{_datadir}/wallpapers
 %{_sysconfdir}/xdg/plasma-workspace/env/ssh-agent.sh
 
 
+%files mddm
+%{_prefix}/lib/mddm/mddm.conf.d/kde_settings.conf
+
+
 %files sddm
 %{_prefix}/lib/sddm/sddm.conf.d/kde_settings.conf
 
@@ -229,6 +240,10 @@ test -e %{_datadir}/wallpapers/Default || ls -l %{_datadir}/wallpapers
 
 
 %changelog
+* Wed Dec 23 2026 Neal Gompa <ngompa@fedoraproject.org> - 44.1-1
+- Add mddm configuration
+- ksmserverrc: replace default with emptySession loginMode
+
 * Wed Aug 19 2026 Neal Gompa <ngompa@fedoraproject.org> - 44.0-1
 - Ship plasmoidsetupscripts as regular files in fedoradark and fedoralight
   Resolves: rhbz#2444046

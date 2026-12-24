@@ -15,13 +15,15 @@
 %bcond_with cross
 
 Name:    arm-trusted-firmware
-Version: 2.15.0
-Release: 3%{?candidate:.%{candidate}}%{?dist}
+Version: 2.16.0
+Release: 1%{?candidate:.%{candidate}}%{?dist}
 Summary: ARM Trusted Firmware
-License: BSD-3-clause
+License: BSD-3-clause AND LGPL-2.0-or-later AND Zlib
 URL:     https://github.com/TrustedFirmware-A/trusted-firmware-a
 Source0: %{url}/archive/v%{version}%{?candidate:-%{candidate}}.tar.gz#/%{pname}%{?lts:-lts}-%{version}%{?candidate:-%{candidate}}.tar.gz
 Source1: aarch64-bl31
+Source2: zlib-1.4.tar.gz
+Source3: dtc-1.8.1.tar.xz
 
 %if %{with cross}
 BuildRequires: gcc-aarch64-linux-gnu
@@ -61,6 +63,12 @@ such as u-boot. As such the binaries aren't of general interest to users.
 %autosetup -n %{pname}%{?lts:-lts}-%{version}%{?candidate:-%{candidate}} -p1
 
 cp %SOURCE1 .
+pushd contrib/zlib
+tar xf %SOURCE2 --strip-components=1
+popd
+pushd contrib/dtc
+tar xf %SOURCE3 --strip-components=1
+popd
 
 %build
 
@@ -133,6 +141,9 @@ done
 %endif
 
 %changelog
+* Wed Dec 23 2026 Peter Robinson <pbrobinson@fedoraproject.org> - 2.16.0-1
+- Update to 2.16.0
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.15.0-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

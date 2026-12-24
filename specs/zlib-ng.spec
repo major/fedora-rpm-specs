@@ -27,6 +27,7 @@ Source0:	https://github.com/zlib-ng/zlib-ng/archive/%{version}/%{name}-%{version
 
 Patch:		far.diff
 Patch:		pr2152.patch
+Patch:		0001-Handle-corrupt-ABI-file-or-mismatch-of-abigail-ABI-f.patch
 
 BuildRequires:	cmake >= 3.1
 BuildRequires:	gcc-c++

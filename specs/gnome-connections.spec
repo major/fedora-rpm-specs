@@ -11,6 +11,10 @@ License:        GPL-3.0-or-later AND CC-BY-SA-3.0 AND CC0-1.0
 URL:            https://gitlab.gnome.org/gnome/connections/-/wikis/home
 Source0:        https://download.gnome.org/sources/%{name}/%{gnome_major_version}/%{name}-%{gnome_tarball_version}.tar.xz
 
+# fix new desktop-file-validate errors
+Patch0:         0001-Update-Danish-translation.patch
+Patch1:         0002-fix-keywords-da.patch
+
 %gnome_check_version
 
 BuildRequires:  desktop-file-utils

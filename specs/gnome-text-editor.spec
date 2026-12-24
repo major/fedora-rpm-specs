@@ -15,6 +15,13 @@ License:	GPL-3.0-or-later AND CC-BY-SA-3.0 AND CC0-1.0
 URL:		https://gitlab.gnome.org/GNOME/gnome-text-editor
 Source0:	https://download.gnome.org/sources/%{name}/%{gnome_major_version}/%{name}-%{gnome_tarball_version}.tar.xz
 
+# https://gitlab.gnome.org/GNOME/gnome-text-editor/-/merge_requests/263
+# https://gitlab.gnome.org/GNOME/gnome-text-editor/-/work_items/886
+# refocus search box when hitting ctrl-f with an existing search open
+# cherry-picked only that fix, left out the UI changes (they don't apply
+# cleanly to 51.0)
+Patch:	0001-search-refocus-entry.patch
+
 %gnome_check_version
 
 BuildRequires:	pkgconfig(editorconfig)

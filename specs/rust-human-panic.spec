@@ -5,7 +5,7 @@
 %global crate human-panic
 
 Name:           rust-human-panic
-Version:        2.0.8
+Version:        2.0.9
 Release:        %autorelease
 Summary:        Panic messages for humans
 

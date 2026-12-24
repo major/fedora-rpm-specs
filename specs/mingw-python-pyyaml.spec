@@ -3,7 +3,7 @@
 %global mod_name pyyaml
 
 Name:          mingw-python-%{mod_name}
-Version:       6.0.4
+Version:       6.0.5
 Release:       1%{?dist}
 Summary:       MinGW Windows Python %{mod_name} library
 BuildArch:     noarch
@@ -76,6 +76,9 @@ sed -i 's/Cython<3.0/Cython/' pyproject.toml
 
 
 %changelog
+* Wed Dec 23 2026 Sandro Mani <manisandro@gmail.com> - 6.0.5-1
+- Update to 6.0.5
+
 * Thu Dec 10 2026 Sandro Mani <manisandro@gmail.com> - 6.0.4-1
 - Update to 6.0.4
 

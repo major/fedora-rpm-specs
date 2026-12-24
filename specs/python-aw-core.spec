@@ -1,16 +1,13 @@
 %global srcname aw-core
 
 Name:           python-%{srcname}
-Version:        0.5.17
+Version:        0.6.0
 Release:        %autorelease
 Summary:        Core library for ActivityWatch
 
 License:        MPL-2.0
 URL:            https://github.com/ActivityWatch/aw-core
 Source:         %{url}/archive/v%{version}/%{srcname}-%{version}.tar.gz
-
-Patch0:         https://github.com/ActivityWatch/aw-core/pull/127.patch
-Patch1:         https://github.com/ActivityWatch/aw-core/pull/133.patch
 
 BuildArch:      noarch
 BuildRequires:  python3-devel

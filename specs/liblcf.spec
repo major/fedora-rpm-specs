@@ -14,8 +14,8 @@ Summary: Library to handle RPG Maker 2000/2003 game data
 # - src/lcf/third_party/span.h
 License: MIT AND BSD-2-Clause AND BSL-1.0
 
-Version: 0.8.1
-Release: 6%{?dist}
+Version: 0.8.2
+Release: 1%{?dist}
 
 URL: https://github.com/EasyRPG/liblcf
 Source0: %{URL}/archive/%{version}/%{name}-%{version}.tar.gz
@@ -48,6 +48,7 @@ This package contains files required to develop applications using %{name}.
 
 %package tools
 Summary: Programs for handling RPG Maker 2000/2003 game data
+Requires: %{name}%{?isa} = %{version}-%{release}
 
 %description tools
 This package contains helper tools for working with
@@ -70,6 +71,7 @@ This package contains documentation (in HTML format) for %{name}.
 
 %build
 %cmake \
+	-DLIBLCF_WITH_ICU=ON \
 	-DLIBLCF_UPDATE_MIMEDB=OFF \
 	-DCMAKE_BUILD_TYPE=Release
 %cmake_build
@@ -108,6 +110,9 @@ This package contains documentation (in HTML format) for %{name}.
 
 
 %changelog
+* Wed Dec 23 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.8.2-1
+- Update to v0.8.2
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.8.1-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

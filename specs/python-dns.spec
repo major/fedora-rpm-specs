@@ -13,7 +13,7 @@
 
 Name:           python-dns
 Version:        2.8.0
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        DNS toolkit for Python
 
 # The entire package is licensed with both licenses, see LICENSE file
@@ -80,7 +80,13 @@ export OPENSSL_ENABLE_SHA1_SIGNATURES=yes
 # The asserted string changed in Python 3.15
 # Upstream commented out the assertion, essentially skipping the test for now:
 # https://github.com/rthalley/dnspython/commit/d91f1ee30
-%pytest -k "not testInvalidDigestLengthCDS0"
+#
+# Tests for IDNA2008 are skipped because they are not compatible with idna 3.19.
+# Solved upstream: https://github.com/rthalley/dnspython/commit/6af77d7e6762f951dd6fcc4018a2cf25a06700cd
+# not yet released.
+%pytest -k "not testInvalidDigestLengthCDS0 and \
+            not testFromUnicodeIDNA2008 and \
+            not testToUnicode5"
 
 %files -n python3-dns -f %{pyproject_files}
 %license LICENSE
@@ -103,6 +109,9 @@ export OPENSSL_ENABLE_SHA1_SIGNATURES=yes
 %endif
 
 %changelog
+* Fri Aug 21 2026 Lumír Balhar <lbalhar@redhat.com> - 2.8.0-7
+- Skip failing tests with idna 3.19
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.8.0-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -39,8 +39,8 @@ URL: https://easyrpg.org
 # but those are used only for Emscripten builds.
 License: GPL-3.0-or-later AND CC-BY-SA-4.0 AND (Unlicense OR MIT-0) AND (MIT AND CC0-1.0) AND BSD-3-Clause AND Baekmuk AND LicenseRef-Fedora-Public-Domain AND MIT AND GPL-2.0-or-later WITH Font-exception-2.0
 
-Version: 0.8.1.1
-Release: 7%{?dist}
+Version: 0.8.2
+Release: 1%{?dist}
 
 %global repo_owner EasyRPG
 %global repo_name Player
@@ -48,18 +48,6 @@ Source0: https://github.com/%{repo_owner}/%{repo_name}/archive/%{version}/%{repo
 
 # Unbundle libraries
 Patch2: 0002-unbundle-dr_wav.patch
-
-# Update dr_wav to 0.14, adapting to API changes
-# https://github.com/EasyRPG/Player/pull/3456
-#
-# We don’t need to update the bundled dr_wav since we will not use it, so we
-# just cherry-pick the following commits:
-#
-# Adapt to API changes in dr_wav 0.14
-# https://github.com/EasyRPG/Player/pull/3456/commits/4420531dfd1726f8f127800344ae3a31df39a6af
-# dr_wav: Conditional support for old dr_wav 0.13.x
-# https://github.com/EasyRPG/Player/pull/3456/commits/081a06f22cbcd9e115950f09c3e8f8e2e98f40af
-Patch3: 0003-dr_wav-0.14.patch
 
 BuildRequires: cmake >= 3.13
 BuildRequires: desktop-file-utils
@@ -70,13 +58,7 @@ BuildRequires: libappstream-glib
 BuildRequires: rubygem-asciidoctor
 
 # This library doesn't have pkgconfig info
-# Version 0.14.5 fixes CVE-2026-29022
-%if %{defined fc42}
-# The fix was backported:
-BuildRequires: dr_wav-devel >= 0.13.17^20241216git660795b-4
-%else
 BuildRequires: dr_wav-devel >= 0.14.5
-%endif
 
 BuildRequires: pkgconfig(fluidsynth)
 BuildRequires: pkgconfig(fmt)
@@ -153,6 +135,10 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name}.metain
 
 
 %changelog
+* Wed Dec 23 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.8.2-1
+- Update to v0.8.2
+- Drop Patch3 (dr_wav 0.14 compatibility) - merged upstream
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.8.1.1-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

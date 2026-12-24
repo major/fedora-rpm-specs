@@ -4,7 +4,7 @@
 %bcond docs 1
 
 Name:           meson
-Version:        1.12.1
+Version:        1.13.1
 Release:        %autorelease
 Summary:        High productivity build system
 
@@ -108,8 +108,6 @@ BuildRequires:  /usr/bin/wx-config
 %endif
 BuildRequires:  /usr/bin/sdl2-config
 %endif
-
-Patch0001: 0001-fix-gcc16-response-file.patch
 
 %generate_buildrequires
 %pyproject_buildrequires

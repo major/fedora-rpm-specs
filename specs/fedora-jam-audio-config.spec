@@ -1,7 +1,7 @@
 %global forgeurl https://github.com/eeickmeyer/fedora-jam-audio-configuration
 
 Name:           fedora-jam-audio-config
-Version:        2.1.0
+Version:        2.1.1
 %global tag     %{version}
 %forgemeta
 Release:        2%{?dist}
@@ -19,7 +19,7 @@ BuildRequires:  make
 BuildRequires:  python3-devel
 Requires:       grub2-common bash polkit systemd pipewire pipewire-utils pulseaudio-utils
 Requires:       python3 >= 3.9
-Requires:       (python3-gobject or python3-PyQt6)
+Requires:       ((python3-gobject and gtk4 and libadwaita) or python3-pyqt6)
 
 %description
 A Python application providing a graphical interface for configuring
@@ -102,6 +102,12 @@ fi
 %doc README.md
 
 %changelog
+* Wed Dec 23 2026 Erich Eickmeyer <erich@ericheickmeyer.com> 2.1.1-2
+- Require GTK 4 and libadwaita alongside PyGObject for the GTK backend
+
+* Wed Dec 23 2026 Erich Eickmeyer <erich@ericheickmeyer.com> 2.1.1-1
+- Update to version 2.1.1
+
 * Sat Nov 07 2026 Erich Eickmeyer <erich@ericheickmeyer.com> 2.1.0-2
 - Rebuild using correct source tarball
 

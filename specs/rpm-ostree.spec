@@ -13,6 +13,8 @@ Source0: https://github.com/coreos/rpm-ostree/releases/download/v%{version}/rpm-
 
 # Backport https://github.com/coreos/rpm-ostree/pull/5633
 Patch0: 0001-tmpfiles-Relabel-legacy-SELinux-store-directories.patch
+# Backport https://github.com/rpm-software-management/libdnf/pull/1801
+Patch1: 0002-libdnf-Add-missing-include-string.patch
 
 # See https://github.com/coreos/fedora-coreos-tracker/issues/1716
 # ostree not on i686 for RHEL 10

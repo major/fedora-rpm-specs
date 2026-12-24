@@ -3,16 +3,14 @@
 %global pkgname fcgi
 
 Name:           mingw-%{pkgname}
-Version:        2.4.7
-Release:        3%{?dist}
+Version:        2.4.11
+Release:        1%{?dist}
 Summary:        MinGW Windows %{pkgname} library
 BuildArch:      noarch
 
 License:        OML
 URL:            https://fastcgi-archives.github.io/
 Source0:        https://github.com/FastCGI-Archives/fcgi2/archive/%{version}/%{pkgname}-%{version}.tar.gz
-# Fix multiple initializations from incompatible pointer types
-Patch0:         fcgi-incompat-pointer-types.patch
 
 BuildRequires: make
 BuildRequires: autoconf automake libtool
@@ -71,7 +69,7 @@ rm -rf %{buildroot}%{mingw64_mandir}
 
 
 %files -n mingw32-%{pkgname}
-%license LICENSE
+%license LICENSE.md
 %{mingw32_bindir}/cgi-fcgi.exe
 %{mingw32_bindir}/libfcgi-0.dll
 %{mingw32_bindir}/libfcgi++-0.dll
@@ -82,7 +80,7 @@ rm -rf %{buildroot}%{mingw64_mandir}
 %{mingw32_includedir}/*
 
 %files -n mingw64-%{pkgname}
-%license LICENSE
+%license LICENSE.md
 %{mingw64_bindir}/cgi-fcgi.exe
 %{mingw64_bindir}/libfcgi-0.dll
 %{mingw64_bindir}/libfcgi++-0.dll
@@ -94,6 +92,9 @@ rm -rf %{buildroot}%{mingw64_mandir}
 
 
 %changelog
+* Wed Dec 23 2026 Sandro Mani <manisandro@gmail.com> - 2.4.11-1
+- Update to 2.4.11
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.4.7-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

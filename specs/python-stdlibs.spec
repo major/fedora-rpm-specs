@@ -61,6 +61,7 @@ rm stdlibs/fetch.py
 
 
 %check
+%pyproject_verify_license
 %pyproject_check_import
 %py3_test_envvars %python3 -m unittest -v
 

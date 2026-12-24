@@ -1,10 +1,10 @@
 %global npm_name aw-webui
 
-%global commit ddd2697a7c9bf236f212e15bb93d81ba3cb8ed84
+%global commit ca520b25bd04bd830dc6e2f5799dbf4dcd841cb0
 %global short_commit %(c=%{commit}; echo ${c:0:7})
 
 Name:           nodejs-%{npm_name}
-Version:        0^20261201.%{short_commit}
+Version:        0^20261223.%{short_commit}
 Release:        %autorelease
 Summary:        A web-based UI for ActivityWatch, built with Vue.js
 

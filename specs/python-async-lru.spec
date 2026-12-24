@@ -1,5 +1,5 @@
 Name:           python-async-lru
-Version:        2.4.0
+Version:        2.5.0
 Release:        %autorelease
 Summary:        Simple lru_cache for asyncio
 # SPDX
@@ -46,9 +46,9 @@ sed -i "/addopts/d" setup.cfg
 
 
 %check
-# Ignore DeprecationWarning untill
-# https://github.com/aio-libs/async-lru/issues/635
-# is resolved.
+# setup.cfg turns warnings into errors and pytest-asyncio emits a
+# PytestDeprecationWarning (subclass of DeprecationWarning) about the
+# unset asyncio_default_fixture_loop_scope option, so ignore it here.
 %pytest -W ignore::DeprecationWarning
 
 

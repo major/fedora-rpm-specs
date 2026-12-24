@@ -8,8 +8,8 @@ License: MIT
 Summary: Erlang tracing debugger
 URL: https://github.com/massemanet/redbug
 VCS: git:%{url}.git
-Source0: %{url}/archive/%{version}/%{realname}-%{version}.tar.gz
-BuildRequires: erlang-rebar3
+Source: %{url}/archive/%{version}/%{realname}-%{version}.tar.gz
+BuildSystem: rebar3
 
 %description
 redbug is a tool to interact with the Erlang trace facility. It is intended to
@@ -27,18 +27,6 @@ system, but there is no way to count the messages (so the 'msgs' opt is
 ignored), and the files can only be read by special tools (such as 'bread').
 Printing and trc files cannot be combined. By default (i.e. if the 'file' opt
 is not given), messages are printed.
-
-%prep
-%autosetup -p1 -n %{realname}-%{version}
-
-%build
-%{erlang3_compile}
-
-%install
-%{erlang3_install}
-
-%check
-%{erlang3_test}
 
 %files
 %license LICENSE

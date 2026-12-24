@@ -1,7 +1,11 @@
 Summary:        Software package for the Randon number generation & testing
 Name:           practrand
 Version:        0.96
-Release:        2%{?dist}
+Release:        6%{?dist}
+# Upstream 0.951 means 0.95.1, and RPM version comparison sorts
+# 0.951 above 0.96. The epoch is required for 0.96 to be an upgrade.
+# Never remove it.
+Epoch:          1
 # Automatically converted from old format: CC0 - review is highly recommended.
 License:        CC0-1.0
 URL:            https://sourceforge.net/projects/pracrand/
@@ -76,6 +80,28 @@ install -Dp -m0755 practrand-RNG_test practrand-RNG_output practrand-RNG_benchma
 %{_bindir}/*
 
 %changelog
+* Wed Dec 23 2026 Jirka Hladky <hladky.jiri@gmail.com> - 1:0.96-6
+- Add Epoch: 1: upstream 0.951 means 0.95.1 and RPM sorts 0.951
+  above 0.96, so the epoch is required for 0.96 to be offered as
+  an upgrade (rpmdeplint check/upgrade on EPEL 10.3)
+* Wed Dec 23 2026 Jirka Hladky <hladky.jiri@gmail.com> - 0.96-5
+- Document multithreaded behavior and thread-count selection in
+  practrand-RNG_test --help: worker threads are fixed by the test set,
+  results match single-threaded mode at the same length, and
+  data-based checkpoints give machine-independent logs
+
+* Wed Dec 23 2026 Jirka Hladky <hladky.jiri@gmail.com> - 0.96-4
+- Explain the light-weight vs polymorphic benchmark columns in
+  practrand-RNG_benchmark --help
+
+* Wed Dec 23 2026 Jirka Hladky <hladky.jiri@gmail.com> - 0.96-3
+- Expanded --help output of practrand-RNG_output and
+  practrand-RNG_benchmark, so the generated man pages now document the
+  modes, seed format, output columns and usage examples
+
+* Tue Dec 22 2026 Jirka Hladky <hladky.jiri@gmail.com> - 0.96-2
+- Drop the bogus Texinfo manual reference (SEE ALSO) that help2man
+  appended to all three man pages; no such manual exists
 * Mon Dec 21 2026 Jirka Hladky <hladky.jiri@gmail.com> - 0.96-1
 - Update to PractRand 0.96 (released 2025-12-26)
 - New RNGs: mrsf64/mrsf32, mrc64/mrc32/mrc16; rarns* and xsm* removed

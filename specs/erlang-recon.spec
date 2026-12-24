@@ -8,24 +8,12 @@ License: BSD-3-Clause
 Summary: A collection of functions and scripts to debug Erlang in production
 URL: https://github.com/ferd/recon
 VCS: git:%{url}.git
-Source0: %{url}/archive/%{version}/%{realname}-%{version}.tar.gz
-BuildRequires: erlang-rebar3
+Source: %{url}/archive/%{version}/%{realname}-%{version}.tar.gz
+BuildSystem: rebar3
 
 %description
 Recon wants to be a set of tools usable in production to diagnose Erlang
 problems or inspect production environment safely.
-
-%prep
-%autosetup -p1 -n %{realname}-%{version}
-
-%build
-%{erlang3_compile}
-
-%install
-%{erlang3_install}
-
-%check
-%{erlang3_test}
 
 %files
 %license LICENSE

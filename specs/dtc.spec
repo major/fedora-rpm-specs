@@ -8,7 +8,7 @@
 
 Name:          dtc
 Version:       1.8.1
-Release:       6%{?dist}
+Release:       7%{?dist}
 Summary:       Device Tree Compiler
 License:       GPL-2.0-or-later
 URL:           https://devicetree.org/
@@ -188,6 +188,9 @@ This package provides the static library of mingw64-libfdt
 %endif
 
 %changelog
+* Wed Dec 23 2026 Peter Robinson <pbrobinson@fedoraproject.org> - 1.8.1-7
+- Fix build with GCC 17
+
 * Tue Sep 08 2026 Miro Hrončok <mhroncok@redhat.com> - 1.8.1-6
 - Restore Python packaging metadata for python3-libfdt
 - Drop unused BuildRequries for python3-setuptools

@@ -20,10 +20,10 @@
 %global ns_project   CodeCoverage
 %global php_home     %{_datadir}/php
 %global ver_major    14
-%global ver_minor    6
+%global ver_minor    7
 
 Name:           php-%{pk_vendor}-%{pk_project}%{ver_major}
-Version:        14.6.4
+Version:        14.7.0
 Release:        1%{?dist}
 Summary:        PHP code coverage information, version %{ver_major}
 
@@ -202,6 +202,9 @@ exit $ret
 
 
 %changelog
+* Tue Dec 22 2026 Remi Collet <remi@remirepo.net> - 14.7.0-1
+- update to 14.7.0
+
 * Fri Dec 18 2026 Remi Collet <remi@remirepo.net> - 14.6.4-1
 - update to 14.6.4
 

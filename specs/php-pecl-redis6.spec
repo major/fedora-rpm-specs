@@ -35,7 +35,7 @@
 %global ini_name     50-%{pecl_name}.ini
 
 %global upstream_version 6.4.0
-%global upstream_prever  RC3
+#global upstream_prever  RC3
 
 # Github forge
 %global gh_vend          %{pie_vend}
@@ -51,8 +51,6 @@ Release:       1%{?dist}
 %forgemeta
 URL:           %{forgeurl}
 Source0:       %{forgesource}
-
-Patch0:        upstream.patch
 
 ExcludeArch:   %{ix86}
 
@@ -142,7 +140,6 @@ some doesn't work with an old server version.
 
 %prep
 %forgesetup
-%patch -P0 -p1
 
 # Use system library
 rm -r liblzf
@@ -319,6 +316,9 @@ exit $ret
 
 
 %changelog
+* Wed Dec 23 2026 Remi Collet <remi@remirepo.net> - 6.4.0-1
+- update to 6.4.0
+
 * Tue Dec  8 2026 Remi Collet <remi@remirepo.net> - 6.4.0~RC3-1
 - update to 6.4.0RC3
 

@@ -10,12 +10,12 @@
 # Copyright (c) 2022 Red Hat GmbH
 # Author: Stefano Brivio <sbrivio@redhat.com>
 
-%global git_hash a39d958da8eb1ca6b582648f328408623f0a04e4
+%global git_hash 4f22a85ab0d9559f92943775f746329f5b919867
 %global selinuxtype targeted
 %global selinux_policy_version 41.41
 
 Name:		passt
-Version:	0^20261204.ga39d958
+Version:	0^20261223.g4f22a85
 Release:	1%{?dist}
 Summary:	User-mode networking daemons for virtual machines and namespaces
 License:	GPL-2.0-or-later AND BSD-3-Clause
@@ -139,6 +139,9 @@ fi
 %{_datadir}/selinux/packages/%{selinuxtype}/pesto.pp
 
 %changelog
+* Wed Dec 23 2026 Stefano Brivio <sbrivio@redhat.com> - 0^20261223.g4f22a85-1
+- Upstream changes: https://passt.top/passt/log/?qt=range&q=2026_12_04.a39d958..2026_12_23.4f22a85
+
 * Fri Dec  4 2026 Stefano Brivio <sbrivio@redhat.com> - 0^20261204.ga39d958-1
 - Upstream changes: https://passt.top/passt/log/?qt=range&q=2026_10_02.cba3570..2026_12_04.a39d958
 

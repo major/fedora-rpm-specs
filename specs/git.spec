@@ -86,7 +86,7 @@
 %global _package_note_file  %{_builddir}/%{name}-%{real_version}/.package_note-%{name}-%{version}-%{release}.%{_arch}.ld
 
 Name:           git
-Version:        2.56.1
+Version:        2.98.0
 Release:        1%{?dist}
 Summary:        Fast Version Control System
 License:        BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND MIT
@@ -1049,6 +1049,9 @@ rmdir --ignore-fail-on-non-empty "$testdir"
 %{?with_docs:%{_pkgdocdir}/git-svn.html}
 
 %changelog
+* Wed Dec 23 2026 Ondřej Pohořelský <opohorel@redhat.com> - 2.98.0-1
+- update to 2.98.0
+
 * Tue Nov 10 2026 Ondřej Pohořelský <opohorel@redhat.com> - 2.56.1-1
 - update to 2.56.1
 

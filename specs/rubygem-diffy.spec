@@ -1,8 +1,8 @@
 %global gem_name diffy
 
 Name:          rubygem-%{gem_name}
-Version:       3.4.2
-Release:       8%{?dist}
+Version:       3.4.4
+Release:       1%{?dist}
 Summary:       A convenient way to diff string in ruby
 License:       MIT
 URL:           http://github.com/samg/diffy
@@ -73,6 +73,9 @@ popd
 
 
 %changelog
+* Sun Dec 20 2026 Ilia Gradina <ilgrad@fedoraproject.org> - 3.4.4-1
+- Update to 3.4.4 (rhbz#2320408)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.4.2-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

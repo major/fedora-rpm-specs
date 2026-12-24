@@ -1,11 +1,11 @@
 Name:           kaccounts-fedora
-Version:        0.3.2
+Version:        0.4.0
 Release:        1%{?dist}
 Summary:        Fedora account for KDE Online Accounts with automatic Kerberos login
 
-License:        (LGPL-2.1-only OR LGPL-3.0-only) AND CC0-1.0
+License:        (LGPL-2.1-only OR LGPL-3.0-only) AND CC0-1.0 AND LicenseRef-Fedora-Logos
 # The source also has the CMake build files and the packaging files
-SourceLicense:  (LGPL-2.1-only OR LGPL-3.0-only) AND BSD-2-Clause AND CC0-1.0 AND MIT
+SourceLicense:  (LGPL-2.1-only OR LGPL-3.0-only) AND BSD-2-Clause AND CC0-1.0 AND MIT AND LicenseRef-Fedora-Logos
 URL:            https://forge.fedoraproject.org/kde/kaccounts-fedora
 Source0:        %{url}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
@@ -85,10 +85,12 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.ka
 %files -f %{name}.lang
 %license LICENSES/LGPL-2.1-only.txt LICENSES/LGPL-3.0-only.txt
 %license LICENSES/LicenseRef-KDE-Accepted-LGPL.txt LICENSES/CC0-1.0.txt
+%license LICENSES/LicenseRef-Fedora-Logos.txt
 %doc README.md docs
 %{_kf6_bindir}/kaccounts-fedora-settings
 %{_kf6_datadir}/applications/org.kde.kaccounts-fedora-settings.desktop
 %{_kf6_metainfodir}/org.kde.kaccounts-fedora-settings.metainfo.xml
+%{_kf6_datadir}/icons/hicolor/scalable/apps/kaccounts-fedora.svg
 %dir %{_qt6_plugindir}/kaccounts
 %dir %{_qt6_plugindir}/kaccounts/ui
 %{_qt6_plugindir}/kaccounts/ui/kaccounts_plugin_fedora.so
@@ -99,6 +101,18 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.ka
 %{_kf6_datadir}/qlogging-categories6/kaccounts-fedora.categories
 
 %changelog
+* Thu Dec 24 2026 Onuralp SEZER <thunderbirdtr@fedoraproject.org> - 0.4.0-1
+- Show the current one-time code made from the authenticator secret, with a
+  countdown and a copy button
+- Show the code or password notification again after it is closed, every 1 to
+  20 minutes and after waking from sleep, configurable in the settings window
+- Show the ticket status in an information box
+
+* Wed Dec 23 2026 Onuralp SEZER <thunderbirdtr@fedoraproject.org> - 0.3.3-1
+- Ship the Fedora logo instead of using the one from fedora-logos, which derivatives
+  replace with their own
+- Updated Latvian translation
+
 * Tue Dec 22 2026 Packit <hello@packit.dev> - 0.3.2-1
 - Update to version 0.3.2
 - Resolves: rhbz#2605116

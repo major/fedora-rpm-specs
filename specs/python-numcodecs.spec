@@ -81,6 +81,7 @@ rm -rf html/.{doctrees,buildinfo} html/_static/donotdelete
 
 
 %check
+%pyproject_verify_license
 %{pytest}
 
 

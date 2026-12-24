@@ -4,7 +4,7 @@
 
 Name:          mingw-python-%{pypi_name}
 Summary:       MinGW Windows Python %{pypi_name}
-Version:       3.20
+Version:       3.22
 Release:       1%{?dist}
 BuildArch:     noarch
 
@@ -69,6 +69,9 @@ MinGW Windows Python3 %{pypi_name}.
 
 
 %changelog
+* Wed Dec 23 2026 Sandro Mani <manisandro@gmail.com> - 3.22-1
+- Update to 3.22
+
 * Sat Oct 31 2026 Sandro Mani <manisandro@gmail.com> - 3.20-1
 - Update to 3.20
 

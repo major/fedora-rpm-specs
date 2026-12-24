@@ -1,7 +1,7 @@
 %global giturl  https://github.com/ESSS/pytest-regressions
 
 Name:           python-pytest-regressions
-Version:        3.0.0
+Version:        3.1.1
 Release:        %autorelease
 Summary:        Pytest fixtures for writing regression tests
 

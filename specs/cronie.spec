@@ -5,25 +5,13 @@
 
 Summary:   Cron daemon for executing programs at set times
 Name:      cronie
-Version:   1.7.2
+Version:   1.8.0
 Release:   %autorelease
 License:   GPL-2.0-or-later AND BSD-3-Clause AND BSD-2-Clause AND ISC AND LGPL-2.1-or-later
 URL:       https://github.com/cronie-crond/cronie
 Source0:   https://github.com/cronie-crond/cronie/releases/download/cronie-%{version}/cronie-%{version}.tar.gz
 Source1:   cronie-tmpfiles.conf
 Source2:   cronie-anacron-tmpfiles.conf
-
-Patch:     0001-do-no-leak-file-descriptors.patch
-# https://github.com/cronie-crond/cronie/issues/193
-Patch:     make_error_func_prototype_complete.patch
-# https://github.com/cronie-crond/cronie/pull/200
-Patch:     fix_range_parsing.patch
-# https://github.com/cronie-crond/cronie/pull/201
-Patch:     move_parsing_code.patch
-# https://github.com/cronie-crond/cronie/pull/206
-Patch:     crontab-fix-backup-failure.patch
-# https://github.com/cronie-crond/cronie/pull/210
-Patch:     forward-XDG_SESSION_CLASS-to-PAM-for-session-classification.patch
 
 Requires:  dailyjobs
 

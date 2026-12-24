@@ -24,6 +24,7 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  gettext
 BuildRequires:  python3-devel
 Requires:       hicolor-icon-theme
+Recommends:     python3-pyqt6
 Recommends:     rsgain
 
 %if 0%{?rhel}

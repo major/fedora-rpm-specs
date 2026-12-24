@@ -258,6 +258,14 @@ do
       '>=0.13.1, <0.15.0'
 done
 
+# pyproject-toml
+#   wanted: 0.13.4
+#   currently packaged: 0.13.7, to be updated to 0.14.0,
+#     https://src.fedoraproject.org/rpms/rust-pyproject-toml/pull-request/2
+# Upstream uses renovate, https://github.com/astral-sh/ruff/issues/10578.
+tomcli set Cargo.toml str workspace.dependencies.pyproject-toml.version \
+    '>=0.13.4, <0.15.0'
+
 # Collect license files of vendored dependencies in the main source archive
 install -D --preserve-timestamps --mode=0644 \
     --target=LICENSE.bundled/typeshed \

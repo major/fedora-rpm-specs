@@ -1,5 +1,5 @@
 Name:           python-cmarkgfm
-Version:        2024.11.20
+Version:        2025.10.22
 Release:        %autorelease
 Summary:        Minimal bindings to GitHub's fork of cmark
 
@@ -16,6 +16,9 @@ Bindings to GitHub's cmark Minimalist bindings to GitHub's fork of cmark.
 Summary:        %{summary}
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
+# cmark-gfm ist not in Fedora yet:
+Provides:       bundled(cmark-gfm) = 0.29.0.gfm.13
+
 
 %description -n python3-cmarkgfm
 Bindings to GitHub's cmark Minimalist bindings to GitHub's fork of cmark.
