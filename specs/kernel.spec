@@ -166,13 +166,13 @@ Summary: The Linux kernel
 %define specrpmversion 7.5.0
 %define specversion 7.5.0
 %define patchversion 7.5
-%define pkgrelease 0.rc0.261223g204d9a62039b.1
+%define pkgrelease 0.rc0.261224ga79543c10b20.3
 %define kversion 7
-%define tarfile_release 7.4-17106-g204d9a62039b
+%define tarfile_release 7.4-20045-ga79543c10b20
 # This is needed to do merge window version magic
 %define patchlevel 5
 # The Release tag, including the configurable %%{?dist} tag
-%define specrelease 0.rc0.261223g204d9a62039b.1%{?buildid}%{?dist}
+%define specrelease 0.rc0.261224ga79543c10b20.3%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 7.5.0
 
@@ -4576,8 +4576,13 @@ fi\
 #
 #
 %changelog
-* Wed Dec 23 2026 Justin M. Forbes <jforbes@fedoraproject.org> [7.5.0-0.rc0.261223g204d9a62039b.1]
+* Thu Dec 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.a79543c10b20.3]
 - Fix up Red Hat Taint Flags for 7.5 (Justin M. Forbes)
+
+* Thu Dec 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.a79543c10b20.2]
+- More mismatches for RHEL automotive (Justin M. Forbes)
+- Another mismatch fixup for 7.5 (Justin M. Forbes)
+- Linux v7.5.0-0.rc0.a79543c10b20
 
 * Wed Dec 23 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.204d9a62039b.1]
 - Fix up some mismatches for the 7.5 merge window (Justin M. Forbes)

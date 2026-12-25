@@ -1,9 +1,9 @@
-%global pugixml_version 1.15
+%global pugixml_version 1.16
 %global short pwsafe
 
 Summary:        Password Safe is a password management utility
 Name:           passwordsafe
-Version:        1.26.1
+Version:        1.27.0
 Source0:        https://github.com/%{short}/%{short}/archive/refs/tags/%{version}/%{short}-%{version}.tar.gz
 Source1:        https://github.com/%{short}/%{short}/releases/download/%{version}/%{version}.tar.gz.sig
 Source2:        ronys-at-pwsafe-dot-org.gpg
@@ -13,11 +13,11 @@ Url:            https://pwsafe.org/
 # https://github.com/pwsafe/pwsafe/pull/1792
 # upstream wants to keep this libmagic reference since it will be needed
 # when pwsafe-cli can handle attachments
-Patch2:         remove-unreferenced-libmagic.patch
+Patch1:         remove-unreferenced-libmagic.patch
 # https://github.com/pwsafe/pwsafe/pull/1789
 # upstream wants to keep utf8 bom since they seem to have Windows editors
 # that require it. I don't think any Fedora editor requires a utf-8 bom.
-Patch3:         bomless-utf8-output.patch
+Patch2:         bomless-utf8-output.patch
 
 #
 # most of the code is Artistic-2.0
@@ -95,16 +95,18 @@ extraction) from the Password Safe GUI (Help menu or button).
 
 %prep
 %{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
-
 %autosetup -p1 -n %{short}-%{version}
 # make sure our binaries don't depend on any windows/mac stuff
 rm -r src/ui/Windows
 rm -r src/os/windows
 rm -r src/os/mac
+# put the full fedora version in the about box
+fn=src/ui/wxWidgets/AboutDlg.cpp
+sed -i -e 's/vstring =.*/vstring = L"PasswordSafe %{version}-%{release}";/' $fn
 
 
 %conf
-%cmake -DGTEST_BUILD=OFF
+%cmake -DGTEST_BUILD=OFF -DNO_VERCHECK=ON
 
 
 %build

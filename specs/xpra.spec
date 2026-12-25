@@ -2,11 +2,7 @@
 %bcond_with debug
 #
 
-%if 0%{?fedora}
-%bcond_with openh264
-%else
-%bcond_with openh264
-%endif
+%bcond_without openh264
 
 # Remove private provides from .so files in the python3_sitearch directory
 %global __provides_exclude_from ^%{python3_sitearch}/.*\\.so$
@@ -21,10 +17,10 @@
 
 %global gnome_shell_extension input-source-manager@xpra_org
 
-%global build_opts -C--global-option=--without-nvidia -C--global-option=--without-pandoc_lua -C--global-option=--with-verbose -C--global-option=--with-Xdummy -C--global-option=--with-Xdummy_wrapper -C--global-option=--without-strict -C--global-option=--with-vpx %{?with_debug:-C--global-option=--with-debug} %{?with_openh264:-C--global-option=--with-openh264} -C--global-option=--without-cuda_rebuild -C--global-option=--with-client -C--global-option=--without-qt6_client -C--global-option=--without-pyglet_client -C--global-option=--without-enc_x264
+%global build_opts -C--global-option=--without-nvidia -C--global-option=--without-pandoc_lua -C--global-option=--with-verbose -C--global-option=--with-Xdummy -C--global-option=--with-Xdummy_wrapper -C--global-option=--without-strict -C--global-option=--with-vpx %{?with_debug:-C--global-option=--with-debug} %{?with_openh264:-C--global-option=--with-openh264  -C--global-option=--without-enc_x264} -C--global-option=--without-cuda_rebuild -C--global-option=--with-client -C--global-option=--without-qt6_client -C--global-option=--without-pyglet_client
 
 Name:           xpra
-Version:        7.0.2
+Version:        7.0.3
 Release:        %autorelease
 Epoch:          1
 Summary:        Remote display server for applications and desktops
@@ -39,6 +35,13 @@ Source1:        %{name}.appdata.xml
 # https://bodhi.fedoraproject.org/updates/FEDORA-2025-0882918c25#comment-4407961
 # Update based on https://bugzilla.redhat.com/show_bug.cgi?id=2599464
 Patch0:         %{name}-fix_audio.patch
+
+# https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license
+Patch1:         %{name}-update_pyproject_license_tags.patch
+
+# Replace old additional xpra h264 support from RPMFusion repository
+# xpra is now using openh264
+Obsoletes:      xpra-codecs-freeworld < 1:7.0.3
 
 BuildRequires:  python3-devel
 BuildRequires:  gtk3-devel
@@ -64,16 +67,14 @@ BuildRequires:  pandoc
 BuildRequires:  systemd-devel
 
 BuildRequires:  systemd-rpm-macros
-%if 0%{?fedora}
 BuildRequires:  procps-ng-devel
-%endif
 BuildRequires:  pkgconfig(libavif)
 BuildRequires:  pkgconfig(libqrencode)
 BuildRequires:  libdrm-devel
 BuildRequires:  pkgconfig(libwebp)
+BuildRequires:  pkgconfig(libyuv)
 BuildRequires:  python3-gobject-devel
 BuildRequires:  libappstream-glib
-BuildRequires:  libasan
 BuildRequires:  python3-cairo-devel
 BuildRequires:  xorg-x11-server-Xorg
 BuildRequires:  xorg-x11-drv-dummy
@@ -92,7 +93,6 @@ BuildRequires:  pkgconfig(libswscale)
 %if %{with openh264}
 BuildRequires:  noopenh264-devel
 %endif
-
 Requires: python3-pillow
 Requires: python3-lz4
 Requires: dbus-x11
@@ -104,14 +104,9 @@ Requires: xorg-x11-server-Xorg%{?_isa}
 Requires: gstreamer1%{?_isa}
 Requires: gstreamer1-plugins-base%{?_isa}
 Requires: gstreamer1-plugins-good%{?_isa}
-%if 0%{?fedora} || 0%{?rhel} >= 9
 Requires: pipewire%{?_isa}
 Requires: pipewire-utils%{?_isa}
 Requires: pipewire-pulseaudio%{?_isa}
-%else
-Requires: pulseaudio%{?_isa}
-Requires: pulseaudio-utils%{?_isa}
-%endif
 Requires: cups-filesystem
 Requires: shared-mime-info%{?_isa}
 Requires: systemd-udev%{?_isa}
@@ -158,9 +153,8 @@ Use Decode As → Xpra to force it on a different port.
 %prep
 %autosetup -n %{name}-%{version} -N
 
-%if 0%{?fedora} || 0%{?rhel} >= 9
 %patch -P 0 -p1 -b .backup
-%endif
+%patch -P 1 -p1 -b .backup1
 
 rm -rf *.egg-info
 
@@ -178,7 +172,7 @@ EOF
 %pyproject_buildrequires
 
 %build
-export CFLAGS="%{optflags} -I%{_includedir}/security %(pkgconf --cflags pygobject-3.0)"
+export CFLAGS="%{optflags} -I%{_includedir}/security"
 %pyproject_wheel %{build_opts}
 
 %install
@@ -262,7 +256,6 @@ rm -rf %{buildroot}/usr/%{_libdir}
 %post
 %systemd_post xpra-encoder.service
 %systemd_post xpra.service
-# Suggested by 'rpmlint -e post-without-tmpfile-creation'
 %tmpfiles_create %{_tmpfilesdir}/xpra.conf
 
 %preun

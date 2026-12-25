@@ -1,5 +1,5 @@
 Name:           jxrlib
-Version:        1.4.10
+Version:        1.5.0
 Release:        1%{?dist}
 Summary:        Open source implementation of jpegxr
 
@@ -129,6 +129,9 @@ rm -f %{buildroot}%{mingw64_includedir}/jxrlib/guiddef.h
 
 
 %changelog
+* Thu Dec 24 2026 Sandro Mani <manisandro@gmail.com> - 1.5.0-1
+- Update to 1.5.0
+
 * Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 1.4.10-1
 - Update to 1.4.10
 

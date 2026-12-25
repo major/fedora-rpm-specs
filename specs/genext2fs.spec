@@ -1,5 +1,5 @@
 Name:           genext2fs
-Version:        1.7.1
+Version:        1.7.2
 Release:        %autorelease
 Summary:        ext2 filesystem generator
 

@@ -24,9 +24,9 @@
 %global github_owner    os-autoinst
 %global github_name     os-autoinst
 %global github_version  5
-%global github_commit   bb22e002cf3198d07d71c98750a59433ffcd0b27
+%global github_commit   03e6416b9b6f6d3e44348b90eaa4658027c9f81a
 # if set, will be a post-release snapshot build, otherwise a 'normal' build
-%global github_date     20261120
+%global github_date     20261221
 %global shortcommit     %(c=%{github_commit}; echo ${c:0:7})
 
 Name:           os-autoinst
@@ -52,7 +52,7 @@ Source0:        https://github.com/%{github_owner}/%{github_name}/archive/%{gith
 # The following line is generated from dependencies.yaml (upstream)
 %define python_style_requires ruff ty python3-vulture
 # The following line is generated from dependencies.yaml (upstream)
-%define build_base_requires %opencv_require gcc-c++ perl(Pod::Html) pkg-config pkgconfig(fftw3) pkgconfig(libpng) pkgconfig(sndfile) pkgconfig(theoraenc)
+%define build_base_requires %opencv_require gcc-c++ perl(Pod::Html) pkg-config pkgconfig(fftw3) pkgconfig(sndfile) pkgconfig(theoraenc)
 # diff from SUSE: SUSE has 'ninja', Fedora has 'ninja-build'
 # The following line is generated from dependencies.yaml (upstream)
 %define build_requires %build_base_requires cmake ninja-build

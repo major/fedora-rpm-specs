@@ -6,7 +6,7 @@
 %bcond tests %{without bootstrap}
 
 Name:           python-httpx2
-Version:        2.18.1
+Version:        2.18.2
 Release:        %autorelease
 Summary:        A next-generation HTTP client for Python
 

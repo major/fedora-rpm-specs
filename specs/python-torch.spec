@@ -66,9 +66,6 @@ Source0:        %{forgeurl}/releases/download/v%{version}/pytorch-v%{version}.ta
 Patch1:         0001-pytorch-xnnpack.patch
 Patch2:         0001-pytorch-gloo.patch
 Patch3:         0001-pytorch-fmt.patch
-# Python 3.15 changed functools.reduce's signature; the dynamo polyfill for
-# it raises TypeError, so stop substituting it (use the stdlib function).
-Patch4:         0001-pytorch-fix-TypeError-Signature-mismatch.patch
 %if %{without dynamo}
 Patch5:         0001-pytorch-disable-dynamo.patch
 %endif
@@ -241,19 +238,12 @@ BuildRequires:  rocthrust-devel
 BuildRequires:  roctracer-devel
 
 Requires:       amdsmi
-# for torch.compile
-Requires:       python3dist(triton)
 
 %endif
 
 %if %{with test}
 BuildRequires:  google-benchmark-devel
 %endif
-
-Requires:       python3dist(dill)
-Requires:       python3dist(yaml)
-Requires:       gcc-c++
-Requires:       python3-devel
 
 Obsoletes:      caffe  = 1.0^git20200212.9b89154
 
@@ -271,6 +261,13 @@ Summary:        %{summary}
 
 # For convience
 Provides:       pytorch
+
+Requires:       gcc-c++
+Requires:       python3-devel
+Requires:       python3dist(dill)
+Requires:       python3dist(yaml)
+Requires:       python3dist(triton)
+Requires:       openssl
 
 # Apache-2.0
 Provides:       bundled(flatbuffers) = %{flatbuffers_version}

@@ -1,6 +1,6 @@
 # Initially Generated from mechanize-0.8.5.gem by gem2rpm -*- rpm-spec -*-
 
-%global	majorver		2.14.3
+%global	majorver		2.14.4
 %undefine	preminorver	
 %global	rpmminorver		.%(echo %preminorver | sed -e 's|^\\.\\.*||')
 %global	fullver		%{majorver}%{?preminorver}
@@ -164,6 +164,9 @@ popd
 %{gem_instdir}/examples/
 
 %changelog
+* Thu Dec 24 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 2.14.4-1
+- 2.14.4
+
 * Tue Dec 01 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 2.14.3-1
 - 2.14.3
 

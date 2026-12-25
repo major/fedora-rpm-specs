@@ -2,7 +2,7 @@
 %global sum Python healpix maps tools
 
 Name:           python-%{srcname}
-Version:        1.20.0
+Version:        1.20.1
 Release:        %autorelease
 Summary:        Python healpix maps tools
 

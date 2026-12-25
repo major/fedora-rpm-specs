@@ -7,7 +7,7 @@
 
 Name:		perl-Cpanel-JSON-XS
 Summary:	JSON::XS for Cpanel, fast and correct serializing
-Version:	4.85
+Version:	4.86
 Release:	1%{?dist}
 License:	GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:		https://metacpan.org/release/Cpanel-JSON-XS
@@ -166,6 +166,18 @@ make test
 %{_mandir}/man3/Cpanel::JSON::XS::Type.3*
 
 %changelog
+* Thu Dec 24 2026 Paul Howarth <paul@city-fan.org> - 4.86-1
+- Update to 4.86
+  - Fix t/122_type_encode.t on 32-bit IV platforms: the bignum FLOAT test used
+    an integer literal which is an NV there
+  - Detect the UCRT nan strings with mingw ANSI stdio (-nan(ind))
+  - utf8_range: No AVX2 validator with gcc on Win64 (GCC bug 54412, crashed on
+    every UTF-8 decode)
+  - Canonical: Support the cperl inline SwissTable hashes
+    (PERL_HASH_SWISS_INLINE)
+  - t/129_stringify_leak.t: Str is a cperl coretype, renamed to StrObj
+  - Makefile.PL: no README target in the perl core (PERL_CORE)
+
 * Sun Dec 13 2026 Paul Howarth <paul@city-fan.org> - 4.85-1
 - Update to 4.85
   - Security fixes:

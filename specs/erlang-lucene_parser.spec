@@ -9,8 +9,8 @@ Summary:	A library for Lucene-like query syntax parsing
 License:	Apache-2.0
 URL:		https://github.com/basho/riak_search
 VCS:		git:%{url}.git
-Source0:	%{url}/archive/%{git_commit}/%{realname}-%{version}.tar.gz
-Patch1:		erlang-lucene_parser-0001-Move-tests-to-the-canonical-directory.patch
+Source:		%{url}/archive/%{git_commit}/%{realname}-%{version}.tar.gz
+Patch:		erlang-lucene_parser-0001-Move-tests-to-the-canonical-directory.patch
 BuildSystem:	rebar3
 
 %description

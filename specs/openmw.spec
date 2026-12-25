@@ -15,16 +15,16 @@
 ExclusiveArch: %{x86_64} %{arm64}
 
 Name:           openmw
-Version:        0.51.0
+Version:        0.52.0
 Release:        %autorelease
 Summary:        OpenMW is an open-source game engine
 
 # Stable release source code
-%global         tag0 %{name}-0.51.0
+%global         tag0 %{name}-0.52.0
 # Latest bullet3 release tag
 %global         tag1 3.25
 # Latest OSG OpenMW fork commit tag
-%global         commit2 638f0a1e73687633fd99bf110d04226e78ff69c6
+%global         commit2 f175c84c8fc994f299f8500af8b7545d94ee8765
 # Preferred commit by upstream for recastnavigation
 %global         commit3 c393777d26d2ff6519ac23612abf8af42678c9dd
 %forgemeta -a
@@ -60,6 +60,7 @@ BuildRequires:  dejavu-lgc-sans-mono-fonts
 BuildRequires:  desktop-file-utils
 BuildRequires:  ffmpeg-free-devel
 BuildRequires:  gcc
+BuildRequires:  glm-devel
 BuildRequires:  gmock-devel
 BuildRequires:  gtest-devel
 BuildRequires:  libXt-devel
@@ -169,14 +170,15 @@ Various utility tools for developing and debugging with OpenMW
 export CMAKE_POLICY_VERSION_MINIMUM=3.5
 # topdir<number> is set for each source by %%forgemeta.
 %cmake -G Ninja \
+    -DCMAKE_POLICY_DEFAULT_CMP0192=NEW \
     -DBUILD_OPENMW_TESTS:BOOL=ON \
     -DBULLET_STATIC:BOOL=ON \
     -DFETCHCONTENT_FULLY_DISCONNECTED:BOOL=ON \
     -DFETCHCONTENT_SOURCE_DIR_BULLET:PATH=%{_builddir}/%{topdir1} \
     -DFETCHCONTENT_SOURCE_DIR_OSG:PATH:PATH=%{_builddir}/%{topdir2} \
     -DFETCHCONTENT_SOURCE_DIR_RECASTNAVIGATION:PATH=%{_builddir}/%{topdir3} \
-    -DGLOBAL_DATA_PATH:PATH=%{_datadir} \
     -DOPENMW_USE_SYSTEM_BULLET:BOOL=OFF \
+	-DOPENMW_USE_SYSTEM_GLM:BOOL=ON \
     -DOPENMW_USE_SYSTEM_GOOGLETEST:BOOL=ON \
     -DOPENMW_USE_SYSTEM_OSG:BOOL=OFF \
     -DOSG_STATIC:BOOL=ON
@@ -188,6 +190,7 @@ export CMAKE_POLICY_VERSION_MINIMUM=3.5
 %install
 %cmake_install
 rm %{buildroot}%{_datadir}/openmw/resources/vfs/fonts/DejaVuLGCSansMono.ttf
+rm -rf %{buildroot}%{_datadir}/doc/OpenMW
 # Symlink system dejavu font
 ln -sr %{buildroot}%{_datadir}/fonts/dejavu-lgc-sans-mono-fonts/DejaVuLGCSansMono.ttf %{buildroot}%{_datadir}/openmw/resources/vfs/fonts/DejaVuLGCSansMono.ttf
 
@@ -207,6 +210,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.openmw.cs.desktop
 %dir %{_datadir}/openmw/resources
 %dir %{_datadir}/openmw/resources/vfs
 %dir %{_datadir}/openmw/resources/vfs/fonts
+%dir %{_datadir}/openmw/resources/logo
 %{_bindir}/openmw
 %{_bindir}/openmw-launcher
 %{_bindir}/openmw-bulletobjecttool
@@ -224,6 +228,8 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.openmw.cs.desktop
 %{_datadir}/openmw/resources/shaders
 %{_datadir}/openmw/resources/translations
 %{_datadir}/openmw/resources/vfs-mw
+%{_datadir}/openmw/resources/logo/moon.png
+%{_datadir}/openmw/resources/logo/star.png
 %{_datadir}/openmw/resources/vfs/builtin.omwscripts
 %{_datadir}/openmw/resources/vfs/animations
 %{_datadir}/openmw/resources/vfs/l10n

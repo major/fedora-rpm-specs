@@ -53,6 +53,7 @@ Full featured redis cache backend for Django.
 
 
 %check
+%pyproject_verify_license
 %if %{with tests}
 %pyproject_check_import
 %pytest -v

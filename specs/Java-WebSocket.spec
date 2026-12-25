@@ -1,7 +1,7 @@
 %global forgeurl https://github.com/TooTallNate/Java-WebSocket
 
 Name:       Java-WebSocket
-Version:    1.6.0
+Version:    1.6.1
 Release:    %autorelease
 Summary:    A barebones WebSocket client and server implementation written in 100% Java
 
@@ -20,6 +20,7 @@ Requires:   javapackages-filesystem
 BuildRequires:  maven-local-openjdk25
 BuildRequires:  mvn(biz.aQute.bnd:bnd-maven-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-source-plugin)
+BuildRequires:  mvn(org.junit:junit-bom:pom:)
 
 # In package org.java_websocket.util
 # Public Domain Java class from http://iharder.net/base64

@@ -78,6 +78,7 @@ find . -name *.po -exec rm -f '{}' \;
 
 
 %check
+%pyproject_verify_license
 export DJANGO_SETTINGS_MODULE=rest_framework.settings
 %pyproject_check_import -e rest_framework.authtoken.admin -e rest_framework.authtoken.management.commands.drf_create_token -e rest_framework.authtoken.models -e rest_framework.authtoken.views -e rest_framework.urls
 

@@ -23,9 +23,9 @@
 %global github_owner    os-autoinst
 %global github_name     openQA
 %global github_version  5
-%global github_commit   696a5d8f7c9a37cf8bae48a820445e2f99b43518
+%global github_commit   035cec5acc4111e31e8e006ac34951c336433245
 # if set, will be a post-release snapshot build, otherwise a 'normal' build
-%global github_date     20261204
+%global github_date     20261222
 %global shortcommit     %(c=%{github_commit}; echo ${c:0:7})
 
 # can't use linebreaks here!
@@ -81,7 +81,7 @@
 # (openssh-common in SUSE), Syntax::Keyword::Try::Deparse seems to be
 # missing upstream
 # The following line is generated from dependencies.yaml (upstream)
-%define test_requires %common_requires %main_requires %mcp_requires %python_scripts_requires %worker_requires curl file jq openssh os-autoinst perl(App::cpanminus) perl(Test::Compile) perl(Test::Exception) perl(Test::Fatal) perl(Test::Mock::Time) perl(Test::MockModule) perl(Test::MockObject) perl(Test::Mojo) perl(Test::Most) perl(Test::Output) perl(Test::Pod) perl(Test::Strict) perl(Test::Warnings) >= 0.029 perl(Syntax::Keyword::Try::Deparse) postgresql-server
+%define test_requires %common_requires %main_requires %mcp_requires %python_scripts_requires %worker_requires curl file jq openssh os-autoinst perl(App::cpanminus) perl(Test::Compile) perl(Test::Exception) perl(Test::Fatal) perl(Test::Mock::Time) perl(Test::MockModule) perl(Test::MockObject) perl(Test::Mojo) perl(Test::Most) perl(Test::Output) perl(Test::Pod) perl(Test::Strict) perl(Test::Warnings) >= 0.029 perl(Syntax::Keyword::Try::Deparse) postgresql-server >= 18 postgresql18-server python3-pytest python3-pytest-cov python3-pytest-mock python3-setuptools
 %ifarch x86_64
 %define qemu qemu qemu-kvm
 %else
@@ -93,7 +93,7 @@
 # shfmt is omitted as our package for it was orphaned and retired
 # Perl::Critic doesn't have a third version component on Fedora
 # The following line is generated from dependencies.yaml (upstream)
-%define style_check_requires ShellCheck perl(Code::TidyAll) perl(Perl::Critic) >= 1.156 perl(Pod::Markdown) perl(Test::Perl::Critic) gitlint python3-typer ruff yamllint
+%define style_check_requires ShellCheck perl(Code::TidyAll) perl(Perl::Critic) >= 1.156 perl(Pod::Markdown) perl(Test::Perl::Critic) gitlint python3-ty >= 0.0.4 python3-typer python3-vulture >= 2.15 ruff >= 0.11.13 yamllint
 # diff from SUSE: perl(Devel::Cover::Report::Codecovbash) dropped because
 # it's not in Fedora (this means you can't run 'make coverage-codecov')
 # The following line is generated from dependencies.yaml (upstream)
@@ -141,12 +141,6 @@ Source4:        23-fedora-messaging.t
 # but we need to change the groups so we have our own versions here
 Source5:        geekotest.conf
 Source6:        openQA-worker.conf
-# https://github.com/os-autoinst/openQA/pull/8199
-# Allow us to skip use of 'unshare' in tests so they work in mock
-Patch:          0001-fix-test-allow-skipping-unshare-with-environment-var.patch
-# https://github.com/os-autoinst/openQA/pull/8200
-# fix use of non-standard SQLite syntax that doesn't work with Fedora
-Patch:          8200.patch
 
 BuildRequires: make
 BuildRequires:  %{python_scripts_requires}
@@ -158,6 +152,7 @@ BuildRequires:  glibc-langpack-en
 BuildRequires:  %{build_requires}
 %if %{with tests}
 BuildRequires:  %{test_requires}
+BuildRequires:  python3-typer
 %endif
 BuildRequires:  systemd-rpm-macros
 Requires:       perl(Minion) >= 10.0
@@ -672,12 +667,15 @@ fi
 %{_datadir}/openqa/script/fetchneedles
 %{_datadir}/openqa/script/initdb
 %{_datadir}/openqa/script/openqa
+%{_datadir}/openqa/script/openqa-audit-retention
+%{_datadir}/openqa/script/openqa-migrate-auth-provider
 %{_datadir}/openqa/script/openqa-scheduler
 %{_datadir}/openqa/script/openqa-scheduler-daemon
 %{_datadir}/openqa/script/openqa-websockets
 %{_datadir}/openqa/script/openqa-websockets-daemon
 %{_datadir}/openqa/script/openqa-livehandler
 %{_datadir}/openqa/script/openqa-livehandler-daemon
+%{_datadir}/openqa/script/openqa-archive-jobs
 %{_datadir}/openqa/script/openqa-enqueue-asset-cleanup
 %{_datadir}/openqa/script/openqa-enqueue-audit-event-cleanup
 %{_datadir}/openqa/script/openqa-enqueue-bug-cleanup

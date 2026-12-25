@@ -70,6 +70,7 @@ Summary:       %{summary}
 
 
 %check
+%pyproject_verify_license
 cd src
 %{py3_test_envvars} %{python3} -m unittest discover
 

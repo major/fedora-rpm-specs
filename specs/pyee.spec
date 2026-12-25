@@ -1,12 +1,12 @@
 %bcond_without tests
 
 Name:      pyee
-Version:   16.1.0
+Version:   16.1.2
 Release:   %autorelease
 Summary:   A port of node.js's EventEmitter to python
 License:   MIT
 URL:       https://github.com/jfhbrook/pyee
-Source0:   https://github.com/jfhbrook/%{name}/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source0:   https://github.com/jfhbrook/%{name}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildArch: noarch
 
 BuildRequires: python3-devel

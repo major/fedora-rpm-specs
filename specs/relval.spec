@@ -1,7 +1,7 @@
 %global srcname relval
 
 Name:           relval
-Version:        2.7.7
+Version:        2.7.10
 Release:        %{autorelease}
 Summary:        Tool for interacting with Fedora QA wiki pages
 

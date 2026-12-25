@@ -3,7 +3,7 @@
 %global srcname h5netcdf
 
 Name: python-%{srcname}
-Version: 1.7.3
+Version: 1.9.0
 Release: %autorelease
 Summary: Python interface for the netCDF4 file-format in HDF5 files
 License: BSD-3-Clause
@@ -23,12 +23,17 @@ on the Unidata netCDF library.}
 
 %package -n python3-%{srcname}
 Summary: %{summary}
+# Optional upstream since 1.8.0, but it is the default backend and the only
+# one in Fedora
+Requires: %{py3_dist h5py}
 
 %description -n python3-%{srcname}
 %_description
 
 %prep
 %autosetup -n %{srcname}-%{version} -p1
+# h5pyd, hsds and pyfive are not in Fedora, their tests are skipped if missing
+sed -i -E '/^test = /s/"(h5pyd|hsds|pyfive)[^"]*", //g' pyproject.toml
 
 %generate_buildrequires
 %pyproject_buildrequires %{?with_check:-x test}

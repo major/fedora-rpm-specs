@@ -1,5 +1,5 @@
 Name:           vdr-epg-daemon
-Version:        1.4.34
+Version:        1.4.37
 Release:        1%{?dist}
 Summary:        A daemon to download EPG data from internet and manage it in a mysql database
 License:        GPL-1.0-or-later AND GPL-2.0-only AND LicenseRef-Callaway-BSD
@@ -93,12 +93,12 @@ for file in scripts/epgh-{request,login}; do
 done
 
 %build
-%make_build
+%make_build HTTPDEST=%{_datadir}/vdr/epgd
 
 %install
 mkdir -p %{buildroot}%{_unitdir}
 mkdir -p %{buildroot}%{_libdir}/mariadb/plugin
-%make_install
+%make_install HTTPDEST=%{_datadir}/vdr/epgd
 
 %post
 %systemd_post epgd.service
@@ -125,7 +125,22 @@ mkdir -p %{buildroot}%{_libdir}/mariadb/plugin
 %{vdr_resdir}/epgd/
 
 %changelog
+* Thu Dec 24 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.37-1
+- Update to 1.4.37
+- Added %%make_build HTTPDEST=%%{_datadir}/vdr/epgd in build and install section
+- Added: webif, settings for the paths of channel logos, cache and browser streams
+- Added: epghttpd, option -w for the path of the web files
+
+* Wed Dec 23 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.36-1
+- Update to 1.4.36
+- Change: webif, state of the epgd moved to a new status bar, with version
+
+* Wed Dec 23 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.35-1
+- Update to 1.4.35
+- Added: webif, state of the epgd in the menu bar
+
 * Tue Dec 22 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.34-1
+- Update to 1.4.34
 - Change: channelmap, new channels take the order of the central channel list
 - Change: updated project links in README
 

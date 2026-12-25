@@ -2,7 +2,7 @@
 %global srcname pyavm
 
 Name: python-%{pypi_name}
-Version: 0.9.9
+Version: 0.9.10
 Release: %autorelease
 Summary: Python package to handle Astronomy Visualization Metadata
 License: MIT AND BSD-3-Clause

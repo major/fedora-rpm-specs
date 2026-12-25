@@ -3,13 +3,14 @@
 %global srcname threadpoolctl
 
 Name: python-%{srcname}
-Version: 3.5.0
+Version: 3.8.0
 Release: %autorelease
 Summary: Thread-pool Controls
 License: BSD-3-Clause
 
 URL: https://github.com/joblib/threadpoolctl
-Source0: %{pypi_source}
+# The PyPI sdist does not include the tests
+Source0: %{url}/archive/%{version}/%{srcname}-%{version}.tar.gz
 
 BuildArch: noarch
 BuildRequires:  python3-devel
@@ -38,6 +39,9 @@ BuildRequires: python3dist(cython)
 
 %prep
 %autosetup -n %{srcname}-%{version} -p1
+# The deadlock test starts 4 threads per CPU, 10 s is not enough in big builders
+sed -i '/_dl_iterate_phdr_deadlock/s/timeout=10$/timeout=120/' tests/test_threadpoolctl.py
+grep -q 'timeout=120' tests/test_threadpoolctl.py
 
 %generate_buildrequires
 %pyproject_buildrequires

@@ -1,5 +1,5 @@
 Name: wcslib
-Version: 8.9
+Version: 8.10
 Release: %autorelease
 Summary: An implementation of the FITS World Coordinate System standard
 
@@ -36,6 +36,10 @@ Utils provided with %{name}
 
 %prep
 %setup -q 
+# flex 2.7.9 writes -DNAME=VALUE as "#define NAME=VALUE =VALUE"
+# Fixed in flex 2.7.13, https://github.com/westes/flex/issues/923
+sed -i "s|-e 's/^\[|-e 's/_POSIX_C_SOURCE=200112L =200112L/_POSIX_C_SOURCE 200112L/' &|" C/GNUmakefile
+grep -q '_POSIX_C_SOURCE 200112L' C/GNUmakefile
 
 %build
 %configure --disable-fortran --disable-static

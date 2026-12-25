@@ -17,6 +17,8 @@ URL:            http://libxc.gitlab.io
 # Hardcode the system libxc library path in pylibxc instead of autodetecting it,
 # and don't install a pylibxc/libxc.so symlink pointing into the build tree
 Patch0:         libxc-7.2.0-pylibxc.patch
+# Relax some tight test tolerance
+Patch1:         https://gitlab.com/libxc/libxc/-/merge_requests/986.patch
 
 BuildRequires:  make
 BuildRequires:  cmake
@@ -72,7 +74,8 @@ This package contains the Python3 interface library to libxc.
 
 %prep
 %setup -q
-%patch 0 -p1 -b .pylibxc
+%patch -P 0 -p 1 -b .pylibxc
+%patch -P 1 -p 1 -b .citol
 # Plug in library soversion
 sed -i "s|@SOVERSION@|%{soversion}|g;s|@LIBDIR@|%{_libdir}|g" pylibxc/core.py
 

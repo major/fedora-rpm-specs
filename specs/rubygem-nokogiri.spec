@@ -1,7 +1,7 @@
-%global	mainver		1.19.7
+%global	mainver		1.19.8
 #%%global	prever		.rc4
 
-%global	baserelease		1
+%global	baserelease		2
 %global	prerpmver		%(echo "%{?prever}" | sed -e 's|\\.||g')
 
 %global	gem_name	nokogiri
@@ -298,6 +298,21 @@ popd
 %doc	%{gem_dir}/doc/%{gem_name}-%{mainver}%{?prever}/
 
 %changelog
+* Thu Dec 24 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 1.19.8-2
+- 1.19.8
+- Fixes GHSA-97cj-rgxw-wmf7 (This is jruby so Fedora is not affected)
+- Fixes GHSA-gqcm-cgjr-rj43
+- Fixes GHSA-7mfj-jx5x-7pqx
+- Fixes GHSA-6hw9-9f4r-6qjx (This is jruby so Fedora is not affected)
+- Fixes GHSA-m2m9-x8hc-cr69 (This is jruby so Fedora is not affected)
+- Fixes GHSA-p98m-jr45-vvc9
+- Fixes GHSA-gw2g-wgxw-q563
+- Fixes GHSA-v6f4-g4fj-6x42
+- Fixes GHSA-4cjw-xhmw-pm2f
+- Fixes GHSA-h5xq-r7vj-m9v6
+- Fixes GHSA-rp3g-fp4f-x4xm
+
+
 * Tue Nov 03 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 1.19.7-1
 - 1.19.7
 - Fixes GHSA-3w22-6jfg-527w (CVE-2026-126064)

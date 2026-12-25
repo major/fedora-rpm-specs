@@ -98,7 +98,12 @@ install -Dm 0644 aw-server.service -t %{buildroot}%{_userunitdir}
 %check
 # tests report an error with EmbeddedAssets without this
 export AW_WEBUI_DIR="%{_datadir}/aw-webui/dist/"
+%ifarch %{ix86}
+# https://github.com/ActivityWatch/aw-server-rust/issues/977
+%cargo_test -- -- --skip classify::test_large_ordinary_regex_rules_are_not_cached
+%else
 %cargo_test
+%endif
 %endif
 
 %post

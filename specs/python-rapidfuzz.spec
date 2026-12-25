@@ -79,6 +79,7 @@ export SKBUILD_CMAKE_BUILD_TYPE=RelWithDebInfo
 
 
 %check
+%pyproject_verify_license
 %pytest -v
 
 

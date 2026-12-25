@@ -3,7 +3,7 @@
 %global sum Pytest plugin for controlling remote data access
 
 Name:           python-%{upname}
-Version:        0.4.2
+Version:        0.4.3
 Release:        1%{?dist}
 Summary:        %{sum}
 
@@ -58,6 +58,10 @@ Summary:        %{sum}
 %doc CHANGES.rst README.rst
 
 %changelog
+* Thu Dec 24 2026 Sergio Pascual <sergiopr@fedoraproject.org> - 0.4.3-1
+- New upstream source 0.4.3
+- Resolves: rhbz#2562518
+
 * Mon Sep 07 2026 Sergio Pascual <sergiopr@fedoraproject.org> - 0.4.2-1
 - New upstream source 0.4.2
 
