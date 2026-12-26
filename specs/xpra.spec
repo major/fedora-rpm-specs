@@ -76,9 +76,6 @@ BuildRequires:  pkgconfig(libyuv)
 BuildRequires:  python3-gobject-devel
 BuildRequires:  libappstream-glib
 BuildRequires:  python3-cairo-devel
-BuildRequires:  xorg-x11-server-Xorg
-BuildRequires:  xorg-x11-drv-dummy
-BuildRequires:  xorg-x11-server-Xvfb
 BuildRequires:  xorg-x11-xauth
 BuildRequires:  xxhash-devel
 BuildRequires:  xkbcomp
@@ -98,9 +95,7 @@ Requires: python3-lz4
 Requires: dbus-x11
 Requires: xmodmap
 Requires: xrandr
-Requires: xorg-x11-drv-dummy%{?_isa}
 Requires: xorg-x11-xauth%{?_isa}
-Requires: xorg-x11-server-Xorg%{?_isa}
 Requires: gstreamer1%{?_isa}
 Requires: gstreamer1-plugins-base%{?_isa}
 Requires: gstreamer1-plugins-good%{?_isa}
@@ -154,7 +149,10 @@ Use Decode As → Xpra to force it on a different port.
 %autosetup -n %{name}-%{version} -N
 
 %patch -P 0 -p1 -b .backup
+
+%if 0%{?fedora}
 %patch -P 1 -p1 -b .backup1
+%endif
 
 rm -rf *.egg-info
 

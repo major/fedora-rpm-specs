@@ -1,8 +1,7 @@
-%bcond_with check
 %global srcname tifffile
 
 Name: python-%{srcname}
-Version: 2026.11.26
+Version: 2026.12.12
 Release: %autorelease
 Summary: Read and write TIFF(r) files
 
@@ -25,19 +24,16 @@ Tifffile is a Python library to:
 Summary:        %{summary}
 BuildRequires:  %{py3_dist setuptools}
 # Testing
-%if %{with check}
 BuildRequires:  %{py3_dist pytest}
-BuildRequires:  %{py3_dist numpy}
 BuildRequires:  %{py3_dist fsspec}
-%endif
+BuildRequires:  %{py3_dist lxml}
 
 %description -n python3-%{srcname} %_description
 
 %prep
-# Remove shebang
 %autosetup -n %{srcname}-%{version}
-sed -i -e "1d" tifffile/lsm2bin.py 
-sed -i 's/\r$//' README.rst
+# Remove shebangs, these modules are run through their entry points
+sed -i '1{/^#!/d}' tifffile/{__main__,lsm2bin,tiff2fsspec,tiffcomment}.py
 
 %generate_buildrequires
 %pyproject_buildrequires
@@ -50,25 +46,22 @@ sed -i 's/\r$//' README.rst
 
 %pyproject_save_files tifffile
 
-%if %{with check}
 %check
-export PYTHONDONTWRITEBYTECODE=1
-export PYTEST_ADDOPTS='-p no:cacheprovider'
-export PYTHONPATH="${PYTHONPATH:-%{buildroot}%{python3_sitearch}:%{buildroot}%{python3_sitelib}}"
-# 7 tests fail out of 1000 
-# these tests require network or additional packages not in Fedora
-pytest-%{python3_version} -v tests \
- --deselect=tests/test_tifffile.py::test_issue_infinite_loop \
- --deselect=tests/test_tifffile.py::test_issue_jpeg_ia \
- --deselect=tests/test_tifffile.py::test_func_pformat_xml \
- --deselect=tests/test_tifffile.py::test_filehandle_seekable \
- --deselect=tests/test_tifffile.py::test_read_cfa \
- --deselect=tests/test_tifffile.py::test_read_tiles \
- --deselect=tests/test_tifffile.py::test_write_cfa \
- --deselect=tests/test_tifffile.py::test_write_volume_png
-%else
 %pyproject_check_import -t
-%endif
+# Skip the tests that write files of several GB
+export SKIP_LARGE=1
+# These tests assume a little-endian host. The package is noarch, so check the
+# builder instead of using ifarch
+deselect=()
+if [ "$(uname -m)" = s390x ]; then
+  deselect=(
+    --deselect='tests/test_tifffile.py::test_func_delta_codec[<-f4]'
+    --deselect='tests/test_tifffile.py::test_func_delta_codec[<-f8]'
+    --deselect='tests/test_tifffile.py::test_issue_planarconfig_invalid'
+    --deselect='tests/test_tifffile.py::test_issue_predictor_uncompressed'
+  )
+fi
+%pytest "${deselect[@]}" tests
 
 %files -n python3-%{srcname} -f %{pyproject_files}
 %doc README.rst

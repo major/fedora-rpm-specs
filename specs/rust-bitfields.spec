@@ -5,7 +5,7 @@
 %global crate bitfields
 
 Name:           rust-bitfields
-Version:        3.2.4
+Version:        3.2.5
 Release:        %autorelease
 Summary:        Procedural macro for defining bitfields and bit flags
 

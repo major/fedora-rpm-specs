@@ -73,7 +73,7 @@ Version:        4.13.0
 %global minorver %(foo=%{version}; a=(${foo//./ }); echo ${a[1]} )
 %global padding  %(digits=00; num=%{minorver}; echo ${digits:${#num}:${#digits}} )
 %global abiver   %(echo %{majorver}%{padding}%{minorver} )
-Release:        12%{?dist}
+Release:        13%{?dist}
 Summary:        Collection of algorithms for computer vision
 # This is normal three clause BSD.
 License:        BSD-3-Clause AND Apache-2.0 AND ISC
@@ -612,6 +612,9 @@ cp config-*.py %{buildroot}/%{python3_sitelib}/cv2/
 
 
 %changelog
+* Fri Dec 25 2026 Nicolas Chauvet <kwizart@gmail.com> - 4.13.0-13
+- Rebuilt for vtk 9.7 - rhbz#2606455
+
 * Fri Sep 25 2026 Benjamin A. Beasley <code@musicinmybrain.net> - 4.13.0-12
 - Rebuilt for abseil-cpp 20260817.0
 

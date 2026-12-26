@@ -2,7 +2,7 @@
 
 Name: python-%{upname}
 Version: 4.0.3
-Release: 40%{?dist}
+Release: 41%{?dist}
 Summary: A Python implementation of HUSL
 License: MIT
 
@@ -12,43 +12,47 @@ Source0: https://pypi.python.org/packages/source/h/husl/husl-%{version}.tar.gz
 Source1: https://raw.githubusercontent.com/husl-colors/husl-python/master/LICENSE.txt
 BuildArch: noarch
 BuildRequires: python3-devel
-BuildRequires: python3-setuptools
 
-%global _description\
-HUSL is a human-friendly alternative to HSL (Hue, Saturation and Lightness)\
-color space. This package provides Python2 support
+%global _description %{expand:
+HUSL is a human-friendly alternative to HSL (Hue, Saturation and Lightness)
+color space.}
 
 %description %_description
 
 %package -n python3-%{upname}
 Summary: A Python implementation of HUSL
-BuildRequires: python3-devel
-BuildRequires: python3-setuptools
 
-%description -n python3-%{upname}
-HUSL is a human-friendly alternative to HSL (Hue, Saturation and Lightness)
-color space. This package provides Python3 support
+%description -n python3-%{upname} %_description
 
 
 %prep
-%setup -q -n %{upname}-%{version}
+%autosetup -n %{upname}-%{version}
+cp -p %{SOURCE1} .
+# setuptools.core no longer exists, do not fall back to distutils
+sed -i 's/^    from setuptools.core import setup/    from setuptools import setup/' setup.py
 
-find . -name '*.py' | xargs sed -i '1s|^#!python|#!%{__python3}|'
+%generate_buildrequires
+%pyproject_buildrequires
 
 %build
-cp -p %{SOURCE1} .
-%py3_build
+%pyproject_wheel
 
 %install
-%py3_install
+%pyproject_install
+%pyproject_save_files -L husl
 
-%files -n python3-%{upname}
+%check
+%pyproject_check_import
+
+%files -n python3-%{upname} -f %{pyproject_files}
 %doc README.md
 %license LICENSE.txt
-%{python3_sitelib}/husl*
-%{python3_sitelib}/__pycache__/*
 
 %changelog
+* Fri Dec 25 2026 Sergio Pascual <sergiopr at fedoraproject.com> - 4.0.3-41
+- Migrate from py3_build/py3_install to pyproject macros
+- Resolves: rhbz#2377781
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.0.3-40
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

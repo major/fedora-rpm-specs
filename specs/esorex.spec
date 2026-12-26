@@ -1,12 +1,14 @@
 Name: esorex
-Version: 3.13.11
-Release: 2%{?dist}
+Version: 3.14.1
+Release: 1%{?dist}
 Summary: Recipe Execution Tool of the European Southern Observatory
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License: GPL-2.0-or-later
 URL: http://www.eso.org/observing/cpl/esorex.html
 Source0: https://ftp.eso.org/pub/dfs/pipelines/libraries/%{name}/%{name}-%{version}.tar.gz
+# There is no unversioned python command in Fedora by default
+Patch: esorex-python3.patch
 
 BuildRequires: make
 BuildRequires: gcc gcc-c++
@@ -14,6 +16,10 @@ BuildRequires: cpl-devel
 BuildRequires: cfitsio-devel
 BuildRequires: autoconf >= 2.71
 BuildRequires: automake
+# Python based recipes
+BuildRequires: libffi-devel
+BuildRequires: python3
+Recommends: python3
 
 %description
 EsoRex is the ESO Recipe Execution Tool. It can list, configure and
@@ -24,7 +30,7 @@ are called recipes and are one of the main aspects of the
 CPL data-reduction development environment.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
 autoreconf
@@ -34,6 +40,9 @@ make %{?_smp_mflags}
 %install
 make DESTDIR=%{buildroot} install
 
+%check
+make check VERBOSE=1
+
 %files
 %doc AUTHORS README BUGS ChangeLog
 %license COPYING
@@ -42,6 +51,12 @@ make DESTDIR=%{buildroot} install
 %{_datadir}/bash-completion/completions/esorex
 
 %changelog
+* Fri Dec 25 2026 Sergio Pascual <sergiopr at fedoraproject.com> - 3.14.1-1
+- New upstream version (3.14.1)
+- Enable Python based recipes
+- Run the upstream tests
+- Resolves: rhbz#2524290
+
 * Wed Dec 09 2026 Federico Pellegrin <fede@evolware.org> - 3.13.11-2
 - Rebuild for new cpl
 

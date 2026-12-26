@@ -1,6 +1,6 @@
 Name: valgrind
 Version: 3.28.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 Epoch: 1
 Summary: Dynamic analysis tools to detect memory or thread bugs and profile
 
@@ -61,6 +61,10 @@ Patch3: valgrind-3.26.0-some-stack-protector.patch
 
 # Add some -Wl,z,now.
 Patch4: valgrind-3.26.0-some-Wl-z-now.patch
+
+# VALGRIND_3_28_BRANCH patches
+Patch5: 0001-Prepare-NEWS-for-branch-3.28.x-fixes.patch
+Patch6: 0002-valgrind.h-Adjust-CALLER_SAVED_REGS-for-power10-pc-r.patch
 
 BuildRequires: openpgpverify
 
@@ -465,6 +469,10 @@ echo ===============END TESTING===============
 %endif
 
 %changelog
+* Fri Dec 25 2026 Mark Wielaard <mjw@fedoraproject.org> - 3.28.1-2
+- Add VALGRIND_3_28_BRANCH patches
+  - valgrind.h: Adjust CALLER_SAVED_REGS for power10 pc-relative code
+
 * Sat Dec 12 2026 Mark Wielaard <mjw@fedoraproject.org> - 3.28.1-1
 - Valgrind 3.28.1 final
 - Add gdbinit.d/valgrind-vgdb.py (GDB target valgrind)

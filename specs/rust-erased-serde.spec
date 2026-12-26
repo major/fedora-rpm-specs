@@ -5,7 +5,7 @@
 %global crate erased-serde
 
 Name:           rust-erased-serde
-Version:        0.4.11
+Version:        0.4.12
 Release:        %autorelease
 Summary:        Type-erased Serialize and Serializer traits
 

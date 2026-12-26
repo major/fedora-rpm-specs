@@ -5,7 +5,7 @@
 %global crate prettyplease
 
 Name:           rust-prettyplease
-Version:        0.3.0
+Version:        0.3.1
 Release:        %autorelease
 Summary:        Minimal syn syntax tree pretty-printer
 

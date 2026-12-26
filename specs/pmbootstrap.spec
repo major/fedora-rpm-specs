@@ -1,20 +1,20 @@
 # Created by pyp2rpm-3.3.5
 
 Name:           pmbootstrap
-Version:        3.11.1
+Version:        3.13.1
 Release:        %autorelease
-Summary:        A sophisticated chroot/build/flash tool to develop and install postmarketOS
+Summary:        A sophisticated chroot/build/flash tool to develop and install Nura
 
-License:        GPL-3.0-only
-URL:            https://www.postmarketos.org
+License:        GPL-3.0-or-later
+URL:            https://nura.eco/
 # cannot use %%{pypi_source} due to
 # https://gitlab.com/postmarketOS/pmbootstrap/-/issues/2009
-Source0:        https://gitlab.postmarketos.org/postmarketOS/%{name}/-/archive/%{version}/%{name}-%{version}.tar.gz
+Source0:        https://gitlab.nura.eco/nura/%{name}/-/archive/%{version}/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 # s390x is currently unsupported:
-# https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/blob/3.10.2/pmb/core/arch.py#L84
+# https://gitlab.nura.eco/nura/pmbootstrap/-/blob/3.10.2/pmb/core/arch.py#L84
 # which is then used in
-# https://gitlab.postmarketos.org/postmarketOS/pmbootstrap/-/blob/3.10.2/pmb/core/arch.py#L297
+# https://gitlab.nura.eco/nura/pmbootstrap/-/blob/3.10.2/pmb/core/arch.py#L297
 ExcludeArch:    s390x
 
 BuildRequires:  python3-devel
@@ -36,7 +36,8 @@ Requires:       /usr/bin/ps
 
 
 %description
-Sophisticated chroot/build/flash tool to develop and install postmarketOS.
+Sophisticated chroot/build/flash tool to develop and install Nura
+(formerly postmarketOS).
 
 %prep
 %autosetup -n %{name}-%{version}

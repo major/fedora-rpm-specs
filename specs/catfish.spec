@@ -6,10 +6,10 @@ BuildRequires:	%1 \
 %global		native_wayland	1
 
 %global		majorver		4.20
-%define		mainver		4.20.1
+%define		mainver		4.20.2
 %undefine		betaver		
 
-%define		baserelease		10
+%define		baserelease		1
 
 Name:		catfish
 Version:	%{mainver}
@@ -20,9 +20,6 @@ Summary:	A handy file search tool
 License:	GPL-2.0-only
 URL:		https://docs.xfce.org/apps/catfish/start
 Source0:	https://archive.xfce.org/src/apps/catfish/%{majorver}/catfish-%{version}%{?betaver}.tar.xz
-# https://gitlab.xfce.org/apps/catfish/-/work_items/152
-# https://gitlab.xfce.org/apps/catfish/-/commit/816eda5a3b1ab3c2e9532039629d205a056e5d3e
-Patch0:	catfish-4.20.1-restore-use-of-GtkTreeModelSort.patch
 BuildArch:	noarch
 
 BuildRequires:	desktop-file-utils
@@ -40,11 +37,11 @@ BuildRequires:	/usr/bin/appstream-util
 
 # gir repository
 Requires:	gdk-pixbuf2
-Requires:	glib2 >= 2.25.0
+Requires:	glib2 >= 2.66.0
 Requires:	gobject-introspection
-Requires:	gtk3 >= 3.22.0
+Requires:	gtk3 >= 3.24.0
 Requires:	pango >= 1.38.0
-Requires:	xfconf >= 4.16.0
+Requires:	xfconf >= 4.18.0
 # optional zeitgeist dependency not listed
 # /usr/share/mime/globs2
 Requires:	shared-mime-info
@@ -64,7 +61,6 @@ options.
 
 %prep
 %setup -q -n %{name}-%{mainver}%{?betaver}
-%patch -P0 -p1
 
 # Fix up permissions...
 find . -type f -print0 | xargs --null chmod 0644
@@ -107,12 +103,6 @@ chmod 0755 %{buildroot}%{_bindir}/catfish
 
 %endif
 
-# for backwards compatibility:
-%if 0%{?fedora} <= 41
-ln -s catfish %{buildroot}%{_bindir}/catfish-py3
-%endif
-
-
 # Install man page manually
 %{__mkdir_p} %{buildroot}%{_mandir}/man1
 %{__install} -cpm 0644 ./%{name}.1 %{buildroot}%{_mandir}/man1/
@@ -133,9 +123,6 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name}.appdat
 %doc README.md
 %license COPYING
 %{_bindir}/%{name}
-%if 0%{?fedora} <= 41
-%{_bindir}/%{name}-py3
-%endif
 
 %if ! 0%{?native_wayland}
 %{_libexecdir}/%{name}
@@ -152,6 +139,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name}.appdat
 
 
 %changelog
+* Fri Dec 25 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 4.20.2-1
+- 4.20.2
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.20.1-10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

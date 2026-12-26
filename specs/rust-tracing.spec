@@ -5,7 +5,7 @@
 %global crate tracing
 
 Name:           rust-tracing
-Version:        0.1.44
+Version:        0.1.45
 Release:        %autorelease
 Summary:        Application-level tracing for Rust
 

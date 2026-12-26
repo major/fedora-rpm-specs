@@ -1,8 +1,7 @@
 Name:           soundconverter
-Version:        4.1.3
-Release:        3%{?dist}
+Version:        4.2.1
+Release:        1%{?dist}
 Summary:        Simple sound converter application for GNOME
-# Automatically converted from old format: GPLv3 - review is highly recommended.
 License:        GPL-3.0-only
 
 URL:            https://soundconverter.org
@@ -10,13 +9,11 @@ Source0:        https://github.com/kassoulet/soundconverter/archive/%{version}/%
 
 BuildArch:      noarch
 
-BuildRequires:  gcc
+BuildRequires:  meson
+BuildRequires:  ninja-build
 BuildRequires:  python3-devel
-BuildRequires:  python3-setuptools
-BuildRequires:  python3-distutils-extra
 BuildRequires:  python3-gobject-base
 BuildRequires:  desktop-file-utils
-BuildRequires:  intltool
 BuildRequires:  gettext
 BuildRequires:  glib2-devel
 BuildRequires:  gstreamer1
@@ -27,9 +24,6 @@ Requires:       python3-gobject-base
 Requires:       gtk3
 Requires:       gstreamer1-plugins-base
 Requires:       gstreamer1-plugins-good
-
-%generate_buildrequires
-%pyproject_buildrequires
 
 
 %description
@@ -48,23 +42,20 @@ conversion. It can also extract the audio from videos.
 
 
 %build
-%pyproject_wheel
+%meson
+%meson_build
 
 
 %install
-%pyproject_install
+%meson_install
 
 %find_lang %{name}
-
-desktop-file-install \
-  --dir %{buildroot}%{_datadir}/applications \
-  --add-category X-OutputGeneration \
-  --delete-original \
-  build/share/applications/%{name}.desktop
-
-appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name}.appdata.xml
-
 rm -f %{buildroot}%{_datadir}/glib-2.0/schemas/gschemas.compiled
+
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
+appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name}.appdata.xml
 
 
 %files -f %{name}.lang
@@ -73,16 +64,17 @@ rm -f %{buildroot}%{_datadir}/glib-2.0/schemas/gschemas.compiled
 %{_bindir}/%{name}
 %{_datadir}/%{name}/
 %{_datadir}/applications/*%{name}.desktop
-%{_datadir}/pixmaps/*.png
+%{_datadir}/icons/hicolor/48x48/apps/*.png
 %{_datadir}/icons/hicolor/scalable/apps/*.svg
 %{_datadir}/glib-2.0/schemas/org.soundconverter.gschema.xml
-%{_docdir}/%{name}/
 %{_metainfodir}/%{name}.appdata.xml
 %{python3_sitelib}/%{name}
-%{python3_sitelib}/%{name}-*.dist-info
 
 
 %changelog
+* Fri Dec 25 2026 Richard Shaw <hobbes1069@gmail.com> - 4.2.1-1
+- Update to 4.2.1.
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.1.3-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

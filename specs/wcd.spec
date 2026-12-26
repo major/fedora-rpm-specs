@@ -1,41 +1,32 @@
-# “If the upstream tarball is signed using old keys depending on SHA1 digest or
-# otherwise incompatible with current OpenPGP standard, legacy %%{gpgverify}
-# macro can be used until this is resolved (it has the same API and could be
-# used as a drop-in replacement).”
-#
-# https://docs.fedoraproject.org/en-US/packaging-guidelines/#_verifying_signatures
-#
-# Please avoid using SHA1 to sign releases
-# https://sourceforge.net/p/wcd/feature-requests/16
-%bcond openpgpverify 0
-
 Summary:        Wherever Change Directory: chdir for DOS and Unix
 Name:           wcd
-Version:        6.0.7
+Version:        6.0.8
 Release:        %autorelease
 
 License:        GPL-2.0-or-later
 URL:            https://waterlander.net/wcd
 Source0:        %{url}/files/wcd-%{version}.tar.gz
 Source1:        %{url}/files/wcd-%{version}.tar.gz.asc
-# Keyring created on 2026-09-12 with:
-#   workdir="$(mktemp --directory)"
-#   gpg2 --with-fingerprint wcd-6.0.5.tar.gz.asc 2>&1 |
-#     awk '$2 == "using" { print "0x" $NF }' |
-#     xargs gpg2 --homedir="${workdir}" \
-#         --keyserver=hkps://keyserver.ubuntu.com --recv-keys
-#   gpg2 --homedir="${workdir}" --export --export-options export-minimal \
-#       > wcd.gpg
-#   rm -rf "${workdir}"
-# Inspect keys using:
-#   gpg2 --show-keys wcd.gpg
-Source2:        wcd.gpg
+# Keyring created on 2026-12-24 with:
+# $ sq inspect wcd-6.0.8.tar.gz.asc
+# wcd-6.0.8.tar.gz.asc: Detached signature.
+#
+#    Alleged signer: signer's cert not found
+#                    B05C1F8EAF969131EEF7193EC0ECE1212D2B0526
+#                    (signature subkey)
+#              Note: Signatures have NOT been verified!
+# $ sq network keyserver search B05C1F8EAF969131EEF7193EC0ECE1212D2B0526 \
+#   --output keyring-B05C1F8EAF969131EEF7193EC0ECE1212D2B0526.pgp
+#
+# Found 1 certificate related to the query:
+#
+#  - B05C1F8EAF969131EEF7193EC0ECE1212D2B0526
+#    - Erwin Waterlander <waterlan@xs4all.nl> (UNAUTHENTICATED)
+#    - created 2026-12-04 20:28:58 UTC
+#    - found via: hkps://keys.openpgp.org, hkps://keyserver.ubuntu.com
+Source2:        keyring-B05C1F8EAF969131EEF7193EC0ECE1212D2B0526.pgp
 
-%if %{with openpgpverify}
 BuildRequires:  openpgpverify
-%else
-BuildRequires:  gpgverify
-%endif
 
 BuildRequires:  make
 BuildRequires:  gcc
@@ -112,11 +103,7 @@ plain-text documentation files, changelogs, and so on.
 
 
 %prep
-%if %{with openpgpverify}
 %{openpgpverify} \
-%else
-%{gpgverify} \
-%endif
     --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup
 

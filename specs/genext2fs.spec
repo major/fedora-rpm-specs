@@ -1,5 +1,5 @@
 Name:           genext2fs
-Version:        1.7.2
+Version:        1.7.6
 Release:        %autorelease
 Summary:        ext2 filesystem generator
 
@@ -40,7 +40,7 @@ autoreconf -fi
 %make_install
 
 %check
-make check
+make check || ! cat test-suite.log
 
 %files
 %license COPYING

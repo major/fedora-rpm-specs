@@ -1,55 +1,60 @@
 Name: swarp
-Version: 2.38.0
-Release: 30%{?dist}
+Version: 2.41.5
+Release: 1%{?dist}
 Summary: Tool that resamples and co-adds together FITS images
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
-License: GPL-3.0-or-later
-URL: http://www.astromatic.net/software/%{name}
-Source: http://www.astromatic.net/download/swarp/swarp-%{version}.tar.gz
+# src/wcs (modified wcslib 2.2): LGPL-2.0-or-later
+License: GPL-3.0-or-later AND LGPL-2.0-or-later
+URL: https://www.astromatic.net/software/%{name}
+Source: https://github.com/astromatic/%{name}/archive/%{version}/%{name}-%{version}.tar.gz
 Patch: fix-gcc15.patch
 
-# https://gcc.gnu.org/gcc-10/porting_to.html#common
-# https://github.com/astromatic/sextractor/issues/12
-%define _legacy_common_support 1
-
+BuildRequires: autoconf
+BuildRequires: automake
+BuildRequires: libtool
 BuildRequires: make
 BuildRequires: gcc
+BuildRequires: cfitsio-devel
+
+Provides: bundled(wcslib) = 2.2
+# The PDF manual is not distributed since 2.41
+Obsoletes: %{name}-doc < 2.41.5-1
 
 %description
 SWarp is a program that resamples and co-adds together FITS images 
 using any arbitrary astrometric projection defined in the WCS standard. 
 
-%package doc
-Summary: Documentation for %{name}
-BuildArch: noarch
-
-%description doc
-This package contains the documentation for %{name}.
-
 %prep
 %autosetup -p1
 
 %build
+autoreconf -fi
 %configure --enable-threads
-make %{?_smp_mflags}
+%make_build
 
 %install
-make DESTDIR=%{buildroot} install
+%make_install
+
+%check
+cd test
+%{buildroot}%{_bindir}/swarp test.fits -WRITE_XML N
+test -s coadd.fits
 
 %files
-%doc AUTHORS BUGS COPYRIGHT HISTORY README THANKS TODO
-%license COPYRIGHT
-%{_bindir}/*
+%doc AUTHORS BUGS ChangeLog HISTORY README.md THANKS TODO
+%license COPYRIGHT LICENSE
+%{_bindir}/swarp
 %{_mandir}/man1/*
 %{_mandir}/manx/*
 %{_datadir}/%{name}/
 
-%files doc
-%doc doc/swarp.pdf 
-%license COPYRIGHT
-
 %changelog
+* Fri Dec 25 2026 Sergio Pascual <sergiopr at fedoraproject.com> - 2.41.5-1
+- New upstream version 2.41.5
+- Support for fpacked FITS images, using cfitsio
+- Remove doc subpackage, upstream does not distribute the PDF manual
+- Resolves: rhbz#2572880
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.38.0-30
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

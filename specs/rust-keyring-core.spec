@@ -5,7 +5,7 @@
 %global crate keyring-core
 
 Name:           rust-keyring-core
-Version:        1.1.0
+Version:        1.1.1
 Release:        %autorelease
 Summary:        Cross-platform library for managing passwords and secrets
 

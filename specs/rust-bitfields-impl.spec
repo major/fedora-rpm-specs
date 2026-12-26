@@ -5,7 +5,7 @@
 %global crate bitfields-impl
 
 Name:           rust-bitfields-impl
-Version:        3.2.4
+Version:        3.2.5
 Release:        %autorelease
 Summary:        Procedural macros for the bitfields crate
 

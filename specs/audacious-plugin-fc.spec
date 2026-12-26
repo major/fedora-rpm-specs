@@ -8,8 +8,8 @@
 
 Summary: TFMX & Future Composer input plugin for Audacious
 Name: audacious-plugin-fc
-Version: 0.9.5
-Release: 5%{?dist}
+Version: 0.9.7
+Release: 1%{?dist}
 Provides: audacious-plugins-fc = %{version}-%{release}
 URL: https://github.com/mschwendt/audacious-plugins-fc
 License: GPL-2.0-or-later
@@ -60,6 +60,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/appdata/*.xml
 
 
 %changelog
+* Sat Dec 26 2026 Michael Schwendt <mschwendt@fedoraproject.org> - 0.9.7-1
+- update to 0.9.7
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.9.5-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,5 +1,5 @@
 Name:		erlang-rpm-macros
-Version:	0.4.2
+Version:	0.5.0
 Release:	%autorelease
 Summary:	Macros for simplifying building of Erlang packages
 License:	MIT

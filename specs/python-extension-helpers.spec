@@ -4,7 +4,7 @@
 %bcond_with doc
 
 Name:           python-extension-helpers
-Version:        1.4.0
+Version:        1.5.0
 Release:        %autorelease
 Summary:        A build time package to simplify C/Cython extensions
 
@@ -33,11 +33,6 @@ dependency in pyproject.toml files.}
 %package -n python3-%{pkgname}
 Summary: %{summary}
 
-# Fix for an accidental name change
-# The Obsoletes can be removed when Rawhide is F44
-Obsoletes: python3-extension_helpers < 1.2.0-2
-
-
 %description -n python3-%{pkgname} %_description
 
 
@@ -52,10 +47,9 @@ BuildRequires:  python3dist(sphinx)
 %prep
 %autosetup -n %{srcname}-%{version}
 sed -i -e '/pytest-cov/d' pyproject.toml
-sed -i -e 's|312|312,313|' tox.ini
 
 %generate_buildrequires
-%pyproject_buildrequires -t -x test 
+%pyproject_buildrequires -x test
 
 %build
 %pyproject_wheel
@@ -75,7 +69,7 @@ popd
 
 
 %check
-%tox
+%pytest extension_helpers
 
 %files -n python3-%{pkgname} -f %{pyproject_files}
 %license LICENSE.rst licenses/LICENSE_ASTROSCRAPPY.rst

@@ -3,10 +3,10 @@
 %global debug_package %{nil}
 
 %global crate libbpf-sys
-%global crate_version 1.6.2+v1.6.2
+%global crate_version 1.7.1+v1.7.0
 
 Name:           rust-libbpf-sys
-Version:        1.6.2
+Version:        1.7.1
 Release:        %autorelease
 Summary:        Rust bindings to libbpf from the Linux kernel
 
@@ -15,8 +15,6 @@ URL:            https://crates.io/crates/libbpf-sys
 Source:         %{crates_source %{crate} %{crate_version}}
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          libbpf-sys-fix-metadata-auto.diff
-# https://bugzilla.redhat.com/show_bug.cgi?id=2527141
-Patch:          0001-libbpf-include-add-128-bit-integer-types.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 BuildRequires:  elfutils-libelf-devel

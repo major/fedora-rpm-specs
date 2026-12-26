@@ -1,8 +1,8 @@
 %global forgeurl    https://codeberg.org/sox_ng/sox_ng
-%global commit      85cc370cd163c475171e6bb926777f1f83e2dcf5
+%global commit      28f583492f80d307150102fb0b8e6b2db20fdd46
 
 Name:           sox
-Version:        14.9.0.1
+Version:        14.9.0.2
 Summary:        Audio processing utility
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-2.0-only AND BSD-3-Clause AND MIT
 

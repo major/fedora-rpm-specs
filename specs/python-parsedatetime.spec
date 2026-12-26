@@ -3,8 +3,8 @@
 %bcond_without tests
 
 Name:           python-%{realname}
-Version:        2.6
-Release:        24%{?dist}
+Version:        2.7
+Release:        1%{?dist}
 Summary:        Parse human-readable date/time strings in Python
 
 # Automatically converted from old format: ASL 2.0 - review is highly recommended.
@@ -57,9 +57,12 @@ py.test-3 -x tests/*.py
 %endif
 
 %files -n python3-%{realname} -f %{pyproject_files}
-%doc AUTHORS.txt CHANGES.txt README.rst
+%doc AUTHORS.txt CHANGES.txt README.md
 
 %changelog
+* Thu Dec 24 2020 Michele Baldessari <michele@acksyn.org> - 2.7-1
+- New upstream
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.6-24
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

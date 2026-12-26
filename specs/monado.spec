@@ -1,5 +1,5 @@
-%global commit      cdfc873450f86376ffe5a1b2c4ab87bd53d107a8
-%global date        20261205
+%global commit      70160224c8c3b773dae54bd9f0b02415143ca3bd
+%global date        20261223
 %global shortcommit %{sub %{commit} 1 7}
 
 %global libmonado_somajor 25

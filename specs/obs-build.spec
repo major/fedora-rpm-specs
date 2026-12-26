@@ -5,11 +5,11 @@
 # when rebasing check what they are using on
 # https://download.opensuse.org/repositories/openSUSE:/Tools/Fedora_Rawhide/src/
 # update the obsrel to match the upstream release number
-%global obsrel 1.12
+%global obsrel 1.13
 
 Name:           obs-build
-Version:        20261204
-Release:        %{obsrel}.%{autorelease}
+Version:        20261221
+Release:        0%{?dist}
 Summary:        A generic package build script
 
 License:        (GPL-2.0-only OR GPL-3.0-only) AND GPL-2.0-or-later
@@ -22,6 +22,7 @@ Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 # Potentially not upstreamable patches
 ## Restore shebang to openstack-console script
 Patch0501:      0501-Revert-Drop-shebang-line-from-openstack-console.patch
+Patch1:         0001-switch-WEST-TZ-for-bogus-Timezone.patch
 
 BuildArch:      noarch
 

@@ -1,4 +1,6 @@
 %bcond mingw 1
+%global mingw_build_ucrt64 1
+
 # Work around linker failures on MinGW32 with MinGW C libraries version 14,
 # https://bugzilla.redhat.com/show_bug.cgi?id=2481005, by omitting the
 # mingw{32,64}-libdeflate-utils subpackages.
@@ -32,6 +34,9 @@ BuildRequires: mingw32-gcc
 
 BuildRequires: mingw64-filesystem
 BuildRequires: mingw64-gcc
+
+BuildRequires: ucrt64-filesystem
+BuildRequires: ucrt64-gcc
 %endif
 
 %description
@@ -91,6 +96,26 @@ BuildArch:     noarch
 
 %description -n mingw64-%{name}-utils
 MinGW Windows %{name} binaries.
+%endif
+
+%package -n ucrt64-%{name}
+Summary:       Ucrt Windows %{name} library
+BuildArch:     noarch
+
+%if %{without ucrt_utils}
+Obsoletes:     ucrt64-%{name}-utils < 1.25-4
+%endif
+
+%description -n ucrt64-%{name}
+Ucrt Windows %{name} library.
+
+%if %{with ucrt_utils}
+%package -n ucrt64-%{name}-utils
+Summary:       Ucrt Windows %{name} binaries
+BuildArch:     noarch
+
+%description -n ucrt64-%{name}-utils
+Ucrt Windows %{name} binaries.
 %endif
 
 %{?mingw_debug_package}
@@ -179,6 +204,19 @@ cmake_opts="\
 %files -n mingw64-%{name}-utils
 %{mingw64_bindir}/libdeflate-gzip.exe
 %{mingw64_bindir}/libdeflate-gunzip.exe
+%endif
+
+%files -n ucrt64-%{name}
+%{ucrt64_bindir}/libdeflate-0.dll
+%{ucrt64_libdir}/libdeflate.dll.a
+%{ucrt64_libdir}/pkgconfig/libdeflate.pc
+%{ucrt64_libdir}/cmake/libdeflate/
+%{ucrt64_includedir}/libdeflate.h
+
+%if %{with ucrt_utils}
+%files -n ucrt64-%{name}-utils
+%{ucrt64_bindir}/libdeflate-gzip.exe
+%{ucrt64_bindir}/libdeflate-gunzip.exe
 %endif
 %endif
 

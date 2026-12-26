@@ -5,14 +5,12 @@
 %endif
 
 Name:           libwignernj
-Version:        0.8.0
-Release:        2%{?dist}
+Version:        0.9.0
+Release:        1%{?dist}
 Summary:        Exact Wignernj 3j/6j/9j symbols and related coefficients via prime factorization
 License:        BSD-3-Clause
 URL:            https://github.com/susilehtola/libwignernj
 Source0:        https://github.com/susilehtola/libwignernj/archive/v%{version}/%{name}-%{version}.tar.gz
-# Make the Fortran .mod install directory configurable
-Patch0:         libwignernj-0.8.0-moddir.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc
@@ -100,7 +98,6 @@ The reference manual (Markdown) for libwignernj.
 
 %prep
 %setup -q
-%patch -P 0 -p 1 -b .moddir
 
 %build
 quadmath=""
@@ -169,6 +166,12 @@ export LD_LIBRARY_PATH=%{buildroot}%{_libdir}
 %doc docs/optimization_notes.md
 
 %changelog
+* Fri Dec 25 2026 Susi Lehtola <jussilehtola@fedoraproject.org> - 0.9.0-1
+- Update to 0.9.0.
+
+* Fri Dec 25 2026 Susi Lehtola <jussilehtola@fedoraproject.org> - 0.8.1-1
+- Update to 0.8.1.
+
 * Fri Jul 24 2026 Python Maint <python-maint@redhat.com> - 0.8.0-2
 - Rebuilt for Python 3.15.0b4 ABI change
 

@@ -16,7 +16,7 @@ panning and zooming windows, star catalog access, cuts, star pick/fwhm,
 thumbnails, etc.}
 
 %global forgeurl https://github.com/ejeschke/ginga
-Version:        7.4.0
+Version:        7.6.0
 %forgemeta
 
 Name:           ginga
@@ -38,7 +38,11 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  fontpackages-devel
 BuildRequires:  google-roboto-condensed-fonts
 BuildRequires:  google-roboto-fonts
+BuildRequires:  python3-babel
 BuildRequires:  python3-pyqt6
+BuildRequires:  python3-setuptools
+BuildRequires:  python3-setuptools_scm
+BuildRequires:  python3-wheel
 Requires:       python3-%{name} = %{version}-%{release}
 
 BuildArch:      noarch
@@ -65,10 +69,15 @@ Examples for %{name}
 %pyproject_extras_subpkg -n python3-ginga qt6
 
 %prep
-%autosetup
+%autosetup -p1
+# opencv-python-headless is packaged as opencv in Fedora
 sed -i -e s/opencv-python-headless/opencv/ setup.cfg
 # we don't have pillow-heif packaged
-sed -i -e /pillow-heif/d setup.cfg
+%pyproject_patch_dependency pillow-heif:ignore
+# rawhide ships python-setuptools_scm 10.2.1, which does not satisfy the
+# >=10.2.3 pin; the scm only derives the version, which is pinned via
+# SETUPTOOLS_SCM_PRETEND_VERSION
+%pyproject_patch_dependency setuptools_scm:drop_lower
 
 %generate_buildrequires
 export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
@@ -108,7 +117,7 @@ ln -sf %{_fontbasedir}/google-roboto/RobotoCondensed-Regular.ttf %{buildroot}/%{
 %check
 export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 export QT_API=pyqt6
-%pyproject_check_import -e '*.tests*' -e 'ginga.aggw.*' -e 'ginga.gtk3w.*' -e 'ginga.gtk4w.*' -e 'ginga.tkw.*' -e 'ginga.mplw.*' -e 'ginga.opengl.*' -e 'ginga.web.*' -e 'ginga.examples.*' -e 'ginga.gw.*' -e 'ginga.rv.*' -e 'ginga.util.wcsmod.wcs_astlib' -e 'ginga.util.wcsmod.wcs_kapteyn' -e 'ginga.util.wcsmod.wcs_starlink'
+%pyproject_check_import -e '*.tests*' -e 'ginga.aggw.*' -e 'ginga.cvw.*' -e 'ginga.util.stages.sharpen' -e 'ginga.gtk3w.*' -e 'ginga.gtk4w.*' -e 'ginga.tkw.*' -e 'ginga.mplw.*' -e 'ginga.opengl.*' -e 'ginga.web.*' -e 'ginga.examples.*' -e 'ginga.gw.*' -e 'ginga.rv.*' -e 'ginga.util.wcsmod.wcs_astlib' -e 'ginga.util.wcsmod.wcs_kapteyn' -e 'ginga.util.wcsmod.wcs_starlink'
 %pytest
 
 %files

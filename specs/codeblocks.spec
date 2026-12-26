@@ -7,7 +7,7 @@
 
 Name:		codeblocks
 Version:	25.03
-Release:	9%{?svnrelease}%{?dist}
+Release:	10%{?svnrelease}%{?dist}
 Summary:	An open source, cross platform, free C++ IDE
 # Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:	GPL-3.0-or-later
@@ -355,6 +355,9 @@ rm -f %{buildroot}/%{pkgdatadir}/docs/index.ini
 
 
 %changelog
+* Fri Dec 25 2026 Dan Horák <dan[at]danny.cz> - 25.03-10
+- rebuilt for astyle 3.6.30
+
 * Tue Dec 15 2026 Dan Horák <dan[at]danny.cz> - 25.03-9
 - rebuilt for astyle 3.6.29
 

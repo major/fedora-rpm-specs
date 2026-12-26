@@ -24,8 +24,8 @@
 %global source_directory 1.25-development
 
 Name:           libnbd
-Version:        1.25.9
-Release:        2%{?dist}
+Version:        1.25.10
+Release:        1%{?dist}
 Summary:        NBD client library in userspace
 
 License:        LGPL-2.0-or-later AND BSD-3-Clause
@@ -405,6 +405,9 @@ make %{?_smp_mflags} check || {
 
 
 %changelog
+* Fri Dec 25 2026 Richard W.M. Jones <rjones@redhat.com> - 1.25.10-1
+- New upstream development version 1.25.10
+
 * Fri Dec 18 2026 Jerry James <loganjerry@gmail.com> - 1.25.9-2
 - OCaml 5.5.2 rebuild
 

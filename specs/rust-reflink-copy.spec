@@ -5,16 +5,22 @@
 %global crate reflink-copy
 
 Name:           rust-reflink-copy
-Version:        0.1.34
+Version:        0.1.35
 Release:        %autorelease
 Summary:        Copy-on-write mechanism on supported file systems
 
-# Upstream license specification: MIT/Apache-2.0
 License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/reflink-copy
 Source:         %{crates_source}
 # Automatically generated patch to strip dependencies and normalize metadata
 Patch:          reflink-copy-fix-metadata-auto.diff
+# Manually created patch for downstream crate metadata changes
+# * Allow slightly older libc 0.2.191 for now,
+#   https://bugzilla.redhat.com/show_bug.cgi?id=2603700: upstreams minimum
+#   version 0.2.192 is legitimate, but only due to “wrong ioctl numbers on MIPS
+#   R6.” See https://github.com/cargo-bins/reflink-copy/pull/271.The older libc
+#   should be fine on architectures we care about.
+Patch:          reflink-copy-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 

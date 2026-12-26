@@ -1,9 +1,9 @@
 %global srcname aw-qt
-%global commit 6fbb5f77073b23ae54fe0de4fc9b18f1eb761ccc
+%global commit 18978b1452ef4361465d87b45c0e848b1660241b
 %global short_commit %(c=%{commit}; echo ${c:0:7})
 
 Name:           python-%{srcname}
-Version:        0^20260603.%{short_commit}
+Version:        0^20261224.%{short_commit}
 Release:        %autorelease
 Summary:        Service manager and tray icon managing aw-server and watchers, built with Qt
 
@@ -14,7 +14,8 @@ Source0:        %{url}/archive/%{commit}/%{srcname}-%{short_commit}.tar.gz
 Source1:        logo.png
 # https://raw.githubusercontent.com/ActivityWatch/media/cb597f7c2e2b135505fe5d6b3042960a638892cf/logo/logo-128.png
 Source2:        logo-128.png
-Patch:          0001-Avoid-FTBFS-on-upcoming-Fedora.patch
+Patch0:         https://github.com/ActivityWatch/aw-qt/pull/181.patch
+Patch1:         0001-Avoid-FTBFS-on-upcoming-Fedora.patch
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
@@ -34,7 +35,7 @@ Summary:    %{summary}
 %description -n python3-%{srcname} %{_description}
 
 %prep
-%autosetup -n %{srcname}-%{commit}
+%autosetup -n %{srcname}-%{commit} -p1
 
 # copy icons
 cp -p %{SOURCE1} %{SOURCE2} .

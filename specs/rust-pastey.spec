@@ -5,7 +5,7 @@
 %global crate pastey
 
 Name:           rust-pastey
-Version:        0.2.3
+Version:        0.2.4
 Release:        %autorelease
 Summary:        Macros for all your token pasting needs. Successor of paste
 

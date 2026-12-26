@@ -35,7 +35,7 @@
 %global crate astral-ini
 
 Name:           rust-astral-ini
-Version:        0.0.1
+Version:        0.0.2
 Release:        %autorelease
 Summary:        High-performance INI parser designed for Python packaging
 

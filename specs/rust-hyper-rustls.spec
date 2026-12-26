@@ -5,7 +5,7 @@
 %global crate hyper-rustls
 
 Name:           rust-hyper-rustls
-Version:        0.27.10
+Version:        0.27.11
 Release:        %autorelease
 Summary:        Rustls+hyper integration for pure rust HTTPS
 

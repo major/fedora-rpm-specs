@@ -1,5 +1,5 @@
 Name:           vdr-epg-daemon
-Version:        1.4.37
+Version:        1.4.39
 Release:        1%{?dist}
 Summary:        A daemon to download EPG data from internet and manage it in a mysql database
 License:        GPL-1.0-or-later AND GPL-2.0-only AND LicenseRef-Callaway-BSD
@@ -125,6 +125,18 @@ mkdir -p %{buildroot}%{_libdir}/mariadb/plugin
 %{vdr_resdir}/epgd/
 
 %changelog
+* Fri Dec 25 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.39-1
+- Update to 1.4.39
+- Added: webif, warning for channels with faulty EPG sources (channelmap.conf)
+
+* Fri Dec 25 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.38-1
+- Update to 1.4.38
+- Added: webif, edit the EPG sources of the channels (channelmap.conf)
+- Change: epgd, reload of the channelmap without restart
+- Bugfix: channel mappings got lost on syntax errors in the channelmap.conf
+- Bugfix: timers moved to another channel if its EPG source was assigned to that
+  channel
+
 * Thu Dec 24 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.37-1
 - Update to 1.4.37
 - Added %%make_build HTTPDEST=%%{_datadir}/vdr/epgd in build and install section
@@ -146,9 +158,11 @@ mkdir -p %{buildroot}%{_libdir}/mariadb/plugin
 
 * Tue Dec 22 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.33-1
 - Update to 1.4.33
-- Added: webif, central channel list with groups for all VDRs (needs epg2vdr >= 1.2.29)
+- Added: webif, central channel list with groups for all VDRs
+  (needs epg2vdr >= 1.2.29)
 - Added: webif, import of channels from channelpedia
-- Added: webif, options per VDR to add, sort and delete channels by the central list
+- Added: webif, options per VDR to add, sort and delete channels by the central
+  list
 - Change: increased DB-API to 9, all VDRs need epg2vdr >= 1.2.29
 - Change: databases of epgd older than 1.3.1 are no longer migrated
 

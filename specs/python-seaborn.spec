@@ -5,12 +5,14 @@ Name: python-%{srcname}
 Version: 0.13.2
 Release: %autorelease
 Summary: Statistical data visualization in Python
-License: BSD-3-Clause
+# seaborn, external/kde.py (scipy): BSD-3-Clause
+# external/husl.py, external/appdirs.py: MIT
+# external/version.py (packaging): Apache-2.0 OR BSD-2-Clause
+License: BSD-3-Clause AND MIT AND (Apache-2.0 OR BSD-2-Clause)
 
 URL: http://seaborn.pydata.org/
 Source0: %{pypi_source}
-# Use system python-husl
-Patch0: seaborn-husl.patch
+# Use system python-numpydoc
 Patch1: seaborn-docscrape.patch
 Patch2: seaborn-numpy-removals.patch
 # pytest 9 compatibility
@@ -38,13 +40,17 @@ Summary: %{summary}
 BuildRequires: %{py3_dist flit_core}
 
 %if %{with check}
-BuildRequires: %{py3_dist husl}
 BuildRequires: %{py3_dist numpydoc}
 BuildRequires: %{py3_dist pytest}
 %endif
 
-Requires: %{py3_dist husl}
 Requires: %{py3_dist numpydoc}
+# husl is dead upstream (renamed to hsluv) and seaborn maintains its own copy
+Provides: bundled(python3dist(husl)) = 2.1.0
+Provides: bundled(python3dist(appdirs)) = 1.4.4
+# Only parts of these modules, version unknown
+Provides: bundled(python3dist(packaging))
+Provides: bundled(python3dist(scipy))
 Recommends: %{py3_dist statsmodels}
 ## Not in fedora
 ##Recommends: _{py3_dist fastcluster}
@@ -52,9 +58,8 @@ Recommends: %{py3_dist statsmodels}
 %description -n python3-%{srcname} %_description
 
 %prep
-rm -rf seaborn/external/husl.py
-rm -rf seaborn/external/docscrape.py
 %autosetup -p1 -n %{srcname}-%{version}
+rm seaborn/external/docscrape.py
 
 %generate_buildrequires
 %pyproject_buildrequires -x stats
@@ -77,6 +82,7 @@ rm -rf seaborn/external/docscrape.py
 
 %files -n python3-%{srcname} -f %{pyproject_files}
 %doc README.md
+%license licences/{APPDIRS,HUSL,PACKAGING,SCIPY}_LICENSE
 
 %changelog
 %autochangelog

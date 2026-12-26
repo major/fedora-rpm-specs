@@ -6,7 +6,7 @@
 %global crate tracing-subscriber
 
 Name:           rust-tracing-subscriber
-Version:        0.3.23
+Version:        0.3.24
 Release:        %autorelease
 Summary:        Utilities for implementing and composing tracing subscribers
 

@@ -1,7 +1,7 @@
 %bcond check 1
 
 Name:           python-uv-build
-Version:        0.13.17
+Version:        0.14.0
 Release:        %autorelease
 Summary:        The uv build backend
 
@@ -27,7 +27,6 @@ License:        %{full_license}
 # Apache-2.0 OR MIT
 # Apache-2.0 OR MIT OR Zlib
 # Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
-# BSD-2-Clause OR Apache-2.0 OR MIT
 # MIT
 # MIT OR Apache-2.0
 # MIT OR Zlib OR Apache-2.0
@@ -46,7 +45,6 @@ License:        %{full_license}
     AND Zlib
     AND (0BSD OR Apache-2.0 OR MIT)
     AND (Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT)
-    AND (Apache-2.0 OR BSD-2-Clause OR MIT)
     AND (Apache-2.0 OR BSL-1.0)
     AND (Apache-2.0 OR MIT OR Zlib)
     AND (Apache-2.0 OR MIT-0)

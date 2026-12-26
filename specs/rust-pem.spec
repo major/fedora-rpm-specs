@@ -5,7 +5,7 @@
 %global crate pem
 
 Name:           rust-pem
-Version:        4.0.0
+Version:        4.0.1
 Release:        %autorelease
 Summary:        Parse and encode PEM-encoded data
 

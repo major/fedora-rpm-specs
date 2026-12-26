@@ -1,5 +1,5 @@
 Name:		rgbds
-Version:	1.0.4
+Version:	1.0.5
 Release:	1%{?dist}
 Summary:	A development package for the Game Boy, including an assembler
 
@@ -68,6 +68,9 @@ sed \
 %doc README.md
 
 %changelog
+* Fri Dec 25 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.0.5-1
+- Update to v1.0.5
+
 * Tue Sep 22 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.0.4-1
 - Update to v1.0.4
 

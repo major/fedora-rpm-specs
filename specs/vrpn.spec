@@ -16,8 +16,8 @@ network-transparent interface between application programs and the set of
 physical devices (tracker, etc.) used in a virtual-reality (VR) system.}
 
 Name:           vrpn
-Version:        07.35
-Release:        11%{?dist}
+Version:        07.40
+Release:        1%{?dist}
 Summary:        Virtual-Reality Peripheral Network
 
 # According to upstream, linking to the wiiuse (GPLv3+) and gpm (GPLv2+)
@@ -30,8 +30,6 @@ URL:            https://github.com/vrpn/vrpn
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        vrpn.service
 
-# Extending range of Python version search to support two-digit minor versions
-Patch:          %{url}/commit/1b4676b3cf8bbaff2f75c8e41b005401b189b2e2.patch
 # Fix modbus libraries detection
 Patch:          vrpn-find_modbus.patch
 %if %{with python}
@@ -200,6 +198,11 @@ mv %{buildroot}/%{_datadir}/%{name}-%{version}/%{name}.cfg.sample .
 %endif
 
 %changelog
+* Fri Dec 25 2026 Jonathan Steffan <jonathansteffan@gmail.com> - 07.40-1
+- Update to 07.40
+- Drop Python version regex patch (fixed upstream)
+- Refresh vrpn-dont-install-tests.patch
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 07.35-11
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

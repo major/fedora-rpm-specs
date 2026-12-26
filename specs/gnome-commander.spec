@@ -31,7 +31,7 @@
 %endif
 
 %global	shortver	2.2
-%global	fullver	%{shortver}.4
+%global	fullver	%{shortver}.5
 
 %if 0%{?use_release} >= 1
 %global	fedoraver	%{fullver}
@@ -40,7 +40,7 @@
 %global	fedoraver	%{fullver}%{?if_pre:~}%{!?if_pre:^}%{git_version}
 %endif
 
-%global	baserelease	2
+%global	baserelease	1
 
 Name:		gnome-commander
 # Downgrade 3 times, sorry...
@@ -66,9 +66,6 @@ Source0:	https://gitlab.gnome.org/GNOME/%{name}/-/archive/%{version}/%{name}-%{v
 %if		0%{?use_gitbare}
 Source0:		%{name}-%{gittardate}T%{gittartime}.tar.gz
 %endif
-# https://gitlab.gnome.org/GNOME/gnome-commander/-/merge_requests/727
-# Make image-metadata plugin work with python-exif 3.5.1
-Patch0:		gnome-commander-pr727-image-metadata-support-python_exif-351.patch
 # meson.build
 BuildRequires:	meson
 BuildRequires:	gcc
@@ -171,8 +168,6 @@ git add .
 git commit -m "base" -q
 %endif
 
-cat %PATCH0 | git am
-
 # Tweak rpath to move library to project specific directory
 sed -i.rpath gnome-commander/meson.build \
 	-e "\@rpath =@s|^.*$|rpath = '%{_libdir}/%{name}'|"
@@ -271,6 +266,9 @@ popd
 %{_bindir}/%{name}
 
 %changelog
+* Fri Dec 25 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 4:2.2.5-1
+- 2.2.5
+
 * Fri Dec 04 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 4:2.2.4-2
 - Make image-metadata plugin work with python-exif 3.5.1
 - Add Recommends deps for python written plugin (bug 2588360)

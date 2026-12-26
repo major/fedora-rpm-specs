@@ -6,7 +6,7 @@
 
 Name:           kicad
 Version:        11.0.0
-Release:        0.3.%{candidate}%{?dist}
+Release:        0.4.%{candidate}%{?dist}
 Epoch:          1
 Summary:        EDA software suite for creation of schematic diagrams and PCBs
 
@@ -35,7 +35,7 @@ BuildRequires:  gtk3-devel
 BuildRequires:  libappstream-glib
 BuildRequires:  libcurl-devel
 BuildRequires:  libxcb-devel
-BuildRequires:  pkgconfig(libgit2)
+BuildRequires:  (pkgconfig(libgit2) >= 1.9 with pkgconfig(libgit2) < 2.0~)
 BuildRequires:  libngspice-devel
 BuildRequires:  libsecret-devel
 BuildRequires:  libspnav-devel
@@ -269,6 +269,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
 
 
 %changelog
+* Fri Dec 25 2026 Fabio Valentini <decathorpe@gmail.com> - 1:11.0.0-0.4.rc1
+- Pin to libgit2 v1.9
+
 * Fri Dec 18 2026 Steven A. Falco <stevenfalco@gmail.com> - 1:11.0.0-0.3.rc1
 - Simplify rc handling
 

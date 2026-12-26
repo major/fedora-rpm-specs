@@ -103,10 +103,6 @@ make preview.pdf TEX=tex
 mkdir -p %{buildroot}%{_emacs_sitelispdir}/auctex
 cp -a *.el *.elc images style %{buildroot}%{_emacs_sitelispdir}/auctex
 
-# The tex-site file needs to be one directory higher
-mv %{buildroot}%{_emacs_sitelispdir}/auctex/tex-site.el \
-   %{buildroot}%{_emacs_sitelispdir}
-
 # The startup files go in _emacs_sitestartdir
 mkdir -p %{buildroot}%{_emacs_sitestartdir}
 mv %{buildroot}%{_emacs_sitelispdir}/auctex/auctex{,-autoloads}.el* \
@@ -132,7 +128,6 @@ cp -p latex/{README,preview.pdf} %{buildroot}%{_texmf_main}/doc/latex/preview
 %license COPYING
 %{_emacs_sitestartdir}/*
 %{_emacs_sitelispdir}/auctex/
-%{_emacs_sitelispdir}/tex-site.el
 
 %files -n tex-preview
 %license COPYING

@@ -1,7 +1,7 @@
 %undefine   __brp_mangle_shebangs
 
 Name:		magic
-Version:	8.3.715
+Version:	8.3.720
 Release:	1%{?dist}
 Summary:	A very capable VLSI layout tool
 
@@ -30,11 +30,7 @@ BuildRequires:	libGLw-devel
 BuildRequires:	libXext-devel
 BuildRequires:	libXi-devel
 BuildRequires:	libXmu-devel
-%if 0%{?fedora} >= 44
 BuildRequires:	pkgconfig(tk) >= 9
-%else
-BuildRequires:	pkgconfig(tk) <= 8.999
-%endif
 BuildRequires:	m4
 BuildRequires:	desktop-file-utils
 %if 0%{?fedora}
@@ -104,11 +100,7 @@ sed -i scripts/configure \
 %build
 cd %{name}-%{version}
 
-%if 0%{?fedora} >= 44
 WISH_EXE=$(ls -1d %{_bindir}/wish9.* | tail -n 1)
-%else
-WISH_EXE=$(ls -1d %{_bindir}/wish8.* | tail -n 1)
-%endif
 %configure \
 	--disable-ccache \
 	--with-wish=$WISH_EXE \
@@ -186,6 +178,9 @@ rm -f %{buildroot}%{_mandir}/man1/extcheck.1*
 %doc	scmos/
 
 %changelog
+* Fri Dec 25 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 8.3.720-1
+- 8.3.720
+
 * Thu Dec 17 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 8.3.715-1
 - 8.3.715
 

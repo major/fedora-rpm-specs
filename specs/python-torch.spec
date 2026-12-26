@@ -265,7 +265,7 @@ Provides:       pytorch
 Requires:       gcc-c++
 Requires:       python3-devel
 Requires:       python3dist(dill)
-Requires:       python3dist(yaml)
+Requires:       python3dist(pyyaml)
 Requires:       python3dist(triton)
 Requires:       openssl
 

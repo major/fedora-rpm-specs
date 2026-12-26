@@ -1,8 +1,9 @@
+%global mingw_build_ucrt64 1
 %?mingw_package_header
 
 Name:           mingw-libgpg-error
 Version:        1.55
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        MinGW Windows GnuPGP error library
 
 # Automatically converted from old format: LGPLv2+ - review is highly recommended.
@@ -10,6 +11,7 @@ License:        LicenseRef-Callaway-LGPLv2+
 URL:            ftp://ftp.gnupg.org/gcrypt/libgpg-error/
 Source0:        ftp://ftp.gnupg.org/gcrypt/libgpg-error/libgpg-error-%{version}.tar.bz2
 Source1:        ftp://ftp.gnupg.org/gcrypt/libgpg-error/libgpg-error-%{version}.tar.bz2.sig
+Patch1: libgpg-error-1.55-ucrt.patch
 BuildArch:      noarch
 
 BuildRequires: make
@@ -24,6 +26,12 @@ BuildRequires:  mingw64-gcc
 BuildRequires:  mingw64-binutils
 BuildRequires:  mingw64-win-iconv
 BuildRequires:  mingw64-gettext
+
+BuildRequires:  ucrt64-filesystem >= 95
+BuildRequires:  ucrt64-gcc
+BuildRequires:  ucrt64-binutils
+BuildRequires:  ucrt64-win-iconv
+BuildRequires:  ucrt64-gettext
 
 BuildRequires:  gettext
 
@@ -61,12 +69,26 @@ Requires:       mingw64-libgpg-error = %{version}-%{release}
 %description -n mingw64-libgpg-error-static
 Static library for mingw64-libgpg-error development.
 
+%package -n ucrt64-libgpg-error
+Summary:        Ucrt Windows libgpg-error compression library for the win64 target
+
+%description -n ucrt64-libgpg-error
+Ucrt Windows GnuPGP error library.
+
+%package -n ucrt64-libgpg-error-static
+Summary:        Static library for ucrt64-libgpg-error development
+Requires:       ucrt64-libgpg-error = %{version}-%{release}
+
+%description -n ucrt64-libgpg-error-static
+Static library for ucrt64-libgpg-error development.
+
 
 %?mingw_debug_package
 
 
 %prep
 %setup -q -n libgpg-error-%{version}
+%patch -P 1 -p1
 
 # Upstream has applied a libtool hack in libgpg-error 1.12
 # which automatically gives the libgpg-error library a
@@ -94,6 +116,7 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 # Drop info and man pages as they're already provided by the native package
 rm -rf $RPM_BUILD_ROOT%{mingw32_infodir} $RPM_BUILD_ROOT%{mingw32_mandir}
 rm -rf $RPM_BUILD_ROOT%{mingw64_infodir} $RPM_BUILD_ROOT%{mingw64_mandir}
+rm -rf $RPM_BUILD_ROOT%{ucrt64_infodir} $RPM_BUILD_ROOT%{ucrt64_mandir}
 
 %mingw_find_lang libgpg-error
 
@@ -132,8 +155,28 @@ rm -rf $RPM_BUILD_ROOT%{mingw64_infodir} $RPM_BUILD_ROOT%{mingw64_mandir}
 %files -n mingw64-libgpg-error-static
 %{mingw64_libdir}/libgpg-error.a
 
+%files -n ucrt64-libgpg-error -f ucrt64-libgpg-error.lang
+%{ucrt64_bindir}/gpgrt-config
+%{ucrt64_bindir}/gpg-error.exe
+%{ucrt64_bindir}/yat2m.exe
+%{ucrt64_bindir}/libgpg-error-0.dll
+%{ucrt64_libdir}/libgpg-error.dll.a
+%{ucrt64_libdir}/pkgconfig/gpg-error.pc
+%{ucrt64_includedir}/gpg-error.h
+%{ucrt64_includedir}/gpgrt.h
+%{ucrt64_datadir}/aclocal/gpg-error.m4
+%{ucrt64_datadir}/aclocal/gpgrt.m4
+%{ucrt64_datadir}/common-lisp/source/gpg-error/*
+%{ucrt64_datadir}/libgpg-error
+
+%files -n ucrt64-libgpg-error-static
+%{ucrt64_libdir}/libgpg-error.a
+
 
 %changelog
+* Tue Dec 22 2026 Daniel P. Berrangé <berrange@redhat.com> - 1.55-4
+- Enable ucrt64 package build
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.55-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

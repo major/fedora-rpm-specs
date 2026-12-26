@@ -8,7 +8,7 @@ Summary: Small and embeddable JavaScript engine
 License: MIT AND Unicode-3.0
 
 Version: 0.19.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 URL: https://github.com/quickjs-ng/quickjs
 Source0: %{URL}/archive/v%{version}/%{name}-%{version}.tar.gz
@@ -16,6 +16,10 @@ Source0: %{URL}/archive/v%{version}/%{name}-%{version}.tar.gz
 # License text not included upstream.
 # See: https://github.com/quickjs-ng/quickjs/pull/1531
 Source1: Unicode-3.0.txt
+
+# Fix a test failing on big endian platforms
+# Submitted upstream: https://github.com/quickjs-ng/quickjs/pull/2068
+Patch0: 000-qjs-bigendian.patch
 
 # Enable checking against test262, the Official ECMAScript Conformance Test Suite.
 %global with_test262 1
@@ -25,7 +29,11 @@ Source1: Unicode-3.0.txt
 # 'ECMA TR-104.pdf' being subject to LicenseRef-ECMA-spec.
 # See: https://gitlab.com/fedora/legal/fedora-license-data/-/work_items/711
 %global test262_commit e4fbf57745c6aae3d1f12f181ecef78b1665d812
-Source90: https://github.com/tc39/test262/archive/%{test262_commit}/test262-%{test262_commit}.tar.gz
+Source100: https://github.com/tc39/test262/archive/%{test262_commit}/test262-%{test262_commit}.tar.gz
+
+# Fixes a test failing on big endian platforms
+# Backport from upstream: https://github.com/tc39/test262/commit/d23f81a219e9967f85c4982782c8679977b1ba9b
+Patch100: 100-test262-bigendian.patch
 %endif
 
 BuildRequires: cmake
@@ -78,16 +86,20 @@ using %{name}.
 
 %prep
 %autosetup -N -n quickjs-%{version}
+%autopatch -p1 -M 99
+
 sed -e '/^QJS=.*$/d' -e '/^QJSC=.*$/d' -e 's/^codegen:.*$/codegen:/' -i Makefile
 ln %{SOURCE1} ./
 
 %if 0%{?with_test262}
 	rmdir test262
-	tar xzf %{SOURCE90}
+	tar xzf %{SOURCE100}
 	mv test262-%{test262_commit} test262
-%endif
 
-%autopatch -p1
+	pushd test262
+	%autopatch -p1 -m 100
+	popd
+%endif
 
 
 %build
@@ -148,6 +160,9 @@ cp -a docs/docs -t %{buildroot}%{_docdir}/%{name}/
 
 
 %changelog
+* Fri Dec 25 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.19.0-2
+- Fix test failures on s390x
+
 * Thu Dec 24 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.19.0-1
 - Update to v0.19.0
 - Drop Patch90 (test failing on big endian) - fixed upstream
