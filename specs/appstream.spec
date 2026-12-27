@@ -3,7 +3,7 @@
 
 Summary: Utilities to generate, maintain and access the AppStream database
 Name:    appstream
-Version: 1.2.3
+Version: 1.2.4
 Release: 1%{?dist}
 
 # lib LGPLv2+, tools GPLv2+
@@ -57,7 +57,6 @@ BuildRequires: qt6-linguist
 BuildRequires: sed
 BuildRequires: vala
 BuildRequires: vips-jxl
-BuildRequires: xmlto
 
 Requires: (appstream-data if libdnf5-plugin-appstream)
 
@@ -127,13 +126,6 @@ mkdir -p %{buildroot}/var/cache/swcatalog/{icons,gv,xml}
 touch %{buildroot}/var/cache/swcatalog/cache.watch
 
 %find_lang appstream
-
-%if "%{?_metainfodir}" != "%{_datadir}/metainfo"
-# move metainfo to right/legacy location
-mkdir -p %{buildroot}%{_kf5_metainfodir}
-mv %{buildroot}%{_datadir}/metainfo/*.xml \
-   %{buildroot}%{_metainfodir}
-%endif
 
 
 %check
@@ -215,6 +207,9 @@ mv %{buildroot}%{_datadir}/metainfo/*.xml \
 
 
 %changelog
+* Sat Dec 26 2026 Neal Gompa <ngompa@fedoraproject.org> - 1.2.4-1
+- Update to 1.2.4
+
 * Thu Nov 12 2026 Neal Gompa <ngompa@fedoraproject.org> - 1.2.3-1
 - Update to 1.2.3
 

@@ -4,7 +4,7 @@
 %global git_tag %{version}
 
 Name:           gns3-gui
-Version:        2.2.63
+Version:        2.2.64
 Release:        1%{?dist}
 Summary:        GNS3 graphical user interface
 
@@ -95,6 +95,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/gns3*.desktop
 %{_datadir}/appdata/%{name}.appdata.xml
 
 %changelog
+* Sat Dec 26 2026 Alexey Kurov <nucleo@fedoraproject.org> - 2.2.64-1
+- Update to 2.2.64
+
 * Sun Dec 06 2026 Alexey Kurov <nucleo@fedoraproject.org> - 2.2.63-1
 - Update to 2.2.63
 

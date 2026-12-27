@@ -1,9 +1,9 @@
 %global mfx_major 2
-%global mfx_minor 17
+%global mfx_minor 18
 
 Name:           libvpl
 Epoch:          1
-Version:        2.17.0
+Version:        2.18.0
 Release:        %autorelease
 Summary:        Intel Video Processing Library
 License:        MIT
@@ -68,7 +68,8 @@ This package contains sample programs and applications that use %{name}.
 %build
 %cmake \
 -DCMAKE_INSTALL_SYSCONFDIR=%{_sysconfdir} \
--DBUILD_EXAMPLES=ON
+-DBUILD_EXAMPLES=ON \
+-DBUILD_TESTS=ON
 %cmake_build
 
 %install
@@ -76,6 +77,10 @@ This package contains sample programs and applications that use %{name}.
 
 # Let RPM pick up documents in the files section
 rm -fr %{buildroot}%{_datadir}/vpl/licensing
+
+%check
+# The example tests require a GPU
+%ctest --exclude-regex '.*-test$'
 
 %files
 %license LICENSE

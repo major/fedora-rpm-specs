@@ -8,7 +8,7 @@
 
 Summary:    Library and tool to control NAT in UPnP-enabled routers
 Name:       miniupnpc
-Version:    2.3.3
+Version:    2.3.5
 Release:    %autorelease
 License:    BSD-3-Clause
 URL:        http://miniupnp.free.fr/

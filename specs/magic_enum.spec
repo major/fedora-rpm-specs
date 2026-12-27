@@ -5,7 +5,7 @@ Magic Enum is a header-only C++17 library that provides static reflection for
 enums, working with any enum type without any macro or boilerplate code.}
 
 Name:           magic_enum
-Version:        0.9.8
+Version:        0.10.0
 Release:        %autorelease
 Summary:        Static reflection for enums for modern C++
 
@@ -29,9 +29,6 @@ Provides:       %{name}-static = %{version}-%{release}
 %prep
 %autosetup -p1
 
-# Replace bundled copy of Catch2 with the system one
-ln -sf %{_includedir}/catch2/catch.hpp test/3rdparty/Catch2/include/catch2/
-
 %build
 %cmake
 %cmake_build
@@ -41,6 +38,8 @@ ln -sf %{_includedir}/catch2/catch.hpp test/3rdparty/Catch2/include/catch2/
 
 # This is meant for use with ROS and isn't actually useful
 rm %{buildroot}%{_datadir}/%{name}/package.xml
+# Already included in %%license
+rm %{buildroot}%{_datadir}/%{name}/LICENSE
 
 %check
 %ctest

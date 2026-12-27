@@ -2,7 +2,7 @@
 %bcond sbom %{undefined fc44}
 
 Name:           python-discovery
-Version:        1.9.14
+Version:        1.9.16
 Release:        %autorelease
 Summary:        Python interpreter discovery
 

@@ -2,13 +2,16 @@
 %global srcname fastprogress
 
 Name: python-%{srcname}
-Version: 1.0.0
+# Versions >= 1.1.0 need fastcore and python-fasthtml, not available in Fedora
+Version: 1.0.5
 Release: %autorelease
 Summary: Progress bar for Jupyter Notebook and console 
 
 License: Apache-2.0
 URL: https://github.com/AnswerDotAI/fastprogress
 Source0: %{pypi_source}
+# Do not print the bars when the output is not a terminal, fixed in 1.1.9
+Patch: fastprogress-isatty.patch
 
 BuildArch: noarch
 
@@ -26,7 +29,7 @@ BuildRequires:  python3-pkg-resources
 %description -n python3-%{srcname} %_description
 
 %prep
-%autosetup -n %{srcname}-%{version}
+%autosetup -p1 -n %{srcname}-%{version}
 
 %generate_buildrequires
 %pyproject_buildrequires
@@ -37,7 +40,7 @@ BuildRequires:  python3-pkg-resources
 %install
 %pyproject_install
 
-%pyproject_save_files %{srcname}
+%pyproject_save_files -l %{srcname}
 
 %check
 %pyproject_check_import -t

@@ -7,7 +7,7 @@ ExcludeArch: %{ix86}
 %global crate tiny-dfr
 
 Name:           rust-tiny-dfr
-Version:        0.3.8
+Version:        0.3.10
 Release:        %autorelease
 Summary:        Most basic dynamic function row daemon possible
 
@@ -58,6 +58,8 @@ License:        (Apache-2.0 OR MIT) AND (Apache-2.0 WITH LLVM-exception OR Apach
 %{_datadir}/%{crate}/
 %{_udevrulesdir}/*.rules
 %{_unitdir}/%{crate}.service
+%{_unitdir}/systemd-backlight@backlight:228200000.display-pipe.0.service
+%{_unitdir}/systemd-backlight@backlight:appletb_backlight.service
 %dir %{_sysconfdir}/%{crate}/
 %config(noreplace) %ghost %{_sysconfdir}/%{crate}/config.toml
 
@@ -80,6 +82,8 @@ install -Ddpm0755 %{buildroot}%{_sysconfdir}/%{crate}
 touch %{buildroot}%{_sysconfdir}/%{crate}/config.toml
 install -Dpm0644 -t %{buildroot}%{_udevrulesdir} etc/udev/rules.d/*.rules
 install -Dpm0644 -t %{buildroot}%{_unitdir} etc/systemd/system/%{crate}.service
+echo '' > %{buildroot}%{_unitdir}/systemd-backlight@backlight:228200000.display-pipe.0.service
+echo '' > %{buildroot}%{_unitdir}/systemd-backlight@backlight:appletb_backlight.service
 
 %if %{with check}
 %check

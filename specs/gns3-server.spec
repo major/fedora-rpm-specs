@@ -5,7 +5,7 @@
 %global __requires_exclude_from ^%{python3_sitelib}/gns3server/compute/docker/resources/.*$
 
 Name:           gns3-server
-Version:        2.2.63
+Version:        2.2.64
 Release:        1%{?dist}
 Summary:        Graphical Network Simulator 3
 
@@ -139,6 +139,9 @@ cp -fp %{_datadir}/edk2/ovmf/OVMF_VARS.fd %{python3_sitelib}/gns3server/disks/OV
 %systemd_postun_with_restart gns3.service
 
 %changelog
+* Sat Dec 26 2026 Alexey Kurov <nucleo@fedoraproject.org> - 2.2.64-1
+- Update to 2.2.64
+
 * Sun Dec 06 2026 Alexey Kurov <nucleo@fedoraproject.org> - 2.2.63-1
 - Update to 2.2.63
 

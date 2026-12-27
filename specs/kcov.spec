@@ -15,8 +15,8 @@
 %endif
 
 Name:           kcov
-Version:        43
-Release:        6%{?dist}
+Version:        44
+Release:        1%{?dist}
 Summary:        Code coverage tool without special compilation options
 
 # Licenses of kcov itself and its bundled js libraries (see below)
@@ -24,7 +24,10 @@ License:        GPL-2.0-only AND MIT AND (GPL-2.0-only OR MIT)
 URL:            https://simonkagstrom.github.io/%{name}
 Source:         https://github.com/SimonKagstrom/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-# https://github.com/SimonKagstrom/kcov/blob/v43/src/solib-parser/lib.c#L87-L104
+# https://github.com/SimonKagstrom/kcov/pull/531
+Patch:          0001-build-Harmonize-CMake-baseline.patch
+
+# https://github.com/SimonKagstrom/kcov/blob/v44/src/solib-parser/lib.c#L114-L135
 ExcludeArch:    s390 s390x
 
 BuildRequires:  binutils-devel
@@ -117,6 +120,9 @@ export PYTHONPATH=tests/tools
 
 
 %changelog
+* Sat Dec 26 2026 Dridi Boukelmoune <dridi@fedoraproject.org> - 44-1
+- Bumped version to 44
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 43-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

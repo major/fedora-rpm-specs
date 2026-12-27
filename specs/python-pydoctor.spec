@@ -33,6 +33,8 @@ License:        MIT AND BSD-3-Clause AND OFL-1.1
 
 URL:            %{forgeurl}
 Source0:        %{forgesource}
+# https://github.com/twisted/pydoctor/pull/963
+Patch0:         %{forgeurl}/commit/6a283b2477e3653bcf186a2fad1a9b48aae6dd5e.patch#/python-pydoctor-configargparse-1.10.patch
 
 BuildArch:      noarch
 

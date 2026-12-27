@@ -1,8 +1,8 @@
 # RPM Spec file for retry
 
 Name:      retry
-Version:   1.0.6
-Release:   3%{?dist}
+Version:   1.0.7
+Release:   %autorelease
 Summary:   Repeat a command until success
 License:   Apache-2.0
 
@@ -45,30 +45,4 @@ is passed to stdout once and once only.
 %license COPYING
 
 %changelog
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.6-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
-
-* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.6-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
-
-* Sun Jun 15 2025 Graham Leggett <minfrin@sharp.fm> - 1.0.6-1
-- Add optional jitter to the delay.
-- Avoid the final delay when running a command a specific number of times.
-- Generate the man page during the dist hook, and not at build time.
-* Wed Jan 04 2023 Graham Leggett <minfrin@sharp.fm> - 1.0.5-1
-- Allow multiple comma separated delay values.
-- End getopt parsing on first non-option argument.
-* Tue Feb 18 2020 Graham Leggett <minfrin@sharp.fm> - 1.0.4-1
-- Fix an issue where the stdout of the retried command
-  was not correctly captured on the second try.
-* Wed Jan 29 2020 Graham Leggett <minfrin@sharp.fm> - 1.0.3-1
-- Switch from help2man to txt2man.
-* Wed Jan 15 2020 Graham Leggett <minfrin@sharp.fm> - 1.0.2-1
-- Add help2man to debian packaging build dependencies.
-* Tue Jan 14 2020 Graham Leggett <minfrin@sharp.fm> - 1.0.1-1
-- Add the --times option to repeat at most N times.
-- Move the close logic to the same place as the open logic.
-- Allow zero delay.
-* Sun Jan 05 2020 Graham Leggett <minfrin@sharp.fm> - 1.0.0-1
-- Initial version of the package
-
+%autochangelog

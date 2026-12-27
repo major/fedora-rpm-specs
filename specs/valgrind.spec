@@ -1,6 +1,6 @@
 Name: valgrind
 Version: 3.28.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 Epoch: 1
 Summary: Dynamic analysis tools to detect memory or thread bugs and profile
 
@@ -65,6 +65,9 @@ Patch4: valgrind-3.26.0-some-Wl-z-now.patch
 # VALGRIND_3_28_BRANCH patches
 Patch5: 0001-Prepare-NEWS-for-branch-3.28.x-fixes.patch
 Patch6: 0002-valgrind.h-Adjust-CALLER_SAVED_REGS-for-power10-pc-r.patch
+Patch7: 0003-Bug-529975-String-function-replacements-report-false.patch
+Patch8: 0004-regtest-limit-memcmp-in-str_undef_tail.c-to-4-bytes.patch
+Patch9: 0005-memcheck-regtest-remove-memcmp-from-str_undef_tail.patch
 
 BuildRequires: openpgpverify
 
@@ -469,6 +472,12 @@ echo ===============END TESTING===============
 %endif
 
 %changelog
+* Sat Dec 26 2026 Mark Wielaard <mjw@fedoraproject.org> - 3.28.1-3
+- More VALGRIND_3_28_BRANCH patches
+  - Bug-529975-String-function-replacements-report-false.patch
+  - regtest-limit-memcmp-in-str_undef_tail.c-to-4-bytes.patch
+  - memcheck-regtest-remove-memcmp-from-str_undef_tail.patch
+
 * Fri Dec 25 2026 Mark Wielaard <mjw@fedoraproject.org> - 3.28.1-2
 - Add VALGRIND_3_28_BRANCH patches
   - valgrind.h: Adjust CALLER_SAVED_REGS for power10 pc-relative code

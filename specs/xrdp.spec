@@ -22,7 +22,7 @@
 Summary:   Open source remote desktop protocol (RDP) server
 Name:      xrdp
 Epoch:     1
-Version:   0.10.7
+Version:   0.10.8
 Release:   1%{?dist}
 # Automatically converted from old format: ASL 2.0 and GPLv2+ and MIT - review is highly recommended.
 License:   Apache-2.0 AND GPL-2.0-or-later AND MIT AND MIT-open-group AND HPND-sell-variant
@@ -46,6 +46,7 @@ Patch6:    xrdp-0.9.18-vnc-uninit.patch
 %if 0%{?fedora} >= 32 || 0%{?rhel} >= 8
 Patch8:    xrdp-0.10.7-sesman-ini.patch
 %endif
+Patch9:    xrdp-0.10.8-tests-end-test.patch
 
 BuildRequires: make
 BuildRequires: gcc
@@ -67,6 +68,8 @@ BuildRequires: noopenh264-devel
 
 BuildRequires: checkpolicy, selinux-policy-devel
 BuildRequires: %{_hardlink}
+
+BuildRequires: check-devel, libcmocka-devel, pkgconf-pkg-config
 
 BuildRequires: systemd-rpm-macros
 %if 0%{?fedora} < 42 || 0%{?rhel}
@@ -199,6 +202,10 @@ done
 %{_hardlink} -cv %{buildroot}%{_datadir}/selinux
 
 %{__install} -p -D -m 0644 %{SOURCE9} %{buildroot}%{_sysusersdir}/xrdp.conf
+
+%check
+make check %{?_smp_mflags} || \
+{ find tests -name test-suite.log -exec cat {} +; exit 1; }
 
 %if 0%{?fedora} < 42 || 0%{?rhel}
 %pre
@@ -350,8 +357,30 @@ fi
 %{_datadir}/selinux/*/%{name}.pp
 
 %changelog
+* Sat Dec 26 2026 Bojan Smojver <bojan@rexursive.com> - 1:0.10.8-1
+- Bump to 0.10.8
+- Add %%check
+- CVE-2026-81171 (the fix in 0.10.7 was incomplete)
+- GHSA-qgp8-hg49-694j, GHSA-325h-3m9m-h3xw, GHSA-v365-qpjj-hrvq
+- GHSA-3rrp-fg6q-5v63, GHSA-j2gc-fx52-x3xm, GHSA-w369-4q85-793r
+- GHSA-949j-3xv3-cm65, GHSA-46hm-8p7r-ghrm, GHSA-87xq-x5c7-v2qh
+- GHSA-4mhr-p8p6-mh9h
+- GHSA-q78h-v6gv-p36p (the fix in 0.10.7 was incomplete)
+
 * Fri Dec 04 2026 Bojan Smojver <bojan@rexursive.com> - 1:0.10.7-1
 - Bump to 0.10.7
+- CVE-2026-54667, CVE-2026-54669, CVE-2026-69161, CVE-2026-69162
+- CVE-2026-69163, CVE-2026-69164, CVE-2026-69165, CVE-2026-69166
+- CVE-2026-69167, CVE-2026-69168, CVE-2026-69169, CVE-2026-69170
+- CVE-2026-69171, CVE-2026-69172, CVE-2026-69173, CVE-2026-69174
+- CVE-2026-69175, CVE-2026-69176, CVE-2026-76814, CVE-2026-77589
+- CVE-2026-77590, CVE-2026-77591, CVE-2026-77592, CVE-2026-77593
+- CVE-2026-77598, CVE-2026-79922, CVE-2026-79923, CVE-2026-79924
+- CVE-2026-79925, CVE-2026-79926, CVE-2026-79927, CVE-2026-79928
+- CVE-2026-79929, CVE-2026-79931, CVE-2026-79932, CVE-2026-79933
+- CVE-2026-79934, CVE-2026-79935, CVE-2026-79936, CVE-2026-79937
+- CVE-2026-81169, CVE-2026-81170, CVE-2026-81171, GHSA-3rww-h298-82rx
+- GHSA-4f65-7399-xj6j, GHSA-6w94-9fjm-2x39, GHSA-8cr2-vv4g-h23f
 
 * Sat Jul 18 2026 Bojan Smojver <bojan@rexursive.com> - 1:0.10.6.1-3
 - Fix bug #2499948

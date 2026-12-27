@@ -106,6 +106,8 @@ Provides:       pkg-config = %{pkgconfig_verrel}
 Provides:       pkg-config%{?_isa} = %{pkgconfig_verrel}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       %{name}-m4 = %{version}-%{release}
+# pkg-config shim shells out to rpm
+Requires:       rpm
 
 %description pkg-config
 This package provides the shim links for pkgconf to be automatically

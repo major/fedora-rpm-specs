@@ -4,7 +4,7 @@
 %global giturl  https://github.com/scipopt/scip
 
 Name:           scip
-Version:        10.1.0
+Version:        10.1.1
 Release:        %autorelease
 Summary:        Solving Constraint Integer Programs
 

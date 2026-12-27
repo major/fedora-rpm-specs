@@ -1,5 +1,5 @@
 Name:		dt-schema
-Version:	2026.09
+Version:	2026.12
 Release:	%autorelease
 Summary:	Tooling for devicetree validation using YAML and jsonschema
 License:	BSD-2-Clause

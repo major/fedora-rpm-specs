@@ -1,23 +1,14 @@
 %global appstream_minver 1.2.0
 %global glib2_minver 2.80
 
-%global asgen_jsdir %{_datadir}/appstream/templates/default/static/js
-
 Name:           appstream-generator
-Version:        1.0.0
+Version:        1.0.1
 Release:        1%{?dist}
 Summary:        Fast AppStream metadata generator
 
 License:        LGPL-3.0-or-later AND MIT
 URL:            https://github.com/ximion/%{name}
-Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-
-# Backports from upstream
-## Fix with libfyaml 0.9.6
-Patch0:         https://github.com/ximion/appstream-generator/commit/0e63c36a321bd715ea92f9227910822b40545135.patch
-## Fix tests
-Patch1:         https://github.com/ximion/appstream-generator/commit/13b25cd209d47e42c8df96691dfbdb6648be6845.patch
-Patch2:         https://github.com/ximion/appstream-generator/commit/069ccce39dc5c849e16d832e2d5964eca94b4db5.patch
+Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildSystem:    meson
 
@@ -65,9 +56,6 @@ XML or YAML files that can be read by AppStream clients,
 such as software centers. It will also generate issue reports
 as JSON documents and HTML pages.
 
-%prep
-%autosetup -C -p1
-
 
 %files
 %license LICENSE
@@ -79,6 +67,10 @@ as JSON documents and HTML pages.
 
 
 %changelog
+* Sat Dec 26 2026 Neal Gompa <ngompa@fedoraproject.org> - 1.0.1-1
+- Update to 1.0.1
+- Small spec cleanup
+
 * Thu Nov 12 2026 Neal Gompa <ngompa@fedoraproject.org> - 1.0.0-1
 - Rebase to 1.0.0
 - Modernize spec file

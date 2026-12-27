@@ -3,11 +3,12 @@
 Summary:        Python module to extract EXIF information
 Name:           python-exif
 Version:        3.5.1
-Release:        5%{?dist}
+Release:        6%{?dist}
 # Automatically converted from old format: BSD - review is highly recommended.
 License:        LicenseRef-Callaway-BSD
 URL:            https://github.com/ianare/exif-py
 Source0:        https://github.com/ianare/%{srcname}/archive/%{version}/%{srcname}-%{version}.tar.gz
+Patch:          0001-Fix-IndexError-on-zero-count-thumbnail-and-ExifOffse.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-setuptools
@@ -44,6 +45,9 @@ rm -rf %{buildroot}%{python3_sitelib}/tests
 %{_bindir}/EXIF.py
 
 %changelog
+* Sat Dec 26 2026 Terje Rosten <terjeros@gmail.com> - 3.5.1-6
+- Add patch to fix DoS issue (rhbz#2606471)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.5.1-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

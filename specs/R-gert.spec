@@ -1,17 +1,17 @@
 Name:           R-gert
-Version:        %R_rpm_version 2.3.1
+Version:        %R_rpm_version 2.5.0
 Release:        %autorelease
 Summary:        Simple Git Client for R
 
 License:        MIT
-URL:            %{cran_url}
-Source:         %{cran_source}
+URL:            %cran_url
+Source:         %cran_source
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
 
 BuildRequires:  R-devel
-BuildRequires:  pkgconfig(libgit2)
+BuildRequires:  (pkgconfig(libgit2) >= 1.9 with pkgconfig(libgit2) < 2.0~)
 
 %description
 Simple git client for R based on 'libgit2' with support for SSH and HTTPS

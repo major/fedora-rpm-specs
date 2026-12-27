@@ -1,10 +1,10 @@
 %bcond x11 %[!(0%{?rhel} >= 10)]
 
 %global forgeurl https://github.com/elParaguayo/qtile-extras
-%global tag v0.37.1
+%global tag v0.38.0
 
 Name: qtile-extras
-Version: 0.37.1
+Version: 0.38.0
 Release: %{autorelease}
 Summary: A collection of mods for Qtile
 %forgemeta

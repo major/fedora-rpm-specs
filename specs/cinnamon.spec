@@ -150,10 +150,6 @@ Requires:       python3-xkbcommon%{?_isa} >= 1.0.0
 Requires:       xapps%{?_isa}
 Requires:       python3-xapps-overrides%{?_isa}
 
-# required for calendar applet events
-Recommends:     %{name}-calendar-server%{?_isa} = %{version}-%{release}
-Recommends:     gnome-calendar
-
 # required for network applet
 Requires:       nm-connection-editor%{?_isa}
 Requires:       network-manager-applet%{?_isa}

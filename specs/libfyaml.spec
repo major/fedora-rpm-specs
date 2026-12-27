@@ -79,9 +79,6 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %description devel
 Header files and libraries for libfyaml
 
-%prep
-%autosetup -C -p1
-
 
 %build -p
 cp %{SOURCE1} .

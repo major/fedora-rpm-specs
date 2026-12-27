@@ -2,8 +2,8 @@
 
 %global forgeurl https://gitlab.com/gabmus/envision
 %global version0 3.2.0
-%global commit   7575ca31666c194289d4a3a62291be4450e51d66
-%global date     20261117
+%global commit   57751529bba7afca62fe6f2ec98da9cfe48be68d
+%global date     20261201
 %forgemeta
 
 Name:           envision
@@ -14,46 +14,42 @@ Summary:        UI for building, configuring, and running Monado
 # Licenses of statically linked Rust dependencies:
 # ================================================
 # (Apache-2.0 OR MIT) AND BSD-3-Clause
-# (MIT OR Apache-2.0) AND BSD-3-Clause AND GPL-2.0-only WITH GCC-exception-2.0 AND MIT
 # (MIT OR Apache-2.0) AND Unicode-3.0
 # (MIT OR Apache-2.0) AND Unicode-DFS-2016
 # AGPL-3.0-or-later
 # Apache-2.0
-# Apache-2.0 OR BSL-1.0
 # Apache-2.0 OR MIT
 # Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
-# BSD-2-Clause OR Apache-2.0 OR MIT
 # ISC
 # LGPL-2.1-or-later
 # MIT
 # MIT OR Apache-2.0
+# MPL-2.0
 # Unicode-3.0
 # Unlicense OR MIT
-# Zlib
 
 License:        %{shrink:
     AGPL-3.0-or-later
     AND Apache-2.0
     AND BSD-3-Clause
-    AND GPL-2.0-only WITH GCC-exception-2.0
     AND ISC
     AND LGPL-2.1-or-later
     AND MIT
+    AND MPL-2.0
     AND Unicode-3.0
     AND Unicode-DFS-2016
-    AND Zlib
     AND (Apache-2.0 OR MIT)
-    AND (Apache-2.0 OR BSL-1.0)
     AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT)
-    AND (BSD-2-Clause OR Apache-2.0 OR MIT)
     AND (Unlicense OR MIT)
 }
 # LICENSE.dependencies contains a full license breakdown
 
 URL:            %{forgeurl}
 Source0:        %{forgesource}
-# Fedora only: needs a gtk4 0.11 build of delicious-adwaita upstream
+# gtk4 0.11
 Patch2:         0002-bump-gtk4-libadwaita-vte4-relm4-to-the-0.11-generation.patch
+# openxr 0.23
+Patch3:         0003-bump-openxr-to-0.23.patch
 
 BuildRequires:  cargo
 BuildRequires:  cargo-rpm-macros >= 26
@@ -138,6 +134,7 @@ Requires:       pkgconfig(libonnxruntime)
 Requires:       pkgconfig(libudev)
 Requires:       pkgconfig(libusb-1.0)
 Requires:       pkgconfig(libuvc)
+Requires:       pkgconfig(nlohmann_json)
 Requires:       pkgconfig(opencv)
 Requires:       pkgconfig(openhmd)
 Requires:       pkgconfig(openvr)

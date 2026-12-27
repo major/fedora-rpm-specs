@@ -23,8 +23,6 @@ Source2:        go-vendor-tools.toml
 
 BuildRequires:  go-vendor-tools
 BuildRequires:  git-core
-# Shouldn't be needed after 0.68.0 as deduced at https://github.com/jesseduffield/lazygit/issues/6340
-BuildRequires:  procps-ng
 
 Requires:       git-core
 
@@ -60,12 +58,7 @@ install -m 0755 -vp %{gobuilddir}/bin/* %{buildroot}%{_bindir}/
 %check
 %go_vendor_license_check -c %{S:2}
 %if %{with check}
-# Times out on slow builders: https://github.com/jesseduffield/lazygit/issues/6342
-%ifarch ppc64le
-%gotest ./... -skip 'TestIntegration/ui/range_select_with_autoscroll$'
-%else
 %gotest ./...
-%endif
 %endif
 
 %files -f %{go_vendor_license_filelist}

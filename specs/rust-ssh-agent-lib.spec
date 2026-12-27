@@ -19,6 +19,8 @@ Patch:          ssh-agent-lib-fix-metadata-auto.diff
 #   which is unchanged
 # * bump hex-literal dev-dependency from 0.4 to 1: only hex! is used, which is
 #   unchanged
+# * allow rstest through 0.29:
+#   https://github.com/wiktor-k/ssh-agent-lib/pull/124
 Patch:          ssh-agent-lib-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
@@ -46,8 +48,8 @@ use the "%{crate}" crate.
 %{crate_instdir}/
 %exclude %{crate_instdir}/deny.toml
 %exclude %{crate_instdir}/scripts/
-%exclude %{crate_instdir}/tests/known_hosts
 %exclude %{crate_instdir}/tests/messages/
+%exclude %{crate_instdir}/tests/known_hosts
 %exclude %{crate_instdir}/tests/pwd-test.sh
 %exclude %{crate_instdir}/tests/sign-and-verify-win.bat
 %exclude %{crate_instdir}/tests/sign-and-verify.sh

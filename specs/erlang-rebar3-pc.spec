@@ -12,6 +12,7 @@ BuildArch:	noarch
 BuildSystem:	rebar3
 # Required for port compiling but cannot be picked up automatically yet
 Requires:	erlang-erl_interface
+Requires:	gcc
 
 %description
 This plugin is intended to replicate the Rebar2 support for compiling native

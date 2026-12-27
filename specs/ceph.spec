@@ -210,7 +210,7 @@ fi
 # main package definition
 #################################################################################
 Name:		ceph
-Version:	21.2.1
+Version:	21.2.2
 Release:	1%{?dist}
 %if 0%{?fedora} || 0%{?rhel}
 Epoch:		2
@@ -3139,6 +3139,9 @@ exit 0
 %endif
 
 %changelog
+* Thu Dec 24 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:21.2.2-1
+- ceph-21.2.2 GA
+
 * Wed Dec 16 2026 Kaleb S. KEITHLEY <kkeithle[at]redhat.com> - 2:21.2.1-1
 - ceph-21.2.1 GA
 

@@ -1,5 +1,5 @@
 Name:           python-pytest-env
-Version:        1.11.1
+Version:        1.11.2
 Release:        %autorelease
 Summary:        Set environment variables for pytest sessions
 

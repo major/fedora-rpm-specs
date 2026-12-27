@@ -1,5 +1,5 @@
 Name:           perl-Class-XSAccessor
-Version:        1.23
+Version:        1.27
 Release:        1%{?dist}
 Summary:        Generate fast XS accessors without run-time compilation
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -19,15 +19,15 @@ BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
 # Run-time:
 BuildRequires:  perl(Carp)
+BuildRequires:  perl(constant)
+BuildRequires:  perl(Sub::Util)
 BuildRequires:  perl(XSLoader)
 # Tests:
-BuildRequires:  perl(constant)
 BuildRequires:  perl(Data::Dumper)
+BuildRequires:  perl(File::Temp)
 BuildRequires:  perl(Hash::Util)
-BuildRequires:  perl(IPC::Open3)
 BuildRequires:  perl(overload)
 BuildRequires:  perl(Scalar::Util)
-BuildRequires:  perl(Symbol)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(threads)
 BuildRequires:  perl(Tie::Array)
@@ -37,6 +37,7 @@ BuildRequires:  perl(Time::HiRes)
 BuildRequires:  perl(Hash::Util::FieldHash)
 BuildRequires:  perl(mro)
 # Dependencies:
+Recommends:     perl(Sub::Util)
 # (none)
 
 # Do not require private module
@@ -55,6 +56,7 @@ Summary:        Tests for %{name}
 Requires:       %{name} = %{?epoch:%{epoch}:}%{version}-%{release}
 Requires:       perl(Hash::Util::FieldHash)
 Requires:       perl(mro)
+Requires:       perl(Sub::Util)
 Requires:       perl-Test-Harness
 
 %description tests
@@ -101,6 +103,9 @@ make test
 %{_libexecdir}/%{name}
 
 %changelog
+* Sat Dec 26 2026 Paul Howarth <paul@city-fan.org> - 1.27-1
+- 1.27 bump (rhbz#2606413)
+
 * Wed Dec 23 2026 Paul Howarth <paul@city-fan.org> - 1.23-1
 - 1.23 bump (rhbz#2604840)
 

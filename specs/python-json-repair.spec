@@ -1,5 +1,5 @@
 Name:           python-json-repair
-Version:        0.64.10
+Version:        0.64.11
 Release:        %autorelease
 Summary:        A package to repair broken JSON strings
 

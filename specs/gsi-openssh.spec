@@ -23,7 +23,7 @@
 # Do we want libedit support
 %global libedit 1
 
-%global openssh_ver 10.5p1
+%global openssh_ver 10.6p1
 
 Summary: An implementation of the SSH protocol with GSI authentication
 Name: gsi-openssh
@@ -104,11 +104,11 @@ Patch0053: 0053-gssapi-tests.patch
 
 # This is the patch that adds GSI support
 # Based on hpn_isshd-gsi.7.5p1b.patch from Globus upstream
-Patch2000: 2000-openssh-10.5p1-gsissh.patch
+Patch2000: 2000-openssh-10.6p1-gsissh.patch
 
 # This is the HPN patch
-# Based on https://github.com/rapier1/hpn-ssh/ tag: hpn-18.11.1
-Patch2001: 2001-openssh-10.5p1-hpn-18.11.1.patch
+# Based on https://github.com/rapier1/hpn-ssh/ tag: hpn-18.12.0
+Patch2001: 2001-openssh-10.6p1-hpn-18.12.0.patch
 
 License: BSD-3-Clause AND BSD-2-Clause AND ISC AND SSH-OpenSSH AND ssh-keyscan AND snprintf AND LicenseRef-Fedora-Public-Domain AND X11-distribute-modifications-variant
 Requires: openssl-libs >= 1:3.5.0
@@ -151,7 +151,7 @@ BuildRequires: audit-libs >= 1.0.8
 
 BuildRequires: xauth
 # for tarball signature verification
-BuildRequires: gnupg2
+BuildRequires: openpgpverify
 
 %package clients
 Summary: SSH client applications with GSI authentication
@@ -214,7 +214,7 @@ securely connect to your SSH server.
 This version of OpenSSH has been modified to support GSI authentication.
 
 %prep
-gpgv2 --quiet --keyring %{SOURCE3} %{SOURCE1} %{SOURCE0}
+%{openpgpverify} --keyring='%{SOURCE3}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -T -b 0 -p1 -n openssh-%{version}
 
 sed 's/sshd.pid/gsisshd.pid/' -i pathnames.h
@@ -436,6 +436,9 @@ fi
 %ghost %attr(0644,root,root) %{_localstatedir}/lib/.gsissh-host-keys-migration
 
 %changelog
+* Fri Dec 18 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 10.6p1-1
+- Based on openssh-10.6p1-1.fc45
+
 * Sun Sep 20 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 10.5p1-1
 - Based on openssh-10.5p1-1.fc45
 

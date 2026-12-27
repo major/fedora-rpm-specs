@@ -16,7 +16,7 @@
 %global giturl  https://github.com/scipopt/papilo/
 
 Name:           papilo
-Version:        3.0.2
+Version:        3.0.3
 Release:        %autorelease
 Summary:        Parallel presolve for integer and linear optimization
 

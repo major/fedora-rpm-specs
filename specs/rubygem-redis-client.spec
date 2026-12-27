@@ -5,7 +5,7 @@
 
 Name: rubygem-%{gem_name}
 Version: 0.22.2
-Release: 9%{?dist}
+Release: 10%{?dist}
 Summary: Simple low-level client for Redis 6+
 License: MIT
 URL: https://github.com/redis-rb/redis-client
@@ -22,6 +22,10 @@ Patch0:  redis-client-GH95c9666-Ractor-ruby4_0.patch
 Patch1:  redis-client-GHe5869bf-Ractor-warning-change.patch
 # Fix compatibility with minitest 6
 Patch2:  redis-client-0.22.2-minitest6.patch
+# https://github.com/redis-rb/redis-client/pull/345
+# https://github.com/ruby/ruby/pull/20902
+# With ruby 4.1, GC.auto_compact now shows warnings, ajust redis-client side warning handling
+Patch3:  redis-client-PR345-ruby41-GC_auto_compact-warning-handling.patch
 BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
 BuildRequires: ruby >= 2.5.0
@@ -52,6 +56,7 @@ cd %{_builddir}
 %patch -P0 -p1
 %patch -P1 -p1
 %patch -P2 -p1
+%patch -P3 -p1
 )
 
 %build
@@ -121,6 +126,9 @@ popd
 %{gem_instdir}/redis-client.gemspec
 
 %changelog
+* Sat Dec 26 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 0.22.2-10
+- Backport upstream patch for handling ruby4.1 GC.auto_compact warning
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.22.2-9
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

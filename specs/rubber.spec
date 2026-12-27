@@ -1,17 +1,48 @@
-%global srcname latex-rubber
-
 Name: rubber
-Version: 1.6.1
-Release: 16%{?dist}
+Version: 1.6.7
+Release: 1%{?dist}
 Summary: An automated system for building LaTeX documents
 
-License: GPL-1.0-or-later
+License: GPL-3.0-or-later
 
 URL: https://gitlab.com/latex-rubber/rubber
-Source0: %{pypi_source}
+# The PyPI tarball lacks bin/, needed by the tests, and has prebuilt documentation
+Source0: %{url}/-/archive/%{version}/%{name}-%{version}.tar.gz
 BuildArch: noarch
-BuildRequires: python3-devel 
-BuildRequires: %{py3_dist setuptools}
+BuildRequires: python3-devel
+# Documentation
+BuildRequires: texinfo
+BuildRequires: texinfo-tex
+# Tests
+BuildRequires: ImageMagick
+BuildRequires: asymptote
+BuildRequires: biber
+BuildRequires: ghostscript
+BuildRequires: /usr/bin/bibtex8
+BuildRequires: /usr/bin/dvipdfm
+BuildRequires: /usr/bin/fig2dev
+BuildRequires: /usr/bin/lualatex
+BuildRequires: /usr/bin/makeglossaries
+BuildRequires: /usr/bin/mpost
+BuildRequires: tex(beamer.cls)
+BuildRequires: tex(biblatex.sty)
+BuildRequires: tex(bibtopic.sty)
+BuildRequires: tex(epsfig.sty)
+BuildRequires: tex(glossaries.sty)
+BuildRequires: tex(hyperref.sty)
+BuildRequires: tex(index.sty)
+BuildRequires: tex(listings.sty)
+BuildRequires: tex(ltxtable.sty)
+BuildRequires: tex(minitoc.sty)
+BuildRequires: tex(moreverb.sty)
+BuildRequires: tex(multibib.sty)
+BuildRequires: tex(nomencl.sty)
+BuildRequires: tex(ntheorem.sty)
+BuildRequires: tex(pst-node.sty)
+BuildRequires: tex(pst-tools.sty)
+BuildRequires: tex(pstricks.sty)
+BuildRequires: tex(rcs.sty)
+BuildRequires: tex(scrartcl.cls)
 
 Requires: tex(latex)
 
@@ -26,7 +57,9 @@ graphics/graphicx (with automatic conversion between various formats and
 Metapost compilation).
 
 %prep
-%autosetup -n %{srcname}-%{version}
+%autosetup
+# %%pyproject_verify_license needs the PEP 639 format, the value is not changed
+sed -i 's/^license = {text = \(".*"\)}$/license = \1/' pyproject.toml
 
 %generate_buildrequires
 %pyproject_buildrequires
@@ -37,16 +70,44 @@ Metapost compilation).
 %install
 %pyproject_install
 
-%pyproject_save_files rubber
+%pyproject_save_files -l rubber
+
+mkdir -p %{buildroot}%{_infodir}
+mv %{buildroot}%{_pkgdocdir}/rubber.info %{buildroot}%{_infodir}/
+# Same contents as the info, HTML and PDF versions
+rm %{buildroot}%{_pkgdocdir}/rubber.{texi,txt}
+install -p -m 644 NEWS README.md %{buildroot}%{_pkgdocdir}/
+
+%check
+%pyproject_verify_license
+%pyproject_check_import
+cd tests
+# Disabled in upstream CI
+touch cweb-latex/disable graphicx-dotted-files/disable pythontex/disable
+# Not available in Fedora: combine.sty. Avoid a dependency on R: knitr
+touch combine/disable knitr/disable
+ls -d */ | tr -d / | grep -v '^shared$' | xargs -P %{_smp_build_ncpus} -I{} sh -c \
+    './run.sh {} > {}.log 2>&1 && echo "PASS: {}" || { cat {}.log; echo "FAIL: {}"; exit 1; }'
 
 %files -f %{pyproject_files}
-%doc COPYING
+%{_pkgdocdir}/
 %{_bindir}/rubber
 %{_bindir}/rubber-info
 %{_bindir}/rubber-lsmod
 %{_bindir}/rubber-pipe
+%{_infodir}/rubber.info*
+%{_mandir}/man1/rubber*.1*
+%lang(fr) %{_mandir}/fr/man1/rubber*.1*
+%{_datadir}/zsh/site-functions/_rubber
 
 %changelog
+* Sat Dec 26 2026 Sergio Pascual <sergiopr@fedoraproject.org> - 1.6.7-1
+- Update to 1.6.7
+- Use the tarball from GitLab
+- License is GPL-3.0-or-later, verified against the upstream metadata
+- Install man pages, info manual, HTML and PDF documentation and zsh completion
+- Run the upstream tests
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.6.1-16
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

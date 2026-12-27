@@ -1,5 +1,5 @@
 Name:           vdr-epg-daemon
-Version:        1.4.39
+Version:        1.4.41
 Release:        1%{?dist}
 Summary:        A daemon to download EPG data from internet and manage it in a mysql database
 License:        GPL-1.0-or-later AND GPL-2.0-only AND LicenseRef-Callaway-BSD
@@ -125,6 +125,20 @@ mkdir -p %{buildroot}%{_libdir}/mariadb/plugin
 %{vdr_resdir}/epgd/
 
 %changelog
+* Sat Dec 26 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.41-1
+- Update to 1.4.41
+- Added: webif, time of the daily EPG update
+- Change: webif, most settings of the epgd.conf moved to the web interface
+  (imported automatically)
+- Bugfix: pictures were missing while the EPG update was running
+- Bugfix: subtitle was only a copy of the title for many events, now the DVB
+  subtitle is used if available
+
+* Fri Dec 25 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.40-1
+- Update to 1.4.40
+- Added: VPS per channel (channelmap.conf), default for new timers
+ (needs epg2vdr >= 1.2.33)
+
 * Fri Dec 25 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.39-1
 - Update to 1.4.39
 - Added: webif, warning for channels with faulty EPG sources (channelmap.conf)

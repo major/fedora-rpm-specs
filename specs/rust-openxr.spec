@@ -5,7 +5,7 @@
 %global crate openxr
 
 Name:           rust-openxr
-Version:        0.22.0
+Version:        0.23.0
 Release:        %autorelease
 Summary:        High-level, mostly-safe OpenXR bindings
 

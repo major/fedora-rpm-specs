@@ -1,7 +1,7 @@
 # RPM Spec file for sequence
 
 Name:      sequence
-Version:   1.2.1
+Version:   1.2.2
 Release:   %autorelease
 Summary:   Run all executables in a directory in sequence
 License:   Apache-2.0

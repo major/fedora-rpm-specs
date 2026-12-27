@@ -3,8 +3,8 @@
 %global econf_minver 0.8.6
 
 Name:           transactional-update
-Version:        6.2.0
-Release:        2%{?dist}
+Version:        6.2.2
+Release:        1%{?dist}
 Summary:        Transactional Updates with btrfs and snapshots
 
 License:        GPL-2.0-or-later and LGPL-2.1-or-later
@@ -229,6 +229,10 @@ rm -rf %{buildroot}%{_docdir}
 
 
 %changelog
+* Fri Dec 25 2026 Packit <hello@packit.dev> - 6.2.2-1
+- Update to version 6.2.2
+- Resolves: rhbz#2582049
+
 * Thu Nov 05 2026 Shawn W Dunn <sfalken@kalpadesktop.org> - 6.2.0-2
 - Add Patches for compatibility with transactional tooling on Fedora
 

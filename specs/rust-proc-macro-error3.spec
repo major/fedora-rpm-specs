@@ -5,7 +5,7 @@
 %global crate proc-macro-error3
 
 Name:           rust-proc-macro-error3
-Version:        3.1.1
+Version:        3.2.0
 Release:        %autorelease
 Summary:        Almost drop-in replacement to panics in proc-macros
 

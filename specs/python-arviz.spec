@@ -9,6 +9,8 @@ Summary:        Exploratory analysis of Bayesian models
 License:        Apache-2.0
 URL:            https://python.arviz.org/
 Source0:        %{pypi_source}
+# Fix mcse(method="sd") with numba installed and recent NumPy
+Patch:          arviz-mcse-sd-numba.patch
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
@@ -30,7 +32,7 @@ Recommends:  python3dist(ujson)
 %description -n python3-%{srcname} %_description
 
 %prep
-%autosetup -n %{srcname}-%{version}
+%autosetup -p1 -n %{srcname}-%{version}
 
 %generate_buildrequires
 %pyproject_buildrequires

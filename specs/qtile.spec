@@ -152,9 +152,9 @@ ulimit -n 10240 ||:
 %endif
     --backend wayland \
     --deselect \
-        test/shell_scripts/test_repl_server.py::test_repl_server_executes_code
+        test/shell_scripts/test_repl_server.py::test_repl_server_executes_code \
+        test/backend/wayland/test_popup_focus.py::test_grabbing_popup_holds_focus_until_click
 %endif
-
 
 %files
 %doc README.rst

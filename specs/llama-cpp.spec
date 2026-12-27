@@ -1,5 +1,14 @@
+%bcond check 0
+%bcond debug 0
+%bcond dl_backend 1
+%bcond vulkan 1
+%ifarch x86_64
+%bcond rocm 1
+%else
+%bcond rocm 0
+%endif
+
 # run the test suite at build time
-%bcond_with check
 # build the test binaries only when the test suite runs
 %if %{with check}
 %global build_test ON
@@ -7,7 +16,6 @@
 %global build_test OFF
 %endif
 
-%bcond_with debug
 %if %{with debug}
 %global build_type DEBUG
 %else
@@ -15,29 +23,17 @@
 %endif
 
 # use dispatch, dl feature to dynamically pick backend
-%bcond_with dl_backend
 %if %{with dl_backend}
 %global build_dl ON
-%global ggml_backend_dir %{_libdir}/ggml
+%global ggml_backend_dir %{_libdir}/llama.cpp
 %else
 %global build_dl OFF
 %endif
 
-%ifarch x86_64
-%bcond_without rocm
-%else
-%bcond_with rocm
-%endif
-%bcond_without vulkan
-
 %if %{with rocm}
 %global build_hip ON
-%global toolchain rocm
-# hipcc does not support some clang flags
-%global build_cxxflags %(echo %{optflags} | sed -e 's/-fstack-protector-strong/-Xarch_host -fstack-protector-strong/' -e 's/-fcf-protection/-Xarch_host -fcf-protection/' -e 's/-mtls-dialect=gnu2//')
 %else
 %global build_hip OFF
-%global toolchain gcc
 %endif
 # gfx1250 has a problem
 # ggml/src/ggml-cuda/template-instances/../common.cuh:759:18: error:
@@ -46,6 +42,7 @@
 #
 # need our own gpu list, without gfx1250
 %global rocm_gpu_list "gfx9-generic;gfx942;gfx950;gfx10-1-generic;gfx10-3-generic;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150;gfx1151;gfx1152;gfx1153;gfx1170;gfx1171;gfx1200;gfx1201"
+%global _rocm_gpu_list "gfx1100"
 
 %if %{with vulkan}
 %global build_vulkan ON
@@ -106,15 +103,13 @@ BuildRequires:  python3dist(transformers)
 
 %if %{with rocm}
 BuildRequires:  hipblas-devel
+BuildRequires:  rccl-devel
 BuildRequires:  rocblas-devel
 BuildRequires:  rocm-comgr-devel
 BuildRequires:  rocm-hip-devel
 BuildRequires:  rocm-runtime-devel
 BuildRequires:  rocm-rpm-macros
 BuildRequires:  rocminfo
-
-Requires:       hipblas
-Requires:       rocblas
 %endif
 
 %if %{with vulkan}
@@ -124,8 +119,40 @@ BuildRequires:  spirv-headers-devel
 BuildRequires:  vulkan-loader-devel
 %endif
 
+Requires:       %{name}-base%{?_isa} = %{version}-%{release}
+%if %{with rocm}
+Requires:       %{name}-rocm%{?_isa} = %{version}-%{release}
+%endif
+%if %{with vulkan}
+Requires:       %{name}-vulkan%{?_isa} = %{version}-%{release}
+%endif
+
+%package base
+Summary:        Base runtime for llama-cpp
 Requires:       curl
 Recommends:     numactl
+
+%description base
+Core runtime libraries and tools for llama-cpp.
+
+%if %{with rocm}
+%package rocm
+Summary:        ROCm (HIP) backend for llama-cpp
+Requires:       hipblas
+Requires:       rccl
+Requires:       rocblas
+
+%description rocm
+ROCm backend shared library for llama-cpp.
+%endif
+
+%if %{with vulkan}
+%package vulkan
+Summary:        Vulkan backend for llama-cpp
+
+%description vulkan
+Vulkan backend shared library for llama-cpp.
+%endif
 
 %description
 The main goal of llama.cpp is to run the LLaMA model using 4-bit
@@ -190,23 +217,11 @@ sed -i -e 's@add_library(${TARGET}@add_library(${TARGET} STATIC @' tools/server/
 
 %build
 
-%if %{with rocm}
-export HIPCC_COMPILE_FLAGS_APPEND="--offload-compress"
-
-%if %{with check}
-# Building all the gpu's does not make sense
-# Build only the first one
-gpu=`rocm_agent_enumerator | head -n 1`
-%endif
-
-%endif
-
 %cmake \
     -DCMAKE_BUILD_TYPE=%{build_type} \
-%if %{with rocm}
-    -DCMAKE_CXX_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \
-    -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \
-%endif
+    -DCMAKE_HIP_FLAGS="--offload-compress" \
+    -DCMAKE_HIP_FLAGS_DEBUG="-O0 -g -Xarch_device -O3 -Xarch_device -g0" \
+    -DCMAKE_HIP_FLAGS_RELWITHDEBINFO="-O2 -g -DNDEBUG -Xarch_device -O3 -Xarch_device -g0" \
     -DCMAKE_INSTALL_LIBDIR=%{_lib} \
     -DCMAKE_SKIP_RPATH=ON \
     -DGGML_AMX_TILE=%{build_dl} \
@@ -226,14 +241,11 @@ gpu=`rocm_agent_enumerator | head -n 1`
     -DGGML_F16C=%{build_dl} \
     -DGGML_FMA=%{build_dl} \
     -DGGML_HIP=%{build_hip} \
+    -DGGML_HIP_RCCL=%{build_hip} \
     -DGGML_OPENMP=OFF \
     -DGGML_VULKAN=%{build_vulkan} \
     -DGGML_VULKAN_SHADERC_SYSTEM=ON \
-%if %{with check}
-    -DGPU_TARGETS=${gpu} \
-%else
     -DGPU_TARGETS=%{rocm_gpu_list} \
-%endif
     -DLLAMA_BUILD_EXAMPLES=OFF \
     -DLLAMA_BUILD_IS_DEV=OFF \
     -DLLAMA_BUILD_TESTS=%{build_test} \
@@ -245,8 +257,6 @@ gpu=`rocm_agent_enumerator | head -n 1`
 
 %install
 %cmake_install
-
-rm -rf %{buildroot}%{_libdir}/libggml_shared.*
 
 # Static libraries are used in build, do not package them
 rm -rf %{buildroot}%{_libdir}/lib*.a
@@ -261,6 +271,9 @@ rm -rf %{buildroot}%{_bindir}/test-*
 
 %files
 %license LICENSE
+%doc README.md
+
+%files base
 %{_libdir}/libllama.so.*
 %{_libdir}/libllama-common.so.*
 %{_libdir}/libmtmd.so.*
@@ -282,15 +295,28 @@ rm -rf %{buildroot}%{_bindir}/test-*
 %{_bindir}/llama-tokenize
 %{_bindir}/llama-tts
 %if %{with dl_backend}
-%dir %{_libdir}/ggml
+%dir %{_libdir}/llama.cpp
+%{_libdir}/llama.cpp/libggml-cpu-*.so
 %else
 %{_bindir}/llama-cvector-generator
 %{_bindir}/llama-export-lora
 %{_libdir}/libggml-cpu.so.*
+%endif
+
 %if %{with rocm}
+%files rocm
+%if %{with dl_backend}
+%{_libdir}/llama.cpp/libggml-hip.so
+%else
 %{_libdir}/libggml-hip.so.*
 %endif
+%endif
+
 %if %{with vulkan}
+%files vulkan
+%if %{with dl_backend}
+%{_libdir}/llama.cpp/libggml-vulkan.so
+%else
 %{_libdir}/libggml-vulkan.so.*
 %endif
 %endif
@@ -298,7 +324,6 @@ rm -rf %{buildroot}%{_bindir}/test-*
 %files devel
 %dir %{_libdir}/cmake/llama
 %dir %{_libdir}/cmake/ggml
-%doc README.md
 %{_includedir}/gguf.h
 %{_includedir}/ggml*.h
 %{_includedir}/llama*.h
@@ -311,9 +336,7 @@ rm -rf %{buildroot}%{_bindir}/test-*
 %{_libdir}/cmake/llama/*.cmake
 %{_libdir}/cmake/ggml/*.cmake
 %{_libdir}/pkgconfig/llama.pc
-%if %{with dl_backend}
-%{_libdir}/ggml/libggml-*.so
-%else
+%if %{without dl_backend}
 %{_libdir}/libggml-cpu.so
 %if %{with rocm}
 %{_libdir}/libggml-hip.so

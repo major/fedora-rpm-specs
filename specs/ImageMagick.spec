@@ -13,8 +13,8 @@
 
 Name:           ImageMagick
 Epoch:          1
-Version:        7.1.2.38
-Release:        2%{?dist}
+Version:        7.1.2.39
+Release:        1%{?dist}
 Summary:        An X application for displaying and manipulating images
 
 %global VER %(foo=%{version}; echo ${foo:0:5})
@@ -28,8 +28,6 @@ Source0:        https://download.imagemagick.org/archive/%{name}-%{VER}-%{Patchl
 Source1:        https://download.imagemagick.org/archive/%{name}-%{VER}-%{Patchlevel}.tar.xz.asc
 Source2:        ImageMagick.keyring
 
-# Allow rounding noise when comparing unselected channels in the Magick++ test.
-Patch0:         %{name}-guided-filter-channel-tolerance.patch
 
 BuildRequires:  pkgconfig(bzip2)
 BuildRequires:  pkgconfig(freetype2)
@@ -384,6 +382,8 @@ fi
 %check
 %if %{with tests}
 export LD_LIBRARY_PATH=%{buildroot}/%{_libdir}
+# The date:modify regression test requires timestamps suppressed by SOURCE_DATE_EPOCH.
+unset SOURCE_DATE_EPOCH
 if %make_build check; then
     :
 else
@@ -477,6 +477,11 @@ rm PerlMagick/demo/Generic.ttf
 %endif
 
 %changelog
+* Sat Dec 26 2026 Packit <hello@packit.dev> - 1:7.1.2.39-1
+- Update to version 7.1.2.39
+- Drop the guidedFilter test patch superseded by upstream channel comparisons
+- Resolves: rhbz#2606496
+
 * Mon Dec 14 2026 Luya tshimbalanga <luya@fedoraproject.org> - 1:7.1.2.38-2
 - Use LICENSE.md, which replaces LICENSE in the upstream source archive
 - Retain the separate Magick++ license

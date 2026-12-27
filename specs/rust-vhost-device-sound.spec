@@ -15,6 +15,9 @@ Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * relax alsa crate dependency to allow v0.10 available in Fedora
 # * relax gstreamer crate dependencies to allow both v0.24 and v0.25
+# * relax rstest crate dependency to allow through 0.29: downstream-only because
+#   upstream has already updated to 0.28 in commit d6c7e62 and to 0.29 in commit
+#   ff9c679
 Patch:          vhost-device-sound-fix-metadata.diff
 
 %if %{with bundled_rust_deps}
