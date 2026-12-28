@@ -1,5 +1,5 @@
 Name:		cqrlog
-Version:	3.4.0
+Version:	4.0.0
 Release:	1%{?dist}
 Summary:	An amateur radio contact logging program
 
@@ -11,7 +11,6 @@ Source0:	https://github.com/ok2cqr/cqrlog/archive/v%{version}/%{name}-%{version}
 # Fixes arm builds, translation improvements, and other bug fixes.
 Patch0:         cqrlog-install.patch
 Patch1:         cqrlog-desktop.patch
-Patch2:         cqrlog-clublog.patch
 
 ExclusiveArch:  %{fpc_arches}
 
@@ -97,6 +96,9 @@ appstream-util validate-relax --nonet \
 
 
 %changelog
+* Sun Dec 27 2026 Steven A. Falco <stevenfalco@gmail.com> - 4.0.0-1
+- Update to 4.0.0
+
 * Sat Nov 21 2026 Steven A. Falco <stevenfalco@gmail.com> - 3.4.0-1
 - Update to 3.4.0
 

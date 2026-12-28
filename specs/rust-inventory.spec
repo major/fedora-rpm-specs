@@ -5,7 +5,7 @@
 %global crate inventory
 
 Name:           rust-inventory
-Version:        0.3.25
+Version:        0.3.29
 Release:        %autorelease
 Summary:        Typed distributed plugin registration
 

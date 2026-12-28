@@ -1,7 +1,7 @@
-%global	mainver		1.19.8
+%global	mainver		1.20.0
 #%%global	prever		.rc4
 
-%global	baserelease		2
+%global	baserelease		1
 %global	prerpmver		%(echo "%{?prever}" | sed -e 's|\\.||g')
 
 %global	gem_name	nokogiri
@@ -298,6 +298,9 @@ popd
 %doc	%{gem_dir}/doc/%{gem_name}-%{mainver}%{?prever}/
 
 %changelog
+* Sun Dec 27 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 1.20.0-1
+- 1.20.0
+
 * Thu Dec 24 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 1.19.8-2
 - 1.19.8
 - Fixes GHSA-97cj-rgxw-wmf7 (This is jruby so Fedora is not affected)

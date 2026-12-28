@@ -29,6 +29,9 @@ Patch:          Use-system-stb-glm.patch
 # https://github.com/ValveSoftware/gamescope/commit/9d5e2bb5a1cbfabcaaf5a29bb27bb8071ec1db1e
 # (rebased without the subprojects/vkroots submodule bump)
 Patch:          layer-update-vkroots-to-1.4.335.patch
+# Build against OpenVR 2.18.4:
+# https://github.com/ValveSoftware/gamescope/pull/2627
+Patch:          %{url}/commit/6fc797004c4524041cc2dcb996eb9c8cdf956f20.patch#/OpenVR-2.18.4-mouse-event-renames.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc

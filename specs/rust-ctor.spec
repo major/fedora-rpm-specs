@@ -7,7 +7,7 @@
 %global crate ctor
 
 Name:           rust-ctor
-Version:        1.0.14
+Version:        1.0.15
 Release:        %autorelease
 Summary:        Global, no_std-compatible constructors for all platforms that run before main
 

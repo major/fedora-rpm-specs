@@ -1,5 +1,5 @@
 Name:           python-binary-manager
-Version:        0.5.0
+Version:        0.6.0
 Release:        %autorelease
 Summary:        Binman firmware-packaging tool
 

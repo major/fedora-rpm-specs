@@ -86,6 +86,7 @@ find . -iname "*.cpp" -exec chmod a-x "{}" \;
 %build
 %cmake \
 	-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+	-DBUILD_SHARED_LIBS=OFF \
 	-DWITH_SERVER=ON \
 	-DTEST=ON
 

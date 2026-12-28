@@ -1,6 +1,6 @@
 %global         pypi_name       tinygrad
 %global         forgeurl        https://github.com/tinygrad/tinygrad
-Version:        0.14.0
+Version:        0.15.0
 %forgemeta
 
 Name:           python-%{pypi_name}
@@ -96,6 +96,9 @@ PYTHON=1 SKIP_SLOW_TEST=1 %python3 -m pytest \
 %doc examples
 
 %changelog
+* Sun Dec 27 2026 Peter Robinson <pbrobinson@fedoraproject.org> - 0.15.0-1
+- Update to 0.15.0
+
 * Tue Aug 25 2026 Peter Robinson <pbrobinson@fedoraproject.org> - 0.14.0-1
 - Update to 0.14.0
 

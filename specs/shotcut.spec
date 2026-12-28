@@ -3,8 +3,8 @@
 %global __requires_exclude ^libCuteLogger\\.so
 
 Name:           shotcut
-Version:        26.11.15
-Release:        2%{?dist}
+Version:        26.12.26
+Release:        1%{?dist}
 Summary:        A free, open source, cross-platform video editor
 # Main code is GPLv3+
 License:        GPL-3.0-or-later AND LGPL-2.1-only AND Apache-2.0 AND MIT
@@ -243,6 +243,9 @@ appstream-util validate-relax --nonet %{buildroot}/%{_metainfodir}/%{org_name_sh
 %doc doc
 
 %changelog
+* Sun Dec 27 2026 Martin Gansser <martinkg@fedoraproject.org> - 26.12.26-1
+- Update to version 26.12.26
+
 * Wed Dec 09 2026 Jan Grulich <jgrulich@redhat.com> - 26.11.15-2
 - Rebuild (qt6)
 

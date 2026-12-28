@@ -8,7 +8,7 @@ Name: redhat-rpm-config
 # If the branches haven't diverged yet, keep the Fedora release number from
 # the older branch. When the branch diverges, bump the Version to the Fedora
 # release number.
-Version: 345
+Version: 346
 Release: %autorelease
 # config.guess, config.sub are GPL-3.0-or-later WITH Autoconf-exception-generic
 License: GPL-1.0-or-later AND GPL-2.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic
@@ -54,6 +54,7 @@ Source156: macros.vpath
 Source157: macros.shell-completions
 Source158: macros.rpmautospec
 Source159: macros.ml
+Source160: macros.autotools-buildsystem
 
 # Build policy scripts
 # this comes from https://github.com/rpm-software-management/rpm/pull/344
@@ -256,6 +257,7 @@ install -p -m 644 -t %{buildroot}%{_rpmluadir}/fedora common.lua
 %{rrcdir}/rpmrc
 %{_fileattrsdir}/*.attr
 %{_rpmconfigdir}/macros.d/macros.*-srpm
+%{_rpmconfigdir}/macros.d/macros.autotools-buildsystem
 %{_rpmconfigdir}/macros.d/macros.build-constraints
 %{_rpmconfigdir}/macros.d/macros.dwz
 %{_rpmconfigdir}/macros.d/macros.fedora-misc

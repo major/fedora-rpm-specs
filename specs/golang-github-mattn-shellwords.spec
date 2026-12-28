@@ -9,7 +9,7 @@
 
 # https://github.com/mattn/go-shellwords
 %global goipath         github.com/mattn/go-shellwords
-Version:                1.0.17
+Version:                1.0.18
 
 %gometa -L
 
@@ -26,7 +26,6 @@ Summary:        Parse line as shell words
 License:        MIT
 URL:            %{gourl}
 Source:         %{gosource}
-Patch:          https://github.com/mattn/go-shellwords/pull/95.patch
 
 %description %{common_description}
 

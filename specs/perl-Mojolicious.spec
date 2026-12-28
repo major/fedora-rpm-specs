@@ -1,5 +1,5 @@
 Name:           perl-Mojolicious
-Version:        9.55
+Version:        9.56
 Release:        1%{?dist}
 Summary:        A next generation web framework for Perl
 License:        Artistic-2.0
@@ -142,6 +142,9 @@ a new attempt at implementing this idea using state of the art technology.
 %{_mandir}/man3/Test::Mojo*
 
 %changelog
+* Sun Dec 27 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 9.56-1
+- Update to 9.56
+
 * Sun Dec 13 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 9.55-1
 - Update to 9.55
 

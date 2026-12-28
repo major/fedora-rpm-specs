@@ -1,7 +1,7 @@
 %global realname meck
 
 Name:		erlang-%{realname}
-Version:	1.2.2
+Version:	1.2.3
 Release:	%autorelease
 BuildArch:	noarch
 Summary:	A mocking library for Erlang

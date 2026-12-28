@@ -5,7 +5,7 @@
 %global crate jobserver
 
 Name:           rust-jobserver
-Version:        0.1.35
+Version:        0.1.36
 Release:        %autorelease
 Summary:        Implementation of the GNU Make jobserver for Rust
 

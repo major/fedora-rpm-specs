@@ -1,16 +1,11 @@
-# Upstream has not tagged a release since 2014; the snapshot has memory-safety fixes
-%global commit 9d50ae5ea2cdeef3b75146c621ec7b26e2e3642f
-%global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20260919
-
 Name:		json-parser
-Version:	1.1.0^%{commitdate}git%{shortcommit}
+Version:	1.1.1
 Release:	%autorelease
 Summary:	Very low footprint JSON parser written in portable ANSI C
 
 License:	BSD-2-Clause
 URL:		https://github.com/json-parser/json-parser
-Source0:	%{url}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
+Source0:	%{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires:	gcc
 BuildRequires:	automake
@@ -27,7 +22,7 @@ Requires:	%{name}%{?_isa} = %{version}-%{release}
 Files needed to develop applications with Very low footprint JSON parser
 
 %prep
-%autosetup -n %{name}-%{commit}
+%autosetup
 
 %conf
 autoreconf -vfi

@@ -1,5 +1,5 @@
 Name:             umockdev
-Version:          0.20.0
+Version:          0.21.0
 Release:          1%{?dist}
 Summary:          Mock hardware devices
 
@@ -75,6 +75,12 @@ rm -rf $RPM_BUILD_ROOT/%{_datadir}/doc/umockdev
 %{_datadir}/vala/vapi/umockdev-1.0.vapi
 
 %changelog
+* Sun Dec 27 2026 Packit <hello@packit.dev> - 0.21.0-1
+- preload: Resolve all libc functions at load time to avoid dlsym() deadlocks with library constructors
+- preload: Lots of *at() with dirfd and stat*() fixes, also for symlinks
+- Drop obsolete code and compatibility hacks for EOL distributions and Python 2
+- Fix testbed with symlinked $TMPDIR
+
 * Thu Nov 19 2026 Packit <hello@packit.dev> - 0.20.0-1
 - preload: Keep emulating devices on dup()ed fds (Thanks Matthew Kosarek)
 - preload: Emulate devices opened with openat() and an absolute path

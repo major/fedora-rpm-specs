@@ -18,7 +18,7 @@
 
 # https://github.com/gohugoio/hugo
 %global goipath         github.com/gohugoio/hugo
-Version:                0.172.4
+Version:                0.173.2
 
 %gometa -L -f
 
@@ -34,9 +34,6 @@ Source0:        %{gosource}
 Source1:        %{archivename}-vendor.tar.bz2
 Source2:        go-vendor-tools.toml
 
-# Avoid x/sys syscall trampoline crashes with external PIE linking on ppc64le.
-Patch0:         0001-unix-linux-revert-ppc64x-syscall-assembly-wrapper.patch
-
 BuildRequires:  go-vendor-tools
 BuildRequires:  gcc
 # Hugo 0.166.0 and later declare "go 1.27.0" in go.mod.
@@ -48,10 +45,6 @@ The world’s fastest framework for building websites.
 %prep
 %goprep
 tar -xf %{S:1}
-
-%ifarch ppc64le
-%patch -P 0 -p1
-%endif
 
 %generate_buildrequires
 %go_vendor_license_buildrequires -c %{S:2}
@@ -86,11 +79,22 @@ install -m 0755 -vp %{gobuilddir}/bin/hugo %{buildroot}%{_bindir}/
     -s TestGetRemoteHead
     -s TestGetRemoteResponseHeaders
     -s TestVimeoShortcode
-    -s TestPagesFromGoTmplAsciiDocAndSimilar
 }
 # internal/warpc: fails on ppc64le.
-# resources/images: fails due to timeout on riscv.
-%gocheck2 -F -d internal/warpc -d resources/images %{ignores}
+%ifarch ppc64le
+%gocheck2 -F -d internal/warpc %{ignores}
+%endif
+# resources/images: fails due to timeout on riscv64.
+%ifarch riscv64
+%gocheck2 -F -d resources/images %{ignores}
+%endif
+# Two AVIF tests hit the decode timeout on s390x in Koji task 153818682.
+%ifarch s390x
+%gocheck2 -F %{ignores} -s TestAvifColorPropertyPreservation -s TestAvifBasic
+%endif
+%ifnarch ppc64le riscv64 s390x
+%gocheck2 -F %{ignores}
+%endif
 %endif
 
 %files -f %{go_vendor_license_filelist}

@@ -50,6 +50,7 @@ Summary:        %{summary}
 %pyproject_save_files -l upath
 
 %check
+%pyproject_verify_license
 %pytest -ra -m 'not network'
 
 %files -n python3-universal-pathlib -f %{pyproject_files}

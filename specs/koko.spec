@@ -69,9 +69,9 @@ Obsoletes:     %{name}-devel < 24.01.80
 %prep
 %autosetup -p1
 # Copying these to src dir as per https://invent.kde.org/graphics/koko/-/blob/master/README.md Packaging section.
-cp %{_topdir}/SOURCES/cities1000.zip src/
-cp %{_topdir}/SOURCES/admin1CodesASCII.txt src/
-cp %{_topdir}/SOURCES/admin2Codes.txt src/
+cp %{SOURCE1} src/
+cp %{SOURCE2} src/
+cp %{SOURCE3} src/
 
 %build
 %cmake_kf6

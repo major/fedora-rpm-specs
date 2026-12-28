@@ -6,7 +6,7 @@
 %endif
 
 Name:           perl-PPI
-Version:        1.296
+Version:        1.298
 Release:        1%{?dist}
 Summary:        Parse, Analyze and Manipulate Perl
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -49,6 +49,7 @@ BuildRequires:  perl(B)
 BuildRequires:  perl(Class::Inspector) >= 1.22
 BuildRequires:  perl(CPAN::Meta) >= 2.120900
 BuildRequires:  perl(Cwd)
+BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(Encode)
 BuildRequires:  perl(File::Copy)
 BuildRequires:  perl(File::Spec::Functions)
@@ -102,6 +103,28 @@ make test
 %{_mandir}/man3/PPI*.3*
 
 %changelog
+* Sun Dec 27 2026 Paul Howarth <paul@city-fan.org> - 1.298-1
+- Update to 1.298
+  - Fix misparse of v1 as a version string before => and as a hash subscript,
+    as in ( v1 => 1 ) and $h{v1} (GH#482)
+  - Fix misparse of a lone _ as the stat filehandle outside filetests, stat and
+    lstat ( _ => 1, $h{_}, sub _ and _("text") )
+  - Fix misparse of a comment between a quote operator and its delimiter, or
+    between the two parts of s and tr (GH#126, GH#487)
+  - Parse <...> as a readline or glob after a builtin that takes an operand and
+    after an operator, as in unlink <tmp/*> and $ok ? <$f>, instead of as
+    comparisons that can swallow the next statements
+  - Fix misparse of / after a statement block as a division, as in { 1 } /x/
+    and grep { 1 } /x/ (GH#67)
+  - Fix misparse of * after a term as a glob, as in length($k)*length($k)
+  - Fix misparse of punctuation variables in braces, like ${$}, @{+} and %%{-},
+    as a cast and a block (GH#452)
+  - Canonical and symbol give such variables their plain name, like $$ for
+    ${ $ }
+  - Fix complete dying with "CODE INCOMPLETE" when the last statement is a for,
+    foreach, while, until or try statement or a bare block (GH#477); a try
+    statement without a catch is not complete
+
 * Sun Dec 20 2026 Paul Howarth <paul@city-fan.org> - 1.296-1
 - Update to 1.296
   - Fix misparse of - after a term as a negative number, as in length($x)-1 or

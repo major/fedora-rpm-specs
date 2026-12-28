@@ -1,9 +1,9 @@
 Name:           perl-MooX-Cmd
-Version:        1.001
+Version:        1.002
 Release:        1%{?dist}
 Summary:        Giving an easy Moo style way to make command organized CLI apps
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
-URL:            https://metacpan.org/release/MooX-Cmd
+URL:            https://metacpan.org/dist/MooX-Cmd
 Source0:        https://cpan.metacpan.org/authors/id/G/GE/GETTY/MooX-Cmd-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  make
@@ -87,6 +87,9 @@ instantiated.
 %{_mandir}/man3/MooX*
 
 %changelog
+* Sun Dec 27 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 1.002-1
+- Update to 1.002
+
 * Sun Nov 29 2026 Emmanuel Seyman <emmanuel@seyman.fr> - 1.001-1
 - Update to 1.001
 

@@ -71,12 +71,15 @@ Patch8:        0008-Fedora-Use-serde_with-3.16.1.patch
 Patch9:         0009-Fedora-user-serial_test-3.patch
 # * use sev 8 (Fedora ships 8; upstream requires 7.1)
 Patch10:        0010-Fedora-use-sev-8.patch
-# * use rstest 0.26 (Fedora ships 0.26; upstream requires 0.28)
-Patch11:        0011-Fedora-use-rstest-0.26.patch
+# * use rstest 0.26 (Fedora ships 0.26; upstream requires 0.28);
+#   allow through 0.29
+Patch11:        0011-Fedora-use-rstest-0.26-allow-through-0.29.patch
 # * use iocuddle 0.1.0 (Fedora ships 0.1.0; upstream requires 0.4.0)
 Patch12:        0012-Fedora-use-iocuddle-0.1.0.patch
 # * Fix ResourceUri::new - strip leading `/`
 Patch13:        0013-resource-uri-Fix-leading-in-new.patch
+# * Enable tpm-attester for non-confidential machines with TPM
+Patch14:        0014-Fedora-enable-tpm-attester.patch
 
 ExclusiveArch:  x86_64
 BuildRequires:  cargo-rpm-macros >= 24

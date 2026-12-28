@@ -7,7 +7,7 @@
 %global crate onefetch
 
 Name:           rust-onefetch
-Version:        3.5.0
+Version:        3.6.0
 Release:        %autorelease
 Summary:        Command-line Git information tool
 
@@ -32,6 +32,8 @@ Patch:          onefetch-fix-metadata-auto.diff
 #   https://github.com/Byron/gitoxide/discussions/900.
 # * Allow older rstest 0.26 for now (upstream wants 0.29):
 #   https://bugzilla.redhat.com/show_bug.cgi?id=2529211
+# * Allow slightly older rustix 1.1.6 for now (eager dependabot bump):
+#   https://bugzilla.redhat.com/show_bug.cgi?id=2604662
 Patch:          onefetch-fix-metadata.diff
 # * Revert the source-code change for gix 0.86+
 # * This allows us to temporarily keep using gix 0.85.

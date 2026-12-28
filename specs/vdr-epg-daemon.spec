@@ -1,5 +1,5 @@
 Name:           vdr-epg-daemon
-Version:        1.4.41
+Version:        1.4.42
 Release:        1%{?dist}
 Summary:        A daemon to download EPG data from internet and manage it in a mysql database
 License:        GPL-1.0-or-later AND GPL-2.0-only AND LicenseRef-Callaway-BSD
@@ -125,6 +125,18 @@ mkdir -p %{buildroot}%{_libdir}/mariadb/plugin
 %{vdr_resdir}/epgd/
 
 %changelog
+* Sun Dec 27 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.42-1
+- Update to 1.4.42
+- Change: webif, only the login is shown as long as not logged in
+  (if login is required)
+- Change: webif, channels, VDRs and pictures only with login
+  (if login is required)
+- Bugfix: epghttpd, files outside of the web directory could be read without
+  login
+- Bugfix: epghttpd, crash on invalid session in the url
+- Removed: options HttpUser and HttpPass of the epgd.conf, use the login of the
+  web interface instead
+
 * Sat Dec 26 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.41-1
 - Update to 1.4.41
 - Added: webif, time of the daily EPG update

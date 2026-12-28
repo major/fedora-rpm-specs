@@ -47,7 +47,7 @@
 %global dbus_python_version 0.83.0
 
 Name:           ibus
-Version:        1.5.35
+Version:        1.5.36~alpha1
 # https://github.com/fedora-infra/rpmautospec/issues/101
 Release:        2%{?dist}
 Summary:        Intelligent Input Bus for Linux OS
@@ -58,7 +58,6 @@ Source1:        https://github.com/ibus/%name/releases/download/%{source_version
 Source2:        %{name}-xinput
 Source3:        %{name}.conf.5
 # Patch:          %%{name}-HEAD.patch
-Patch:          %{name}-HEAD.patch
 # Under testing #1349148 #1385349 #1350291 #1406699 #1432252 #1601577
 Patch:          %{name}-1385349-segv-bus-proxy.patch
 
@@ -552,6 +551,9 @@ dconf update || :
 %{_datadir}/installed-tests/ibus
 
 %changelog
+* Sun Dec 27 2026 Takao Fujiwara <tfujiwar@redhat.com> - 1.5.36~alpha1-1
+- Bump to 1.5.36-alpha1
+
 * Thu Nov 12 2026 Takao Fujiwara <tfujiwar@redhat.com> - 1.5.35-2
 - Fix gsettings in ibus-desktop-testing in Fedora 45
 - Fix typo in po/Makevars

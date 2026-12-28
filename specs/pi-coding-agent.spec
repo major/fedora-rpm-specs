@@ -1,7 +1,7 @@
 %global npm_name @earendil-works/pi-coding-agent
 
 Name:           pi-coding-agent
-Version:        1.1.0
+Version:        1.12.0
 Release:        %autorelease
 Summary:        An open source coding agent
 
@@ -12,15 +12,25 @@ License:        MIT AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND
 #
 # see license-checker.txt for a breakdown of the depend projects
 URL:            https://github.com/earendil-works/pi
-# npm pack @earendil-works/pi-coding-agent
+# ./fetch.py <version>
+#   (npm pack + strip per exclude.json + deterministic repack; the
+#    plain-named tarball is the modified Source0, the registry original is
+#    kept alongside as -original.tgz for reference)
+# output is in fetch_work_dir
 Source0:        earendil-works-pi-coding-agent-%{version}.tgz
-# nodejs-packaging-bundler @earendil-works/pi-coding-agent <version>
+# cd fetch_work_dir
+# nodejs-packaging-bundler @earendil-works/pi-coding-agent <version> \
+#   earendil-works-pi-coding-agent-<version>.tgz
 Source1:        @earendil-works-pi-coding-agent-%{version}-nm-prod.tgz
 Source2:        @earendil-works-pi-coding-agent-%{version}-bundled-licenses.txt
 
 # npm i -g license-checker
 # (in installed rpm dir run) license-checker 
 Source10:       license-checker.txt
+# The fetch script and what part of pi package we exclude
+Source11:       fetch.py
+Source12:       exclude.json
+
 
 BuildArch:      noarch
 ExclusiveArch:  x86_64 aarch64

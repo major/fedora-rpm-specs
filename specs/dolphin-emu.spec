@@ -9,7 +9,7 @@
 #My best guess is that bochs is 2.6.6, as dolphin does not specify
 %global bochs_version 2.6.6
 %global FatFs_version 0.14b
-%global imgui_version 1.93.0
+%global imgui_version 1.93.1
 %global implot_version 0.17
 %global mbedtls_version 2.28.10
 %global soundtouch_version 2.3.2
@@ -23,7 +23,7 @@
 %endif
 
 Name:           dolphin-emu
-Version:        2609b
+Version:        2612
 Release:        %autorelease
 Summary:        GameCube / Wii / Triforce Emulator
 

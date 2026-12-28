@@ -11,24 +11,28 @@
 %bcond jailer   %{lua:print(rpm.expand("%{?cargo_target}"):find("musl") or 0)}
 
 Name:           firecracker
-Version:        1.13.1
-Release:        3%{?dist}
+Version:        1.19.0
+Release:        1%{?dist}
 
 Summary:        Secure and fast microVMs for serverless computing
-SourceLicense:  Apache-2.0
-License:        Apache-2.0 AND (Apache-2.0 OR BSD-2-Clause OR MIT) AND (Apache-2.0 OR BSL-1.0) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND BSD-3-Clause AND MIT AND (MIT OR Unlicense) AND Unicode-3.0 AND Unicode-DFS-2016
+SourceLicense:  Apache-2.0 AND (Apache-2.0 OR MIT)
+License:        Apache-2.0 AND BSD-3-Clause AND ISC AND MIT AND Unicode-3.0 AND Unicode-DFS-2016 AND (0BSD OR Apache-2.0 OR MIT) AND (Apache-2.0 OR BSD-2-Clause OR MIT) AND (Apache-2.0 OR ISC OR MIT-0) AND (Apache-2.0 OR MIT OR Zlib) AND (Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT) AND (MIT OR Unlicense)
 URL:            https://firecracker-microvm.github.io/
 
 Source0:        https://github.com/firecracker-microvm/firecracker/archive/v%{version}/%{name}-%{version}.tar.gz
 
 # Bundle forked versions of existing crates to avoid conflicts with upstreams.
-Source1:        https://github.com/firecracker-microvm/micro-http/archive/98d85677ba603d16c40103c09059b54c38d71825/micro_http-98d8567.tar.gz
-Provides:       bundled(crate(micro_http)) = 0.1.0^git98d8567
+Source1:        https://github.com/firecracker-microvm/micro-http/archive/0fa811772ef02d99604c580b8ef4c21072792759/micro_http-0fa8117.tar.gz
+Provides:       bundled(crate(micro_http)) = 0.1.0^git0fa8117
+
+# Bundle crates that shouldn't be packaged/encouraged due to unsound code.
+Source2:        https://crates.io/api/v1/crates/bitcode/0.6.9/download#/bitcode-0.6.9.crate
+Provides:       bundled(crate(bitcode)) = 0.6.9
+Source3:        bitcode-0.6.9-dependencies.patch
 
 # Edit crate dependencies to track what is packaged in Fedora.
-Patch:          %{name}-1.13.1-remove-aws-lc-rs.patch
-Patch:          %{name}-1.13.0-remove-criterion.patch
-Patch:          %{name}-1.13.0-remove-device_tree.patch
+Patch:          %{name}-1.19.0-remove-criterion.patch
+Patch:          %{name}-1.19.0-remove-device_tree.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 BuildRequires:  libseccomp-devel
@@ -54,7 +58,9 @@ release.  It is not production ready without additional sandboxing.}
 %autosetup -p1
 mkdir forks
 tar --transform='s,^[^/]*,micro_http,' -C forks -xzf %{SOURCE1}
-sed -i -e 's,^\(micro_http\) = .*,\1 = { path = "../../forks/\1" },' src/*/Cargo.toml
+tar --transform='s,^[^/]*,bitcode,' -C forks -xzf %{SOURCE2}
+sed -i -e 's,^\(bitcode\|micro_http\) = .*,\1 = { path = "../../forks/\1" },' src/*/Cargo.toml
+patch -p1 -d forks/bitcode < %{SOURCE3}
 %cargo_prep
 
 %generate_buildrequires
@@ -97,6 +103,9 @@ done
 
 
 %changelog
+* Wed Dec 16 2026 David Michael <fedora.dm0@gmail.com> - 1.19.0-1
+- Update to the 1.19.0 release.
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.13.1-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,5 +1,5 @@
 Name:           python-typer
-Version:        0.29.5
+Version:        0.30.1
 Release:        %autorelease
 Summary:        Build great CLIs; easy to code; based on Python type hints
 
@@ -61,6 +61,8 @@ BuildArch:      noarch
 # remove upper bounds, as we must try to make do with what we have.
 BuildRequires:  %{py3_dist pytest}
 BuildRequires:  %{py3_dist pytest-xdist}
+# test_email_and_password, test_invalid_email
+BuildRequires:  %{py3_dist pydantic[email]}
 
 %global common_description %{expand:
 Typer is a library for building CLI applications that users will love using and

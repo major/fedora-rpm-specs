@@ -1,12 +1,12 @@
 Name:           ssh-audit
-Version:        3.9.0
-Release:        2%{?dist}
+Version:        4.0.0
+Release:        1%{?dist}
 Summary:        An SSH server & client configuration security auditing tool
 
 License:        MIT
 URL:            https://github.com/jtesta/ssh-audit
-Source:         %{url}/releases/download/v%{version}/v%{version}.tar.gz
-Source:         %{url}/releases/download/v%{version}/v%{version}.tar.gz.sig
+Source:         %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
+Source:         %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz.sig
 # Ideally this would be hosted not next to the sources, but, I cannot find one
 Source:         %{url}/releases/download/v%{version}/jtesta_2026-2029.asc
 
@@ -41,6 +41,8 @@ sed -i -e '1{\@^#!/usr/bin/env python@d}' src/ssh_audit/ssh_audit.py
 install -t %{buildroot}%{_mandir}/man1 -Dpm 0644 ssh-audit.1
 
 %check
+%pyproject_check_import
+
 # Upstream uses tox, but doesn't have definitions for py3.12 yet
 %pytest
 
@@ -50,6 +52,9 @@ install -t %{buildroot}%{_mandir}/man1 -Dpm 0644 ssh-audit.1
 %{_bindir}/ssh-audit
 
 %changelog
+* Sun Dec 27 2026 Mikel Olasagasti Uranga <mikel@olasagasti.info> - 4.0.0-1
+- Update to v4.0.0 rhbz#2606502
+
 * Mon Dec 14 2026 Jakub Jelen <jjelen@redhat.com> - 3.9.0-2
 - Verify upstream source signatures with openpgpverify
 

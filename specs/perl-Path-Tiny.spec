@@ -6,8 +6,8 @@
 %endif
 
 Name:		perl-Path-Tiny
-Version:	0.150
-Release:	4%{?dist}
+Version:	0.152
+Release:	1%{?dist}
 Summary:	File path utility
 License:	Apache-2.0
 URL:		https://metacpan.org/release/Path-Tiny
@@ -120,6 +120,10 @@ make test
 %{_mandir}/man3/Path::Tiny.3*
 
 %changelog
+* Sun Dec 27 2026 Paul Howarth <paul@city-fan.org> - 0.152-1
+- Update to 0.152
+  - Handle raw slurp/spew on files > 2 GB
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.150-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

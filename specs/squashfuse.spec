@@ -1,5 +1,5 @@
 Name:     squashfuse
-Version:  0.6.5
+Version:  0.6.6
 Release:  %autorelease
 Summary:  FUSE filesystem to mount squashfs archives
 

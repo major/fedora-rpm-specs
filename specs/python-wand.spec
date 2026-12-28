@@ -1,5 +1,5 @@
 Name:           python-wand
-Version:        0.7.2
+Version:        0.7.4
 Release:        %autorelease
 Summary:        Ctypes-based simple MagickWand API binding for Python
 

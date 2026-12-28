@@ -2,7 +2,7 @@
 
 Name: rubygem-%{gem_name}
 Version: 2.6.1
-Release: 7%{?dist}
+Release: 8%{?dist}
 Summary: Mocking and stubbing library
 License: Ruby OR BSD-2-Clause OR MIT
 URL: https://mocha.jamesmead.org
@@ -16,6 +16,10 @@ Patch0: rubygem-mocha-2.6.1-Support-single-quote-instead-of-backtick-for-Ruby-3.
 # Use URI instead of CGI for ruby3_5
 # https://github.com/freerange/mocha/pull/755
 Patch1: mocha-pr755-replace-CGI-with-URI.patch
+# https://github.com/freerange/mocha/pull/816
+# Ruby 4.1 forbits ivar writes on Ractor sharable objects
+# This PR makes mock cache centralized instead of keeping in each partial objects
+Patch2: mocha-pr816-cache-mock-object-centrally.patch
 BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
 BuildRequires: ruby
@@ -40,12 +44,11 @@ BuildArch: noarch
 Documentation for %{name}.
 
 %prep
-%setup -q -n %{gem_name}-%{version} -b 1
+%setup -q -n %{gem_name}-%{version} -a 1
 
 %patch 1 -p1
-pushd %{builddir}
 %patch 0 -p1
-popd
+%patch 2 -p1
 
 %build
 gem build ../%{gem_name}-%{version}.gemspec
@@ -57,8 +60,8 @@ cp -a .%{gem_dir}/* \
         %{buildroot}%{gem_dir}/
 
 %check
+ln -s $(pwd)/test .%{gem_instdir}
 pushd .%{gem_instdir}
-ln -s %{_builddir}/test .
 
 # Each part of test suite must be run separately, otherwise the test suite fails.
 # https://github.com/freerange/mocha/issues/121
@@ -90,6 +93,9 @@ popd
 %{gem_instdir}/mocha.gemspec
 
 %changelog
+* Sun Dec 27 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 2.6.1-8
+- Backport upstream fix for ruby 4.1 ractor behavior change with mocking object
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.6.1-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

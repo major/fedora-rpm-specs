@@ -1,5 +1,5 @@
 Name:           patool
-Version:        4.1.0
+Version:        5.0.0
 Release:        %autorelease
 Summary:        Portable command line archive file manager
 
@@ -10,6 +10,8 @@ Summary:        Portable command line archive file manager
 License:        GPL-3.0-or-later
 URL:            http://wummel.github.io/patool/
 Source:         %forgesource
+# Fix gzip 1.5 compatibility: https://github.com/wummel/patool/pull/202
+Patch0:         0001-gzip1.5_compat.patch
 
 BuildArch:      noarch
 BuildRequires:  python3-devel

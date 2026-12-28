@@ -6,12 +6,12 @@
 %global libbacktrace_shortcommit %(c=%{libbacktrace_commit}; echo ${c:0:7})
 
 # Update to submodule revision as in https://github.com/apitrace/apitrace/tree/master/thirdparty when updating
-%global zstd_commit f8745da6ff1ad1e7bab384bd1f9d742439278e99
+%global zstd_commit 916e8e70b33317d469a41ee837e47317807815c8
 %global zstd_shortcommit %(c=%{zstd_commit}; echo ${c:0:7})
 
 Name:           apitrace
-Version:        14.0
-Release:        3%{?dist}
+Version:        15.0.1
+Release:        1%{?dist}
 Summary:        Tools for tracing OpenGL
 
 License:        MIT
@@ -36,10 +36,8 @@ Source4:        qapitrace.appdata.xml
 Patch0:         apitrace_nosubmodules.patch
 # Fix build with gcc15
 Patch1:         apitrace-gcc15.patch
-# Raise minimum cmake version, use GNUInstallDirs
-Patch2:         https://github.com/apitrace/apitrace/commit/6f8527625ad5cf636e04a65b035228da96d7e228.patch
 # Backport fix for CVE-2026-126050
-Patch3:         https://github.com/apitrace/apitrace/commit/3890c5a448addfd75ccbe1bd09e3075de6fb3395.patch
+Patch2:         https://github.com/apitrace/apitrace/commit/3890c5a448addfd75ccbe1bd09e3075de6fb3395.patch
 
 BuildRequires:  brotli-devel
 BuildRequires:  cmake
@@ -151,6 +149,9 @@ chmod 0644 %{buildroot}%{_libdir}/%{name}/scripts/highlight.py
 
 
 %changelog
+* Sun Dec 27 2026 Sandro Mani <manisandro@gmail.com> - 15.0-1
+- Update to 15.0
+
 * Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 14.0-3
 - Backport fix for CVE-2026-126050
 

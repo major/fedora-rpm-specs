@@ -5,7 +5,7 @@
 %global crate rustc-hash
 
 Name:           rust-rustc-hash
-Version:        2.1.4
+Version:        2.1.5
 Release:        %autorelease
 Summary:        Speedy, non-cryptographic hashing algorithm used by rustc
 
