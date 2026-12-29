@@ -1,12 +1,11 @@
 %global giturl  https://github.com/SRI-CSL/yices2
 
 Name:           yices
-Version:        2.7.0
+Version:        2.8.0
 Release:        %autorelease
 Summary:        SMT solver
 
-# The yices code is GPL-3.0-or-later.  The cudd code is BSD-3-Clause.
-License:        GPL-3.0-or-later AND BSD-3-Clause
+License:        BSD-3-Clause
 URL:            http://yices.csl.sri.com/
 VCS :           git:%{giturl}.git
 Source0:        %{giturl}/archive/yices-%{version}.tar.gz
@@ -18,6 +17,8 @@ Source1:        https://github.com/ivmai/cudd/archive/cudd-3.0.0.tar.gz
 Patch:          %{name}-cryptominisat.patch
 # Get rid of an implicit-int function declaration in a configure check.
 Patch:          implicit-int.patch
+# Upstream's method of finding sphinx's LICENSE.rst does not work on Fedora
+Patch:          %{name}-sphinx-license.patch
 
 # See https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}
@@ -152,7 +153,7 @@ cd -
 export CPPFLAGS="-I$PWD/cudd-cudd-3.0.0/cudd -DHAVE_CADICAL -DHAVE_CRYPTOMINISAT -DHAVE_KISSAT"
 export LDFLAGS="%{build_ldflags} -L$PWD/cudd-cudd-3.0.0/cudd/.libs"
 export LIBS='-lcadical -lcryptominisat5 -lkissat'
-%configure --enable-mcsat
+%configure --enable-mcsat --enable-dynamic-delegates-assuming-hidden-kitten
 
 guess=$(./config.guess)
 if [ "%{_host}" != "$guess" ]; then
@@ -175,17 +176,21 @@ rm -f %{buildroot}%{_libdir}/libyices.a
 mkdir -p %{buildroot}%{_mandir}/man1
 cp -p doc/*.1 %{buildroot}%{_mandir}/man1
 
+# We install these ourselves in a different place
+rm -fr %{buildroot}%{_datadir}/{doc,licenses}/%{name}-%{version}
+
 %check
 make check MODE=debug
 
 %files
 %doc doc/SMT-LIB-LANGUAGE doc/YICES-LANGUAGE
-%license copyright.txt LICENSE.txt
-%{_libdir}/libyices.so.2.7{,.*}
+%license copyright.txt LICENSE.txt etc/NOTICES
+%{_libdir}/libyices.so.2.8{,.*}
 
 %files devel
 %{_includedir}/%{name}/
 %{_libdir}/libyices.so
+%{_libdir}/pkgconfig/yices.pc
 
 %files tools
 %{_bindir}/yices
@@ -199,7 +204,7 @@ make check MODE=debug
 
 %files doc
 %doc doc/manual/manual.pdf doc/sphinx/build/html examples
-%license copyright.txt LICENSE.txt
+%license copyright.txt LICENSE.txt etc/NOTICES
 
 %changelog
 %autochangelog

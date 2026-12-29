@@ -1,4 +1,4 @@
-%global vc_commit e2bb84f509f613b0e36bd131c3a90800b4fe8f88
+%global vc_commit cddd0aa92105e57872332c45091e72a5a403784b
 %global vc_shortcommit %(c=%{vc_commit}; echo ${c:0:7})
 
 %global llvm_ver 22.1.8
@@ -7,13 +7,13 @@
 %if 0%{?rhel}
 # RHEL build here
 %global use_system_headers 0
-%global clang_commit b953eceebb0abc6ea954a14545420e3f97540a77
+%global clang_commit 8337eee7e82a930e729bd4d4c8948d0e78a75e3e
 %global clang_shortcommit %(c=%{clang_commit}; echo ${c:0:7})
-%global translator_commit 67b3fc338a3ce0ebce5d249cbc437e8b36ffdeaa
+%global translator_commit f177d35c3acb035ed3a824e63a3ef423cebb12ea
 %global translator_shortcommit %(c=%{translator_commit}; echo ${c:0:7})
-%global spirv_headers_commit 575b6512579ebde466ed3dfc04e413439d14d95d
+%global spirv_headers_commit 5c6004e758e0c80185ef2cee93ae5c10fa342a5b
 %global spirv_headers_shortcommit %(c=%{spirv_headers_commit}; echo ${c:0:7})
-%global spirv_tools_commit f80351511e9c4672e284842c7b124315c511078a
+%global spirv_tools_commit ef96ed763b43b59b33b31b362f09a02b729fa1c9
 %global spirv_tools_shortcommit %(c=%{spirv_tools_commit}; echo ${c:0:7})
 # Disable LTO; LLVM/clang under LTO has produced miscompiled binaries here.
 %define _lto_cflags %{nil}
@@ -33,10 +33,10 @@
 %global optflags %{optflags} -w
 
 # This patch level is reused in cflags
-%global igc_patch 10
+%global igc_patch 5
 
 Name: intel-igc
-Version: 2.43.%{igc_patch}
+Version: 2.44.%{igc_patch}
 Release: %autorelease
 Summary: Intel Graphics Compiler for OpenCL
 

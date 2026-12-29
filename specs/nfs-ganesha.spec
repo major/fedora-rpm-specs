@@ -204,7 +204,7 @@ Requires: openSUSE-release
 
 Name:		%{name}
 Version:	16.0
-Release:	1%{?dev:%{dev}}%{?dist}
+Release:	2%{?dev:%{dev}}%{?dist}
 Summary:	NFS-Ganesha is a NFS Server running in user space
 License:	LGPL-3.0-or-later
 Url:		https://github.com/nfs-ganesha/nfs-ganesha/wiki
@@ -819,6 +819,8 @@ rm -f %{buildroot}/%{python3_sitelib}/__init__.*
 rm -f %{buildroot}/%{python3_sitelib}/Ganesha/__init__.*
 rm -f %{buildroot}/%{python3_sitelib}/Ganesha/QtUI/__init__.*
 
+install -m0644 -D ../nfs-ganesha.sysusers.conf %{buildroot}%{_sysusersdir}/nfs-ganesha.conf
+
 %post
 %if ( 0%{?suse_version} )
 %service_add_post nfs-ganesha.service nfs-ganesha-lock.service nfs-ganesha-config.service
@@ -903,7 +905,7 @@ killall -SIGHUP dbus-daemon >/dev/null 2>&1 || :
 %{_mandir}/*/ganesha-cache-config.8.gz
 %{_mandir}/*/ganesha-log-config.8.gz
 %endif
-
+%{_sysusersdir}/nfs-ganesha.conf
 
 %if ( 0%{?with_rados_recov} )
 %files rados-grace
@@ -1112,6 +1114,9 @@ killall -SIGHUP dbus-daemon >/dev/null 2>&1 || :
 %endif
 
 %changelog
+* Mon Dec 28 2026 Kaleb S. KEITHLEY <kkeithle at redhat.com> - 16.0-2
+- rhbz#2606821
+
 * Mon Dec 21 2026 Kaleb S. KEITHLEY <kkeithle at redhat.com> - 16.0-1
 - NFS-Ganesha 16.0 GA
 

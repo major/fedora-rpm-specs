@@ -1,6 +1,6 @@
 Name:           IQmol
 Version:        3.2.2
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A free open-source molecular editor and visualization package
 License:        BSD-3-Clause AND GPL-2.0-or-later AND GPL-3.0-or-later
 URL:            http://iqmol.org
@@ -105,6 +105,9 @@ desktop-file-install --dir=%{buildroot}%{_datadir}/applications/ resources/iqmol
 %doc samples/*
 
 %changelog
+* Mon Dec 28 2026 Richard Shaw <hobbes1069@gmail.com> - 3.2.2-4
+- Rebuild for yaml-cpp 0.9.0.
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.2.2-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

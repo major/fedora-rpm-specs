@@ -1,15 +1,11 @@
 Name:           lsp-plugins
-Version:        1.2.37
-Release:        2%{?dist}
+Version:        1.2.38
+Release:        1%{?dist}
 Summary:        Linux Studio Plugins
 
 License:        LGPL-3.0-or-later and Zlib
 URL:            https://lsp-plug.in/
 Source0:        https://github.com/lsp-plugins/%{name}/releases/download/%{version}/%{name}-src-%{version}.tar.gz
-
-# Fixed atomic operations for AArch64
-# https://github.com/lsp-plugins/lsp-common-lib/commit/156be4d61c57d805745b85d7fadb781a4bc581b0
-# Patch0:         156be4d61c57d805745b85d7fadb781a4bc581b0.patch
 
 ExcludeArch: %{ix86}
 
@@ -234,6 +230,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_libdir}/gstreamer-1.0/libgstlsp-plugins*.so
 
 %changelog
+* Sun Dec 27 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 1.2.38-1
+- Update to 1.2.38
+
 * Mon Nov 09 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 1.2.37-2
 - Package the new shared libraries and their development files
 

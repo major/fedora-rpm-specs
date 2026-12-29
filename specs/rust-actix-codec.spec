@@ -6,7 +6,7 @@
 %global crate actix-codec
 
 Name:           rust-actix-codec
-Version:        0.5.4
+Version:        0.5.7
 Release:        %autorelease
 Summary:        Codec utilities for working with framed protocols
 
@@ -34,6 +34,7 @@ use the "%{crate}" crate.
 %license %{crate_instdir}/LICENSE-APACHE
 %license %{crate_instdir}/LICENSE-MIT
 %doc %{crate_instdir}/CHANGES.md
+%doc %{crate_instdir}/README.md
 %{crate_instdir}/
 
 %package     -n %{name}+default-devel

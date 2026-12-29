@@ -1,7 +1,7 @@
 %global pypi_name spotipy
 
 Name:           python-%{pypi_name}
-Version:        2.26.0
+Version:        2.26.1
 Release:        %autorelease
 Summary:        A light weight Python library for the Spotify Web API
 License:        MIT
@@ -40,7 +40,7 @@ Documentation for python3-spotipy
 %autosetup -n %{pypi_name}-%{version} -p1
 
 %generate_buildrequires
-%pyproject_buildrequires -t
+%pyproject_buildrequires --tox
 
 
 %build

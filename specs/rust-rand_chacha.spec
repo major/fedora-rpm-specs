@@ -5,7 +5,7 @@
 %global crate rand_chacha
 
 Name:           rust-rand_chacha
-Version:        0.10.0
+Version:        0.10.1
 Release:        %autorelease
 Summary:        ChaCha random number generator
 

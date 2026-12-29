@@ -1,5 +1,11 @@
-Name:    lite-xl
-Version: 2.1.8
+%global upstream_ver 2.1.9-rc3
+%global forgeurl https://github.com/lite-xl/lite-xl
+
+Name:		lite-xl
+Version: 	2.1.9~rc3
+
+URL:            https://lite-xl.com/
+Source0:        https://github.com/lite-xl/lite-xl/archive/refs/tags/%{upstream_ver}/%{name}-%{upstream_ver}.tar.gz
 
 Release: %autorelease
 
@@ -7,9 +13,7 @@ Release: %autorelease
 
 Summary: A lightweight text editor written in Lua, adapted from lite
 License: MIT and OFL
-URL:     https://lite-xl.com/
-Source:  https://github.com/lite-xl/lite-xl/archive/refs/tags/v%{version}.tar.gz
-Patch0:  lite-xl-2.1.8-lua-5.5.patch
+Patch0:  %{name}-%{upstream_ver}-lua_assert.patch
 
 BuildRequires: gcc
 BuildRequires: meson
@@ -33,8 +37,9 @@ The aim of Lite XL compared to lite is to be more user friendly,
 improve the quality of font rendering, and reduce CPU usage.
 
 %prep
-# %forgesetup 
-%autosetup -n lite-xl-%{version} -p1
+%autosetup -N -n %{name}-%{upstream_ver}
+%patch -P 0 -p1
+
 
 %build
 %meson -Darch_tuple=%{_arch}-linux -Duse_system_lua=true

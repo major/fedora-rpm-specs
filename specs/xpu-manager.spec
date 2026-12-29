@@ -1,13 +1,13 @@
 %global upstream_name xpumanager
 
 Name: xpu-manager
-Version: 2.4.0
+Version: 2.4.1
 Release: %{autorelease}
 Summary: Intel XPU System Management Interface
 License: MIT
 ExclusiveArch: x86_64
 URL: https://github.com/intel/xpumanager
-Source0: %{url}/archive/v%{version}/%{upstream_name}-%{version}.tar.gz
+Source0: %{url}/archive/refs/tags/v%{version}/%{upstream_name}-%{version}.tar.gz
 
 BuildRequires: cmake
 BuildRequires: cli11-devel
@@ -36,9 +36,6 @@ Requires:       intel-level-zero
 Requires:       intel-metrics-discovery
 Requires:       intel-metrics-library
 Requires:       oneapi-level-zero
-Recommends:     intel-vpl-gpu-rt
-Recommends:     libva-intel-media-driver
-Recommends:     libvpl
 %description -n xpu-smi
 A free and open-source solution built on top of the Intel oneAPI Level Zero
 interface for monitoring and managing Intel GPUs. It is responsible for GPU

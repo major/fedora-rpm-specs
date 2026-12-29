@@ -18,7 +18,7 @@
 
 Name:           ocaml-dune
 Version:        3.25.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Composable build system for OCaml and Reason
 
 # Dune itself is MIT.  Some bundled libraries have a different license:
@@ -499,6 +499,9 @@ cd -
 %files -n ocaml-top-closure-devel -f .ofiles-top-closure-devel
 
 %changelog
+* Mon Dec 28 2026 Jerry James <loganjerry@gmail.com> - 3.25.0-2
+- Rebuild for ocaml-csexp 1.6.0
+
 * Thu Dec 17 2026 Jerry James <loganjerry@gmail.com> - 3.25.0-1
 - OCaml 5.5.2 rebuild
 - Version 3.25.0

@@ -3,7 +3,7 @@
 %global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
 Name:           vdr-epg2vdr
-Version:        1.2.35
+Version:        1.2.36
 Release:        1%{?dist}
 Summary:        A plugin to retrieve EPG data from a mysql database into VDR
 
@@ -60,6 +60,16 @@ chmod 0755 %{buildroot}/%{vdr_plugindir}/libvdr-*.so.%{vdr_apiversion}
 %{vdr_libdir}/libvdr-%{sname}.so.%{vdr_apiversion}
 
 %changelog
+* Mon Dec 28 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.2.36-1
+- Update to 1.2.36
+- bugfix: Start of a recording got lost during the update of the recording table
+  (MINIXJR, PR #10)
+- bugfix: Update thread stops cleanly on exit of VDR, VDR could hang or keep the
+  state 'attached' (MINIXJR, PR #11)
+- change: Recordings which are incomplete when VDR stops are marked as failed
+  (MINIXJR, PR #11)
+- added: Option for the tolerated interruption of a recording by a restart of VDR
+
 * Sun Dec 27 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.2.35-1
 - Update to 1.2.34
 - bugfix: Wrong tuner count (false timer conflicts) after start of a second

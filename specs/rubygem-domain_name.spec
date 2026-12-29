@@ -2,7 +2,7 @@
 
 Summary:	Domain Name manipulation library for Ruby
 Name:		rubygem-%{gem_name}
-Version:	0.7.20261117
+Version:	0.7.20261223
 Release:	1%{?dist}
 
 # See LICENSE.txt
@@ -95,6 +95,9 @@ popd
 %doc	%{gem_docdir}
 
 %changelog
+* Mon Dec 28 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 0.7.20261223-1
+- 0.7.20261223
+
 * Thu Nov 26 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 0.7.20261117-1
 - 0.7.20261117
 

@@ -11,7 +11,7 @@
 
 Name:           wxWidgets
 Version:        3.4.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        wxWidgets GUI library
 License:        LGPL-2.0-or-later WITH WxWindows-exception-3.1
 URL:            https://www.wxwidgets.org/
@@ -21,6 +21,7 @@ Source0:        https://github.com/wxWidgets/wxWidgets/releases/download/v%{vers
 # remove abort when ABI check fails
 # Backport from wxGTK
 Patch:          wxGTK-3.1.6-abicheck.patch
+Patch:          https://github.com/wxWidgets/wxWidgets/commit/de4bdd24ee6ac67ee3a2f27a3163cc7d05d54766.patch
 
 BuildRequires:  cmake
 BuildRequires:  cppunit-devel
@@ -31,6 +32,7 @@ BuildRequires:  gettext
 BuildRequires:  graphviz
 BuildRequires:  gstreamer1-plugins-bad-free-devel
 BuildRequires:  gtk3-devel
+BuildRequires:  libayatana-appindicator-gtk3-devel
 BuildRequires:  libcurl-devel
 BuildRequires:  libGLU-devel
 BuildRequires:  libjpeg-devel
@@ -433,6 +435,9 @@ fi
 %doc html
 
 %changelog
+* Tue Dec 29 2026 Scott Talbert <swt@techie.net> - 3.4.0-2
+- Enable AppIndicator support
+
 * Sun Dec 13 2026 Scott Talbert <swt@techie.net> - 3.4.0-1
 - Update to new upstream release 3.4.0
 

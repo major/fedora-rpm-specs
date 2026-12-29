@@ -5,7 +5,7 @@
 %global crate block-buffer
 
 Name:           rust-block-buffer
-Version:        0.12.2
+Version:        0.12.3
 Release:        %autorelease
 Summary:        Buffer types for block processing of data
 

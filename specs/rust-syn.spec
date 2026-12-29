@@ -6,7 +6,7 @@
 %global crate syn
 
 Name:           rust-syn
-Version:        3.0.10
+Version:        3.0.12
 Release:        %autorelease
 Summary:        Parser for Rust source code
 

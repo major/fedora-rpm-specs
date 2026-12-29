@@ -3,7 +3,7 @@
 Name:    plasma-workspace
 Summary: Plasma workspace, applications and applets
 Version: 6.8.4
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 # Automatically converted from old format: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT - review is highly recommended.
 License: BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only AND LGPL-3.0-or-later AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
@@ -31,6 +31,8 @@ Source40:       ssh-agent.conf
 Source41:       spice-vdagent.conf
 
 ## upstream patches
+# add mddm wayland configuration (Drop with 6.8.80/6.9)
+Patch0:          mddm-wayland-session.patch
 
 ## upstreamable Patches
 
@@ -365,6 +367,20 @@ BuildArch: noarch
 Documentation and user manuals for %{name}.
 
 
+%package -n mddm-wayland-plasma
+Summary:        Plasma Wayland MDDM greeter configuration
+Provides:       mddm-greeter-displayserver
+Conflicts:      mddm-greeter-displayserver
+Requires:       kwin-wayland
+Requires:       layer-shell-qt
+Requires:       plasma-keyboard
+Supplements:    (mddm and plasma-workspace)
+BuildArch:      noarch
+
+%description -n mddm-wayland-plasma
+This package contains configuration and dependencies for MDDM
+to use KWin for the Wayland compositor for the greeter.
+
 %package -n sddm-wayland-plasma
 Summary:        Plasma Wayland SDDM greeter configuration
 Provides:       sddm-greeter-displayserver
@@ -423,12 +439,16 @@ plasma_install_package(org.fedoraproject.fedoralight org.fedoraproject.fedoralig
 EOL
 
 
-%build
+%conf
 %cmake_kf6 \
+  -DINSTALL_MDDM_WAYLAND_SESSION:BOOL=ON \
   -DINSTALL_SDDM_WAYLAND_SESSION:BOOL=ON \
   -DWITH_X11_SESSION:BOOL=OFF \
   -DGLIBC_LOCALE_GEN:BOOL=OFF \
   -DGLIBC_LOCALE_PREGENERATED:BOOL=ON
+
+
+%build
 %cmake_build
 
 
@@ -659,6 +679,9 @@ fi
 %{_includedir}/klookandfeel/
 %{_libdir}/libklookandfeel.so
 
+%files -n mddm-wayland-plasma
+%{_prefix}/lib/mddm/mddm.conf.d/plasma-wayland.conf
+
 %files -n sddm-wayland-plasma
 %{_prefix}/lib/sddm/sddm.conf.d/plasma-wayland.conf
 
@@ -667,6 +690,10 @@ fi
 
 
 %changelog
+* Tue Dec 29 2026 Neal Gompa <ngompa@fedoraproject.org> - 6.8.4-3
+- Backport mddm wayland session configuration
+- Split build phase into conf and build in spec
+
 * Tue Dec 08 2026 Jan Grulich <jgrulich@redhat.com> - 6.8.4-2
 - Rebuild (qt6)
 

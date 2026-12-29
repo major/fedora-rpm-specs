@@ -1,7 +1,8 @@
+%global somajor 4
 %global forgeurl https://github.com/troglobit/%{name}
 
 Name:           libuev
-Version:        2.4.1
+Version:        3.0.0
 
 %forgemeta
 
@@ -58,7 +59,7 @@ find %{buildroot} -type f -name "*.la" -exec rm -f {} ';'
 %files
 %license LICENSE
 %doc README.md AUTHORS LICENSE ChangeLog.md
-%{_libdir}/%{name}.so.3*
+%{_libdir}/%{name}.so.%{somajor}{,.*}
 
 %files devel
 %doc examples

@@ -5,7 +5,7 @@
 %global crate openssl
 
 Name:           rust-openssl
-Version:        0.10.82
+Version:        0.10.83
 Release:        %autorelease
 Summary:        OpenSSL bindings
 

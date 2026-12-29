@@ -6,7 +6,7 @@
 %global giturl  https://github.com/company-mode/company-mode
 
 Name:           emacs-%{srcname}
-Version:        1.1.0
+Version:        1.3.1
 Release:        %autorelease
 Summary:        Modular in-buffer completion framework for Emacs
 

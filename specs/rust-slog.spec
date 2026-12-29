@@ -5,7 +5,7 @@
 %global crate slog
 
 Name:           rust-slog
-Version:        2.8.2
+Version:        2.8.3
 Release:        %autorelease
 Summary:        Structured, extensible, composable logging for Rust
 

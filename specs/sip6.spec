@@ -1,7 +1,7 @@
 %global pypi_name sip
 
 Name:           sip6
-Version:        6.17.3
+Version:        6.17.5
 Release:        1%{?dist}
 Summary:        SIP - Python/C++ Bindings Generator
 %py_provides    python3-sip6
@@ -52,6 +52,9 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %{_bindir}/sip*
 
 %changelog
+* Mon Dec 28 2026 Scott Talbert <swt@techie.net> - 6.17.5-1
+- Update to new upstream release 6.17.5 (#2602924)
+
 * Wed Nov 11 2026 Scott Talbert <swt@techie.net> - 6.17.3-1
 - Update to new upstream release 6.17.3 (#2560921)
 

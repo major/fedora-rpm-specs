@@ -1,5 +1,5 @@
 Name:           perl-Email-Simple
-Version:        2.220
+Version:        2.221
 Release:        1%{?dist}
 Summary:        Simple parsing of RFC2822 message format and headers
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -21,6 +21,7 @@ BuildRequires:  perl(warnings)
 # Test Suite
 BuildRequires:  perl(File::Spec)
 BuildRequires:  perl(Test::More) >= 0.96
+BuildRequires:  perl(Time::HiRes)
 # Dependencies
 Requires:       perl(Email::Date::Format)
 
@@ -54,6 +55,13 @@ make test
 %{_mandir}/man3/Email::Simple::Header.3*
 
 %changelog
+* Mon Dec 28 2026 Paul Howarth <paul@city-fan.org> - 2.221-1
+- Update to 2.221
+  - A header field folded over many lines no longer takes quadratic time to
+    parse
+  - header_set and folding no longer emit header lines made only of whitespace,
+    which some readers take as the end of the header
+
 * Tue Dec 22 2026 Paul Howarth <paul@city-fan.org> - 2.220-1
 - Update to 2.220
   - When folding a long header value, break lines only at spaces; breaking at a

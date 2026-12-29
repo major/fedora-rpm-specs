@@ -6,7 +6,7 @@
 %global giturl  https://github.com/pydata/pydata-sphinx-theme
 
 Name:           python-pydata-sphinx-theme
-Version:        0.23.0
+Version:        0.26.0
 Release:        %autorelease
 Summary:        Bootstrap-based Sphinx theme from the PyData community
 
@@ -68,7 +68,7 @@ Summary:        Bootstrap-based Sphinx theme from the PyData community
 Requires:       fontawesome-fonts-all
 Requires:       fontawesome-fonts-web
 
-Provides:       bundled(npm(bootstrap)) = 5.3.8
+Provides:       bundled(npm(bootstrap)) = 5.3.9
 
 %if %{without docs}
 Obsoletes:      %{name}-doc < 0.13.0-1
@@ -101,6 +101,7 @@ sed -i 's,https://pydata-sphinx-theme\.readthedocs\.io/en/latest/,,' docs/conf.p
 sed -i 's,^\(node-version = \)".*",\1"%{nodejs_version}",' pyproject.toml
 
 # Skip the playwright tests, since playwright is not available in Fedora
+%pyproject_patch_dependency playwright:ignore
 %pyproject_patch_dependency pytest-playwright:ignore
 
 # Do not run coverage tools in an RPM build

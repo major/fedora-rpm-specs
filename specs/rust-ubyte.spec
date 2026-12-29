@@ -5,7 +5,7 @@
 %global crate ubyte
 
 Name:           rust-ubyte
-Version:        0.10.5
+Version:        0.10.6
 Release:        %autorelease
 Summary:        Simple, no_std-compatible library for byte units
 

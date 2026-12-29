@@ -1,5 +1,5 @@
 Name:          unshield
-Version:       1.6.2
+Version:       1.7.0
 Release:       %autorelease
 Summary:       Extract CAB files from InstallShield installers
 SourceLicense: MIT and LicenseRef-RSA
@@ -7,7 +7,6 @@ License:       MIT
 URL:           https://github.com/twogood/unshield
 VCS:           git:%{url}.git
 Source:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Patch:         0001-Validate-the-file-table-against-the-header-size.patch
 BuildRequires: gcc
 BuildRequires: openssl-devel
 BuildRequires: zlib-devel
@@ -34,11 +33,12 @@ The %{name}-devel package contains the files needed for development with
 %doc README.md
 %{_bindir}/unshield
 %{_libdir}/libunshield.so.1
-%{_libdir}/libunshield.so.1.6.2
+%{_libdir}/libunshield.so.1.7.0
 %{_mandir}/man1/unshield.1.*
 
 %files devel
 %{_includedir}/libunshield.h
+%{_includedir}/libunshield_export.h
 %{_libdir}/cmake/%{name}/
 %{_libdir}/libunshield.so
 %{_libdir}/pkgconfig/libunshield.pc

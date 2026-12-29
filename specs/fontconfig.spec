@@ -4,7 +4,7 @@
 
 Summary:	Font configuration and customization library
 Name:		fontconfig
-Version:	2.18.4
+Version:	2.19.0
 Release:	%autorelease
 # src/ftglue.[ch] is in Public Domain
 # src/fccache.c contains Public Domain code
@@ -12,7 +12,7 @@ Release:	%autorelease
 # fc-case/CaseFolding.txt is in the UCD
 # otherwise MIT
 License:	HPND AND LicenseRef-Fedora-Public-Domain AND Unicode-DFS-2016
-Source:		http://fontconfig.org/release/%{name}-%{version}.tar.xz
+Source:		https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/%{version}/fontconfig-%{version}.tar.xz
 URL:		http://fontconfig.org
 Source1:	25-no-bitmap-fedora.conf
 Source2:	fc-cache
@@ -23,8 +23,6 @@ Patch4:		%{name}-drop-lang-from-pkgkit-format.patch
 Patch6:		%{name}-lower-nonlatin-conf.patch
 # Fedora specific
 Patch7:		%{name}-update-fcgenericfamily.patch
-## Backport
-Patch100:	%{name}-fix-mono-detection.patch
 
 BuildRequires:	libxml2-devel
 BuildRequires:	freetype-devel >= %{freetype_version}
@@ -84,6 +82,10 @@ done
        -Dadditional-fonts-dirs=/usr/share/X11/fonts/Type1,/usr/share/X11/fonts/TTF,/usr/local/share/fonts \
        -Dcache-dir=/usr/lib/fontconfig/cache \
        -Dtests-external-fonts=disabled \
+       -Dfreetype=enabled \
+       -Dfontations=disabled \
+       -Dwoff=disabled \
+       -Dwoff2=disabled \
        --default-library=shared
 %meson_build
 

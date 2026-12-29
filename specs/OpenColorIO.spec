@@ -1,10 +1,9 @@
 Name:           OpenColorIO
 Version:        2.6.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Enables color transforms and image display across graphics apps
 
-# Automatically converted from old format: BSD - review is highly recommended.
-License:        LicenseRef-Callaway-BSD
+License:        BSD-3-Clause
 URL:            http://opencolorio.org/
 Source0:        https://github.com/AcademySoftwareFoundation/OpenColorIO/archive/v%{version}/%{name}-%{version}.tar.gz
 
@@ -168,6 +167,9 @@ find %{buildroot} -type f -name "*.a" -exec rm -f {} \;
 
 
 %changelog
+* Mon Dec 28 2026 Richard Shaw <hobbes1069@gmail.com> - 2.6.0-2
+- Rebuild for yaml-cpp 0.9.9.
+
 * Tue Oct 06 2026 Richard Shaw <hobbes1069@gmail.com> - 2.6.0-1
 - Update to 2.6.0.
 

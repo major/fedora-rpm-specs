@@ -6,7 +6,7 @@
 %global crate librsvg
 
 Name:           rust-librsvg
-Version:        2.63.2
+Version:        2.63.5
 Release:        %autorelease
 Summary:        Library to render SVG images to Cairo surfaces
 
@@ -16,6 +16,7 @@ Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
 # * drop unused mutants dependency
 # * relax nalgebra and string_cache dependency ranges
+# * relax system-deps build-dependency to allow versions 7..=9
 Patch:          librsvg-fix-metadata.diff
 # * drop unused annotations for mutation testing
 Patch2:         0001-Drop-unused-annotations-for-mutation-testing.patch

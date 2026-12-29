@@ -1,7 +1,7 @@
 Summary:         Utility to access BitLocker encrypted volumes
 Name:            dislocker
 Version:         0.7.3
-Release:         26%{?dist}
+Release:         27%{?dist}
 License:         GPL-2.0-or-later
 URL:             https://github.com/Aorimn/dislocker
 Source0:         https://github.com/Aorimn/dislocker/archive/v%{version}/%{name}-%{version}.tar.gz
@@ -11,6 +11,8 @@ Patch0:          https://github.com/Aorimn/dislocker/compare/v0.7.3...3e7aea196e
 Patch1:          https://github.com/Aorimn/dislocker/pull/333.patch#/dislocker-0.7.3-multibyte-support.patch
 # OpenSSL backend support, see https://github.com/Aorimn/dislocker/pull/358
 Patch2:          dislocker-openssl-support.patch
+# Support ruby 4.1, ref https://github.com/Aorimn/dislocker/pull/388
+Patch3:          dislocker-pr388-support-ruby4_1.patch
 Requires:        %{name}-libs%{?_isa} = %{version}-%{release}
 Requires:        ruby(release)
 Requires:        ruby(runtime_executable)
@@ -128,6 +130,9 @@ fi
 %{_mandir}/man1/%{name}-fuse.1*
 
 %changelog
+* Mon Dec 28 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 0.7.3-27
+- Backport upstream patch to support ruby 4.1
+
 * Mon Aug 03 2026 Connor Cihula <connor.cihula@gmail.com> - 0.7.3-26
 - Build against OpenSSL instead of MbedTLS backend
 - Run CMake testsuite

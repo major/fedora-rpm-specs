@@ -6,7 +6,7 @@
 
 Name:           wxGTK
 Version:        3.2.12
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        GTK port of the wxWidgets GUI library
 License:        LGPL-2.0-or-later WITH WxWindows-exception-3.1
 URL:            https://www.wxwidgets.org/
@@ -18,6 +18,7 @@ Source10:       wx-config
 # Backport from wxGTK
 Patch0:         %{name}-3.1.6-abicheck.patch
 Patch1:         tests-no-deprecated-copy-dtor.patch
+Patch2:         https://github.com/wxWidgets/wxWidgets/commit/de4bdd24ee6ac67ee3a2f27a3163cc7d05d54766.patch
 
 BuildRequires: make
 BuildRequires:  gcc-c++
@@ -40,6 +41,7 @@ BuildRequires:  doxygen
 BuildRequires:  graphviz
 BuildRequires:  libsecret-devel
 BuildRequires:  libcurl-devel
+BuildRequires:  libayatana-appindicator-gtk3-devel
 # For Tests
 %if %{with tests}
 BuildRequires:  glibc-langpack-en
@@ -337,6 +339,9 @@ fi
 %doc html
 
 %changelog
+* Tue Dec 29 2026 Scott Talbert <swt@techie.net> - 3.2.12-2
+- Enable AppIndicator support (#2607466)
+
 * Mon Oct 12 2026 Scott Talbert <swt@techie.net> - 3.2.12-1
 - Update to new upstream release 3.2.12
 

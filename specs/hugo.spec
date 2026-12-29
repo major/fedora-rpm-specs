@@ -34,6 +34,10 @@ Source0:        %{gosource}
 Source1:        %{archivename}-vendor.tar.bz2
 Source2:        go-vendor-tools.toml
 
+# Allow slow builders to complete AVIF integration tests.
+# https://github.com/gohugoio/hugo/issues/15894
+Patch0:         hugo-avif-test-timeouts.patch
+
 BuildRequires:  go-vendor-tools
 BuildRequires:  gcc
 # Hugo 0.166.0 and later declare "go 1.27.0" in go.mod.
@@ -43,7 +47,7 @@ BuildRequires:  golang >= 1.27.0
 The world’s fastest framework for building websites.
 
 %prep
-%goprep
+%goprep -p1
 tar -xf %{S:1}
 
 %generate_buildrequires
@@ -80,19 +84,24 @@ install -m 0755 -vp %{gobuilddir}/bin/hugo %{buildroot}%{_bindir}/
     -s TestGetRemoteResponseHeaders
     -s TestVimeoShortcode
 }
-# internal/warpc: fails on ppc64le.
-%ifarch ppc64le
-%gocheck2 -F -d internal/warpc %{ignores}
+# Golden images differ with GOAMD64=v3 on EPEL 10.
+# https://github.com/gohugoio/hugo/issues/15896
+%if 0%{?rhel} == 10
+%ifarch x86_64
+%global ignores %{ignores} %{shrink:
+    -s '^TestImagesGoldenFiltersMaskCacheIssues$'
+    -s '^TestImagesGoldenFiltersMask$'
+    -s '^TestImagesGoldenFiltersMisc$'
+    -s '^TestImagesGoldenFiltersPaletted$'
+    -s '^TestImagesGoldenProcessMisc$'
+    -s '^TestImagesGoldenWebPAnimation$'
+}
+%endif
 %endif
 # resources/images: fails due to timeout on riscv64.
 %ifarch riscv64
 %gocheck2 -F -d resources/images %{ignores}
-%endif
-# Two AVIF tests hit the decode timeout on s390x in Koji task 153818682.
-%ifarch s390x
-%gocheck2 -F %{ignores} -s TestAvifColorPropertyPreservation -s TestAvifBasic
-%endif
-%ifnarch ppc64le riscv64 s390x
+%else
 %gocheck2 -F %{ignores}
 %endif
 %endif

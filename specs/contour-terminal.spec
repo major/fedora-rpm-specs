@@ -6,6 +6,12 @@ License:        Apache-2.0
 URL:            https://github.com/contour-terminal/contour
 Source:         %{url}/archive/v%{version}/contour-%{version}.tar.gz
 
+# Fix FTBFS with GCC 16: <simd> (C++26) is now present and takes precedence
+# over <experimental/simd>, but Image.cpp uses the Parallelism TS API
+# (native_simd, rebind_simd_t, static_simd_cast). Prefer the experimental
+# header so the existing SIMD path continues to work.
+Patch1:         contour-terminal-gcc16_simd.patch
+
 ExclusiveArch:  x86_64 aarch64
 
 BuildRequires:  gcc-c++

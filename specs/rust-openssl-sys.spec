@@ -5,7 +5,7 @@
 %global crate openssl-sys
 
 Name:           rust-openssl-sys
-Version:        0.9.118
+Version:        0.9.119
 Release:        %autorelease
 Summary:        FFI bindings to OpenSSL
 
@@ -13,6 +13,7 @@ License:        MIT
 URL:            https://crates.io/crates/openssl-sys
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
+# * relax bindgen dependency to allow both v0.72 and v0.73
 # * drop feature and dependencies for AWS-LC support
 # * drop feature and dependencies for unstable BoringSSL support
 # * drop feature and dependencies for building against vendored OpenSSL sources

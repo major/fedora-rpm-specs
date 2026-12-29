@@ -1,11 +1,11 @@
 %global api_version_major 2
 %global api_version_minor 0
-%global api_version_patch 15
+%global api_version_patch 16
 %global api_version %{api_version_major}.%{api_version_minor}.%{api_version_patch}
 %global plugin_api_version 107
 
 Name: janus
-Version: 1.4.6
+Version: 1.4.7
 Release: %autorelease
 Summary: An open source WebRTC server designed and developed by Meetecho
 

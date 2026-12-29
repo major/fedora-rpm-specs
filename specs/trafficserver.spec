@@ -25,6 +25,12 @@ Source10:       %{name}-10-update.service
 Patch0:         trafficserver-crypto-policy.patch
 Patch1:         fix-rpath.patch
 Patch2:         config-path-fix.patch
+# Fix flaky Throttler unit test on short-uptime builders
+# (upstream: https://github.com/apache/trafficserver/commit/c34f745)
+# The constructor previously started _last_allowed_time at the
+# steady_clock epoch, so the first call was spuriously throttled
+# when host uptime < interval. Initialize to time_point::min() instead.
+Patch3:         trafficserver-throttler.patch
 
 # Upstream does not support 32-bit architectures:
 # https://github.com/apache/trafficserver/issues/4432

@@ -1,7 +1,7 @@
 %global neo_major 26
-%global neo_minor 44
-%global neo_build 40734
-%global neo_hotfix 11
+%global neo_minor 48
+%global neo_build 41415
+%global neo_hotfix 14
 
 %if 0%{?rhel}
 %global use_system_headers 0
@@ -46,6 +46,8 @@ BuildRequires: spirv-headers-devel
 
 # This doesn't get added automatically, so specify it explicitly
 Requires: intel-igc
+Requires: libtracefs
+Requires: systemd-libs
 
 # Let compute-runtime be a meta package for intel-ocloc, intel-opencl and intel-level-zero
 Requires: intel-ocloc = %{version}-%{release}

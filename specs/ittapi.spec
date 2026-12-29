@@ -43,6 +43,8 @@ cp %{SOURCE1} .
 
 %install
 %cmake_install
+install -Dpm0644 %{_builddir}/%{name}-%{version}/src/ittnotify/ittnotify_config.h %{buildroot}%{_includedir}/ittnotify_config.h
+install -Dpm0644 %{_builddir}/%{name}-%{version}/src/ittnotify/ittnotify_types.h %{buildroot}%{_includedir}/ittnotify_types.h
 
 %check
 $CXX -I%{buildroot}%{_includedir} -L%{buildroot}%{_libdir} -littnotify -o test test.cpp

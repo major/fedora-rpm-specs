@@ -16,6 +16,12 @@ Patch:          %{name}-shared.patch
 # Fix a bitwise NOT that should be a logical NOT
 # https://github.com/arminbiere/kissat/pull/75
 Patch:          %{name}-logical-not.patch
+# Rename kitten symbols. Both kissat and cadical bundle kitten, but may be on
+# different versions of kitten. Yices can use both kissat and cadical, thereby
+# pulling in two libraries with identical kitten symbol names, but different
+# implementations. Cadical exposes kitten as part of its public interface;
+# kissat does not. We rename the kitten symbols in kissat to avoid the clash.
+Patch:          %{name}-rename-kitten-symbols.patch
 
 # See https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}

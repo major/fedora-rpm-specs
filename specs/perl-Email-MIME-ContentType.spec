@@ -1,5 +1,5 @@
 Name:           perl-Email-MIME-ContentType
-Version:        1.029
+Version:        1.030
 Release:        1%{?dist}
 Summary:        Parse a MIME Content-Type Header
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
@@ -71,6 +71,25 @@ make test TEST_FILES="$(echo $(find xt/ -name '*.t'))"
 
 
 %changelog
+* Mon Dec 28 2026 Paul Howarth <paul@city-fan.org> - 1.030-1
+- Update to 1.030
+  - Removing comments from a header no longer takes time quadratic in the
+    number of comments
+  - With $STRICT_PARAMS off, a value with many escaped quotes no longer takes
+    quadratic time to parse
+  - Two spellings of one RFC 2231 section, like boundary*0 and boundary*00,
+    are treated as duplicates: the last is used, and for boundary, a warning is
+    given
+  - An empty RFC 2231 section is taken as the empty string, without an
+    "uninitialized value" warning
+  - An RFC 2231 extended value with no charset, like boundary*0*=b, is taken as
+    it is, as Python's email package does, instead of being left under its
+    extended name; for boundary, a warning is given
+  - A parameter name with "**", like boundary**0, is left alone instead of
+    being taken for the name it looks like, which could make the boundary
+    depend on hash order; for boundary, a warning is given
+  - The timing tests run only when AUTHOR_TESTING is set
+
 * Tue Dec 22 2026 Paul Howarth <paul@city-fan.org> - 1.029-1
 - Update to 1.029
   - This release fixes a number of security problems reported by the CPAN

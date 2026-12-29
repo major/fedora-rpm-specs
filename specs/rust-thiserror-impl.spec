@@ -5,7 +5,7 @@
 %global crate thiserror-impl
 
 Name:           rust-thiserror-impl
-Version:        2.0.21
+Version:        2.0.27
 Release:        %autorelease
 Summary:        Implementation detail of the thiserror crate
 

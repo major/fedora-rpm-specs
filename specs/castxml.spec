@@ -1,7 +1,7 @@
 %undefine __cmake_in_source_build
 
 Name:		castxml
-Version:	0.8.0
+Version:	0.9.1
 Release:	1%{?dist}
 Summary:	C-family abstract syntax tree XML output tool
 
@@ -60,7 +60,10 @@ rm %{buildroot}%{_pkgdocdir}/NOTICE
 %license LICENSE NOTICE
 
 %changelog
-* Sun Sep 27 2026 Mattias Ellert  <mattias.ellert@physics.uu.se> - 0.8.0-1
+* Mon Dec 28 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 0.9.1-1
+- Update to version 0.9.1
+
+* Sun Sep 27 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 0.8.0-1
 - Update to version 0.8.0
 
 * Mon Sep 14 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 0.7.0-4

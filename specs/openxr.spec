@@ -2,7 +2,7 @@
 %global         libmajor 1
 
 Name:           openxr
-Version:        1.1.65
+Version:        1.1.67
 Release:        %autorelease
 Summary:        Cross-platform VR/AR runtime and API
 License:        Apache-2.0
@@ -28,6 +28,8 @@ BuildRequires:  pkgconfig(xcb-randr)
 BuildRequires:  pkgconfig(xcb-dri2)
 BuildRequires:  pkgconfig(xrandr)
 BuildRequires:  python3dist(jinja2)
+
+Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
 %description
 OpenXR provides a vendor-neutral API for XR hardware, enabling portable
@@ -76,7 +78,9 @@ rm %{buildroot}%{_docdir}/%{name}/LICENSE
 %license LICENSE
 # Include license in doc otherwise build complains
 %doc CHANGELOG.SDK.md README.md
-%{_bindir}/*
+%{_bindir}/hello_xr
+%{_bindir}/openxr_runtime_list
+%{_bindir}/openxr_runtime_list_json
 %{_datadir}/%{name}
 %{_mandir}/man1/*.1*
 

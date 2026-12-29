@@ -1,4 +1,4 @@
-%global commit b953eceebb0abc6ea954a14545420e3f97540a77
+%global commit 8337eee7e82a930e729bd4d4c8948d0e78a75e3e
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 %global llvm_ver 22
@@ -14,7 +14,7 @@
 %endif
 
 Name: intel-opencl-clang
-Version: 22.1.4
+Version: 22.1.5
 Release: %autorelease
 Summary: Library to compile OpenCL C kernels to SPIR-V modules
 
@@ -51,8 +51,8 @@ developing against %{name}
 %prep
 %autosetup -n opencl-clang-%{commit} -p1
 # compat clang keeps its resource dir in /usr/lib/clang/<major>, not under LLVM_LIBRARY_DIR
-sed -i -E 's|message\(FATAL_ERROR "\[OPENCL-CLANG\] Couldn.t find prebuilt LLVM include directory\."\)|set(OPENCL_HEADERS_DIR "%{_prefix}/lib/clang/%{llvm_ver}/include/")|' cl_headers/CMakeLists.txt
-grep -q 'OPENCL_HEADERS_DIR "/usr/lib/clang' cl_headers/CMakeLists.txt
+sed -i -E 's|message\(FATAL_ERROR "\[OPENCL-CLANG\] Couldn.t find prebuilt LLVM include directory\."\)|set(OPENCL_HEADERS_SRC_DIR "%{_prefix}/lib/clang/%{llvm_ver}/include/")|' lib/Headers/CMakeLists.txt
+grep -q 'OPENCL_HEADERS_SRC_DIR "/usr/lib/clang' lib/Headers/CMakeLists.txt
 
 %build
 export PATH=%{llvm_bindir}:$PATH
@@ -83,7 +83,7 @@ fi
 %{_includedir}/cclang/opencl_clang.h
 %{_includedir}/cclang/opencl-c.h
 %{_includedir}/cclang/opencl-c-base.h
-%{_includedir}/cclang/module.modulemap
+%{_includedir}/opencl-clang/OpenCLClang.h
 
 %changelog
 %autochangelog

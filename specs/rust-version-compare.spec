@@ -5,7 +5,7 @@
 %global crate version-compare
 
 Name:           rust-version-compare
-Version:        0.2.1
+Version:        0.2.2
 Release:        %autorelease
 Summary:        Rust library to easily compare version numbers
 

@@ -1,5 +1,5 @@
 Name:           quake2
-Version:        8.80
+Version:        8.81
 Release:        1%{?dist}
 Summary:        Quake II (Yamagi version)
 
@@ -128,6 +128,9 @@ desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{SOURCE1}
 
 
 %changelog
+* Tue Dec 29 2026 Kalev Lember <kalevlember@gmail.com> - 8.81-1
+- Update to 8.81
+
 * Sun Dec 20 2026 Kalev Lember <kalevlember@gmail.com> - 8.80-1
 - Update to 8.80
 

@@ -7,17 +7,17 @@
 %endif
 
 Name:		perl-IO-Socket-SSL
-Version:	2.099
-Release:	2%{?dist}
+Version:	2.100
+Release:	1%{?dist}
 Summary:	Perl library for transparent SSL
 License:	(GPL-1.0-or-later OR Artistic-1.0-Perl) AND MPL-2.0
 URL:		https://metacpan.org/release/IO-Socket-SSL
 Source0:	https://cpan.metacpan.org/modules/by-module/IO/IO-Socket-SSL-%{version}.tar.gz
-Patch0:		IO-Socket-SSL-2.099-use-system-default-cipher-list.patch
-Patch1:		IO-Socket-SSL-2.099-use-system-default-SSL-version.patch
+Patch0:		IO-Socket-SSL-2.100-use-system-default-cipher-list.patch
+Patch1:		IO-Socket-SSL-2.100-use-system-default-SSL-version.patch
 # A test for Enable-Post-Handshake-Authentication-TLSv1.3-feature.patch,
 # bug #1632660, requires openssl tool
-Patch2:		IO-Socket-SSL-2.099-Test-client-performs-Post-Handshake-Authentication.patch
+Patch2:		IO-Socket-SSL-2.100-Test-client-performs-Post-Handshake-Authentication.patch
 BuildArch:	noarch
 # Module Build
 BuildRequires:	coreutils
@@ -128,6 +128,24 @@ make test
 %{_mandir}/man3/IO::Socket::SSL::PublicSuffix.3*
 
 %changelog
+* Mon Dec 28 2026 Paul Howarth <paul@city-fan.org> - 2.100-1
+- Update to 2.100
+  - Fix CVE-2026-129891 and CVE-2026-129892, which are related to functionality
+    that is primarily used by the upstream maintainer to update the Public
+    Suffix list, i.e. no actual users of the module should be affected
+  - New function chain_certificates to get the verified trust chain of the peer;
+    only available if Net::SSLeay provides get0_verified_chain
+  - SECURITY: With SSL_OCSP_FULL_CHAIN ocsp_resolver used all certificates sent
+    by the peer, including certificates not part of the verified chain
+    - This way a server could make the client send OCSP requests to arbitrary
+      URLs
+    - Now the verified chain from Net::SSLeay::get_verified_chain is used
+      instead; if this function is not available, SSL_OCSP_FULL_CHAIN is no
+      longer supported (GH#186)
+  - New function can_ocsp_full_chain
+  - Limit the size of OCSP responses in resolve_blocking to 1 MiB by default;
+    can be changed with max_size argument (see GH#186)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.099-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

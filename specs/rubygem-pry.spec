@@ -4,7 +4,7 @@
 
 Name: rubygem-%{gem_name}
 Version: 0.15.2
-Release: 3%{?dist}
+Release: 4%{?dist}
 Summary: A runtime developer console and IRB alternative
 License: MIT
 URL: http://pry.github.io
@@ -16,6 +16,10 @@ Source1: %{gem_name}-%{version}-spec.tar.gz
 # https://github.com/pry/pry/pull/2357
 Patch0: rubygem-pry-0.15.2-Fix-source-location-usage-to-support-Ruby-4-0.patch
 Patch1: rubygem-pry-0.15.2-Fix-source-location-usage-to-support-Ruby-4-0-spec.patch
+# Fix syntax error counts related tests random error with prism
+# https://github.com/pry/pry/issues/2381
+# https://github.com/pry/pry/pull/2383
+Patch2: rubygem-pry-pr2383-make-syntax-error-counts-consistent.patch
 BuildRequires: ruby(release)
 BuildRequires: rubygems-devel
 BuildRequires: ruby
@@ -49,6 +53,7 @@ Documentation for %{name}.
 
 ( cd %{builddir}
 %patch 1 -p1
+%patch 2 -p1
 )
 
 %build
@@ -103,6 +108,10 @@ EDITOR=/usr/bin/vi rspec -rspec_helper spec
 %doc %{gem_instdir}/README.md
 
 %changelog
+* Mon Dec 28 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 0.15.2-4
+- Backport upstream patch to resolve random error for error counts test with
+  Prism
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.15.2-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,5 +1,5 @@
 
-%global commit 67b3fc338a3ce0ebce5d249cbc437e8b36ffdeaa
+%global commit f177d35c3acb035ed3a824e63a3ef423cebb12ea
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           spirv-llvm-translator22

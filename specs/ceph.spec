@@ -256,7 +256,7 @@ Patch:		0067-src-os-CMakeLists.txt.patch
 Patch:		0068-add-riscv-support.patch
 
 # ceph 14.0.1 does not support 32-bit architectures, bugs #1727788, #1727787
-ExcludeArch:	i686 armv7hl
+ExcludeArch:	%{ix86} armv7hl
 %if 0%{?suse_version}
 # _insert_obs_source_lines_here
 ExclusiveArch:	x86_64 aarch64 ppc64le s390x riscv64

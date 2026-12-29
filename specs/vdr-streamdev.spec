@@ -20,7 +20,7 @@
 %endif
 
 Name:           vdr-%{sname}
-Version:        0.6.5
+Version:        0.6.6
 %if 0%{?gitver:0}
 Release:        0.55%{?gitver:.git%{gitshort}}%{?dist}
 %else
@@ -106,6 +106,9 @@ install -Dpm 644 %{SOURCE2} \
 %config(noreplace) %{_sysconfdir}/sysconfig/vdr-plugins.d/%{sname}-client.conf
 
 %changelog
+* Mon Dec 28 2026 Martin Gansser <martinkg@fedoraproject.org> - 0.6.6-1
+- Update to 0.6.6
+
 * Wed Oct 07 2026 Martin Gansser <martinkg@fedoraproject.org> - 0.6.5-5
 - Rebuilt for new VDR 2.8.3 API version 14
 

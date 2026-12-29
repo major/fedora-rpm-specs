@@ -3,24 +3,26 @@
 
 %global fontname nethack-bitmap
 
+%global shortver 501
+
 Name:           nethack
-Version:        5.0.0
-Release:        2%{?dist}
+Version:        5.0.1
+Release:        1%{?dist}
 Summary:        A rogue-like single player dungeon exploration game
 
 License:        NGPL
 URL:            https://nethack.org
-Source0:        https://nethack.org/download/5.0.0/nethack-500-src.tgz
-Patch:          nethack-5.0.0-guidebook.patch
-Patch:          nethack-5.0.0-hackdir.patch
-Patch:          nethack-5.0.0-playground.patch
+Source0:        https://nethack.org/download/%{version}/nethack-%{shortver}-src.tgz
+Patch:          nethack-5.0.1-hackdir.patch
+Patch:          nethack-5.0.1-playground.patch
 Obsoletes:      nethack-bitmap-fonts <= 5.0.0-2
 Obsoletes:      nethack-bitmap-fonts-core <= 5.0.0-2
 
 BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  ncurses-devel
-BuildRequires:  lua-devel lua-static
+BuildRequires:  lua-devel
+BuildRequires:  groff-base
 
 
 %description
@@ -40,11 +42,11 @@ characters: you can pick your race, your role, and your gender.
 
 
 %prep
-%autosetup -p1 -n NetHack-5.0.0
+%autosetup -p1 -n NetHack-%{version}
 
-%{__sed} -i -e "s:PREFIX=\$(wildcard ~)/nh/install:PREFIX=/usr:" sys/unix/hints/linux.500
-%{__sed} -i -e "s:^\(HACKDIR=\).*:\1%{nhgamedir}:" sys/unix/hints/linux.500
-sh sys/unix/setup.sh sys/unix/hints/linux.500
+%{__sed} -i -e "s:PREFIX=\$(wildcard ~)/nh/install:PREFIX=/usr:" sys/unix/hints/linux.%{shortver}
+%{__sed} -i -e "s:^\(HACKDIR=\).*:\1%{nhgamedir}:" sys/unix/hints/linux.%{shortver}
+sh sys/unix/setup.sh sys/unix/hints/linux.%{shortver}
 
 # Set our paths
 %{__sed} -i -e "s:^\(HACKDIR=\).*:\1%{nhgamedir}:" sys/unix/nethack.sh
@@ -56,17 +58,11 @@ sh sys/unix/setup.sh sys/unix/hints/linux.500
 
 %build
 
-# Instead of downloading lua from the network and building it
-# just link to the fedora lua-static/lua-devel
-# Note that the version here doesn't matter
-mkdir -p lib/lua-5.4.8/src/
-cp -a %{_includedir}/lua.h lib/lua-5.4.8/src/
-cp -a %{_includedir}/lauxlib.h lib/lua-5.4.8/src/
-cp -a %{_includedir}/lualib.h lib/lua-5.4.8/src/
-cp -a %{_libdir}/liblua.a lib/lua-5.4.8/src/liblua.a
+# delete bundled lua in favor of the system one.
+rm -fr nhlua
 
 export CFLAGS+="%{optflags}"
-%make_build WANT_WIN_TTY=1 WANT_WIN_CURSES=1
+%make_build WANT_WIN_TTY=1 WANT_WIN_CURSES=1 HACKDIR=%{nhgamedir} DSYSCF_FILE=%{nhgamedir}/sysconf WANT_SYSTEM_LUA=1 LUALIBS="-llua -lm -ldl"
 
 %install
 %make_install \
@@ -75,6 +71,7 @@ export CFLAGS+="%{optflags}"
         GAMEDIR=$RPM_BUILD_ROOT%{nhgamedir} \
         VARDIR=$RPM_BUILD_ROOT%{nhdatadir} \
         SHELLDIR=$RPM_BUILD_ROOT%{_bindir} \
+        WANT_SYSTEM_LUA=1 \
         CHOWN=/bin/true \
         CHGRP=/bin/true
 
@@ -106,6 +103,9 @@ rm -f $RPM_BUILD_ROOT%{nhgamedir}/license
 %config(noreplace) %{nhgamedir}/symbols
 
 %changelog
+* Mon Dec 28 2026 Kevin Fenzi <kevin@scrye.com> - 5.0.1-1
+- Update to 5.0.1.
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 5.0.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

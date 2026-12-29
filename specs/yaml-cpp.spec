@@ -1,18 +1,16 @@
-%global sover 0.8
+%global sover 0.9
 
 Name:           yaml-cpp
-Version:        0.8.0
-Release:        6%{?dist}
+Version:        0.9.0
+Release:        1%{?dist}
 
 License:        MIT
 Summary:        A YAML parser and emitter for C++
 URL:            https://github.com/jbeder/yaml-cpp
-Source0:        https://github.com/jbeder/yaml-cpp/archive/%{version}/%{name}-%{version}.tar.gz
-
-Patch0:         yaml-cpp-include.patch
+Source0:        https://github.com/jbeder/yaml-cpp/archive/%{name}-%{version}/%{name}-%{version}.tar.gz
 
 # Allow CMake 4.0 build
-Patch1:         https://github.com/jbeder/yaml-cpp/pull/1211.patch
+#Patch1:         https://github.com/jbeder/yaml-cpp/pull/1211.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc
@@ -38,7 +36,7 @@ Requires:       %{name}-devel%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 The %{name}-static package contains the static library for %{name}.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n %{name}-%{name}-%{version}
 
 %build
 # Define separate build directories for static and shared
@@ -97,6 +95,9 @@ variant=shared
 %{_libdir}/pkgconfig/%{name}-static.pc
 
 %changelog
+* Tue Dec 22 2026 Richard Shaw <hobbes1069@gmail.com> - 0.9.0-1
+- Update to 0.9.0.
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.8.0-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

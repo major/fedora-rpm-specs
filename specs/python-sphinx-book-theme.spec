@@ -1,7 +1,12 @@
 %global giturl  https://github.com/executablebooks/sphinx-book-theme
 
+# Get unreleased upstream commits to support later versions of pydata
+%global commit  d53bb7b77f2e59e2868729ec1fb5e5cf40f6f924
+%global shortcommit %{sub %{commit} 1 7}
+%global gitdate 20261208
+
 Name:           python-sphinx-book-theme
-Version:        1.4.0
+Version:        1.4.0^%{gitdate}.%{shortcommit}
 Release:        %autorelease
 Summary:        Interactive book theme for Sphinx
 
@@ -9,11 +14,11 @@ License:        BSD-3-Clause
 BuildArch:      noarch
 URL:            https://jupyterbook.org/
 VCS:            git:%{giturl}.git
-Source0:        %{giturl}/archive/v%{version}/sphinx-book-theme-%{version}.tar.gz
+Source0:        %{giturl}/archive/%{commit}/sphinx-book-theme-%{shortcommit}.tar.gz
 # Source1 and Source2 created with ./prepare_vendor.sh
 Source1:        sphinx-book-theme-%{version}-vendor.tar.xz
 Source2:        sphinx-book-theme-%{version}-vendor-licenses.txt
-# Adapt to changes in pydata-sphinx-theme 0.22
+# Adapt to changes in pydata-sphinx-theme 0.26
 Patch:          %{name}-pydata-sphinx-theme.patch
 
 BuildSystem:    pyproject
@@ -45,7 +50,7 @@ Summary:        Interactive book theme for Sphinx
 %description -n python3-sphinx-book-theme %_description
 
 %prep
-%autosetup -n sphinx-book-theme-%{version} -a1 -p1
+%autosetup -n sphinx-book-theme-%{commit} -a1 -p1
 cp -p %{SOURCE2} .
 rm src/sphinx_book_theme/theme/sphinx_book_theme/static/.gitignore
 

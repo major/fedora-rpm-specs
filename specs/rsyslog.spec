@@ -99,7 +99,9 @@ Requires: %name = %version-%release
 Summary: HTML documentation for rsyslog
 BuildArch: noarch
 BuildRequires: python3-sphinx
+%if ! 0%{?rhel}
 BuildRequires: python3-furo
+%endif
 
 %package elasticsearch
 Summary: ElasticSearch output module for rsyslog
@@ -397,6 +399,10 @@ pushd %{_builddir}/qpid-proton-%{qpid_proton_v} >/dev/null
 popd >/dev/null
 %endif
 
+%if 0%{?rhel}
+# furo is not available in RHEL, use default theme instead
+sed -i "/^html_theme/d" doc/source/conf.py
+%endif
 # sphinxcontrib-mermaid is not available in Fedora; upstream's conf.py
 # supports building without it. The diagram sources are kept as code
 # blocks instead of being rendered as flowcharts.

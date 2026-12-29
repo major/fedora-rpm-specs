@@ -48,13 +48,13 @@
 
 # GPU kernel generation and OSL/path-guiding support are currently x86_64-only.
 %ifarch x86_64
-%bcond hip 1
+%bcond hip %{undefined flatpak}
 %bcond hiprt %{with hip}
 %bcond oidn 1
 # Blender requires a SYCL compiler in addition to Level Zero. The Fedora
 # buildroot currently lacks the required SYCL toolchain.
 %bcond oneapi 0
-%bcond openshading 1
+%bcond openshading %{undefined flatpak}
 %bcond opgl 1
 %global llvm_compat 20
 %else

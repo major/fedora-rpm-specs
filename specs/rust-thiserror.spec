@@ -5,7 +5,7 @@
 %global crate thiserror
 
 Name:           rust-thiserror
-Version:        2.0.21
+Version:        2.0.27
 Release:        %autorelease
 Summary:        Derive(Error)
 

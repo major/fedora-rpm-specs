@@ -1,5 +1,5 @@
 Name:           vdr-epg-daemon
-Version:        1.4.42
+Version:        1.4.48
 Release:        1%{?dist}
 Summary:        A daemon to download EPG data from internet and manage it in a mysql database
 License:        GPL-1.0-or-later AND GPL-2.0-only AND LicenseRef-Callaway-BSD
@@ -125,6 +125,52 @@ mkdir -p %{buildroot}%{_libdir}/mariadb/plugin
 %{vdr_resdir}/epgd/
 
 %changelog
+* Mon Dec 28 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.48-1
+- Update to 1.4.48
+- Added: webif, admin right for users, login requirement, scripts and
+  directories (first admin by 'epghttpd -A <user>')
+- Change: webif, right 'configure users' removed, replaced by the admin right
+- Change: webif, common settings only with the right to edit the configuration
+  (if login is required)
+- Bugfix: epghttpd, commands could be executed by mail, wakeup and script
+  settings
+- Bugfix: epghttpd, files one level above the web directory could be read
+  without login
+- Bugfix: file names of the episode server were not checked
+- Bugfix: epgd, crash if themoviedb is not reachable or the API key is wrong
+
+* Mon Dec 28 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.47-1
+- Update to 1.4.47
+- Added: unique event ids over all EPG sources, assigned by epgd (plugins have
+  to use getEventId())
+- Added: log message if different EPG sources use the same event id
+
+* Mon Dec 28 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.46-1
+- Update to 1.4.46
+- Added: webif, tolerated interruption of a recording by a restart of the VDR
+  (epg2vdr >= 1.2.36)
+
+* Mon Dec 28 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.45-1
+- Update to 1.4.45
+- Change: build, automatic make dependencies, object files of the main folder
+  moved to obj
+
+* Mon Dec 28 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.44-1
+- Update to 1.4.44
+- Bugfix: movie scraper, wrong movie data and posters at events with the same
+  id on other channels (haidi50hk78)
+
+* Mon Dec 28 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.43-1
+- Update to 1.4.43
+- Added: webif, default priority and lifetime for new timers and search timers
+  (MINIXJR)
+- Added: webif, wakeup hours adjustable in the settings and per search timer
+  (MINIXJR)
+- Bugfix: timers of search timers without priority or lifetime got 0 instead of
+  the VDR defaults (MINIXJR)
+- Bugfix: webif, editing a timer without wakeup hours switched off the wakeup
+  (MINIXJR)
+
 * Sun Dec 27 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.42-1
 - Update to 1.4.42
 - Change: webif, only the login is shown as long as not logged in
