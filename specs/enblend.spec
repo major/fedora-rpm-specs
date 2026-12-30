@@ -1,7 +1,7 @@
 Summary: Image Blending with Multiresolution Splines
 Name: enblend
 Version: 4.2
-Release: 37%{?dist}
+Release: 38%{?dist}
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License: GPL-2.0-or-later
 Source0: http://downloads.sourceforge.net/enblend/enblend-enfuse-%{version}.tar.gz
@@ -66,6 +66,9 @@ make install DESTDIR=%{buildroot}
 #{_docdir}/enblend-enfuse/examples/enfuse/*
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 4.2-38
+- Rebuild for openexr 3.5.5.
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.2-37
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

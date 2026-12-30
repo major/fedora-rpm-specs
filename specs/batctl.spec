@@ -1,5 +1,5 @@
 Name:           batctl
-Version:        2026.3
+Version:        2026.4
 Release:        %autorelease
 Summary:        B.A.T.M.A.N. advanced control and management tool
 
@@ -17,7 +17,7 @@ Source100:      https://keys.openpgp.org/pks/lookup?op=get&options=mr&search=0x2
 Requires:       kmod(batman-adv.ko)
 %endif
 BuildRequires:  gcc
-BuildRequires:  gnupg2
+BuildRequires:  openpgpverify
 BuildRequires:  make
 BuildRequires:  libnl3-devel
 
@@ -38,7 +38,7 @@ to layer 2 behavior or using the B.A.T.M.A.N. advanced protocol.
 
 %prep
 cat %{S:100} > %{_builddir}/%{name}.gpg
-%{gpgverify} --keyring="%{_builddir}/%{name}.gpg" --signature="%{SOURCE1}" --data="%{SOURCE0}"
+%{openpgpverify} --keyring="%{_builddir}/%{name}.gpg" --signature="%{SOURCE1}" --data="%{SOURCE0}"
 %setup -q
 
 

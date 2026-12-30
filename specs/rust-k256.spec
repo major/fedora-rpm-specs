@@ -5,7 +5,7 @@
 %global crate k256
 
 Name:           rust-k256
-Version:        0.13.4
+Version:        0.14.0
 Release:        %autorelease
 Summary:        Secp256k1 elliptic curve library written in pure Rust
 
@@ -13,10 +13,7 @@ License:        Apache-2.0 OR MIT
 URL:            https://crates.io/crates/k256
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * Remove criterion dev-dependency. The criterion crate is used for
-#   micro-benchmarking, which adds no value to the packaging process.
-# * Allow hex-literal 1.0:
-#   https://github.com/RustCrypto/elliptic-curves/commit/45ee7f595d83381bc1d8c5707ae5ef929cb47019
+# * drop unused, benchmark-only criterion dev-dependency
 Patch:          k256-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
@@ -82,18 +79,6 @@ use the "arithmetic" feature of the "%{crate}" crate.
 %files       -n %{name}+arithmetic-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+bits-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+bits-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "bits" feature of the "%{crate}" crate.
-
-%files       -n %{name}+bits-devel
-%ghost %{crate_instdir}/Cargo.toml
-
 %package     -n %{name}+critical-section-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -154,16 +139,28 @@ use the "ecdsa-core" feature of the "%{crate}" crate.
 %files       -n %{name}+ecdsa-core-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+expose-field-devel
+%package     -n %{name}+getrandom-devel
 Summary:        %{summary}
 BuildArch:      noarch
 
-%description -n %{name}+expose-field-devel %{_description}
+%description -n %{name}+getrandom-devel %{_description}
 
 This package contains library source intended for building other packages which
-use the "expose-field" feature of the "%{crate}" crate.
+use the "getrandom" feature of the "%{crate}" crate.
 
-%files       -n %{name}+expose-field-devel
+%files       -n %{name}+getrandom-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+group-digest-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+group-digest-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "group-digest" feature of the "%{crate}" crate.
+
+%files       -n %{name}+group-digest-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+hash2curve-devel
@@ -188,30 +185,6 @@ This package contains library source intended for building other packages which
 use the "hex-literal" feature of the "%{crate}" crate.
 
 %files       -n %{name}+hex-literal-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+jwk-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+jwk-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "jwk" feature of the "%{crate}" crate.
-
-%files       -n %{name}+jwk-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+once_cell-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+once_cell-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "once_cell" feature of the "%{crate}" crate.
-
-%files       -n %{name}+once_cell-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+pem-devel

@@ -2,7 +2,7 @@
 
 Name:           ogre
 Version:        1.9.0
-Release:        57%{?dist}
+Release:        58%{?dist}
 Epoch:          1
 Summary:        Object-Oriented Graphics Rendering Engine
 # MIT - main library
@@ -291,6 +291,9 @@ mv %{buildroot}%{_libdir}/OGRE/cmake/* %{buildroot}%{_datadir}/cmake/Modules
 
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 1:1.9.0-58
+- Rebuild for openexr 3.5.5.
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1:1.9.0-57
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

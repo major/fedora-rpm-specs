@@ -1,6 +1,6 @@
 Name:          thinkfan
 Version:       2.0.0
-Release:       4%{?dist}
+Release:       5%{?dist}
 Summary:       A simple fan control program
 
 License:       GPL-3.0-or-later
@@ -80,6 +80,9 @@ rm -f %{buildroot}/%{_pkgdocdir}/COPYING
 
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 2.0.0-5
+- Rebuild for yaml-cpp 0.9.0.
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

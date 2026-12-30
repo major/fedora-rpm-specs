@@ -14,7 +14,7 @@
 Name:           ImageMagick
 Epoch:          1
 Version:        7.1.2.39
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        An X application for displaying and manipulating images
 
 %global VER %(foo=%{version}; echo ${foo:0:5})
@@ -477,6 +477,9 @@ rm PerlMagick/demo/Generic.ttf
 %endif
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 1:7.1.2.39-2
+- Rebuild for openexr 3.5.5.
+
 * Sat Dec 26 2026 Packit <hello@packit.dev> - 1:7.1.2.39-1
 - Update to version 7.1.2.39
 - Drop the guidedFilter test patch superseded by upstream channel comparisons

@@ -5,17 +5,13 @@
 %global crate argon2
 
 Name:           rust-argon2
-Version:        0.5.3
+Version:        0.6.0
 Release:        %autorelease
 Summary:        Pure Rust implementation of the Argon2 password hashing function
 
 License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/argon2
 Source:         %{crates_source}
-# Manually created patch for downstream crate metadata changes
-# * allow hex-literal 1.0:
-#   https://github.com/RustCrypto/password-hashes/commit/1dd9906066b561b26ecbfa1bfdf3b91d81ea7566
-Patch:          argon2-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -65,6 +61,42 @@ use the "alloc" feature of the "%{crate}" crate.
 %files       -n %{name}+alloc-devel
 %ghost %{crate_instdir}/Cargo.toml
 
+%package     -n %{name}+getrandom-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+getrandom-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "getrandom" feature of the "%{crate}" crate.
+
+%files       -n %{name}+getrandom-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+kdf-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+kdf-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "kdf" feature of the "%{crate}" crate.
+
+%files       -n %{name}+kdf-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+parallel-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+parallel-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "parallel" feature of the "%{crate}" crate.
+
+%files       -n %{name}+parallel-devel
+%ghost %{crate_instdir}/Cargo.toml
+
 %package     -n %{name}+password-hash-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -77,40 +109,16 @@ use the "password-hash" feature of the "%{crate}" crate.
 %files       -n %{name}+password-hash-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+rand-devel
+%package     -n %{name}+rand_core-devel
 Summary:        %{summary}
 BuildArch:      noarch
 
-%description -n %{name}+rand-devel %{_description}
+%description -n %{name}+rand_core-devel %{_description}
 
 This package contains library source intended for building other packages which
-use the "rand" feature of the "%{crate}" crate.
+use the "rand_core" feature of the "%{crate}" crate.
 
-%files       -n %{name}+rand-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+simple-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+simple-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "simple" feature of the "%{crate}" crate.
-
-%files       -n %{name}+simple-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+std-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+std-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "std" feature of the "%{crate}" crate.
-
-%files       -n %{name}+std-devel
+%files       -n %{name}+rand_core-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+zeroize-devel

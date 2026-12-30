@@ -21,7 +21,7 @@
 Summary: KDE 3 Libraries
 Name:    kdelibs3
 Version: 3.5.10
-Release: 139%{?dist}
+Release: 140%{?dist}
 
 License: LGPL-2.0-only
 Url: http://www.kde.org/
@@ -730,6 +730,9 @@ fi
 %attr(4755,root,root) %{_bindir}/kpac_dhcp_helper
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 3.5.10-140
+- Rebuild for openexr 3.5.5.
+
 * Thu Dec 03 2026 Jan Grulich <jgrulich@redhat.com> - 3.5.10-139
 - Rebuild (CUPS 2.40.20)
 

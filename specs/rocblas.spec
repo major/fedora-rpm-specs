@@ -154,8 +154,10 @@
   -DTensile_ROOT=${TP} \\\
   -DTensile_VERBOSE=%{tensile_verbose}
 
-%global gpu_list %{rocm_gpu_list_default}
-%global _gpu_list gfx1100
+# gfx10-3-generic fails on gfx1036 ollama running qwen4
+# replace gfx10-3-generic with individual gfx's
+%global gpu_list "gfx9-generic;gfx942;gfx950;gfx10-1-generic;gfx1030;gfx1031;gfx1032;gfx1033;gfx1034;gfx1035;gfx1036;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150;gfx1151;gfx1152;gfx1153;gfx1170;gfx1171;gfx1200;gfx1201;gfx1250"
+%global _gpu_list "gfx1100"
 
 %bcond_without bundled_tensile
 

@@ -42,7 +42,7 @@
 
 Name:           mir
 Version:        2.32.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Next generation Wayland display server toolkit
 
 # mircommon is LGPL-2.1-only/LGPL-3.0-only, everything else is GPL-2.0-only/GPL-3.0-only
@@ -345,6 +345,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/miral-shell.desktop
 
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 2.32.0-4
+- Rebuild for yaml-cpp-0.9.0.
+
 * Mon Dec 14 2026 Shawn W Dunn <sfalken@kalpadesktop.org> - 2.32.0-3
 - Update to 2.32.0
 

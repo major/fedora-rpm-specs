@@ -3,7 +3,7 @@
 
 Name:           kf6-%{framework}
 Version:        6.33.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        KDE Frameworks 6 Tier 1 addon with additional image plugins for QtGui
 
 License:        LGPLv2+
@@ -74,6 +74,9 @@ developing applications that use %{name}.
 %{_kf6_libdir}/cmake/KF6ImageFormats/
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 6.33.0-2
+- Rebuild for openexr 3.5.5.
+
 * Sat Dec 05 2026 Steve Cossette <farchord@gmail.com> - 6.33.0-1
 - 6.33.0
 

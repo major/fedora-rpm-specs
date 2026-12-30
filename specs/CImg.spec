@@ -7,7 +7,7 @@
 Name:           CImg
 Epoch:          1
 Version:        4.0.3
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        C++ Template Image Processing Toolkit
 # CImg.h: Dual licensed
 # plugins/cimgmatlab.h: LGPLv3
@@ -79,6 +79,9 @@ make -C examples linux %{?_smp_mflags}
 %{_includedir}/%{name}/
 
 %changelog
+* Wed Dec 30 2026 Richard Shaw <hobbes1069@gmail.com> - 1:4.0.3-3
+- Rebuild for openexr 3.5.5.
+
 * Wed Jul 22 2026 josef radinger <cheese@nosuchhost.net> - 1:4.0.3-2
 - rebuild in side-tag
 

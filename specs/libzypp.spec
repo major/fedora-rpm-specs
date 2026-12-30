@@ -18,7 +18,7 @@ Requires:       %{_bindir}/%{1}
 
 Name:           libzypp
 Version:        17.38.1
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        A package management library
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
@@ -271,6 +271,9 @@ end
 
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 17.38.1-5
+- Rebuild for yaml-cpp 0.9.0.
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 17.38.1-4
 - Rebuilt for libxml-2.5.4
 

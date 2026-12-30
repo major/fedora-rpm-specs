@@ -1,5 +1,5 @@
-# Run tests with uvloop? It was retired due to RHBZ#2372190.
-%bcond uvloop 0
+# Run tests with uvloop? Retired due to RHBZ#2372190, then re-introduced.
+%bcond uvloop %[ %{undefined fc44} && %{undefined fc45} ]
 
 Name:           python-asyncpg
 Summary:        A fast PostgreSQL Database Client Library for Python/asyncio

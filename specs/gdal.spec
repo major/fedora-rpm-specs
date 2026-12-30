@@ -52,7 +52,7 @@
 
 Name:          gdal
 Version:       3.13.4
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       GIS file format library
 License:       MIT
 URL:           http://www.gdal.org
@@ -917,6 +917,9 @@ done
 
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 3.13.4-2
+- Rebuild for openexr 3.5.5.
+
 * Sat Dec 12 2026 Sandro Mani <manisandro@gmail.com> - 3.13.4-1
 - Update to 3.13.4
 

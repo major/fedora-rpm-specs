@@ -18,7 +18,7 @@ Version:        0.2.0^%{gitdate}git%{shortcommit}
 %else
 Version:        0.2.0
 %endif
-Release:        13%{?dist}
+Release:        14%{?dist}
 Summary:        A free non-linear video editor
 # app/widget/flowlayout/flowlayout.*: BSD-3-Clause
 # ext/KDDockWidgets/LICENSE.txt: GPL-2.0-only OR GPL-3.0-only
@@ -151,6 +151,9 @@ appstream-util validate-relax --nonet %{buildroot}/%{_metainfodir}/%{unique_name
 %{_datadir}/mime/packages/%{unique_name}.xml
 
 %changelog
+* Wed Dec 30 2026 Richard Shaw <hobbes1069@gmail.com> - 0.2.0^20241204git8ac191c-14
+- Rebuild for openexr 3.5.5.
+
 * Fri Oct 23 2026 Jan Grulich <jgrulich@redhat.com> - 0.2.0^20241204git8ac191c-13
 - Rebuild (qt6)
 

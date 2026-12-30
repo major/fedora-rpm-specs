@@ -6,7 +6,7 @@
 %global crate zbus-secret-service-keyring-store
 
 Name:           rust-zbus-secret-service-keyring-store
-Version:        2.0.0
+Version:        2.1.0
 Release:        %autorelease
 Summary:        ZBus Secret Service credential store for keyring
 

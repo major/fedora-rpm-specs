@@ -10,11 +10,6 @@ License: GPL-3.0-or-later
 URL:     https://drumstick.sourceforge.io/
 Source0: https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.bz2
 
-# Relax sonivox requirement version from 4.0 to 3.6 to support building
-# with Fedora's sonivox-devel package which is currently 3.6.12.
-# The API remains compatible for drumstick's usage.
-Patch0:  drumstick-sonivox-version.patch
-
 BuildRequires: alsa-lib-devel
 BuildRequires: cmake >= 3.9
 BuildRequires: desktop-file-utils

@@ -15,7 +15,7 @@ Version:        3.8
 Release:        0.3.RC2%{?dist}
 %else
 Version:        3.8
-Release:        3%{?dist}
+Release:        4%{?dist}
 %endif
 
 Summary:        Cycling Performance Software
@@ -26,8 +26,8 @@ URL:            http://www.goldencheetah.org/
 %if 0%{?usesnapshot}
 Source0:        https://github.com/GoldenCheetah/GoldenCheetah/archive/refs/tags/v%{version}%{?gc_rc}.tar.gz#/%{name}-%{version}%{?gc_rc}.tar.gz
 %else
-# Source0:        https://github.com/GoldenCheetah/GoldenCheetah/archive/refs/tags/v%%{version}.tar.gz#/%%{name}-%%{version}.tar.gz
-Source0:        https://github.com/GoldenCheetah/GoldenCheetah/archive/refs/tags/v3.7-SP1.tar.gz#/%{name}-%{version}.tar.gz
+Source0:        https://github.com/GoldenCheetah/GoldenCheetah/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+# Source0:        https://github.com/GoldenCheetah/GoldenCheetah/archive/refs/tags/v3.7-SP1.tar.gz#/%%{name}-%%{version}.tar.gz
 %endif
 Source1:        %{name}.desktop
 # https://github.com/GoldenCheetah/GoldenCheetah/issues/2690
@@ -166,6 +166,9 @@ appstream-util validate-relax --nonet %{buildroot}/%{_metainfodir}/%{name}.appda
 %doc doc/user/*.pdf
 
 %changelog
+* Tue Dec 29 2026 Martin Gansser <martinkg@fedoraproject.org> - 1:3.8-4
+- Use correct tarball souce file
+
 * Thu Nov 05 2026 Michel Lind <salimma@fedoraproject.org> - 1:3.8-3
 - Rebuild for libical 4.x
 

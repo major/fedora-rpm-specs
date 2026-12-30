@@ -4,7 +4,7 @@
 %global crate av-scenechange
 
 Name:           rust-av-scenechange
-Version:        0.25.0
+Version:        0.25.1
 Release:        %autorelease
 Summary:        Estimates frames in a video where a scenecut would be ideal
 

@@ -11,7 +11,7 @@
 
 Name:           miracle-wm
 Version:        0.12.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A tiling Wayland compositor based on Mir
 
 License:        GPL-3.0-or-later and MIT
@@ -129,6 +129,9 @@ This package provides additional tools useful for debugging %{name}.
 
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 0.12.0-2
+- Rebuild for yaml-cpp 0.9.9.
+
 * Wed Dec 16 2026 Neal Gompa <ngompa@fedoraproject.org> - 0.12.0-1
 - Update to 0.12.0
 

@@ -4,8 +4,8 @@
 %global nmlibdir %{_prefix}/lib/NetworkManager
 
 Name:           nvme-cli
-Version:        2.16
-Release:        6%{?dist}
+Version:        2.17
+Release:        1%{?dist}
 Summary:        NVMe management command line interface
 
 License:        GPL-2.0-only
@@ -28,7 +28,7 @@ BuildRequires:  openssl-devel
 BuildRequires:  kernel-headers
 %endif
 
-BuildRequires:  libnvme-devel >= 1.16.1
+BuildRequires:  libnvme-devel >= 1.17.1
 BuildRequires:  json-c-devel >= 0.14
 
 BuildRequires:  asciidoc
@@ -123,7 +123,10 @@ fi
 
 
 %changelog
-* Tue Sep 28 2026 Jesse Taube <jtaubepe@redhat.com> - 2.16-6
+* Tue Dec 29 2026 Tomas Bzatek <tbzatek@redhat.com> - 2.17-1
+- Update to 2.17
+
+* Mon Sep 28 2026 Jesse Taube <jtaubepe@redhat.com> - 2.16-6
 - Fix nvme resv report missing registrations
 
 * Tue Aug 18 2026 Tomas Bzatek <tbzatek@redhat.com> - 2.16-5

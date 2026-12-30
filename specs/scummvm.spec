@@ -15,7 +15,7 @@
 
 Name:		scummvm
 Version:	2.9.1
-Release:	5%{?dist}
+Release:	6%{?dist}
 Summary:	Interpreter for several adventure games
 # OFL only used by font files (distributed as fonts.dat)
 License:	GPL-3.0-or-later AND LicenseRef-Callaway-LGPLv2+ AND LicenseRef-Callaway-BSD AND LicenseRef-Callaway-OFL and LicenseRef-Callaway-MIT and ISC and Catharon AND Apache-2.0 AND BSL-1.0
@@ -149,6 +149,9 @@ find $RPM_BUILD_ROOT%{_libdir} -type f -name '*.so' | xargs chmod -Rc 0755
 
 
 %changelog
+* Tue Dec 29 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 2.9.1-6
+- Rebuilt for sonivox 4.0
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.9.1-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

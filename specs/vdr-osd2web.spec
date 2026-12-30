@@ -1,12 +1,12 @@
 ## This macro activates/deactivates debug option
 %bcond_with debug
-%global sname   osd2web
+%global pname   osd2web
 %global rname   vdr-plugin-osd2web
 # The plugin ABI is expressed through vdr(abi); don't export private .so provides.
 %global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
-Name:           vdr-%{sname}
-Version:        0.3.21
+Name:           vdr-%{pname}
+Version:        0.3.22
 Release:        1%{?dist}
 Summary:        VDR skin interface for the browser
 License:        GPL-2.0-or-later
@@ -61,18 +61,32 @@ chmod 0755 %{buildroot}/%{vdr_libdir}/libvdr-*.so.%{vdr_apiversion}
 rm -rf %{buildroot}/%{vdr_configdir}/plugins/osd2web/startBrowser.sh
 install -Dpm 755 scripts/startBrowser.sh %{buildroot}%{vdr_libdir}/bin/startBrowser.sh
 
+# move osd2web-icon (shell script) out of config dir:
+# keep it executable and avoid E: executable-marked-as-config-file
+install -Dpm 755 %{buildroot}%{vdr_configdir}/plugins/osd2web/osd2web-icon \
+  %{buildroot}%{_bindir}/osd2web-icon
+rm -f %{buildroot}%{vdr_configdir}/plugins/osd2web/osd2web-icon
+
+# data files must not be executable due E: executable-marked-as-config-file
+find %{buildroot}%{vdr_configdir}/plugins/osd2web -type f -exec chmod 0644 {} +
+
 %find_lang %{name}
 
 %files -f %{name}.lang
 %license LICENSE COPYING
 %doc README
+%{_bindir}/osd2web-icon
 %dir %{vdr_configdir}/plugins/osd2web/
 %config(noreplace) %{_sysconfdir}/sysconfig/vdr-plugins.d/%{name}.conf
-%{vdr_libdir}/libvdr-%{sname}.so.%{vdr_apiversion}
+%{vdr_libdir}/libvdr-%{pname}.so.%{vdr_apiversion}
 %config(noreplace) %{vdr_configdir}/plugins/osd2web/*
 %{vdr_plugindir}/bin/startBrowser.sh
 
 %changelog
+* Tue Dec 29 2026 Martin Gansser <martinkg@fedoraproject.org> - 0.3.22-1
+- Update to 0.3.22
+- Package all files below %%{vdr_configdir}/plugins/osd2web and fix permissions
+
 * Sat Dec 26 2026 Martin Gansser <martinkg@fedoraproject.org> - 0.3.21-1
 - Update to 0.3.21
 

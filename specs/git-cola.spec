@@ -1,5 +1,5 @@
 Name:           git-cola
-Version:        4.20.1
+Version:        4.21.0
 Release:        %autorelease
 Summary:        A sleek and powerful git GUI
 

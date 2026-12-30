@@ -12,7 +12,7 @@
 
 Name:       %{pkg_name}
 Version:    %{version_major}.%{version_minor}.%{version_patch}
-Release:    1%{?dist}
+Release:    2%{?dist}
 
 %forgemeta
 
@@ -108,6 +108,9 @@ Python 3 bindings for the %{name} library.
 %cmake_install
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 0.6.2-2
+- Rebuild for yaml-cpp-0.9.0.
+
 * Thu Nov 12 2026 Packit <hello@packit.dev> - 0.6.2-1
 - Update to version 0.6.2
 

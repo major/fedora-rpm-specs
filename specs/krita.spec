@@ -8,7 +8,7 @@
 
 Name:           krita
 Version:        6.0.5
-Release:        1%{?dist}
+Release:        2%{?dist}
 
 Summary:        Krita is a sketching and painting program
 License:        GPL-2.0-or-later
@@ -234,6 +234,9 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.krita.des
 
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 6.0.5-2
+- Rebuild for openexr 3.5.5.
+
 * Fri Nov 27 2026 Steve Cossette <farchord@gmail.com> - 6.0.5-1
 - 6.0.5
 

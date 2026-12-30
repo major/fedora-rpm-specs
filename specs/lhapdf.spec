@@ -1,6 +1,6 @@
 Name:		lhapdf
 Version:	6.5.6
-Release:	6%{?dist}
+Release:	7%{?dist}
 Summary:	Les Houches Accord PDF Interface
 
 License:	GPL-3.0-only
@@ -167,6 +167,9 @@ export LD_LIBRARY_PATH=$PWD/src/.libs
 %license COPYING
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 6.5.6-7
+- Rebuild for yaml-cpp 0.9.0.
+
 * Wed Jul 22 2026 Python Maint <python-maint@redhat.com> - 6.5.6-6
 - Rebuilt for Python 3.15.0b4 ABI change
 

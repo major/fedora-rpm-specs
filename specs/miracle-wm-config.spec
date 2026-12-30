@@ -1,15 +1,15 @@
-%global commit 9b1fe3f623bd204b358f91fc5fd9ccfd3c68b7f4
-%global commitdate 20260216
+%global commit f4e69ddbbb5c62c505840e8e8831812b86dd104b
+%global commitdate 20261228
 %global shortcommit %{sub %{commit} 1 7}
 
 Name:           miracle-wm-config
-Version:        0~git.%{commitdate}.2.%{shortcommit}
-Release:        2%{?dist}
+Version:        0~git.%{commitdate}.1.%{shortcommit}
+Release:        1%{?dist}
 Summary:        Miracle Window Manager system configuration
 
 License:        GPL-3.0-or-later
-URL:            https://pagure.io/fedora-miracle/miracle-wm-config
-Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
+URL:            https://forge.fedoraproject.org/miracle/miracle-wm-config
+Source0:        %{url}/archive/%{commit}.tar.gz#/%{name}-%{commit}.tar.gz
 
 Requires:       desktop-backgrounds-compat
 Requires:       miracle-wm >= 0.8.3
@@ -50,6 +50,27 @@ Anaconda Initial Setup to use Miracle-WM for the display server.
 
 %dnl ----------------------------------------------------------------
 
+%package -n     mddm-wayland-miraclewm
+Summary:        Miracle-WM Wayland MDDM greeter configuration
+
+Provides:       mddm-greeter-displayserver
+Conflicts:      mddm-greeter-displayserver
+
+Requires:       desktop-backgrounds-compat
+Requires:       mddm >= 0.50.0
+Requires:       layer-shell-qt
+Requires:       miracle-wm >= 0.3.4
+
+%description -n mddm-wayland-miraclewm
+This package contains configuration and dependencies for MDDM
+to use Miracle-WM for the greeter display server.
+
+%files -n mddm-wayland-miraclewm
+%license LICENSE
+%{_prefix}/lib/mddm/mddm.conf.d/miracle-wm.conf
+
+%dnl ----------------------------------------------------------------
+
 %package -n     sddm-wayland-miraclewm
 Summary:        Miracle-WM Wayland SDDM greeter configuration
 
@@ -69,10 +90,7 @@ to use Miracle-WM for the greeter display server.
 %license LICENSE
 %{_prefix}/lib/sddm/sddm.conf.d/miracle-wm.conf
 
-
 %dnl ----------------------------------------------------------------
-
-
 
 
 %prep
@@ -94,11 +112,18 @@ install -pm 0755 DankMaterialShell-config/miracle-wm-dms-session %{buildroot}%{_
 mkdir -p %{buildroot}%{_libexecdir}/initial-setup
 install -pm 0755 initial-setup/run-gui-backend %{buildroot}%{_libexecdir}/initial-setup/
 
+mkdir -p %{buildroot}%{_prefix}/lib/mddm/mddm.conf.d
+install -pm 0644 mddm/miracle-wm.conf %{buildroot}%{_prefix}/lib/mddm/mddm.conf.d/
+
 mkdir -p %{buildroot}%{_prefix}/lib/sddm/sddm.conf.d
 install -pm 0644 sddm/miracle-wm.conf %{buildroot}%{_prefix}/lib/sddm/sddm.conf.d/
 
 
 %changelog
+* Mon Dec 28 2026 Neal Gompa <ngompa@fedoraproject.org> - 0~git.20261228.1.f4e69dd-1
+- Add initial MDDM greeter compositor configuration
+- Move to new upstream location on Fedora Forge
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0~git.20260216.2.9b1fe3f-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

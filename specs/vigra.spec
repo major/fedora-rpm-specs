@@ -1,7 +1,7 @@
 Summary:        Generic Programming for Computer Vision
 Name:           vigra
 Version:        1.12.1
-Release:        13%{?dist}
+Release:        14%{?dist}
 License:        MIT
 # The "Lenna" files are non-free, we need to remove them from the source tarball.
 # wget https://github.com/ukoethe/vigra/archive/refs/tags/Version-1-12-1.tar.gz
@@ -145,6 +145,9 @@ install -p -m755 -D %{SOURCE1} %{buildroot}%{_bindir}/vigra-config
 %endif
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 1.12.1-14
+- Rebuild for openexr 3.5.5.
+
 * Wed Jul 22 2026 Python Maint <python-maint@redhat.com> - 1.12.1-13
 - Rebuilt for Python 3.15.0b4 ABI change
 

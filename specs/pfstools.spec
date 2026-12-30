@@ -1,6 +1,6 @@
 Name:		pfstools
 Version:	2.2.0
-Release:	28%{?dist}
+Release:	29%{?dist}
 Summary:	Programs for handling high-dynamic range images
 
 License:	GPL-2.0-or-later
@@ -311,6 +311,9 @@ export CMAKE_POLICY_VERSION_MINIMUM=3.5
 %{_includedir}/pfs
 
 %changelog
+* Wed Dec 30 2026 Richard Shaw <hobbes1069@gmail.com> - 2.2.0-29
+- Rebuild for openexr 3.5.5.
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.0-28
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

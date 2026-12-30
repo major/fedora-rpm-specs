@@ -10,6 +10,10 @@ Source0:	https://github.com/ColinIanKing/stress-ng/archive/V%{version}/%{name}-%
 # darn is not supported in Power ISA < 3.0, while Fedora aims for Power ISA 2.07
 # RHEL 9+ does target POWER9+ and therefore requires darn
 Patch1000:      0_21_01-poewrpc-remove-darn.patch
+## RHEL-specific patches
+# msync is only supported in Power ISA < 3.0 for compatibility with Book E.
+# RHEL 11 targets POWER10+ and therefore does not support it.
+Patch2000:      0_22_03-powerpc-remove-msync.patch
 
 BuildRequires:	make
 BuildRequires:	gcc
@@ -35,7 +39,8 @@ system kernel interfaces.
 
 %prep
 %autosetup -n %{name}-%{version} -N
-%autopatch -p0 %{?rhel:-M 999}
+%autopatch -p0 -M 999
+%autopatch -p0 %{?fedora:-m 1000 -M 1999}%{?rhel:-m 2000 -M 2999}
 
 %build
 %make_build

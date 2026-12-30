@@ -5,7 +5,7 @@
 %global crate ed25519-dalek
 
 Name:           rust-ed25519-dalek
-Version:        2.2.0
+Version:        3.0.0
 Release:        %autorelease
 Summary:        Fast and efficient ed25519 EdDSA key generations, signing, and verification
 
@@ -13,11 +13,9 @@ License:        BSD-3-Clause
 URL:            https://crates.io/crates/ed25519-dalek
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * bump toml dev-dependency from v0.7 to v0.9:
-#   https://github.com/dalek-cryptography/curve25519-dalek/commit/65a9efe
+# * bump blake2 dev-dependency from v0.11.0-rc.6 to v0.11
+# * bump sha3 dev-dependency from v0.11 to v0.12
 # * drop unused, benchmark-only criterion dev-dependency
-# * allow hex-literal 1, “ed25519-dalek: update hex-literal dev-dependency to
-#   version 1”: https://github.com/dalek-cryptography/curve25519-dalek/pull/854
 Patch:          ed25519-dalek-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
@@ -65,18 +63,6 @@ This package contains library source intended for building other packages which
 use the "alloc" feature of the "%{crate}" crate.
 
 %files       -n %{name}+alloc-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+asm-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+asm-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "asm" feature of the "%{crate}" crate.
-
-%files       -n %{name}+asm-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+digest-devel
@@ -185,18 +171,6 @@ This package contains library source intended for building other packages which
 use the "signature" feature of the "%{crate}" crate.
 
 %files       -n %{name}+signature-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+std-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+std-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "std" feature of the "%{crate}" crate.
-
-%files       -n %{name}+std-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+zeroize-devel

@@ -2,7 +2,7 @@
 %bcond aspell %[%{undefined rhel} && 0%{?fedora} < 46]
 
 Name:          enchant2
-Version:       2.8.22
+Version:       2.8.23
 Release:       1%{?dist}
 Summary:       An Enchanting Spell Checking Library
 
@@ -247,6 +247,9 @@ find %{buildroot} -name '*.la' -delete
 
 
 %changelog
+* Tue Dec 29 2026 Sandro Mani <manisandro@gmail.com> - 2.8.23-1
+- Update to 2.8.23
+
 * Mon Dec 14 2026 Sandro Mani <manisandro@gmail.com> - 2.8.22-1
 - Update to 2.8.22
 

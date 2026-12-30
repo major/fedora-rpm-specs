@@ -5,7 +5,7 @@
 %global crate p521
 
 Name:           rust-p521
-Version:        0.13.3
+Version:        0.14.1
 Release:        %autorelease
 Summary:        Pure Rust implementation of the NIST P-521 elliptic curve
 
@@ -13,15 +13,15 @@ License:        Apache-2.0 OR MIT
 URL:            https://crates.io/crates/p521
 Source:         %{crates_source}
 # Manually created patch for downstream crate metadata changes
-# * allow hex-literal 1.0:
-#   https://github.com/RustCrypto/elliptic-curves/commit/45ee7f595d83381bc1d8c5707ae5ef929cb47019
+# * drop unused, benchmark-only criterion dev-dependency
 Patch:          p521-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 
 %global _description %{expand:
 Pure Rust implementation of the NIST P-521 (a.k.a. secp521r1) elliptic
-curve as defined in SP 800-186.}
+curve as defined in SP 800-186, with support for ECDH, ECDSA
+signing/verification, and general purpose curve arithmetic.}
 
 %description %{_description}
 
@@ -137,6 +137,18 @@ use the "getrandom" feature of the "%{crate}" crate.
 %files       -n %{name}+getrandom-devel
 %ghost %{crate_instdir}/Cargo.toml
 
+%package     -n %{name}+group-digest-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+group-digest-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "group-digest" feature of the "%{crate}" crate.
+
+%files       -n %{name}+group-digest-devel
+%ghost %{crate_instdir}/Cargo.toml
+
 %package     -n %{name}+hash2curve-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -149,16 +161,16 @@ use the "hash2curve" feature of the "%{crate}" crate.
 %files       -n %{name}+hash2curve-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+jwk-devel
+%package     -n %{name}+oprf-devel
 Summary:        %{summary}
 BuildArch:      noarch
 
-%description -n %{name}+jwk-devel %{_description}
+%description -n %{name}+oprf-devel %{_description}
 
 This package contains library source intended for building other packages which
-use the "jwk" feature of the "%{crate}" crate.
+use the "oprf" feature of the "%{crate}" crate.
 
-%files       -n %{name}+jwk-devel
+%files       -n %{name}+oprf-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+pem-devel
@@ -183,6 +195,18 @@ This package contains library source intended for building other packages which
 use the "pkcs8" feature of the "%{crate}" crate.
 
 %files       -n %{name}+pkcs8-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+precomputed-tables-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+precomputed-tables-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "precomputed-tables" feature of the "%{crate}" crate.
+
+%files       -n %{name}+precomputed-tables-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+rand_core-devel
@@ -255,18 +279,6 @@ This package contains library source intended for building other packages which
 use the "test-vectors" feature of the "%{crate}" crate.
 
 %files       -n %{name}+test-vectors-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+voprf-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+voprf-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "voprf" feature of the "%{crate}" crate.
-
-%files       -n %{name}+voprf-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep

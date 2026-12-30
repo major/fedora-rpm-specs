@@ -6,7 +6,7 @@
 %bcond tests %{without bootstrap}
 
 Name:           python-httpx2
-Version:        2.18.3
+Version:        2.18.4
 Release:        %autorelease
 Summary:        A next-generation HTTP client for Python
 
@@ -37,10 +37,6 @@ Source:         %{url}/archive/v%{version}/httpx2-%{version}.tar.gz
 # the controversial relicensing in v7. See https://bugzilla.redhat.com/2441716,
 # https://lwn.net/Articles/1061534.
 Patch:          0001-Downstream-only-make-tests-backward-compatible-with-.patch
-
-# Add “AND MIT” to SPDX license expression for httpx2
-# https://github.com/pydantic/httpx2/pull/1325
-Patch:          %{url}/pull/1325.patch
 
 BuildArch:      noarch
 

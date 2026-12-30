@@ -1,4 +1,4 @@
-Version:        3.0.5
+Version:        3.0.6
 
 %global forgeurl https://github.com/cminyard/gensio
 %forgemeta
@@ -13,12 +13,6 @@ Summary:        General Stream I/O
 License:        GPL-2.0-only AND LGPL-2.1-only AND Apache-2.0
 URL:            %{forgeurl}
 Source0:        %{forgesource}
-# Fix build version in Meson (already upstream)
-Patch0:         https://github.com/cminyard/gensio/commit/66da0223899f9672cf223518aacb6ffad272aca8.patch
-# Also build gtlsshd.service (already upstream)
-Patch1:         https://github.com/cminyard/gensio/commit/222d8a8a2bbcbe98004fc19e83ab0ddcabf8132b.patch
-# Additional upstream meson fixes
-Patch2:         https://github.com/cminyard/gensio/pull/115.patch
 
 BuildRequires:  alsa-lib-devel
 BuildRequires:  avahi-devel

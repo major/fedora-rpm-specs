@@ -28,7 +28,7 @@
 }
 
 Name:           sandogasa
-Version:        0.29.1
+Version:        0.29.2
 Release:        %autorelease
 Summary:        A collection of Fedora and CentOS packaging tools
 
@@ -90,6 +90,10 @@ Recommends:     /usr/bin/secret-tool
 # dependencies with askalono
 Recommends:     askalono-cli
 Recommends:     bodhi-client
+# ebranch and fedora-review-digest read files from source packages
+# built in COPR. Temporary, until they use bsdtar instead:
+# https://github.com/michel-slm/sandogasa/issues/443
+Recommends:     cpio
 Recommends:     createrepo_c
 Recommends:     fedora-packager
 Recommends:     fedrq

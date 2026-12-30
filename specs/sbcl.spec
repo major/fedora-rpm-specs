@@ -30,7 +30,7 @@
 
 Name:	 sbcl
 Summary: Steel Bank Common Lisp
-Version: 2.6.11
+Version: 2.7.0
 Release: %autorelease
 
 # See COPYING for a license breakdown

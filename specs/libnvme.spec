@@ -3,12 +3,11 @@
 
 Name:    libnvme
 Summary: Linux-native nvme device management library
-Version: 1.16.2
-Release: 2%{?dist}
+Version: 1.17.1
+Release: 1%{?dist}
 License: LGPL-2.1-or-later
 URL:     https://github.com/linux-nvme/libnvme
 Source0: %{url}/archive/v%{version_no_tilde}/%{name}-%{version_no_tilde}.tar.gz
-Patch0:  0001-tree-cleanup-paths-when-freeing-namespace.patch
 
 BuildRequires: gcc gcc-c++
 BuildRequires: swig
@@ -76,9 +75,9 @@ rm -r %{buildroot}%{_pkgdocdir}/html/{.buildinfo,.doctrees/}
 %files
 %license COPYING ccan/licenses/*
 %{_libdir}/libnvme.so.1
-%{_libdir}/libnvme.so.1.16.2
+%{_libdir}/libnvme.so.1.17.1
 %{_libdir}/libnvme-mi.so.1
-%{_libdir}/libnvme-mi.so.1.16.2
+%{_libdir}/libnvme-mi.so.1.17.1
 
 %files devel
 %{_libdir}/libnvme.so
@@ -98,6 +97,9 @@ rm -r %{buildroot}%{_pkgdocdir}/html/{.buildinfo,.doctrees/}
 %{python3_sitearch}/libnvme/*
 
 %changelog
+* Tue Dec 29 2026 Tomas Bzatek <tbzatek@redhat.com> - 1.17.1-1
+- Upstream v1.17.1 release
+
 * Wed Nov 11 2026 Karolina Surma <ksurma@redhat.com> - 1.16.2-2
 - Remove the unused BR on python3-sphinx_rtd_theme
 

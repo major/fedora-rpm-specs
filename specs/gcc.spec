@@ -1,5 +1,5 @@
-%global DATE 20261214
-%global gitrev r17-7569-g74c16c9bf2298d80ebab2c5feb9378a11a3b59a9
+%global DATE 20261229
+%global gitrev r17-8022-g9567e7c904cc790f84bbbb41ef79e25550da8159
 %global gcc_version 17.0.0
 %global gcc_major 17
 # Note, gcc_release must be integer, if you want to add suffixes to
@@ -209,7 +209,7 @@
 Summary: Various compilers (C, C++, Objective-C, ...)
 Name: gcc
 Version: %{gcc_version}
-Release: %{gcc_release}.2%{?dist}
+Release: %{gcc_release}.3%{?dist}
 # License notes for some of the less obvious ones:
 #   gcc/doc/cppinternals.texi: Linux-man-pages-copyleft-2-para
 #   isl: MIT, BSD-2-Clause
@@ -375,11 +375,6 @@ Patch10: gcc17-rh1574936.patch
 Patch11: gcc17-d-shared-libphobos.patch
 Patch12: gcc17-pr129365.patch
 Patch13: gcc17-pr129034.patch
-Patch14: gcc17-tcl905-1.patch
-Patch15: gcc17-tcl905-2.patch
-Patch16: gcc17-tcl905-3.patch
-Patch17: gcc17-tcl905-4.patch
-Patch18: gcc17-pr126811.patch
 
 Patch50: isl-rh2155127.patch
 
@@ -5175,5 +5170,68 @@ end
 %endif
 
 %changelog
+* Tue Dec 29 2026 Jakub Jelinek <jakub@redhat.com> 17.0.0-0.3
+- update from trunk
+  - PRs ada/129494, ada/129682, ada/129685, c/128060, c/128760, c/128922,
+	c++/81337, c++/94041, c++/102990, c++/121965, c++/123970, c++/124169,
+	c++/125359, c++/126811, c++/127395, c++/127439, c++/127456,
+	c++/127573, c++/127777, c++/129101, c++/129103, c++/129699,
+	c++/129723, fortran/82173, fortran/89219, fortran/113797,
+	fortran/128590, fortran/128722, fortran/128761, fortran/129002,
+	fortran/129003, fortran/129004, fortran/129038, fortran/129371,
+	fortran/129372, fortran/129373, fortran/129375, fortran/129385,
+	fortran/129583, fortran/129597, fortran/129670, fortran/129678,
+	fortran/129729, fortran/129882, fortran/130040, ipa/109112,
+	ipa/127171, libfortran/128486, libfortran/128719, libfortran/128720,
+	libfortran/128721, libfortran/128796, libfortran/128875,
+	libfortran/129671, libfortran/129672, libfortran/129673,
+	libfortran/129674, libstdc++/48559, libstdc++/126230,
+	libstdc++/126675, libstdc++/129197, libstdc++/129548,
+	libstdc++/129646, middle-end/115428, middle-end/127099,
+	middle-end/129455, middle-end/129540, middle-end/129580,
+	modula2/129629, preprocessor/79106, rtl-optimization/126556,
+	rtl-optimization/128055, rtl-optimization/128570,
+	rtl-optimization/129216, rtl-optimization/129845,
+	rtl-optimization/129963, sanitizer/99673, sarif-replay/120792,
+	target/8639, target/79870, target/95447, target/113560, target/114621,
+	target/119841, target/123997, target/124670, target/124984,
+	target/125938, target/126250, target/126581, target/126935,
+	target/127306, target/127499, target/128242, target/128483,
+	target/128485, target/128512, target/128727, target/128847,
+	target/129113, target/129410, target/129479, target/129485,
+	target/129487, target/129559, target/129571, target/129573,
+	target/129613, target/129617, target/129623, target/129632,
+	target/129634, target/129668, target/129677, target/129704,
+	target/129710, target/129777, target/129802, target/129803,
+	target/129804, target/129806, target/129853, target/129856,
+	target/129857, target/129868, target/129918, target/129974,
+	target/129997, testsuite/129220, testsuite/129578,
+	tree-optimization/50856, tree-optimization/85063,
+	tree-optimization/104292, tree-optimization/120451,
+	tree-optimization/121091, tree-optimization/125672,
+	tree-optimization/126535, tree-optimization/126666,
+	tree-optimization/126808, tree-optimization/126880,
+	tree-optimization/126905, tree-optimization/127107,
+	tree-optimization/127166, tree-optimization/127292,
+	tree-optimization/127345, tree-optimization/127813,
+	tree-optimization/127925, tree-optimization/127926,
+	tree-optimization/128131, tree-optimization/128140,
+	tree-optimization/128166, tree-optimization/128170,
+	tree-optimization/128585, tree-optimization/128867,
+	tree-optimization/128958, tree-optimization/129031,
+	tree-optimization/129093, tree-optimization/129130,
+	tree-optimization/129202, tree-optimization/129218,
+	tree-optimization/129250, tree-optimization/129280,
+	tree-optimization/129294, tree-optimization/129388,
+	tree-optimization/129421, tree-optimization/129425,
+	tree-optimization/129427, tree-optimization/129474,
+	tree-optimization/129493, tree-optimization/129521,
+	tree-optimization/129526, tree-optimization/129541,
+	tree-optimization/129557, tree-optimization/129565,
+	tree-optimization/129566, tree-optimization/129584,
+	tree-optimization/129661, tree-optimization/129708,
+	tree-optimization/129718, tree-optimization/129783,
+	tree-optimization/129828
+
 * Mon Dec 14 2026 Jakub Jelinek <jakub@redhat.com> 17.0.0-0.2
 - new package

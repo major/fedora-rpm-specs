@@ -1,7 +1,7 @@
 %global abi_ver 1
 
 Name:           libnsgif
-Version:        1.0.0
+Version:        1.0.1
 Release:        %autorelease
 Summary:        Decoding library for the GIF image file format
 License:        MIT

@@ -1,7 +1,7 @@
 Summary:       A tool for development and admininistration of SQLite databases
 Name:          sqliteman
 Version:       2.0.0
-Release:       2%{?dist}
+Release:       3%{?dist}
 License:       GPL-3.0-or-later
 URL:           https://github.com/pvanek/sqliteman
 Source:        https://github.com/pvanek/sqliteman/archive/refs/tags/v%{version}.tar.gz
@@ -14,7 +14,7 @@ BuildRequires: qscintilla-qt6-devel
 BuildRequires: qt6-qttools-devel
 BuildRequires: qt6-qttools-libs-help
 BuildRequires: sqlite-devel
-Requires:      sqlite
+
 %description
 Sqliteman opens SQLite files, runs SQL against them, shows and edits
 their rows. And does what SQLite itself makes awkward, for example
@@ -49,6 +49,9 @@ install -m 0644 %{__cmake_builddir}/docs/sqliteman.qch \
 %{_datadir}/metainfo/cz.yarpen.sqliteman.metainfo.xml
 
 %changelog
+* Mon Dec 28 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 2.0.0-3
+- Drop obsolete sqlite command dependency
+
 * Tue Nov 10 2026 Terje Røsten <terjeros@gmail.com> - 2.0.0-2
 - Add help
 

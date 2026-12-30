@@ -19,7 +19,7 @@
 %undefine	prever
 %global	prerpmver	%(echo "%{?prever}" | sed -e 's|-||g')
 
-%global	baserelease	1
+%global	baserelease	2
 
 %if 0%{?usegitbare} >= 1
 # pre-master-45
@@ -84,7 +84,9 @@ BuildRequires:	gcc-c++
 BuildRequires:	libasan
 BuildRequires:	libubsan
 %endif
+%if %{with adms}
 BuildRequires:	p7zip
+%endif
 
 BuildRequires:	readline-devel
 BuildRequires:	libXext-devel
@@ -505,6 +507,9 @@ popd
 %{_includedir}/ngspice/
 
 %changelog
+* Tue Dec 29 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 47-2
+- Adjust BuildRequires for adms deprecation
+
 * Tue Aug 11 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 47-1
 - Update to 47
 

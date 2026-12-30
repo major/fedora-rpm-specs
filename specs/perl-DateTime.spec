@@ -7,7 +7,7 @@
 
 Name:           perl-DateTime
 Epoch:          2
-Version:        1.68
+Version:        1.69
 Release:        1%{?dist}
 Summary:        Date and time object for Perl
 License:        Artistic-2.0
@@ -48,6 +48,7 @@ BuildRequires:  perl(warnings::register)
 # Optional Run-time:
 BuildRequires:  perl(XSLoader)
 # Tests:
+BuildRequires:  perl(Config)
 BuildRequires:  perl(CPAN::Meta::Check) >= 0.011
 BuildRequires:  perl(CPAN::Meta::Requirements)
 BuildRequires:  perl(File::Spec)
@@ -56,6 +57,7 @@ BuildRequires:  perl(Test::Fatal)
 BuildRequires:  perl(Test::More) >= 0.96
 BuildRequires:  perl(Test::Warnings) >= 0.005
 BuildRequires:  perl(Test::Without::Module)
+BuildRequires:  perl(Time::HiRes)
 BuildRequires:  perl(utf8)
 %if %{with perl_DateTime_enables_optional_test} && !%{defined perl_bootstrap}
 # Optional Tests:
@@ -114,6 +116,60 @@ make test
 %{_mandir}/man3/DateTime::Types.3*
 
 %changelog
+* Mon Dec 28 2026 Paul Howarth <paul@city-fan.org> - 2:1.69-1
+- Update to 1.69 (rhbz#2607332)
+  - Fixed a denial of service issue in the XS code
+    - Adding or subtracting a very large number of seconds to or from a
+      non-floating datetime took time proportional to the number of seconds,
+      because the code that handles leap seconds walked forward or backward one
+      day at a time; a single call like '$dt->add( seconds => 86400 * 1e12 )'
+      could use many minutes of CPU; this now takes constant time, as it always
+      did in the pure Perl implementation
+    - Code that passes untrusted input as a duration was exposed to this
+    - https://github.com/houseabsolute/DateTime.pm/security/advisories/GHSA-3295-3w8j-pg72
+  - Fixed wrong results from the code that normalizes seconds when the number
+    of seconds was within one day of the smallest integer Perl can store
+    - This affected both the XS and pure Perl implementations
+    - In the XS code this was also undefined behavior in C
+  - Adding or subtracting a duration now throws an exception when the resulting
+    number of seconds is too large for Perl to store as an integer; before
+    this, a call like '$dt->add( seconds => 1e30 )' quietly produced a wrong
+    datetime (the object is left unchanged when this happens)
+  - Fixed adding or subtracting a large number of seconds or minutes given as a
+    floating point number, like '$dt->add( seconds => 1e18 )'; this could
+    produce a time of day that was off by a few seconds or minutes because of
+    floating point rounding
+  - Fixed integer overflows and out of bounds reads in the XS code that turns a
+    day count into a year, month, and day
+    - Creating a 'DateTime' with a year above roughly 6.3 quadrillion on a
+      64-bit Perl gave a nonsense date, and the XS code read past the ends of
+      its internal tables of month lengths
+    - This was well inside the range of years that the documentation said was
+      supported; the pure Perl code gave the same nonsense dates; both now work
+      for the whole supported range
+    - https://github.com/houseabsolute/DateTime.pm/security/advisories/GHSA-25fc-ffxx-q587
+  - The supported range of years is now enforced; it is the largest integer
+    divided by 400, which is (+/-)23,058,430,092,136,939 with 64-bit integers
+    and (+/-)5,368,709 with 32-bit integers; creating an object outside this
+    range, or doing date math that leaves it, now throws an exception instead
+    of quietly producing a wrong date
+  - 'DateTime::Infinite::Future->new' and 'DateTime::Infinite::Past->new' now
+    return a new object every time
+    - Before this, each class returned the same object from every call; since
+     these objects can be changed, a change made in one place showed up
+      everywhere else in the process; for example, calling 'set_locale' on one
+      changed the locale of all of them, and adding a negative infinite
+      duration to a 'Future' object turned every later
+      'DateTime::Infinite::Future->new' into a 'Past' object (GH#157)
+  - The '%%N' strftime pattern now gives correct output when asked for more
+    than about 20 digits; before this, the extra digits came from floating
+    point math and were wrong; it also now throws an exception when asked for
+    more than 100 digits; before this, a short pattern like '%%500000000N'
+    produced a string of 500 million characters (GH#158)
+  - 'DateTime->from_epoch' now throws an exception when the epoch is too large
+    or too small for Perl's 'gmtime' to handle; before this, it quietly
+    returned an object for 1899-12-31 (GH#159)
+
 * Fri Oct 30 2026 Paul Howarth <paul@city-fan.org> - 2:1.68-1
 - Update to 1.68 (rhbz#2563880)
   - Added support for the 'ddd' CLDR pattern, which formats the day of the

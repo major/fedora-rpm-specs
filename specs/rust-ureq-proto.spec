@@ -5,13 +5,16 @@
 %global crate ureq-proto
 
 Name:           rust-ureq-proto
-Version:        0.7.2
+Version:        0.7.3
 Release:        %autorelease
 Summary:        Ureq support crate
 
 License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/ureq-proto
 Source:         %{crates_source}
+# * Build redirect test headers from bytes
+# * Fixes https://github.com/algesten/ureq-proto/issues/89
+Patch10:        https://github.com/algesten/ureq-proto/pull/90.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 

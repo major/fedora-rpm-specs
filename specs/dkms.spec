@@ -1,6 +1,6 @@
 Summary:        Dynamic Kernel Module Support Framework
 Name:           dkms
-Version:        3.5.2
+Version:        3.5.3
 Release:        %autorelease
 License:        GPL-2.0-or-later
 URL:            https://github.com/dkms-project/%{name}
@@ -74,9 +74,20 @@ sed -i \
 
 %preun
 %systemd_preun %{name}.service
+# The triggers do not run if dkms is erased along with the module packages:
+if [ $1 -eq 0 ]; then
+    dkms post_transaction || :
+fi
 
 %postun
 %systemd_postun %{name}.service
+
+# Run post_transaction once, after the %%posttrans of the kernel packages:
+%transfiletriggerin -- %{_usrsrc}
+dkms post_transaction || :
+
+%transfiletriggerpostun -- %{_usrsrc}
+dkms post_transaction || :
 
 %files
 %license COPYING

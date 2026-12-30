@@ -5,20 +5,18 @@
 %global cargo_install_lib 0
 
 %global crate clock-bound
-%global crate_version 3.0.0-rc.0
-
-# compile and run tests only on supported architectures
-%global supported_arches x86_64 aarch64
 
 Name:           rust-clock-bound
-Version:        3.0.0~rc.0
+Version:        3.0.0
 Release:        %autorelease
 Summary:        To provide error bounded timestamp intervals
 
 License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/clock-bound
-Source:         %{crates_source %{crate} %{crate_version}}
-Source:         clock-bound-3.0.0-rc.0-vendor.tar.xz
+Source:         %{crates_source}
+Source:         clock-bound-3.0.0-vendor.tar.xz
+
+ExclusiveArch:  x86_64 aarch64
 
 BuildRequires:  cargo-rpm-macros >= 26
 BuildRequires:  systemd-rpm-macros
@@ -41,7 +39,8 @@ License:        ((MIT OR Apache-2.0) AND Unicode-3.0) AND (Apache-2.0 OR MIT) AN
 # LICENSE.dependencies contains a full license breakdown
 Requires:       logrotate
 
-ExclusiveArch: x86_64 aarch64
+%{?systemd_requires}
+
 %description -n clock-bound %{_description}
 
 %files       -n clock-bound
@@ -60,13 +59,11 @@ ExclusiveArch: x86_64 aarch64
 %{_prefix}/lib/systemd/ntp-units.d/40-clockbound.list
 
 %prep
-%autosetup -n %{crate}-%{crate_version} -p1 -a1
+%autosetup -n %{crate}-%{version} -p1 -a1
 %cargo_prep -v vendor
 
 %build
-%ifarch %{supported_arches}
 %cargo_build -f daemon
-%endif
 %{cargo_license_summary -f daemon}
 %{cargo_license -f daemon} > LICENSE.dependencies
 %{cargo_vendor_manifest}
@@ -86,21 +83,19 @@ mkdir -p %{buildroot}/%{_prefix}/lib/systemd/ntp-units.d
 # install clockbound.list file
 echo 'clockbound.service' > %{buildroot}/%{_prefix}/lib/systemd/ntp-units.d/40-clockbound.list
 
-%post
+%post        -n clock-bound
 %systemd_post clockbound.service
 
-%preun
+%preun       -n clock-bound
 %systemd_preun clockbound.service
 
-%postun
+%postun      -n clock-bound
 %systemd_postun_with_restart clockbound.service
 
 %if %{with check}
-%ifarch %{supported_arches}
 %check
 # * clock status has seen io failures
 %cargo_test -f daemon -- -- --skip set_clock_status_logs_only_on_transition
-%endif
 %endif
 
 %changelog

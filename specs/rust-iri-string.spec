@@ -5,7 +5,7 @@
 %global crate iri-string
 
 Name:           rust-iri-string
-Version:        0.7.16
+Version:        0.7.17
 Release:        %autorelease
 Summary:        IRI as string types
 

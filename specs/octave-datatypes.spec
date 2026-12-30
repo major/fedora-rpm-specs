@@ -1,7 +1,7 @@
 %global octpkg datatypes
 
 Name:           octave-%{octpkg}
-Version:        1.6.3
+Version:        1.6.4
 Release:        %autorelease
 Summary:        Extra data types for GNU Octave
 

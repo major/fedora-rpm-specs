@@ -1,6 +1,6 @@
 Name:           librime
 Version:        1.16.1
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Rime Input Method Engine Library
 
 License:        GPL-3.0-only
@@ -132,6 +132,9 @@ popd
 
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 1.16.1-5
+- Rebuild for yaml-cpp 0.9.0.
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.16.1-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -43,7 +43,7 @@
 
 Name:           rocroller
 Version:        %{rocm_version}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        AMD's rocRoller Assembly Kernel Generator
 License:        MIT
 URL:            https://github.com/ROCm/rocm-libraries
@@ -164,6 +164,9 @@ chrpath -r %{rocmllvm_libdir} %{buildroot}%_bindir/rocroller-tests*
 %endif
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 10.2.0-2
+- Rebuild for yaml-cpp-0.9.0.
+
 * Sun Nov 29 2026 Tom Rix <Tom.Rix@amd.com> - 10.2.0-1
 - Update to 10.2
 

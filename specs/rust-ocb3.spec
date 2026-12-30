@@ -5,17 +5,13 @@
 %global crate ocb3
 
 Name:           rust-ocb3
-Version:        0.1.0
+Version:        0.2.0
 Release:        %autorelease
 Summary:        Pure Rust implementation of the Offset Codebook Mode v3
 
 License:        Apache-2.0 OR MIT
 URL:            https://crates.io/crates/ocb3
 Source:         %{crates_source}
-# Manually created patch for downstream crate metadata changes
-# * ocb3: update hex-literal to version 1:
-#   https://github.com/RustCrypto/AEADs/pull/745
-Patch:          ocb3-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -78,6 +74,18 @@ use the "arrayvec" feature of the "%{crate}" crate.
 %files       -n %{name}+arrayvec-devel
 %ghost %{crate_instdir}/Cargo.toml
 
+%package     -n %{name}+bytes-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+bytes-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "bytes" feature of the "%{crate}" crate.
+
+%files       -n %{name}+bytes-devel
+%ghost %{crate_instdir}/Cargo.toml
+
 %package     -n %{name}+getrandom-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -90,18 +98,6 @@ use the "getrandom" feature of the "%{crate}" crate.
 %files       -n %{name}+getrandom-devel
 %ghost %{crate_instdir}/Cargo.toml
 
-%package     -n %{name}+heapless-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+heapless-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "heapless" feature of the "%{crate}" crate.
-
-%files       -n %{name}+heapless-devel
-%ghost %{crate_instdir}/Cargo.toml
-
 %package     -n %{name}+rand_core-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -112,42 +108,6 @@ This package contains library source intended for building other packages which
 use the "rand_core" feature of the "%{crate}" crate.
 
 %files       -n %{name}+rand_core-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+std-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+std-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "std" feature of the "%{crate}" crate.
-
-%files       -n %{name}+std-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+stream-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+stream-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "stream" feature of the "%{crate}" crate.
-
-%files       -n %{name}+stream-devel
-%ghost %{crate_instdir}/Cargo.toml
-
-%package     -n %{name}+zeroize-devel
-Summary:        %{summary}
-BuildArch:      noarch
-
-%description -n %{name}+zeroize-devel %{_description}
-
-This package contains library source intended for building other packages which
-use the "zeroize" feature of the "%{crate}" crate.
-
-%files       -n %{name}+zeroize-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %prep

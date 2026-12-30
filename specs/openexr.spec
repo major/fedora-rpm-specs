@@ -1,17 +1,19 @@
 %{?!python3_pkgversion:%global python3_pkgversion 3}
-%global sover 33
+%global sover 34
 
 Name:           openexr
-Version:        3.4.13
-Release:        3%{?dist}
+Version:        3.5.5
+Release:        1%{?dist}
 Summary:        Provides the specification and reference implementation of the EXR file format
 
 License:        BSD-3-Clause WITH AdditionRef-OpenEXR-Additional-IP-Rights-Grant OR Apache-2.0
 URL:            https://www.openexr.com/
 Source0:        https://github.com/AcademySoftwareFoundation/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        tests.zip
+
 # https://github.com/AcademySoftwareFoundation/openexr/pull/1507
 Patch1:         march-x86-64-v3.patch
+
 BuildRequires:  cmake gcc gcc-c++
 BuildRequires:  boost-devel
 BuildRequires:  imath-devel
@@ -141,25 +143,28 @@ EXCLUDE_REGEX='Iex'
 %files libs
 %doc CHANGES.md CONTRIBUTING.md GOVERNANCE.md SECURITY.md CODE_OF_CONDUCT.md CONTRIBUTORS.md README.md
 %license LICENSE.md
-%{_libdir}/libIex-3_4.so.%{sover}{,.*}
-%{_libdir}/libIlmThread-3_4.so.%{sover}{,.*}
-%{_libdir}/libOpenEXR-3_4.so.%{sover}{,.*}
-%{_libdir}/libOpenEXRCore-3_4.so.%{sover}{,.*}
-%{_libdir}/libOpenEXRUtil-3_4.so.%{sover}{,.*}
+%{_libdir}/libIex-3_5.so.%{sover}{,.*}
+%{_libdir}/libIlmThread-3_5.so.%{sover}{,.*}
+%{_libdir}/libOpenEXR-3_5.so.%{sover}{,.*}
+%{_libdir}/libOpenEXRCore-3_5.so.%{sover}{,.*}
+%{_libdir}/libOpenEXRUtil-3_5.so.%{sover}{,.*}
 
 %files devel
 %{_docdir}/OpenEXR/
 %{_includedir}/OpenEXR/
-%{_libdir}/libIex{,-3_4}.so
-%{_libdir}/libIlmThread{,-3_4}.so
-%{_libdir}/libOpenEXR{,-3_4}.so
-%{_libdir}/libOpenEXRCore{,-3_4}.so
-%{_libdir}/libOpenEXRUtil{,-3_4}.so
+%{_libdir}/libIex{,-3_5}.so
+%{_libdir}/libIlmThread{,-3_5}.so
+%{_libdir}/libOpenEXR{,-3_5}.so
+%{_libdir}/libOpenEXRCore{,-3_5}.so
+%{_libdir}/libOpenEXRUtil{,-3_5}.so
 %{_libdir}/cmake/OpenEXR/
 %{_libdir}/pkgconfig/OpenEXR.pc
 
 
 %changelog
+* Sun Nov 29 2026 Richard Shaw <hobbes1069@gmail.com> - 3.5.5-1
+- Update to 3.5.5.
+
 * Fri Oct 30 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 3.4.13-3
 - Build with bundled libdeflate on RHEL
 

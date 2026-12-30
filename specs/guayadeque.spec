@@ -11,7 +11,7 @@ Name:           guayadeque
 Version:        0.7.6
 Release:        0.1.beta9.git%{shortcommit0}%{?dist}
 %else
-Version:        1.2.0
+Version:        1.2.1
 Release:        1%{?dist}
 %endif
 Summary:        Music player
@@ -205,6 +205,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.metainf
 
 
 %changelog
+* Tue Dec 29 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.2.1-1
+- Update to 1.2.1-1
+
 * Tue Dec 22 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.2.0-1
 - Update to 1.2.0-1
 

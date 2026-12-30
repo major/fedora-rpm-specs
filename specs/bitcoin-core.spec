@@ -5,7 +5,7 @@
 %bcond_with extended_tests
 
 Name:       bitcoin-core
-Version:    32.1
+Version:    32.2
 Release:    %autorelease
 Summary:    Peer to Peer Cryptographic Currency
 License:    MIT

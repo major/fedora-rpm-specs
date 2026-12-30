@@ -6,6 +6,9 @@ License:  GPL-3.0-or-later
 URL:      https://gitlab.gnome.org/World/Phosh/stevia
 Source:   %{url}/-/archive/v%{version_no_tilde _}/%{name}-v%{version_no_tilde _}.tar.gz
 
+# https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/354
+Patch0:   354.patch
+
 ExcludeArch:  %{ix86}
 # Tests fail on s390x. Nobody's asking to run an OSK on their mainframe.
 ExcludeArch:  s390x
@@ -30,6 +33,7 @@ BuildRequires:  pkgconfig(wayland-client) >= 1.14
 BuildRequires:  pkgconfig(wayland-protocols) >= 1.39
 BuildRequires:  pkgconfig(xkbcommon)
 BuildRequires:  pkgconfig(hunspell)
+BuildRequires:  pkgconfig(uim)
 BuildRequires:  pkgconfig(dconf) >= 0.49
 BuildRequires:  /usr/bin/fzf
 BuildRequires:  /usr/bin/rst2man
@@ -41,8 +45,9 @@ BuildRequires:  libappstream-glib
 BuildRequires:  desktop-file-utils
 BuildRequires:  words
 BuildRequires:  systemd-rpm-macros
+BuildRequires:  uim-anthy
 
-Requires:  uim
+Requires:  uim-anthy
 
 %description
 Stevia is an on screen keyboard (OSK) for Phosh.

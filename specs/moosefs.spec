@@ -3,8 +3,8 @@ Summary: Distributed, scalable, fault tolerant file system
 License: GPL-2.0-only
 URL: http://www.moosefs.com/
 
-Version: 4.59.2
-Release: 4%{?dist}
+Version: 4.59.3
+Release: 1%{?dist}
 
 Source0: https://repository.moosefs.com/src/moosefs-%{version}-1.tar.gz
 
@@ -436,6 +436,9 @@ fi
 
 
 %changelog
+* Tue Dec 29 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 4.59.3-1
+- Update to v4.59.3
+
 * Mon Dec 14 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 4.59.2-4
 - Move ./configure call to conf section
 

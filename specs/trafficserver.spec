@@ -4,7 +4,7 @@
 
 Name:           trafficserver
 Version:        10.2.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Fast, scalable and extensible HTTP/1.1 and HTTP/2 caching proxy server
 
 License:        Apache-2.0
@@ -275,6 +275,9 @@ fi
 
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 10.2.2-2
+- Rebuild for yaml-cpp 0.9.9.
+
 * Wed Dec 16 2026 Jered Floyd <jered@convivian.com> - 10.2.2-1
 - Update to upstream 10.2.2
 - Fixes CVE-2026-150534, CVE-2026-150536, CVE-2026-150543, CVE-2026-150577, CVE-2026-150582,

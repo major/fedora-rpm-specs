@@ -1,6 +1,6 @@
 Name:           vfrnav
 Version:        20230429
-Release:        38%{?dist}
+Release:        39%{?dist}
 Summary:        VFR/IFR Navigation
 
 License:        GPL-2.0-or-later
@@ -481,6 +481,9 @@ fi
 %endif
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 20230429-39
+- Rebuild for yaml-cpp 0.9.0.
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 20230429-38
 - Rebuilt for libxml-2.5.4
 

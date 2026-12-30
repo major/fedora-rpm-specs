@@ -30,7 +30,7 @@
 
 Name:           gstreamer1-plugins-bad-free
 Version:        1.28.10
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        GStreamer streaming media framework "bad" plugins
 
 # main code is LGPL-2.1-or-later AND LGPL-2.0-or-later
@@ -930,6 +930,9 @@ EOF
 
 
 %changelog
+* Wed Dec 30 2026 Richard Shaw <hobbes1069@gmail.com> - 1.28.10-2
+- Rebuild for openexr 3.5.5.
+
 * Fri Dec 11 2026 Gwyn Ciesla <gwync@protonmail.com> - 1.28.10-1
 - 1.28.10
 

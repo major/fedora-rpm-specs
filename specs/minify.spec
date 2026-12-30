@@ -3,7 +3,7 @@
 
 # https://github.com/tdewolff/minify
 %global goipath         github.com/tdewolff/minify/v2
-Version:                2.25.0
+Version:                2.25.1
 
 %gometa -L -f
 

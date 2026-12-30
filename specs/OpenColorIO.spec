@@ -1,6 +1,6 @@
 Name:           OpenColorIO
 Version:        2.6.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Enables color transforms and image display across graphics apps
 
 License:        BSD-3-Clause
@@ -167,6 +167,9 @@ find %{buildroot} -type f -name "*.a" -exec rm -f {} \;
 
 
 %changelog
+* Wed Dec 30 2026 Richard Shaw <hobbes1069@gmail.com> - 2.6.0-3
+- Rebuild for openexr 3.5.5.
+
 * Mon Dec 28 2026 Richard Shaw <hobbes1069@gmail.com> - 2.6.0-2
 - Rebuild for yaml-cpp 0.9.9.
 

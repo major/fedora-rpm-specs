@@ -1,7 +1,7 @@
 %global srcname imagecodecs
 
 Name:           python-imagecodecs
-Version:        2026.8.16
+Version:        2026.10.10
 Release:        %autorelease
 Summary:        Image transformation, compression, and decompression codecs
 
@@ -391,6 +391,9 @@ TEST_OPTS=(
   --deselect "tests/test_numcodecs.py::test_numcodecs[heif-gray]"
   --deselect "tests/test_numcodecs.py::test_numcodecs[heif-rgb]"
   --deselect "tests/test_numcodecs.py::test_numcodecs[heif-stack]"
+  # Assumes HEVC which is not available in Fedora proper
+  --deselect "tests/test_imagecodecs.py::test_heif_roundtrip"
+  --deselect "tests/test_imagecodecs.py::test_heif_index"
 )
 
 # A number of tests fail on ppc64le and s390x, ignore that for now

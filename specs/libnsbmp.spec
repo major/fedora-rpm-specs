@@ -1,7 +1,7 @@
 %global abi_ver 0
 
 Name:           libnsbmp
-Version:        0.1.7
+Version:        0.1.8
 Release:        %autorelease
 Summary:        Decoding library for BMP and ICO image file formats
 License:        MIT

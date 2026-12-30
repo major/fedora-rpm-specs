@@ -1,6 +1,6 @@
 Name:    kio-extras
 Version: 26.12.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Additional components to increase the functionality of KIO Framework
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
@@ -134,6 +134,9 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 26.12.0-2
+- Rebuild for openexr 3.5.5.
+
 * Wed Dec 09 2026 Steve Cossette <farchord@gmail.com> - 26.12.0-1
 - 26.12.0
 

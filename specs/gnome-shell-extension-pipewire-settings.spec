@@ -4,12 +4,13 @@
 
 Name:           gnome-shell-extension-pipewire-settings
 Version:        9~git%{commitdate}.%{shortcommit}
-Release:        4%{?dist}
+Release:        6%{?dist}
 Summary:        Minimal PipeWire configuration menu for GNOME Shell
 
 License:        GPL-3.0-or-later
 URL:            https://github.com/gaheldev/pipewire-settings
 Source0:        %{url}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
+Patch0:         01-gnome-shell-compat-51.patch
 
 BuildArch:      noarch
 BuildRequires:  gnome-shell-rpm-generators
@@ -27,7 +28,7 @@ Persist on restart will load the current configuration on restart,
 however, settings can't be forced automatically on restart.
 
 %prep
-%autosetup -C
+%autosetup -C -p1
 
 %build
 # No build steps required
@@ -42,6 +43,12 @@ cp -a pipewire-settings@gaheldev.github.com %{buildroot}%{_datadir}/gnome-shell/
 %{_datadir}/gnome-shell/extensions/pipewire-settings@gaheldev.github.com/
 
 %changelog
+* Mon Dec 28 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 9~git20251228.41bbf18-6
+- Fix the GNOME Shell 50 and 51 compatibility patch
+
+* Mon Dec 28 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 9~git20251228.41bbf18-5
+- Add GNOME Shell 51 compatibility patch
+
 * Sun Aug 16 2026 Erich Eickmeyer <erich@ericheickmeyer.com> - 9~git20251228.41bbf18-4
 - Bump gnome-shell version
 

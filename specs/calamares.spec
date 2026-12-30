@@ -1,6 +1,6 @@
 Name:           calamares
 Version:        3.3.14
-Release:        12%{?dist}
+Release:        13%{?dist}
 Summary:        Installer from a live CD/DVD/USB to disk
 
 License:        GPL-3.0-or-later
@@ -328,6 +328,9 @@ EOF
 
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 3.3.14-13
+- Rebuild for yaml-cpp 0.9.0.
+
 * Fri Jul 24 2026 Sun Haiyong <sunhaiyong@zdbr.net> - 3.3.14-12
 - Add loongarch64 supoort.
 

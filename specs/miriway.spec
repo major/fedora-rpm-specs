@@ -1,6 +1,6 @@
 Name:           miriway
 Version:        26.11.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Simple Wayland compositor built on Mir
 
 License:        GPL-3.0-only
@@ -154,6 +154,9 @@ install -pm 0755 %{S:1} %{buildroot}%{_libexecdir}/initial-setup/run-gui-backend
 
 
 %changelog
+* Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 26.11.1-2
+- Rebuild for yaml-cpp-0.9.0.
+
 * Wed Dec 16 2026 Neal Gompa <ngompa@fedoraproject.org> - 26.11.1-1
 - Update to 26.11.1
 
