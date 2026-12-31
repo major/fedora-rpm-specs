@@ -1,20 +1,16 @@
-%global forgeurl https://github.com/tari01/libodiosacd
-
 Name:           libodiosacd
-Version:        23.8.1
+Version:        25.4.1
 Release:        %autorelease
 Summary:        SACD decoder shared library
 
 License:        GPL-3.0-or-later
 URL:            https://tari.in/www/software/libodiosacd/
-Source:         %{forgeurl}/archive/%{version}/%{name}-%{version}.tar.gz
-# fix missing symbols due to non-lazy binding (-Wl,-z,now)
-# fix timestamps and permissions
-Patch:          %{name}-fedora.patch
+# Alpine mirrors the original upstream release tarball.
+Source:         https://distfiles.alpinelinux.org/distfiles/v3.22/%{name}-%{version}.tar.gz
 
+BuildRequires:  cmake
 BuildRequires:  gcc
-BuildRequires:  make
-BuildRequires:  sed
+BuildRequires:  ninja-build
 
 %description
 The Odio SACD shared library is a decoding engine which takes a Super Audio CD
@@ -40,26 +36,25 @@ developing applications that use %{name}.
 
 %prep
 %autosetup -p1
-chmod -x COPYING Makefile src/*.{c,h} src/*/*.{c,h}
+chmod -x COPYING src/*.{c,h} src/*/*.{c,h}
 
 %build
-%set_build_flags
-# Makefile takes optimization level from commandline
-%make_build O=2
+%cmake -DCMAKE_INSTALL_SO_NO_EXE:BOOL=OFF
+%cmake_build
 
 %install
-# make install chooses lib64 if it exists
-install -dm755 %{buildroot}%{_libdir}
-%make_install
+%cmake_install
 
 %files
 %license COPYING
 %doc README.md
-%{_libdir}/%{name}.so.1{,.*}
+%{_libdir}/%{name}.so.1
+%{_libdir}/%{name}.so.1.*
 
 %files devel
 %{_includedir}/%{name}
 %{_libdir}/%{name}.so
+%{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
 %autochangelog

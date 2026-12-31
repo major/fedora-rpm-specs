@@ -6,7 +6,7 @@
 %global crate actix-service
 
 Name:           rust-actix-service
-Version:        2.1.0
+Version:        2.1.1
 Release:        %autorelease
 Summary:        Trait and combinators for asynchronous request/response operations
 

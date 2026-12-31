@@ -62,6 +62,8 @@ Patch444:       prusa-slicer-eigen3.patch
 Patch445:       prusa-slicer-pr-16460-cgal-6.patch
 # Fix a race condition that makes slic3rutils_tests fail randomly
 Patch446:       prusa-slicer-fix-jobs-test-race.patch
+# Fix build with OpenCASCADE 8: TDF_LabelSequence header is no longer pulled in transitively
+Patch447:       prusa-slicer-opencascade-8.0.1.patch 
 
 # Some files need several GiB of memory to compile, so limit the number of
 # parallel jobs by memory. s390x builders have few CPUs and little memory,

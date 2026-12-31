@@ -1,7 +1,7 @@
 %global pypi_name ollama
 
 Name:           python-%{pypi_name}
-Version:        0.6.2
+Version:        0.6.5
 Release:        %autorelease
 Summary:        The official Python client for Ollama
 

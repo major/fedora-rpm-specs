@@ -5,7 +5,7 @@
 %global crate tiny_http
 
 Name:           rust-tiny_http
-Version:        0.12.0
+Version:        0.12.2
 Release:        %autorelease
 Summary:        Low level HTTP server library
 
@@ -16,9 +16,10 @@ Source:         %{crates_source}
 # * drop unused, benchmark-only fdlimit dev-dependency
 # * migrate from sha1 v0.6 to sha1_smol v1
 # * drop obsolete rustc-serialize dev-dependency (deprecated since Rust 1.52)
-# * drop ssl-rustls feature which requires old rustls and ring
+# * drop unused rustls support
 Patch:          tiny_http-fix-metadata.diff
 Patch:          0001-Mark-doctest-that-requires-rustc-serialize-with-igno.patch
+Patch:          0001-Fix-huge-Content-Length-test-on-32-bit-targets.patch
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -55,6 +56,30 @@ use the "default" feature of the "%{crate}" crate.
 %files       -n %{name}+default-devel
 %ghost %{crate_instdir}/Cargo.toml
 
+%package     -n %{name}+log-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+log-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "log" feature of the "%{crate}" crate.
+
+%files       -n %{name}+log-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+native-tls-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+native-tls-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "native-tls" feature of the "%{crate}" crate.
+
+%files       -n %{name}+native-tls-devel
+%ghost %{crate_instdir}/Cargo.toml
+
 %package     -n %{name}+openssl-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -77,6 +102,18 @@ This package contains library source intended for building other packages which
 use the "ssl" feature of the "%{crate}" crate.
 
 %files       -n %{name}+ssl-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+ssl-native-tls-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+ssl-native-tls-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "ssl-native-tls" feature of the "%{crate}" crate.
+
+%files       -n %{name}+ssl-native-tls-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+ssl-openssl-devel
@@ -106,8 +143,6 @@ use the "zeroize" feature of the "%{crate}" crate.
 %prep
 %autosetup -n %{crate}-%{version} -p1
 %cargo_prep
-# drop example program that depends on rustc-serialize
-rm -v examples/websockets.rs
 
 %generate_buildrequires
 %cargo_generate_buildrequires

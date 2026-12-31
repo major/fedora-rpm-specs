@@ -3,8 +3,8 @@
 %global pkgname openexr
 
 Name:          mingw-%{pkgname}
-Version:       3.4.15
-Release:       2%{?dist}
+Version:       3.5.5
+Release:       1%{?dist}
 Summary:       MinGW Windows %{pkgname} library
 
 License:       BSD-3-Clause
@@ -89,17 +89,17 @@ rm -rf %{buildroot}%{mingw64_docdir}/OpenEXR
 
 %files -n mingw32-%{pkgname}
 %license LICENSE.md
-%{mingw32_bindir}/libIex-3_4.dll
-%{mingw32_bindir}/libIlmThread-3_4.dll
-%{mingw32_bindir}/libOpenEXR-3_4.dll
-%{mingw32_bindir}/libOpenEXRCore-3_4.dll
-%{mingw32_bindir}/libOpenEXRUtil-3_4.dll
+%{mingw32_bindir}/libIex-3_5.dll
+%{mingw32_bindir}/libIlmThread-3_5.dll
+%{mingw32_bindir}/libOpenEXR-3_5.dll
+%{mingw32_bindir}/libOpenEXRCore-3_5.dll
+%{mingw32_bindir}/libOpenEXRUtil-3_5.dll
 %{mingw32_includedir}/OpenEXR/
-%{mingw32_libdir}/libIex-3_4.dll.a
-%{mingw32_libdir}/libIlmThread-3_4.dll.a
-%{mingw32_libdir}/libOpenEXR-3_4.dll.a
-%{mingw32_libdir}/libOpenEXRCore-3_4.dll.a
-%{mingw32_libdir}/libOpenEXRUtil-3_4.dll.a
+%{mingw32_libdir}/libIex-3_5.dll.a
+%{mingw32_libdir}/libIlmThread-3_5.dll.a
+%{mingw32_libdir}/libOpenEXR-3_5.dll.a
+%{mingw32_libdir}/libOpenEXRCore-3_5.dll.a
+%{mingw32_libdir}/libOpenEXRUtil-3_5.dll.a
 %{mingw32_libdir}/cmake/OpenEXR/
 %{mingw32_libdir}/pkgconfig/OpenEXR.pc
 
@@ -119,17 +119,17 @@ rm -rf %{buildroot}%{mingw64_docdir}/OpenEXR
 
 %files -n mingw64-%{pkgname}
 %license LICENSE.md
-%{mingw64_bindir}/libIex-3_4.dll
-%{mingw64_bindir}/libIlmThread-3_4.dll
-%{mingw64_bindir}/libOpenEXR-3_4.dll
-%{mingw64_bindir}/libOpenEXRCore-3_4.dll
-%{mingw64_bindir}/libOpenEXRUtil-3_4.dll
+%{mingw64_bindir}/libIex-3_5.dll
+%{mingw64_bindir}/libIlmThread-3_5.dll
+%{mingw64_bindir}/libOpenEXR-3_5.dll
+%{mingw64_bindir}/libOpenEXRCore-3_5.dll
+%{mingw64_bindir}/libOpenEXRUtil-3_5.dll
 %{mingw64_includedir}/OpenEXR/
-%{mingw64_libdir}/libIex-3_4.dll.a
-%{mingw64_libdir}/libIlmThread-3_4.dll.a
-%{mingw64_libdir}/libOpenEXR-3_4.dll.a
-%{mingw64_libdir}/libOpenEXRCore-3_4.dll.a
-%{mingw64_libdir}/libOpenEXRUtil-3_4.dll.a
+%{mingw64_libdir}/libIex-3_5.dll.a
+%{mingw64_libdir}/libIlmThread-3_5.dll.a
+%{mingw64_libdir}/libOpenEXR-3_5.dll.a
+%{mingw64_libdir}/libOpenEXRCore-3_5.dll.a
+%{mingw64_libdir}/libOpenEXRUtil-3_5.dll.a
 %{mingw64_libdir}/cmake/OpenEXR/
 %{mingw64_libdir}/pkgconfig/OpenEXR.pc
 
@@ -149,6 +149,9 @@ rm -rf %{buildroot}%{mingw64_docdir}/OpenEXR
 
 
 %changelog
+* Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 3.5.5-1
+- Update to 3.5.5
+
 * Thu Oct 15 2026 Simone Caronni <negativo17@gmail.com> - 3.4.15-2
 - Rebuilt for updated dependencies.
 

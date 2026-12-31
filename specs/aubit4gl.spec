@@ -4,15 +4,17 @@
 %global __provides_exclude_from ^(%{_privatelibs}|%{_priv_debuginfo})$
 %global __requires_exclude_from ^(%{_privatelibs}|%{_priv_debuginfo})$
 
-%global latestversion 1.6.3
-%global commit r12987
-%global commitdate 20251209
-%global postrelease .p1
+%global latestversion 1.8.2
+%global srcversion    1.8.1
+%global commit r13231
+%global commitdate 20261229
+%global postrelease p1
 %global namesuffix src
+%global pkgrel 1
 
 Name:           aubit4gl
-Version:        %{latestversion}%{postrelease} 
-Release:        5%{?dist}
+Version:        %{latestversion}.%{postrelease} 
+Release:        %{pkgrel}%{?dist}
 Summary:        IBM Informix 4GL compatible compiler
 
 # The entire source code is GPL-2.0-or-later except
@@ -30,13 +32,13 @@ Summary:        IBM Informix 4GL compatible compiler
 # lib/libaubit4gl/mapm which is NTP
 License:        GPL-2.0-or-later AND GPL-3.0-or-later AND GPL-1.0-or-later AND LGPL-2.0-or-later AND MIT AND BSD-3-Clause
 URL:            https://www.aubit.com
-Source0:        https://downloads.sourceforge.net/aubit4gl/%{latestversion}/%{name}%{namesuffix}.%{latestversion}.tar.gz
+Source0:        https://downloads.sourceforge.net/aubit4gl/%{srcversion}/%{name}%{namesuffix}.%{srcversion}.tar.gz
 Source1:        https://downloads.sourceforge.net/aubit4gl/Aubit4gl-manual/aubitmanpages.tar.bz2
 #Source2:        https://aubit.com/aubit4gl/manuals/aubman.pdf
 #Source3:        https://aubit.com/aubit4gl/manuals/aubitqref.pdf
 # Patch the latest release to the post release
 # Changes made by the patch are listed in the commit log
-# https://sourceforge.net/p/aubit4gl/aubit4gl_code/12987/log/?path=
+# https://sourceforge.net/p/aubit4gl/aubit4gl_code/13231/log/?path=
 # https://sourceforge.net/p/aubit4gl/aubit4gl_code/commit_browser
 Patch0:         https://downloads.sourceforge.net/aubit4gl/SRPM/%{name}-%{version}.patch
 
@@ -49,9 +51,9 @@ BuildRequires: rpcgen libtirpc-devel
 Requires: gcc
 Requires: ncurses
 Requires: libpq
-# These are not primary architectures, so not required to build on them.
-# https://fedoraproject.org/wiki/Architectures#Structure 
-ExcludeArch: i686 s390x ppc64le
+# Restrict to Fedora Primary Architectures
+# https://fedoraproject.org/wiki/Architectures#Structure
+ExclusiveArch: x86_64 aarch64
 
 
 %description
@@ -96,11 +98,11 @@ mkdir -p %{buildroot}/%{_sysconfdir}/ld.so.conf.d
 mkdir -p %{buildroot}%{_includedir}/%{name}
 mkdir -p %{buildroot}%{_mandir}/man1
 tar xvf %{SOURCE1} -C %{buildroot}%{_mandir}/man1
-#cp %%{SOURCE2} %%{SOURCE3} %%{_builddir}/%%{name}-%%{version}
 # Remove the execute bit on the example files so rpmlint does not complain
 chmod -x %{_builddir}/%{name}%{namesuffix}/tools/examples/*/*.4gl
 
 %make_install PREFIX=%{buildroot}%{_libdir}/%{name} \
+              AUBITETC=%{buildroot}%{_sysconfdir} \
               LIB_INSTALL_LINK=%{_builddir}/%{name}%{namesuffix} \
               BIN_INSTALL_LINK=%{_builddir}/%{name}%{namesuffix} \
               aubitrc=new
@@ -188,6 +190,10 @@ make -C tools/test
 
 
 %changelog
+* Wed Dec 30 2026 Chad Lemmen <rpm@stansoft.org> - 1.8.2.p1-1
+- Update to 1.8.2.p1 (SVN r13231)
+- Install aubitrc directly to /etc/aubitrc
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.6.3.p1-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

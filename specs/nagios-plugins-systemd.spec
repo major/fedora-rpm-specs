@@ -1,6 +1,6 @@
 %global nagiospluginsdir %{_libdir}/nagios/plugins
 Name:           nagios-plugins-systemd
-Version:        5.0.0
+Version:        5.0.2
 Release:        %autorelease
 Summary:        Nagios Plugin - check_systemd
 
@@ -8,7 +8,12 @@ License:        LGPL-2.1-only
 URL:            https://exchange.icinga.com/joseffriedrich/check_systemd
 Source:         https://github.com/Josef-Friedrich/check_systemd/archive/v%{version}/%{name}-%{version}.tar.gz
 
+# https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
+# Also, the build backend uv_build is not available on i686.
+ExcludeArch:    %{ix86}
+
 BuildRequires:  python3-devel
+BuildRequires:  python3dist(pytest)
 
 # Require the package that owns the plugins dir, as we install the plugin there.
 Requires: nagios-common
@@ -25,12 +30,12 @@ individual systemd services and timers units.
 
 %prep
 %autosetup -p1 -n check_systemd-%{version}
-# Do not pin test dependencies to exact versions; we cannot respect these!
-sed -r -i 's/==/>=/' tox.ini
+# Do not cap the version of the build backend; we cannot respect this!
+sed -r -i 's/(uv_build>=[0-9.]+),<[0-9.]+/\1/' pyproject.toml
 
 
 %generate_buildrequires
-%pyproject_buildrequires -t
+%pyproject_buildrequires
 
 
 %build
@@ -48,7 +53,8 @@ mv %{buildroot}/%{_bindir}/check_systemd %{buildroot}/%{nagiospluginsdir}
 
 
 %check
-PYTHONPATH=%{buildroot}/%{nagiospluginsdir}:${PYTHONPATH} PATH=%{buildroot}/%{nagiospluginsdir}:${PATH} %tox
+export PATH=%{buildroot}/%{nagiospluginsdir}:${PATH}
+%pytest
 
 
 %files -f %{pyproject_files}

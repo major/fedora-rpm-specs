@@ -188,8 +188,6 @@ export CMAKE_POLICY_VERSION_MINIMUM=3.5
 
 %install
 %cmake_install
-# Headers needed for applications like vtune-lite
-install -Dpm 0644 inc/common/igfxfmid.h %{buildroot}%{_includedir}/igc/igfxfmid.h
 %if ! 0%{?use_system_headers}
 # Change permissions otherwise opencl install will fail
 chmod +x %{buildroot}%{_libdir}/libopencl-clang.so.%{llvm_sover}

@@ -1,8 +1,8 @@
 %global pkg_name geographiclib
 
 Name:           python-%{pkg_name}
-Version:        2.1
-Release:        6%{?dist}
+Version:        2.2
+Release:        1%{?dist}
 Summary:        Python 3 implementation of geographiclib
 
 License:        MIT
@@ -96,6 +96,9 @@ MinGW Windows %{pkg_name} python 3 bindings.
 
 
 %changelog
+* Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 2.2-1
+- Update to 2.2
+
 * Wed Sep 23 2026 Sandro Mani <manisandro@gmail.com> - 2.1-6
 - Rebuild (mingw-python)
 

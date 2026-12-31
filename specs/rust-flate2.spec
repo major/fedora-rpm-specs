@@ -5,15 +5,18 @@
 %global crate flate2
 
 Name:           rust-flate2
-Version:        1.1.9
+Version:        1.2.0
 Release:        %autorelease
 Summary:        DEFLATE compression and decompression exposed as Read/BufRead/Write streams
 
 License:        MIT OR Apache-2.0
 URL:            https://crates.io/crates/flate2
 Source:         %{crates_source}
-# Automatically generated patch to strip dependencies and normalize metadata
-Patch:          flate2-fix-metadata-auto.diff
+# Manually created patch for downstream crate metadata changes
+# * drop unused support for cloudflare-zlib
+# * drop unused support for sirocco
+# * drop unused support for zlib-ng-compat
+Patch:          flate2-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
 
@@ -36,6 +39,8 @@ use the "%{crate}" crate.
 %files          devel
 %license %{crate_instdir}/LICENSE-APACHE
 %license %{crate_instdir}/LICENSE-MIT
+%doc %{crate_instdir}/AGENTS.md
+%doc %{crate_instdir}/CHANGELOG.md
 %doc %{crate_instdir}/MAINTENANCE.md
 %doc %{crate_instdir}/README.md
 %{crate_instdir}/
@@ -146,6 +151,18 @@ This package contains library source intended for building other packages which
 use the "miniz_oxide" feature of the "%{crate}" crate.
 
 %files       -n %{name}+miniz_oxide-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+runtime_detection-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+runtime_detection-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "runtime_detection" feature of the "%{crate}" crate.
+
+%files       -n %{name}+runtime_detection-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+rust_backend-devel

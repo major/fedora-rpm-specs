@@ -1,22 +1,25 @@
 Name:       vapoursynth
-Version:    79
+Version:    83
 Release:    %autorelease
 Summary:    Video processing framework with simplicity in mind
-License:    LGPL-2.1-only
+License:    LGPL-2.1-or-later AND BSD-3-Clause AND OFL-1.1-RFN AND WTFPL
 URL:        http://www.vapoursynth.com
 
 Source0:    https://github.com/%{name}/%{name}/archive/R%{version}/%{name}-R%{version}.tar.gz
 # Restore soversion that was dropped when libvapoursynth-script was renamed to libvsscript.
 Patch0:     %{name}-vsscript-soversion.patch
-# Check for _Float16 instead of assuming that everything not x86 provides it.
-Patch1:     %{name}-float16-native-check.patch
+# Use the system glslang and do not export its symbols from libvapoursynth.
+Patch1:     %{name}-system-glslang.patch
 
 BuildRequires:  gcc-c++
+BuildRequires:  glslang-devel
 BuildRequires:  meson
 BuildRequires:  ninja-build
+BuildRequires:  pkgconfig(SPIRV-Tools)
 BuildRequires:  pkgconfig(zimg)
 BuildRequires:  python3-devel
 BuildRequires:  python3-pytest
+BuildRequires:  vulkan-headers
 
 # Since R79 upstream installs the whole runtime -- the core library, the filter
 # plugins, vspipe, the headers and the pkg-config file -- inside the Python
@@ -37,6 +40,10 @@ Obsoletes:      lib%{name} < %{version}-%{release}
 Provides:       lib%{name} == %{version}-%{release}
 Obsoletes:      %{name}-plugins < %{version}-%{release}
 Provides:       %{name}-plugins == %{version}-%{release}
+# Colorspace helpers that libzimg does not export, see src/core/zimg/README.vendored
+Provides:       bundled(zimg) = 3.0.6
+# Loaded with dlopen() by the GPU filters
+Recommends:     vulkan-loader%{?_isa}
 
 %description    libs
 VapourSynth's core library with a C++ API.
@@ -51,6 +58,8 @@ Python interface for VapourSynth/VSSCript.
 %package        devel
 Summary:        Development files for %{name}
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
+# VSVulkan4.h includes vulkan/vulkan_core.h
+Requires:       vulkan-headers
 
 %description    devel
 Development files for %{name}.

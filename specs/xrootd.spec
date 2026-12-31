@@ -13,7 +13,7 @@
 
 Name:		xrootd
 Epoch:		1
-Version:	6.2.2
+Version:	6.2.3
 Release:	1%{?dist}
 Summary:	Extended ROOT file server
 License:	LGPL-3.0-or-later AND BSD-2-Clause AND BSD-3-Clause AND curl AND MIT AND Zlib AND Apache-2.0 AND MPL-2.0
@@ -27,14 +27,6 @@ Patch0:		0001-Unbundle-tinyxml.patch
 Patch1:		0001-Unbundle-gtest.patch
 #		Make documentation self-contained
 Patch2:		0001-Make-documentation-self-contained.patch
-#		https://github.com/xrootd/xrootd/pull/3069
-Patch3:		0001-XrdCl-Detect-overflow-with-32-bit-time_t.patch
-Patch4:		0002-XrdHttp-Allow-large-content-http-transfers-on-32-bit.patch
-Patch5:		0003-Tests-Skip-tests-if-UNIX-socket-implementation-doesn.patch
-#		https://github.com/xrootd/xrootd/pull/3070
-Patch6:		0001-Docs-Don-t-run-dot-in-batches-when-generating-Doxyge.patch
-#		https://github.com/xrootd/xrootd/pull/3071
-Patch7:		0001-XrdCrypto-Add-missing-spaces-in-log-messages.patch
 
 BuildRequires:	cmake
 BuildRequires:	gcc-c++
@@ -286,11 +278,6 @@ This package contains the API documentation of the xrootd libraries.
 %patch -P1 -p1
 %endif
 %patch -P2 -p1
-%patch -P3 -p1
-%patch -P4 -p1
-%patch -P5 -p1
-%patch -P6 -p1
-%patch -P7 -p1
 
 # Delete bundled dependencies
 rm src/XrdXml/tinyxml/tiny*
@@ -671,6 +658,9 @@ fi
 %doc %{_pkgdocdir}
 
 %changelog
+* Mon Dec 28 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 1:6.2.3-1
+- Update to version 6.2.3
+
 * Wed Dec 02 2026 Mattias Ellert <mattias.ellert@physics.uu.se> - 1:6.2.2-1
 - Update to version 6.2.2
 

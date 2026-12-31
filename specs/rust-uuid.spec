@@ -5,7 +5,7 @@
 %global crate uuid
 
 Name:           rust-uuid
-Version:        1.29.3
+Version:        1.30.0
 Release:        %autorelease
 Summary:        Library to generate and parse UUIDs
 

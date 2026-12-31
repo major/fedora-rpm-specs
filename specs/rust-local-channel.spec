@@ -5,7 +5,7 @@
 %global crate local-channel
 
 Name:           rust-local-channel
-Version:        0.1.7
+Version:        0.1.9
 Release:        %autorelease
 Summary:        Non-threadsafe multi-producer, single-consumer, futures-aware, FIFO queue
 

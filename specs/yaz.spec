@@ -1,5 +1,5 @@
 Name:           yaz
-Version:        5.39.1
+Version:        5.39.2
 Release:        1%{?dist}
 Summary:        Z39.50/SRW/SRU toolkit
 # SPDX confirmed
@@ -151,6 +151,9 @@ make check
 %{_pkgdocdir}
 
 %changelog
+* Wed Dec 30 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 5.39.2-1
+- 5.39.2
+
 * Mon Dec 28 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 5.39.1-1
 - 5.39.1
 

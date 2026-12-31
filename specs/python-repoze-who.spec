@@ -1,7 +1,7 @@
 %global modname repoze.who
 
 Name:           python-repoze-who
-Version:        3.2.0
+Version:        3.3.0
 Release:        1%{?dist}
 Summary:        An identification and authentication framework for WSGI
 
@@ -79,6 +79,9 @@ rm -f %{buildroot}%{python3_sitelib}/repoze.who-%{version}-py%{python3_version}-
 
 
 %changelog
+* Wed Dec 30 2026 Ján ONDREJ (SAL) <ondrejj(at)salstar.sk> - 3.3.0-1
+- Update to upstream.
+
 * Thu Sep 17 2026 Ján ONDREJ (SAL) <ondrejj(at)salstar.sk> - 3.2.0-1
 - Update to upstream.
 

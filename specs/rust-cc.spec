@@ -5,7 +5,7 @@
 %global crate cc
 
 Name:           rust-cc
-Version:        1.4.7
+Version:        1.5.1
 Release:        %autorelease
 Summary:        Build-time dependency for Cargo build scripts to invoke the native C compiler
 
@@ -39,6 +39,8 @@ use the "%{crate}" crate.
 %license %{crate_instdir}/LICENSE-APACHE
 %license %{crate_instdir}/LICENSE-MIT
 %doc %{crate_instdir}/CHANGELOG.md
+%doc %{crate_instdir}/CONTRIBUTING.md
+%doc %{crate_instdir}/DEVELOPMENT.md
 %doc %{crate_instdir}/README.md
 %{crate_instdir}/
 

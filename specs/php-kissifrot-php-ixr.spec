@@ -2,7 +2,7 @@
 %global project  php-ixr
 Name: php-%{author}-%{project}
 
-Version: 1.8.5
+Version: 1.8.14
 Release: 1%{?dist}
 
 Summary: XML-RPC library for PHP
@@ -57,7 +57,7 @@ of the library is automatic type conversion from PHP types to XML-RPC types
 and vice versa. This should enable developers to write web services
 with very little knowledge of the underlying XML-RPC standard.
 
-However, don't be fooled by it's simple surface. The library includes
+However, don't be fooled by its simple surface. The library includes
 a wide variety of additional XML-RPC specifications and has
 all of the features required for serious web service implementations.
 
@@ -90,7 +90,21 @@ cp autoload.php %{buildroot}%{pkgdir}/autoload.php
 
 %if 0%{?with_tests}
 %check
-phpunit8 --verbose --bootstrap %{buildroot}%{pkgdir}/autoload.php
+cat > bootstrap.php <<'EOF'
+<?php
+require '%{buildroot}%{pkgdir}/autoload.php';
+
+function test_autoloader($className) {
+	if(str_starts_with($className, 'IXR\\tests\\')) {
+		$className = substr($className, 10);
+		$className = str_replace('\\', '/', $className);
+		include(__DIR__ . '/tests/' . $className . '.php');
+	}
+}
+spl_autoload_register('test_autoloader');
+EOF
+
+phpunit8 --verbose --bootstrap ./bootstrap.php
 %endif
 
 
@@ -98,10 +112,26 @@ phpunit8 --verbose --bootstrap %{buildroot}%{pkgdir}/autoload.php
 %license LICENSE.txt
 %doc composer.json
 %doc README.md
+%doc docs/
 %{pkgauthordir}/
 
 
 %changelog
+* Wed Dec 30 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.8.14-1
+- Update to v1.8.14
+
+* Wed Dec 30 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.8.12-1
+- Update to v1.8.12
+
+* Wed Dec 30 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.8.9-1
+- Update to v1.8.9
+
+* Wed Dec 30 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.8.7-1
+- Update to v1.8.7
+
+* Wed Dec 30 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.8.6-1
+- Update to v1.8.6
+
 * Tue Jul 21 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.8.5-1
 - Update to v1.8.5
 

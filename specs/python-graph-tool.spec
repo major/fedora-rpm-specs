@@ -18,6 +18,13 @@
 # https://git.skewed.de/count0/graph-tool/-/work_items/860#note_6034
 %bcond system_bliss 0
 
+# Use the system copy of Eigen?
+#
+# We must use the bundled copy until the system copy contains the fix
+# https://gitlab.com/libeigen/eigen/-/commit/358ff05765bb669d96999853653f548cf02428c6;
+# see src/bundled/eigen/README.txt.
+%bcond system_eigen 0
+
 # Use the system copy of nauty/Traces? We need nautyTL, i.e., from
 # https://pallini.di.uniroma1.it/Guide.html, 16. Installing nauty and Traces:
 #   nautyL: WORDSIZE = 64, unlimited MAXN
@@ -26,7 +33,7 @@
 %bcond system_nauty 1
 
 Name:           python-graph-tool
-Version:        4.2
+Version:        4.8
 Release:        %autorelease
 Summary:        Efficient network analysis tool written in Python
 
@@ -35,8 +42,7 @@ Summary:        Efficient network analysis tool written in Python
 #       src/bundled/nauty/, only if the system_nauty bcond is disabled
 #   - BSL-1.0:
 #       src/bundled/boost-workaround/
-#       src/graph/graphml.cpp
-#       src/graph/read_graphviz_new.cpp
+#       src/graph/io/dot_parser.{cc,hh}
 #   - LGPL-3.0-only:
 #       src/bundled/bliss/, only if the system_bliss bcond is disabled
 #   - LGPL-3.0-or-later AND BSL-1.0:
@@ -45,6 +51,10 @@ Summary:        Efficient network analysis tool written in Python
 #       src/graph/graph_reverse.hh
 #   - LGPL-3.0-or-later AND BSD-3-Clause:
 #       src/graph_tool/collection/small.py
+#   - Apache-2.0 AND BSD-3-Clause AND Minpack AND MPL-2.0:
+#       src/bundled/eigen, only if the system_bliss bcond is disabled; but if
+#       the bcond is enabled, we get the same license terms from the system
+#       library, since we treat header-only libraries as static
 # Additionally, the following libraries are header-only and are therefore
 # treated as static libraries; their licenses do contribute to that of the
 # binary RPMs:
@@ -54,12 +64,14 @@ Summary:        Efficient network analysis tool written in Python
 #     expression is slightly better than the one it currently carries)
 #   - pcg-cpp is: MIT OR Apache-2.0
 License:        LGPL-3.0-or-later %{shrink:
-    %{?!with_system_nauty:AND Apache-2.0}
+    AND Apache-2.0
     AND BSL-1.0
     AND BSD-3-Clause
     %{?!with_system_bliss:AND LGPL-3.0-only}
     AND GPL-3.0-or-later
+    AND Minpack
     AND MIT
+    AND MPL-2.0
     AND (MIT OR Apache-2.0)
     }
 # Additionally, the following are under other licenses but do not contribute to
@@ -105,7 +117,7 @@ License:        LGPL-3.0-or-later %{shrink:
 #   - X11 AND LicenseRef-Fedora-Public-Domain: build-aux/install-sh
 SourceLicense:  %{shrink:
     %{license}
-    %{?with_system_nauty:AND Apache-2.0}
+    AND Apache-2.0
     AND FSFAP-no-warranty-disclaimer
     AND FSFUL
     AND FSFULLR
@@ -120,12 +132,6 @@ SourceLicense:  %{shrink:
     }
 URL:            https://graph-tool.skewed.de/
 Source:         https://downloads.skewed.de/graph-tool/graph-tool-%{version}.tar.bz2
-
-# [build] Don’t include data and don’t require headers for bundled deps. when
-# using system ones
-# https://git.skewed.de/count0/graph-tool/-/merge_requests/82
-# Rebased on release-4.2.
-Patch:          graph-tool-4.2-system-headers-data.patch
 
 # Note that upstream sets the optimization flag -O3. Per
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/#_compiler_flags,
@@ -181,6 +187,9 @@ BuildRequires:  CGAL-devel
 # subpackage for tracking, per Fedora guidelines
 BuildRequires:  CGAL-static
 BuildRequires:  pkgconfig(cairomm-1.16)
+%if %{with system_eigen}
+BuildRequires:  (pkgconfig(eigen3) with eigen3-static)
+%endif
 BuildRequires:  pkgconfig(expat)
 BuildRequires:  gcc-c++
 BuildRequires:  gmp-devel
@@ -222,6 +231,16 @@ Provides:       bundled(bliss) = 0.77
 #   (https://pallini.di.uniroma1.it/), compiled as C with thread-local storage
 #   (see src/bundled/nauty/README.txt), linked into libgraph_tool_structure
 Provides:       bundled(nauty) = 2.9.3
+%endif
+
+%if %{without system_eigen}
+# From Makefile.am (see also src/bundled/eigen/README.txt):
+#   Vendored copy of the headers of Eigen 5.0.1 (https://eigen.tuxfamily.org/),
+#   and of its MatrixFunctions module of unsupported/, with a fix of the
+#   approximate minimum degree ordering (see src/bundled/eigen/README.txt),
+#   installed with the headers of graph-tool, unless the headers of the system
+#   are used (--with-system-eigen)
+Provides:       bundled(eigen3) = 5.0.1
 %endif
 
 %description -n python3-graph-tool %_description
@@ -374,12 +393,10 @@ cp --archive %{graph_tool_distinfo} %{buildroot}%{python3_sitearch}
 %{python3_sitearch}/graph_tool/
 %{python3_sitearch}/%{graph_tool_distinfo}/
 %exclude %{python3_sitearch}/graph_tool/include/
-%exclude %{python3_sitearch}/graph_tool/inference/src/
 
 
 %files -n python3-graph-tool-devel
 %{python3_sitearch}/graph_tool/include/
-%{python3_sitearch}/graph_tool/inference/src/
 %{_libdir}/pkgconfig/graph-tool-py%{python3_version}.pc
 %{_libdir}/pkgconfig/graph-tool-py.pc
 

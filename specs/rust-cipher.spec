@@ -5,7 +5,7 @@
 %global crate cipher
 
 Name:           rust-cipher
-Version:        0.5.2
+Version:        0.5.3
 Release:        %autorelease
 Summary:        Traits for describing block ciphers and stream ciphers
 

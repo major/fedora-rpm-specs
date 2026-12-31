@@ -65,6 +65,7 @@ Recommends:     xapp-symbolic-icons
 Recommends:     cinnamon-translations >= 6.7.0
 Recommends:     nemo-search-helpers
 Recommends:     folder-color-switcher-nemo
+Recommends:     gst-thumbnailers
 
 %description
 Nemo is the file manager and graphical shell for the Cinnamon desktop

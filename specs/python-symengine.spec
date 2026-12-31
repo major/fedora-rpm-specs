@@ -5,7 +5,7 @@ Python wrappers to the C++ library SymEngine, a fast C++ symbolic manipulation
 library.}
 
 Name:           python-symengine
-Version:        0.14.1
+Version:        0.16.0
 Release:        %autorelease
 Summary:        SymEngine Python Wrappers
 License:        MIT
@@ -24,13 +24,16 @@ BuildRequires:  gmp-devel
 BuildRequires:  libffi-devel
 BuildRequires:  libxml2-devel
 BuildRequires:  python3-devel
-BuildRequires:  symengine-devel >= 0.14.0
+BuildRequires:  python3-numpy
+BuildRequires:  python3-pytest
+BuildRequires:  python3-sympy
+BuildRequires:  symengine-devel >= 0.16.0
 
 %description    %{common_description}
 
 %package -n python3-symengine
 Summary:        %{summary}
-Requires:       symengine%{?_isa} >= 0.14.0
+Requires:       symengine%{?_isa} >= 0.16.0
 
 %description -n python3-symengine %{common_description}
 
@@ -46,12 +49,12 @@ This package contains tests for SymEngine.py.
 %autosetup -p1 -n %{srcname}-%{version}
 
 %generate_buildrequires
+export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_buildrequires
 
 %build
-# TODO: Please submit an issue to upstream (rhbz#2381387)
-export CMAKE_POLICY_VERSION_MINIMUM=3.5
-%pyproject_wheel
+export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
+%pyproject_wheel -C install.strip=false
 
 %install
 %pyproject_install
@@ -59,10 +62,8 @@ export CMAKE_POLICY_VERSION_MINIMUM=3.5
 
 %ifnarch s390x
 %check
-# Tests don't produce any output:
-for i in symengine/tests/test_*.py; do
-  %{py3_test_envvars} %{python3} $i
-done
+# Test the installed module, the source tree lacks the compiled wrapper
+%pytest --import-mode=importlib --pyargs symengine.tests
 %endif
 
 %files -n  python3-symengine -f %{pyproject_files}

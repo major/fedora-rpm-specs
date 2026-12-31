@@ -16,6 +16,12 @@ License:        BSD-3-Clause
 URL:            %{forgeurl}
 Source0:        %{forgesource}
 
+# Fix build with OpenCASCADE 8.0.1 (from upstream f3d#3136 / PR#3137):
+# - Remove removed headers (Standard_PrimitiveTypes.hxx, TColgp_Array1OfVec.hxx)
+# - Use NCollection templates instead of removed typedefs
+# - Replace Standard_* types with native C++ types
+Patch1:         f3d-occt8.patch
+
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch: %{ix86}
 

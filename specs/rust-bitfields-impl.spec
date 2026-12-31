@@ -5,7 +5,7 @@
 %global crate bitfields-impl
 
 Name:           rust-bitfields-impl
-Version:        3.2.5
+Version:        3.3.0
 Release:        %autorelease
 Summary:        Procedural macros for the bitfields crate
 
@@ -227,6 +227,18 @@ use the "disable_default" feature of the "%{crate}" crate.
 %files       -n %{name}+disable_default-devel
 %ghost %{crate_instdir}/Cargo.toml
 
+%package     -n %{name}+disable_from_fields-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+disable_from_fields-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "disable_from_fields" feature of the "%{crate}" crate.
+
+%files       -n %{name}+disable_from_fields-devel
+%ghost %{crate_instdir}/Cargo.toml
+
 %package     -n %{name}+disable_from_into_bits-devel
 Summary:        %{summary}
 BuildArch:      noarch
@@ -417,6 +429,18 @@ This package contains library source intended for building other packages which
 use the "generate_default" feature of the "%{crate}" crate.
 
 %files       -n %{name}+generate_default-devel
+%ghost %{crate_instdir}/Cargo.toml
+
+%package     -n %{name}+generate_from_fields-devel
+Summary:        %{summary}
+BuildArch:      noarch
+
+%description -n %{name}+generate_from_fields-devel %{_description}
+
+This package contains library source intended for building other packages which
+use the "generate_from_fields" feature of the "%{crate}" crate.
+
+%files       -n %{name}+generate_from_fields-devel
 %ghost %{crate_instdir}/Cargo.toml
 
 %package     -n %{name}+generate_from_into_bits-devel

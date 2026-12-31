@@ -84,8 +84,10 @@ Source2: xorg.conf
 Patch: vtk-libharu.patch
 # Fix Integer Overflow on 32-bit in KissFFT
 Patch: vtk-CVE-2025-34297.patch
-# Fix for OpenCASCADE
-Patch: vtk-vtkX11Function_h.patch
+# Fix build with OpenCASCADE 8.0.1:
+# - vtkOCCTReader.cxx: use NCollection types (typedefs removed in OCCT 8)
+# - vtkX11Functions.h.in: work around Status macro conflict
+Patch: vtk-opencascade-8.0.1.patch
 
 URL: https://vtk.org/
 

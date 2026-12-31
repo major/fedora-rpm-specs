@@ -7,7 +7,7 @@
 
 Name:           perl-DateTime
 Epoch:          2
-Version:        1.69
+Version:        1.70
 Release:        1%{?dist}
 Summary:        Date and time object for Perl
 License:        Artistic-2.0
@@ -116,6 +116,21 @@ make test
 %{_mandir}/man3/DateTime::Types.3*
 
 %changelog
+* Tue Dec 29 2026 Paul Howarth <paul@city-fan.org> - 2:1.70-1
+- Update to 1.70 (rhbz#2608823)
+  - Fixed the check on the range of years, months, and days rejecting the
+    largest and smallest supported years on 32-bit x86 systems where Perl has
+    64-bit integers; on those systems,
+    'DateTime->new( year => 23058430092136939 )' died saying that the year was
+    out of range, which was caused by the extra precision of x87 floating point
+    math (GH#160)
+  - The exceptions for a value that is out of range now include the range that
+    the value is not in; for example, 'Year 1e+30 is out of the range that
+    DateTime supports (-23058430092136939 to 23058430092136939)'; this applies
+    to a year, month, or day that is out of range, and to a duration with too
+    many seconds or minutes; the ranges depend on the size of your Perl's
+    integers
+
 * Mon Dec 28 2026 Paul Howarth <paul@city-fan.org> - 2:1.69-1
 - Update to 1.69 (rhbz#2607332)
   - Fixed a denial of service issue in the XS code

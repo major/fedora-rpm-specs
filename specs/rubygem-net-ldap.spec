@@ -2,7 +2,7 @@
 %global gem_name net-ldap
 
 Name: rubygem-%{gem_name}
-Version: 0.21.0
+Version: 0.22.0
 Release: %autorelease
 Summary: Net::LDAP for Ruby implements client access LDAP protocol
 License: MIT
@@ -66,7 +66,7 @@ ruby -Itest -Ilib -e 'Dir.glob "./test/**/*.rb", &method(:require)'
 %doc %{gem_instdir}/Contributors.rdoc
 %doc %{gem_instdir}/Hacking.rdoc
 %doc %{gem_instdir}/History.rdoc
-%doc %{gem_instdir}/README.rdoc
+%doc %{gem_instdir}/README.md
 
 %changelog
 %autochangelog

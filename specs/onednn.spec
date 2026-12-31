@@ -124,6 +124,7 @@ export LDFLAGS="$LDFLAGS -L%{omp_libdir}"
   -DCMAKE_CXX_COMPILER=%{_bindir}/dpclang++ \
   -DONEDNN_CPU_RUNTIME=OMP \
   -DONEDNN_GPU_RUNTIME=SYCL \
+  -DONEDNN_EXPERIMENTAL_GROUPED_MEMORY=ON \
   -DONEDNN_OCL_INCLUDE_DIR=%{_includedir} \
   -DONEDNN_ZE_INCLUDE_DIR=%{_includedir}
 %else

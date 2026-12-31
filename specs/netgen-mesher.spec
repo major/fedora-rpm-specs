@@ -28,7 +28,7 @@
 Name:           netgen-mesher
 # Also update version in netgen_fallback-version.patch!
 Version:        6.2.2608
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Automatic mesh generation tool
 # FIXME https://github.com/NGSolve/netgen/issues/226
 ExcludeArch:    %{ix86} aarch64
@@ -416,6 +416,9 @@ install -Dpm 0644 nglib/nglib.h %{buildroot}%{_includedir}/%{name}/nglib.h
 
 
 %changelog
+* Thu Dec 31 2026 Richard Shaw <hobbes1069@gmail.com> - 6.2.2608-3
+- Rebuild for opencascade 8.0.2.
+
 * Tue Oct 27 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 6.2.2608-2
 - Rebuilt for mpich-5.0.2
 

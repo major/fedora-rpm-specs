@@ -1,5 +1,5 @@
 Name:       barman
-Version:    3.20.1
+Version:    3.21.1
 Release:    %autorelease
 Summary:    Backup and Recovery Manager for PostgreSQL
 License:    GPL-3.0-only

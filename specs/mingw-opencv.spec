@@ -4,7 +4,7 @@
 
 Name:          mingw-%{pkgname}
 Version:       4.13.0
-Release:       5%{?dist}
+Release:       6%{?dist}
 Summary:       MinGW Windows OpenCV library
 
 BuildArch:     noarch
@@ -240,6 +240,9 @@ rm -f %{buildroot}%{mingw64_prefix}/{LICENSE,setup_vars_opencv4.cmd}
 
 
 %changelog
+* Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 4.13.0-6
+- Rebuild (openexr)
+
 * Sat Nov 28 2026 Sandro Mani <manisandro@gmail.com> - 4.13.0-5
 - Fix OpenCV_INSTALL_PATH in OpenCVConfig.cmake
 

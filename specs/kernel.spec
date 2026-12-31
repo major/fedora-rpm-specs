@@ -166,13 +166,13 @@ Summary: The Linux kernel
 %define specrpmversion 7.5.0
 %define specversion 7.5.0
 %define patchversion 7.5
-%define pkgrelease 0.rc0.261224ga79543c10b20.3
+%define pkgrelease 0.rc0.261230gec4bfec84a86.4
 %define kversion 7
-%define tarfile_release 7.4-20045-ga79543c10b20
+%define tarfile_release 7.4-22203-gec4bfec84a86
 # This is needed to do merge window version magic
 %define patchlevel 5
 # The Release tag, including the configurable %%{?dist} tag
-%define specrelease 0.rc0.261224ga79543c10b20.3%{?buildid}%{?dist}
+%define specrelease 0.rc0.261230gec4bfec84a86.4%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 7.5.0
 
@@ -4576,8 +4576,13 @@ fi\
 #
 #
 %changelog
-* Thu Dec 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.a79543c10b20.3]
+* Wed Dec 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.ec4bfec84a86.4]
 - Fix up Red Hat Taint Flags for 7.5 (Justin M. Forbes)
+
+* Wed Dec 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.ec4bfec84a86.3]
+- hpsa: remove old cciss-based smartarray pci ids (Joseph Szczypek)
+- Revert "hpsa: remove old cciss-based smartarray pci ids" (Patrick Talbert)
+- Linux v7.5.0-0.rc0.ec4bfec84a86
 
 * Thu Dec 24 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.a79543c10b20.2]
 - More mismatches for RHEL automotive (Justin M. Forbes)

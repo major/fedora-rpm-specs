@@ -1,5 +1,5 @@
 Name:           python-passlib
-Version:        1.9.6
+Version:        1.10.0
 Release:        %autorelease
 Summary:        Comprehensive password hashing framework supporting over 20 schemes
 

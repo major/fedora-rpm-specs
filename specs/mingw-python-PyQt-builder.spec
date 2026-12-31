@@ -5,7 +5,7 @@
 
 Name:           mingw-python-%{pkg_name}
 Summary:        MinGW Python %{pkg_name}
-Version:        1.21.0
+Version:        1.22.0
 Release:        1%{?dist}
 BuildArch:      noarch
 
@@ -85,6 +85,9 @@ rm -rf pyqtbuild/bundle/dlls/
 
 
 %changelog
+* Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 1.22.0-1
+- Update to 1.22.0
+
 * Wed Nov 25 2026 Sandro Mani <manisandro@gmail.com> - 1.21.0-1
 - Update to 1.21.0
 

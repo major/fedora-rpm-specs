@@ -1,7 +1,7 @@
 %global         forgeurl https://github.com/osbuild/osbuild
 %global         selinuxtype targeted
 
-Version:        198
+Version:        200
 %global         osbuild_initrd_version 0.2
 
 %forgemeta
@@ -489,6 +489,14 @@ fi
 %endif
 
 %changelog
+* Wed Dec 30 2026 Packit <hello@packit.dev> - 200-1
+Changes with 200
+----------------
+  - stages: `org.osbuild.ukify` (#2624)
+    - Author: Simon de Vlieger, Reviewers: Brian C. Lane, Sanne Raymaekers
+
+— Somewhere on the Internet, 2026-12-30
+
 * Thu Dec 10 2026 Packit <hello@packit.dev> - 198-1
 Changes with 198
 ----------------

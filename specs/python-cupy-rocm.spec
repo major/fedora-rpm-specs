@@ -1,9 +1,5 @@
-%global toolchain rocm
-# hipcc does not support some clang flags
-%global build_cxxflags %(echo %{optflags} | sed -e 's/-fstack-protector-strong/-Xarch_host -fstack-protector-strong/' -e 's/-fcf-protection/-Xarch_host -fcf-protection/' -e 's/-mtls-dialect=gnu2//')
-
 Name:           python-cupy-rocm
-Version:        14.1.1
+Version:        14.3.0
 Release:        %autorelease
 Summary:        NumPy & SciPy for GPU
 
@@ -108,11 +104,14 @@ Summary:        %{summary}
 # cupy builds hip/rocm on the fly
 # so the build requires is also the requires
 Requires:       hipblas-devel
+Requires:       hipblaslt-devel
 Requires:       hipcub-devel
 Requires:       hipfft-devel
 Requires:       hiprand-devel
 Requires:       hipsparse-devel
+Requires:       hipsparselt-devel
 Requires:       hipsolver-devel
+Requires:       hiptensor-devel
 Requires:       rccl-devel
 Requires:       rocblas-devel
 Requires:       rocrand-devel
@@ -156,6 +155,11 @@ rm -rf cupy/_core/include/cupy/_cuda/*
 # remove tests to simplify licenses
 rm -rf tests
 
+# cutensor/cusparselt C extensions are CUDA-only (no hiptensor/hipsparselt support upstream)
+rm -f cupyx/cutensor.py \
+      cupy_backends/cuda/libs/cutensor.py \
+      cupy_backends/cuda/libs/cusparselt.py
+
 # Use hipcc
 sed -i -e "s@backend = 'hiprtc' if backend == 'nvrtc' else 'hipcc'@backend = 'hipcc'@" cupy/cuda/compiler.py
 
@@ -173,8 +177,7 @@ export CUPY_INSTALL_USE_HIP=1
 export ROCM_HOME=/usr
 # HCC_AMDGPU_TARGET has a ',' seperator, not a ';' seperator, do the switch
 export HCC_AMDGPU_TARGET=`echo %{rocm_gpu_list_default} | tr ';' ',' `
-export CXX=/usr/lib64/rocm/llvm/bin/amdclang++
-export CC=/usr/lib64/rocm/llvm/bin/amdclang
+export HIPCC="/usr/bin/hipcc --offload-compress"
 
 %pyproject_buildrequires
 
@@ -192,8 +195,6 @@ export CUPY_INSTALL_USE_HIP=1
 export ROCM_HOME=/usr
 # HCC_AMDGPU_TARGET has a ',' seperator, not a ';' seperator, do the switch
 export HCC_AMDGPU_TARGET=`echo %{rocm_gpu_list_default} | tr ';' ',' `
-export CXX=/usr/lib64/rocm/llvm/bin/amdclang++
-export CC=/usr/lib64/rocm/llvm/bin/amdclang
 
 # Speed up the build by using -parallel-jobs option for building hip
 # There are ~20 gpu targets
@@ -210,7 +211,8 @@ if [ ${HIP_JOBS} = 1 ]; then
         HIP_JOBS=4
     fi
 fi
-export HIPCC_COMPILE_FLAGS_APPEND="-parallel-jobs=${HIP_JOBS} --offload-compress"
+
+export HIPCC="/usr/bin/hipcc -parallel-jobs=${HIP_JOBS} --offload-compress"
 
 %pyproject_wheel
 

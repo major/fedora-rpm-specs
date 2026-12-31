@@ -41,7 +41,9 @@
 #  759 |     asm volatile("v_dot2_f32_f16 %0, %1, %2, %0" : "+v"(acc) : "v"(v), "v"(u));
 #
 # need our own gpu list, without gfx1250
-%global rocm_gpu_list "gfx9-generic;gfx942;gfx950;gfx10-1-generic;gfx10-3-generic;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150;gfx1151;gfx1152;gfx1153;gfx1170;gfx1171;gfx1200;gfx1201"
+# gfx10-3-generic fails on gfx1036 ollama running qwen4
+# replace gfx10-3-generic with individual gfx's
+%global rocm_gpu_list "gfx9-generic;gfx942;gfx950;gfx10-1-generic;gfx1030;gfx1031;gfx1032;gfx1033;gfx1034;gfx1035;gfx1036;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150;gfx1151;gfx1152;gfx1153;gfx1170;gfx1171;gfx1200;gfx1201"
 %global _rocm_gpu_list "gfx1100"
 
 %if %{with vulkan}
@@ -69,7 +71,7 @@ Summary:        Port of Facebook's LLaMA model in C/C++
 # This is the main license
 
 License:        MIT AND Apache-2.0 AND LicenseRef-Fedora-Public-Domain
-Version:        b13448
+Version:        b13665
 Release:        %autorelease
 
 URL:            https://github.com/ggml-org/llama.cpp

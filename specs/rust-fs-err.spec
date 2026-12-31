@@ -5,7 +5,7 @@
 %global crate fs-err
 
 Name:           rust-fs-err
-Version:        3.3.2
+Version:        3.3.3
 Release:        %autorelease
 Summary:        Drop-in replacement for std::fs with more helpful error messages
 
@@ -19,7 +19,6 @@ Source:         %{crates_source}
 Patch:          fs-err-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
-BuildRequires:  dos2unix
 
 %global _description %{expand:
 A drop-in replacement for std::fs with more helpful error messages.}
@@ -80,9 +79,6 @@ use the "tokio" feature of the "%{crate}" crate.
 
 %prep
 %autosetup -n %{crate}-%{version} -p1
-# Fix CRLF-terminated source files.
-find . -type f \( -name 'LICENSE*' -o -name '*.md' -o -name '*.rs' \) \
-    -exec dos2unix --keepdate '{}' '+'
 %cargo_prep
 
 %generate_buildrequires

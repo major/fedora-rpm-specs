@@ -15,7 +15,7 @@
 
 Name:          scotch
 Summary:       Graph, mesh and hypergraph partitioning library
-Version:       7.0.18
+Version:       7.0.19
 Release:       1%{?dist}
 
 License:       CeCILL-C
@@ -305,8 +305,7 @@ rm -rf %{buildroot}%{_mandir}/*
 %{_libdir}/cmake/scotch/esmumpsTargets*
 %{_libdir}/cmake/scotch/SCOTCH*
 %{_libdir}/cmake/scotch/scotchTargets*
-%{_libdir}/cmake/scotch/scotcherrTargets*
-%{_libdir}/cmake/scotch/scotcherrexitTargets*
+%{_libdir}/cmake/scotch/scotchExecutablesTargets*
 
 %if %{with metis}
 %files devel-metis
@@ -365,11 +364,9 @@ rm -rf %{buildroot}%{_mandir}/*
 %{_libdir}/mpich/lib/cmake/scotch/SCOTCHConfigVersion.cmake
 %{_libdir}/mpich/lib/cmake/scotch/esmumpsTargets*
 %{_libdir}/mpich/lib/cmake/scotch/ptscotchTargets*
-%{_libdir}/mpich/lib/cmake/scotch/ptscotcherrTargets*
-%{_libdir}/mpich/lib/cmake/scotch/ptscotcherrexitTargets*
+%{_libdir}/mpich/lib/cmake/scotch/ptscotchExecutablesTargets*
 %{_libdir}/mpich/lib/cmake/scotch/scotchTargets*
-%{_libdir}/mpich/lib/cmake/scotch/scotcherrTargets*
-%{_libdir}/mpich/lib/cmake/scotch/scotcherrexitTargets*
+%{_libdir}/mpich/lib/cmake/scotch/scotchExecutablesTargets*
 
 %if %{with metis}
 %files -n ptscotch-mpich-devel-parmetis
@@ -381,6 +378,7 @@ rm -rf %{buildroot}%{_mandir}/*
 %{_libdir}/mpich/lib/libptscotchparmetis.so
 %{_libdir}/mpich/lib/libscotchmetis.so
 %{_libdir}/mpich/lib/cmake/scotch/ptscotchparmetisTargets*
+%{_libdir}/mpich/lib/cmake/scotch/ptscotchparmetisExecutablesTargets*
 %{_libdir}/mpich/lib/cmake/scotch/scotchmetisTargets*
 %endif
 %endif
@@ -429,11 +427,9 @@ rm -rf %{buildroot}%{_mandir}/*
 %{_libdir}/openmpi/lib/cmake/scotch/SCOTCHConfigVersion.cmake
 %{_libdir}/openmpi/lib/cmake/scotch/esmumpsTargets*
 %{_libdir}/openmpi/lib/cmake/scotch/ptscotchTargets*
-%{_libdir}/openmpi/lib/cmake/scotch/ptscotcherrTargets*
-%{_libdir}/openmpi/lib/cmake/scotch/ptscotcherrexitTargets*
+%{_libdir}/openmpi/lib/cmake/scotch/ptscotchExecutablesTargets*
 %{_libdir}/openmpi/lib/cmake/scotch/scotchTargets*
-%{_libdir}/openmpi/lib/cmake/scotch/scotcherrTargets*
-%{_libdir}/openmpi/lib/cmake/scotch/scotcherrexitTargets*
+%{_libdir}/openmpi/lib/cmake/scotch/scotchExecutablesTargets*
 
 %if %{with metis}
 %files -n ptscotch-openmpi-devel-parmetis
@@ -445,12 +441,16 @@ rm -rf %{buildroot}%{_mandir}/*
 %{_libdir}/openmpi/lib/libptscotchparmetis.so
 %{_libdir}/openmpi/lib/libscotchmetis.so
 %{_libdir}/openmpi/lib/cmake/scotch/ptscotchparmetisTargets*
+%{_libdir}/openmpi/lib/cmake/scotch/ptscotchparmetisExecutablesTargets*
 %{_libdir}/openmpi/lib/cmake/scotch/scotchmetisTargets*
 %endif
 %endif
 
 
 %changelog
+* Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 7.0.19-1
+- Update to 7.0.19
+
 * Sat Nov 07 2026 Sandro Mani <manisandro@gmail.com> - 7.0.18-1
 - Update to 7.0.18
 

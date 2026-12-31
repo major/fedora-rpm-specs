@@ -1,12 +1,13 @@
 Name:           redir
 Version:        3.3
-Release:        15%{?dist}
+Release:        18%{?dist}
 Summary:        A TCP port redirector for UNIX
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.
 License:        GPL-2.0-or-later
 URL:            https://github.com/troglobit/redir
 Source0:        https://github.com/troglobit/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
+Source1:        372c792e-fix-sprintf-snprintf.patch
 
 BuildRequires:  gcc
 BuildRequires:  autoconf
@@ -24,7 +25,7 @@ pass data between them. It finds most of its applications in traversing
 firewalls, but, of course, there are other uses.
 
 %prep
-%autosetup
+%autosetup -p1
 
 %build
 ./autogen.sh
@@ -45,6 +46,10 @@ make check
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Wed Dec 30 2026 Alessio Ciregi <alessio@fedoraproject.org> - 3.3-18
+- Backport fix: use snprintf() instead of sprintf() to prevent buffer overflow
+- https://github.com/troglobit/redir/commit/372c792e9d320012490d8eca170f0462a92013fa
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 3.3-15
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

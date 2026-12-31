@@ -1,7 +1,7 @@
 Name:    libatomic_ops
 Summary: Atomic memory update operations
-Version: 7.10.0
-Release: 3%{?dist}
+Version: 7.10.2
+Release: 1%{?dist}
 
 # libatomic_ops MIT, libatomic_ops_gpl GPLv2+
 License: GPL-2.0-or-later AND MIT
@@ -89,6 +89,9 @@ export LD_LIBRARY_PATH=%{_builddir}/%{name}-%{version}/src/.libs/
 
 
 %changelog
+* Wed Dec 30 2026 Dan Horák <dan[at]danny.cz> - 7.10.2-1
+- Update to 7.10.2 (rhbz#2608396)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 7.10.0-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

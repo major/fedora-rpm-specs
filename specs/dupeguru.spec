@@ -1,7 +1,7 @@
 %global         forgeurl0 https://github.com/carlbyington2/dupeguru
 %global         version0  4.3.1
-%global         date      20261220
-%global         commit    971874cc2e670ebb57e82f5f06bfd32d4c0ed56b
+%global         date      20261230
+%global         commit    e111ea31ba930577116e671d2580bb3a50c4febc
 %forgemeta
 
 Summary:        GUI tool to find duplicate files by content
@@ -24,9 +24,6 @@ URL:            %forgeurl
 # the Sphinx generated HTML static assets use the other licenses
 License:        GPL-3.0-only AND BSD-2-Clause AND BSD-3-Clause AND MIT AND LicenseRef-Fedora-Public-Domain
 
-# remove the about box check for new releases - that should be done via dnf
-Patch0:         remove-check-for-updates.patch
-
 # tools to build the project
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
@@ -43,7 +40,6 @@ BuildRequires:  python3-defusedxml
 BuildRequires:  python3-mutagen
 BuildRequires:  python3-pytest
 BuildRequires:  python3-pytest-qt
-BuildRequires:  python3-semantic_version
 BuildRequires:  python3-send2trash
 # for %check section to run tests in dupeguru/qt
 BuildRequires:  libxkbcommon-x11
@@ -57,7 +53,8 @@ BuildRequires:  google-noto-sans-fonts
 Requires:       hicolor-icon-theme
 # since we need a browser for F1 - help
 Recommends:     webclient
-
+# image plugins for QtGui so we can scan more formats
+Recommends:     kf6-kimageformats
 
 %description
 
@@ -84,22 +81,15 @@ sed -i -e 's/__full_version__.*/__full_version__ = "%{version}-%{release}"/' $fn
 make %{?_smp_mflags} dupeguru/qt/dg_rc.py
 # build the python code
 %pyproject_wheel
-# build the locale files
-%{python3} build.py --loc
-# build the help files
-%{python3} build.py --alldoc
-# remove sphinx artifacts
-rm -rf build/help/*/.buildinfo
-rm -rf build/help/*/.doctrees
 
 
 %install
 %pyproject_install
 %pyproject_save_files dupeguru
 # install in the proper places
-mkdir -p                                       %{buildroot}%{_datadir}/%{name}
-cp -a build/locale                             %{buildroot}%{_datadir}/%{name}
-cp -a build/help                               %{buildroot}%{_datadir}/%{name}
+mkdir -p                                           %{buildroot}%{_datadir}/%{name}
+mv %{buildroot}%{python3_sitearch}/%{name}/locale  %{buildroot}%{_datadir}/%{name}/
+mv %{buildroot}%{python3_sitearch}/%{name}/help    %{buildroot}%{_datadir}/%{name}/
 install -p -m 644 -D pkg/dupeguru.desktop      %{buildroot}%{_datadir}/applications/dupeguru.desktop
 install -p -m 644 -D images/dgse_logo_128.png  %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/%{name}.png
 install -p -m 755 -D run.py                    %{buildroot}%{_bindir}/%{name}
@@ -121,8 +111,8 @@ find %{buildroot}%{python3_sitearch}/%{name} -name '*.c' -delete
 
 # combine the language files into one file for the files section
 # pyproject_files contains some .c files that should not be packaged and were removed above
-cat columns.lang core.lang ui.lang %{pyproject_files} | grep -v '\.c$' | sort >dupeguru.lang
-
+# it also contains the locale and help files that were moved above
+cat columns.lang core.lang ui.lang %{pyproject_files} | grep -v '\.c$' | grep -vE '%{python3_sitearch}/%{name}/(locale|help)(/|$)' | sort >dupeguru.lang
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/dupeguru.desktop

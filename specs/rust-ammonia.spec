@@ -5,7 +5,7 @@
 %global crate ammonia
 
 Name:           rust-ammonia
-Version:        4.1.10
+Version:        4.1.12
 Release:        %autorelease
 Summary:        HTML Sanitization
 

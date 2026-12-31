@@ -7,7 +7,7 @@
 
 Name:           nethack
 Version:        5.0.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A rogue-like single player dungeon exploration game
 
 License:        NGPL
@@ -21,8 +21,14 @@ Obsoletes:      nethack-bitmap-fonts-core <= 5.0.0-2
 BuildRequires:  make
 BuildRequires:  gcc
 BuildRequires:  ncurses-devel
-BuildRequires:  lua-devel
 BuildRequires:  groff-base
+%if 0%{?fedora} > 44
+# On f44+ we can unbundle lua and use the system one.
+BuildRequires:  lua-devel
+%else
+# On epel and f44 we need to use the bundled one.
+Provides:       bundled(lua) = 5.5.1
+%endif
 
 
 %description
@@ -58,11 +64,19 @@ sh sys/unix/setup.sh sys/unix/hints/linux.%{shortver}
 
 %build
 
+%if 0%{?fedora} > 44
+# On f44+ we can unbundle lua and use the system one.
 # delete bundled lua in favor of the system one.
 rm -fr nhlua
+%endif
 
 export CFLAGS+="%{optflags}"
+%if 0%{?fedora} > 44
 %make_build WANT_WIN_TTY=1 WANT_WIN_CURSES=1 HACKDIR=%{nhgamedir} DSYSCF_FILE=%{nhgamedir}/sysconf WANT_SYSTEM_LUA=1 LUALIBS="-llua -lm -ldl"
+%else
+# On epel and older fedora's use the bundled lua
+%make_build WANT_WIN_TTY=1 WANT_WIN_CURSES=1 HACKDIR=%{nhgamedir} DSYSCF_FILE=%{nhgamedir}/sysconf WANT_SYSTEM_LUA=0
+%endif
 
 %install
 %make_install \
@@ -71,7 +85,11 @@ export CFLAGS+="%{optflags}"
         GAMEDIR=$RPM_BUILD_ROOT%{nhgamedir} \
         VARDIR=$RPM_BUILD_ROOT%{nhdatadir} \
         SHELLDIR=$RPM_BUILD_ROOT%{_bindir} \
+%if 0%{?fedora} > 44
         WANT_SYSTEM_LUA=1 \
+%else
+        WANT_SYSTEM_LUA=0
+%endif
         CHOWN=/bin/true \
         CHGRP=/bin/true
 
@@ -103,6 +121,9 @@ rm -f $RPM_BUILD_ROOT%{nhgamedir}/license
 %config(noreplace) %{nhgamedir}/symbols
 
 %changelog
+* Wed Dec 30 2026 Kevin Fenzi <kevin@scrye.com> - 5.0.1-2
+- Add conditionals to use bundled lua on older fedora/epel releases.
+
 * Mon Dec 28 2026 Kevin Fenzi <kevin@scrye.com> - 5.0.1-1
 - Update to 5.0.1.
 

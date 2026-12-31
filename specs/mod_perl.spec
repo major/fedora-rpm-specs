@@ -13,7 +13,7 @@
 %global regenerate_xs 0
 
 Name:           mod_perl
-Version:        2.0.14
+Version:        2.0.15
 Release:        1%{?dist}
 Summary:        An embedded Perl interpreter for the Apache HTTP Server
 # other files:                  ASL 2.0
@@ -319,6 +319,9 @@ fi
 %endif
 
 %changelog
+* Wed Dec 30 2026 Andrew Bauer <zonexpertconsulting@outlook.com> - 2.0.15-1
+- 2.0.15 Release RHBZ#2607241
+
 * Fri Nov 27 2026 Andrew Bauer <zonexpertconsulting@outlook.com> - 2.0.14-1
 - 2.0.14 Release RHBZ#2581361
 

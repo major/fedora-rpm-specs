@@ -8,6 +8,10 @@ URL:            https://github.com/mikedh/cascadio
 # The PyPI project does not have sdists, so we must use the GitHub archive.
 Source:         %{url}/archive/%{version}/cascadio-%{version}.tar.gz
 
+# OCCT 8: require C++17; replace TColStd_IndexedDataMapOfStringString
+# with NCollection_IndexedDataMap<TCollection_AsciiString, TCollection_AsciiString>
+Patch1:         python-cascadio-opencascade-8.0.1.patch
+
 BuildSystem:    pyproject
 BuildOption(generate_buildrequires): --extras tests
 # https://scikit-build-core.readthedocs.io/en/latest/configuration/index.html

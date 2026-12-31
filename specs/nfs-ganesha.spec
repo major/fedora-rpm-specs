@@ -204,7 +204,7 @@ Requires: openSUSE-release
 
 Name:		%{name}
 Version:	16.0
-Release:	2%{?dev:%{dev}}%{?dist}
+Release:	3%{?dev:%{dev}}%{?dist}
 Summary:	NFS-Ganesha is a NFS Server running in user space
 License:	LGPL-3.0-or-later
 Url:		https://github.com/nfs-ganesha/nfs-ganesha/wiki
@@ -356,7 +356,7 @@ This package contains a FSAL shared object to
 be used with NFS-Ganesha to support PROXY_V4 based filesystems
 %endif
 
-%if %{with proxy_v4}
+%if %{with proxy_v3}
 %package proxy-v3
 Summary: The NFS-GANESHA PROXY_V3 FSAL
 BuildRequires: libattr-devel
@@ -1114,6 +1114,9 @@ killall -SIGHUP dbus-daemon >/dev/null 2>&1 || :
 %endif
 
 %changelog
+* Wed Dec 30 2026 Kaleb S. KEITHLEY <kkeithle at redhat.com> - 16.0-3
+- proxy_v3
+
 * Mon Dec 28 2026 Kaleb S. KEITHLEY <kkeithle at redhat.com> - 16.0-2
 - rhbz#2606821
 

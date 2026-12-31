@@ -5,7 +5,7 @@
 %global crate local-waker
 
 Name:           rust-local-waker
-Version:        0.1.5
+Version:        0.1.6
 Release:        %autorelease
 Summary:        Synchronization primitive for thread-local task wakeup
 

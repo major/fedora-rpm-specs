@@ -52,7 +52,7 @@
 
 Name:          gdal
 Version:       3.13.4
-Release:       2%{?dist}
+Release:       3%{?dist}
 Summary:       GIS file format library
 License:       MIT
 URL:           http://www.gdal.org
@@ -74,6 +74,8 @@ Source5:       %{name}-cleaner.sh
 Patch0:        gdal_utils.patch
 # Workaround Python/NumPy detection when cross-compiling
 Patch1:        gdal-cmake-cross.patch
+# Backport fix for CVE-2026-159352
+Patch2:        https://github.com/OSGeo/gdal/commit/bb76972771f214e72a57f87b17d7257f4b07dce4.patch
 
 BuildRequires: cmake
 BuildRequires: gcc-c++
@@ -917,6 +919,9 @@ done
 
 
 %changelog
+* Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 3.13.4-3
+- Backport fix for CVE-2026-159352
+
 * Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 3.13.4-2
 - Rebuild for openexr 3.5.5.
 

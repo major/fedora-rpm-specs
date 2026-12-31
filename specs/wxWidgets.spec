@@ -7,11 +7,17 @@
 %global gtk3dir bld_gtk3
 %global qt6dir bld_qt6
 %global sover 0
-%bcond_without tests
+
+# Enable tests?
+%bcond tests 1
+
+# Is it the main wxWidgets implementation?
+%bcond main_wxdevel 0
+
 
 Name:           wxWidgets
 Version:        3.4.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        wxWidgets GUI library
 License:        LGPL-2.0-or-later WITH WxWindows-exception-3.1
 URL:            https://www.wxwidgets.org/
@@ -91,6 +97,10 @@ networking to HTML display and image manipulation.
 
 %package -n     %{wxbasename}-devel
 Summary:        Development files for the wxBase library
+%if %{with main_wxdevel}
+Provides:       wxBase-devel = %{version}-%{release}
+Provides:       wxBase-devel%{?_isa} = %{version}-%{release}
+%endif
 Requires:       %{wxbasename}%{?_isa} = %{version}-%{release}
 Requires(post): /usr/sbin/update-alternatives
 Requires(postun): /usr/sbin/update-alternatives
@@ -105,6 +115,10 @@ and image manipulation.
 
 %package -n     %{wxgtkname}-devel
 Summary:        Development files for the wxGTK library
+%if %{with main_wxdevel}
+Provides:       wxGTK-devel = %{version}-%{release}
+Provides:       wxGTK-devel%{?_isa} = %{version}-%{release}
+%endif
 Requires:       %{wxgtkname}%{?_isa} = %{version}-%{release}
 Requires:       %{wxgtkname}-gl = %{version}-%{release}
 Requires:       %{wxgtkname}-media = %{version}-%{release}
@@ -126,6 +140,10 @@ networking to HTML display and image manipulation.
 
 %package -n     %{wxqtname}-devel
 Summary:        Development files for the wxGTK library
+%if %{with main_wxdevel}
+Provides:       wxQt-devel = %{version}-%{release}
+Provides:       wxQt-devel%{?_isa} = %{version}-%{release}
+%endif
 Requires:       %{wxqtname}%{?_isa} = %{version}-%{release}
 Requires:       %{wxqtname}-gl = %{version}-%{release}
 Requires:       %{wxqtname}-media = %{version}-%{release}
@@ -435,6 +453,9 @@ fi
 %doc html
 
 %changelog
+* Wed Dec 30 2026 Neal Gompa <ngompa@fedoraproject.org> - 3.4.0-3
+- Add bcond for unversioned wxWidgets devel provides
+
 * Tue Dec 29 2026 Scott Talbert <swt@techie.net> - 3.4.0-2
 - Enable AppIndicator support
 

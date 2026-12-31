@@ -42,7 +42,7 @@
 
 Name:           OpenSceneGraph
 Version:        3.6.5
-Release:        50%{?dist}
+Release:        51%{?dist}
 Summary:        High performance real-time graphics toolkit
 
 # The OSGPL is just the wxWidgets license.
@@ -794,6 +794,9 @@ mkdir -p %{buildroot}%{_datadir}/OpenSceneGraph
 %endif
 
 %changelog
+* Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 3.6.5-51
+- Rebuild (mingw-openexr)
+
 * Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 3.6.5-50
 - Rebuild for openexr 3.5.5.
 

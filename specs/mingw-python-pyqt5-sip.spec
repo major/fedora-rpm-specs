@@ -5,7 +5,7 @@
 
 Name:           mingw-python-%{mod_name}
 Summary:        MinGW Python %{pypi_name} library
-Version:        12.20.1
+Version:        12.20.2
 Release:        1%{?dist}
 BuildArch:      noarch
 
@@ -78,6 +78,9 @@ MinGW Python 3 %{pypi_name} library.
 
 
 %changelog
+* Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 12.20.2-1
+- Update to 12.20.2
+
 * Wed Nov 25 2026 Sandro Mani <manisandro@gmail.com> - 12.20.1-1
 - Update to 12.20.1
 

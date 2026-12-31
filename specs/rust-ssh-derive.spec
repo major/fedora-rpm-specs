@@ -5,7 +5,7 @@
 %global crate ssh-derive
 
 Name:           rust-ssh-derive
-Version:        0.4.2
+Version:        0.4.3
 Release:        %autorelease
 Summary:        Custom derive support for the ssh-encoding crate
 

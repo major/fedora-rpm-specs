@@ -6,7 +6,7 @@
 %global crate actix-utils
 
 Name:           rust-actix-utils
-Version:        3.0.2
+Version:        3.1.0
 Release:        %autorelease
 Summary:        Various utilities used in the Actix ecosystem
 
@@ -34,6 +34,7 @@ use the "%{crate}" crate.
 %license %{crate_instdir}/LICENSE-APACHE
 %license %{crate_instdir}/LICENSE-MIT
 %doc %{crate_instdir}/CHANGES.md
+%doc %{crate_instdir}/README.md
 %{crate_instdir}/
 
 %package     -n %{name}+default-devel

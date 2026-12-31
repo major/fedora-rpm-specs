@@ -1,11 +1,11 @@
 %global major 8
 %global minor 0
-%global patch 1
+%global patch 2
 %global ver_under %{major}_%{minor}_%{patch}
 
 Name:           opencascade
-Version:        8.0.1
-Release:        1%{?dist}.1
+Version:        8.0.2
+Release:        1%{?dist}
 Summary:        SDK intended for development of applications dealing with 3D CAD data
 
 # https://dev.opencascade.org/resources/licensing
@@ -326,11 +326,8 @@ sed -i "s/\\\\\${OCCT_INSTALL_BIN_LETTER}//g" %{buildroot}%{_libdir}/cmake/openc
 
 
 %changelog
-* Sat Sep 19 2026 Richard Shaw <hobbes1069@gmail.com> - 8.0.1-1.1
-- Bump for vtk bootstrap build.
-
-* Wed Sep 16 2026 Richard Shaw <hobbes1069@gmail.com> - 8.0.1-1
-- Update to 8.0.1.
+* Wed Dec 30 2026 Richard Shaw <hobbes1069@gmail.com> - 8.0.2-1
+- Update to 8.0.2.
 
 * Tue Sep 01 2026 Richard Shaw <hobbes1069@gmail.com> - 7.9.3-4.1
 - Rebuild with correct source for 7.9.3.

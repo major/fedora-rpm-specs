@@ -2,7 +2,7 @@
 #global shortcommit %(c=%{commit}; echo ${c:0:7})
 
 Name:           twinkle
-Version:        1.11.0
+Version:        1.11.1
 Release:        1%{?dist}
 Summary:        SIP-based VoIP client
 
@@ -85,6 +85,9 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/%{name}.desktop || :
 
 
 %changelog
+* Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 1.11.1-1
+- Update to 1.11.1
+
 * Fri Sep 18 2026 Sandro Mani <manisandro@gmail.com> - 1.11.0-1
 - Update to 1.11.0
 
