@@ -10,20 +10,17 @@ URL: https://lazpaint.github.io
 # BGRAControls also borrows some Boost-licensed code
 License: GPL-3.0-only AND LGPL-3.0-only
 
-Version: 7.3
-Release: 6%{?dist}
+Version: 7.4
+Release: 1%{?dist}
 
-# Versions taken from lazpaint/lazpaint.lpi
-%global bitmap_version   11.6.6
-%global controls_version 9.0.2
+# Versions based on matching the git submodule commit hash with git tags of each project.
+%global bitmap_version   11.8
+%global controls_version 9.0.4
 
 %global github https://github.com/bgrabitmap
 Source0: %{github}/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source10: %{github}/bgrabitmap/archive/v%{bitmap_version}/bgrabitmap-%{bitmap_version}.tar.gz
 Source20: %{github}/bgracontrols/archive/v%{controls_version}/bgracontrols-%{controls_version}.tar.gz
-
-# Fix build with FPC 3.2.4
-Patch0000: 0000-fpc-3.2.4.patch
 
 %global widgetset gtk2
 
@@ -74,7 +71,7 @@ rm -rf bgracontrols-%{controls_version}/
 
 # Apply patches.
 # We do it only now, and not right after %%setup, since some patches affect bgrabitmap/bgracontrols, too.
-%patch -p1 -P0000
+%autopatch -p1
 
 # Some of the .po files have DOS line endings. Fix those.
 dos2unix lazpaint/release/bin/i18n/*.po
@@ -128,21 +125,6 @@ for PROJECT in ${LAZ_PROJECTS[@]}; do
 	lazbuild --build-mode=Release --widgetset=%{widgetset} --skip-dependencies "${PROJECT}"
 done
 
-# Upstream provides a desktop file, but it's a bit of a mess
-# and doesn't pass desktop-file-validate.
-# Instead of trying to fix it, let's just write a desktop file ourselves.
-cat > lazpaint/release/%{name_rtld}.desktop << EOF
-[Desktop Entry]
-Type=Application
-Name=%{name_pretty}
-GenericName=Image editor
-Comment=%{summary}
-Icon=%{name}
-Exec=%{_bindir}/%{name}
-Terminal=false
-Categories=Graphics
-EOF
-
 
 %install
 # -- executable
@@ -172,10 +154,10 @@ done
 # -- desktop file and appstream data
 
 install -m 755 -d %{buildroot}%{_datadir}/applications
-install -m 644 -p lazpaint/release/%{name_rtld}.desktop %{buildroot}%{_datadir}/applications/
+install -m 644 -p lazpaint/release/debian/applications/%{name}.desktop %{buildroot}%{_datadir}/applications/%{name_rtld}.desktop
 
 install -m 755 -d %{buildroot}%{_metainfodir}
-install -m 644 -p Install/flatpak/%{name_rtld}.metainfo.xml %{buildroot}%{_metainfodir}/
+install -m 644 -p lazpaint/release/flatpak/%{name_rtld}.metainfo.xml %{buildroot}%{_metainfodir}/
 
 
 %check
@@ -195,6 +177,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{name_rtld}.m
 
 
 %changelog
+* Thu Dec 31 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 7.4-1
+- Update to v7.4
+
 * Tue Sep 01 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 7.3-6
 - Fix build with FPC 3.2.4-rc2
 

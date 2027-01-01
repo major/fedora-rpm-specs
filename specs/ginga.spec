@@ -16,7 +16,7 @@ panning and zooming windows, star catalog access, cuts, star pick/fwhm,
 thumbnails, etc.}
 
 %global forgeurl https://github.com/ejeschke/ginga
-Version:        7.6.0
+Version:        7.9.1
 %forgemeta
 
 Name:           ginga
@@ -24,20 +24,29 @@ Release:        %autorelease
 Summary:        %{sum}
 # License breakdown
 #
-# In general (if not listed below): BSD
+# In general (if not listed below): BSD-3-Clause
 #
-# Apache 2.0
+# Apache-2.0
 #   ginga/util/heaptimer.py
-# 
-License:        BSD-3-Clause AND Apache-2.0
+# MIT
+#   ginga/cmap.py (color maps from JS9)
+#   ginga/icons, ginga/cursors (some of them, from Bootstrap Icons)
+# CC0-1.0 (content)
+#   ginga/profiles/*.icc
+License:        BSD-3-Clause AND Apache-2.0 AND MIT AND CC0-1.0
 URL:            %{forgeurl}
-Source:         %{forgesource}
+# The upstream tarball includes the Ubuntu Mono fonts, whose license is not
+# allowed in Fedora. Download %%{forgesource} and remove them with:
+# ./generate-tarball.sh %%{version}
+Source0:        %{name}-%{version}-free.tar.xz
+Source1:        generate-tarball.sh
 
 # General build reqs
 BuildRequires:  desktop-file-utils
 BuildRequires:  fontpackages-devel
 BuildRequires:  google-roboto-condensed-fonts
 BuildRequires:  google-roboto-fonts
+BuildRequires:  liberation-mono-fonts
 BuildRequires:  python3-babel
 BuildRequires:  python3-pyqt6
 BuildRequires:  python3-setuptools
@@ -55,6 +64,7 @@ Recommends:     google-roboto-fonts
 Summary:        %{sum}
 Requires:       google-roboto-condensed-fonts
 Requires:       google-roboto-fonts
+Requires:       liberation-mono-fonts
 
 %description -n python3-%{name} %_description 
 
@@ -66,7 +76,20 @@ Requires:       python3-%{name} = %{version}-%{release}
 Examples for %{name}
 
 %pyproject_extras_subpkg -n python3-ginga recommended
-%pyproject_extras_subpkg -n python3-ginga qt6
+
+# Not using %%pyproject_extras_subpkg because we need an additional dependency:
+# python3-pyqt6-base provides python3dist(pyqt6), but PyQt6.QtSvg is in python3-pyqt6
+%package -n python3-%{name}+qt6
+Summary:        Metapackage for python3-%{name}: qt6 extras
+Requires:       python3-%{name} = %{version}-%{release}
+Requires:       python3-pyqt6
+
+%description -n python3-%{name}+qt6
+This is a metapackage bringing in qt6 extras requires for python3-%{name}.
+It makes sure the dependencies are installed.
+
+%files -n python3-%{name}+qt6
+%ghost %dir %{python3_sitelib}/%{name}-%{version}.dist-info
 
 %prep
 %autosetup -p1
@@ -74,10 +97,15 @@ Examples for %{name}
 sed -i -e s/opencv-python-headless/opencv/ setup.cfg
 # we don't have pillow-heif packaged
 %pyproject_patch_dependency pillow-heif:ignore
+# we do not have python-lcms2 packaged, only used for optional color management
+%pyproject_patch_dependency python-lcms2:ignore
 # rawhide ships python-setuptools_scm 10.2.1, which does not satisfy the
-# >=10.2.3 pin; the scm only derives the version, which is pinned via
+# >=10.3.4 pin; the scm only derives the version, which is pinned via
 # SETUPTOOLS_SCM_PRETEND_VERSION
 %pyproject_patch_dependency setuptools_scm:drop_lower
+# Use Liberation Mono instead of Ubuntu Mono, it has the same styles
+sed -i -e 's/Ubuntu_Mono/Liberation_Mono/' -e 's/UbuntuMono/LiberationMono/' \
+    -e 's/ubuntu mono/liberation mono/' ginga/fonts/font_asst.py
 
 %generate_buildrequires
 export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
@@ -91,8 +119,7 @@ export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %install
 export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_install
-%pyproject_save_files ginga
-sed -i '/Roboto.*LICENSE/d' %{pyproject_files}
+%pyproject_save_files -l ginga
 
 desktop-file-install                                    \
      --dir=%{buildroot}%{_datadir}/applications         \
@@ -112,7 +139,10 @@ ln -sf %{_fontbasedir}/google-roboto/RobotoCondensed-Light.ttf %{buildroot}/%{py
 ln -sf %{_fontbasedir}/google-roboto/RobotoCondensed-LightItalic.ttf %{buildroot}/%{python3_sitelib}/%{name}/fonts/Roboto_Condensed/RobotoCondensed-LightItalic.ttf
 ln -sf %{_fontbasedir}/google-roboto/RobotoCondensed-Italic.ttf %{buildroot}/%{python3_sitelib}/%{name}/fonts/Roboto_Condensed/RobotoCondensed-Italic.ttf
 ln -sf %{_fontbasedir}/google-roboto/RobotoCondensed-Regular.ttf %{buildroot}/%{python3_sitelib}/%{name}/fonts/Roboto_Condensed/RobotoCondensed-Regular.ttf
-# TODO - Bundled Ubuntu_Mono
+mkdir %{buildroot}/%{python3_sitelib}/%{name}/fonts/Liberation_Mono
+for style in Regular Bold Italic BoldItalic; do
+    ln -s %{_fontbasedir}/liberation-mono-fonts/LiberationMono-$style.ttf %{buildroot}/%{python3_sitelib}/%{name}/fonts/Liberation_Mono/
+done
 
 %check
 export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
@@ -127,6 +157,7 @@ export QT_API=pyqt6
 %{_datadir}/applications/%{name}.desktop
 
 %files -n python3-%{name} -f %{pyproject_files}
+%{python3_sitelib}/%{name}/fonts/Liberation_Mono/
 %doc README.md
 # Examples are shipped as documentation in examples subpackage
 %exclude %{python3_sitelib}/%{name}/examples

@@ -3,8 +3,8 @@
 
 Summary:	A tiny replacement for Module::Build
 Name:		perl-Module-Build-Tiny
-Version:	0.053
-Release:	3%{?dist}
+Version:	0.054
+Release:	1%{?dist}
 License:	GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:		https://metacpan.org/release/Module-Build-Tiny
 Source0:	https://cpan.metacpan.org/modules/by-module/Module/Module-Build-Tiny-%{version}.tar.gz
@@ -92,6 +92,10 @@ perl Build.PL --installdirs=vendor
 %{_mandir}/man3/Module::Build::Tiny.3*
 
 %changelog
+* Thu Dec 31 2026 Paul Howarth <paul@city-fan.org> - 0.054-1
+- Update to 0.054
+  - Only treat scripts ending in .pod as documentation
+
 * Mon Jul 27 2026 Yaakov Selkowitz <yselkowi@redhat.com> - 0.053-3
 - Conditionalize CPAN::Requirements::Dynamic dependency
 

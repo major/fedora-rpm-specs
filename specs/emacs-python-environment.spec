@@ -2,19 +2,20 @@
 
 Name:           emacs-%{pkg}
 Version:        0.0.2
-Release:        15%{?dist}
+Release:        16%{?dist}
 Summary:        Python virtualenv API for Emacs Lisp
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:        GPL-3.0-or-later
 URL:            https://github.com/tkf/%{name}/
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:  emacs
-BuildRequires:  emacs-deferred
-Requires:       emacs(bin) >= %{_emacs_version}
-Requires:       emacs-deferred
-Requires:       virtualenv
+BuildRequires:  emacs-nw >= 1:31.1-13
+# package-install-file needs the dependencies installed as Emacs packages
+BuildRequires:  emacs-package(deferred)
+# Used by the tests
+BuildRequires:  %{py3_dist virtualenv}
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
+Requires:       %{py3_dist virtualenv}
 BuildArch:      noarch
 
 %description
@@ -31,20 +32,31 @@ that you can automate installation of tools written in Python.
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+# The rest of the source tree is only used for development and tests
+%{_emacs_package_install} %{pkg}.el
+
+
+%check
+# The Makefile runs the tests through Cask, which Fedora does not ship
+emacs --batch -q --no-site-file --no-splash \
+    -L . \
+    -l test-%{pkg}.el \
+    -f ert-run-tests-batch-and-exit
 
 
 %files
 %doc README.rst
-%{_emacs_sitelispdir}/%{pkg}/
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.0.2-16
+- Switch to the new Emacs packaging guidelines
+- Run the test suite
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.0.2-15
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

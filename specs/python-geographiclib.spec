@@ -1,7 +1,7 @@
 %global pkg_name geographiclib
 
 Name:           python-%{pkg_name}
-Version:        2.2
+Version:        2.2.1
 Release:        1%{?dist}
 Summary:        Python 3 implementation of geographiclib
 
@@ -96,6 +96,9 @@ MinGW Windows %{pkg_name} python 3 bindings.
 
 
 %changelog
+* Thu Dec 31 2026 Sandro Mani <manisandro@gmail.com> - 2.2.1-1
+- Update to 2.2.1
+
 * Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 2.2-1
 - Update to 2.2
 

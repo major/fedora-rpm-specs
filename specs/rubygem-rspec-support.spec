@@ -1,6 +1,6 @@
 %global	gem_name	rspec-support
 
-%global	mainver	3.13.8
+%global	mainver	3.13.9
 %undefine	prever
 
 %global	baserelease	1
@@ -110,6 +110,9 @@ rspec spec/ || rspec --tag ~broken
 %doc	%{gem_docdir}
 
 %changelog
+* Thu Dec 31 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.13.9-1
+- 3.13.9
+
 * Sun Nov 08 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.13.8-1
 - 3.13.8
 

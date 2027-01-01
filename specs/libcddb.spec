@@ -1,29 +1,33 @@
-Summary:	Library (C API) for accessing CDDB servers
-Name:		libcddb
-Version:	1.3.2
-Release:	49%{?dist}
-License:	LGPL-2.0-or-later
-URL:		http://libcddb.sourceforge.net/
-Source0:	http://downloads.sourceforge.net/libcddb/%{name}-%{version}.tar.bz2
-Patch0:		libcddb-1.3.0-multilib.patch
-Patch1:		libcddb-1.3.2-rhbz770611.patch
+Summary:        Library (C API) for accessing CDDB servers
+Name:           libcddb
+Version:        1.3.2
+Release:        50%{?dist}
+License:        LGPL-2.0-or-later
+URL:            https://libcddb.sourceforge.net/
+Source0:        https://downloads.sourceforge.net/libcddb/%{name}-%{version}.tar.bz2
+Patch0:         libcddb-1.3.0-multilib.patch
+Patch1:         libcddb-1.3.2-rhbz770611.patch
 Patch2:         pointer-types.patch
+# CVE-2021-48029: Arbitrary code execution via stack-based buffer overflow in
+# cddb_write_data(), see also https://sourceforge.net/p/libcddb/patches/8/
+Patch3:         libcddb-1.3.2-write-data-bufsize.patch
 BuildRequires:  gcc
-BuildRequires:	pkgconfig, libcdio-devel >= 0.67
-BuildRequires: make
+BuildRequires:  libcdio-devel >= 0.67
+BuildRequires:  make
+BuildRequires:  pkgconfig
 
 %description
 Libcddb is a library that implements the different protocols (CDDBP,
-HTTP, SMTP) to access data on a CDDB server (e.g http://freedb.org/).
+HTTP, SMTP) to access data on a CDDB server (e.g https://gnudb.org/).
 
 
 %package devel
-Summary:	Development files for libcddb
-Requires:	%{name}%{?_isa} = %{version}-%{release}
+Summary:        Development files for libcddb
+Requires:       %{name}%{?_isa} = %{version}-%{release}, pkgconfig
 
 %description devel
 Libcddb is a library that implements the different protocols (CDDBP,
-HTTP, SMTP) to access data on a CDDB server (e.g http://freedb.org/).
+HTTP, SMTP) to access data on a CDDB server (e.g https://gnudb.org/).
 This package contains development files (static libraries, headers)
 for libcddb.
 
@@ -39,6 +43,7 @@ mv THANKS.tmp THANKS
 iconv -f ISO_8859-1 -t UTF-8 ChangeLog > ChangeLog.tmp
 touch -r ChangeLog ChangeLog.tmp
 mv ChangeLog.tmp ChangeLog
+%patch -P 3 -p1
 
 
 %build
@@ -46,11 +51,11 @@ mv ChangeLog.tmp ChangeLog
 # Don't use rpath!
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
-make %{?_smp_mflags}
+%make_build
 
 
 %install
-make install DESTDIR=$RPM_BUILD_ROOT
+%make_install
 rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 
 
@@ -70,6 +75,10 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 
 
 %changelog
+* Thu Dec 31 2026 Robert Scheck <robert@fedoraproject.org> - 1.3.2-50
+- Add patch to fix arbitrary code execution via stack-based buffer
+  overflow in cddb_write_data() (rhbz#2598058, CVE-2021-48029)
+
 * Wed Nov 11 2026 Adrian Reber <adrian@lisas.de> - 1.3.2-49
 - Rebuilt for libcdio 2.4.0
 

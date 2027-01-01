@@ -7,7 +7,7 @@ who want access to the video stream data. This project was forked from
 Livestreamer, which is no longer maintained.}
 
 Name:           python-%{srcname}
-Version:        8.6.3
+Version:        8.7.0
 Release:        1%{?dist}
 Summary:        Python library for extracting streams from various websites
 
@@ -95,9 +95,6 @@ rm -r completions/fish/
 tomcli set pyproject.toml arrays replace "dependency-groups.docs" "(sphinx\s*>=[^,]+),\s*<9" "\1"
 %endif
 
-# Allow sphinx-design 0.8 (see https://github.com/streamlink/streamlink/pull/7197)
-tomcli set pyproject.toml arrays replace "dependency-groups.docs" "(sphinx-design\s*>=[^,]+),\s*<0\.8" "\1"
-
 
 %generate_buildrequires
 %pyproject_buildrequires -g test,docs,script
@@ -156,6 +153,9 @@ install -Dpm 0644 -t $RPM_BUILD_ROOT%{fish_completions_dir} completions/fish/%{s
 
 
 %changelog
+* Thu Dec 31 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 8.7.0-1
+- Update to 8.7.0
+
 * Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 8.6.3-1
 - Update to 8.6.3
 

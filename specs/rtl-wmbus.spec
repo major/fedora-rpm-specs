@@ -8,14 +8,14 @@ Name:                  rtl-wmbus
 %global tag            0.0.0
 Version:               %{tag}
 %else
-%global date           20240426
-%global commit         34684e655df70867ac86e799561ec6512c45be0a
+%global date           20261229
+%global commit         e023536dde4471d1e452de17fea74f9f22c903c7
 Version:               0
 %endif
 
 %forgemeta
 
-Release:               26%{?dist}
+Release:               27%{?dist}
 Summary:               Software defined receiver for wireless M-Bus with RTL-SDR
 # Automatically converted from old format: BSD - review is highly recommended.
 License:               LicenseRef-Callaway-BSD
@@ -88,6 +88,9 @@ install -p -m 0755 -D build/%{the_binary} %{buildroot}%{_bindir}/%{the_binary}
 
 
 %changelog
+* Thu Dec 31 2026 Damian Wrobel <dwrobel@ertelnet.rybnik.pl> - 0-27
+- Update to the latest version (rhbz#2564715)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0-26
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

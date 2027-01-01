@@ -1,5 +1,5 @@
 Name:           pyshp
-Version:        3.2.0
+Version:        3.2.1
 Release:        %autorelease
 Summary:        Pure Python read/write support for ESRI Shapefile format
 

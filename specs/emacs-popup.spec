@@ -2,21 +2,23 @@
 
 Name:           emacs-%{pkg}
 Version:        0.5.9
-Release:        11%{?dist}
+Release:        13%{?dist}
 Summary:        Visual Popup Interface Library for Emacs
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:        GPL-3.0-or-later
 URL:            https://github.com/auto-complete/%{pkg}-el/
+# Upstream has two different 0.5.9 releases: ELPA's is from December 2021,
+# GitHub's from September 2022. Only GitHub's has the fix for slow tooltips
+# (see https://github.com/auto-complete/popup-el/pull/135)
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:  emacs
-Requires:       emacs(bin) >= %{_emacs_version}
+BuildRequires:  emacs-nw >= 1:31.1-13
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
 %description
-Emacs.popup.el is a visual popup user interface library for Emacs. This provides
-a basic API and common UI widgets such as popup tooltips and popup menus.
+popup.el is a visual popup user interface library for Emacs. This provides a
+basic API and common UI widgets such as popup tooltips and popup menus.
 
 
 %prep
@@ -24,20 +26,32 @@ a basic API and common UI widgets such as popup tooltips and popup menus.
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+# The rest of the source tree is only used for development and tests
+%{_emacs_package_install} %{pkg}.el
+
+
+%check
+# "make test" looks for the tests in test/ instead of tests/
+emacs -batch -Q -l tests/run-test.el
 
 
 %files
 %doc README.md
-%{_emacs_sitelispdir}/%{pkg}/
+%license LICENSE
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Thu Dec 31 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.5.9-13
+- Go back to the GitHub archive, the ELPA one lacks a speed fix for tooltips
+
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.5.9-12
+- Switch to the new Emacs packaging guidelines
+- Run the test suite
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.5.9-11
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

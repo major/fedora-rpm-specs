@@ -137,6 +137,7 @@ install -Dpm0644 %SOURCE2 %{buildroot}%{_sysusersdir}/perfetto.conf
 
 install -Dpm0644 -t %{buildroot}%{_datadir}/%{name}/configs test/configs/*.cfg
 install -Dpm0644 -t %{buildroot}%{_datadir}/%{name}/sdk sdk/perfetto.{h,cc}
+install -Dpm0644 -t %{buildroot}%{_datadir}/%{name}/protos/perfetto/trace protos/perfetto/trace/perfetto_trace.proto
 
 %check
 for bin in perfetto tracebox traced traced_probes; do
@@ -180,6 +181,7 @@ build/perfetto_tracing_unittests
 
 %files sdk
 %doc docs/instrumentation/tracing-sdk.md
+%{_datadir}/%{name}/protos/
 %{_datadir}/%{name}/sdk/
 
 %changelog

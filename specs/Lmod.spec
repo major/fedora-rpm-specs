@@ -3,7 +3,7 @@
 %global debug_package %{nil}
 
 Name:           Lmod
-Version:        9.5.2
+Version:        9.5.3
 Release:        %autorelease
 Summary:        Environmental Modules System in Lua
 

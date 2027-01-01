@@ -3,7 +3,7 @@
 
 Name:           OpenImageIO
 Version:        3.2.3.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Epoch:          1
 Summary:        Library for reading and writing images
 
@@ -206,6 +206,9 @@ cp -a src/doc/*.1 %{buildroot}%{_mandir}/man1
 
 
 %changelog
+* Thu Dec 31 2026 Simone Caronni <negativo17@gmail.com> - 1:3.2.3.0-3
+- Rebuild for updated dependencies.
+
 * Wed Dec 30 2026 Richard Shaw <hobbes1069@gmail.com> - 1:3.2.3.0-2
 - Rebuild for openexr 3.5.5.
 

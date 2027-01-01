@@ -1,23 +1,20 @@
 %global pkg blacken
 
-%global commit 880cf502198753643a3e2ccd4131ee6973be2e8a
-%global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global commitdate 20210406
-
 Name:           emacs-%{pkg}
-Version:        0
-Release:        0.19.%{commitdate}git%{shortcommit}%{?dist}
+Version:        0.2.0
+Release:        1%{?dist}
 Summary:        Python Black for Emacs
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:        GPL-3.0-or-later
 URL:            https://github.com/pythonic-emacs/%{pkg}
-Source0:        %{url}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
-Source1:        %{pkg}-init.el
+Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
+# Fix freeze with lines of 1024 characters or more (see
+# https://github.com/pythonic-emacs/blacken/pull/58)
+Patch0:         %{name}-0.2.0-freeze.patch
 
-BuildRequires:  emacs
-Requires:       emacs(bin) >= %{_emacs_version}
-Requires:       python3-black
+BuildRequires:  emacs-nw >= 1:31.1-13
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
+Requires:       %{py3_dist black}
 BuildArch:      noarch
 
 %description
@@ -32,27 +29,32 @@ blacken-mode to python-mode-hook:
 
 
 %prep
-%autosetup -n %{pkg}-%{commit}
+%autosetup -n %{pkg}-%{version} -p1
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+%{_emacs_package_install} %{pkg}.el
 
-install -Dpm 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+
+%check
 
 
 %files
 %doc README.md
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/*.el
+%license LICENSE
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Thu Dec 31 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.2.0-1
+- Update to 0.2.0
+- Fix freeze with lines of 1024 characters or more
+- Switch to the new Emacs packaging guidelines
+- Ship the license file
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0-0.19.20210406git880cf50
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

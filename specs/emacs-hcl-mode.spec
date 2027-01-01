@@ -1,18 +1,18 @@
 %global pkg hcl-mode
+# package.el normalizes version 0.03 to 0.3
+%global elpa_version 0.3
 
 Name:           emacs-%{pkg}
 Version:        0.03
-Release:        18%{?dist}
+Release:        19%{?dist}
 Summary:        Emacs major mode of HCL (Hashicorp Configuration Language)
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:        GPL-3.0-or-later
 URL:            https://github.com/syohex/%{name}
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Source1:        %{pkg}-init.el
 
-BuildRequires:  emacs
-Requires:       emacs(bin) >= %{_emacs_version}
+BuildRequires:  emacs-nw >= 1:31.1-13
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
 %description
@@ -24,19 +24,16 @@ BuildArch:      noarch
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-
-install -Dpm 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+# The rest of the source tree is only used for development and tests
+%{_emacs_package_install} %{pkg}.el
 
 
 %check
 emacs --batch -q --no-site-file --no-splash \
-    -L $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/ \
+    -L $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{elpa_version}/ \
     -l test/test-command.el \
     -l test/test-helper.el \
     -l test/test-highlighting.el \
@@ -46,11 +43,13 @@ emacs --batch -q --no-site-file --no-splash \
 
 %files
 %doc Changes README.md
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/*.el
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{elpa_version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.03-19
+- Switch to the new Emacs packaging guidelines
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.03-18
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

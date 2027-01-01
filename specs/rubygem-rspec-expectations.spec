@@ -1,4 +1,4 @@
-%global	majorver	3.13.6
+%global	majorver	3.13.7
 #%%global	preminorver	.rc6
 %global	rpmminorver	.%(echo %preminorver | sed -e 's|^\\.\\.*||')
 %global	fullver	%{majorver}%{?preminorver}
@@ -125,6 +125,9 @@ cucumber \
 %{gem_docdir}
 
 %changelog
+* Thu Dec 31 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.13.7-1
+- 3.13.7
+
 * Sun Nov 08 2026 Mamoru TASAKA <mtasaka@fedoraproject.org> - 3.13.6-1
 - 3.13.6
 

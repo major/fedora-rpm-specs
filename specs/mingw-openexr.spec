@@ -4,7 +4,7 @@
 
 Name:          mingw-%{pkgname}
 Version:       3.5.5
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       MinGW Windows %{pkgname} library
 
 License:       BSD-3-Clause
@@ -149,6 +149,9 @@ rm -rf %{buildroot}%{mingw64_docdir}/OpenEXR
 
 
 %changelog
+* Thu Dec 31 2026 Simone Caronni <negativo17@gmail.com> - 3.5.5-2
+- Rebuild for updated dependencies.
+
 * Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 3.5.5-1
 - Update to 3.5.5
 

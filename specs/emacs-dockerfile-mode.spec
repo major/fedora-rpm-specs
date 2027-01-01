@@ -2,18 +2,16 @@
 
 Name:           emacs-%{pkg}
 Version:        1.9
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        An emacs mode for handling Dockerfiles
 
 License:        Apache-2.0
 URL:            https://github.com/spotify/%{pkg}
-Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Source1:        %{pkg}-init.el
+Source0:        https://elpa.nongnu.org/nongnu/%{pkg}-%{version}.tar.lz
 
-BuildRequires:  emacs
-BuildRequires:  emacs-s
-Requires:       emacs(bin) >= %{_emacs_version}
-Requires:       emacs-s
+BuildRequires:  emacs-nw >= 1:31.1-13
+BuildRequires:  lzip
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
 %description
@@ -27,24 +25,29 @@ built easily.
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+%{_emacs_package_install}
 
-install -Dpm 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+# Shipped as documentation and license instead
+rm $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/{LICENSE,README.md}
+
+
+%check
 
 
 %files
 %doc README.md
 %license LICENSE
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/*.el
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 1.9-7
+- Switch to the new Emacs packaging guidelines
+- Drop the useless dependency on emacs-s
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.9-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

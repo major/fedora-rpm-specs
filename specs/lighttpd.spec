@@ -32,7 +32,6 @@
 %bcond_without sasl
 
 %bcond_without gnutls
-%bcond_without mbedtls
 %bcond_without nss
 %bcond_without openssl
 
@@ -50,7 +49,7 @@
 Summary: Lightning fast webserver with light system requirements
 Name: lighttpd
 Version: 1.4.85
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: BSD-3-Clause
 URL: http://www.lighttpd.net/
 Source0: http://download.lighttpd.net/lighttpd/releases-1.4.x/lighttpd-%{version}.tar.xz
@@ -207,17 +206,6 @@ GeoIP2 module for lighttpd to use for location lookups.
 %endif
 
 
-%if %{with mbedtls}
-%package mod_mbedtls
-Summary: TLS module for lighttpd that uses mbedTLS
-Requires: %{name} = %{version}-%{release}
-%{?with_mbedtls:BuildRequires: mbedtls-devel}
-
-%description mod_mbedtls
-TLS module for lighttpd that uses mbedTLS.
-%endif
-
-
 %if %{with nss}
 %package mod_nss
 Summary: TLS module for lighttpd that uses NSS
@@ -334,7 +322,6 @@ autoreconf -if
     %{confswitch pam} \
     %{confswitch sasl} \
     %{confswitch gnutls} \
-    %{confswitch mbedtls} \
     %{confswitch nss} \
     %{confswitch openssl} \
     %{?with_webdavprops:--with-webdav-props} \
@@ -447,7 +434,6 @@ install -m0644 -D lighttpd.sysusers.conf %{buildroot}%{_sysusersdir}/lighttpd.co
 %exclude %{_libdir}/lighttpd/mod_gnutls.so
 %exclude %{_libdir}/lighttpd/mod_magnet.so
 %exclude %{_libdir}/lighttpd/mod_maxminddb.so
-%exclude %{_libdir}/lighttpd/mod_mbedtls.so
 %exclude %{_libdir}/lighttpd/mod_openssl.so
 %exclude %{_libdir}/lighttpd/mod_nss.so
 %exclude %{_libdir}/lighttpd/mod_vhostdb_dbi.so
@@ -522,12 +508,6 @@ install -m0644 -D lighttpd.sysusers.conf %{buildroot}%{_sysusersdir}/lighttpd.co
 %{_libdir}/lighttpd/mod_maxminddb.so
 %endif
 
-%if %{with mbedtls}
-%files mod_mbedtls
-%dir %{_libdir}/lighttpd/
-%{_libdir}/lighttpd/mod_mbedtls.so
-%endif
-
 %if %{with nss}
 %files mod_nss
 %dir %{_libdir}/lighttpd/
@@ -588,6 +568,9 @@ install -m0644 -D lighttpd.sysusers.conf %{buildroot}%{_sysusersdir}/lighttpd.co
 %{_sysusersdir}/lighttpd.conf
 
 %changelog
+* Mon Dec 21 2026 Bill Roberts <bill.roberts@arm.com> - 1.4.85-4
+- Remove mbedTLS support
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 1.4.85-3
 - Rebuilt for libxml-2.5.4
 
@@ -1320,4 +1303,3 @@ install -m0644 -D lighttpd.sysusers.conf %{buildroot}%{_sysusersdir}/lighttpd.co
 
 * Sun Feb 23 2003 <jan@kneschke.de>
 - initial version
-

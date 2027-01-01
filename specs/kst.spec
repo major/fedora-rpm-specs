@@ -2,7 +2,7 @@ Name:       kst
 %global rtld_name org.kde.kst
 
 Version:    3.0.0
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    A data viewing program
 
 License:    GPL-3.0-only
@@ -77,10 +77,6 @@ A plugin allowing kst to open and read data in netcdf format.
 %package fits
 Summary:    fits datasource plugin for kst
 Requires:   %{name}%{?_isa} = %{version}-%{release}
-# Hack because cfitsio won't run if it's internal library version
-# doesn't perfectly match between installed library and compiled
-# against library.  Meh.
-Requires:   cfitsio = %(pkgconf --modversion cfitsio 2>/dev/null || echo "0")
 
 %description fits
 A plugin allowing kst to open and read data and images contained within 
@@ -161,6 +157,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{rtld_name}.m
 %{_libdir}/kst/libdatasource_dirfilesource.so
 
 %changelog
+* Sun Dec 27 2026 Sergio Pascual <sergiopr@fedoraproject.org> - 3.0.0-2
+- Do not require the exact version of cfitsio
+
 * Wed Sep 30 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 3.0.0-1
 - Update to v3.0.0
 

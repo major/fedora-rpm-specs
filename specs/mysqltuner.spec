@@ -1,5 +1,5 @@
 Name:           mysqltuner
-Version:        2.9.4
+Version:        2.9.5
 Release:        1%{?dist}
 Summary:        MySQL configuration assistant
 
@@ -45,6 +45,9 @@ install -Dpm 644 vulnerabilities.csv $RPM_BUILD_ROOT%{_datadir}/mysqltuner/vulne
 %{_datadir}/mysqltuner/vulnerabilities.csv
 
 %changelog
+* Thu Dec 31 2026 josef radinger <cheese@nosuchhost.net> - 2.9.5-1
+- bump version
+
 * Wed Nov 18 2026 josef radinger <cheese@nosuchhost.net> - 2.9.4-1
 - bump version
 - a little spec-file-cleanup

@@ -1,11 +1,11 @@
-%global upstream_ver 2.1.9-rc3
+%global upstream_ver 2.1.9
 %global forgeurl https://github.com/lite-xl/lite-xl
 
 Name:		lite-xl
-Version: 	2.1.9~rc3
+Version: 	2.1.9
 
 URL:            https://lite-xl.com/
-Source0:        https://github.com/lite-xl/lite-xl/archive/refs/tags/%{upstream_ver}/%{name}-%{upstream_ver}.tar.gz
+Source0:        https://github.com/lite-xl/lite-xl/archive/refs/tags/v%{upstream_ver}/%{name}-%{upstream_ver}.tar.gz
 
 Release: %autorelease
 

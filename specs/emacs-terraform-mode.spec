@@ -2,20 +2,20 @@
 
 Name:           emacs-%{pkg}
 Version:        1.1.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Major mode of Terraform configuration file
 
 License:        GPL-3.0-or-later
-URL:            https://github.com/syohex/%{name}
+URL:            https://github.com/hcl-emacs/%{pkg}
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Source1:        %{pkg}-init.el
+# Fix the package version, left at 0.06 in the header since 1.0.0
+Patch0:         %{name}-1.1.0-version.patch
 
-BuildRequires:  emacs
-BuildRequires:  emacs-dash
-BuildRequires:  emacs-hcl-mode
-Requires:       emacs(bin) >= %{_emacs_version}
-BuildRequires:  emacs-dash
-Requires:       emacs-hcl-mode
+BuildRequires:  emacs-nw >= 1:31.1-13
+# package-install-file needs the dependencies installed as Emacs packages
+BuildRequires:  emacs-package(dash)
+BuildRequires:  emacs-package(hcl-mode)
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
 %description
@@ -29,27 +29,42 @@ terraform buffers when saving, use:
 
 
 %prep
-%autosetup -n %{pkg}-%{version}
+%autosetup -n %{pkg}-%{version} -p1
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+# The rest of the source tree is only used for development and tests
+%{_emacs_package_install} %{pkg}.el
 
-install -Dpm 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+
+%check
+# The Makefile runs the tests through Cask, which Fedora does not ship
+emacs --batch -q --no-site-file --no-splash \
+    -L $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/ \
+    -l test/test-helper.el \
+    -l test/test-highlighting.el \
+    -l test/test-indentation.el \
+    -l test/test-command.el \
+    -f ert-run-tests-batch-and-exit
 
 
 %files
 %doc Changes README.md
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/*.el
+%license LICENSE
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 1.1.0-4
+- Switch to the new Emacs packaging guidelines
+- Fix missing dependency on emacs-dash
+- Fix the package version seen by Emacs (1.1.0, not 0.06)
+- Ship the license file
+- Run the test suite
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.0-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

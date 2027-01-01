@@ -6,7 +6,7 @@
 
 Name:           python-simple-websocket
 Version:        1.3.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Simple WebSocket server and client for Python
 
 BuildArch:      noarch
@@ -14,8 +14,8 @@ License:        MIT
 URL:            https://github.com/miguelgrinberg/simple-websocket
 Source:         %{url}/archive/v%{version}/simple-websocket-%{version}.tar.gz
 
-BuildRequires:  python3-devel
 BuildRequires:  %{py3_dist pytest}
+BuildRequires:  %{py3_dist pytest-asyncio}
 
 # Documentation
 %if %{with doc_pdf}
@@ -68,8 +68,8 @@ PYTHONPATH="${PWD}/src" %make_build -C docs latex \
 
 
 %check
-%py3_check_import simple_websocket
-%pytest || :
+%pyproject_check_import
+%pytest
 
 
 %files -n python3-simple-websocket -f %{pyproject_files}
@@ -85,6 +85,9 @@ PYTHONPATH="${PWD}/src" %make_build -C docs latex \
 
 
 %changelog
+* Wed Dec 30 2026 Benjamin A. Beasley <code@musicinmybrain.net> - 1.3.2-2
+- Fix test dependencies; no longer ignore test failures
+
 * Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 1.3.2-1
 - Update to 1.3.2
 

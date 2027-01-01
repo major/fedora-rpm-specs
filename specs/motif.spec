@@ -1,12 +1,13 @@
-Summary: Run-time libraries and programs
+%bcond static 0
+
 Name: motif
-Version: 2.5.2
-Release: 2%{?dist}
+Version: 2.6.0
+Release: 1%{?dist}
+Summary: Motif graphical user interface library
 License: LGPL-2.1-or-later
 URL: https://github.com/thentenaar/motif
 Source0: %{url}/archive/v%{version}/motif-%{version}.tar.gz
 Source1: xmbind
-Requires: xorg-x11-xbitmaps
 
 BuildRequires: autoconf
 BuildRequires: automake
@@ -30,64 +31,56 @@ BuildRequires: pkgconfig(xrandr)
 BuildRequires: pkgconfig(xt)
 BuildRequires: xorg-x11-xbitmaps
 
+Requires: xorg-x11-xbitmaps
+
 %description
 This is the Motif %{version} run-time environment. It includes the
-Motif shared libraries, needed to run applications which are dynamically
-linked against Motif and the Motif Window Manager mwm.
-
-%package devel
-Summary: Development libraries and header files
-Requires: %{name}%{?_isa} = %{version}-%{release}
-
-%description devel
-This is the Motif %{version} development environment. It includes the
-header files and also static libraries necessary to build Motif applications.
-
-%package static
-Summary: Static libraries
-Requires: %{name}-devel%{?_isa} = %{version}-%{release}
-# Only needed when doing static linking
-Requires: libjpeg-devel%{?_isa} libpng-devel%{?_isa}
-
-%description static
-This package contains the static Motif libraries.
-
-%prep
-%autosetup -C -p1
-
-%conf
-autoreconf -fiv
-%configure --enable-static --enable-xft --enable-jpeg --enable-png
-
-%build
-%make_build
-
-%install
-%make_install
-
-install -d %{buildroot}/etc/X11/xinit/xinitrc.d
-install -m 755 %{SOURCE1} %{buildroot}/etc/X11/xinit/xinitrc.d/xmbind.sh
-
-rm -f %{buildroot}%{_libdir}/*.la
-
-%ldconfig_scriptlets
+Motif shared libraries needed to run applications which are dynamically
+linked against Motif.
 
 %files
 %doc README.md
 %license LICENSE
-/etc/X11/xinit/xinitrc.d/xmbind.sh
-%config(noreplace) /etc/X11/system.mwmrc
+%{_libdir}/libMrm.so.5{,.*}
+%{_libdir}/libUil.so.5{,.*}
+%{_libdir}/libXm.so.5{,.*}
+%{_includedir}/X11/bitmaps/*
+%{_datadir}/X11/bindings/
+%{_datadir}/motif/icons/
+
+%dnl -----------------------------------------------------------------------
+
+%package wm
+Summary: Motif Window Manager
+Conflicts: %{name} < 2.6.0
+Requires: %{name}%{?_isa} = %{version}-%{release}
+
+%description wm
+This is the Motif Window Manager. It provides a basic window manager built
+on the Motif toolkit for X11 environments.
+
+%files wm
+%{_sysconfdir}/X11/xinit/xinitrc.d/xmbind.sh
+%config(noreplace) %{_sysconfdir}/X11/mwm/system.mwmrc
 %{_bindir}/mwm
 %{_bindir}/xmbind
-%{_includedir}/X11/bitmaps/*
-%{_libdir}/libMrm.so.5*
-%{_libdir}/libUil.so.5*
-%{_libdir}/libXm.so.5*
-%{_datadir}/X11/bindings
-%{_datadir}/motif/icons
 %{_mandir}/man1/mwm*
 %{_mandir}/man1/xmbind*
 %{_mandir}/man4/mwmrc*
+
+%dnl -----------------------------------------------------------------------
+
+%package devel
+Summary: Development libraries for Motif
+Requires: %{name}%{?_isa} = %{version}-%{release}
+%if ! %{with static}
+Conflicts: %{name}-static < %{version}-%{release}
+Obsoletes: %{name}-static < %{version}-%{release}
+%endif
+
+%description devel
+This is the Motif %{version} development environment. It includes the
+header files and also static libraries necessary to build Motif applications.
 
 %files devel
 %{_bindir}/uil
@@ -103,10 +96,51 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_mandir}/man3/*
 %{_mandir}/man5/*
 
+%dnl -----------------------------------------------------------------------
+
+%if %{with static}
+%package static
+Summary: Static libraries for Motif
+Requires: %{name}-devel%{?_isa} = %{version}-%{release}
+# Only needed when doing static linking
+Requires: libjpeg-devel%{?_isa} libpng-devel%{?_isa}
+
+%description static
+This package contains the static Motif libraries.
+
 %files static
 %{_libdir}/lib*.a
+%endif
+
+%dnl -----------------------------------------------------------------------
+
+%prep
+%autosetup -C -p1
+
+%conf
+autoreconf -fiv
+%configure %{?with_static:--enable-static}%{?!with_static:--disable-static} --enable-xft --enable-jpeg --enable-png
+
+%build
+%make_build
+
+%install
+%make_install
+
+install -d %{buildroot}/etc/X11/xinit/xinitrc.d
+install -m 755 %{SOURCE1} %{buildroot}/etc/X11/xinit/xinitrc.d/xmbind.sh
+
+rm -f %{buildroot}%{_libdir}/*.la
 
 %changelog
+* Sun Dec 27 2026 Neal Gompa <ngompa@fedoraproject.org> - 2.6.0-1
+- New release 2.6.0
+- Split mwm into motif-wm subpackage
+
+* Thu Dec 24 2026 Neal Gompa <ngompa@fedoraproject.org> - 2.5.2-3
+- Update package summaries and reflow spec
+- Remove static link libraries
+
 * Sun Dec 13 2026 Neal Gompa <ngompa@fedoraproject.org> - 2.5.2-2
 - Clean up and modernize packaging
 - Use correct SPDX license identifier tag

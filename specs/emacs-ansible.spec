@@ -2,20 +2,22 @@
 
 Name:           emacs-%{pkg}
 Version:        0.4.3
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Ansible minor mode
 
 License:        GPL-2.0-or-later
 URL:            https://gitlab.com/%{name}/%{name}
 Source0:        %{url}/-/archive/%{version}/%{name}-%{version}.tar.gz
-Source1:        %{pkg}-init.el
+# Fix the package version, left at 0.4.1 in the header since 0.4.2
+Patch0:         %{name}-0.4.3-version.patch
 
-BuildRequires:  emacs
-BuildRequires:  emacs-f
-BuildRequires:  emacs-s
-Requires:       emacs(bin) >= %{_emacs_version}
-Requires:       emacs-f
-Requires:       emacs-s
+BuildRequires:  emacs-nw >= 1:31.1-13
+# package-install-file needs the dependencies installed as Emacs packages
+BuildRequires:  emacs-package(f)
+BuildRequires:  emacs-package(s)
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
+# Provides ansible-vault, used to encrypt and decrypt files
+Recommends:     ansible-core
 BuildArch:      noarch
 
 %description
@@ -23,29 +25,37 @@ BuildArch:      noarch
 
 
 %prep
-%autosetup
+%autosetup -p1
+
+# Only used to develop ansible.el and regenerate its dictionary and snippets
+rm -r .gitignore lib/
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-cp -a dict/ snippets/ $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+%{_emacs_package_install}
 
-install -Dpm 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+# Shipped as documentation and license instead
+rm $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/{CHANGELOG.md,LICENSE,README.md}
+
+
+%check
 
 
 %files
 %doc CHANGELOG.md README.md
 %license LICENSE
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/*.el
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.4.3-3
+- Switch to the new Emacs packaging guidelines
+- Fix the package version seen by Emacs (0.4.3, not 0.4.1)
+- Recommend ansible-core, needed to encrypt and decrypt files
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.4.3-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -2,21 +2,17 @@
 
 Name:           emacs-%{pkg}
 Version:        1.9.2
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Major mode for editing JSON files with Emacs
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:        GPL-3.0-or-later
-URL:            https://github.com/joshwnj/%{pkg}
+URL:            https://github.com/json-emacs/%{pkg}
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Source1:        %{pkg}-init.el
 
-BuildRequires:  emacs
-BuildRequires:  emacs-json-reformat
-BuildRequires:  emacs-json-snatcher
-Requires:       emacs(bin) >= %{_emacs_version}
-Requires:       emacs-json-reformat
-Requires:       emacs-json-snatcher
+BuildRequires:  emacs-nw >= 1:31.1-13
+# package-install-file needs the dependencies installed as Emacs packages
+BuildRequires:  emacs-package(json-snatcher)
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
 %description
@@ -30,23 +26,26 @@ Extends the builtin js-mode to add better syntax highlighting for JSON.
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+# The rest of the source tree is only documentation
+%{_emacs_package_install} %{pkg}.el
 
-install -Dpm 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+
+%check
 
 
 %files
 %doc README.md
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/*.el
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 1.9.2-8
+- Switch to the new Emacs packaging guidelines
+- Drop unneeded dependency on emacs-json-reformat
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.9.2-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -2,21 +2,27 @@
 
 Name:           emacs-%{pkg}
 Version:        0.16
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Multiple syntax checker for Python in Emacs, using Flycheck
 
 License:        GPL-3.0-or-later
 URL:            https://github.com/msherry/%{pkg}/
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Source1:        %{pkg}-init.el
 # Fix arguments in call to define-obsolete-variable-alias (since Emacs 28, see
 # also https://github.com/msherry/flycheck-pycheckers/pull/60)
 Patch0:         %{name}-0.15-emacs28.patch
+# Fix pycheckers.py without distutils (removed since Python 3.12, see also
+# https://github.com/msherry/flycheck-pycheckers/pull/67)
+Patch1:         %{name}-0.16-distutils.patch
+# Fix the package version, left at 0.11.0 in the header since 0.12
+Patch2:         %{name}-0.16-version.patch
 
-BuildRequires:  emacs
-BuildRequires:  emacs-flycheck
-Requires:       emacs(bin) >= %{_emacs_version}
-Requires:       emacs-flycheck
+BuildRequires:  emacs-nw >= 1:31.1-13
+# package-install-file needs the dependencies installed as Emacs packages
+BuildRequires:  emacs-package(flycheck)
+BuildRequires:  python3-devel
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
+Requires:       %{py3_dist packaging}
 BuildArch:      noarch
 
 %description
@@ -41,35 +47,45 @@ sequentially.
 
 
 %prep
-%autosetup -n %{pkg}-%{version}
+%autosetup -n %{pkg}-%{version} -p1
 
 # Fix shebang
 sed -e 's|^#!.*|#!%{__python3}|' bin/pycheckers.py >bin/pycheckers.py.new && \
 touch -r bin/pycheckers.py bin/pycheckers.py.new && \
 mv bin/pycheckers.py.new bin/pycheckers.py
 
+# Images are not worth shipping
+rm -r docs/
+# Only used to develop flycheck-pycheckers
+rm .gitignore
+
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-cp -a bin/ $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-chmod 0755  $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/bin/pycheckers.py
+%{_emacs_package_install}
+chmod 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/bin/pycheckers.py
 
-install -Dpm 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+# Shipped as documentation and license instead
+rm $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/{LICENSE,README.md,pycheckers-EXAMPLE}
+
+
+%check
 
 
 %files
 %doc pycheckers-EXAMPLE README.md
 %license LICENSE
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/*.el
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.16-9
+- Switch to the new Emacs packaging guidelines
+- Fix pycheckers.py with Python 3.12 and later
+- Fix the package version seen by Emacs (0.16, not 0.11.0)
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.16-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -1,5 +1,5 @@
 Name:           zoitechat
-Version:        2.19.1
+Version:        2.20.0
 Release:        %autorelease
 Summary:        HexChat-based IRC client
 License:        GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception
@@ -32,9 +32,13 @@ BuildRequires:  pkgconfig(libpci)
 BuildRequires:  pkgconfig(lua)
 BuildRequires:  pkgconfig(openssl) >= 0.9.8
 BuildRequires:  pkgconfig(python3)
+BuildRequires:  python3-sphinx
 
+Requires:       google-noto-color-emoji-fonts
 Requires:       hicolor-icon-theme
 Requires:       iso-codes
+Requires:       python3-cffi%{?_isa}
+Recommends:     %{name}-doc = %{version}-%{release}
 
 %package devel
 Summary:        Development files for ZoiteChat plugins
@@ -46,6 +50,15 @@ Development files for building ZoiteChat plugins.
 %description
 ZoiteChat is a HexChat-based IRC client for Windows and UNIX-like operating
 systems.
+
+%package doc
+Summary:        Offline HTML documentation for ZoiteChat
+BuildArch:      noarch
+
+%description doc
+User manual, FAQ and reference documentation for ZoiteChat.
+The HTML documentation can be opened from ZoiteChat's Help menu
+or directly in a web browser.
 
 %prep
 %autosetup -C -p1
@@ -59,15 +72,27 @@ systems.
   -Dwith-perl=perl \
   -Dwith-python=python3 \
   -Dwith-sysinfo=true \
+  -Dinstall-emoji-font=false \
+  -Dinstall-docs=true \
+  -Ddocs-python=python3 \
   -Dinstall-appdata=true \
   -Dinstall-plugin-metainfo=true
 %meson_build
 
 %install
 %meson_install
+
+# Sphinx build metadata is not needed in the installed manual.
+rm -f %{buildroot}%{_docdir}/%{name}/html/.buildinfo
+
+# Normalize line endings in the installed documentation source.
+sed -i 's/\r$//' \
+  %{buildroot}%{_docdir}/%{name}/html/_sources/perl_modules.rst.txt
+
 %find_lang %{name}
 
 %check
+test -s %{buildroot}%{_docdir}/%{name}/html/index.html
 desktop-file-validate %{buildroot}%{_datadir}/applications/net.zoite.Zoitechat.desktop
 
 appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/net.zoite.Zoitechat.appdata.xml
@@ -99,6 +124,11 @@ xwfb-run -- /usr/bin/meson test -C %{_vpath_builddir} --num-processes %{_smp_bui
 %files devel
 %{_includedir}/zoitechat-plugin.h
 %{_libdir}/pkgconfig/zoitechat-plugin.pc
+
+%files doc
+%license COPYING
+%dir %{_docdir}/%{name}
+%doc %{_docdir}/%{name}/html
 
 %changelog
 %autochangelog

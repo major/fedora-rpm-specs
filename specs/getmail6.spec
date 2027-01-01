@@ -1,5 +1,5 @@
 Name:           getmail6
-Version:        6.21.4
+Version:        6.22.0
 Release:        %autorelease
 Summary:        A mail retrieval, sorting, and delivering system
 License:        GPL-2.0-only and Apache-2.0

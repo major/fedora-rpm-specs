@@ -1,9 +1,17 @@
 Name:           ckb-next
-Version:        0.6.2
-Release:        7%{?dist}
+Version:        0.6.3
+Release:        1%{?dist}
 Summary:        Unofficial driver for Corsair RGB keyboards
 
-License:        GPL-2.0-only
+# ckb-next itself is mostly GPLv2,
+# with some files (e.g. CMakeLists.txt) being BSD-3-Clause.
+#
+# Bundled kissfft (src/libs/kissfft) is BSD-3-Clause.
+# Bundled uthash (src/libs/uthash) is BSD-1-Clause.
+#
+# Both kissfft and uthash are unbundled, but since uthash is a static
+# single-header library, its license is included here.
+License:        GPL-2.0-only AND BSD-1-Clause AND BSD-3-Clause
 
 URL:            https://github.com/ckb-next/ckb-next
 Source0:        %{URL}/archive/v%{version}/%{name}-%{version}.tar.gz
@@ -13,8 +21,8 @@ Source1:        ckb-next.appdata.xml
 Source2:        ckb-next.1
 Source3:        99-ckb-next.preset
 
-# CMakeLists need to be adjusted to compile properly with un-bundled kissfft
-Patch1: 0001-unbundle-kissfft.patch
+# CMakeLists need to be adjusted to compile properly with un-bundled libraries
+Patch1: 0001-unbundle-libs.patch
 
 BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
@@ -28,13 +36,15 @@ BuildRequires:  cmake(Qt6LinguistTools)
 BuildRequires:  cmake(QuaZip-Qt6)
 BuildRequires:  cmake(zlib)
 
-BuildRequires:  libappindicator-devel
-BuildRequires:  libgudev-devel
-BuildRequires:  libxcb-devel
-BuildRequires:  pulseaudio-libs-devel
-BuildRequires:  xcb-util-devel
-BuildRequires:  xcb-util-wm-devel
+BuildRequires:  pkgconfig(appindicator-0.1)
+BuildRequires:  pkgconfig(gudev-1.0)
+BuildRequires:  pkgconfig(libpulse)
+BuildRequires:  pkgconfig(wayland-protocols)
+BuildRequires:  pkgconfig(xcb)
+BuildRequires:  pkgconfig(xcb-ewmh)
+BuildRequires:  pkgconfig(xcb-util)
 
+BuildRequires:  uthash-devel
 BuildRequires:  systemd-devel
 %{?systemd_requires}
 
@@ -56,7 +66,7 @@ supports much of the same functionality, including full RGB animations.
 %autosetup -p1
 
 # Remove the bundled libraries
-rm -rf src/libs/kissfft
+rm -rf src/libs/kissfft src/libs/uthash
 
 # Fedora uses /usr/libexec for daemons
 sed -e '/^ExecStart/cExecStart=%{_libexecdir}/ckb-next-daemon' -i linux/systemd/ckb-next-daemon.service.in
@@ -66,8 +76,6 @@ sed -e 's|"/lib/udev/rules.d"|"%{_udevrulesdir}"|g' -i CMakeLists.txt
 
 
 %build
-# TODO: Please submit an issue to upstream (rhbz#2380492)
-export CMAKE_POLICY_VERSION_MINIMUM=3.5
 %cmake \
   -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_INSTALL_PREFIX=%{_prefix} \
@@ -77,6 +85,7 @@ export CMAKE_POLICY_VERSION_MINIMUM=3.5
   -DSAFE_INSTALL=OFF \
   -DSAFE_UNINSTALL=OFF \
   -DPREFER_QT6=ON \
+  -DUSE_WAYLAND=ON \
 
 %cmake_build
 
@@ -131,11 +140,15 @@ udevadm control --reload-rules 2>&1 > /dev/null || :
 %{_datadir}/icons/hicolor/**/status/ckb-next_battery*.png
 %{_mandir}/man1/ckb-next.1*
 %{_presetdir}/99-ckb-next.preset
+%{_qt6_settingsdir}/autostart/ckb-next.desktop
 %{_udevrulesdir}/*.rules
 %{_unitdir}/ckb-next-daemon.service
 
 
 %changelog
+* Thu Dec 31 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 0.6.3-1
+- Update to v0.6.3
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.6.2-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

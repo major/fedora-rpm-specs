@@ -1,5 +1,5 @@
 Name:           xsnow
-Version:        3.9.10
+Version:        3.9.11
 Release:        %autorelease
 Summary:        Let it snow on your desktop
 License:        GPL-3.0-or-later

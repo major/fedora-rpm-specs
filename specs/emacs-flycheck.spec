@@ -2,14 +2,15 @@
 
 Name:           emacs-%{pkg}
 Version:        39.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        On the fly syntax checking for GNU Emacs
 
 License:        GPL-3.0-or-later
 URL:            https://www.flycheck.org/
-Source0:        https://github.com/%{pkg}/%{pkg}/archive/v%{version}/%{name}-%{version}.tar.gz
+Source0:        https://elpa.nongnu.org/nongnu/%{pkg}-%{version}.tar.lz
 
-BuildRequires:  emacs-nw
+BuildRequires:  emacs-nw >= 1:31.1-13
+BuildRequires:  lzip
 Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
@@ -21,30 +22,29 @@ Emacs.
 
 %prep
 %autosetup -n %{pkg}-%{version}
-# Test file, not needed at runtime. Tests are not run since they depend on
-# buttercup, which is not yet available in Fedora
-rm %{pkg}-buttercup.el
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
-emacs --batch --no-init-file --no-site-file --eval '(loaddefs-generate "." (expand-file-name "%{pkg}-init.el"))'
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el %{pkg}.elc -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -Dpm 0644 %{pkg}-init.el $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+# The rest of the source tree is only used for development and tests
+%{_emacs_package_install} %{pkg}.el
+
+
+%check
 
 
 %files
 %doc CHANGELOG.md MAINTAINERS README.md
 %license COPYING
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/%{pkg}-init.el
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 39.0-2
+- Switch to the new Emacs packaging guidelines
+
 * Sun Oct 18 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 39.0-1
 - Update to 39.0
 

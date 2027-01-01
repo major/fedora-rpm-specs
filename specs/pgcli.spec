@@ -1,5 +1,5 @@
 Name:           pgcli
-Version:        4.7.1
+Version:        4.8.1
 Release:        %autorelease
 Summary:        CLI for Postgres Database. With auto-completion and syntax highlighting
 

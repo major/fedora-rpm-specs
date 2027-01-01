@@ -3,7 +3,7 @@
 
 
 Name:           python-vobject
-Version:        0.9.13
+Version:        0.9.15
 Release:        1%{?dist}
 Summary:        %{sum}
 
@@ -62,6 +62,12 @@ sed -i 's|"tzdata.*\],|],|' setup.py
 
 
 %changelog
+* Thu Dec 31 2026 Peter Bieringer <pb@bieringer.de> - 0.9.15-1
+- Update to 0.9.15
+
+* Thu Dec 31 2026 Peter Bieringer <pb@bieringer.de> - 0.9.14-1
+- Update to 0.9.14
+
 * Mon Dec 21 2026 Peter Bieringer <pb@bieringer.de> - 0.9.13-1
 - Update to 0.9.13
 

@@ -7,7 +7,7 @@
 
 Name:		perl-Cpanel-JSON-XS
 Summary:	JSON::XS for Cpanel, fast and correct serializing
-Version:	4.86
+Version:	4.87
 Release:	1%{?dist}
 License:	GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:		https://metacpan.org/release/Cpanel-JSON-XS
@@ -166,6 +166,16 @@ make test
 %{_mandir}/man3/Cpanel::JSON::XS::Type.3*
 
 %changelog
+* Thu Dec 31 2026 Paul Howarth <paul@city-fan.org> - 4.87-1
+- Update to 4.87
+  - Fix convert_blessed + allow_stringify on Perl 5.8: the "" overload of a
+    blessed scalar ref was bypassed, encoding the inner scalar (GH#264)
+  - Fix 32-bit IV quadmath builds encoding whole NVs above UV_MAX, like
+    5439409363, with a trailing ".0" (GH#265)
+  - Fix JSON_TYPE_FLOAT of "Inf"/"-Inf" strings on perls which numify them to
+    0, like older Windows builds; t/118_type.t probes int("Inf") instead of the
+    perl version (GH#266)
+
 * Thu Dec 24 2026 Paul Howarth <paul@city-fan.org> - 4.86-1
 - Update to 4.86
   - Fix t/122_type_encode.t on 32-bit IV platforms: the bignum FLOAT test used

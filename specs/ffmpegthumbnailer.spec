@@ -9,6 +9,7 @@ Summary:        Lightweight video thumbnailer that can be used by file managers
 License:        GPL-2.0-or-later
 URL:            %{forgeurl}
 Source0:        %{forgesource}
+Patch0:         %{forgeurl}/commit/1b8c1e8e507b39cbf72324772545835a0c894698.patch#/add-matroska-mime-types.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  cmake

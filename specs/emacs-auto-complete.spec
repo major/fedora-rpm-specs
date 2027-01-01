@@ -2,19 +2,20 @@
 
 Name:           emacs-%{pkg}
 Version:        1.5.1
-Release:        16%{?dist}
+Release:        17%{?dist}
 Summary:        Emacs auto-complete package
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:        GPL-3.0-or-later
 URL:            https://github.com/%{pkg}/%{pkg}/
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Source1:        %{pkg}-init.el
+# Fix the version in auto-complete-pkg.el, outdated since 1.5.1 (see also
+# https://github.com/auto-complete/auto-complete/pull/532)
+Patch0:         %{name}-1.5.1-pkg_version.patch
 
-BuildRequires:  emacs
-BuildRequires:  emacs-popup
-Requires:       emacs(bin) >= %{_emacs_version}
-Requires:       emacs-popup
+BuildRequires:  emacs-nw >= 1:31.1-13
+# package-install-file needs the dependencies installed as Emacs packages
+BuildRequires:  emacs-package(popup)
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
 %description
@@ -24,25 +25,29 @@ users to concentrate more on their own work.
 
 
 %prep
-%autosetup -n %{pkg}-%{version}
+%autosetup -n %{pkg}-%{version} -p1
+
+# Only used to develop, test and install auto-complete by hand
+rm -r etc/ .gitignore .travis.yml Cask Makefile TODO.md
+# Only used to build the manual of the project web site
+rm -r doc/ COPYING.FDL
 
 
 %build
-for i in *.el; do
-    %{_emacs_bytecompile} $i
-done
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 *.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+%{_emacs_package_install}
 
-install -Dpm 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+# Shipped as documentation and license instead
+rm $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/{COPYING.GPLv3,README.md}
+# Only used by the test suite
+rm -r $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/tests/
 
 
 %check
 emacs --batch -q --no-site-file --no-splash \
-    -L $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/ \
+    -L $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/ \
     -l tests/run-test.el \
     -f ert-run-tests-batch-and-exit
 
@@ -50,11 +55,15 @@ emacs --batch -q --no-site-file --no-splash \
 %files
 %doc README.md
 %license COPYING.GPLv3
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/*.el
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 1.5.1-17
+- Switch to the new Emacs packaging guidelines
+- Ship the dictionaries
+- Fix the package version in auto-complete-pkg.el
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.5.1-16
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

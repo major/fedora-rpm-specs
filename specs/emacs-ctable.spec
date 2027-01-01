@@ -2,16 +2,15 @@
 
 Name:           emacs-%{pkg}
 Version:        0.1.2
-Release:        16%{?dist}
+Release:        17%{?dist}
 Summary:        Table Component for Emacs Lisp
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:        GPL-3.0-or-later
 URL:            https://github.com/kiwanami/%{name}/
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:  emacs
-Requires:       emacs(bin) >= %{_emacs_version}
+BuildRequires:  emacs-nw >= 1:31.1-13
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
 %description
@@ -27,27 +26,29 @@ views.
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+# The rest of the source tree is only used for development and tests
+%{_emacs_package_install} %{pkg}.el
 
 
 %check
 emacs --batch -q --no-site-file --no-splash \
-    -l $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/%{pkg}.el \
+    -l $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/%{pkg}.el \
     -l test-ctable.el \
     -f ctbl:test-all
 
 
 %files
 %doc readme.md
-%{_emacs_sitelispdir}/%{pkg}/
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.1.2-17
+- Switch to the new Emacs packaging guidelines
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.1.2-16
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

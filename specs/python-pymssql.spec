@@ -3,7 +3,7 @@
 a Python DB-API (PEP-249) interface to Microsoft SQL Server.}
 
 Name:           python-%{pypi_name}
-Version:        2.4.8
+Version:        2.5.0
 Release:        1%{?dist}
 Summary:        DB-API interface to Microsoft SQL Server
 
@@ -41,7 +41,7 @@ tomcli set pyproject.toml arrays delitem "build-system.requires" "standard-distu
 %if !0%{?fedora} || 0%{?fedora} >= 45
 # pytest-subtests is unmaintained but pytest >= 9 provides the functionality
 sed -i -E '/^\s*pytest\s*([<>=!~;]|$)/d; /^\s*pytest-subtests\b/d' dev/requirements-test-core.txt
-echo "pytest>=9" >> dev/requirements-test-core.txt
+echo "pytest>=9" >>dev/requirements-test-core.txt
 %endif
 %endif
 
@@ -76,6 +76,9 @@ export LINK_FREETDS_STATICALLY=no LINK_KRB5=no
 
 
 %changelog
+* Thu Dec 31 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 2.5.0-1
+- Update to 2.5.0
+
 * Tue Dec 15 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 2.4.8-1
 - Update to 2.4.8
 

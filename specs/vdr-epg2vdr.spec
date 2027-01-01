@@ -3,7 +3,7 @@
 %global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
 Name:           vdr-epg2vdr
-Version:        1.2.36
+Version:        1.2.37
 Release:        1%{?dist}
 Summary:        A plugin to retrieve EPG data from a mysql database into VDR
 
@@ -60,6 +60,12 @@ chmod 0755 %{buildroot}/%{vdr_plugindir}/libvdr-*.so.%{vdr_apiversion}
 %{vdr_libdir}/libvdr-%{sname}.so.%{vdr_apiversion}
 
 %changelog
+* Thu Dec 31 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.2.37-1
+- Update to 1.2.37
+- bugfix: Timer lost its event if the DVB event was merged with an external
+  event later
+- bugfix: Change of a timer could stop its running recording (VPS)
+
 * Mon Dec 28 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.2.36-1
 - Update to 1.2.36
 - bugfix: Start of a recording got lost during the update of the recording table

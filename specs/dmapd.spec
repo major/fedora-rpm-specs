@@ -1,5 +1,5 @@
 Name: dmapd
-Version: 0.0.96
+Version: 0.0.97
 Release: %autorelease
 Summary: A server that provides DAAP and DPAP shares
 

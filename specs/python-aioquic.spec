@@ -2,17 +2,21 @@
 %bcond_without pyproject
 %else
 %bcond_with pyproject
-%global __python3 /usr/bin/python3.11
-%global python3_version 3.11
+%global __python3 /usr/bin/python3.15
+%global python3_version 3.15
 %endif
 
 %global pypi_name aioquic
+
+# aioquic became pure python code since release 1.10.x
+BuildArch: noarch
+Obsoletes: python-%{pypi_name} < 0:1.10.0
 
 # as_needed flag breaks links to Python  
 %undefine _ld_as_needed
 
 Name:           python-%{pypi_name}
-Version:        1.3.0
+Version:        1.11.0
 Release:        %autorelease
 Summary:        %{pypi_name} is a library for the QUIC network protocol in Python
 License:        BSD-3-Clause
@@ -23,7 +27,7 @@ Source1:        cryptography.inv
 # https://docs.python.org/3/objects.inv
 Source2:        python.inv
 # Use local copies of documentation links
-Patch:          doc-links.patch
+Patch0:         doc-links.patch
 
 %description
 It features a minimal TLS 1.3 implementation, a QUIC stack and an HTTP/3 stack.
@@ -123,8 +127,8 @@ popd
 %{_mandir}/man1/aioquic.1*
 %else
 %files -n python3-%{pypi_name}
-%{python3_sitearch}/%{pypi_name}/
-%{python3_sitearch}/%{pypi_name}-%{version}*.egg-info/
+%{python3_sitelib}/%{pypi_name}/
+%{python3_sitelib}/%{pypi_name}-%{version}*.egg-info/
 %license LICENSE
 %endif
 %doc README.rst

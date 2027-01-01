@@ -1,18 +1,18 @@
 Name:           fbzx
-Version:        4.8.0
-Release:        15%{?dist}
+Version:        5.0.0
+Release:        1%{?dist}
 Summary:        A ZX Spectrum emulator for FrameBuffer
 
 License:        GPL-3.0-or-later
 URL:            https://www.rastersoft.com/programas/fbzx.html
 Source0:        %{name}-%{version}-noroms.tar.gz
 # The above file is derived from:
-# https://gitlab.com/rastersoft/fbzx/-/archive/4.8.0/fbzx-4.8.0.tar.gz
+# https://gitlab.com/rastersoft/fbzx/-/archive/5.0.0/fbzx-5.0.0.tar.gz
 # This file contains Spectrum ROMs and cannot be shipped in Fedora. 
 # Therefore we use this script to remove them before shipping it. 
 # Download the upstream tarball and invoke this script while in 
 # the tarball's directory:
-# ./fbzx-generate-tarball.sh 4.8.0
+# ./fbzx-generate-tarball.sh 5.0.0
 Source1:        %{name}-generate-tarball.sh
 Source2:        README_%{name}.Fedora
 # Debian man page
@@ -22,7 +22,7 @@ Patch0:         %{name}-4.8.0-gcc15.patch
 
 BuildRequires:  gcc-c++
 BuildRequires:  make
-BuildRequires:  SDL2-devel
+BuildRequires:  SDL3-devel
 BuildRequires:  alsa-lib-devel
 BuildRequires:  pulseaudio-libs-devel
 BuildRequires:  libappstream-glib
@@ -86,6 +86,9 @@ install -p -m 644 %{SOURCE2} %{buildroot}%{_pkgdocdir}
 
 
 %changelog
+* Tue Dec 29 2026 Andrea Musuruane <musuruan@gmail.com> - 5.0.0-1
+- Updated to new upstream release
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.8.0-15
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -2,46 +2,61 @@
 
 Name:           emacs-%{pkg}
 Version:        2.20.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        A modern list library for Emacs
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
-License:        GPL-3.0-or-later
+# dash.el: GPL-3.0-or-later
+# dash.info: GFDL-1.3-invariants-or-later
+License:        GPL-3.0-or-later AND GFDL-1.3-invariants-or-later
 URL:            https://github.com/magnars/%{pkg}.el/
-Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Source1:        %{pkg}-init.el
+Source0:        https://elpa.gnu.org/packages/%{pkg}-%{version}.tar.lz
 
-BuildRequires:  emacs
-Requires:       emacs(bin) >= %{_emacs_version}
 BuildArch:      noarch
+BuildRequires:  emacs-nw >= 1:31.1-13
+BuildRequires:  lzip
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 
 %description
 %{summary}.
 
 
 %prep
-%autosetup -n %{pkg}.el-%{version}
+%autosetup -n %{pkg}-%{version}
+
+# Only used to develop and test dash
+rm -r .github/ .dir-locals.el .elpaignore Cask Makefile
+# Only used to regenerate README.md and dash.info, both prebuilt
+rm -r doc/ dash-template.texi %{pkg}.texi readme-template.md
+# Obsolete since dash 2.18.0, and never installed by earlier builds
+rm %{pkg}-functional.el
+# Images are not worth shipping
+rm rainbow-dash.png
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+%{_emacs_package_install}
 
-install -Dpm 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+# Shipped as documentation and license instead
+rm $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/{LICENSE,NEWS.md,README.md}
+
+
+%check
 
 
 %files
-%doc README.md
+%doc NEWS.md README.md
 %license LICENSE
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/*.el
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 2.20.0-5
+- Switch to the new Emacs packaging guidelines
+- Ship the Info manual (GFDL-1.3-invariants-or-later)
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 2.20.0-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

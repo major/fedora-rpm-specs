@@ -2,7 +2,7 @@
 
 Summary: A tool for generating scanners (text pattern recognizers)
 Name: flex
-Version: 2.7.9
+Version: 2.7.29
 Release: %autorelease
 
 # An SPDX license string check done against flex-2.6.4 using fossology

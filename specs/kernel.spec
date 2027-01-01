@@ -166,13 +166,13 @@ Summary: The Linux kernel
 %define specrpmversion 7.5.0
 %define specversion 7.5.0
 %define patchversion 7.5
-%define pkgrelease 0.rc0.261230gec4bfec84a86.4
+%define pkgrelease 0.rc0.261231gf69035c81d74.6
 %define kversion 7
-%define tarfile_release 7.4-22203-gec4bfec84a86
+%define tarfile_release 7.4-22496-gf69035c81d74
 # This is needed to do merge window version magic
 %define patchlevel 5
 # The Release tag, including the configurable %%{?dist} tag
-%define specrelease 0.rc0.261230gec4bfec84a86.4%{?buildid}%{?dist}
+%define specrelease 0.rc0.261231gf69035c81d74.6%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 7.5.0
 
@@ -4576,8 +4576,14 @@ fi\
 #
 #
 %changelog
-* Wed Dec 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.ec4bfec84a86.4]
+* Thu Dec 31 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.f69035c81d74.6]
 - Fix up Red Hat Taint Flags for 7.5 (Justin M. Forbes)
+
+* Thu Dec 31 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.f69035c81d74.5]
+- Turn on NTFS_FS_WOF_COMPRESSION for Fedora at user request (Justin M. Forbes)
+
+* Thu Dec 31 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.f69035c81d74.4]
+- Linux v7.5.0-0.rc0.f69035c81d74
 
 * Wed Dec 30 2026 Fedora Kernel Team <kernel-team@fedoraproject.org> [7.5.0-0.rc0.ec4bfec84a86.3]
 - hpsa: remove old cciss-based smartarray pci ids (Joseph Szczypek)

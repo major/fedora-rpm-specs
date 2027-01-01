@@ -1,41 +1,44 @@
 Name:           calamares
-Version:        3.3.14
-Release:        13%{?dist}
+Version:        3.4.3
+Release:        2%{?dist}
 Summary:        Installer from a live CD/DVD/USB to disk
 
 License:        GPL-3.0-or-later
 URL:            https://calamares.io/
-Source0:        https://github.com/calamares/calamares/%{?snaphash:archive}%{!?snaphash:releases/download}/%{?snaphash}%{!?snaphash:v%{version_no_tilde}}/calamares-%{?snaphash}%{!?snaphash:%{version_no_tilde}}.tar.gz
-Source2:        show.qml
+Source0:        https://codeberg.org/Calamares/calamares/%{?snaphash:archive}%{!?snaphash:releases/download}/%{?snaphash}%{!?snaphash:v%{version_no_tilde}}/calamares-%{?snaphash}%{!?snaphash:%{version_no_tilde}}.tar.gz
+Source1:        https://codeberg.org/Calamares/calamares/%{?snaphash:archive}%{!?snaphash:releases/download}/%{?snaphash}%{!?snaphash:v%{version_no_tilde}}/calamares-%{?snaphash}%{!?snaphash:%{version_no_tilde}}.tar.gz.asc
+Source2:        calamares-adridg.asc
+Source3:        show.qml
 # Run:
 # lupdate-qt6 show.qml -ts calamares-auto_fr.ts
 # then translate the template in linguist-qt6.
-Source3:        calamares-auto_fr.ts
+Source11:       calamares-auto_fr.ts
 # Run:
 # lupdate-qt6 show.qml -ts calamares-auto_de.ts
 # then translate the template in linguist-qt6.
-Source4:        calamares-auto_de.ts
+Source12:       calamares-auto_de.ts
 # Run:
 # lupdate-qt6 show.qml -ts calamares-auto_it.ts
 # then translate the template in linguist-qt6.
-Source5:        calamares-auto_it.ts
+Source13:       calamares-auto_it.ts
 
 # Backports from upstream
 
 # Fedora-specific changes
 ## adjust some default settings (default shipped .conf files)
-Patch1001:       calamares-3.3.14-default-settings.patch
+Patch1001:       calamares-3.4.3-default-settings.patch
 ## use kdesu instead of pkexec (works around #1171779)
 Patch1002:       calamares-3.3.3-kdesu.patch
 
 
 # Calamares is only supported where live images (and GRUB) are. (#1171380)
 # This list matches the arches where grub2-efi is used to boot the system
-ExclusiveArch:  %{ix86} x86_64 aarch64 riscv64 loongarch64
+ExclusiveArch:  %{ix86} %{x86_64} %{arm64} riscv64 loongarch64
 
 # Macros
 BuildRequires:  git-core
 BuildRequires:  kf6-rpm-macros
+BuildRequires:  openpgpverify
 
 # Compilation tools
 BuildRequires:  cmake >= 3.16
@@ -102,8 +105,8 @@ Requires:       upower
 Requires:       NetworkManager
 Requires:       dracut
 Requires:       grub2
-%ifarch x86_64 aarch64 riscv64 loongarch64
-%ifarch x86_64
+%ifarch %{x86_64} %{arm64} riscv64 loongarch64
+%ifarch %{x86_64}
 # For x86 systems
 Requires:       grub2-efi-x64
 Recommends:     grub2-efi-ia32
@@ -181,14 +184,17 @@ developing custom modules for Calamares.
 
 
 %prep
+%{openpgpverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 %autosetup -S git_am -n %{name}-%{version_no_tilde}
 
-%build
+%conf
 %{cmake_kf6} -DCMAKE_BUILD_TYPE:STRING="RelWithDebInfo" \
              -DBUILD_TESTING:BOOL=OFF \
              -DWITH_PYBIND11:BOOL=OFF \
              -DWITH_QT6:BOOL=ON \
              %{nil}
+
+%build
 %cmake_build
 
 %install
@@ -197,11 +203,11 @@ developing custom modules for Calamares.
 # create the auto branding directory
 mkdir -p %{buildroot}%{_datadir}/calamares/branding/auto
 touch %{buildroot}%{_datadir}/calamares/branding/auto/branding.desc
-install -p -m 644 %{SOURCE2} %{buildroot}%{_datadir}/calamares/branding/auto/show.qml
+install -p -m 644 %{SOURCE3} %{buildroot}%{_datadir}/calamares/branding/auto/show.qml
 mkdir -p %{buildroot}%{_datadir}/calamares/branding/auto/lang
-lrelease-qt6 %{SOURCE3} -qm %{buildroot}%{_datadir}/calamares/branding/auto/lang/calamares-auto_fr.qm
-lrelease-qt6 %{SOURCE4} -qm %{buildroot}%{_datadir}/calamares/branding/auto/lang/calamares-auto_de.qm
-lrelease-qt6 %{SOURCE5} -qm %{buildroot}%{_datadir}/calamares/branding/auto/lang/calamares-auto_it.qm
+lrelease-qt6 %{SOURCE11} -qm %{buildroot}%{_datadir}/calamares/branding/auto/lang/calamares-auto_fr.qm
+lrelease-qt6 %{SOURCE12} -qm %{buildroot}%{_datadir}/calamares/branding/auto/lang/calamares-auto_de.qm
+lrelease-qt6 %{SOURCE13} -qm %{buildroot}%{_datadir}/calamares/branding/auto/lang/calamares-auto_it.qm
 # own the local settings directories
 mkdir -p %{buildroot}%{_sysconfdir}/calamares/modules
 mkdir -p %{buildroot}%{_sysconfdir}/calamares/branding
@@ -246,7 +252,7 @@ elif [ -n "$BUG_REPORT_URL" ] ; then
   SUPPORTURL="$BUG_REPORT_URL"
   HAVE_SUPPORTURL=" "
 else
-  SUPPORTURL="https://github.com/calamares/calamares/issues"
+  SUPPORTURL="https://codeberg.org/Calamares/calamares/issues"
   HAVE_SUPPORTURL="#"
 fi
 
@@ -328,6 +334,13 @@ EOF
 
 
 %changelog
+* Thu Dec 31 2026 Neal Gompa <ngompa@fedoraproject.org> - 3.4.3-2
+- Fix auto branding
+- Verify source tarball signatures
+
+* Thu Dec 31 2026 Neal Gompa <ngompa@fedoraproject.org> - 3.4.3-1
+- Update to 3.4.3
+
 * Tue Dec 29 2026 Richard Shaw <hobbes1069@gmail.com> - 3.3.14-13
 - Rebuild for yaml-cpp 0.9.0.
 

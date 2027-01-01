@@ -2,14 +2,14 @@
 
 Name:           emacs-%{pkg}
 Version:        1.13.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        The long lost Emacs string manipulation library
 
 License:        GPL-3.0-or-later
 URL:            https://github.com/magnars/%{pkg}.el/
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:  emacs-nw
+BuildRequires:  emacs-nw >= 1:31.1-13
 Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
@@ -22,12 +22,11 @@ BuildArch:      noarch
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el %{pkg}.elc -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+# The rest of the source tree is only used for development and tests
+%{_emacs_package_install} %{pkg}.el
 
 
 %check
@@ -37,10 +36,13 @@ install -pm 0644 %{pkg}.el %{pkg}.elc -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{
 %files
 %doc README.md
 %license LICENSE
-%{_emacs_sitelispdir}/%{pkg}/
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 1.13.1-2
+- Switch to the new Emacs packaging guidelines
+
 * Sun Oct 18 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 1.13.1-1
 - Update to 1.13.1
 

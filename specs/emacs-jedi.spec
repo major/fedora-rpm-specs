@@ -3,17 +3,18 @@
 %global commit 94a031d54c55d22aa36ad557f45c972cb3f5833b
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global commitdate 20250602
+# jedi.el and jedi-core.el have their own versions, which name their elpa directories
+%global jedi_version 0.2.8
+%global jedi_core_version 0.3.0
 
 Name:           emacs-%{pkg}
 Version:        0.3.0~%{commitdate}git%{shortcommit}
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Python auto-completion for Emacs
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:        GPL-3.0-or-later
 URL:            https://tkf.github.io/%{name}/
 Source0:        https://github.com/tkf/%{name}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
-Source1:        %{pkg}-init.el
 # Remove useless dependency on argparse module (in Python standard library)
 Patch0:         %{name}-0.3.0-python_requires.patch
 # Invoke system jediepcserver
@@ -21,22 +22,29 @@ Patch1:         %{name}-0.2.8-jediepcserver.patch
 # Fix tests with Python 3.15
 Patch2:         %{name}-0.3.0-python-3.15_tests.patch
 
-BuildRequires:  emacs
-BuildRequires:  emacs-auto-complete
-BuildRequires:  emacs-epc
-BuildRequires:  emacs-python-environment
+BuildRequires:  emacs-nw >= 1:31.1-13
+# package-install-file needs the dependencies installed as Emacs packages
+BuildRequires:  emacs-package(auto-complete)
+BuildRequires:  emacs-package(epc)
+BuildRequires:  emacs-package(python-environment)
 BuildRequires:  python3-devel
-Requires:       emacs(bin) >= %{_emacs_version}
-Requires:       emacs-auto-complete
-Requires:       emacs-epc
-Requires:       emacs-python-environment
-Requires:       %{py3_dist jediepcserver}
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
 %description
 Jedi.el is a Python auto-completion package for Emacs. It aims at helping your
 Python coding in a non-destructive way. It also helps you to find information
 about Python objects, such as docstring, function arguments and code location.
+
+
+%package -n emacs-jedi-core
+Summary:        Common code of Jedi.el and company-jedi.el
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
+Requires:       %{py3_dist jediepcserver}
+
+%description -n emacs-jedi-core
+jedi-core.el is the code shared by Jedi.el and company-jedi.el. It runs the
+Jedi EPC server and talks to it.
 
 
 %package -n python3-jediepcserver
@@ -61,31 +69,34 @@ rm jediepcserver.py.orig
 
 
 %build
-%{_emacs_bytecompile} %{pkg}-core.el %{pkg}.el
-
 %pyproject_wheel
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* %{pkg}-core.el* setup.py -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-ln -s %{python3_sitelib}/jediepcserver.py $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/jediepcserver.py
+# The rest of the source tree is only used for development and tests
+%{_emacs_package_install} %{pkg}-core.el
+%{_emacs_package_install} %{pkg}.el
 
-install -Dpm 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+# jedi:install-server installs the Jedi EPC server from jedi-core.el's directory
+install -pm 0644 setup.py -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-core-%{jedi_core_version}/
+ln -s %{python3_sitelib}/jediepcserver.py $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-core-%{jedi_core_version}/jediepcserver.py
 
 %pyproject_install
 %pyproject_save_files jediepcserver
 
 
 %check
+# This test downloads packages from PyPI
 export PYTEST_ADDOPTS="--deselect=test_jediepcserver.py::test_epc_server_runs_fine_in_virtualenv"
 %tox
 
 
 %files
 %doc CONTRIBUTING.md README.rst
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/*.el
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{jedi_version}/
+
+%files -n emacs-jedi-core
+%{_emacs_sitelispdir}/elpa/%{pkg}-core-%{jedi_core_version}/
 
 
 %files -n python3-jediepcserver -f %{pyproject_files}
@@ -93,6 +104,10 @@ export PYTEST_ADDOPTS="--deselect=test_jediepcserver.py::test_epc_server_runs_fi
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.3.0~20250602git94a031d-3
+- Switch to the new Emacs packaging guidelines
+- Split jedi-core.el into emacs-jedi-core
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.3.0~20250602git94a031d-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

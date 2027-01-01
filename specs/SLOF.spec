@@ -26,6 +26,8 @@ Source0:        https://github.com/aik/SLOF/archive/qemu-slof-%{gittagdate}.tar.
 # the bundled libc stdbool.h is not compatible with C23
 # https://github.com/aik/SLOF/pull/5
 Patch0:         0001-libc-fix-build-in-C23-mode.patch
+# fix native host arch detection
+Patch1:         0002-make-rules-uname.patch
 
 %if 0%{?cross:1}
 BuildArch:      noarch

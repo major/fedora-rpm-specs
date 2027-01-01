@@ -5,18 +5,20 @@
 
 Summary:        Firebird interface for perl
 Name:           perl-DBD-Firebird
-Version:        1.39
-Release:        6%{?dist}
+Version:        1.87
+Release:        1%{?dist}
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/release/%{pkgname}
-Source0:        https://cpan.metacpan.org/authors/id/D/DA/DAM/%{pkgname}-%{version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/M/MA/MARIUZ/%{pkgname}-%{version}.tar.gz
 BuildRequires:  coreutils
 BuildRequires:  libfbclient2-devel >= 2.5.1
 BuildRequires:  libicu-devel
 BuildRequires:  gcc
-%if 0%{?rhel} == 8
+BuildRequires:  gcc-c++
+%if 0%{?rhel} && 0%{?rhel} < 10
 # https://github.com/mariuz/perl-dbd-firebird/issues/58
-BuildRequires:  gcc-toolset-12
+# https://github.com/mariuz/perl-dbd-firebird/issues/138
+BuildRequires:  gcc-toolset-14
 %endif
 BuildRequires:  make
 BuildRequires:  perl-devel
@@ -30,6 +32,7 @@ BuildRequires:  perl(constant)
 BuildRequires:  perl(Data::Dumper)
 BuildRequires:  perl(DBI) >= 1.43
 BuildRequires:  perl(DBI::DBD)
+BuildRequires:  perl(Digest::SHA)
 BuildRequires:  perl(DynaLoader)
 BuildRequires:  perl(Encode)
 BuildRequires:  perl(Exporter)
@@ -61,8 +64,8 @@ access to Firebird databases.
 %autosetup -p1 -n %{pkgname}-%{version}
 
 %build
-%if 0%{?rhel} == 8
-. /opt/rh/gcc-toolset-12/enable
+%if 0%{?rhel} && 0%{?rhel} < 10
+. /opt/rh/gcc-toolset-14/enable
 %endif
 
 perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1 OPTIMIZE="$RPM_OPT_FLAGS"
@@ -73,8 +76,24 @@ perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1 NO_PERLLOCAL=1 OPTIMIZE="$RPM_
 chmod -R u+w $RPM_BUILD_ROOT/*
 
 %check
+# DBI < 1.642 does not support last_insert_id() without arguments,
+# see: https://github.com/mariuz/perl-dbd-firebird/issues/137
+%if 0%{?rhel} == 8
+sed -e 's/last_insert_id, \$id1/last_insert_id( undef, undef, undef, undef ), $id1/' -i t/embed-dbi-last_insert_id.t
+%endif
+
 # Test for ib_set_tx_param() seems to be buggy (thus disable for now)
 rm -f t/embed-62-timeout.t
+
+# Firebird bugs on big-endian architectures. Reported to upstream, see:
+# - https://github.com/FirebirdSQL/firebird/issues/9559
+# - https://github.com/FirebirdSQL/firebird/pull/9560
+# - https://github.com/FirebirdSQL/firebird/issues/9561
+# - https://github.com/FirebirdSQL/firebird/pull/9562
+# - https://github.com/FirebirdSQL/firebird/issues/9563
+%ifarch s390x
+rm -f t/embed-98-int128-decfloat.t t/embed-dbi-connect-options.t t/embed-services-backup.t
+%endif
 
 # Disable thread-based test of ib_wait_event, as this test cannot be
 # guaranteed to succeed with overloaded host, see:
@@ -93,6 +112,9 @@ make test
 %{_mandir}/man3/*.3*
 
 %changelog
+* Thu Dec 31 2026 Robert Scheck <robert@fedoraproject.org> 1.87-1
+- Upgrade to 1.87 (#2594158)
+
 * Wed Jul 22 2026 Jitka Plesnikova <jplesnik@redhat.com> - 1.39-6
 - Perl 5.44 rebuild
 

@@ -1,104 +1,104 @@
-Name:           gforth
-Version:        0.7.3
-Release:        %autorelease
-Summary:        Fast and portable implementation of the ANS Forth language
+# gforth opens its C binding libraries in %%{_libdir}/gforth with libltdl,
+# which reads the name of the shared object from the .la file.
+%global __brp_remove_la_files %{nil}
+# The C binding libraries are private modules and not a public ABI.
+%global __provides_exclude_from ^%{_libdir}/gforth/
+%global __requires_exclude ^libgf([^o]|o[^r]).*\.so
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
-License:        GPL-3.0-or-later
-URL:            http://www.gnu.org/software/gforth/
-Source:         http://www.complang.tuwien.ac.at/forth/gforth/gforth-0.7.3.tar.gz
-Patch:		0001-Fix-shebang.patch
-# s390 build fix from Debian (http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=544827)
-Patch:		0002-Try-and-fix-the-s390-build-once-again-this-time-afte.patch
-Patch:		0003-another-try-to-fix-the-build-with-O2.patch
-Patch:		0004-Correct-some-of-the-configure-script-s-assumptions.patch
-Patch:		0005-fixed-bug-64068-reported-by-Florian-Weimer.patch
-Patch:		0006-Fix-FTBFS-with-a-modern-gcc.patch
-BuildRequires:  gcc-c++
+Name:           gforth
+Version:        1.0.2
+Release:        %autorelease
+Summary:        Fast and portable implementation of the Forth language
+
+# The manual is GFDL-1.3-no-invariants-or-later.
+# engine/dblsub.c is LGPL-3.0-or-later.
+# engine/longlong.h is LGPL-2.1-or-later.
+License:        GPL-3.0-or-later AND LGPL-3.0-or-later AND LGPL-2.1-or-later AND GFDL-1.3-no-invariants-or-later
+URL:            https://gforth.org/
+Source:         https://ftp.gnu.org/gnu/gforth/gforth-%{version}.tar.xz
+BuildRequires:  emacs-nox
+BuildRequires:  gcc
 BuildRequires:  libffi-devel
 BuildRequires:  libtool
 BuildRequires:  libtool-ltdl-devel
 BuildRequires:  m4
 BuildRequires:  make
+BuildRequires:  texinfo
 Requires:       emacs-filesystem
+Recommends:     gcc
 Recommends:     libtool
 
 %description
-Gforth is a fast and portable implementation of the ANS Forth
-language. It works nicely with the Emacs editor, offers some nice
-features such as input completion and history, backtraces, a
-decompiler and a powerful locals facility, and it even has a
-manual. Gforth combines traditional implementation techniques with
-newer techniques for portability and performance performance: its
-inner innerpreter is direct threaded with several optimizations, but
-you can also use a traditional-style indirect threaded interpreter.
+Gforth is the Forth implementation of the GNU project. It provides the
+features of the ANS Forth (Forth-94) and Forth-2012 standards. It works
+nicely with the Emacs editor, offers input completion and history,
+backtraces, a decompiler and a powerful locals facility, and it comes
+with a manual.
 
-%define emacs_sitestart_d  %{_datadir}/emacs/site-lisp/site-start.d
-%define emacs_site_lisp  %{_datadir}/emacs/site-lisp
-%define gforth_datadir %{_datadir}/gforth
+%package devel
+Summary:        Development files for embedding Gforth in C programs
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+
+%description devel
+This package contains the header file and the libraries that are needed
+to embed the Gforth engines in C programs.
 
 
 %prep
 %autosetup -p1
-
-iconv -f latin1 -t utf8 AUTHORS > AUTHORS.new
-mv -f AUTHORS.new AUTHORS
+sed -i '1s|^#! */usr/local/.*|#! %{_bindir}/gforth|' filedump.fs httpd.fs
 
 
 %build
-autoreconf -iv
-CFLAGS="${RPM_OPT_FLAGS} `pkg-config libffi --cflags`" %configure
-# %%{_smp_mflags} breaks the build
-make libdir=%{_libdir}
+%configure \
+    --without-minos2 \
+    --with-lispdir=%{_emacs_sitelispdir} \
+    --with-elispstartdir=%{_emacs_sitestartdir}
+# A parallel build assembles engine/*.S files while gcc still writes them.
+# The Makefile then silently builds a slower variant of the engine.
+%make_build -j1
 
 
 %install
-%makeinstall
-cat > $RPM_BUILD_ROOT%{gforth_datadir}/site-forth/siteinit.fs <<EOF
-\ If you change this file, you need to recompile gforth.fi
-EOF
-rm -f $RPM_BUILD_ROOT/%{_infodir}/dir
-mkdir -p $RPM_BUILD_ROOT%{gforth_datadir}/emacs
-cp -f gforth.el $RPM_BUILD_ROOT%{gforth_datadir}/emacs
-cat > $RPM_BUILD_ROOT%{gforth_datadir}/emacs/gforth-init.el <<EOF
-(autoload 'forth-mode "gforth" "Forth mode" t)
-(autoload 'run-forth "gforth" "Run Forth" t)
-(add-to-list 'auto-mode-alist '("\\.fs$" . forth-mode))
-EOF
-for i in httpd.fs filedump.fs sieve.fs
-do
-   chmod 0755 $RPM_BUILD_ROOT%{_datadir}/gforth/%{version}/$i
-done
+# envos.fs records CFLAGS and LDFLAGS, and gforth passes them to gcc when
+# a Forth program declares a C binding at run time. The -specs files belong
+# to redhat-rpm-config, which is not installed on the systems of users.
+# make rebuilds all images and binding libraries during the installation if
+# envos.fs has a newer modification time.
+cp -p envos.fs envos.fs.orig
+sed -i 's| -specs=[^ "]*||g' envos.fs
+touch -r envos.fs.orig envos.fs
+# The Makefile does not prepend DESTDIR to a lispdir set with --with-lispdir.
+%make_install lispdir=%{buildroot}%{_emacs_sitelispdir}
+rm -f %{buildroot}%{_infodir}/dir
+find %{buildroot} -name TAGS -delete
+find %{buildroot} -name '*.a' -delete
+rm %{buildroot}%{_libdir}/libgforth*.la
+# The freetype-gl headers are only used by the MINOS2 libraries.
+rm -r %{buildroot}%{_includedir}/freetype-gl %{buildroot}%{_includedir}/wayland
+chmod 0755 %{buildroot}%{_datadir}/gforth/%{version}/{filedump,httpd,sieve}.fs
 
-install -dm 755 $RPM_BUILD_ROOT%{emacs_sitestart_d}
-touch $RPM_BUILD_ROOT%{emacs_sitestart_d}/gforth-init.el
-install -dm 755 $RPM_BUILD_ROOT%{emacs_site_lisp}
-touch $RPM_BUILD_ROOT%{emacs_site_lisp}/gforth.el
 
-find $RPM_BUILD_ROOT -name TAGS | xargs rm -f
+%check
+make check
 
-%triggerin -- emacs-common
-if [ -d %{emacs_sitestart_d} ]; then
-  ln -sf %{gforth_datadir}/emacs/gforth-init.el %{emacs_sitestart_d} || :
-  ln -sf %{gforth_datadir}/emacs/gforth.el %{emacs_site_lisp} || :
-fi
-
-%triggerun -- emacs-common
-if [ $2 = 0 ]; then
-  rm -f %{emacs_sitestart_d}/gforth-init.el* || :
-  rm -f %{emacs_site_lisp}/gforth.el* || :
-fi
 
 %files
-%license COPYING COPYING.DOC
-%doc README README.vmgen NEWS NEWS.vmgen AUTHORS BUGS ChangeLog
+%license COPYING COPYING.DOC COPYING.LIB
+%doc README.md README.vmgen NEWS.md NEWS.vmgen AUTHORS BUGS ChangeLog
 %{_bindir}/*
 %{_infodir}/*
 %{_datadir}/gforth
 %{_libdir}/gforth
+%{_libdir}/libgforth*.so.0*
 %{_includedir}/gforth
 %{_mandir}/man1/*
-%ghost %{_datadir}/*emacs
+%{_emacs_sitelispdir}/gforth.el*
+%{_emacs_sitestartdir}/start-gforth.el
+
+%files devel
+%{_includedir}/gforth.h
+%{_libdir}/libgforth*.so
 
 
 %changelog

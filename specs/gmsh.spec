@@ -18,7 +18,7 @@
 Name:       gmsh
 Summary:    A three-dimensional finite element mesh generator
 Version:    5.0.0
-Release:    1%{?dist}
+Release:    2%{?dist}
 # MPI not available on i686
 ExcludeArch: %{ix86}
 
@@ -401,6 +401,9 @@ rm -f %{buildroot}%{_defaultdocdir}/%{name}/LICENSE.txt
 
 
 %changelog
+* Thu Dec 31 2026 Richard Shaw <hobbes1069@gmail.com> - 5.0.0-2
+- Rebuild for opencascade 8.0.2.
+
 * Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 5.0.0-1
 - Update to 5.0.0
 

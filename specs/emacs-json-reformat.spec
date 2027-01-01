@@ -2,16 +2,15 @@
 
 Name:           emacs-%{pkg}
 Version:        0.0.7
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        Reformatting tool for JSON
 
 License:        MIT
 URL:            https://github.com/gongo/%{pkg}/
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
-Source1:        %{pkg}-init.el
 
-BuildRequires:  emacs
-Requires:       emacs(bin) >= %{_emacs_version}
+BuildRequires:  emacs-nw >= 1:31.1-13
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
 %description
@@ -23,23 +22,25 @@ json-reformat is a reformatting tool for JSON.
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+# The rest of the source tree is only used for development and tests
+%{_emacs_package_install} %{pkg}.el
 
-install -Dpm 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+
+%check
 
 
 %files
 %doc README.md
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/*.el
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.0.7-11
+- Switch to the new Emacs packaging guidelines
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.0.7-10
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

@@ -2,22 +2,20 @@
 %{!?tcl_sitearch: %global tcl_sitearch %{_libdir}/tcl%{tcl_version}}
 
 Name: xpa
-Version: 2.1.20
+Version: 2.2.2
 Release: %autorelease
 Summary: The X Public Access messaging system
 
 License: MIT
-URL: http://hea-www.harvard.edu/RD/xpa/
-Source0: https://github.com/ericmandel/xpa/archive/%{version}/%{name}-%{version}.tar.gz
+# Fork maintained by the ds9 developers, the original project is archived
+URL: https://github.com/SAOImageDS9/xpa-maintenance
+Source0: %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch0: xpa-makefile.patch
-Patch1: xpa-configure-c99.patch
 
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: libXt-devel
-BuildRequires: tcl8-devel
-
-Requires: tcl(abi) = 8.6
+BuildRequires: tcl-devel
 
 %description
 The XPA messaging system provides seamless communication between many kinds 
@@ -46,6 +44,7 @@ This package contains the %{name} run-time library
 %package tcl
 Summary: The XPA messaging system TCL interface
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
+Requires: tcl(abi) = 9.0
 Provides: tcl-xpa = %{version}-%{release}
 %description tcl
 The XPA messaging system provides seamless communication between many kinds 
@@ -60,9 +59,9 @@ BuildArch: noarch
 This package contains the documentation for %{name}.
 
 %prep
-%autosetup -p1 -n %{name}-%{version}
+%autosetup -p1 -n %{name}-maintenance-%{version}
 # Remove ps files in html docs
-rm -rf %{_builddir}/%{name}-%{version}/doc/*.ps
+rm -rf doc/*.ps
 
 %build
 %configure --includedir=%{_includedir}/xpa --datadir=%{_datadir}/xpa \

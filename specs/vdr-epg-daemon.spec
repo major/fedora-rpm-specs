@@ -1,5 +1,5 @@
 Name:           vdr-epg-daemon
-Version:        1.4.48
+Version:        1.4.52
 Release:        1%{?dist}
 Summary:        A daemon to download EPG data from internet and manage it in a mysql database
 License:        GPL-1.0-or-later AND GPL-2.0-only AND LicenseRef-Callaway-BSD
@@ -125,6 +125,32 @@ mkdir -p %{buildroot}%{_libdir}/mariadb/plugin
 %{vdr_resdir}/epgd/
 
 %changelog
+* Thu Dec 31 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.52-1
+- Update to 1.4.52
+- Bugfix: epgd, false and repeated timer conflict messages
+
+* Thu Dec 31 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.51-1
+- Update to 1.4.51
+- Added: webif, search and search timer by actor
+- Bugfix: search in the description found nothing if the expression contains
+  blanks or special characters
+
+* Thu Dec 31 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.50-1
+- Update to 1.4.50
+- Change: webif, log level by '/data/debug' only with the right to edit the
+  configuration (if login is required)
+- Bugfix: epghttpd, own SVDRP commands could be sent to the VDR by channelswitch
+  and hitkey
+- Bugfix: epghttpd, crash on requests with long parameters or without id
+- Bugfix: epghttpd, user list could be read without admin right
+- Bugfix: epghttpd, messages were not sent by mail to the users
+- Bugfix: epgd, epghttpd, crash on too long parameter values
+- Bugfix: crash on too long header lines of a download
+
+* Mon Dec 28 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.49-1
+- Update to 1.4.49
+- Added: script epgd-backup, backup of the tables and the configuration
+
 * Mon Dec 28 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.4.48-1
 - Update to 1.4.48
 - Added: webif, admin right for users, login requirement, scripts and

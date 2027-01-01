@@ -2,15 +2,16 @@
 
 Name:           emacs-%{pkg}
 Version:        0.6.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Minor mode for in place manipulation of ansible-vault
 
 License:        GPL-3.0-or-later
 URL:            https://github.com/freehck/%{pkg}
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
-Source1:        %{pkg}-init.el
+# Fix the package version, left at 0.6.0 in the header
+Patch0:         %{name}-0.6.1-version.patch
 
-BuildRequires:  emacs-nw
+BuildRequires:  emacs-nw >= 1:31.1-13
 Requires:       ansible-core
 Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
@@ -20,28 +21,30 @@ BuildArch:      noarch
 
 
 %prep
-%autosetup -n %{pkg}-%{version}
+%autosetup -n %{pkg}-%{version} -p1
 
 
 %build
-%{_emacs_bytecompile} ansible-vault.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 ansible-vault.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+%{_emacs_package_install} ansible-vault.el
 
-install -Dpm 0644 %{SOURCE1} $RPM_BUILD_ROOT%{_emacs_sitestartdir}/%{pkg}-init.el
+
+%check
 
 
 %files
 %doc README.md
 %license LICENSE
-%{_emacs_sitelispdir}/%{pkg}/
-%{_emacs_sitestartdir}/*.el
+%{_emacs_sitelispdir}/elpa/ansible-vault-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.6.1-4
+- Switch to the new Emacs packaging guidelines
+- Fix the package version seen by Emacs (0.6.1, not 0.6.0)
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.6.1-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

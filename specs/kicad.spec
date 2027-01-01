@@ -6,7 +6,7 @@
 
 Name:           kicad
 Version:        11.0.0
-Release:        0.4.%{candidate}%{?dist}
+Release:        0.5.%{candidate}%{?dist}
 Epoch:          1
 Summary:        EDA software suite for creation of schematic diagrams and PCBs
 
@@ -269,6 +269,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
 
 
 %changelog
+* Thu Dec 31 2026 Richard Shaw <hobbes1069@gmail.com> - 1:11.0.0-0.5.rc1
+- Rebuild for opencascade 8.0.2.
+
 * Fri Dec 25 2026 Fabio Valentini <decathorpe@gmail.com> - 1:11.0.0-0.4.rc1
 - Pin to libgit2 v1.9
 

@@ -2,22 +2,25 @@
 
 Name:           emacs-%{pkg}
 Version:        0.1.1
-Release:        16%{?dist}
+Release:        17%{?dist}
 Summary:        A RPC stack for Emacs Lisp
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:        GPL-3.0-or-later
 URL:            https://github.com/kiwanami/%{name}/
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 # Fix make-network-process to work with Emacs >= 26
 Patch0:         %{name}-0.1.1-asyncness.patch
+# Fix EPC errors and their tests, broken by a change in deferred
+# (see https://github.com/kiwanami/emacs-epc/commit/94cd36a)
+Patch1:         %{name}-0.1.1-epc_error.patch
+# Fix removal of disconnected clients with Emacs >= 24.4
+Patch2:         %{name}-0.1.1-client_disconnection.patch
 
-BuildRequires:  emacs
-BuildRequires:  emacs-ctable
-BuildRequires:  emacs-deferred
-Requires:       emacs(bin) >= %{_emacs_version}
-Requires:       emacs-ctable
-Requires:       emacs-deferred
+BuildRequires:  emacs-nw >= 1:31.1-13
+# package-install-file needs the dependencies installed as Emacs packages
+BuildRequires:  emacs-package(concurrent)
+BuildRequires:  emacs-package(ctable)
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
 %description
@@ -30,29 +33,42 @@ RPC response is fairly good.
 %prep
 %autosetup
 
+# Only used for the demos and the Perl implementation of EPC
+rm -r demo/ RPC-EPC/
+# Images are not worth shipping
+rm -r img/
+
 
 %build
-%{_emacs_bytecompile} %{pkg}.el %{pkg}s.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* %{pkg}s.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+%{_emacs_package_install}
+
+# Shipped as documentation instead
+rm $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/readme.md
+# Only used by the test suite
+rm $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/test-%{pkg}.{el,elc}
 
 
 %check
 emacs --batch -q --no-site-file --no-splash \
-    -L $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/ \
+    -L $RPM_BUILD_ROOT%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/ \
     -l test-%{pkg}.el \
     -f cc:test-all
 
 
 %files
 %doc readme.md
-%{_emacs_sitelispdir}/%{pkg}/
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.1.1-17
+- Switch to the new Emacs packaging guidelines
+- Fix EPC errors and their tests, broken by a change in deferred
+- Fix removal of disconnected clients with Emacs >= 24.4
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.1.1-16
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

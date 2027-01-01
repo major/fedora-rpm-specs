@@ -2,7 +2,7 @@
 %global project  php-ixr
 Name: php-%{author}-%{project}
 
-Version: 1.8.14
+Version: 1.8.16
 Release: 1%{?dist}
 
 Summary: XML-RPC library for PHP
@@ -117,6 +117,9 @@ phpunit8 --verbose --bootstrap ./bootstrap.php
 
 
 %changelog
+* Thu Dec 31 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.8.16-1
+- Update to v1.8.16
+
 * Wed Dec 30 2026 Artur Frenszek-Iwicki <fedora@svgames.pl> - 1.8.14-1
 - Update to v1.8.14
 

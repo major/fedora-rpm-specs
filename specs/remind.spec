@@ -1,5 +1,5 @@
 Name:           remind
-Version:        06.03.09
+Version:        06.03.10
 Release:        %autorelease
 Summary:        Sophisticated calendar and alarm program
 

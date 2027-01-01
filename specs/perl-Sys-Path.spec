@@ -1,5 +1,5 @@
 Name:           perl-Sys-Path
-Version:        0.17
+Version:        0.18
 Release:        1%{?dist}
 Summary:        Supply autoconf style installation directories
 # Automatically converted from old format: GPL+ or Artistic - review is highly recommended.
@@ -61,6 +61,9 @@ PERL_MM_USE_DEFAULT=1 %{__perl} Build.PL installdirs=vendor
 %{_mandir}/man1/*
 
 %changelog
+* Thu Dec 31 2026 Andrew Bauer <zonexpertconsulting@outlook.com> - 0.18-1
+- 0.18 Release
+
 * Fri Sep 25 2026 Andrew Bauer <zonexpertconsulting@outlook.com> - 0.17-1
 - 0.17 Release RHBZ#2540970
 

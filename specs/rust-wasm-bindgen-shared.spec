@@ -5,7 +5,7 @@
 %global crate wasm-bindgen-shared
 
 Name:           rust-wasm-bindgen-shared
-Version:        0.2.131
+Version:        0.2.132
 Release:        %autorelease
 Summary:        Shared support between wasm-bindgen and wasm-bindgen cli, an internal dependency
 

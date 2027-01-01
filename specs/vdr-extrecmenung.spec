@@ -3,8 +3,8 @@
 %global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
 Name:           vdr-%{sname}
-Version:        2.0.15
-Release:        9%{?dist}
+Version:        2.0.16
+Release:        1%{?dist}
 Summary:        Powerful next generation recordings menu replacement plugin for VDR
 
 License:        GPL-2.0-or-later
@@ -46,6 +46,23 @@ install -Dpm 644 %{SOURCE1} \
 %{vdr_libdir}/libvdr-%{sname}.so.%{vdr_apiversion}
 
 %changelog
+* Thu Dec 31 2026 Martin Gansser <martinkg@fedoraproject.org> - 2.0.16-1
+- Update 2.0.16
+- Simplifying the calculation of recording length
+- Adress "cRecordingInfo::SetData() is now deprecated" for VDR>=2.8.1
+- Final update of the recordingslist
+- Adapt to cRecordingsHandler::StateChanged() in VDR>=2.8.3
+- Adapt to The "Edit recording" menu no longer shows actions if this is the destination
+  of an ongoing cut, move or copy process in VDR>=2.8.3
+- Added missing 'override' keywords
+- Added missing calls to cRecordings::TouchUpdate()
+- The "Edit recording" menu can now modify the value of the parental rating
+- The new menu category mcRecordingDel is now used to mark the "Deleted recordings" menu VDR>=2.8.1
+- Fixed an invalid lock sequence when deleting a recording that is currently being edited
+- Removed leftover cMenuRecordings::path
+- Opening a folder in the "Recordings" menu now selects the most recently played recording
+- Now automatically updating items in the Recordings menu for ongoing recordings
+
 * Wed Oct 07 2026 Martin Gansser <martinkg@fedoraproject.org> - 2.0.15-9
 - Rebuilt for new VDR 2.8.3 API version 14
 

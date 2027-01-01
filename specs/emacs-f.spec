@@ -2,20 +2,18 @@
 
 Name:           emacs-%{pkg}
 Version:        0.21.0
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Modern API for working with files and directories in Emacs
 
-# Automatically converted from old format: GPLv3+ - review is highly recommended.
 License:        GPL-3.0-or-later
 URL:            https://github.com/rejeep/%{pkg}.el/
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:  emacs
-BuildRequires:  emacs-dash
-BuildRequires:  emacs-s
-Requires:       emacs(bin) >= %{_emacs_version}
-Requires:       emacs-dash
-Requires:       emacs-s
+BuildRequires:  emacs-nw >= 1:31.1-13
+# package-install-file needs the dependencies installed as Emacs packages
+BuildRequires:  emacs-package(dash)
+BuildRequires:  emacs-package(s)
+Requires:       emacs(bin)%{?_emacs_version: >= %{_emacs_version}}
 BuildArch:      noarch
 
 %description
@@ -27,20 +25,28 @@ f.el is a modern API for working with files and directories in Emacs.
 
 
 %build
-%{_emacs_bytecompile} %{pkg}.el
 
 
 %install
-install -dm 0755 $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
-install -pm 0644 %{pkg}.el* -t $RPM_BUILD_ROOT%{_emacs_sitelispdir}/%{pkg}/
+# f.el only loads f-shortdoc.el on Emacs 28, and the rest of the source tree is
+# only used for development and tests
+%{_emacs_package_install} %{pkg}.el
+
+
+%check
 
 
 %files
 %doc CHANGELOG.org CONTRIBUTING.org README.org
-%{_emacs_sitelispdir}/%{pkg}/
+%license LICENSE
+%{_emacs_sitelispdir}/elpa/%{pkg}-%{version}/
 
 
 %changelog
+* Sat Dec 05 2026 Mohamed El Morabity <melmorabity@fedoraproject.org> - 0.21.0-6
+- Switch to the new Emacs packaging guidelines
+- Ship the license file
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.21.0-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 
