@@ -1,5 +1,5 @@
 Name:           python-meshcore
-Version:        2.3.25
+Version:        2.3.26
 Release:        %autorelease
 Summary:        Python library for communicating with MeshCore companion radios
 

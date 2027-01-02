@@ -77,6 +77,8 @@ use the "std" feature of the "%{crate}" crate.
 
 %if %{with check}
 %check
+# the tests modify the shared session keyring and fail randomly in parallel
+export RUST_TEST_THREADS=1
 %cargo_test
 %endif
 

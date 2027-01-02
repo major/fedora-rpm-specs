@@ -1,5 +1,5 @@
 Name:           tree-sitter-yaml
-Version:        0.7.2
+Version:        0.8.0
 Release:        %{autorelease}
 License:        MIT
 URL:            https://github.com/tree-sitter-grammars/%{name}

@@ -1,5 +1,5 @@
 Name:           meshcore-cli
-Version:        1.6.19
+Version:        1.6.20
 Release:        %autorelease
 Summary:        Command line interface to MeshCore companion radios and repeaters
 

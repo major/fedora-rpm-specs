@@ -3,7 +3,7 @@
 
 Name:           openexr
 Version:        3.5.5
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Provides the specification and reference implementation of the EXR file format
 
 License:        BSD-3-Clause WITH AdditionRef-OpenEXR-Additional-IP-Rights-Grant OR Apache-2.0
@@ -17,12 +17,14 @@ Patch1:         march-x86-64-v3.patch
 BuildRequires:  cmake gcc gcc-c++
 BuildRequires:  boost-devel
 BuildRequires:  imath-devel
+BuildRequires:  libzstd-devel
 BuildRequires:  python%{python3_pkgversion}-devel
-BuildRequires:  zlib-devel
 %if 0%{?fedora}
 BuildRequires:  libdeflate-devel
+BuildRequires:  libopenjph-devel
 %else
-Provides:       bundled(libdeflate) = 1.25
+Provides:       bundled(libdeflate) = 1.26
+Provides:       bundled(libopenjph) = 0.33.0
 %endif
 
 Obsoletes:      OpenEXR < 2.5.3
@@ -162,6 +164,10 @@ EXCLUDE_REGEX='Iex'
 
 
 %changelog
+* Thu Dec 31 2026 Miloš Komarčević <kmilos@gmail.com> - 3.5.5-2
+- Unbundle openjph on Fedora and zstd
+- Drop zlib BR
+
 * Sun Nov 29 2026 Richard Shaw <hobbes1069@gmail.com> - 3.5.5-1
 - Update to 3.5.5.
 

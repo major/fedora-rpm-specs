@@ -1,16 +1,17 @@
 Summary:        A GUI front-end to CHMlib
 Name:           xchm
-Version:        1.40
+Version:        1.50
 Release:        %autorelease
 License:        GPL-2.0-or-later
 URL:            https://github.com/rzvncj/xCHM
 Source0:        %{url}/releases/download/%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:  chmlib-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
+BuildRequires:  gettext
 BuildRequires:  libappstream-glib
+BuildRequires:  libmspack-devel
 BuildRequires:  make
 BuildRequires:  wxGTK-devel
 

@@ -1,103 +1,158 @@
-# These are the build option passed to ./configure command
-%global build_options  --enable-m17n --enable-unicode --enable-nls --with-editor=/bin/vi --with-mailer="gnome-open mailto:%s" --with-browser=gnome-open --with-charset=UTF-8 --with-gc --with-termlib=ncurses --enable-nntp --enable-gopher --enable-image=x11,fb --with-imagelib=gtk2 --enable-keymap=w3m
+%bcond_without img
+%bcond_without nkf
 
-%global gitdate 20230121
-
-%{?perl_default_filter}
-%global __requires_exclude perl\\(w3mhelp-
-
-Name:     w3m
-Version:  0.5.3
-Release:  69.git%{gitdate}%{?dist}
+Summary:        Pager which can be used as a text-mode WWW browser
+Name:           w3m
+Version:        0.5.6
+Release:        1%{?dist}
 # Unicode-DFS-2015 is added for EastAsianWidth.txt source
-License:  MIT AND Unicode-DFS-2015
-URL:      http://w3m.sourceforge.net/
-BuildRequires:  ncurses-devel
-BuildRequires:  openssl-devel
-BuildRequires:  perl-generators
-BuildRequires:  pkgconfig
-BuildRequires:  gettext-devel
+License:        MIT AND Unicode-DFS-2015
+URL:            https://sr.ht/~rkta/w3m/
+Source0:        https://git.sr.ht/~rkta/w3m/archive/v%{version}.tar.gz#/%{name}-v%{version}.tar.gz
+Source1:        w3mconfig
+Patch0:         https://git.sr.ht/~rkta/w3m/commit/a8f1e295cf27f6eb4ecdca66971f9d3569a6c2ea.patch#/w3m-0.5.6-init-envs.patch
+Patch1:         https://git.sr.ht/~rkta/w3m/commit/7361d8c76a2558bcc2442ac60a0703439d8f1b36.patch#/w3m-0.5.6-po-mkdir_p.patch
+Patch2:         w3m-0.5.6-optional-nkf.patch
+Patch3:         w3m-0.5.6-idn.patch
+BuildRequires:  gc-devel
+BuildRequires:  gcc-c++
+%if 0%{?rhel} == 8
+# GCC 8 does not support -Wstring-compare
+BuildRequires:  gcc-toolset-12
+%endif
+BuildRequires:  gettext
 %ifnarch s390 s390x
 BuildRequires:  gpm-devel
 %endif
-BuildRequires:  gc-devel
-BuildRequires:  nkf
-BuildRequires:  lynx
-BuildRequires:  gcc-c++
+BuildRequires:  libidn2-devel
 BuildRequires:  make
-
-# This is needed for perl files
-Requires: perl(NKF)
-
-Source0: https://github.com/tats/%{name}/archive/v%{version}+git%{gitdate}/%{name}-%{version}+git%{gitdate}.tar.gz
-Source1: w3mconfig
-
-Patch0: https://github.com/tats/w3m/pull/273/commits/edc602651c506aeeb60544b55534dd1722a340d3.patch#/w3m-0.5.3-fix-oob-access.patch
-
-Summary:  Pager with Web browsing abilities
-Provides: webclient
-Provides: text-www-browser
+BuildRequires:  ncurses-devel
+%if %{with nkf}
+BuildRequires:  nkf
+%endif
+%if 0%{?fedora} || 0%{?rhel} >= 9
+BuildRequires:  openssl-devel
+%else
+BuildRequires:  openssl3-devel
+%endif
+BuildRequires:  perl-generators
+BuildRequires:  perl-interpreter
+BuildRequires:  pkgconfig
+BuildRequires:  zlib-devel
+Recommends:     gzip
+%if %{with nkf}
+Recommends:     perl(NKF)
+%endif
+Suggests:       brotli
+Suggests:       bzip2
+Suggests:       xdg-utils
+Provides:       text-www-browser
+Provides:       webclient
 
 %description
-The w3m program is a pager (or text file viewer) that can also be used
-as a text-mode Web browser. W3m features include the following: when
-reading an HTML document, you can follow links and view images using
-an external image viewer; its internet message mode determines the
-type of document from the header; if the Content-Type field of the
-document is text/html, the document is displayed as an HTML document;
-you can change a URL description like 'http://hogege.net' in plain
-text into a link to that URL.
-If you want to display the inline images on w3m, you need to install
+w3m (short for "WWW-wo-Miru", Japanese for "See the WWW") is a pager, or
+text file viewer, that can also be used as a text-mode WWW browser. It
+can display local or remote web pages, text files and data from standard
+input, and can be used to browse directories. Besides HTTP and HTTPS, it
+supports FTP, Gopher and NNTP.
+
+It is able to process HTML tables and frames, but it ignores JavaScript
+and Cascading Style Sheets (CSS). The content is organized in buffers or
+tabs, allowing easy navigation between them. Web pages can also be handed
+over to a graphical browser, and images to an external image viewer, with
+a single command.
+%if %{with img}
+If you want to display inline images on w3m, you may need to install the
 w3m-img package as well.
 
 %package img
-Summary: Helper program to display the inline images for w3m
-BuildRequires:  gtk2-devel
+Summary:        Helper program to display inline images for w3m
+BuildRequires:  gdk-pixbuf2-devel
 BuildRequires:  gdk-pixbuf2-xlib-devel
-Requires: ImageMagick
-Requires: %{name}%{?_isa} = %{version}-%{release}
+BuildRequires:  libX11-devel
+Requires:       ImageMagick
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description img
-w3m-img package provides a helper program for w3m to display the inline
-images on the terminal emulator in X Window System environments and the
-linux framebuffer.
+The w3m-img package provides a helper program for w3m to display inline
+images on terminal emulators in X Window System environments and on the
+Linux framebuffer. It does not work on native Wayland terminals.
+%endif
 
 %prep
-%autosetup -n %{name}-%{version}-git%{gitdate} -p1
+%autosetup -n %{name}-v%{version} -p1
 
 %build
-export CFLAGS="$CFLAGS -std=gnu17"
-%configure %{build_options}
+%if 0%{?rhel} == 8
+. /opt/rh/gcc-toolset-12/enable
+export SSL_CFLAGS="$(pkg-config --cflags openssl3)"
+export SSL_LIBS="$(pkg-config --libs openssl3)"
+%endif
+
+%configure \
+%if %{with img}
+  --enable-image=x11,fb \
+  --with-imagelib=gtk2 \
+%endif
+  --with-editor=%{_bindir}/vi \
+  --with-mailer="%{_bindir}/xdg-open mailto:%s" \
+  --with-browser=%{_bindir}/xdg-open \
+  --with-termlib=ncurses \
+  NKF=%{_bindir}/nkf
 %make_build
 
 %install
 %make_install
 
-install -D -p -m 644 %{SOURCE1} %{buildroot}%{_sysconfdir}/w3m/config
+# Install default configuration and remove w3mimgdisplay (if requested)
+install -D -p -m 644 %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/%{name}/config
+%{!?with_img:rm -f $RPM_BUILD_ROOT%{_libexecdir}/%{name}/%{name}imgdisplay}
 
-rm -f doc*/w3m.1
+%find_lang %{name}
 
-%find_lang w3m
+%check
+./t/run
 
-%files -f w3m.lang
-%doc doc NEWS README ChangeLog
-%lang(ja) %doc doc-jp
+# Remove man pages needed by upstream tests to keep %%doc clean
+rm -f doc*/%{name}.1
+
+# ./configure --with-ssl does not enforce SSL/TLS support
+ldd $RPM_BUILD_ROOT%{_bindir}/%{name} | grep -q libssl.so
+
+%files -f %{name}.lang
+%license COPYING
+%doc doc NEWS README
 %lang(de) %doc doc-de
-%{_datadir}/w3m/
-%config(noreplace) %{_sysconfdir}/w3m/
-%{_bindir}/w3m*
-%lang(ja) %{_mandir}/ja/man1/w3m.1*
-%lang(de) %{_mandir}/de/man1/w3m.1*
-%lang(de) %{_mandir}/de/man1/w3mman.1*
-%{_mandir}/man1/w3m.1*
-%{_mandir}/man1/w3mman.1*
-%{_libexecdir}/w3m/
-%exclude %{_libexecdir}/w3m/w3mimgdisplay
+%lang(ja) %doc doc-jp
+%dir %{_sysconfdir}/%{name}/
+%config(noreplace) %{_sysconfdir}/%{name}/config
+%{_bindir}/%{name}
+%{_bindir}/%{name}man
+%{_datadir}/%{name}/
+%{_mandir}/man1/%{name}.1*
+%{_mandir}/man1/%{name}man.1*
+%lang(de) %{_mandir}/de/man1/%{name}.1*
+%lang(de) %{_mandir}/de/man1/%{name}man.1*
+%lang(ja) %{_mandir}/ja/man1/%{name}.1*
+%dir %{_libexecdir}/%{name}/
+%{_libexecdir}/%{name}/cgi-bin/
+%{_libexecdir}/%{name}/inflate
+%{_libexecdir}/%{name}/xface2xpm
 
+%if %{with img}
 %files img
-%{_libexecdir}/w3m/w3mimgdisplay
+%{_libexecdir}/%{name}/%{name}imgdisplay
+%endif
 
 %changelog
+* Sat Jan 02 2027 Robert Scheck <robert@fedoraproject.org> - 0.5.6-1
+- Update to 0.5.6 (#2451313)
+- Add patch to support internationalized domain names (IDN)
+- Build against OpenSSL 3 on RHEL 8
+
+* Sun Nov 01 2026 Sai Harsha Suryadevara <ssuryad@amazon.com> - 0.5.3-70.git20230121
+- Add a build conditional for the w3m-img subpackage, default on
+
 * Fri Jul 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.5.3-69.git20230121
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 
@@ -307,10 +362,10 @@ rm -f doc*/w3m.1
 - Rebuild for new libpng
 
 * Mon Sep 05 2011 Parag <pnemade AT redhat DOT com> - 0.5.3-2
-- Resolves: rh#707994-[abrt] openSocket: Process /usr/bin/w3m was killed by signal 11 (SIGSEGV) 
+- Resolves: rh#707994-[abrt] openSocket: Process /usr/bin/w3m was killed by signal 11 (SIGSEGV)
 
 * Mon Aug 08 2011 Parag <pnemade AT redhat DOT com> - 0.5.3-1
-- update to 0.5.3 upstream release 
+- update to 0.5.3 upstream release
 
 * Mon Jun 27 2011 Parag <pnemade AT redhat DOT com> - 0.5.2-21
 - Resolves:rh#716155-FTBFS w3m-0.5.2-20.fc15
@@ -322,10 +377,10 @@ rm -f doc*/w3m.1
 - Resolves:rh#638026 - Man w3m is stating incorrect program version
 
 * Thu Jun 17 2010 Parag <pnemade AT redhat.com> - 0.5.2-18
-- Resolves:rh#604864-CVE-2010-2074 w3m: doesn't handle NULL in Common Name properly 
+- Resolves:rh#604864-CVE-2010-2074 w3m: doesn't handle NULL in Common Name properly
 
 * Wed Feb 17 2010 Parag <pnemade AT redhat.com> - 0.5.2-17
-- Resolves:rh#566101-FTBFS w3m-0.5.2-16.fc13: ImplicitDSOLinking 
+- Resolves:rh#566101-FTBFS w3m-0.5.2-16.fc13: ImplicitDSOLinking
 
 * Tue Feb 16 2010 Parag <pnemade AT redhat.com> - 0.5.2-16
 - Resolves:rh#555467-FTBFS
@@ -353,7 +408,7 @@ rm -f doc*/w3m.1
 - Resolves:rh#443115: needs rebuild
 
 * Fri Apr 18 2008 Parag <pnemade@redhat.com> - 0.5.2-9
-- Re-enable BR:gtk2-devel 
+- Re-enable BR:gtk2-devel
 - Resolves:rh#442950: Images aren't displayed in any type of terminal
 
 * Mon Feb 11 2008 Parag <pnemade@redhat.com> - 0.5.2-8
@@ -399,7 +454,7 @@ rm -f doc*/w3m.1
 - Modified SPEC file to add new patchfile to resolve rh#222914.
 
 * Fri Feb 02 2007 Parag Nemade <pnemade@redhat.com> - 0.5.1-15.1
-- Resolves: rh#226535 Review Merge 
+- Resolves: rh#226535 Review Merge
 - Modified SPEC file.
 
 * Mon Jan 15 2007 Parag Nemade <pnemade@redhat.com> - 0.5.1-15

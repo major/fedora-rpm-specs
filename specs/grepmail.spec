@@ -1,6 +1,6 @@
 Summary:	Search mailboxes for a particular email
 Name:		grepmail
-Version:	5.3502
+Version:	5.3503
 Release:	1%{?dist}
 License:	GPL-2.0-only
 URL:		https://metacpan.org/release/grepmail
@@ -101,6 +101,15 @@ make test
 %{_mandir}/man3/Grepmail::TarArchive.3*
 
 %changelog
+* Fri Jan  1 2027 Paul Howarth <paul@city-fan.org> - 5.3503-1
+- Update to 5.3503
+  - Fixed: a month or a year after "before", "after", "since" or "between" in
+    -d, like "before Jan 2004" or "since 2004", took its missing day and month
+    from another part of the date or from today, or was rejected ("before Feb
+    2004" on the 31st); it now stands for the start of the month or year (GH#51)
+  - Corrected the documentation of -d: "after" and "since" include the day
+    given, instead of starting on the following day
+
 * Tue Dec 15 2026 Paul Howarth <paul@city-fan.org> - 5.3502-1
 - Update to 5.3502
   - Faster on mailboxes of small emails: text that isn't UTF-8 is read as

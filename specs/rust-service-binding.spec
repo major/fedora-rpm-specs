@@ -17,6 +17,8 @@ Patch:          service-binding-fix-metadata-auto.diff
 # Manually created patch for downstream crate metadata changes
 # * relax serial_test dev-dependency to >=3,<5: the tests only use #[serial],
 #   which is unchanged in v3 and v4
+# * drop actix-web dev-dependency: only used by an example in README.md, not
+#   available in EPEL 10
 Patch:          service-binding-fix-metadata.diff
 
 BuildRequires:  cargo-rpm-macros >= 24
@@ -75,7 +77,11 @@ use the "default" feature of the "%{crate}" crate.
 %check
 # * the Listener doctest binds the fixed port 127.0.0.1:8080, which may be in
 #   use in the build environment
-%cargo_test -- -- --skip service::Listener
+# * the README doctests (src/lib.rs) need actix-web
+%{cargo_test -- -- %{shrink:
+    --skip service::Listener
+    --skip src/lib.rs
+}}
 %endif
 
 %changelog

@@ -1,20 +1,24 @@
 Name:		ebook-tools
-Version:	0.2.2
-Release:	33%{?dist}
+Version:	0.2.3
+Release:	1%{?dist}
 Summary:	Tools for accessing and converting various ebook file formats
 
 License:	MIT
-URL:		http://sourceforge.net/projects/ebook-tools/
+URL:		https://invent.kde.org/libraries/ebook-tools
 
-Source0:	http://downloads.sourceforge.net/ebook-tools/%{name}-%{version}.tar.gz
+Source0:	https://download.kde.org/stable/%{name}/%{name}-%{version}.tar.xz
+
+## upstream patches
 
 ## upstreamable patches
-# support libzip pkgconfig
-Patch51:        ebook-tools-0.2.1-libzip_pkgconfig.patch
+# (PR #5) Use GNUInstallDirs consistently for target directories
+# https://invent.kde.org/libraries/ebook-tools/-/merge_requests/15
+Patch0:         15.patch
 
 BuildRequires:	cmake
 BuildRequires:	gcc
 BuildRequires:  make
+
 BuildRequires:	pkgconfig(libxml-2.0)
 BuildRequires:	pkgconfig(libzip)
 Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
@@ -36,41 +40,36 @@ The %{name}-libs package contains libraries to be used by
 %{name} and others.
 
 %prep
-%setup -q
-%patch -P51 -p1 -b .libzip_pkgconfig
+%autosetup -p1
 
+%conf
+%cmake
 
 %build
-export CMAKE_POLICY_VERSION_MINIMUM=3.5
-%{cmake} \
-%if "%{?_lib}" == "lib64"
-  %{?_cmake_lib_suffix64}
-%endif
 %cmake_build
 
 %install
 %cmake_install
 
-#remove because it doesnt work without clit
-rm -f %{buildroot}%{_bindir}/lit2epub
-
-
-%{ldconfig_scriptlets}
-
 %files
+%license LICENSES/*
+%doc INSTALL
 %{_bindir}/einfo
+%{_bindir}/lit2epub
 
-%files	devel
+%files devel
 %{_libdir}/libepub.so
 %{_includedir}/epub*.h
 
-%files	libs
-%doc README
-%license LICENSE
-%{_libdir}/libepub.so.0*
+%files libs
+%{_libdir}/libepub.so.0
+%{_libdir}/libepub.so.%{version}
 
 
 %changelog
+* Fri Jan 01 2027 Steve Cossette <farchord@gmail.com> - 0.2.3-1
+- Update to 0.2.3, migrated over to kde infra
+
 * Thu Sep 10 2026 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 0.2.2-33
 - Rebuilt for libxml-2.5.4
 

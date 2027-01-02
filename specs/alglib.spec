@@ -1,6 +1,6 @@
 Name:           alglib
-Version:        4.08.0
-Release:        2%{?dist}
+Version:        4.09.0
+Release:        1%{?dist}
 Summary:        A numerical analysis and data processing library
 
 License:        GPL-2.0-or-later
@@ -67,7 +67,7 @@ sed -i 's|\r||g' manual.cpp.html
 
 %files
 %license gpl2.txt
-%{_libdir}/libalglib.so.4.8.0
+%{_libdir}/libalglib.so.4.9.0
 
 %files devel
 %{_includedir}/%{name}/
@@ -79,6 +79,9 @@ sed -i 's|\r||g' manual.cpp.html
 
 
 %changelog
+* Thu Dec 31 2026 Sandro Mani <manisandro@gmail.com> - 4.09.0-1
+- Update to 4.09.0
+
 * Wed Jul 15 2026 Fedora Release Engineering <releng@fedoraproject.org> - 4.08.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

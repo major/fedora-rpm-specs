@@ -1,5 +1,5 @@
 Name:           virtnbdbackup
-Version:        2.57
+Version:        2.58
 Release:        1%{?dist}
 Summary:        Backup utility for libvirt
 License:        GPL-3.0-or-later
@@ -57,6 +57,9 @@ install -p -m 0644 man/*.1 %{buildroot}%{_mandir}/man1
 %{_mandir}/man1/virtnbd*
 
 %changelog
+* Fri Jan 01 2027 Chris Adams <linux@cmadams.net> 2.58-1
+- new version
+
 * Mon Dec 28 2026 Chris Adams <linux@cmadams.net> 2.57-1
 - new version
 

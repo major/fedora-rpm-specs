@@ -3,7 +3,7 @@
 
 Name: qmapshack
 Version: 1.17.1
-Release: 25%{?dist}
+Release: 26%{?dist}
 Summary: GPS mapping and management tool
 
 # src/animation = WTFPL
@@ -114,6 +114,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/qmaptool.desktop
 
 
 %changelog
+* Fri Jan 01 2027 Sandro Mani <manisandro@gmail.com> - 1.17.1-26
+- Rebuild (alglib)
+
 * Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1.17.1-25
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 

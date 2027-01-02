@@ -15,7 +15,7 @@
 
 Name:          scotch
 Summary:       Graph, mesh and hypergraph partitioning library
-Version:       7.0.19
+Version:       7.1.0
 Release:       1%{?dist}
 
 License:       CeCILL-C
@@ -304,6 +304,7 @@ rm -rf %{buildroot}%{_mandir}/*
 %dir %{_libdir}/cmake/scotch/
 %{_libdir}/cmake/scotch/esmumpsTargets*
 %{_libdir}/cmake/scotch/SCOTCH*
+%{_libdir}/cmake/scotch/scotchDefaultSizes.cmake
 %{_libdir}/cmake/scotch/scotchTargets*
 %{_libdir}/cmake/scotch/scotchExecutablesTargets*
 
@@ -362,6 +363,7 @@ rm -rf %{buildroot}%{_mandir}/*
 %{_libdir}/mpich/lib/cmake/scotch/ptesmumpsTargets*
 %{_libdir}/mpich/lib/cmake/scotch/SCOTCHConfig.cmake
 %{_libdir}/mpich/lib/cmake/scotch/SCOTCHConfigVersion.cmake
+%{_libdir}/mpich/lib/cmake/scotch/scotchDefaultSizes.cmake
 %{_libdir}/mpich/lib/cmake/scotch/esmumpsTargets*
 %{_libdir}/mpich/lib/cmake/scotch/ptscotchTargets*
 %{_libdir}/mpich/lib/cmake/scotch/ptscotchExecutablesTargets*
@@ -425,6 +427,7 @@ rm -rf %{buildroot}%{_mandir}/*
 %{_libdir}/openmpi/lib/cmake/scotch/ptesmumpsTargets*
 %{_libdir}/openmpi/lib/cmake/scotch/SCOTCHConfig.cmake
 %{_libdir}/openmpi/lib/cmake/scotch/SCOTCHConfigVersion.cmake
+%{_libdir}/openmpi/lib/cmake/scotch/scotchDefaultSizes.cmake
 %{_libdir}/openmpi/lib/cmake/scotch/esmumpsTargets*
 %{_libdir}/openmpi/lib/cmake/scotch/ptscotchTargets*
 %{_libdir}/openmpi/lib/cmake/scotch/ptscotchExecutablesTargets*
@@ -448,6 +451,9 @@ rm -rf %{buildroot}%{_mandir}/*
 
 
 %changelog
+* Fri Jan 01 2027 Sandro Mani <manisandro@gmail.com> - 7.1.0-1
+- Update to 7.1.0
+
 * Wed Dec 30 2026 Sandro Mani <manisandro@gmail.com> - 7.0.19-1
 - Update to 7.0.19
 

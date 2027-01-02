@@ -2,13 +2,12 @@
 
 Summary:        Python helpers for common CLI tasks
 Name:           python-cli-helpers
-Version:        2.15.7
+Version:        3.2.0
 Release:        1%{?dist}
 # Automatically converted from old format: BSD - review is highly recommended.
 License:        LicenseRef-Callaway-BSD
 URL:            https://github.com/dbcli/cli_helpers
 Source0:        https://github.com/dbcli/cli_helpers/archive/v%{version}/cli_helpers-%{version}.tar.gz
-Patch:          0001-Allow-tabulate-0.9.0.patch
 BuildArch:      noarch
 BuildRequires:  python3-configobj
 BuildRequires:  python3-devel
@@ -35,11 +34,14 @@ Requires:       python3-wcwidth
 
 %prep
 %autosetup -n %{pypi_name}-%{version} -p1
+%pyproject_patch_dependency tabulate[widechars]:drop_constraints
 
 %generate_buildrequires
+export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_buildrequires
 
 %build
+export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
 %pyproject_wheel
 
 %install
@@ -55,6 +57,9 @@ PYTHONPATH=build/lib/ py.test-3
 %doc AUTHORS CHANGELOG README.rst
 
 %changelog
+* Fri Jan 01 2027 Terje Røsten <terjeros@gmail.com> - 3.2.0-1
+- 3.2.0
+
 * Sat Dec 12 2026 Terje Røsten <terjeros@gmail.com> - 2.15.7-1
 - 2.15.7
 

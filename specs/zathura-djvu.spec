@@ -1,5 +1,5 @@
 Name:             zathura-djvu
-Version:          2026.07.18
+Version:          2026.12.22
 Release:          1%{?dist}
 Summary:          DjVu support for zathura
 License:          Zlib
@@ -17,9 +17,9 @@ BuildRequires:    girara-devel >= 2026.02.03
 BuildRequires:    appstream
 BuildRequires:    meson >= 0.61
 BuildRequires:    gcc
-BuildRequires:    zathura-devel >= 2026.07.18
+BuildRequires:    zathura-devel >= 2026.12.22
 
-Requires:         zathura >= 2026.07.18
+Requires:         zathura >= 2026.12.22
 
 %description
 The zathura-djvu plugin adds DjVu support to zathura by
@@ -46,6 +46,9 @@ appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/*.metainfo.xml
 
 
 %changelog
+* Fri Jan 1 2027 Mosaab Alzoubi <mosaab[AT]ruya[DOT]systems> - 2026.12.22-1
+- Update to 2026.12.22
+
 * Fri Aug 07 2026 Michael J Gruber <mjg@fedoraproject.org> - 2026.07.18-1
 - update to 2026.07.18
 

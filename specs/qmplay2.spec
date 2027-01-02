@@ -3,7 +3,7 @@
 %undefine _strict_symbol_defs_build
 
 Name:           qmplay2
-Version:        26.08.02
+Version:        26.12.21
 Release:        %autorelease
 Summary:        A Qt based media player, streamer and downloader
 # LGPL-3.0-or-later: QMPlay2
@@ -100,7 +100,7 @@ cp src/qmvk/LICENSE LICENSE.qmvk
 
 %find_lang %{name} --all-name --with-qt
 
-# AUTHORS & ChangeLog are required for Help->About window
+# CREDITS & ChangeLog are required for Help->About window
 rm -f %{buildroot}%{_datadir}/qmplay2/{LICENSE,README.md}
 
 
@@ -110,7 +110,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{pname}.appda
 
 
 %files -f %{name}.lang
-%doc AUTHORS ChangeLog README.md
+%doc CREDITS ChangeLog README.md
 %license LICENSE LICENSE.qmvk
 %{_bindir}/%{pname}
 %{_libdir}/%{name}/
@@ -120,7 +120,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{pname}.appda
 %{_datadir}/mime/packages/x-*.xml
 %{_datadir}/solid/actions/*.desktop
 %dir %{_datadir}/%{name}/
-%{_datadir}/%{name}/AUTHORS
+%{_datadir}/%{name}/CREDITS
 %{_datadir}/%{name}/ChangeLog
 %dir %{_datadir}/%{name}/lang/
 %{_mandir}/man1/%{pname}.1*

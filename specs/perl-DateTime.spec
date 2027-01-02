@@ -7,7 +7,7 @@
 
 Name:           perl-DateTime
 Epoch:          2
-Version:        1.70
+Version:        1.71
 Release:        1%{?dist}
 Summary:        Date and time object for Perl
 License:        Artistic-2.0
@@ -116,6 +116,40 @@ make test
 %{_mandir}/man3/DateTime::Types.3*
 
 %changelog
+* Fri Jan  1 2027 Paul Howarth <paul@city-fan.org> - 2:1.71-1
+- Update to 1.71 (rhbz#2609896)
+  - Fixed a test failure in 't/51date-range.t' with a Perl built to use
+    quadmath; the test expected 1e30 to be formatted with an exponent, but
+    these Perls format it as all digits (GH#161)
+  - Fixed a test failure in 't/30future-tz.t' with a Perl that has 32-bit
+    integers; the test added more seconds than fit in an integer of that size,
+    which has thrown an exception since 1.69
+  - Documented how much time you can add or subtract at once using hours,
+    minutes, seconds, and nanoseconds, and that you can use days or larger
+    units to go past that limit
+  - Adding or subtracting too many days or weeks now throws an exception;
+    before this, a call like '$dt->add( days => 1e30 )' quietly produced a
+    wrong date; the object is left unchanged when this happens
+    ('DateTime->from_object' had the same problem with an object for a date
+    that is too far away)
+  - 'DateTime->new' now throws an exception when the nanosecond is too large
+    for Perl to store as an integer; before this, it quietly created an object
+    for the wrong datetime
+  - Fixed durations with a negative number of nanoseconds that is a whole
+    number of seconds, e.g. '$dt->add( nanoseconds => -1_000_000_000 )' died
+    with a validation error
+  - Fixed durations with a lot of seconds that also have nanoseconds; these
+    could end up one second too long, because the seconds and nanoseconds were
+    added up as a floating point number; with most Perls this could happen with
+    durations of a few months or more, including the ones returned by
+    '$dt->subtract_datetime_absolute'
+  - Fixed '$dt->delta_ms' sometimes being wrong by 24 hours; it could return
+    too little for any two datetimes, and too much when one of them was on a
+    leap second
+  - Adding or subtracting a large whole number that Perl stores as a floating
+    point number, like '1e17' days, no longer rounds the result when it fits in
+    an integer
+
 * Tue Dec 29 2026 Paul Howarth <paul@city-fan.org> - 2:1.70-1
 - Update to 1.70 (rhbz#2608823)
   - Fixed the check on the range of years, months, and days rejecting the

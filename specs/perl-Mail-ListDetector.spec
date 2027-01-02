@@ -1,11 +1,11 @@
 Name:           perl-Mail-ListDetector
-Version:        1.04
+Version:        1.05
 Release:        %{autorelease}
 Summary:        Perl extension for detecting mailing list messages
 
 License:        GPL-1.0-or-later OR Artistic-1.0-Perl
 URL:            https://metacpan.org/dist/Mail-ListDetector
-Source0:        https://cpan.metacpan.org/modules/by-module/Mail/Mail-ListDetector-%{version}.tar.gz
+Source0:        https://cpan.metacpan.org/authors/id/M/MS/MSTEVENS/Mail-ListDetector-%{version}.tar.gz
 
 BuildArch:      noarch
 
@@ -57,7 +57,9 @@ make test
 
 %files
 %license LICENSE
-%doc AUTHORS README
+%doc AUTHORS
+%doc Changes
+%doc README
 %{_mandir}/man3/Mail::ListDetector*.3pm*
 %{perl_vendorlib}/*
 

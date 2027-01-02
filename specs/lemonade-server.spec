@@ -1,5 +1,5 @@
 Name:           lemonade-server
-Version:        2026.44.1
+Version:        2026.52.0
 Release:        %autorelease
 Summary:        Local LLM serving with GPU and NPU acceleration
 
@@ -9,6 +9,8 @@ Summary:        Local LLM serving with GPU and NPU acceleration
 License:        Apache-2.0 AND GPL-2.0-only WITH Linux-syscall-note AND MIT
 URL:            https://github.com/lemonade-sdk/lemonade
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+# Patch since llama.ccp has moved backend plugins to /usr/lib64/llama.cpp
+Patch0:         0001-llama.cpp-HIP-plugin-search-path.patch
 
 # Disable LTO to prevent GCC Internal Compiler Errors / Segfaults during build
 %global _lto_cflags %{nil}
@@ -72,6 +74,7 @@ sed -i 's/FetchContent_MakeAvailable(httplib)/find_package(httplib REQUIRED)/g' 
 %build
 %cmake -DBUILD_WEB_APP=OFF
 %cmake_build
+
 %install
 %cmake_install
 # Create the configuration directories and empty secrets as a placeholder

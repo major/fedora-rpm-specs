@@ -95,6 +95,9 @@ Source0:        %{url}/releases/download/%{pkg_src}/%{upstreamname}.tar.gz#/%{up
 # geev yet, and RHEL ships no system LAPACK for find_package(LAPACK) to find.
 Patch1:         0001-hipsolver-no-lapack-devel.patch
 
+# https://github.com/ROCm/rocm-libraries/issues/18681
+Patch2:         0001-hipsolver-fix-bind.patch
+
 BuildRequires:  chrpath
 BuildRequires:  cmake
 BuildRequires:  gcc-c++

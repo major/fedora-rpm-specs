@@ -1,7 +1,7 @@
 %global         pypi_name mycli
 Summary:        Interactive CLI for MySQL Database with auto-completion and syntax highlighting
 Name:           mycli
-Version:        2.33.3
+Version:        2.34.0
 Release:        1%{?dist}
 # Automatically converted from old format: BSD - review is highly recommended.
 License:        LicenseRef-Callaway-BSD
@@ -66,19 +66,26 @@ syntax highlighting.
 
 %install
 %pyproject_install
+rm -rf %{buildroot}%{python3_sitelib}/mycli_test
 %pyproject_save_files %{pypi_name}
 
 %check
-%pytest -o addopts='' --ignore-glob='*polars*' --ignore-glob='*test_main_modes_repl*' \
-	-k 'not test_execute_from_file_does_not_use_locale_encoding and not test_open_external_editor_filename_does_not_use_locale_encoding'
+export PYTHONPATH="%{buildroot}%{python3_sitelib}:$PWD"
+%pytest -o addopts='' \
+    --ignore-glob='*polars*' \
+    --ignore-glob='*test_main_modes_repl*' \
+    --ignore-glob='*test_delimitercommand*' \
+    -k 'not test_execute_from_file_does_not_use_locale_encoding and not test_open_external_editor_filename_does_not_use_locale_encoding and not test_no_show_warnings_overrides_myclirc_setting and not test_mysql_hash_comment_replacements_are_in_the_sqlparse_lexer and not test_watch_query_interval_clear'
 
 %files -f %{pyproject_files}
 %license LICENSE.txt
 %doc AUTHORS.md changelog.md CONTRIBUTING.md README.md SPONSORS.md
 %{_bindir}/%{pypi_name}
-%exclude %{python3_sitelib}/mycli_test
 
 %changelog
+* Mon Dec 21 2026 Terje Røsten <terjeros@gmail.com> - 2.34.0-1
+- 2.34.0
+
 * Mon Dec 21 2026 Terje Røsten <terjeros@gmail.com> - 2.33.3-1
 - 2.33.3
 

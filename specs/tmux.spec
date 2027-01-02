@@ -1,5 +1,5 @@
 Name:           tmux
-Version:        3.8
+Version:        3.8b
 Release:        %autorelease
 Summary:        A terminal multiplexer
 

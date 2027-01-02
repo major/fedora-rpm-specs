@@ -1,6 +1,6 @@
 Summary:       Simple assertion library for unit testing in Python with a fluent API
 Name:          python-assertpy
-Version:       2.36.1
+Version:       2.37.0
 Release:       %autorelease
 License:       BSD-3-Clause
 URL:           https://github.com/assertpy/assertpy

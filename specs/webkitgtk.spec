@@ -49,7 +49,7 @@
 %endif
 
 Name:           webkitgtk
-Version:        2.54.5
+Version:        2.54.6
 Release:        %autorelease
 Summary:        GTK web content engine library
 

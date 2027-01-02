@@ -3,7 +3,7 @@
 %bcond_without tests
 
 Name:           python-%{realname}
-Version:        2.8
+Version:        2.8.1
 Release:        1%{?dist}
 Summary:        Parse human-readable date/time strings in Python
 
@@ -60,6 +60,9 @@ py.test-3 -x tests/*.py
 %doc AUTHORS.txt CHANGES.txt README.md
 
 %changelog
+* Fri 1 2027 Michele Baldessari <michele@acksyn.org> - 2.8.1-1
+- New upstream
+
 * Sun Dec 27 2026 Michele Baldessari <michele@acksyn.org> - 2.8-1
 - New upstream
 

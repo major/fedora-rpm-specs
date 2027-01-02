@@ -1,10 +1,9 @@
-# Upstream 1.0.6 has five failing tests on Fedora x86_64: four exceed the
-# 32 MiB allocation budget and one expects RenderMemory instead of a buffer-size
-# error. These also fail without our patch.
+# Three tests fail on Fedora x86_64 with 1.0.7. Two exceed the 32 MiB
+# allocation budget and one expects RenderMemory instead of a buffer-size error.
 %bcond check 0
 
 Name:           tlottie
-Version:        1.0.6
+Version:        1.0.7
 Release:        1%{?dist}
 Summary:        Library for rendering Lottie animations
 
@@ -14,6 +13,9 @@ Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 # Enable cargo-c and install the upstream C header.
 # Pull request https://github.com/dkaraush/tlottie/pull/16
 Patch0:         tlottie-cargo-c.patch
+# Fix missing AVX2 and AVX-512 imports on x86_64.
+# Upstream: https://github.com/dkaraush/tlottie/commit/a6cfeca0eced229de6d84cb545e207f846d326bd
+Patch1:         tlottie-avx-imports.patch
 
 ExcludeArch:    %{ix86}
 
@@ -58,5 +60,10 @@ Header and library files for developing applications that use %{name}.
 %{_libdir}/pkgconfig/%{name}.pc
 
 %changelog
+* Fri Jan 01 2027 Ivan Romanov <drizt72@zoho.eu> - 1.0.7-1
+- Update to 1.0.7
+- Backport upstream fix for missing AVX2 and AVX-512 imports on x86_64
+- Update upper comment
+
 * Sun Oct 11 2026 Ivan Romanov <drizt72@zoho.eu> - 1.0.6-1
 - Initial package

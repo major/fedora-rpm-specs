@@ -1,6 +1,6 @@
 Name:				libraqm
-Version:			0.10.1
-Release:			5%{?dist}
+Version:			0.11.0
+Release:			1%{?dist}
 License:			MIT
 Summary:			Complex Textlayout Library
 Summary(ar):		مكتبة رقم للنّصوص المركّبة
@@ -79,8 +79,11 @@ rm -f %{buildroot}%{_libdir}/*.{la,a}
 %{_datadir}/gtk-doc/html/raqm
 
 %changelog
-* Thu Jul 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.10.1-5
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
+* Fri Jan 1 2027 Mosaab Alzoubi <mosaab[AT]ruya[DOT]systems> - 0.11.0-1
+- Update to 0.11.0
+
+* Mon Apr 27 2026 Elliott Sales de Andrade <quantum.analyst@gmail.com> - 0.10.5-1
+- Update to latest version (#2314154)
 
 * Fri Jan 16 2026 Fedora Release Engineering <releng@fedoraproject.org> - 0.10.1-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild

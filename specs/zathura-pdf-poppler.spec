@@ -1,5 +1,5 @@
 Name:             zathura-pdf-poppler
-Version:          2026.07.18
+Version:          2026.12.22
 Release:          1%{?dist}
 Summary:          PDF support for zathura via poppler
 License:          Zlib
@@ -16,9 +16,9 @@ BuildRequires:    glib2-devel
 BuildRequires:    appstream
 BuildRequires:    meson >= 0.61
 BuildRequires:    poppler-glib-devel >= 21.12
-BuildRequires:    zathura-devel >= 2026.07.18
+BuildRequires:    zathura-devel >= 2026.12.22
 
-Requires:         zathura >= 2026.07.18
+Requires:         zathura >= 2026.12.22
 # Old plugins used alternatives
 Conflicts:        zathura-pdf-mupdf < 0.3.3
 
@@ -50,6 +50,9 @@ appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/*.metainfo.xml
 %{_datadir}/metainfo/org.pwmt.zathura-pdf-poppler.metainfo.xml
 
 %changelog
+* Fri Jan 1 2027 Mosaab Alzoubi <mosaab[AT]ruya[DOT]systems> - 2026.12.22-1
+- Update to 2026.12.22
+
 * Sun Jul 19 2026 Michael J Gruber <mjg@fedoraproject.org> - 2026.07.18-1
 - Update to 2026.07.18
 

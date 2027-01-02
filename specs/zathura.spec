@@ -1,7 +1,7 @@
 %bcond synctex %{undefined flatpak}
 
 Name:              zathura
-Version:           2026.10.23
+Version:           2026.12.22
 Release:           1%{?dist}
 Summary:           A lightweight document viewer
 License:           Zlib
@@ -169,6 +169,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 
 
 %changelog
+* Fri Jan 1 2027 Mosaab Alzoubi <mosaab[AT]ruya[DOT]systems> - 2026.12.22-1
+- Update to 2026.12.22
+
 * Sat Nov 28 2026 Ankur Sinha <ankursinha AT fedoraproject DOT org> - 2026.10.23-1
 - feat: update to 2026.10.23 (rhbz#2545685)
 

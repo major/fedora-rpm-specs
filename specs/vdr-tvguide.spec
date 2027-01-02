@@ -7,9 +7,9 @@
 %global __provides_exclude_from ^%{vdr_libdir}/.*\\.so.*$
 
 Name:           vdr-tvguide
-Version:        1.3.14
+Version:        1.4.0
 # Release:        0.3.%%{gitdate}git%%{shortcommit0}%%{?dist}
-Release:        3%{?dist}
+Release:        1%{?dist}
 Summary:        TvGuide is a highly customizable 2D EPG viewer plugin
 License:        GPL-2.0-or-later
 URL:            https://gitlab.com/kamel5/tvguide
@@ -58,6 +58,9 @@ install -Dpm 644 %{SOURCE1} \
 %{vdr_resdir}/plugins/tvguide/
 
 %changelog
+* Fri Jan 01 2027 Martin Gansser <martinkg@fedoraproject.org> - 1.4.0-1
+- Update to 1.4.0
+
 * Wed Oct 07 2026 Martin Gansser <martinkg@fedoraproject.org> - 1.3.14-3
 - Rebuilt for new VDR 2.8.3 API version 14
 

@@ -7,7 +7,7 @@
 %endif
 
 Name:          tesseract
-Version:       5.5.6
+Version:       5.5.7
 Release:       1%{?dist}
 Summary:       Raw OCR Engine
 
@@ -275,6 +275,9 @@ cp -a doc/*.5 %{buildroot}%{_mandir}/man5/
 
 
 %changelog
+* Fri Jan 01 2027 Sandro Mani <manisandro@gmail.com> - 5.5.7-1
+- Update to 5.5.7
+
 * Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 5.5.6-1
 - Update to 5.5.6
 

@@ -1,5 +1,5 @@
 Name:           perl-Audio-Scan
-Version:        1.14
+Version:        1.15
 Release:        %{autorelease}
 Summary:        Fast C metadata and tag reader for all common audio file formats
 URL:            https://metacpan.org/dist/Audio-Scan

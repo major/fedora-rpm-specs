@@ -6,7 +6,7 @@ databases. They can be read by any software that uses libmaxminddb.
 IP Geolocation by DB-IP (https://db-ip.com).}
 
 Name:           dbip-lite
-Version:        2026.12
+Version:        2027.01
 Release:        1%{?dist}
 Summary:        Free IP geolocation databases from DB-IP
 
@@ -105,6 +105,10 @@ mmdblookup -f dbip-city-lite.mmdb -i 8.8.8.8 city names en | grep -q '<utf8_stri
 
 
 %changelog
+* Fri Jan 1 2027 Packit <hello@packit.dev> - 2027.01-1
+- Update to version 2027.01
+- Resolves: rhbz#2609983
+
 * Sat Dec 5 2026 Packit <hello@packit.dev> - 2026.12-1
 - Update to version 2026.12
 - Resolves: rhbz#2587756

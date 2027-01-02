@@ -1,9 +1,9 @@
 # download path contains version without the last (fourth) digit
 %global libo_version 27.2.0
 # This is the last (fourth) digit of LO version
-%global libo_min_version 0
+%global libo_min_version 1
 # Set this to 1 if this is a prerelease build
-%global prerelease 1
+%global prerelease 0
 # Should contain .alphaX / .betaX, if this is pre-release (actually
 # pre-RC) version. The pre-release string is part of tarball file names,
 # so we need a way to define it easily at one place.

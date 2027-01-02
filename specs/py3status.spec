@@ -1,7 +1,7 @@
 %bcond_without test
 
 Name:           py3status
-Version:        3.64
+Version:        3.65
 Release:        %autorelease
 Summary:        An extensible i3status wrapper written in python
 
@@ -29,9 +29,8 @@ No extra configuration file needed, just install & enjoy !
 
 %prep
 %setup -q -n %{name}-%{version}
-# allow upwards dependency matches
-sed -i -e 's/dbus-python\s*==\s*/dbus-python >= /' pyproject.toml
-sed -i -e 's/PyGObject\s*==\s*/PyGObject >= /' pyproject.toml
+%pyproject_patch_dependency dbus-python:drop_upper
+%pyproject_patch_dependency PyGObject:drop_upper
 
 %generate_buildrequires
 %pyproject_buildrequires

@@ -1,7 +1,7 @@
 %global         _firmwarepath    /usr/lib/firmware
 
 Name:           wireless-regdb
-Version:        2026.09.03
+Version:        2026.12.31
 Release:        1%{?dist}
 Summary:        Regulatory database for 802.11 wireless networking
 
@@ -14,9 +14,6 @@ Requires:       systemd >= 190
 
 BuildRequires:  make
 BuildRequires:  systemd-devel
-
-Provides:       crda = 3.18_2019.03.01-3
-Obsoletes:      crda <= 3.18_2019.03.01-2
 
 Source0:        http://www.kernel.org/pub/software/network/wireless-regdb/wireless-regdb-%{version}.tar.xz
 Source1:        setregdomain
@@ -62,6 +59,10 @@ rm -rf %{buildroot}/usr/lib/crda
 
 
 %changelog
+* Fri Jan 01 2027 Peter Robinson <pbrobinson@fedoraproject.org> - 2026.12.31-1
+- Update to 2026.12.31
+- Drop ancient Provide/Obsoletes
+
 * Thu Sep 03 2026 Gwyn Ciesla <gwync@protonmail.com> - 2026.09.03-1
 - 2026.09.03
 

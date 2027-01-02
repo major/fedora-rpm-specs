@@ -2,7 +2,7 @@
 
 Summary: Graphical user interface for Maxima
 Name:    wxMaxima
-Version: 26.12.0
+Version: 26.12.2
 Release: %autorelease
 
 # Automatically converted from old format: GPLv2+ - review is highly recommended.

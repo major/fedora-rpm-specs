@@ -1,45 +1,33 @@
 %global upstream_ver 2.1.9
-%global forgeurl https://github.com/lite-xl/lite-xl
 
 Name:		lite-xl
 Version: 	2.1.9
+Release:	%autorelease
+Summary:	A lightweight text editor written in Lua
 
-URL:            https://lite-xl.com/
-Source0:        https://github.com/lite-xl/lite-xl/archive/refs/tags/v%{upstream_ver}/%{name}-%{upstream_ver}.tar.gz
+License:	MIT and OFL
+URL:		https://lite-xl.com/
+Source0:	https://github.com/lite-xl/lite-xl/archive/refs/tags/v%{upstream_ver}/%{name}-%{upstream_ver}.tar.gz
 
-Release: %autorelease
+Patch0:	lua_assert.patch
+Patch1:	lite-xl-2.1.9-lua-5.5.patch
 
-%forgemeta
+BuildRequires:	gcc
+BuildRequires:	meson
+BuildRequires:	(pkgconfig(lua) >= 5.4 with pkgconfig(lua) < 5.6)
+BuildRequires:	pkgconfig(libpcre2-8)
+BuildRequires:	pkgconfig(freetype2)
+BuildRequires:	pkgconfig(sdl3)
+BuildRequires:	desktop-file-utils
 
-Summary: A lightweight text editor written in Lua, adapted from lite
-License: MIT and OFL
-Patch0:  %{name}-%{upstream_ver}-lua_assert.patch
-
-BuildRequires: gcc
-BuildRequires: meson
-BuildRequires: (pkgconfig(lua) >= 5.4 with pkgconfig(lua) < 5.6)
-BuildRequires: pkgconfig(libpcre2-8)
-BuildRequires: pkgconfig(freetype2)
-BuildRequires: pkgconfig(sdl3)
-BuildRequires: desktop-file-utils
-
-# https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
-ExcludeArch: %{ix86}
+ExcludeArch:	%{ix86}
 
 %description
 A lightweight, simple, fast, feature-filled, and extremely
-extensible text editor written in C, and Lua, adapted from lite.
-Lite XL is derived from lite. It is a lightweight text editor
-written mostly in Lua — it aims to provide something practical,
-pretty, small and fast easy to modify and extend, or to use
-without doing either.
-The aim of Lite XL compared to lite is to be more user friendly, 
-improve the quality of font rendering, and reduce CPU usage.
+extensible text editor written in C, and Lua.
 
 %prep
-%autosetup -N -n %{name}-%{upstream_ver}
-%patch -P 0 -p1
-
+%autosetup -n %{name}-%{upstream_ver} -p1
 
 %build
 %meson -Darch_tuple=%{_arch}-linux -Duse_system_lua=true
